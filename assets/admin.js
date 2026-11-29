@@ -800,13 +800,15 @@
   function announcementsSection(ctx) {
     var form = el('admAnnForm'), err = el('admAnnError'), ok = el('admAnnOk'),
         fId = el('admAnnId'), fMsg = el('admAnnMsg'), fUrl = el('admAnnLinkUrl'),
-        fLabel = el('admAnnLinkLabel'), fActive = el('admAnnActive'),
+        fLabel = el('admAnnLinkLabel'), fActive = el('admAnnActive'), fAud = el('admAnnAudience'),
         saveBtn = el('admAnnSave'), cancelBtn = el('admAnnCancel'),
         formTitle = el('admAnnFormTitle'), listBox = el('admAnnList');
     var current = {};
+    var AUD = { all: 'Everyone', guests: 'Not logged in', students: 'Logged-in students' };
     function msg(box, text) { box.textContent = text; if (text) show(box); else hide(box); }
     function resetForm() {
       fId.value = ''; fMsg.value = ''; fUrl.value = ''; fLabel.value = ''; fActive.checked = false;
+      if (fAud) fAud.value = 'all';
       formTitle.textContent = 'Write an announcement'; saveBtn.textContent = 'Save'; hide(cancelBtn);
     }
 
@@ -824,7 +826,7 @@
             rows.map(function (r) {
               var tag = !r.active ? '<span class="admtag is-draft">Off</span>'
                 : (r.id === liveId ? '<span class="admtag is-live">Showing now</span>' : '<span class="admtag is-live">On</span>');
-              return '<tr><td>' + esc(r.message) + '</td>' +
+              return '<tr><td>' + esc(r.message) + '<span class="admsub">Seen by: ' + esc(AUD[r.audience] || 'Everyone') + '</span></td>' +
                 '<td>' + (r.link_url ? esc(r.link_label || '') + '<span class="admsub">' + esc(r.link_url) + '</span>' : '—') + '</td>' +
                 '<td>' + tag + '</td>' +
                 '<td><button class="btn alt admbtn" data-toggle="' + esc(r.id) + '" data-to="' + (r.active ? 'off' : 'on') + '">' + (r.active ? 'Turn off' : 'Show it') + '</button> ' +
@@ -843,7 +845,7 @@
       if (url && !/^\/(?![\/\\])/.test(url)) { msg(err, 'The link must be a page on this site, starting with one "/".'); return; }
       if (url && !label) { msg(err, 'Give the link some words, or remove the link.'); return; }
       if (!url && label) { msg(err, 'You wrote link words but no link. Add the link, or clear the words.'); return; }
-      var payload = { message: m, link_url: url || null, link_label: url ? label : null, active: fActive.checked, updated_at: new Date().toISOString() };
+      var payload = { message: m, link_url: url || null, link_label: url ? label : null, audience: (fAud ? fAud.value : 'all'), active: fActive.checked, updated_at: new Date().toISOString() };
       var id = fId.value;
       saveBtn.disabled = true;
       var q = id ? ctx.client.from('announcements').update(payload).eq('id', id).select('id')
@@ -876,6 +878,7 @@
         if (!row) return;
         fId.value = row.id; fMsg.value = row.message; fUrl.value = row.link_url || '';
         fLabel.value = row.link_label || ''; fActive.checked = !!row.active;
+        if (fAud) fAud.value = row.audience || 'all';
         formTitle.textContent = 'Edit the announcement'; saveBtn.textContent = 'Save changes'; show(cancelBtn);
         msg(err, ''); msg(ok, ''); try { fMsg.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
         return;

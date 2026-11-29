@@ -60,8 +60,8 @@
     var client = a.client;
     a.session().then(function (s) {
       var jobs = [
-        client.from('announcements').select('message, link_url, link_label')
-          .eq('active', true).order('updated_at', { ascending: false }).limit(1)
+        client.from('announcements').select('message, link_url, link_label, audience')
+          .eq('active', true).order('updated_at', { ascending: false }).limit(10)
       ];
       var loggedIn = !!(s && s.user);
       if (loggedIn) {
@@ -85,8 +85,14 @@
           }
         }
         if (trialEnd) { insertBar(trialInner(daysLeft(trialEnd))); return; }   // trial student: their countdown
-        var ann = r[0] && !r[0].error && Array.isArray(r[0].data) ? r[0].data[0] : null;
-        if (ann && ann.message) insertBar(annInner(ann), 'site-ann-offer');     // everyone else: the live offer
+        // everyone else: the newest active announcement meant for them.
+        // a guest sees 'all' or 'guests'; a logged-in student (no trial) sees 'all' or 'students'.
+        var want = loggedIn ? { all: 1, students: 1 } : { all: 1, guests: 1 };
+        var list = (r[0] && !r[0].error && Array.isArray(r[0].data)) ? r[0].data : [];
+        for (var i = 0; i < list.length; i++) {
+          var a0 = list[i];
+          if (a0 && a0.message && want[a0.audience || 'all']) { insertBar(annInner(a0), 'site-ann-offer'); return; }
+        }
       }, function () {});
     }, function () {});
   });
