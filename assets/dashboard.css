@@ -175,10 +175,36 @@
 .student-dashboard [data-section="board"] .acctcard-head h2::before {content:"✦";color:#b1893f;margin-right:9px;font-family:var(--sans)}
 .student-dashboard .dashlbrow {gap:12px}
 .student-dashboard .dashlbcard {border-radius:14px;background:#fffefb;border-color:#ece8dc;padding:20px 10px 17px}
-.student-dashboard .dashlbcard.is-top1 {background:#fbf0d1;border-color:#e1c97e}
-.student-dashboard .dashlbcard.is-top2 {background:#f0f3f2;border-color:#d1dcd8}
-.student-dashboard .dashlbcard.is-top3 {background:#f7ebe0;border-color:#e4c6a5}
+.student-dashboard .dashlbcard.is-top1 {--orbit-color:#ae7720;background:#fbf0d1;border-color:#e1c97e}
+.student-dashboard .dashlbcard.is-top2 {--orbit-color:#657e93;background:#f0f3f2;border-color:#d1dcd8}
+.student-dashboard .dashlbcard.is-top3 {--orbit-color:#af693a;background:#f7ebe0;border-color:#e4c6a5}
 .student-dashboard .dashlbcard.is-you {border:2px solid var(--teal);background:#eaf2e6;padding:19px 9px 16px}
+/* Keep the rank badge above the orbit paths as the stars pass behind it. */
+.student-dashboard .dashlbcard-ava {margin-block:5px 16px}
+.dashlb-orbit {
+  --ring-inset:-5px;--start:-36deg;--period:9s;
+  position:absolute;inset:var(--ring-inset);border-radius:50%;
+  color:var(--orbit-color);border:1px solid color-mix(in srgb,currentColor 48%,transparent);
+  pointer-events:none;transform:rotate(var(--start));
+}
+.dashlb-orbit:nth-child(2) {--ring-inset:-10px;--start:86deg;--period:13s;animation-direction:reverse}
+.dashlb-orbit:nth-child(3) {--ring-inset:-15px;--start:219deg;--period:17s}
+.dashlb-orbit::before,.dashlb-orbit::after {
+  content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+}
+.dashlb-orbit::before {
+  width:16px;height:16px;background:radial-gradient(circle,#f6bf5190,transparent 70%);
+}
+.dashlb-orbit::after {
+  width:9px;height:9px;
+  background:radial-gradient(circle at 45% 40%,#fff4c7 6%,#efc15f 32%,#ac741e 72%);
+  clip-path:polygon(50% 0,63% 35%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 35%);
+}
+.student-dashboard .dashlbcard-rank {z-index:1}
+@media (prefers-reduced-motion:no-preference) {
+  .dashlb-orbit {animation-name:dashlb-revolve;animation-duration:var(--period);animation-timing-function:linear;animation-iteration-count:infinite}
+}
+@keyframes dashlb-revolve {to {transform:rotate(calc(var(--start) + 1turn))}}
 .student-dashboard .dashlbcard-name {font-size:.82rem;margin:3px 0}
 .student-dashboard .dashlbcard-pts {font-family:var(--sans);font-size:1.05rem;color:var(--dash-ink)}
 .student-dashboard .dashlbcard-acc {font-size:.73rem;color:#647269}
