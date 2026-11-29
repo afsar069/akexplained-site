@@ -10,6 +10,15 @@
       "status": "live"
     },
     {
+      "setId": "up-pgt-english-2004",
+      "title": "UP PGT English 2004 paper",
+      "examId": "pgt",
+      "kind": "mcq-set",
+      "number": null,
+      "questionCount": 113,
+      "status": "live"
+    },
+    {
       "setId": "up-pgt-mock-test-6",
       "title": "Mock Test 6",
       "examId": "pgt",

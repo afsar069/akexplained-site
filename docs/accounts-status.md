@@ -62,6 +62,13 @@ _Last updated: 2026-11-29 (global free trial for everyone below, profile photo u
 - **Live DB housekeeping:** dropped the unused `attempts_user_topic_idx` index (0 scans since stats began; dashboard groups by topic client-side, leaderboard does a full pass). Freed ~304 kB (attempts 1504 kB → 1200 kB). Reversible; the restore line is in the migration `20261129120000_drop_unused_attempts_topic_index.sql` (applied to the live project and read back).
 - Verified: unit test of the marks rule (distinct, latest-wins, cross-source) passed; `node --check` clean; Eleventy built 930 files clean. Not browser-tested live (a one-tile relabel); the owner can eyeball `/dashboard/` after merge.
 
+## UP PGT English 2004 login PYQ — 2026-11-29
+
+- Owner requested the same treatment as 2003 and said all questions were verified. The supplied file passed the upload checker: **113 questions**, rev 1. Questions, answers, explanations, notes, tags and IDs are unchanged; only routing metadata (`examId: "pgt"`, `kind: "mcq-set"`) was added.
+- `up-pgt-english-2004`, medium, is **live / paid** in `mcq_papers`; the catalog also reports 113 questions, `pgt`, `mcq-set`, live, paid. The full JSONB md5 matches the locally tested body: `f2ccfbc1e7aa839b21e253dc602090ed`. No schema, policy or access setting changed.
+- The registry creates `/exams/pgt/up-pgt/pyqs/2004/` and its review route, both gated/noindex and outside the sitemap. The existing two-column hub, exam-specific upload picker, pass inventory and Live/Draft behavior include 2004 automatically. Questions and load SQL stay outside the public repo. Only the new row was added to the build-time catalog snapshot.
+- Validation: local Postgres with current live trigger definitions verified the complete body, repeat-safe load and catalog Live/Draft synchronization. Eleventy built 939 pages; 69,507 internal link/asset references resolve. 104 Chromium checks passed, covering access, the full 113-question chooser, submission/review, upload selection, both paid PYQs in pass totals and responsive cards.
+
 ## UP PGT PYQ year-card layout — 2026-11-29
 
 - The owner then asked to remove the missing-question details below every paper button. Those paragraphs and their unused CSS are removed; each year retains its heading, paper name, count and Start/login action. The source metadata is retained.
