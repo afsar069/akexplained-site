@@ -1374,12 +1374,14 @@
     if (!wrap || motion.matches) return;
     var hi = wrap.querySelector('.dashhero-hi');
     var nameEl = wrap.querySelector('.dashhero-name');
+    var lineEl = wrap.querySelector('.dashhero-line');
     if (!hi || !nameEl) return;
 
     var namaste = hi.querySelector('.dashhero-namaste');
     // The greeting text without the 🙏 and without a trailing space.
     var greet = (namaste ? hi.textContent.replace(namaste.textContent, '') : hi.textContent).replace(/\s+$/, '');
     var nameText = nameEl.textContent;
+    var lineText = lineEl ? lineEl.textContent : '';
     if (!greet && !nameText) return;
 
     wrap.classList.add('is-typing');
@@ -1401,6 +1403,16 @@
     nameText2.className = 'dashtype-t';
     nameEl.appendChild(nameText2);
 
+    // Rebuild the subtitle, reserving its height first so nothing below jumps.
+    var lineText2 = null;
+    if (lineEl && lineText) {
+      lineEl.style.minHeight = lineEl.offsetHeight + 'px';
+      lineEl.textContent = '';
+      lineText2 = document.createElement('span');
+      lineText2.className = 'dashtype-t';
+      lineEl.appendChild(lineText2);
+    }
+
     var timers = [];
     function type(target, text, i, speed, done) {
       target.textContent = text.slice(0, i);
@@ -1412,6 +1424,7 @@
       hiText.textContent = greet;
       if (namaste) namaste.style.opacity = '';
       nameText2.textContent = nameText;
+      if (lineText2) { lineText2.textContent = lineText; lineEl.style.minHeight = ''; }
       if (caret.parentNode) caret.parentNode.removeChild(caret);
       wrap.classList.add('is-typed');
     }
@@ -1420,15 +1433,29 @@
       motion.addEventListener('change', function (e) { if (e.matches) showAll(); });
     }
 
+    function typeLine() {
+      if (!lineText2) { done(); return; }
+      lineEl.appendChild(caret);            // caret hops to the subtitle
+      timers.push(setTimeout(function () {
+        type(lineText2, lineText, 0, 26, function () {
+          lineEl.style.minHeight = '';
+          done();
+        });
+      }, 240));
+    }
+    function done() {
+      timers.push(setTimeout(function () {
+        if (caret.parentNode) caret.parentNode.removeChild(caret);
+      }, lineText2 ? 900 : 1500));
+    }
+
     type(hiText, greet, 0, 55, function () {
       if (namaste) namaste.style.opacity = '';
       nameEl.appendChild(caret);          // caret hops to the name
       timers.push(setTimeout(function () {
         type(nameText2, nameText, 0, 95, function () {
           wrap.classList.add('is-typed'); // underline sweeps in
-          timers.push(setTimeout(function () {
-            if (caret.parentNode) caret.parentNode.removeChild(caret);
-          }, 1500));
+          timers.push(setTimeout(typeLine, 320));
         });
       }, 280));
     });

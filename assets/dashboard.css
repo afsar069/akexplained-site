@@ -249,7 +249,8 @@
    .is-typed to sweep the gold underline in. While typing we switch off the
    one-shot arrive/warmth animations so they do not fight the typing. */
 .dashwelcome.is-typing .dashhero-hi,
-.dashwelcome.is-typing .dashhero-name {animation:none}
+.dashwelcome.is-typing .dashhero-name,
+.dashwelcome.is-typing .dashhero-line {animation:none}
 .dashwelcome.is-typing .dashhero-name::after {transform:scaleX(0)}
 .dashwelcome.is-typed .dashhero-name::after {animation:dash-underline 700ms cubic-bezier(.16,1,.3,1) both}
 .dashtype-caret {
