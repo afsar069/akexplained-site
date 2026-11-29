@@ -37,6 +37,8 @@
 .dashwelcome-copy {grid-area:copy;min-width:0}
 .dashwelcome-trophy {
   grid-area:trophy;justify-self:center;position:relative;width:100%;max-width:var(--dash-trophy-size);
+  /* Use spare room in the middle track to balance the gap to the visible text. */
+  margin-inline-end:clamp(0px,100% - var(--dash-trophy-size),36px);
   margin-block-end:36px;
   aspect-ratio:1;pointer-events:none;
 }
@@ -305,6 +307,7 @@
     grid-template-areas:"profile trophy" "copy copy";
     justify-content:center;gap:18px 10px;text-align:center;
   }
+  .dashwelcome-trophy {margin-inline-end:0}
   .dashwelcome-profile-wrap {padding:10px 0 0}
   .dashwelcome-avatar {padding:5px}
   .dashwelcome-orbit {inset:-10px}
