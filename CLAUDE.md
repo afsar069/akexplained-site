@@ -320,8 +320,8 @@ and never ask the owner for it.**
   it is answered, with no code change, and a question answered right then wrong later earns no mark (repeat-proof,
   like the level model). It replaced the old "Correct answers" tile (which counted repeats); lifetime correct is
   no longer a tile, but today's correct and the average-score tile still use `s.correct`. Marks is **not** on the
-  Top students board (the board stays `points = right x accuracy`, owner's rule, so a high-volume low-accuracy
-  student cannot top it). Known limit and its fix: `docs/accounts-status.md`.
+  Top students board, which is itself ranked by marks now (owner, 2026-11-29; see the Top students note below —
+  it used to be `points = right x accuracy`). Known limit and its fix: `docs/accounts-status.md`.
   The row order is the owner's (updated 2026-11-27; see the list at the top of `dashboard.js`). Top students
   follows Your daily streak. A card with `col:'half'` shares its line with the next `col:'half'` card.
   The ages, topics, strengths and areas to improve cards show up to **five rows each**. Their links open the full list at
@@ -341,11 +341,16 @@ and never ask the owner for it.**
   dashboard opens** (owner, 2026-11-17, rule 17), so a set published or hidden self-serve changes the pool at
   once; the syllabus file's `liveSets` says what the build counted, and a failed read leaves the built pool
   as it is. Strengths and Areas to improve judge **specific topics only** (never a whole
-  period, never "not sorted"), at least 3 answers each. **Top students** shows up to 10, ranked by **points =
-  right answers x accuracy** (each question once, latest answer; owner, 2026-11-06: rank must depend on both how
-  many questions and how accurate, never one lucky answer on top). The board shows rank, name, points and accuracy;
+  period, never "not sorted"), at least 3 answers each. **Top students** shows up to 10, ranked by **marks**
+  (owner, 2026-11-29): one mark for each distinct question whose latest answer is correct — the same number as the
+  dashboard's Marks tile, so the student with the most marks is first. "Most marks" still cannot be won by one lucky
+  answer (it needs many correct answers); accuracy is only a tie-breaker now and is still shown on each card. **This
+  replaced the earlier rule `points = right x accuracy`** (owner, 2026-11-06, which weighted accuracy); the function's
+  `score` field now equals marks, and the ranking line (which already ordered by `score`) needed no other change
+  (migration `20261129130000_leaderboard_rank_by_marks.sql`, applied to the live database and read back; the board now
+  reads Somu Mishra 1003, Komal 663, ... marks). The board shows rank, name, marks and accuracy;
   every student who has **logged in** (`auth.users.last_sign_in_at` set; an unconfirmed sign-up is not listed, so a stranger cannot put a name
-  on the board) is ranked, a student with no answers has 0 points and "No answers yet" and falls off once ten are above them
+  on the board) is ranked, a student with no answers has 0 marks and "No answers yet" and falls off once ten are above them
   (`min_questions` is 0; set it to 1 for "only after the first answer"). The name is the profile name, else the account name, else
   "Student", never an email. Both are one place in the SQL (`min_questions`, `score`).
   `/dashboard/` has **no page head and no breadcrumb**: its own top bar (`.dashtop`, static markup in

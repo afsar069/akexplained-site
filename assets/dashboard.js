@@ -670,7 +670,7 @@
           kpi('is-gold', art('rank', icon(IC_TROPHY)), ordinal(you.rank), 'Your rank',
             'of ' + fmt(b.total_ranked || you.rank) + ' ranked students') +
           (you.score != null
-            ? kpi('is-ok', art('rankacc', icon(IC_TARGET)), fmt(you.score), 'Your points',
+            ? kpi('is-ok', art('rankacc', icon(IC_TARGET)), fmt(you.score), 'Your marks',
                 (you.accuracy != null ? you.accuracy + '% correct, ' : '') + 'each question once')
             // The database function has not been updated yet (no points sent): keep the accuracy tile.
             : kpi('is-ok', art('rankacc', icon(IC_TARGET)), (you.accuracy != null ? you.accuracy + '%' : '—'),
@@ -847,7 +847,7 @@
   });
 
   // Row 8 — the all-ages ranking, one line right across the page (owner's
-  // layout). Rank, name, points and accuracy only; the function is the privacy wall
+  // layout). Rank, name, marks and accuracy only; the function is the privacy wall
   // (see its migration).
   addSection({
     id: 'board', order: 35, title: 'Top students', needs: 'attempts',
@@ -872,11 +872,11 @@
           '<span class="dashlbcard-ava"><img src="' + esc(ava) + '" alt="" width="64" height="64" loading="lazy">' +
           '<b class="dashlbcard-rank" aria-label="Rank ' + esc(String(s.rank)) + '">' + esc(String(s.rank)) + '</b></span>' +
           '<span class="dashlbcard-name">' + esc(s.is_you ? 'You' : s.name) + '</span>' +
-          (s.score != null ? '<span class="dashlbcard-pts">' + esc(fmt(s.score)) + (s.score === 1 ? ' point' : ' points') + '</span>' : '') +
+          (s.score != null ? '<span class="dashlbcard-pts">' + esc(fmt(s.score)) + (s.score === 1 ? ' mark' : ' marks') + '</span>' : '') +
           '<em class="dashlbcard-acc">' + (s.accuracy == null ? 'No answers yet' : esc(String(s.accuracy)) + '% correct') + '</em></li>';
       }).join('') + '</ol>';
       // One short line under the cards, side by side with your own place when you are outside the top ten.
-      var rule = esc(byPoints ? 'Points = right answers × accuracy' : 'Ranked by accuracy') +
+      var rule = esc(byPoints ? 'Most marks first' : 'Ranked by accuracy') +
         '<span class="dashlb-more"> · each question counted once' +
         (min > 1 ? ' · you join after ' + esc(fmt(min)) + ' questions' : '') + '</span>';
       var foot = '<div class="dashlb-foot"><span>' + rule + '</span>' +
