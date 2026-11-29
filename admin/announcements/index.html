@@ -54,6 +54,15 @@
           <span>Link words <small>(needed only if you gave a link)</small></span>
           <input id="admAnnLinkLabel" type="text" maxlength="40" autocomplete="off" placeholder="See the offer">
         </label>
+        <label class="field">
+          <span>Who sees it?</span>
+          <select id="admAnnAudience">
+            <option value="all">Everyone</option>
+            <option value="guests">Only visitors who are not logged in</option>
+            <option value="students">Only logged-in students</option>
+          </select>
+          <span class="hint">To invite new visitors, choose "not logged in" and write something like: Log in to start your free trial &mdash; with the link <strong>/login/</strong> and the words <strong>Log in</strong>. A student who is on a free trial always sees their days-left countdown instead.</span>
+        </label>
         <label class="field admcheck">
           <input id="admAnnActive" type="checkbox">
           <span>Show it on the site now</span>
