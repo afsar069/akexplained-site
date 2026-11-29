@@ -140,6 +140,23 @@
     </div>
 
     <div class="authcard">
+      <h2>Free trial for everyone</h2>
+      <p class="small">Open every paid test to <strong>every logged-in student</strong>, free, for a number of days. Students who sign up during the trial get it too. When the days are over, the paid tests lock again by themselves. Guests still log in first. A student who already has a pass keeps it.</p>
+      <p id="admTrialStatus" class="authnotice" role="status" hidden></p>
+      <div class="formerror" id="admTrialError" role="alert" hidden></div>
+      <div class="authnotice" id="admTrialOk" role="status" hidden></div>
+      <form id="admTrialForm" novalidate>
+        <label class="field">
+          <span>How many days</span>
+          <input id="admTrialDays" type="number" min="1" max="3650" step="1" value="5" inputmode="numeric">
+          <span class="hint">For example 5. The trial starts now and ends after these days.</span>
+        </label>
+        <button class="btn" type="submit">Start the free trial</button>
+      </form>
+      <p><button class="btn alt" id="admTrialStop" type="button" hidden>Stop the trial now</button></p>
+    </div>
+
+    <div class="authcard">
       <h2>Orders</h2>
       <div id="admOrders"><p class="small">Loading…</p></div>
       <p class="small admnote">Refund rule: a full refund if asked within 24 hours of paying and no paid test was opened. A failed, wrongly taken or double payment is always returned. Refund the money in your Razorpay dashboard first; the order then turns to Refunded by itself. If it does not, press Mark refunded.</p>

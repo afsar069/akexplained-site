@@ -671,6 +671,54 @@
         }).catch(function (e) { btn.disabled = false; msg(gErr, 'Could not give the pass: ' + e.message); });
     });
 
+    /* -- free trial for everyone (owner, 2026-11-29) -- */
+    /* One switch (public.site_access.free_trial_until). While it is in the future, the RLS policy
+       mcq_papers_paid_read opens every paid test to every logged-in student. Stop = set it to now. */
+    var tForm = el('admTrialForm'), tErr = el('admTrialError'), tOk = el('admTrialOk'),
+        tStatus = el('admTrialStatus'), tStop = el('admTrialStop');
+    function trialRefresh() {
+      ctx.client.from('site_access').select('free_trial_until').limit(1).maybeSingle().then(function (res) {
+        if (res.error) { tStatus.textContent = 'Could not read the trial: ' + res.error.message; show(tStatus); hide(tStop); return; }
+        var until = res.data && res.data.free_trial_until ? new Date(res.data.free_trial_until) : null;
+        if (until && until.getTime() > Date.now()) {
+          var days = Math.max(1, Math.ceil((until.getTime() - Date.now()) / 86400000));
+          tStatus.textContent = 'Free trial is ON for everyone until ' + timeOf(res.data.free_trial_until) +
+            ' (' + days + ' day' + (days > 1 ? 's' : '') + ' left). Every paid test is open to every logged-in student.';
+          show(tStatus); show(tStop);
+        } else {
+          tStatus.textContent = 'Free trial is OFF. Paid tests need the pass.';
+          show(tStatus); hide(tStop);
+        }
+      }).catch(function (e) { tStatus.textContent = 'Could not read the trial: ' + e.message; show(tStatus); hide(tStop); });
+    }
+    trialRefresh();
+    tForm.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(tErr, ''); msg(tOk, '');
+      var days = parseInt(el('admTrialDays').value, 10);
+      if (!(days >= 1 && days <= 3650)) { msg(tErr, 'Days must be from 1 to 3650.'); return; }
+      if (!window.confirm('Start a free trial for EVERY logged-in student for ' + days + ' days? Every paid test opens for free until then.')) return;
+      var btn = tForm.querySelector('button[type=submit]'); btn.disabled = true;
+      var until = new Date(Date.now() + days * 86400000).toISOString();
+      ctx.client.from('site_access').update({ free_trial_until: until, updated_at: new Date().toISOString() })
+        .eq('id', true).select('id').then(function (res) {
+          btn.disabled = false;
+          if (res.error || !res.data || !res.data.length) { msg(tErr, 'Could not start the trial: ' + ((res.error && res.error.message) || 'no change was saved')); return; }
+          msg(tOk, 'Done. Every logged-in student can open every paid test for free for ' + days + ' days.');
+          trialRefresh();
+        }).catch(function (e) { btn.disabled = false; msg(tErr, 'Could not start the trial: ' + e.message); });
+    });
+    tStop.addEventListener('click', function () {
+      if (!window.confirm('Stop the free trial now? Paid tests will need the pass again at once (a student with their own pass keeps it).')) return;
+      tStop.disabled = true;
+      ctx.client.from('site_access').update({ free_trial_until: new Date().toISOString(), updated_at: new Date().toISOString() })
+        .eq('id', true).select('id').then(function (res) {
+          tStop.disabled = false;
+          if (res.error) { alert('Could not stop it: ' + res.error.message); return; }
+          msg(tOk, 'The free trial is off. Paid tests need the pass again.');
+          trialRefresh();
+        }).catch(function (e) { tStop.disabled = false; alert('Could not stop it: ' + e.message); });
+    });
+
     /* -- orders -- */
     var oBox = el('admOrders');
     function loadOrders() {
