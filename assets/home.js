@@ -570,10 +570,11 @@
     track.innerHTML = reviews.map(function (r) {
       const n = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5));
       const stars = '\u2605'.repeat(n) + '<span class="off">' + '\u2605'.repeat(5 - n) + '</span>';
-      // Reviewer ki chuni hui ready-made avatar; na chuni ho to default (a9).
-      const photo = window.akAvatars
-        ? window.akAvatars.url(r.avatar_id)
-        : (/^\/[\w\-./]*$/.test(r.photo || '') ? r.photo : '/assets/avatar-placeholder.webp');
+      // Picture priority: uploaded photo > chosen avatar > default cap. If the photo
+      // fails to load (admin removed it), fall back to the avatar \u2014 never a broken box.
+      const ava = window.akAvatars ? window.akAvatars.url(r.avatar_id) : '/assets/avatar-placeholder.webp';
+      const purl = (window.akAuth && window.akAuth.photoUrl) ? window.akAuth.photoUrl(r.photo_path) : '';
+      const pic = purl || ava;
       return '<div class="rvcard">' +
              '<p class="stars">' + stars + '</p>' +
              (r.heading ? '<h3 class="rvhead">' + esc(r.heading) + '</h3>' : '') +
@@ -585,7 +586,8 @@
              'stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
              '<path d="M2.5 8h11"/><path class="v" d="M8 2.5v11"/></svg></button>' +
              '<div class="who">' +
-             '<img class="face" src="' + photo + '" alt="" width="46" height="46" loading="lazy">' +
+             '<img class="face" src="' + pic + '" alt="" width="46" height="46" loading="lazy" ' +
+             'onerror="this.onerror=null;this.src=\'' + ava + '\'">' +
              '<span><b>' + esc(r.name) + '</b>' + (r.role ? '<i>' + esc(r.role) + '</i>' : '') + '</span>' +
              '</div></div>';
     }).join('');
@@ -699,7 +701,7 @@
     var cfg = window.AK_SUPABASE || {};
     if (!cfg.url || !cfg.publishableKey) return Promise.resolve();
     var url = cfg.url + '/rest/v1/reviews' +
-      '?select=name,role,stars,heading,text:body,avatar_id&visible=eq.true&order=created_at.desc';
+      '?select=name,role,stars,heading,text:body,avatar_id,photo_path&visible=eq.true&order=created_at.desc';
     return fetch(url, {
       headers: { apikey: cfg.publishableKey, Authorization: 'Bearer ' + cfg.publishableKey }
     })

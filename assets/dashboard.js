@@ -255,13 +255,22 @@
     return syl;
   }
 
-  // The person's display name and chosen avatar (own profile row only, by RLS).
+  // The person's display name, chosen avatar and uploaded photo (own row only, by RLS).
   function loadProfile(client, uid) {
-    return client.from('profiles').select('display_name, avatar_id').eq('id', uid).maybeSingle()
+    return client.from('profiles').select('display_name, avatar_id, photo_path').eq('id', uid).maybeSingle()
       .then(function (res) {
-        return { name: (res.data && res.data.display_name) || '', avatar: (res.data && res.data.avatar_id) || '' };
+        var d = res.data || {};
+        return { name: d.display_name || '', avatar: d.avatar_id || '', photo: d.photo_path || '' };
       })
-      .catch(function () { return { name: '', avatar: '' }; });
+      .catch(function () { return { name: '', avatar: '', photo: '' }; });
+  }
+
+  // The picture to show: uploaded photo first, else the chosen avatar, else the cap.
+  function picUrl(photo, avatar) {
+    return (window.akAuth && window.akAuth.pictureUrl) ? window.akAuth.pictureUrl(photo, avatar) : avaUrl(avatar);
+  }
+  function avaUrl(avatar) {
+    return (window.akAuth && window.akAuth.avatarUrl) ? window.akAuth.avatarUrl(avatar) : '/assets/avatars/default.svg';
   }
 
   /* ---------- working the numbers out ---------- */
@@ -867,9 +876,12 @@
       // Up to ten cards, five to a line (fewer cards stretch across the line). Each card: the student's
       // picture with the rank on a small badge, then name, points, accuracy (owner, 2026-11-11).
       var cards = '<ol class="dashlbrow" style="--lb-cols:' + Math.min(5, shown.length) + '">' + shown.map(function (s) {
-        var ava = (window.akAuth && window.akAuth.avatarUrl) ? window.akAuth.avatarUrl(s.avatar) : '/assets/avatars/default.svg';
+        // A student's uploaded photo wins; if it fails to load, fall back to the avatar.
+        var pic = picUrl(s.photo, s.avatar);
+        var ava = avaUrl(s.avatar);
         return '<li class="dashlbcard' + (s.is_you ? ' is-you' : '') + (s.rank <= 3 ? ' is-top is-top' + s.rank : '') + '">' +
-          '<span class="dashlbcard-ava"><img src="' + esc(ava) + '" alt="" width="64" height="64" loading="lazy">' +
+          '<span class="dashlbcard-ava"><img src="' + esc(pic) + '" alt="" width="64" height="64" loading="lazy" ' +
+          'onerror="this.onerror=null;this.src=\'' + esc(ava) + '\'">' +
           '<b class="dashlbcard-rank" aria-label="Rank ' + esc(String(s.rank)) + '">' + esc(String(s.rank)) + '</b></span>' +
           '<span class="dashlbcard-name">' + esc(s.is_you ? 'You' : s.name) + '</span>' +
           (s.score != null ? '<span class="dashlbcard-pts">' + esc(fmt(s.score)) + (s.score === 1 ? ' mark' : ' marks') + '</span>' : '') +
@@ -1056,7 +1068,8 @@
     var next = !ctx.attemptsError && ctx.british && ctx.british.ages.filter(function (a) { return !a.cleared; })[0];
     var href = next && !fresh ? '/quizzes/daily/' + next.slug + '/' : '/quizzes/daily/';
     var action = next && !fresh ? 'Practise ' + next.name : fresh ? 'Start a Daily Quiz' : 'Explore Daily Quizzes';
-    var avatar = (window.akAuth && window.akAuth.avatarUrl) ? window.akAuth.avatarUrl(ctx.avatar) : '/assets/avatars/default.svg';
+    var avatar = picUrl(ctx.photo, ctx.avatar);
+    var avatarFallback = avaUrl(ctx.avatar);
     return '<section class="dashhero" aria-labelledby="dashWelcomeTitle">' +
       '<div class="dashwelcome">' +
        '<div class="dashwelcome-copy">' +
@@ -1073,7 +1086,8 @@
         '<a class="dashwelcome-profile" href="/account/">' +
           '<span class="dashwelcome-portrait">' +
             '<span class="dashwelcome-orbit" aria-hidden="true"></span>' +
-            '<span class="dashwelcome-avatar"><img src="' + esc(avatar) + '" alt="" width="164" height="164"></span>' +
+            '<span class="dashwelcome-avatar"><img src="' + esc(avatar) + '" alt="" width="164" height="164" ' +
+              'onerror="this.onerror=null;this.src=\'' + esc(avatarFallback) + '\'"></span>' +
           '</span>' +
           '<span class="dashwelcome-profile-label">My profile <span aria-hidden="true">&rarr;</span></span>' +
         '</a>' +
@@ -1217,12 +1231,14 @@
 
   // The profile button in the top bar. Until the name is known it keeps the
   // "Log in" wording the page ships with, so nothing is ever guessed.
-  function fillUserButton(name, avatar) {
+  function fillUserButton(name, avatar, photo) {
     var el = document.getElementById('dashUser');
     if (!el || !name) return;
-    var ava = (window.akAuth && window.akAuth.avatarUrl) ? window.akAuth.avatarUrl(avatar) : '/assets/avatars/default.svg';
+    var pic = picUrl(photo, avatar);
+    var ava = avaUrl(avatar);
     el.setAttribute('href', '/account/');
-    el.innerHTML = '<span class="dashtop-ava"><img src="' + ava + '" alt="" width="34" height="34"></span>' +
+    el.innerHTML = '<span class="dashtop-ava"><img src="' + esc(pic) + '" alt="" width="34" height="34" ' +
+        'onerror="this.onerror=null;this.src=\'' + esc(ava) + '\'"></span>' +
       '<span class="dashtop-who"><b>' + esc(name) + '</b><i>Student</i></span>' +
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
       'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -1322,15 +1338,17 @@
       names: {}, namesError: false, exams: [], attemptsError: false,
       name: (auth && user && auth.nameFrom(user, '')) || '',  // quick name; refined by the profile below
       board: null, syllabus: null, british: null, currentAge: '', runs: null,
-      avatar: ''   // chosen avatar id; empty = default (graduation cap)
+      avatar: '',  // chosen avatar id; empty = default (graduation cap)
+      photo: ''    // uploaded photo path; empty = no photo (avatar/cap shows)
     };
 
-    fillUserButton(ctx.name, ctx.avatar);                   // the quick name, right away
+    fillUserButton(ctx.name, ctx.avatar, ctx.photo);        // the quick name, right away
     var pName = loadProfile(client, uid).then(function (p) {
       if (auth && user) {
         if (p.name) ctx.name = auth.nameFrom(user, p.name);
         ctx.avatar = p.avatar || '';
-        fillUserButton(ctx.name, ctx.avatar);
+        ctx.photo = p.photo || '';
+        fillUserButton(ctx.name, ctx.avatar, ctx.photo);
       }
     }, function () { /* keep the quick name */ });
 

@@ -59,6 +59,15 @@ Deno.serve(async (req: Request) => {
   const { data, error } = await admin.auth.getUser(token);
   if (error || !data?.user) return json({ error: "Please log in again." }, 401, origin);
 
+  // Uploaded photo(s) Storage me hain, database cascade unhe nahi hataata — isliye pehle
+  // student ke apne folder ki saari files hata do. Best-effort: isme fail ho to bhi
+  // account delete rukna nahi chahiye.
+  try {
+    const list = await admin.storage.from("avatars").list(data.user.id, { limit: 100 });
+    const files = (list.data || []).map((f: { name: string }) => `${data.user.id}/${f.name}`);
+    if (files.length) await admin.storage.from("avatars").remove(files);
+  } catch { /* ignore storage cleanup errors */ }
+
   // Hard delete (shouldSoftDelete = false): row hat jaati hai, cascade baaki sab saaf karta hai.
   const del = await admin.auth.admin.deleteUser(data.user.id, false);
   if (del.error) return json({ error: "Could not delete the account. Please try again." }, 500, origin);

@@ -282,7 +282,7 @@
     box.innerHTML = '<p class="small">Loading students…</p>';
 
     Promise.all([
-      ctx.client.from('profiles').select('id, display_name, created_at'),
+      ctx.client.from('profiles').select('id, display_name, created_at, avatar_id, photo_path'),
       readAll(ctx.client, 'attempts', 'user_id, is_correct, answered_at'),
       ctx.client.from('quiz_runs').select('user_id, completed_at')
     ]).then(function (r) {
@@ -293,10 +293,11 @@
 
       var by = {};
       profiles.forEach(function (p) {
-        by[p.id] = { name: p.display_name || '(no name)', joined: p.created_at,
+        by[p.id] = { id: p.id, name: p.display_name || '(no name)', joined: p.created_at,
+          avatar: p.avatar_id || '', photo: p.photo_path || '',
           answers: 0, correct: 0, last: null, quizzes: 0 };
       });
-      function touch(id) { if (!by[id]) by[id] = { name: '(no name)', joined: null, answers: 0, correct: 0, last: null, quizzes: 0 }; return by[id]; }
+      function touch(id) { if (!by[id]) by[id] = { id: id, name: '(no name)', joined: null, avatar: '', photo: '', answers: 0, correct: 0, last: null, quizzes: 0 }; return by[id]; }
       attempts.forEach(function (a) {
         var s = touch(a.user_id);
         s.answers++; if (a.is_correct) s.correct++;
@@ -313,24 +314,65 @@
 
       var active7 = list.filter(function (s) { var n = sinceDays(s.last); return n != null && n <= 7; }).length;
 
+      var picFor = (window.akAuth && window.akAuth.pictureUrl)
+        ? function (s) { return window.akAuth.pictureUrl(s.photo, s.avatar); }
+        : function () { return '/assets/avatars/default.svg'; };
+      var avaFor = (window.akAuth && window.akAuth.avatarUrl)
+        ? function (s) { return window.akAuth.avatarUrl(s.avatar); }
+        : function () { return '/assets/avatars/default.svg'; };
+
       box.innerHTML =
         '<div class="admstat"><span><b>' + list.length + '</b> students</span>' +
         '<span><b>' + active7 + '</b> active in the last 7 days</span></div>' +
         '<table class="admtable"><thead><tr>' +
-        '<th>Name</th><th>Joined</th><th>Answers</th><th>Accuracy</th><th>Quizzes</th><th>Last active</th>' +
+        '<th>Picture</th><th>Name</th><th>Joined</th><th>Answers</th><th>Accuracy</th><th>Quizzes</th><th>Last active</th>' +
         '</tr></thead><tbody>' +
         list.map(function (s) {
           var acc = s.answers ? Math.round(s.correct * 100 / s.answers) + '%' : '—';
-          return '<tr><td><strong>' + esc(s.name) + '</strong></td>' +
+          var pic = '<img class="admphoto-img" src="' + esc(picFor(s)) + '" alt="" width="40" height="40" ' +
+            'data-ava="' + esc(s.avatar) + '" ' +
+            'onerror="this.onerror=null;this.src=\'' + esc(avaFor(s)) + '\'">';
+          // Only an uploaded photo can be removed (moderation). A ready-made avatar has no button.
+          var rm = s.photo
+            ? '<button class="admphoto-rm" type="button" data-uid="' + esc(s.id) + '" data-path="' + esc(s.photo) + '">Remove photo</button>'
+            : '';
+          return '<tr><td class="admphoto-cell">' + pic + rm + '</td>' +
+            '<td><strong>' + esc(s.name) + '</strong></td>' +
             '<td>' + niceDate(s.joined) + '</td>' +
             '<td>' + s.answers + '</td>' +
             '<td>' + acc + '</td>' +
             '<td>' + s.quizzes + '</td>' +
             '<td>' + esc(ago(s.last)) + '</td></tr>';
         }).join('') + '</tbody></table>' +
-        '<p class="small admnote">This is what the quiz records show. It does not include email addresses. "Last active" is the last time the student answered a question or finished a quiz.</p>';
+        '<p class="small admnote">This is what the quiz records show. It does not include email addresses. "Last active" is the last time the student answered a question or finished a quiz. "Remove photo" takes down an uploaded photo and shows the student\'s ready-made picture instead; do it only for an unsuitable photo.</p>';
+
+      wirePhotoRemoval(ctx, box);
     }).catch(function (e) {
       box.innerHTML = '<p class="admerr">Could not load students: ' + esc(e && e.message ? e.message : 'unknown error') + '</p>';
+    });
+  }
+
+  // Admin moderation: take down one student's uploaded photo. Deletes the Storage file
+  // (admin policy allows it) and nulls the path on the profile and the review via the
+  // admin_clear_photo RPC (SECURITY DEFINER, admin-gated). The avatar then shows again.
+  function wirePhotoRemoval(ctx, box) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.admphoto-rm');
+      if (!b || !box.contains(b)) return;
+      var uid = b.getAttribute('data-uid');
+      var path = b.getAttribute('data-path');
+      if (!uid || !path) return;
+      if (!window.confirm('Remove this student\'s photo? Their ready-made picture will show instead. This cannot be undone.')) return;
+      b.disabled = true; b.textContent = 'Removing…';
+      ctx.client.storage.from('avatars').remove([path]).catch(function () { /* file may be gone already */ })
+        .then(function () { return ctx.client.rpc('admin_clear_photo', { target: uid }); })
+        .then(function (res) {
+          if (res && res.error) { b.disabled = false; b.textContent = 'Remove photo'; window.alert('Could not remove it: ' + res.error.message); return; }
+          var row = b.closest('tr');
+          var img = row && row.querySelector('.admphoto-img');
+          if (img) { img.onerror = null; img.src = (window.akAuth && window.akAuth.avatarUrl) ? window.akAuth.avatarUrl(img.getAttribute('data-ava') || '') : '/assets/avatars/default.svg'; }
+          b.remove();
+        }, function () { b.disabled = false; b.textContent = 'Remove photo'; window.alert('Could not remove it. Please try again.'); });
     });
   }
 
