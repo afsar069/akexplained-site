@@ -1083,7 +1083,7 @@
           '<a class="dashwelcome-secondary" href="/quizzes/mcq/">Explore MCQs <span aria-hidden="true">&rarr;</span></a></div>' +
        '</div>' +
        '<div class="dashwelcome-trophy" aria-hidden="true">' +
-        '<img src="/assets/animations/dashboard-trophy.webp" alt="" width="200" height="200">' +
+        '<img src="/assets/animations/dashboard-trophy-turn.webp" alt="" width="200" height="200">' +
         '<span class="dashwelcome-trophy-player"></span>' +
        '</div>' +
        '<div class="dashwelcome-profile-wrap">' +
@@ -1514,7 +1514,7 @@
       try {
         animation = window.lottie.loadAnimation({
           container: player, renderer: 'svg', loop: true, autoplay: false,
-          path: '/assets/animations/dashboard-trophy.json',
+          path: '/assets/animations/dashboard-trophy-turn.json',
           rendererSettings: { focusable: false }
         });
         animation.addEventListener('DOMLoaded', function () {
