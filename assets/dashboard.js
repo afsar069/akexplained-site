@@ -201,17 +201,33 @@
   /* Can this student open the paid tests right now? (owner, 2026-11-19: "free student ke wohi question
      gine jaayenge jo wo open kar sakta hai".) Yes for an admin (RLS lets them read every paper) and for
      someone with a running pass. true / false, or null when it cannot be read — then nothing is held back. */
+  /* The global free-trial switch (owner, 2026-11-29): while site_access.free_trial_until is in the
+     future, every logged-in student can open every paid test, so every paid set counts in the pool —
+     as if they held a pass. A failed read returns false and leaves normal pass logic to decide. */
+  function trialOn(client) {
+    try {
+      return client.from('site_access').select('free_trial_until').limit(1).maybeSingle()
+        .then(function (r) {
+          if (!r || r.error || !r.data || !r.data.free_trial_until) return false;
+          return stamp(r.data.free_trial_until) > Date.now();
+        }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+
   function loadPaidAccess(client) {
     try {
       return client.from('paper_admins').select('user_id').maybeSingle().then(function (a) {
         if (a && a.error) return null;
         if (a && a.data) return true;
-        return client.from('passes').select('starts_at, ends_at').gt('ends_at', new Date().toISOString()).limit(20)
-          .then(function (res) {
-            if (res.error || !Array.isArray(res.data)) return null;
-            var now = Date.now();
-            return res.data.some(function (p) { return stamp(p.starts_at) <= now && stamp(p.ends_at) > now; });
-          });
+        return trialOn(client).then(function (t) {
+          if (t === true) return true;                 // global free trial for everyone
+          return client.from('passes').select('starts_at, ends_at').gt('ends_at', new Date().toISOString()).limit(20)
+            .then(function (res) {
+              if (res.error || !Array.isArray(res.data)) return null;
+              var now = Date.now();
+              return res.data.some(function (p) { return stamp(p.starts_at) <= now && stamp(p.ends_at) > now; });
+            });
+        });
       }).then(function (v) { return v; }, function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }

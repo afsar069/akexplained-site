@@ -46,7 +46,20 @@
 
   function stamp(v) { return Date.parse(String(v).replace(/(\.\d{3})\d+/, '$1')); }
 
-  /* true = can open paid tests now (admin, or a running pass); false = cannot; null = unknown. */
+  /* The global free-trial switch (owner, 2026-11-29): while site_access.free_trial_until is in the
+     future, every logged-in student can open every paid test, so the card shows Start, not Get access.
+     A failed read returns false and leaves the normal pass check to decide. */
+  function trialOn(client) {
+    try {
+      return client.from('site_access').select('free_trial_until').limit(1).maybeSingle()
+        .then(function (r) {
+          if (!r || r.error || !r.data || !r.data.free_trial_until) return false;
+          return stamp(r.data.free_trial_until) > Date.now();
+        }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+
+  /* true = can open paid tests now (admin, a running pass, or the global trial); false = cannot; null = unknown. */
   function readState() {
     return whenAuth().then(function (a) {
       if (!a || !a.configured || !a.client) return { loggedIn: false, access: null };
@@ -55,13 +68,16 @@
         return a.client.from('paper_admins').select('user_id').maybeSingle().then(function (r) {
           if (r && r.error) return { loggedIn: true, access: null };
           if (r && r.data) return { loggedIn: true, access: true };
-          return a.client.from('passes').select('starts_at, ends_at')
-            .gt('ends_at', new Date().toISOString()).limit(20).then(function (p) {
-              if (p.error || !Array.isArray(p.data)) return { loggedIn: true, access: null };
-              var now = Date.now();
-              var ok = p.data.some(function (x) { return stamp(x.starts_at) <= now && stamp(x.ends_at) > now; });
-              return { loggedIn: true, access: ok };
-            });
+          return trialOn(a.client).then(function (t) {
+            if (t === true) return { loggedIn: true, access: true };
+            return a.client.from('passes').select('starts_at, ends_at')
+              .gt('ends_at', new Date().toISOString()).limit(20).then(function (p) {
+                if (p.error || !Array.isArray(p.data)) return { loggedIn: true, access: null };
+                var now = Date.now();
+                var ok = p.data.some(function (x) { return stamp(x.starts_at) <= now && stamp(x.ends_at) > now; });
+                return { loggedIn: true, access: ok };
+              });
+          });
         });
       });
     }).then(null, function () { return { loggedIn: false, access: null }; });
