@@ -1082,6 +1082,10 @@
         '<div class="dashwelcome-actions"><a class="btn" href="' + esc(href) + '">' + esc(action) + '<span aria-hidden="true">&rarr;</span></a>' +
           '<a class="dashwelcome-secondary" href="/quizzes/mcq/">Explore MCQs <span aria-hidden="true">&rarr;</span></a></div>' +
        '</div>' +
+       '<div class="dashwelcome-trophy" aria-hidden="true">' +
+        '<img src="/assets/animations/dashboard-trophy.webp" alt="" width="200" height="200">' +
+        '<span class="dashwelcome-trophy-player"></span>' +
+       '</div>' +
        '<div class="dashwelcome-profile-wrap">' +
         '<a class="dashwelcome-profile" href="/account/">' +
           '<span class="dashwelcome-portrait">' +
@@ -1091,7 +1095,7 @@
           '</span>' +
           '<span class="dashwelcome-profile-label">My profile <span aria-hidden="true">&rarr;</span></span>' +
         '</a>' +
-        '<button type="button" class="dashwelcome-motion" aria-label="Pause avatar animation" title="Pause avatar animation"></button>' +
+        '<button type="button" class="dashwelcome-motion" aria-label="Pause welcome animations" title="Pause welcome animations"></button>' +
        '</div>' +
       '</div>' +
     '</section>';
@@ -1479,6 +1483,68 @@
     });
   }
 
+  // Load the self-hosted player only when the trophy is visible and motion is allowed.
+  // The still stays in place if either the player or the animation file fails.
+  function animateWelcomeTrophy(art, motion) {
+    var player = art.querySelector('.dashwelcome-trophy-player');
+    var animation, requested = false, ready = false, paused = false;
+    var visible = !('IntersectionObserver' in window);
+
+    function update() {
+      var canPlay = visible && !document.hidden && !motion.matches && !paused;
+      art.classList.toggle('is-animated', ready && !motion.matches);
+      if (ready) {
+        if (canPlay) animation.play();
+        else animation.pause();
+      } else if (canPlay && !requested) {
+        requested = true;
+        if (window.lottie) load();
+        else {
+          var script = document.createElement('script');
+          script.src = '/assets/vendor/lottie-light-5.13.0.min.js';
+          script.onload = load;
+          document.head.appendChild(script);
+        }
+      }
+    }
+
+    function load() {
+      if (!art.isConnected || !window.lottie) return;
+      if (motion.matches) { requested = false; return; }
+      try {
+        animation = window.lottie.loadAnimation({
+          container: player, renderer: 'svg', loop: true, autoplay: false,
+          path: '/assets/animations/dashboard-trophy.json',
+          rendererSettings: { focusable: false }
+        });
+        animation.addEventListener('DOMLoaded', function () {
+          ready = true;
+          update();
+        });
+        animation.addEventListener('data_failed', restoreStill);
+        animation.addEventListener('error', restoreStill);
+      } catch (error) { restoreStill(); }
+    }
+
+    function restoreStill() {
+      ready = false;
+      art.classList.remove('is-animated');
+      if (animation) animation.destroy();
+    }
+
+    if (!visible) {
+      var observer = new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        update();
+      });
+      observer.observe(art);
+    }
+    document.addEventListener('visibilitychange', update);
+    if (motion.addEventListener) motion.addEventListener('change', update);
+    update();
+    return function (isPaused) { paused = isPaused; update(); };
+  }
+
   // All values remain visible without motion support. Each bar/line animates
   // once on entering the viewport, and reduced-motion users see its final state.
   function enhanceDashboard(root) {
@@ -1487,10 +1553,13 @@
     var active = [];
     var observer = null;
     var motionButton = root.querySelector('.dashwelcome-motion');
+    var trophy = root.querySelector('.dashwelcome-trophy');
+    var pauseTrophy = trophy ? animateWelcomeTrophy(trophy, motion) : null;
     if (motionButton) {
       motionButton.addEventListener('click', function () {
         var paused = motionButton.parentNode.classList.toggle('is-orbit-paused');
-        var label = paused ? 'Resume avatar animation' : 'Pause avatar animation';
+        if (pauseTrophy) pauseTrophy(paused);
+        var label = paused ? 'Resume welcome animations' : 'Pause welcome animations';
         motionButton.setAttribute('aria-label', label);
         motionButton.title = label;
       });

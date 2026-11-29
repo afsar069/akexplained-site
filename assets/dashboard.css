@@ -17,11 +17,16 @@
 .student-dashboard .dashtop-user {background:#fffdf8;border-color:var(--dash-line);max-width:260px}
 .student-dashboard .dashtop-bell {background:#fffdf8;border-color:var(--dash-line)}
 .student-dashboard .dashhero {
+  container-type:inline-size;
   border-color:#d9dfd2;border-radius:24px;box-shadow:0 6px 24px #163d3510;
   margin-bottom:26px;background:#fcfaf2;
 }
 .dashwelcome {
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 220px;
+  --dash-avatar-size:164px;
+  --dash-trophy-size:calc(var(--dash-avatar-size) + 20px);
+  position:relative;isolation:isolate;display:grid;
+  grid-template-columns:minmax(0,30rem) minmax(var(--dash-trophy-size),1fr) 220px;
+  grid-template-areas:"copy trophy profile";
   align-items:center;gap:24px;padding:36px 46px 32px;overflow:hidden;
   background:linear-gradient(110deg,#fffdf6e6,#fffdf640),url('/assets/dash-box.webp') center/100% 100% no-repeat;
 }
@@ -29,7 +34,16 @@
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse at 95% 40%,#d5e8d26b,transparent 56%);
 }
-.dashwelcome-copy {min-width:0}
+.dashwelcome-copy {grid-area:copy;min-width:0}
+.dashwelcome-trophy {
+  grid-area:trophy;justify-self:center;position:relative;width:100%;max-width:var(--dash-trophy-size);
+  margin-block-end:36px;
+  aspect-ratio:1;pointer-events:none;
+}
+.dashwelcome-trophy img,.dashwelcome-trophy-player {position:absolute;inset:0;width:100%;height:100%;display:block}
+.dashwelcome-trophy-player {visibility:hidden}
+.dashwelcome-trophy.is-animated .dashwelcome-trophy-player {visibility:visible}
+.dashwelcome-trophy.is-animated img {visibility:hidden}
 .dashwelcome .dashhero-hi {font-family:var(--sans);font-size:1.2rem;font-weight:500;line-height:1.45;color:var(--dash-ink)}
 .dashwelcome .dashhero-namaste {margin-inline-start:.16em}
 /* Naam seedha (italic nahi), Times New Roman me, rang theme ka orange
@@ -55,11 +69,11 @@
 .dashwelcome-actions .btn {display:inline-flex;align-items:center;justify-content:space-between;gap:18px;border-radius:10px;padding:12px 17px;min-height:46px;font-size:.85rem}
 .dashwelcome-actions .btn span {font-size:1.15rem}
 .dashwelcome-secondary {display:inline-flex;align-items:center;gap:10px;color:var(--teal-dark);font-size:.85rem;font-weight:600;min-height:44px}
-.dashwelcome-profile-wrap {position:relative;min-width:0;padding:18px 0 0}
+.dashwelcome-profile-wrap {grid-area:profile;position:relative;min-width:0;padding:18px 0 0}
 .dashwelcome-profile {display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dash-ink);border-radius:16px}
 .dashwelcome-portrait {position:relative;display:block}
 .dashwelcome-avatar {position:relative;display:block;padding:8px;background:#fffdf3;border-radius:50%;box-shadow:0 9px 30px #1b59451c,0 0 0 1px #d7c9a8}
-.dashwelcome-avatar img {display:block;width:164px;height:164px;border-radius:50%;object-fit:contain;background:#f0e9d5}
+.dashwelcome-avatar img {display:block;width:var(--dash-avatar-size);height:var(--dash-avatar-size);border-radius:50%;object-fit:contain;background:#f0e9d5}
 .dashwelcome-orbit {position:absolute;inset:-14px;border:1px dashed #b5b993;border-radius:50%;transform:rotate(-38deg);pointer-events:none}
 .dashwelcome-orbit::before {
   content:"";position:absolute;top:0;left:50%;width:21px;height:21px;transform:translate(-50%,-50%);
@@ -261,11 +275,20 @@
 @keyframes dash-caret-blink {0%,100%{opacity:1}50%{opacity:0}}
 
 @media (max-width:1200px) {
-  .dashwelcome {padding:30px;grid-template-columns:minmax(0,1fr) 190px;gap:20px}
-  .dashwelcome-avatar img {width:140px;height:140px}
+  .dashwelcome {
+    --dash-avatar-size:140px;
+    padding:30px;grid-template-columns:minmax(0,30rem) minmax(var(--dash-trophy-size),1fr) 190px;gap:20px;
+  }
   .student-dashboard .dashstreak {grid-template-columns:1fr}
   .student-dashboard .dashstreak>.dashnote {grid-column:auto}
   .student-dashboard .dashweek {margin-top:2px}
+}
+@container (max-width:760px) {
+  .dashwelcome {
+    --dash-avatar-size:116px;
+    grid-template-columns:minmax(0,30rem) minmax(var(--dash-trophy-size),1fr) 148px;
+    gap:16px;padding-inline:26px;
+  }
 }
 @media (max-width:919px) {
   .student-dashboard .dashpair {gap:20px}
@@ -276,16 +299,19 @@
   .student-dashboard .dashtop {margin-bottom:15px}
   .student-dashboard .dashtop-title {font-size:1.16rem}
   .student-dashboard .dashhero {border-radius:18px;margin-bottom:20px}
-  .dashwelcome {padding:25px 20px 24px;grid-template-columns:minmax(0,1fr);gap:18px;text-align:center}
-  .dashwelcome-copy {grid-row:2}
-  .dashwelcome-profile-wrap {grid-row:1;justify-self:center;width:156px;padding:10px 0 0}
+  .dashwelcome {
+    --dash-avatar-size:86px;
+    padding:25px 20px 24px;grid-template-columns:minmax(132px,156px) minmax(88px,114px);
+    grid-template-areas:"profile trophy" "copy copy";
+    justify-content:center;gap:18px 10px;text-align:center;
+  }
+  .dashwelcome-profile-wrap {padding:10px 0 0}
   .dashwelcome-avatar {padding:5px}
-  .dashwelcome-avatar img {width:86px;height:86px}
   .dashwelcome-orbit {inset:-10px}
   .dashwelcome-orbit::before {width:15px;height:15px}
   .dashwelcome-orbit::after {width:5px;height:5px}
   .dashwelcome-profile-label {margin-top:18px;white-space:nowrap;font-size:.64rem;padding:4px 8px}
-  .dashwelcome-motion {bottom:-3px;right:0}
+  .dashwelcome-motion {bottom:-3px;right:-8px}
   .dashwelcome .dashhero-hi {font-size:1.04rem}
   .dashwelcome .dashhero-name {font-size:clamp(2rem,8.6vw,3rem);line-height:1.13;padding-bottom:12px;letter-spacing:-.025em}
   .dashwelcome .dashhero-name::after {left:calc(50% - 25px);width:50px}
