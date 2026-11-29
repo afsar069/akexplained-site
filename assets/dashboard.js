@@ -1366,6 +1366,74 @@
     });
   }
 
+  // Types out "Welcome back," and then the name, letter by letter, with a
+  // blinking caret. Reduced-motion users (and anything without timers) keep the
+  // full text exactly as rendered, so nothing is ever hidden from them.
+  function typeGreeting(root, motion) {
+    var wrap = root.querySelector('.dashwelcome');
+    if (!wrap || motion.matches) return;
+    var hi = wrap.querySelector('.dashhero-hi');
+    var nameEl = wrap.querySelector('.dashhero-name');
+    if (!hi || !nameEl) return;
+
+    var namaste = hi.querySelector('.dashhero-namaste');
+    // The greeting text without the 🙏 and without a trailing space.
+    var greet = (namaste ? hi.textContent.replace(namaste.textContent, '') : hi.textContent).replace(/\s+$/, '');
+    var nameText = nameEl.textContent;
+    if (!greet && !nameText) return;
+
+    wrap.classList.add('is-typing');
+
+    // Rebuild the greeting: a text holder, the (hidden for now) 🙏, the caret.
+    hi.textContent = '';
+    var hiText = document.createElement('span');
+    hiText.className = 'dashtype-t';
+    hi.appendChild(hiText);
+    if (namaste) { namaste.style.opacity = '0'; hi.appendChild(namaste); }
+    var caret = document.createElement('span');
+    caret.className = 'dashtype-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    hi.appendChild(caret);
+
+    // Rebuild the name: just a text holder; the caret moves here next.
+    nameEl.textContent = '';
+    var nameText2 = document.createElement('span');
+    nameText2.className = 'dashtype-t';
+    nameEl.appendChild(nameText2);
+
+    var timers = [];
+    function type(target, text, i, speed, done) {
+      target.textContent = text.slice(0, i);
+      if (i >= text.length) { done(); return; }
+      timers.push(setTimeout(function () { type(target, text, i + 1, speed, done); }, speed));
+    }
+    function showAll() {
+      timers.forEach(clearTimeout);
+      hiText.textContent = greet;
+      if (namaste) namaste.style.opacity = '';
+      nameText2.textContent = nameText;
+      if (caret.parentNode) caret.parentNode.removeChild(caret);
+      wrap.classList.add('is-typed');
+    }
+    // If the reader turns on reduced motion mid-animation, finish at once.
+    if (motion.addEventListener) {
+      motion.addEventListener('change', function (e) { if (e.matches) showAll(); });
+    }
+
+    type(hiText, greet, 0, 55, function () {
+      if (namaste) namaste.style.opacity = '';
+      nameEl.appendChild(caret);          // caret hops to the name
+      timers.push(setTimeout(function () {
+        type(nameText2, nameText, 0, 95, function () {
+          wrap.classList.add('is-typed'); // underline sweeps in
+          timers.push(setTimeout(function () {
+            if (caret.parentNode) caret.parentNode.removeChild(caret);
+          }, 1500));
+        });
+      }, 280));
+    });
+  }
+
   // All values remain visible without motion support. Each bar/line animates
   // once on entering the viewport, and reduced-motion users see its final state.
   function enhanceDashboard(root) {
@@ -1382,6 +1450,8 @@
         motionButton.title = label;
       });
     }
+
+    typeGreeting(root, motion);
     function animate(el, frames, options) {
       if (!el.animate || motion.matches) return;
       var animation = el.animate(frames, options);

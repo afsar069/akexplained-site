@@ -32,10 +32,13 @@
 .dashwelcome-copy {min-width:0}
 .dashwelcome .dashhero-hi {font-family:var(--sans);font-size:1.2rem;font-weight:500;line-height:1.45;color:var(--dash-ink)}
 .dashwelcome .dashhero-namaste {margin-inline-start:.16em}
+/* Naam seedha (italic nahi), site ka normal serif (Literata / Times New Roman
+   fallback), rang theme ka orange --accent — maalik ki pasand (2026-11-29). */
 .dashwelcome .dashhero-name {
   display:inline-block;position:relative;max-width:100%;padding-bottom:10px;margin-top:4px;
-  font-size:clamp(2.65rem,4.5vw,4.6rem);line-height:1.14;color:var(--teal-dark);
-  text-wrap:balance;letter-spacing:-.035em;
+  font-family:var(--serif);font-style:normal;font-weight:700;
+  font-size:clamp(2.65rem,4.5vw,4.6rem);line-height:1.14;color:var(--accent);
+  text-wrap:balance;letter-spacing:-.02em;
 }
 .dashwelcome .dashhero-name::after {
   content:"";position:absolute;bottom:0;left:0;width:70px;height:3px;
@@ -239,6 +242,22 @@
 @keyframes dash-underline {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dash-avatar-arrive {from{opacity:.3;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes dash-orbit {to{transform:rotate(322deg)}}
+
+/* Typewriter entrance for the greeting and the name (owner, 2026-11-29).
+   assets/dashboard.js adds .is-typing (never for reduced-motion users, who see
+   the full text at once), types the text with a blinking caret, then adds
+   .is-typed to sweep the gold underline in. While typing we switch off the
+   one-shot arrive/warmth animations so they do not fight the typing. */
+.dashwelcome.is-typing .dashhero-hi,
+.dashwelcome.is-typing .dashhero-name {animation:none}
+.dashwelcome.is-typing .dashhero-name::after {transform:scaleX(0)}
+.dashwelcome.is-typed .dashhero-name::after {animation:dash-underline 700ms cubic-bezier(.16,1,.3,1) both}
+.dashtype-caret {
+  display:inline-block;width:3px;height:1em;margin-left:.06em;border-radius:2px;
+  background:currentColor;vertical-align:-.1em;animation:dash-caret-blink 1s step-end infinite;
+}
+.dashhero-name .dashtype-caret {height:.82em;vertical-align:-.02em}
+@keyframes dash-caret-blink {0%,100%{opacity:1}50%{opacity:0}}
 
 @media (max-width:1200px) {
   .dashwelcome {padding:30px;grid-template-columns:minmax(0,1fr) 190px;gap:20px}
