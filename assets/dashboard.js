@@ -13,7 +13,7 @@
 
    THE LAYOUT (owner's, updated 2026-11-27)
      1  Welcome header
-     2  six tiles in one line  (courses, questions, correct, average, streak, progress)
+     2  six tiles in one line  (courses, questions, marks, average, streak, progress)
      3  Your rank  |  Today's activity            (two cards, two tiles each)
      4  Your daily streak      (two tiles + the week line)
      5  Top students
@@ -278,7 +278,7 @@
     var w2Start = now.getTime() - 14 * DAY;                                                  // the 7 days before that
     var s = { total: rows.length, correct: 0, today: 0, todayCorrect: 0,
       w1: { n: 0, ok: 0 }, w2: { n: 0, ok: 0 },
-      periods: {}, topics: {}, days: {}, unique: 0 };
+      periods: {}, topics: {}, days: {}, unique: 0, marks: 0 };
     var qseen = {};
     function bump(map, key, ok) {
       var m = map[key] || (map[key] = { n: 0, ok: 0 });
@@ -292,7 +292,12 @@
       if (t >= w1Start) { s.w1.n++; if (ok) s.w1.ok++; }
       else if (t >= w2Start) { s.w2.n++; if (ok) s.w2.ok++; }
       if (!isNaN(t)) { var d = new Date(t); s.days[dayKey(d)] = true; }   // active-day set (visitor's local day)
-      if (r.question_id && !qseen[r.question_id]) { qseen[r.question_id] = 1; s.unique++; }
+      // Rows arrive newest first (order by id desc), so the first time a
+      // question_id is seen is its LATEST answer. One mark for each distinct
+      // question whose latest answer is correct — every source counts (Daily,
+      // British/American/Indian MCQ, PYQ, mock tests), and a question answered
+      // right then wrong later earns no mark. Repeat-proof, like the level model.
+      if (r.question_id && !qseen[r.question_id]) { qseen[r.question_id] = 1; s.unique++; if (ok) s.marks++; }
       bump(s.periods, r.period_id || '', ok);
       bump(s.topics, r.topic_id || '', ok);
     }
@@ -642,7 +647,7 @@
         kpi('is-ink', art('courses', icon(IC_BOOKS)), fmt((ctx.exams || []).length), 'Enrolled courses',
           main ? 'Main: ' + main.name : 'Pick a path on My Account') +
         quizTile +
-        kpi('is-ok', art('correct', icon(IC_CHECK)), fmt(s.correct), 'Correct answers', 'Out of ' + answers(s.total)) +
+        kpi('is-ok', art('correct', icon(IC_CHECK)), fmt(s.marks), 'Marks', 'One mark for each question you got right') +
         kpi('is-gold', art('average', icon(IC_TARGET)), acc + '%', 'Average score', accSub) +
         kpi('is-gold', art('streak', icon(IC_FLAME)), fmt(k.run), 'Day streak',
           k.run ? 'Days in a row' : 'Answer one question today') +
@@ -665,7 +670,7 @@
           kpi('is-gold', art('rank', icon(IC_TROPHY)), ordinal(you.rank), 'Your rank',
             'of ' + fmt(b.total_ranked || you.rank) + ' ranked students') +
           (you.score != null
-            ? kpi('is-ok', art('rankacc', icon(IC_TARGET)), fmt(you.score), 'Your points',
+            ? kpi('is-ok', art('rankacc', icon(IC_TARGET)), fmt(you.score), 'Your marks',
                 (you.accuracy != null ? you.accuracy + '% correct, ' : '') + 'each question once')
             // The database function has not been updated yet (no points sent): keep the accuracy tile.
             : kpi('is-ok', art('rankacc', icon(IC_TARGET)), (you.accuracy != null ? you.accuracy + '%' : '—'),
@@ -842,7 +847,7 @@
   });
 
   // Row 8 — the all-ages ranking, one line right across the page (owner's
-  // layout). Rank, name, points and accuracy only; the function is the privacy wall
+  // layout). Rank, name, marks and accuracy only; the function is the privacy wall
   // (see its migration).
   addSection({
     id: 'board', order: 35, title: 'Top students', needs: 'attempts',
@@ -867,11 +872,11 @@
           '<span class="dashlbcard-ava"><img src="' + esc(ava) + '" alt="" width="64" height="64" loading="lazy">' +
           '<b class="dashlbcard-rank" aria-label="Rank ' + esc(String(s.rank)) + '">' + esc(String(s.rank)) + '</b></span>' +
           '<span class="dashlbcard-name">' + esc(s.is_you ? 'You' : s.name) + '</span>' +
-          (s.score != null ? '<span class="dashlbcard-pts">' + esc(fmt(s.score)) + (s.score === 1 ? ' point' : ' points') + '</span>' : '') +
+          (s.score != null ? '<span class="dashlbcard-pts">' + esc(fmt(s.score)) + (s.score === 1 ? ' mark' : ' marks') + '</span>' : '') +
           '<em class="dashlbcard-acc">' + (s.accuracy == null ? 'No answers yet' : esc(String(s.accuracy)) + '% correct') + '</em></li>';
       }).join('') + '</ol>';
       // One short line under the cards, side by side with your own place when you are outside the top ten.
-      var rule = esc(byPoints ? 'Points = right answers × accuracy' : 'Ranked by accuracy') +
+      var rule = esc(byPoints ? 'Most marks first' : 'Ranked by accuracy') +
         '<span class="dashlb-more"> · each question counted once' +
         (min > 1 ? ' · you join after ' + esc(fmt(min)) + ' questions' : '') + '</span>';
       var foot = '<div class="dashlb-foot"><span>' + rule + '</span>' +
