@@ -84,36 +84,27 @@
       main.insertBefore(strip, main.firstChild);
     }
 
-    // 2) the one-time welcome card (per trial end date), inside the content column, under the top bar
-    var key = 'ak:trialWelcome:' + end;
-    var seen = false;
-    try { seen = !!localStorage.getItem(key); } catch (e) {}
-    if (seen) return;
-
+    // 2) a slim, permanent info bar (no close button), under the top bar. This is the dashboard's
+    //    spot for a short message; while a trial runs it carries the trial note, with a small
+    //    "Practise MCQs" link in the corner.
+    if (main.querySelector('.trial-welcome')) return;
     var card = document.createElement('div');
     card.className = 'trial-welcome';
     card.setAttribute('role', 'status');
     card.innerHTML =
       '<div class="trial-welcome-in">' +
-        '<button type="button" class="trial-welcome-x" aria-label="Close this message">&times;</button>' +
-        '<h2>' + (name ? ('Welcome, ' + esc(name) + '! ') : 'Welcome! ') + '🎉</h2>' +
-        '<p>You have a <strong>free trial</strong> for the next ' + n + ' ' + (n === 1 ? 'day' : 'days') +
-        '. Every paid test — mock tests, MCQ practice sets and previous-year papers — is open to you, ' +
-        'with no payment. Pick any locked test and press Start.</p>' +
-        '<p class="trial-welcome-btns">' +
-          '<a class="btn" href="/quizzes/mock-tests/">Start a mock test</a> ' +
-          '<a class="btn alt" href="/quizzes/mcq/">Practise MCQs</a>' +
+        '<p class="trial-welcome-msg">' +
+          '<strong>' + (name ? ('Welcome, ' + esc(name) + '! ') : 'Welcome! ') + '🎉</strong> ' +
+          'You have a free trial for the next ' + n + ' ' + (n === 1 ? 'day' : 'days') +
+          '. Every paid test — mock tests, MCQ practice sets and previous-year papers — is open to you, ' +
+          'with no payment. Pick any locked test and press Start.' +
         '</p>' +
+        '<a class="trial-welcome-link" href="/quizzes/mcq/">Practise MCQs →</a>' +
       '</div>';
 
     var authwrap = main.querySelector('.authwrap') || main;
     var top = authwrap.querySelector('.dashtop');
     if (top && top.parentNode) top.parentNode.insertBefore(card, top.nextSibling);
     else authwrap.insertBefore(card, authwrap.firstChild);
-
-    card.querySelector('.trial-welcome-x').addEventListener('click', function () {
-      try { localStorage.setItem(key, '1'); } catch (e) {}
-      if (card.parentNode) card.parentNode.removeChild(card);
-    });
   }
 })();
