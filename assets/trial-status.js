@@ -65,34 +65,24 @@
   });
 
   function render(end, name) {
+    // The top "days left" strip is now the site-wide bar (announce-bar.js). Here we only
+    // draw the dashboard welcome card, which the student can close with the X.
     var main = document.getElementById('main');
     if (!main) return;
+    if (main.querySelector('.trial-welcome')) return;
     var n = daysLeft(end);
 
-    // 1) the slim strip at the very top
-    if (!main.querySelector('.trial-strip')) {
-      var strip = document.createElement('div');
-      strip.className = 'trial-strip';
-      strip.setAttribute('role', 'status');
-      strip.innerHTML =
-        '<div class="trial-strip-in">' +
-          '<span class="trial-strip-badge">Free trial</span>' +
-          '<span class="trial-strip-days"><b>' + n + '</b> ' + (n === 1 ? 'day' : 'days') + ' left</span>' +
-          '<span class="trial-strip-msg">Every paid test is open to you.</span>' +
-          '<a class="trial-strip-link" href="/quizzes/mock-tests/">Browse tests</a>' +
-        '</div>';
-      main.insertBefore(strip, main.firstChild);
-    }
+    var key = 'ak:trialWelcome:' + end;          // closing it hides it until a new trial (new end date)
+    var seen = false;
+    try { seen = !!localStorage.getItem(key); } catch (e) {}
+    if (seen) return;
 
-    // 2) a slim, permanent info bar (no close button), under the top bar. This is the dashboard's
-    //    spot for a short message; while a trial runs it carries the trial note, with a small
-    //    "Practise MCQs" link in the corner.
-    if (main.querySelector('.trial-welcome')) return;
     var card = document.createElement('div');
     card.className = 'trial-welcome';
     card.setAttribute('role', 'status');
     card.innerHTML =
       '<div class="trial-welcome-in">' +
+        '<button type="button" class="trial-welcome-x" aria-label="Close this message">&times;</button>' +
         '<p class="trial-welcome-msg">' +
           '<strong>' + (name ? ('Welcome, ' + esc(name) + '! ') : 'Welcome! ') + '🎉</strong> ' +
           'You have a free trial for the next ' + n + ' ' + (n === 1 ? 'day' : 'days') +
@@ -106,5 +96,10 @@
     var top = authwrap.querySelector('.dashtop');
     if (top && top.parentNode) top.parentNode.insertBefore(card, top.nextSibling);
     else authwrap.insertBefore(card, authwrap.firstChild);
+
+    card.querySelector('.trial-welcome-x').addEventListener('click', function () {
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+      if (card.parentNode) card.parentNode.removeChild(card);
+    });
   }
 })();

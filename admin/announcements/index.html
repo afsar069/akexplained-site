@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcement bar | AK Explained</title>
+<meta name="description" content="Owner-only admin page.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-admin="announce">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header"></header>
+
+<main id="main">
+
+<section class="pagehead">
+  <span class="mark" aria-hidden="true">A</span>
+  <div class="wrap">
+    <p class="eyebrow">Owner only</p>
+    <h1>Announcement bar</h1>
+    <p class="lede">The green bar at the top of every page. Put an offer or notice there, and turn it on or off.</p>
+  </div>
+</section>
+
+<div class="wrap authwrap">
+  <div id="adminNotice" class="authnotice" role="status">Checking your account&hellip;</div>
+  <nav id="adminNav" class="adminnav" aria-label="Admin tools" hidden></nav>
+
+  <div id="adminBody" hidden>
+    <div class="authcard">
+      <h2 id="admAnnFormTitle">Write an announcement</h2>
+      <p class="small">A short line, in simple English. While it is on, everyone sees it at the top of every page &mdash; except a student who is on a free trial, who sees their days-left countdown there instead.</p>
+      <div class="formerror" id="admAnnError" role="alert" hidden></div>
+      <div class="authnotice" id="admAnnOk" role="status" hidden></div>
+      <form id="admAnnForm" novalidate>
+        <input type="hidden" id="admAnnId" value="">
+        <label class="field">
+          <span>Message</span>
+          <input id="admAnnMsg" type="text" maxlength="300" autocomplete="off">
+          <span class="hint">For example: New mock tests are live. Or: Diwali offer &mdash; the pass is 50% off this week.</span>
+        </label>
+        <label class="field">
+          <span>Link <small>(you can leave this empty)</small></span>
+          <input id="admAnnLinkUrl" type="text" maxlength="300" autocomplete="off" placeholder="/pass/">
+          <span class="hint">A page on this site, starting with one "/". When someone taps the bar it opens this page.</span>
+        </label>
+        <label class="field">
+          <span>Link words <small>(needed only if you gave a link)</small></span>
+          <input id="admAnnLinkLabel" type="text" maxlength="40" autocomplete="off" placeholder="See the offer">
+        </label>
+        <label class="field admcheck">
+          <input id="admAnnActive" type="checkbox">
+          <span>Show it on the site now</span>
+        </label>
+        <button class="btn" type="submit" id="admAnnSave">Save</button>
+        <button class="btn alt" type="button" id="admAnnCancel" hidden>Cancel edit</button>
+      </form>
+    </div>
+
+    <div class="authcard">
+      <h2>Your announcements</h2>
+      <p class="small">Only one shows at a time &mdash; the newest one that is on. Turn the others off, or delete the ones you do not need.</p>
+      <div id="admAnnList"><p class="small">Loading&hellip;</p></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="/assets/admin.js" defer></script>
+</body>
+</html>

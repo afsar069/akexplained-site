@@ -67,6 +67,7 @@
     { page: 'daily', label: 'Correct a Daily quiz', href: '/admin/upload-daily/' },
     { page: 'papers', label: 'All papers', href: '/admin/papers/' },
     { page: 'notify', label: 'Send a notice', href: '/admin/notify/' },
+    { page: 'announce', label: 'Announcement bar', href: '/admin/announcements/' },
     { page: 'students', label: 'Students', href: '/admin/students/' },
     { page: 'reviews', label: 'Reviews', href: '/admin/reviews/' },
     { page: 'payments', label: 'Payments', href: '/admin/payments/' }
@@ -794,9 +795,107 @@
     });
   }
 
+  /* The site-wide announcement bar (owner, 2026-11-29): public.announcements rows. The bar
+     (announce-bar.js) shows the newest active one. Admin-only by RLS. */
+  function announcementsSection(ctx) {
+    var form = el('admAnnForm'), err = el('admAnnError'), ok = el('admAnnOk'),
+        fId = el('admAnnId'), fMsg = el('admAnnMsg'), fUrl = el('admAnnLinkUrl'),
+        fLabel = el('admAnnLinkLabel'), fActive = el('admAnnActive'),
+        saveBtn = el('admAnnSave'), cancelBtn = el('admAnnCancel'),
+        formTitle = el('admAnnFormTitle'), listBox = el('admAnnList');
+    var current = {};
+    function msg(box, text) { box.textContent = text; if (text) show(box); else hide(box); }
+    function resetForm() {
+      fId.value = ''; fMsg.value = ''; fUrl.value = ''; fLabel.value = ''; fActive.checked = false;
+      formTitle.textContent = 'Write an announcement'; saveBtn.textContent = 'Save'; hide(cancelBtn);
+    }
+
+    function load() {
+      ctx.client.from('announcements').select('*').order('updated_at', { ascending: false }).limit(100)
+        .then(function (res) {
+          if (res.error) { listBox.innerHTML = '<p class="admerr">Could not load: ' + esc(res.error.message) + '</p>'; return; }
+          var rows = res.data || [];
+          current = {};
+          rows.forEach(function (r) { current[r.id] = r; });
+          if (!rows.length) { listBox.innerHTML = '<p class="small">No announcements yet.</p>'; return; }
+          var liveId = null;
+          rows.forEach(function (r) { if (r.active && !liveId) liveId = r.id; });   // rows are newest-first
+          listBox.innerHTML = '<table class="admtable"><thead><tr><th>Message</th><th>Link</th><th>Status</th><th>Change</th></tr></thead><tbody>' +
+            rows.map(function (r) {
+              var tag = !r.active ? '<span class="admtag is-draft">Off</span>'
+                : (r.id === liveId ? '<span class="admtag is-live">Showing now</span>' : '<span class="admtag is-live">On</span>');
+              return '<tr><td>' + esc(r.message) + '</td>' +
+                '<td>' + (r.link_url ? esc(r.link_label || '') + '<span class="admsub">' + esc(r.link_url) + '</span>' : '—') + '</td>' +
+                '<td>' + tag + '</td>' +
+                '<td><button class="btn alt admbtn" data-toggle="' + esc(r.id) + '" data-to="' + (r.active ? 'off' : 'on') + '">' + (r.active ? 'Turn off' : 'Show it') + '</button> ' +
+                '<button class="btn alt admbtn" data-edit="' + esc(r.id) + '">Edit</button> ' +
+                '<button class="btn danger admbtn" data-del="' + esc(r.id) + '">Delete</button></td></tr>';
+            }).join('') + '</tbody></table>';
+        }).catch(function (e) { listBox.innerHTML = '<p class="admerr">Could not load: ' + esc(e.message) + '</p>'; });
+    }
+    load();
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(err, ''); msg(ok, '');
+      var m = fMsg.value.trim(), url = fUrl.value.trim(), label = fLabel.value.trim();
+      if (!m) { msg(err, 'Write the message.'); return; }
+      if (m.length > 300) { msg(err, 'The message is too long (up to 300 letters).'); return; }
+      if (url && !/^\/(?![\/\\])/.test(url)) { msg(err, 'The link must be a page on this site, starting with one "/".'); return; }
+      if (url && !label) { msg(err, 'Give the link some words, or remove the link.'); return; }
+      if (!url && label) { msg(err, 'You wrote link words but no link. Add the link, or clear the words.'); return; }
+      var payload = { message: m, link_url: url || null, link_label: url ? label : null, active: fActive.checked, updated_at: new Date().toISOString() };
+      var id = fId.value;
+      saveBtn.disabled = true;
+      var q = id ? ctx.client.from('announcements').update(payload).eq('id', id).select('id')
+                 : ctx.client.from('announcements').insert(payload).select('id');
+      q.then(function (res) {
+        saveBtn.disabled = false;
+        if (res.error || !res.data || !res.data.length) { msg(err, 'Could not save: ' + ((res.error && res.error.message) || 'no change was saved')); return; }
+        msg(ok, id ? 'Saved your changes.' : (fActive.checked ? 'Posted. It is showing on the site now.' : 'Saved. It is off for now — turn it on when you want it to show.'));
+        resetForm(); load();
+      }).catch(function (e) { saveBtn.disabled = false; msg(err, 'Could not save: ' + e.message); });
+    });
+
+    cancelBtn.addEventListener('click', function () { resetForm(); msg(err, ''); msg(ok, ''); });
+
+    listBox.addEventListener('click', function (ev) {
+      var tg = ev.target.closest ? ev.target.closest('[data-toggle]') : null;
+      var ed = ev.target.closest ? ev.target.closest('[data-edit]') : null;
+      var dl = ev.target.closest ? ev.target.closest('[data-del]') : null;
+      if (tg) {
+        tg.disabled = true;
+        ctx.client.from('announcements').update({ active: tg.getAttribute('data-to') === 'on', updated_at: new Date().toISOString() })
+          .eq('id', tg.getAttribute('data-toggle')).select('id').then(function (res) {
+            if (res.error) { tg.disabled = false; alert('Could not change it: ' + res.error.message); return; }
+            load();
+          });
+        return;
+      }
+      if (ed) {
+        var row = current[ed.getAttribute('data-edit')];
+        if (!row) return;
+        fId.value = row.id; fMsg.value = row.message; fUrl.value = row.link_url || '';
+        fLabel.value = row.link_label || ''; fActive.checked = !!row.active;
+        formTitle.textContent = 'Edit the announcement'; saveBtn.textContent = 'Save changes'; show(cancelBtn);
+        msg(err, ''); msg(ok, ''); try { fMsg.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        return;
+      }
+      if (dl) {
+        if (!window.confirm('Delete this announcement? This cannot be undone.')) return;
+        dl.disabled = true;
+        ctx.client.from('announcements').delete().eq('id', dl.getAttribute('data-del')).select('id').then(function (res) {
+          if (res.error) { dl.disabled = false; alert('Could not delete it: ' + res.error.message); return; }
+          load();
+        });
+        return;
+      }
+    });
+  }
+
   var SECTIONS = {
     papers: papersSection,
     notify: notifySection,
+    announce: announcementsSection,
     students: studentsSection,
     reviews: reviewsSection,
     payments: paymentsSection

@@ -133,6 +133,12 @@ module.exports = function (eleventyConfig) {
       out = out.replace("</body>", '<script src="/assets/account-menu.js" defer></script>\n</body>');
     }
 
+    // The site-wide top bar (owner, 2026-11-29): a trial student's days-left countdown, or the
+    // admin's live announcement. Its own block so every page gets it; it waits for window.akAuth.
+    if (!out.includes("/assets/announce-bar.js") && out.includes("</body>")) {
+      out = out.replace("</body>", '<script src="/assets/announce-bar.js" defer></script>\n</body>');
+    }
+
     return out;
   });
 
