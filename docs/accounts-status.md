@@ -4,7 +4,15 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-11-27 (the Daily quiz engine and the free MCQ engine below; the article engine entries are from 2026-11-26); the Indian English entries are from 2026-11-24, and the rest were last read from the live database on 2026-11-19._
+_Last updated: 2026-11-29 (the Marks tile and the dropped index below; the Daily quiz engine and the free MCQ engine are from 2026-11-27; the article engine entries are from 2026-11-26); the Indian English entries are from 2026-11-24, and the rest were last read from the live database on 2026-11-19._
+
+## Marks tile + a dropped index — 2026-11-29 (on branch, not merged)
+
+- The owner asked to track every quiz and MCQ in a student's growth, including new ones, and wanted **one mark per correct question**. The raw tracking already covered everything (`track.js` writes an `attempts` row for a logged-in student on every Daily and CBT answer, whatever the age/exam), so this was a dashboard display change only — **no schema change, no new data, the database does not grow** (the owner chose to hold the summary-table and archive ideas for later).
+- **The "Correct answers" tile became "Marks"** = distinct questions whose latest answer is correct, across all sources (Daily, British/American/Indian MCQ, PYQ, mock tests). `computeStats` gains `s.marks`; the tile shows `fmt(s.marks)`. Repeat-proof and new content counts automatically. CLAUDE.md rule 10 updated. The Top students board was **not** touched (still `points = right x accuracy`).
+- **Caveat the owner knows:** the "Your level in English literature" bar still counts only the 20 British ages. American/Indian/PYQ/mock move Marks but not the level bar — that was the owner's earlier deferral. A separate decision if they want the level to include them.
+- **Live DB housekeeping:** dropped the unused `attempts_user_topic_idx` index (0 scans since stats began; dashboard groups by topic client-side, leaderboard does a full pass). Freed ~304 kB (attempts 1504 kB → 1200 kB). Reversible; the restore line is in the migration `20261129120000_drop_unused_attempts_topic_index.sql` (applied to the live project and read back).
+- Verified: unit test of the marks rule (distinct, latest-wins, cross-source) passed; `node --check` clean; Eleventy built 930 files clean. Not browser-tested live (a one-tile relabel); the owner can eyeball `/dashboard/` after merge.
 
 ## Student dashboard design — 2026-11-27
 

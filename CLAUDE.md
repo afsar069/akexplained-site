@@ -314,7 +314,14 @@ and never ask the owner for it.**
   nothing profile-like moves there. It shows only what `attempts` supports (totals, recent activity, by period
   and topic, the paths picked). **Never add mastery, levels, decay, a "next step" or readiness meters until the
   computation exists** (owner's rule). New sections are added with `addSection()` in that file. Counts say
-  "including repeats" (a repeat answer counts again). Known limit and its fix: `docs/accounts-status.md`.
+  "including repeats" (a repeat answer counts again). **The third tile is "Marks"** (owner, 2026-11-29): one
+  mark for each **distinct** question whose **latest** answer is correct (`s.marks` in `computeStats`), across
+  **every** source — Daily, British/American/Indian MCQ, PYQ, mock tests — so a new quiz or MCQ counts the moment
+  it is answered, with no code change, and a question answered right then wrong later earns no mark (repeat-proof,
+  like the level model). It replaced the old "Correct answers" tile (which counted repeats); lifetime correct is
+  no longer a tile, but today's correct and the average-score tile still use `s.correct`. Marks is **not** on the
+  Top students board (the board stays `points = right x accuracy`, owner's rule, so a high-volume low-accuracy
+  student cannot top it). Known limit and its fix: `docs/accounts-status.md`.
   The row order is the owner's (updated 2026-11-27; see the list at the top of `dashboard.js`). Top students
   follows Your daily streak. A card with `col:'half'` shares its line with the next `col:'half'` card.
   The ages, topics, strengths and areas to improve cards show up to **five rows each**. Their links open the full list at

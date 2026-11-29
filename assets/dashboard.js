@@ -13,7 +13,7 @@
 
    THE LAYOUT (owner's, updated 2026-11-27)
      1  Welcome header
-     2  six tiles in one line  (courses, questions, correct, average, streak, progress)
+     2  six tiles in one line  (courses, questions, marks, average, streak, progress)
      3  Your rank  |  Today's activity            (two cards, two tiles each)
      4  Your daily streak      (two tiles + the week line)
      5  Top students
@@ -278,7 +278,7 @@
     var w2Start = now.getTime() - 14 * DAY;                                                  // the 7 days before that
     var s = { total: rows.length, correct: 0, today: 0, todayCorrect: 0,
       w1: { n: 0, ok: 0 }, w2: { n: 0, ok: 0 },
-      periods: {}, topics: {}, days: {}, unique: 0 };
+      periods: {}, topics: {}, days: {}, unique: 0, marks: 0 };
     var qseen = {};
     function bump(map, key, ok) {
       var m = map[key] || (map[key] = { n: 0, ok: 0 });
@@ -292,7 +292,12 @@
       if (t >= w1Start) { s.w1.n++; if (ok) s.w1.ok++; }
       else if (t >= w2Start) { s.w2.n++; if (ok) s.w2.ok++; }
       if (!isNaN(t)) { var d = new Date(t); s.days[dayKey(d)] = true; }   // active-day set (visitor's local day)
-      if (r.question_id && !qseen[r.question_id]) { qseen[r.question_id] = 1; s.unique++; }
+      // Rows arrive newest first (order by id desc), so the first time a
+      // question_id is seen is its LATEST answer. One mark for each distinct
+      // question whose latest answer is correct — every source counts (Daily,
+      // British/American/Indian MCQ, PYQ, mock tests), and a question answered
+      // right then wrong later earns no mark. Repeat-proof, like the level model.
+      if (r.question_id && !qseen[r.question_id]) { qseen[r.question_id] = 1; s.unique++; if (ok) s.marks++; }
       bump(s.periods, r.period_id || '', ok);
       bump(s.topics, r.topic_id || '', ok);
     }
@@ -642,7 +647,7 @@
         kpi('is-ink', art('courses', icon(IC_BOOKS)), fmt((ctx.exams || []).length), 'Enrolled courses',
           main ? 'Main: ' + main.name : 'Pick a path on My Account') +
         quizTile +
-        kpi('is-ok', art('correct', icon(IC_CHECK)), fmt(s.correct), 'Correct answers', 'Out of ' + answers(s.total)) +
+        kpi('is-ok', art('correct', icon(IC_CHECK)), fmt(s.marks), 'Marks', 'One mark for each question you got right') +
         kpi('is-gold', art('average', icon(IC_TARGET)), acc + '%', 'Average score', accSub) +
         kpi('is-gold', art('streak', icon(IC_FLAME)), fmt(k.run), 'Day streak',
           k.run ? 'Days in a row' : 'Answer one question today') +
