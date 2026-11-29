@@ -4258,6 +4258,22 @@ a.net-pyq-go[data-pass-getaccess]:focus-visible,
 .trial-banner-badge{flex:none;background:#fff;color:#0B5B55;font-weight:700;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px}
 .trial-banner p{margin:0;font-size:.95rem;line-height:1.4;color:#fff;max-width:none}
 .trial-banner p strong{color:#fff}
+/* Dashboard free-trial status (owner, 2026-11-29): a slim top strip with the days left, and a one-time welcome card. */
+.trial-strip{background:linear-gradient(90deg,#0F766E,#16847A);color:#fff}
+.trial-strip-in{display:flex;align-items:center;gap:.5rem .85rem;flex-wrap:wrap;max-width:1120px;margin:0 auto;padding:.5rem 16px}
+.trial-strip-badge{flex:none;background:#fff;color:#0B5B55;font-weight:700;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px}
+.trial-strip-days{font-weight:700}
+.trial-strip-days b{font-size:1.05em}
+.trial-strip-msg{opacity:.95;font-size:.92rem}
+.trial-strip-link{margin-left:auto;color:#fff;font-weight:600;text-decoration:underline;white-space:nowrap}
+.trial-welcome{margin:0 0 18px}
+.trial-welcome-in{position:relative;background:var(--teal-soft);border:1px solid #BFDCD5;border-radius:14px;padding:18px 46px 18px 18px}
+.trial-welcome-in h2{margin:0 0 .35rem;font-size:1.2rem}
+.trial-welcome-in p{margin:.35rem 0;max-width:none}
+.trial-welcome-btns{margin-top:.75rem !important;display:flex;gap:.5rem;flex-wrap:wrap}
+.trial-welcome-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.5rem;line-height:1;color:var(--body);cursor:pointer;padding:2px 8px}
+.trial-welcome-x:hover{color:var(--ink)}
+@media(max-width:560px){.trial-strip-msg{flex-basis:100%;order:4}.trial-strip-link{margin-left:0}}
 /* UP PGT PYQs (rule 23): small disclaimer line at the foot of the hub and the test pages. */
 .pgt-pyq-disclaimer{margin:18px 0 0;font-size:.86rem;line-height:1.5;font-style:italic;color:var(--body);max-width:none}
 
