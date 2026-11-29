@@ -49,8 +49,25 @@
 
     <section class="acctcard">
       <h2>Your picture</h2>
-      <p class="small">Pick a picture to show on your reviews. It saves on its own.</p>
-      <div id="avatarGrid" class="avgrid" role="group" aria-label="Choose a picture"></div>
+      <p class="small">Upload your own photo, or pick a ready-made picture. It saves on its own. If you upload a photo, it shows in place of the ready-made picture.</p>
+
+      <div class="photopick">
+        <span class="photopick-now">
+          <img id="pictureNow" src="/assets/avatars/default.svg" alt="Your current picture" width="88" height="88">
+        </span>
+        <div class="photopick-do">
+          <label class="btn alt photopick-up">
+            <span id="photoUpLabel">Upload a photo</span>
+            <input id="photoFile" type="file" accept="image/*">
+          </label>
+          <button id="photoRemove" class="btn ghost" type="button" hidden>Remove photo</button>
+          <p id="photoMsg" class="small photopick-msg" role="status" hidden></p>
+          <p class="small photopick-hint">A JPG or PNG from your phone is fine. We make it small and square for you.</p>
+        </div>
+      </div>
+
+      <p class="small photopick-or">Or pick a ready-made picture:</p>
+      <div id="avatarGrid" class="avgrid" role="group" aria-label="Choose a ready-made picture"></div>
       <span id="avatarSaved" class="savedmsg" hidden>Saved ✓</span>
     </section>
 
@@ -107,6 +124,7 @@
 <footer class="site-footer"></footer>
 
 <script src="/assets/avatars.js" defer></script>
+<script src="/assets/photo-upload.js" defer></script>
 <script src="/assets/account.js" defer></script>
 </body>
 </html>

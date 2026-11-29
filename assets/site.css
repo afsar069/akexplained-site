@@ -3895,6 +3895,21 @@ a.dashstrip-pill.is-tool:hover{background:var(--teal);border-color:var(--teal);c
 .avpick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .avpick-none img{background:var(--cream)}
 
+/* Your-photo uploader (account page) — sits above the ready-made picker */
+.photopick{display:flex;gap:16px;align-items:flex-start;margin:10px 0 4px}
+.photopick-now{flex:none}
+.photopick-now img{display:block;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--cream);border:2px solid var(--border)}
+.photopick-do{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.photopick-up{cursor:pointer;margin:0}
+.photopick-up input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.photopick-hint{margin:0;color:var(--muted)}
+.photopick-msg{margin:0}
+.photopick-msg.ok{color:var(--teal);font-weight:600}
+.photopick-msg.bad{color:#b4231f;font-weight:600}
+.photopick-or{margin:14px 0 0;font-weight:600;color:var(--ink)}
+
 /* Reviews section: centre the heading and intro (owner, 2026-11-11) */
 #reviews .sechead{justify-content:center;text-align:center}
 #reviews .sechead::after{display:none}
@@ -3977,6 +3992,11 @@ a.dashstrip-pill.is-tool:hover{background:var(--teal);border-color:var(--teal);c
 .admtable th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--body);font-weight:700}
 .admtable tbody tr:hover{background:var(--cream)}
 .admsub{display:block;font-size:.76rem;color:var(--body);margin-top:2px}
+.admphoto-cell{white-space:nowrap}
+.admphoto-img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--cream);border:1px solid var(--card-line);vertical-align:middle}
+.admphoto-rm{display:inline-block;margin-left:8px;padding:4px 10px;border:1px solid var(--card-line);border-radius:999px;background:transparent;color:#b4231f;font-size:.78rem;font-weight:700;cursor:pointer;vertical-align:middle}
+.admphoto-rm:hover{border-color:#b4231f}
+.admphoto-rm:disabled{opacity:.6;cursor:default}
 .admtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700}
 .admtag.is-live{background:var(--teal-soft);color:var(--teal-dark)}
 .admtag.is-draft{background:#FBE9D8;color:#8A5A1E}

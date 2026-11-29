@@ -62,6 +62,26 @@
     return /^a([1-9]|10)$/.test(id || '') ? '/assets/avatars/' + id + '.svg' : '/assets/avatars/default.svg';
   }
 
+  // An uploaded photo (Supabase Storage, public bucket). The path is our own
+  // "<uid>/<ts>.webp"; empty when the person has not uploaded one. Returns '' if
+  // Supabase is not wired up, so the avatar is used instead.
+  function photoUrl(path) {
+    if (!path || !cfg.url || cfg.url.indexOf('__') === 0) return '';
+    return cfg.url.replace(/\/+$/, '') + '/storage/v1/object/public/avatars/' + path;
+  }
+  // The picture to show: uploaded photo first, else the chosen avatar, else the cap.
+  function pictureUrl(photo, id) { return photoUrl(photo) || avatarUrl(id); }
+
+  // Remember the last uploaded photo path too, so the header shows the photo at once
+  // on the next page (per-browser convenience, like the name and avatar).
+  function cachePhoto(path) {
+    try { if (path) localStorage.setItem('ak:photo', path); else localStorage.removeItem('ak:photo'); }
+    catch (e) { /* private mode: ignore */ }
+  }
+  function cachedPhoto() {
+    try { return localStorage.getItem('ak:photo') || ''; } catch (e) { return ''; }
+  }
+
   // A readable name from whatever we have: profile display name, the name given
   // at signup, or the part of the email before the @.
   function nameFrom(user, profileName) {
@@ -74,7 +94,7 @@
   }
 
   // Update every header control marked data-auth-link.
-  function paintHeader(loggedIn, name, avatar) {
+  function paintHeader(loggedIn, name, avatar, photo) {
     var links = document.querySelectorAll('[data-auth-link]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
@@ -90,10 +110,17 @@
       }
     }
     // Avatar thumbnails in the header (marked data-auth-avatar): shown only when logged in.
+    // An uploaded photo wins over the avatar; if the photo fails to load (admin removed it,
+    // or the file is gone) it falls back to the avatar, so the header never shows a broken box.
     var avs = document.querySelectorAll('[data-auth-avatar]');
     for (var m = 0; m < avs.length; m++) {
-      if (loggedIn) { avs[m].setAttribute('src', avatarUrl(avatar)); avs[m].hidden = false; }
-      else { avs[m].hidden = true; avs[m].removeAttribute('src'); }
+      if (loggedIn) {
+        avs[m].onerror = function () { this.onerror = null; this.src = avatarUrl(avatar); };
+        avs[m].setAttribute('src', pictureUrl(photo, avatar));
+        avs[m].hidden = false;
+      } else {
+        avs[m].onerror = null; avs[m].hidden = true; avs[m].removeAttribute('src');
+      }
     }
     // Menu items only for logged-in people (for example "My Dashboard"): shown or hidden with the login state.
     var only = document.querySelectorAll('[data-auth-only]');
@@ -105,44 +132,47 @@
 
   // Paint from the cache first (no flicker), then correct from the network.
   var cached = cachedName();
-  paintHeader(!!cached, cached || 'Login', cachedAvatar());
+  paintHeader(!!cached, cached || 'Login', cachedAvatar(), cachedPhoto());
 
   if (!configured) {
     // Not wired up yet: make sure the header reads "Login" and stop here.
-    cacheName(''); cacheAvatar('');
-    paintHeader(false, 'Login', '');
-    window.akAuth = { ready: false, configured: false, avatarUrl: avatarUrl };
+    cacheName(''); cacheAvatar(''); cachePhoto('');
+    paintHeader(false, 'Login', '', '');
+    window.akAuth = { ready: false, configured: false, avatarUrl: avatarUrl, photoUrl: photoUrl, pictureUrl: pictureUrl };
     return;
   }
 
   var client = window.supabase.createClient(cfg.url, cfg.publishableKey);
 
-  // Look up the profile row's display name and chosen avatar (own row only, by RLS).
+  // Look up the profile row's name, chosen avatar and uploaded photo (own row only, by RLS).
   function fetchProfile(userId) {
-    return client.from('profiles').select('display_name, avatar_id').eq('id', userId).maybeSingle()
+    return client.from('profiles').select('display_name, avatar_id, photo_path').eq('id', userId).maybeSingle()
       .then(function (res) {
-        return { name: (res.data && res.data.display_name) || '', avatar: (res.data && res.data.avatar_id) || '' };
+        var d = res.data || {};
+        return { name: d.display_name || '', avatar: d.avatar_id || '', photo: d.photo_path || '' };
       })
-      .catch(function () { return { name: '', avatar: '' }; });
+      .catch(function () { return { name: '', avatar: '', photo: '' }; });
   }
 
   function refresh(session) {
     if (session && session.user) {
       var user = session.user;
-      // Show something at once (cached avatar too), then refine from the profile.
+      // Show something at once (cached avatar/photo too), then refine from the profile.
       var quick = nameFrom(user, '');
       cacheName(quick);
-      paintHeader(true, quick, cachedAvatar());
+      paintHeader(true, quick, cachedAvatar(), cachedPhoto());
       fetchProfile(user.id).then(function (p) {
         var name = nameFrom(user, p.name);
         cacheName(name);
         cacheAvatar(p.avatar);
-        paintHeader(true, name, p.avatar);
+        cachePhoto(p.photo);
+        paintHeader(true, name, p.avatar, p.photo);
       });
     } else {
       cacheName('');
       cacheAvatar('');
-      paintHeader(false, 'Login', '');
+      cachePhoto('');
+      paintHeader(false, 'Login', '', '');
     }
   }
 
@@ -164,6 +194,9 @@
     nameFrom: nameFrom,
     cacheName: cacheName,
     avatarUrl: avatarUrl,
+    photoUrl: photoUrl,
+    pictureUrl: pictureUrl,
+    cachePhoto: cachePhoto,
     refreshHeader: refresh,
     session: function () { return client.auth.getSession().then(function (r) { return r.data.session; }); }
   };

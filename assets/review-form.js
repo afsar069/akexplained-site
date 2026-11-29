@@ -61,11 +61,17 @@
     hide(form); hide(gate); hide(done); hide(how); show(checking);
 
     var chosenAvatar = '';
+    var chosenPhoto = '';   // profile ki uploaded photo (review par snapshot hoti hai)
 
-    function avatarFace(id) {
-      var src = (window.akAvatars && window.akAvatars.url) ? window.akAvatars.url(id) : '/assets/avatar-placeholder.webp';
-      return '<img class="face" src="' + src + '" alt="" width="52" height="52" ' +
-        'style="border-radius:12px;vertical-align:middle;margin-right:8px">';
+    // Face: uploaded photo pehle, warna chuni hui avatar, warna default cap. Photo toot
+    // jaaye to avatar par wapas (onerror).
+    function facePic(r) {
+      var ava = (window.akAvatars && window.akAvatars.url) ? window.akAvatars.url(r.avatar_id) : '/assets/avatar-placeholder.webp';
+      var purl = (window.akAuth && window.akAuth.photoUrl) ? window.akAuth.photoUrl(r.photo_path) : '';
+      var pic = purl || ava;
+      return '<img class="face" src="' + pic + '" alt="" width="52" height="52" ' +
+        'style="border-radius:12px;vertical-align:middle;margin-right:8px" ' +
+        'onerror="this.onerror=null;this.src=\'' + ava + '\'">';
     }
 
     // Jab review post ho jaaye (ya pehle se ho), to yahi dikhega.
@@ -76,7 +82,7 @@
         starLine(r.stars) + '</p>' +
         (r.heading ? '<p><strong>' + esc(r.heading) + '</strong></p>' : '') +
         '<p>“' + esc(r.body) + '”</p>' +
-        '<p class="muted">' + avatarFace(r.avatar_id) + esc(r.name) + (r.role ? ', ' + esc(r.role) : '') + '</p>';
+        '<p class="muted">' + facePic(r) + esc(r.name) + (r.role ? ', ' + esc(r.role) : '') + '</p>';
       done.innerHTML =
         '<p><strong>' + (justPosted ? 'Thank you — your review is live.' : 'You have already shared a review.') + '</strong></p>' +
         '<p>' + (justPosted ? 'It now appears on the home page.' : 'This is the review shown on the site.') +
@@ -95,7 +101,7 @@
         var client = a.client, user = s.user;
 
         // Pehle se review hai? (apni row RLS se padh sakte hain.)
-        client.from('reviews').select('name,role,heading,stars,body')
+        client.from('reviews').select('name,role,heading,stars,body,avatar_id,photo_path')
           .eq('user_id', user.id).maybeSingle()
           .then(function (res) {
             if (res && res.data) { showDone(res.data, false); return; }
@@ -116,13 +122,15 @@
 
     function prefillAndShow(client, user, a) {
       // Naam aur avatar profile se bhar do (badal bhi sakte hain).
-      client.from('profiles').select('display_name,avatar_id').eq('id', user.id).maybeSingle()
+      client.from('profiles').select('display_name,avatar_id,photo_path').eq('id', user.id).maybeSingle()
         .then(function (p) {
           var d = (p && p.data) || {};
           var nm = a.nameFrom(user, d.display_name || '');
           if (nameInput && !nameInput.value && nm && nm !== 'My account') nameInput.value = nm;
           // Profile ka chosen avatar; na ho to khaali ('' = default graduation cap).
           chosenAvatar = (window.akAvatars && window.akAvatars.isValid(d.avatar_id)) ? d.avatar_id : '';
+          // Profile ki uploaded photo (agar hai) review par snapshot hogi; account par badalti hai.
+          chosenPhoto = d.photo_path || '';
           buildAvatarPicker(chosenAvatar);
         }, function () { buildAvatarPicker(''); });
       wireSubmit(client, user);
@@ -149,6 +157,9 @@
         // Chosen character, warna null (= default graduation cap dikhega).
         var avatar = (window.akAvatars && window.akAvatars.isValid(chosenAvatar)) ? chosenAvatar : null;
         v.avatar_id = avatar;
+        // Uploaded photo (agar profile par hai) review par snapshot — avatar se upar dikhegi.
+        var photo = chosenPhoto || null;
+        v.photo_path = photo;
 
         btn.disabled = true;
         btn.textContent = 'Posting…';
@@ -160,7 +171,8 @@
           heading: v.heading || null,
           stars: v.stars,
           body: v.body,
-          avatar_id: avatar
+          avatar_id: avatar,
+          photo_path: photo
         }).then(function (res) {
           if (res && res.error) {
             var err = res.error;

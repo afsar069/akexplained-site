@@ -37,7 +37,7 @@
         body.hidden = false;
         var user = session.user;
         loadName(client, auth, user);
-        loadAvatar(client, user);
+        loadPicture(client, auth, user);
         loadExams(client, user);
         wireLogout(client);
         wireDelete(client, auth);
@@ -80,28 +80,139 @@
       });
     }
 
-    function loadAvatar(client, user) {
-      var grid = document.getElementById('avatarGrid');
-      var saved = document.getElementById('avatarSaved');
+    // Your picture: upload your own photo (goes to Supabase Storage), or pick a
+    // ready-made avatar. A photo wins over the avatar wherever a picture is shown.
+    function loadPicture(client, auth, user) {
+      var grid    = document.getElementById('avatarGrid');
+      var saved   = document.getElementById('avatarSaved');
+      var nowImg  = document.getElementById('pictureNow');
+      var fileIn  = document.getElementById('photoFile');
+      var upLabel = document.getElementById('photoUpLabel');
+      var removeBtn = document.getElementById('photoRemove');
+      var photoMsg  = document.getElementById('photoMsg');
       if (!grid || !window.akAvatars) return;
 
-      function paint(current) {
-        window.akAvatars.buildPicker(grid, current, function (id) {
-          // '' = default (graduation cap) -> null store karo; warna character id.
+      var state = { avatar: '', photo: '' };
+
+      function tell(kind, text) {
+        if (!photoMsg) return;
+        photoMsg.textContent = text || '';
+        photoMsg.className = 'small photopick-msg' + (kind ? ' ' + kind : '');
+        photoMsg.hidden = !text;
+      }
+
+      // Show the picture that actually shows elsewhere: photo first, else avatar, else cap.
+      function paintNow() {
+        if (nowImg) {
+          if (window.akPhoto) window.akPhoto.wireFallback(nowImg, state.avatar);
+          nowImg.src = window.akPhoto
+            ? window.akPhoto.pictureUrl(state.photo, state.avatar)
+            : window.akAvatars.url(state.avatar);
+        }
+        if (removeBtn) removeBtn.hidden = !state.photo;
+        if (upLabel) upLabel.textContent = state.photo ? 'Change photo' : 'Upload a photo';
+      }
+
+      function flashSaved() {
+        if (!saved) return;
+        saved.hidden = false;
+        setTimeout(function () { saved.hidden = true; }, 2000);
+      }
+
+      // Keep the header/dashboard in step after any change.
+      function syncHeader() {
+        if (auth.cachePhoto) auth.cachePhoto(state.photo);
+        if (auth.refreshHeader) auth.session().then(auth.refreshHeader);
+      }
+
+      function buildPicker() {
+        window.akAvatars.buildPicker(grid, state.avatar, function (id) {
+          state.avatar = id || '';
+          // '' = default (graduation cap) -> null; warna character id. Avatar hamesha
+          // save hota hai (photo hatao to yahi fallback banta hai).
           client.from('profiles').update({ avatar_id: id || null }).eq('id', user.id)
-            .then(function (res) {
-              if (res.error) return;
-              if (saved) {
-                saved.hidden = false;
-                setTimeout(function () { saved.hidden = true; }, 2000);
-              }
-            }, function () { /* ignore */ });
+            .then(function (res) { if (!res.error) { flashSaved(); } }, function () {});
+          paintNow();           // photo na ho to turant badla dikhe
+          syncHeader();
         });
       }
 
-      client.from('profiles').select('avatar_id').eq('id', user.id).maybeSingle()
-        .then(function (res) { paint((res.data && res.data.avatar_id) || ''); },
-              function () { paint(''); });
+      // ---- upload a photo ----
+      if (fileIn) {
+        fileIn.addEventListener('change', function () {
+          var file = fileIn.files && fileIn.files[0];
+          fileIn.value = '';                       // same file dobara chun sako
+          if (!file || !window.akPhoto) return;
+          tell('', 'Getting your photo ready…');
+          if (upLabel) upLabel.textContent = 'Working…';
+
+          window.akPhoto.toSquareWebp(file).then(function (out) {
+            var path = window.akPhoto.newPath(user.id);
+            return client.storage.from('avatars')
+              .upload(path, out.blob, { contentType: 'image/webp', upsert: false })
+              .then(function (res) {
+                if (res.error) throw new Error(res.error.message || 'upload failed');
+                return client.from('profiles').update({ photo_path: path }).eq('id', user.id)
+                  .then(function (r2) {
+                    if (r2.error) {
+                      // DB ne mana kiya: abhi-abhi chadhi file wapas hata do, taaki anaath na rahe.
+                      client.storage.from('avatars').remove([path]);
+                      throw new Error(r2.error.message || 'could not save');
+                    }
+                    var old = state.photo;
+                    state.photo = path;
+                    if (old && old !== path) client.storage.from('avatars').remove([old]);
+                    paintNow(); syncHeader();
+                    tell('ok', 'Your photo is set.');
+                    setTimeout(function () { tell('', ''); }, 2500);
+                  });
+              });
+          }).catch(function (err) {
+            if (upLabel) upLabel.textContent = state.photo ? 'Change photo' : 'Upload a photo';
+            tell('bad', friendly(err));
+          });
+        });
+      }
+
+      // ---- remove the photo ----
+      if (removeBtn) {
+        removeBtn.addEventListener('click', function () {
+          if (!state.photo) return;
+          var old = state.photo;
+          removeBtn.disabled = true;
+          tell('', 'Removing…');
+          client.from('profiles').update({ photo_path: null }).eq('id', user.id)
+            .then(function (res) {
+              removeBtn.disabled = false;
+              if (res.error) { tell('bad', 'Could not remove it. Please try again.'); return; }
+              state.photo = '';
+              client.storage.from('avatars').remove([old]);   // best-effort file cleanup
+              paintNow(); syncHeader();
+              tell('ok', 'Photo removed. Your ready-made picture shows now.');
+              setTimeout(function () { tell('', ''); }, 2500);
+            }, function () {
+              removeBtn.disabled = false;
+              tell('bad', 'Could not remove it. Please try again.');
+            });
+        });
+      }
+
+      function friendly(err) {
+        var m = (err && err.message) || '';
+        if (/exceeded|maximum|size|too large|413/i.test(m)) return 'That photo is too large even after shrinking. Please try a different one.';
+        if (/mime|type|image\/webp|invalid/i.test(m)) return 'That file type is not allowed. Please choose a photo.';
+        if (/network|fetch|failed to/i.test(m)) return 'Could not reach the server. Check your connection and try again.';
+        return 'Sorry, that did not work. Please try a different photo.';
+      }
+
+      // Load the current picture, then build everything.
+      client.from('profiles').select('avatar_id, photo_path').eq('id', user.id).maybeSingle()
+        .then(function (res) {
+          var d = (res && res.data) || {};
+          state.avatar = d.avatar_id || '';
+          state.photo  = d.photo_path || '';
+          buildPicker(); paintNow();
+        }, function () { buildPicker(); paintNow(); });
     }
 
     function loadExams(client, user) {
