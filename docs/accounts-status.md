@@ -29,6 +29,8 @@ _Last updated: 2026-11-29 (profile photo uploads below, and the Marks tile and t
 
 ## Student dashboard design — 2026-11-27
 
+- **2026-11-29:** The welcome card has a gold Lottie trophy between the text and profile photo on desktop and beside the photo on mobile. It turns left and right in place, with a transparent WebP fallback for reduced motion or a loading failure. The welcome pause button controls both the trophy and the avatar star.
+
 - The owner approved the updated dashboard design for `main`. The welcome card comes first, with the student's chosen picture, an animated name and a books background. Top students follows Your daily streak.
 - The welcome panel keeps its books artwork and Playfair Display name. The owner asked to remove the separate professor banner below the welcome note. The larger profile avatar has a looping gold star, with a pause button and a static ring for reduced motion. The practice link uses the same next British age as Your next goal. New students get Start a Daily Quiz. Profile editing still opens `/account/`.
 - All existing blocks remain. Ranking, streak, quiz counts, the five levels, age/topic coverage, strengths, weak-topic hints and paid-access calculations are unchanged. Top students uses section order 35, directly after streak (30). Main-dashboard styling is isolated in `assets/dashboard.css`; detailed ages/topics pages keep their layout and controls.
