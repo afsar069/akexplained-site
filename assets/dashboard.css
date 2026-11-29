@@ -189,9 +189,15 @@
 }
 .dashlb-orbit:nth-child(2) {--ring-inset:-10px;--start:86deg;--period:13s;animation-direction:reverse}
 .dashlb-orbit:nth-child(3) {--ring-inset:-15px;--start:219deg;--period:17s}
+.dashlb-orbit::before,.dashlb-orbit::after {
+  content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+}
+.dashlb-orbit::before {
+  width:16px;height:16px;background:radial-gradient(circle,#f6bf5190,transparent 70%);
+}
 .dashlb-orbit::after {
-  content:"";position:absolute;left:50%;top:0;width:9px;height:9px;
-  transform:translate(-50%,-50%);background:currentColor;
+  width:9px;height:9px;
+  background:radial-gradient(circle at 45% 40%,#fff4c7 6%,#efc15f 32%,#ac741e 72%);
   clip-path:polygon(50% 0,63% 35%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 35%);
 }
 .student-dashboard .dashlbcard-rank {z-index:1}
