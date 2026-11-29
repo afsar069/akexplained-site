@@ -1,6 +1,6 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-**Newest first: section 7 holds the four plans the owner asked for on 2026-11-27 (UP PGT paid PYQs, UGC NET Paper 1 PYQs, UGC NET mock tests, Literary Theory MCQs). Sections 1 to 6 are older and were last checked on 2026-11-15.**
+**Newest first: section 7 holds the four plans the owner asked for on 2026-11-27 (the first UP PGT paid PYQ was implemented on 2026-11-29) (UP PGT paid PYQs, UGC NET Paper 1 PYQs, UGC NET mock tests, Literary Theory MCQs). Sections 1 to 6 are older and were last checked on 2026-11-15.**
 
 A maintainers' note. It lists what is **not built yet** and what the owner still has to decide.
 Source of each line: the repo itself (data files, pages) first, then the older notes in
@@ -68,7 +68,7 @@ Big PDFs on **Cloudflare R2**: nothing built, ask first.
 - Names and default for the Literature-bank buttons.
 - Random-N question picking in the CBT chooser (today the first N questions are used; ask before building).
 
-## 7. The owner's new plans, 2026-11-27 — none started
+## 7. The owner's new plans, 2026-11-27 — progress updated 2026-11-29
 The owner's words: "UP PGT English PYQs paid upload bnana hai. UGC NET paper 1 pyq free and paid dono bnane hai. UGC NET mock
 tests banana hai. or literary theory ke complete section ke free and paid mcqs bnane hai, but pehle unko plan karna hai. in sabko
 future plan me rakh do." Nothing below is built, and nothing is decided beyond what the owner said; every "Decisions owed" line is
@@ -82,8 +82,7 @@ British / American / Indian English literature MCQ sets. `/admin/upload-mcq/` ta
 registry line plus a build (rules 18 and 23).
 
 ### 7.1 UP PGT English PYQs — paid
-- **Today:** the PYQs at `/exams/pgt/up-pgt/pyqs/` are **free public files** for 2000, 2002 and 2006 (rule 23, registry
-  `_data/pgtPyqs.json`). There is no paid PYQ card, no paid PYQ page and no upload destination for them.
+- **Implemented 2026-11-29:** 2003 is the first login/paid year (81 supplied, verified questions). The test/review routes, catalog-driven lock/Start card and UP PGT upload destination are ready. Questions are stored live in Supabase only; existing pass/trial rules apply. The public files for 2000, 2002 and 2006 remain free (rule 23).
 - **The three free years stay free.** A file that went live is public in git history for good (rule 15); never move it to paid.
   Paid is for **new** years only.
 - **Pattern to copy:** the UGC NET login PYQs (rule 18). (1) Plan each paid year as a registry line with `access: "login"` and no
@@ -95,7 +94,7 @@ registry line plus a build (rules 18 and 23).
   today) and keep the PGT PYQ disclaimer (`_includes/pgt-pyq-disclaimer.njk`) on every paid page.
 - **Tools that already exist:** `tools/pyq/UP-PGT-PYQ-TAGGER-INSTRUCTIONS.md` (ChatGPT can tag the paper) and
   `tools/pyq/check_upload_file.py`; the database trigger refuses a paid upload that fails its checks.
-- **Decisions owed:** which years are paid (the owner supplies them), question counts, and how a printed-but-left-out question is
+- **For future years:** the owner supplies the year and question count. If needed, decide how a printed-but-left-out question is
   worded (the free hub uses `printedCount` and `leftOutNote`).
 
 ### 7.2 UGC NET Paper 1 PYQs — free and paid

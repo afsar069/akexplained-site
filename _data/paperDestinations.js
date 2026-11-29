@@ -46,6 +46,7 @@ pgtMcqDays.forEach(function (d) {
 
 /* UGC NET previous-year papers that are login papers (no public file, rule 18). The owner picks one by name. */
 const netLoginPapers = require("./netPyqPapers")().filter(function (p) { return p.access === "login"; });
+const pgtLoginPapers = require("./pgtPyqPapers")().filter(function (p) { return p.access === "login"; });
 
 /* The literature MCQ ages, kept in three lists because the site keeps them as three series (/quizzes/mcq/ has
    "British Literature By Age", "American Literature By Age" and "Indian English Literature By Age"). An age in
@@ -118,6 +119,23 @@ const DESTINATIONS = [
     numberNote: "Days 1 to " + pgtMcqSeries.freeMax + " are the free days. A login day here must be number " +
       Math.min.apply(null, pgtDayNumbers) + " to " + Math.max.apply(null, pgtDayNumbers) + ".",
     hub: "exams/pgt/up-pgt/mcqs/index.njk"
+  },
+  {
+    id: "pgt-pyq",
+    label: "UP PGT English — Previous-year paper",
+    examId: "pgt",
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Paper",
+    needsAge: false,
+    needsPaper: true,
+    papers: pgtLoginPapers.map(function (p) { return { id: p.setId, title: p.title, path: p.href }; }),
+    autoPage: true,
+    selfServe: true,
+    pageBase: "/exams/pgt/up-pgt/pyqs/",
+    pageLevels: ["medium"],
+    titleNote: "Filled in from the paper you choose. Students see this name on the paper's pages.",
+    hub: "exams/pgt/up-pgt/pyqs/index.njk"
   },
   {
     id: "net-pyq",

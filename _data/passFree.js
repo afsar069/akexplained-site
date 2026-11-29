@@ -32,7 +32,7 @@ module.exports = function () {
   const netYears = Array.from(new Set(net.map(function (p) { return p.year; }))).sort();
 
   // UP PGT English previous-year papers (free public files, rule 23): _data/pgtPyqPapers.js reads the question files.
-  const pgtPyq = require("./pgtPyqPapers.js")();
+  const pgtPyq = require("./pgtPyqPapers.js")().filter(function (p) { return p.access !== "login"; });
   const pgtPyqQ = pgtPyq.reduce(function (n, p) { return n + p.count; }, 0);
   const pgtPyqYears = Array.from(new Set(pgtPyq.map(function (p) { return p.year; }))).sort();
 

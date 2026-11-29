@@ -106,6 +106,7 @@
     'pgt-mock': { one: 'test', many: 'tests' },
     'ap-mock':  { one: 'test', many: 'tests' },
     'pgt-days': { one: 'day', many: 'days' },
+    'pgt-pyq':  { one: 'paper', many: 'papers' },
     'net-pyq':  { one: 'paper', many: 'papers' },
     'lit-sets': { one: 'set', many: 'sets' }
   };
@@ -113,6 +114,7 @@
     var id = String(r.set_id || '');
     if (/^up-pgt-mock-test-/.test(id)) return 'pgt-mock';
     if (/^up-ap-p2-mock-test-/.test(id)) return 'ap-mock';
+    if (/^up-pgt-english-/.test(id)) return 'pgt-pyq';
     if (r.exam_id === 'pgt') return 'pgt-days';
     if (r.exam_id === 'ugc-net') return 'net-pyq';
     if (!r.exam_id) return 'lit-sets';

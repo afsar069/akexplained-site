@@ -4157,7 +4157,7 @@ a.exam-cat:hover .exam-cat-go{background:var(--teal-dark)}
 .pass-sec-head h2{margin:0 0 4px}
 .pass-sec-head p{margin:0;font-size:.93rem}
 
-.pass-inv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 10px}
+.pass-inv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 10px}
 .pass-inv-card{display:flex;flex-direction:column;gap:3px;background:var(--card-paper);border:1px solid var(--card-line);
   border-radius:12px;padding:13px 14px 12px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
 .pass-inv-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 12px 26px -20px rgba(15,118,110,.6);color:var(--ink)}
@@ -4196,7 +4196,7 @@ a.exam-cat:hover .exam-cat-go{background:var(--teal-dark)}
 .pass-faq details p{margin:0 0 12px;color:var(--body);font-size:.92rem}
 
 @media (max-width:1100px){
-  .pass-inv{grid-template-columns:repeat(5,minmax(160px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .pass-inv{grid-template-columns:repeat(6,minmax(160px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
   .pass-inv-card{scroll-snap-align:start}
 }
 @media (max-width:900px){
@@ -4205,7 +4205,7 @@ a.exam-cat:hover .exam-cat-go{background:var(--teal-dark)}
 }
 @media (max-width:640px){
   .pass-sec{padding:28px 0}
-  .pass-inv{grid-template-columns:repeat(5,minmax(145px,1fr));gap:10px}
+  .pass-inv{grid-template-columns:repeat(6,minmax(145px,1fr));gap:10px}
   .pass-cmp-wrap{border:0;background:none;overflow:visible}
   .pass-cmp{min-width:0}
   .pass-cmp thead{display:none}

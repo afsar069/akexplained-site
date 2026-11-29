@@ -14,6 +14,7 @@ module.exports = function () {
   const pgt = require("./pgtPyqPapers.js")();
   const pgtYears = pgt.map(function (p) { return p.year; });
   const pgtN = pgt.length;
+  const pgtLoginN = pgt.filter(function (p) { return p.access === "login"; }).length;
   const pgtSpan = Math.min.apply(null, pgtYears) === Math.max.apply(null, pgtYears) ? String(pgtYears[0]) : Math.min.apply(null, pgtYears) + "–" + Math.max.apply(null, pgtYears);
   const paid = require("./paidLayer.js").live;            // rule 22: launch switch
   const gate = paid ? "the All Access pass" : "a free login";
@@ -35,7 +36,7 @@ module.exports = function () {
       title: "UP PGT English",
       icon: "layers",
       blurb: "Real UP PGT English papers as an online test, with a clock and a full review.",
-      meta: pgtN + " paper" + (pgtN === 1 ? "" : "s") + " · " + pgtSpan + " · Free, no login",
+      meta: pgtN + " paper" + (pgtN === 1 ? "" : "s") + " · " + pgtSpan + " · " + (pgtLoginN ? "Free, some need " + gate : "Free, no login"),
       href: "/exams/pgt/up-pgt/pyqs/",
       live: true
     },

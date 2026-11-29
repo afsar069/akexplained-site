@@ -14,6 +14,16 @@
     "leftOutNote": "The questions in our copy of the 2002 paper are numbered 1 to 85, but questions 5 to 11, 13, 14, 33, 39, 75 and 78 are not in it. We show the 72 questions we have."
   },
   {
+    "slug": "2003",
+    "year": 2003,
+    "access": "login",
+    "setId": "up-pgt-english-2003",
+    "title": "UP PGT English 2003 paper",
+    "session": "2003",
+    "count": 81,
+    "rev": 1
+  },
+  {
     "slug": "2006",
     "year": 2006,
     "file": "up-pgt-english-2006",
