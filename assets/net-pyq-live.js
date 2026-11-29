@@ -1,6 +1,6 @@
 /* =========================================================
-   NET PYQ HUB — login papers flip live from the paper catalog
-   (/exams/net/english-pyqs/, CLAUDE.md rule 18 + rule 17)
+   NET / UP PGT PYQ HUBS — login papers flip live from the paper catalog
+   (CLAUDE.md rules 17, 18 and 23)
 
    A login PYQ card is printed at build time in one of two states
    (data-slot-state="soon" | "live"). That is only the picture at build
@@ -24,8 +24,11 @@
 (function () {
   'use strict';
 
-  var cards = document.querySelectorAll('[data-net-pyq-slot]');
+  var cards = document.querySelectorAll('[data-pyq-slot], [data-net-pyq-slot]');
   if (!cards.length) return;
+  function paperId(card) {
+    return card.getAttribute('data-pyq-slot') || card.getAttribute('data-net-pyq-slot');
+  }
 
   /* auth.js builds window.akAuth after this script may already have run (same wait as paper-list.js). */
   function whenAuth() {
@@ -63,7 +66,7 @@
 
     var ids = [];
     for (var i = 0; i < cards.length; i++) {
-      var id = cards[i].getAttribute('data-net-pyq-slot');
+      var id = paperId(cards[i]);
       if (id) ids.push(id);
     }
     if (!ids.length) return;
@@ -75,7 +78,7 @@
         res.data.forEach(function (r) { if (r && r.set_id) live[String(r.set_id)] = r; });
         var changed = false;
         for (var j = 0; j < cards.length; j++) {
-          var row = live[cards[j].getAttribute('data-net-pyq-slot')];
+          var row = live[paperId(cards[j])];
           if (row) setCount(cards[j], parseInt(row.question_count, 10));
           if (setState(cards[j], !!row)) changed = true;
         }

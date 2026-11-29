@@ -114,7 +114,7 @@ eleventyExcludeFromCollections: true
           <tr><th scope="row">English Literature MCQ practice sets</th><td class="y" data-label="Free">{{ f.sets.count }} sets, {{ f.sets.questions }} questions</td><td class="y" data-label="With the pass">The free sets, plus <span data-cmp="lit-sets">the paid sets</span></td></tr>
           <tr><th scope="row">UP PGT English mock tests</th><td class="y" data-label="Free">{{ f.pgtMock.count }} tests, {{ f.pgtMock.questions }} questions</td><td class="y" data-label="With the pass">The free tests, plus <span data-cmp="pgt-mock">the paid tests</span></td></tr>
           <tr><th scope="row">UP PGT English MCQ days</th><td class="y" data-label="Free">{{ f.pgtDays.count }} days, {{ f.pgtDays.questions }} questions</td><td class="y" data-label="With the pass">The free days, plus <span data-cmp="pgt-days">the paid days</span></td></tr>
-          <tr><th scope="row">UP PGT English previous-year papers</th><td class="y" data-label="Free">{{ f.pgtPyq.count }} papers ({{ f.pgtPyq.years }}), {{ f.pgtPyq.questions }} questions</td><td class="y" data-label="With the pass">The same</td></tr>
+          <tr><th scope="row">UP PGT English previous-year papers</th><td class="y" data-label="Free">{{ f.pgtPyq.count }} papers ({{ f.pgtPyq.years }}), {{ f.pgtPyq.questions }} questions</td><td class="y" data-label="With the pass">The free papers, plus <span data-cmp="pgt-pyq">the paid papers</span></td></tr>
           <tr><th scope="row">UP Assistant Professor Paper 2 mock tests</th><td class="n" data-label="Free">None</td><td class="y" data-label="With the pass"><span data-cmp="ap-mock">All the tests</span></td></tr>
           {%- if f.apPyq.count %}
           <tr><th scope="row">UP Assistant Professor English previous-year paper</th><td class="y" data-label="Free">2026 paper, questions {{ f.apPyq.from }} to {{ f.apPyq.to }} ({{ f.apPyq.questions }} questions)</td><td class="y" data-label="With the pass">The same</td></tr>
@@ -153,6 +153,11 @@ eleventyExcludeFromCollections: true
       <a class="pass-inv-card" href="/exams/net/english-pyqs/" data-grp="net-pyq">
         <span class="pass-inv-num" data-n>&ndash;</span>
         <span class="pass-inv-name">UGC NET English previous-year papers</span>
+        <span class="pass-inv-q" data-q></span>
+      </a>
+      <a class="pass-inv-card" href="/exams/pgt/up-pgt/pyqs/" data-grp="pgt-pyq">
+        <span class="pass-inv-num" data-n>&ndash;</span>
+        <span class="pass-inv-name">UP PGT English previous-year papers</span>
         <span class="pass-inv-q" data-q></span>
       </a>
       <a class="pass-inv-card" href="/quizzes/mcq/" data-grp="lit-sets">

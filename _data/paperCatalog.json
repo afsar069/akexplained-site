@@ -1,6 +1,15 @@
 {
   "papers": [
     {
+      "setId": "up-pgt-english-2003",
+      "title": "UP PGT English 2003 paper",
+      "examId": "pgt",
+      "kind": "mcq-set",
+      "number": null,
+      "questionCount": 81,
+      "status": "live"
+    },
+    {
       "setId": "up-pgt-mock-test-6",
       "title": "Mock Test 6",
       "examId": "pgt",

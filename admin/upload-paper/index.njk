@@ -77,7 +77,7 @@ permalink: /admin/upload-paper/index.html
         <select id="upPaper">
           <option value="">Choose the paper&hellip;</option>
           {%- for d in paperDestinations %}{% if d.needsPaper %}{% for pp in d.papers %}
-          <option value="{{ pp.id }}" data-title="{{ pp.title }}" data-path="{{ pp.path }}">{{ pp.title }}</option>
+          <option value="{{ pp.id }}" data-dest="{{ d.id }}" data-title="{{ pp.title }}" data-path="{{ pp.path }}">{{ pp.title }}</option>
           {%- endfor %}{% endif %}{% endfor %}
         </select>
         <span class="hint">Only papers that are already planned on the site are listed. The paper's id is made from your choice.</span>

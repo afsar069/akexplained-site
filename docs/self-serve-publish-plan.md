@@ -1,5 +1,7 @@
 # Self-serve publish — status + roadmap
 
+**Update, 2026-11-29:** UP PGT English login PYQs are implemented, starting with the owner's 2003 paper (81 questions). The registry plans each year, test/review routes are pre-built and catalog-checked, and the shared PYQ script flips its card on Live/Draft. The new UP PGT PYQ upload destination offers only that exam's planned login years; NET keeps its own list. Questions stay only in `mcq_papers`, paid under the existing pass/trial rules. Free years 2000, 2002 and 2006 stay free. See `CLAUDE.md` rule 23 and the latest entry in `docs/accounts-status.md`; the older roadmap below records the earlier rollout.
+
 > **Status (2026-11-17): series 1, 2 and 3 live; series 4 (UP PGT MCQ days) BUILT on the branch, waiting for the
 > owner's word to merge; UGC NET still blocked on its pages. Rulebook: `CLAUDE.md` rule 17 + rule 3.**
 >

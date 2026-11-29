@@ -221,6 +221,32 @@
       ageSelect.value = '';   // another series: the age has to be chosen again
     }
 
+    // PYQ exams have separate planned papers. Switching exams clears the previous choice.
+    var paperOptions = [];
+    var paperFor = null;
+    if (paperSelect) {
+      Array.prototype.slice.call(paperSelect.querySelectorAll('option[data-dest]')).forEach(function (o) {
+        paperOptions.push({ value: o.value, text: o.textContent, dest: o.getAttribute('data-dest'),
+          title: o.getAttribute('data-title'), path: o.getAttribute('data-path') });
+        paperSelect.removeChild(o);
+      });
+    }
+    function fillPapers(destId) {
+      if (!paperSelect || destId === paperFor) return;
+      paperFor = destId;
+      while (paperSelect.options.length > 1) paperSelect.remove(1);
+      paperOptions.forEach(function (p) {
+        if (p.dest !== destId) return;
+        var op = document.createElement('option');
+        op.value = p.value; op.textContent = p.text;
+        op.setAttribute('data-dest', p.dest);
+        op.setAttribute('data-title', p.title);
+        op.setAttribute('data-path', p.path);
+        paperSelect.appendChild(op);
+      });
+      paperSelect.value = '';
+    }
+
     var client = null;      // Supabase client, once we know the person is an admin
     var passOnSale = false; // the All Access pass is on sale -> new exam papers are paid (rule 22)
     var papers = [];        // one per chosen file: { name, body }
@@ -278,7 +304,8 @@
     /* The planned paper picked in the "Which paper?" list (only for a destination that needs one). */
     function chosenPaper() {
       var o = paperSelect && paperSelect.options[paperSelect.selectedIndex];
-      if (!o || !o.value) return null;
+      var dest = currentDest();
+      if (!o || !o.value || !dest || o.getAttribute('data-dest') !== dest.id) return null;
       return { id: o.value, title: o.getAttribute('data-title') || '', path: o.getAttribute('data-path') || '' };
     }
     function currentNumber() {
@@ -301,6 +328,7 @@
       if (needsLevel()) { show(levelWrap); } else { hide(levelWrap); }
       var number = currentNumber();
       fillAges(dest && dest.needsAge ? dest.id : '');
+      fillPapers(dest && dest.needsPaper ? dest.id : '');
       var age = ageSelect.value;
       var picked = chosenPaper();
       if (dest && dest.needsAge) { show(ageWrap); } else { hide(ageWrap); }
