@@ -879,8 +879,10 @@
         // A student's uploaded photo wins; if it fails to load, fall back to the avatar.
         var pic = picUrl(s.photo, s.avatar);
         var ava = avaUrl(s.avatar);
+        var ringCount = [0, 3, 2, 1][s.rank] || 0;
+        var orbits = '<span class="dashlb-orbit" aria-hidden="true"></span>'.repeat(ringCount);
         return '<li class="dashlbcard' + (s.is_you ? ' is-you' : '') + (s.rank <= 3 ? ' is-top is-top' + s.rank : '') + '">' +
-          '<span class="dashlbcard-ava"><img src="' + esc(pic) + '" alt="" width="64" height="64" loading="lazy" ' +
+          '<span class="dashlbcard-ava">' + orbits + '<img src="' + esc(pic) + '" alt="" width="64" height="64" loading="lazy" ' +
           'onerror="this.onerror=null;this.src=\'' + esc(ava) + '\'">' +
           '<b class="dashlbcard-rank" aria-label="Rank ' + esc(String(s.rank)) + '">' + esc(String(s.rank)) + '</b></span>' +
           '<span class="dashlbcard-name">' + esc(s.is_you ? 'You' : s.name) + '</span>' +
