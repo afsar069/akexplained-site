@@ -8,8 +8,9 @@
 --
 -- ARCHITECTURE (owner's instinct, and the right one): the image FILE goes into a Storage
 -- BUCKET, never into the Postgres database. The database keeps only a short text path to
--- the file. The bucket itself hard-caps every file at 200 KB and to image/webp, so even a
--- bypassed browser cannot push a big or wrong-type file.
+-- the file. The bucket itself hard-caps every file at 100 KB and to image/webp, so even a
+-- bypassed browser cannot push a big or wrong-type file. The browser compresses the photo
+-- to a centre-cropped square WebP aiming for ~20-30 KB (owner, 2026-11-29).
 --
 -- WHERE THE FILE LIVES: bucket `avatars`, object name `<user_id>/<timestamp>.webp`. The
 -- folder is the owner's user id, which the Storage policies below pin down, so one student
@@ -42,9 +43,9 @@ begin
   end if;
 end $$;
 
--- 2. The bucket: public read, 200 KB per file, WebP only (a server-side hard gate).
+-- 2. The bucket: public read, 100 KB per file, WebP only (a server-side hard gate).
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('avatars', 'avatars', true, 204800, array['image/webp'])
+values ('avatars', 'avatars', true, 102400, array['image/webp'])
 on conflict (id) do update
   set public = excluded.public,
       file_size_limit = excluded.file_size_limit,
