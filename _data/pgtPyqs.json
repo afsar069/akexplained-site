@@ -24,6 +24,16 @@
     "rev": 1
   },
   {
+    "slug": "2004",
+    "year": 2004,
+    "access": "login",
+    "setId": "up-pgt-english-2004",
+    "title": "UP PGT English 2004 paper",
+    "session": "2004",
+    "count": 113,
+    "rev": 1
+  },
+  {
     "slug": "2006",
     "year": 2006,
     "file": "up-pgt-english-2006",
