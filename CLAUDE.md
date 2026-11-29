@@ -1066,7 +1066,7 @@ question file, and the build stops with a plain message if a file is missing or 
   questions** (the 10-to-100 limit stays for every other page), because a real paper can be longer (the 2006 paper has 122).
 - **Disclaimer** (owner, 2026-11-19, in English): the line in `_includes/pgt-pyq-disclaimer.njk` ("We checked these questions, answers and explanations and corrected
   the doubtful ones ourselves ... AK Explained is not responsible.") sits small at the bottom of the hub and of every test and review page (`.pgt-pyq-disclaimer`
-  in `site.css`). Keep it on any new PYQ page. A year's card also says when questions were left out (`printedCount` minus the file's count).
+  in `site.css`). Keep it on any new PYQ page. **Card copy (owner, 2026-11-29): do not show the missing-question paragraphs under a year's Start/login button.** Keep the year heading, paper name, question count and action; the registry's `printedCount` and `leftOutNote` remain as source metadata.
 - **Adding a year.** The owner sends the solved paper (the 2006 one was a .docx with the key and an explanation under every question) and says it is verified
   except doubtful questions. (1) Tag it (rule 12; ladder in `tools/pyq/PYQ-TAGGER-INSTRUCTIONS.md`; a vocabulary or grammar question has no period) and write
   `assets/questions/up-pgt-english-<year>.json` (setId = file name, ids `up-pgt-english-<year>-qNNN`, frozen). (2) `python3 tools/pyq/check_upload_file.py <file>`.

@@ -64,6 +64,8 @@ _Last updated: 2026-11-29 (global free trial for everyone below, profile photo u
 
 ## UP PGT PYQ year-card layout — 2026-11-29
 
+- The owner then asked to remove the missing-question details below every paper button. Those paragraphs and their unused CSS are removed; each year retains its heading, paper name, count and Start/login action. The source metadata is retained.
+
 - Owner requested two cards in each laptop row, keeping the year headings above them. The PYQ hub now places year groups in two columns above 760px and one column below, with each paper filling its year card. The CSS is scoped to this hub.
 - Checked at 320, 375, 760, 768, 1024, 1280 and 1440px: the expected one/two-column layout, oldest-first order, no sideways overflow, usable Start/login buttons, and mouse/keyboard year disclosure. The PGT MCQ hub layout is unchanged. Eleventy built 937 pages and the internal link check passed.
 
