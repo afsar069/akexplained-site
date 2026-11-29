@@ -62,6 +62,11 @@ _Last updated: 2026-11-29 (global free trial for everyone below, profile photo u
 - **Live DB housekeeping:** dropped the unused `attempts_user_topic_idx` index (0 scans since stats began; dashboard groups by topic client-side, leaderboard does a full pass). Freed ~304 kB (attempts 1504 kB → 1200 kB). Reversible; the restore line is in the migration `20261129120000_drop_unused_attempts_topic_index.sql` (applied to the live project and read back).
 - Verified: unit test of the marks rule (distinct, latest-wins, cross-source) passed; `node --check` clean; Eleventy built 930 files clean. Not browser-tested live (a one-tile relabel); the owner can eyeball `/dashboard/` after merge.
 
+## UP PGT PYQ year-card layout — 2026-11-29
+
+- Owner requested two cards in each laptop row, keeping the year headings above them. The PYQ hub now places year groups in two columns above 760px and one column below, with each paper filling its year card. The CSS is scoped to this hub.
+- Checked at 320, 375, 760, 768, 1024, 1280 and 1440px: the expected one/two-column layout, oldest-first order, no sideways overflow, usable Start/login buttons, and mouse/keyboard year disclosure. The PGT MCQ hub layout is unchanged. Eleventy built 937 pages and the internal link check passed.
+
 ## UP PGT English 2003 login PYQ — 2026-11-29
 
 - Owner requested the first UP PGT login PYQ with the same access as PGT MCQs and explicitly said not to re-verify questions. The supplied JSON passed the upload checker: 81 questions, rev 1. All question content, notes, tags and IDs remain unchanged; only `examId: "pgt"` and `kind: "mcq-set"` routing metadata were added.

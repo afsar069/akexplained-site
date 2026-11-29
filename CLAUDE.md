@@ -1054,7 +1054,7 @@ and open items: `docs/accounts-status.md` ("START HERE").
 
 ## 23. UP PGT English PYQs — free and login papers (owner, 2026-11-19 / 2026-11-29)
 `/exams/pgt/up-pgt/pyqs/` (`exams/pgt/up-pgt/pyqs/index.njk`) lists previous-year UP PGT English papers **year by year, oldest first**, each year a
-`.pgt-practice-group` with one Start card. Each paper is a CBT page at `/exams/pgt/up-pgt/pyqs/<slug>/` with its review at `.../review/` (`test.njk` and
+`.pgt-practice-group` with one Start card. **Layout (owner, 2026-11-29): two year cards per row above 760px and one per row on smaller screens**, keeping each year heading and disclosure. The scoped `.pgt-pyq-years` grid gives the paper inside each year its full width; other PGT practice hubs keep their existing layout. Each paper is a CBT page at `/exams/pgt/up-pgt/pyqs/<slug>/` with its review at `.../review/` (`test.njk` and
 `review.njk` paginate over `_data/pgtPyqPapers.js`; markup in `_includes/up-pgt-pyq-cbt.njk`). The hub, the two routes, the sitemap lines and the
 `/quizzes/pyq/` card all come from the registry `_data/pgtPyqs.json` (`slug`, `year`, `file`, `printedCount`); the title and question count are read from the
 question file, and the build stops with a plain message if a file is missing or a question is not scoreable.
