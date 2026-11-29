@@ -676,9 +676,21 @@
        mcq_papers_paid_read opens every paid test to every logged-in student. Stop = set it to now. */
     var tForm = el('admTrialForm'), tErr = el('admTrialError'), tOk = el('admTrialOk'),
         tStatus = el('admTrialStatus'), tStop = el('admTrialStop');
+    var ntForm = el('admNewTrialForm'), ntErr = el('admNewTrialError'), ntOk = el('admNewTrialOk'),
+        ntDays = el('admNewTrialDays'), ntOn = el('admNewTrialOn'), ntStatus = el('admNewTrialStatus');
     function trialRefresh() {
-      ctx.client.from('site_access').select('free_trial_until').limit(1).maybeSingle().then(function (res) {
+      ctx.client.from('site_access').select('free_trial_until, signup_trial_days, signup_trial_on').limit(1).maybeSingle().then(function (res) {
         if (res.error) { tStatus.textContent = 'Could not read the trial: ' + res.error.message; show(tStatus); hide(tStop); return; }
+        if (res.data) {
+          if (ntOn) ntOn.checked = !!res.data.signup_trial_on;
+          if (ntDays && res.data.signup_trial_days != null && res.data.signup_trial_days > 0) ntDays.value = res.data.signup_trial_days;
+          if (ntStatus) {
+            ntStatus.textContent = (res.data.signup_trial_on && res.data.signup_trial_days > 0)
+              ? 'New students get ' + res.data.signup_trial_days + ' free day' + (res.data.signup_trial_days > 1 ? 's' : '') + ' at sign-up.'
+              : 'New students do not get a free trial right now.';
+            show(ntStatus);
+          }
+        }
         var until = res.data && res.data.free_trial_until ? new Date(res.data.free_trial_until) : null;
         if (until && until.getTime() > Date.now()) {
           var days = Math.max(1, Math.ceil((until.getTime() - Date.now()) / 86400000));
@@ -717,6 +729,24 @@
           msg(tOk, 'The free trial is off. Paid tests need the pass again.');
           trialRefresh();
         }).catch(function (e) { tStop.disabled = false; alert('Could not stop it: ' + e.message); });
+    });
+
+    /* -- free trial for new students (owner, 2026-11-29): site_access.signup_trial_days -- */
+    ntForm.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(ntErr, ''); msg(ntOk, '');
+      var on = !!(ntOn && ntOn.checked);
+      var days = parseInt(ntDays.value, 10);
+      if (!(days >= 1 && days <= 3650)) { msg(ntErr, 'Days must be from 1 to 3650.'); return; }
+      var btn = ntForm.querySelector('button[type=submit]'); btn.disabled = true;
+      ctx.client.from('site_access').update({ signup_trial_on: on, signup_trial_days: days, updated_at: new Date().toISOString() })
+        .eq('id', true).select('id').then(function (res) {
+          btn.disabled = false;
+          if (res.error || !res.data || !res.data.length) { msg(ntErr, 'Could not save: ' + ((res.error && res.error.message) || 'no change was saved')); return; }
+          msg(ntOk, on
+            ? 'Saved. Every new student now gets ' + days + ' free day' + (days > 1 ? 's' : '') + ' from the day they sign up.'
+            : 'Saved. The new-student free trial is off (the ' + days + '-day setting is kept for when you turn it back on).');
+          trialRefresh();
+        }).catch(function (e) { btn.disabled = false; msg(ntErr, 'Could not save: ' + e.message); });
     });
 
     /* -- orders -- */
