@@ -17,7 +17,11 @@ const spec = require("./mcqSpec.json");
 // Master taxonomy ki list ab ek hi jagah se (Daily wala page bhi yahi maangta hai).
 const tags = require("../tools/taxonomy-ids.js");
 
-const SERIES = { american: "American Literature", indian: "Indian English Literature" };
+const SERIES = {
+  american: "American Literature", indian: "Indian English Literature",
+  history: "History of Literary Criticism", theory: "Literary Theory", "cultural-studies": "Cultural Studies",
+  "indian-poetics": "Indian Poetics", "key-terms": "Key Terms & Concepts"
+};
 
 module.exports = function () {
   const slots = [];

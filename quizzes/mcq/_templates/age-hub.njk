@@ -18,11 +18,12 @@ eleventyExcludeFromCollections: true
 {% set crumbs = [{t:'Home',h:'/'},{t:'Quizzes',h:'/quizzes/'},{t:'MCQ Practice',h:'/quizzes/mcq/'},{t:age.name}] %}
 {% set scripts = ["/assets/nav.js", "/assets/mcq-age.js"] if age.hasPlan else ["/assets/nav.js"] %}
 {% block main %}
+{% set noun = age.noun or "age" %}
 
 <!-- ====== AGE BANNER ====== -->
 <section class="pagehead pagehead-practice" style="--age:{{ age.color }}">
   <div class="wrap">
-    <p class="eyebrow">Practice &middot; MCQ &middot; By Age</p>
+    <p class="eyebrow">Practice &middot; MCQ &middot; {{ age.eyebrow or "By Age" }}</p>
     <div class="agehead-row">
       <div>
         <h1>{{ age.name }}</h1>
@@ -54,10 +55,10 @@ eleventyExcludeFromCollections: true
        Pehli baar aane wale ko chaar khali dabbe nahi, ek saaf patti dikhti hai.
        Jaise hi koi set answer hota hai, mcq-age.js patti hata kar dabbe khol deta hai. -->
   <p class="agehub-fresh" id="ageFresh">
-    <b>Nothing answered yet.</b> Once you start a set, this strip keeps your count for this age &mdash; how many you answered, how many you got right, and what is left.
+    <b>Nothing answered yet.</b> Once you start a set, this strip keeps your count for this {{ noun }} &mdash; how many you answered, how many you got right, and what is left.
   </p>
 
-  <section class="agehub-stats" id="ageStats" aria-label="Your count in this age" hidden>
+  <section class="agehub-stats" id="ageStats" aria-label="Your count in this {{ noun }}" hidden>
     <div class="agehub-stat"><b id="statAnswered">0</b><span>Answered</span></div>
     <div class="agehub-stat is-right"><b id="statRight">&mdash;</b><span>Right</span></div>
     <div class="agehub-stat is-redo"><b id="statRedo">0</b><span>To redo</span></div>
@@ -74,7 +75,7 @@ eleventyExcludeFromCollections: true
     <div>
 
       <div class="agehub-filters">
-        <div class="agehub-field">
+        <div class="agehub-field"{% if age.topics.length < 2 %} hidden{% endif %}>
           <label for="ageTopic">Choose a topic</label>
           <div class="agehub-select">
             <select id="ageTopic">
@@ -103,7 +104,7 @@ eleventyExcludeFromCollections: true
       </p>
 
       <p class="seclede">
-        Fifty questions in each set, the easier ones first. Work through them in order, or jump about. The questions for this age are being written, so the sets open one by one.
+        Fifty questions in each set, the easier ones first. Work through them in order, or jump about. The questions for this {{ noun }} are being written, so the sets open one by one.
       </p>
 
       <section class="agehub-sets" aria-label="The {{ age.setsWord }} question sets">

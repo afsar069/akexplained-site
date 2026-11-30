@@ -4901,3 +4901,7 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .mcq-cat.is-plan .mcq-cat-state{background:#fff;color:var(--mcq-teal);border:1px solid var(--mcq-teal)}
 .mcq-cat.is-plan:hover{border-color:var(--mcq-teal);box-shadow:0 10px 22px -14px rgba(15,118,110,.55);transform:translateY(-2px)}
 .mcq-cat.is-plan:hover .mcq-cat-state{background:var(--mcq-teal);color:#fff}
+
+/* Literary Criticism MCQ series pages (owner, 2026-11-30): up to eight hubs, so four to a line on a wide screen. */
+@media (min-width:761px){.mcq-sec-crit .mcq-agegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1260px){.mcq-sec-crit .mcq-agegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}

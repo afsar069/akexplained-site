@@ -100,7 +100,12 @@ const tradeOf = (a) => a.tradition || "british";
 
 /* Series ka apna shabd: "Colonial ... is the first of five American ages". Indian English me pehla card Introduction
    hai (period nahi), isliye wahan "parts" likhte hain. British ka shabd purana hi hai ("ages"), neeche. */
-const SERIES_WORDS = { american: "American ages", indian: "Indian English parts" };
+const SERIES_WORDS = {
+  american: "American ages", indian: "Indian English parts",
+  // Literary Criticism series (owner, 2026-11-30): one registry entry per hub of the Literary Criticism pages
+  history: "History of Literary Criticism periods", theory: "Literary Theory parts", "cultural-studies": "Cultural Studies parts",
+  "indian-poetics": "Indian Poetics parts", "key-terms": "Key Terms and Concepts parts"
+};
 
 module.exports = function () {
   const sizes = {}, seen = {};
@@ -108,9 +113,9 @@ module.exports = function () {
   const ages = spec.ages.map((a) => {
     const trade = tradeOf(a);
     const total = sizes[trade];
-    const hs = headings(a.article);
+    const hs = a.notesHref && a.notesHref.indexOf("/notes/") !== 0 ? [] : headings(a.article);   // a part page has no article anchors
     const has = (id) => hs.some((h) => h.id === id);
-    const notes = "/notes/" + a.article + "/";
+    const notes = a.notesHref || ("/notes/" + a.article + "/");   // notesHref: a hub of several chapters points at its part page
     const sets = (a.sets || []).map((s) => {
       const id = a.slug + "-set-" + s.n;
       // access: "login" = sawal table me, sirf logged-in student padhe. "paid" abhi bana nahi, isliye build rokta hai.

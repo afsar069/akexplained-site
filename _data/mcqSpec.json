@@ -3403,6 +3403,2035 @@
           "label": "Terms and criticism"
         }
       ]
+    },
+    {
+      "slug": "history-introduction",
+      "name": "Introduction to Literary Criticism",
+      "years": "Classical to 1960",
+      "article": "literary-criticism-introduction",
+      "notesName": "Introduction to Literary Criticism",
+      "color": "#7A5C3E",
+      "image": "/assets/literary-criticism/introduction.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-introduction/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "What criticism is, and what critics do",
+          "meta": "50 questions at each level &middot; The word and its meaning; Criticism is more than fault-finding; Defining and classifying; Analysing; Interpreting; and 2 more",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "What criticism is, and what critics do",
+          "lede": "Fifty questions at each level on: What criticism is, and what critics do."
+        },
+        {
+          "n": 2,
+          "title": "Kinds of criticism",
+          "meta": "50 questions at each level &middot; Theoretical and practical criticism; Impressionistic and judicial criticism; Prescriptive and descriptive criticism; Why the labels overlap; Four ways of looking at a work",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Kinds of criticism",
+          "lede": "Fifty questions at each level on: Kinds of criticism."
+        },
+        {
+          "n": 3,
+          "title": "A map of the whole history",
+          "meta": "50 questions at each level &middot; The classical foundations; Renaissance criticism (1500-1660); Neoclassical criticism (1660-1780); Romantic criticism (1780-1837); Victorian criticism (1837-1901); and 3 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "A map of the whole history",
+          "lede": "Fifty questions at each level on: A map of the whole history."
+        },
+        {
+          "n": 4,
+          "title": "Why criticism matters",
+          "meta": "50 questions at each level &middot; What critics have changed; What criticism gives the reader; Critics who were also writers; How to read this series",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Why criticism matters",
+          "lede": "Fifty questions at each level on: Why criticism matters."
+        }
+      ],
+      "hub": {
+        "title": "Introduction to Literary Criticism MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Introduction to Literary Criticism. Four sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Introduction to Literary Criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Introduction to Literary Criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "Classical to 1960 &middot; Four sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-classical",
+      "name": "Classical Criticism",
+      "years": "c. 428 BCE to 1st century CE",
+      "article": "literary-criticism-classical",
+      "notesName": "Classical Literary Criticism",
+      "color": "#6B5A2E",
+      "image": "/assets/literary-criticism/classical.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-classical/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of classical criticism, and Plato",
+          "meta": "50 questions at each level &middot; Poetry as a public art; From Greece to Rome; A first map; The charge in the Republic; Third from the truth; and 2 more",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of classical criticism, and Plato",
+          "lede": "Fifty questions at each level on: The world of classical criticism, and Plato."
+        },
+        {
+          "n": 2,
+          "title": "Aristotle's Poetics I: imitation, tragedy and plot",
+          "meta": "50 questions at each level &middot; Imitation is natural; The definition of tragedy; The six parts and the plot; A plot that holds together",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Aristotle's Poetics I: imitation, tragedy and plot",
+          "lede": "Fifty questions at each level on: Aristotle's Poetics I: imitation, tragedy and plot."
+        },
+        {
+          "n": 3,
+          "title": "Aristotle's Poetics II: the tragic hero, catharsis, poetry and history",
+          "meta": "50 questions at each level &middot; The tragic hero and the idea of error; Catharsis; Poetry and history; What Aristotle did not say",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Aristotle's Poetics II: the tragic hero, catharsis, poetry and history",
+          "lede": "Fifty questions at each level on: Aristotle's Poetics II: the tragic hero, catharsis, poetry and history."
+        },
+        {
+          "n": 4,
+          "title": "Horace: the Art of Poetry",
+          "meta": "50 questions at each level &middot; Unity and decorum; To profit or to delight; Practical advice for writers; Horace in translation",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Horace: the Art of Poetry",
+          "lede": "Fifty questions at each level on: Horace: the Art of Poetry."
+        },
+        {
+          "n": 5,
+          "title": "Longinus: On the Sublime, and how classical criticism shaped what came after",
+          "meta": "50 questions at each level &middot; An author without a name; What is the sublime?; The five sources; Greatness of soul; After Longinus; and 3 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Longinus: On the Sublime, and how classical criticism shaped what came after",
+          "lede": "Fifty questions at each level on: Longinus: On the Sublime, and how classical criticism shaped what came after."
+        }
+      ],
+      "hub": {
+        "title": "Classical Criticism MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Classical Criticism. Five sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Classical Criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Classical Criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "c. 428 BCE to 1st century CE &middot; Five sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-renaissance",
+      "name": "Renaissance Criticism",
+      "years": "16th-early 17th century",
+      "article": "literary-criticism-renaissance",
+      "notesName": "Renaissance Literary Criticism",
+      "color": "#5B4B6E",
+      "image": "/assets/literary-criticism/renaissance.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-renaissance/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of Renaissance criticism, and the Puritan attack",
+          "meta": "50 questions at each level &middot; The rediscovery of the ancients; Why English critics had to speak up; A map of the age; Humanists and early handbooks; Stephen Gosson and The School of Abuse; and 1 more",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of Renaissance criticism, and the Puritan attack",
+          "lede": "Fifty questions at each level on: The world of Renaissance criticism, and the Puritan attack."
+        },
+        {
+          "n": 2,
+          "title": "Sir Philip Sidney: An Apology for Poetry",
+          "meta": "50 questions at each level &middot; The poet as maker and prophet; The definition of poetry; Poetry above philosophy and history; Answering the four charges; English poetry and drama",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Sir Philip Sidney: An Apology for Poetry",
+          "lede": "Fifty questions at each level on: Sir Philip Sidney: An Apology for Poetry."
+        },
+        {
+          "n": 3,
+          "title": "Handbooks and the quarrel over rhyme, Ben Jonson, and the legacy",
+          "meta": "50 questions at each level &middot; William Webbe and George Puttenham; The quarrel over rhyme: Campion and Daniel; Francis Bacon and the place of poetry; Craft, rules, and decorum; Comedy of humours and the stage; and 4 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Handbooks and the quarrel over rhyme, Ben Jonson, and the legacy",
+          "lede": "Fifty questions at each level on: Handbooks and the quarrel over rhyme, Ben Jonson, and the legacy."
+        }
+      ],
+      "hub": {
+        "title": "Renaissance Criticism MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Renaissance Criticism. Three sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Renaissance Criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Renaissance Criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "16th-early 17th century &middot; Three sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-neoclassical",
+      "name": "Neoclassical Criticism",
+      "years": "1660 to 1784",
+      "article": "literary-criticism-neoclassical",
+      "notesName": "Neoclassical Literary Criticism",
+      "color": "#3E6258",
+      "image": "/assets/literary-criticism/neoclassical.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-neoclassical/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of neoclassical criticism, and John Dryden",
+          "meta": "50 questions at each level &middot; Reason, nature and the ancients; The rise of coffee-houses and periodicals; A map of the age; An Essay of Dramatic Poesy (1668); Defining a play and defending English drama; and 1 more",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of neoclassical criticism, and John Dryden",
+          "lede": "Fifty questions at each level on: The world of neoclassical criticism, and John Dryden."
+        },
+        {
+          "n": 2,
+          "title": "Alexander Pope and Joseph Addison",
+          "meta": "50 questions at each level &middot; The three parts of the poem; Nature, rules and \"True Wit\"; Craft, sound and the generous critic; True wit, Paradise Lost and Chevy Chase; The Pleasures of the Imagination (1712); and 1 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Alexander Pope and Joseph Addison",
+          "lede": "Fifty questions at each level on: Alexander Pope and Joseph Addison."
+        },
+        {
+          "n": 3,
+          "title": "Samuel Johnson, and how neoclassical criticism shaped what came after",
+          "meta": "50 questions at each level &middot; The Preface to Shakespeare (1765); Breaking the three unities; Faults of Shakespeare and the Lives of the Poets; Ideas that stayed; The bridge to the Romantics; and 1 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Samuel Johnson, and how neoclassical criticism shaped what came after",
+          "lede": "Fifty questions at each level on: Samuel Johnson, and how neoclassical criticism shaped what came after."
+        }
+      ],
+      "hub": {
+        "title": "Neoclassical Criticism MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Neoclassical Criticism. Three sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Neoclassical Criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Neoclassical Criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "1660 to 1784 &middot; Three sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-romantic",
+      "name": "Romantic Criticism",
+      "years": "1798 to 1830s",
+      "article": "literary-criticism-romantic",
+      "notesName": "Romantic Literary Criticism",
+      "color": "#7A4A4A",
+      "image": "/assets/literary-criticism/romantic.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-romantic/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of Romantic criticism, and William Wordsworth",
+          "meta": "50 questions at each level &middot; From the mirror to the lamp; Revolutions and reactions; A map of the age; Ordinary life and plain language; Emotion recollected in tranquillity; and 1 more",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of Romantic criticism, and William Wordsworth",
+          "lede": "Fifty questions at each level on: The world of Romantic criticism, and William Wordsworth."
+        },
+        {
+          "n": 2,
+          "title": "Samuel Taylor Coleridge and Percy Bysshe Shelley",
+          "meta": "50 questions at each level &middot; Primary imagination, secondary imagination and fancy; Poetic faith and the nature of a poem; Answering Wordsworth on poetic diction; Peacock's challenge: The Four Ages of Poetry; Reason, imagination and the fading coal; and 1 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Samuel Taylor Coleridge and Percy Bysshe Shelley",
+          "lede": "Fifty questions at each level on: Samuel Taylor Coleridge and Percy Bysshe Shelley."
+        },
+        {
+          "n": 3,
+          "title": "William Hazlitt, and how Romantic criticism shaped what came after",
+          "meta": "50 questions at each level &middot; Poetry as passion and \"gusto\"; Shakespeare and sympathetic imagination; The Spirit of the Age (1825); Ideas that stayed; From the Romantics to the Victorians; and 1 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "William Hazlitt, and how Romantic criticism shaped what came after",
+          "lede": "Fifty questions at each level on: William Hazlitt, and how Romantic criticism shaped what came after."
+        }
+      ],
+      "hub": {
+        "title": "Romantic Criticism MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Romantic Criticism. Three sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Romantic Criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Romantic Criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "1798 to 1830s &middot; Three sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-victorian",
+      "name": "Victorian Criticism",
+      "years": "1837 to 1901",
+      "article": "literary-criticism-victorian",
+      "notesName": "Victorian Literary Criticism",
+      "color": "#4A5E7A",
+      "image": "/assets/literary-criticism/victorian.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-victorian/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of Victorian criticism, and Matthew Arnold",
+          "meta": "50 questions at each level &middot; Moral duty versus art for art's sake; Science, industry and the crisis of faith; A map of the age; Disinterestedness and the function of criticism; Poetry as \"a criticism of life\"; and 1 more",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of Victorian criticism, and Matthew Arnold",
+          "lede": "Fifty questions at each level on: The world of Victorian criticism, and Matthew Arnold."
+        },
+        {
+          "n": 2,
+          "title": "John Ruskin and Walter Pater",
+          "meta": "50 questions at each level &middot; Art as a moral force; The pathetic fallacy; Impressionistic criticism; The \"hard, gem-like flame\" and the condition of music",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "John Ruskin and Walter Pater",
+          "lede": "Fifty questions at each level on: John Ruskin and Walter Pater."
+        },
+        {
+          "n": 3,
+          "title": "Oscar Wilde, and how Victorian criticism shaped what came after",
+          "meta": "50 questions at each level &middot; The Decay of Lying and the reversal of imitation; The Critic as Artist; The Preface to The Picture of Dorian Gray (1891); Ideas that stayed; From the Victorians to Modernism; and 1 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Oscar Wilde, and how Victorian criticism shaped what came after",
+          "lede": "Fifty questions at each level on: Oscar Wilde, and how Victorian criticism shaped what came after."
+        }
+      ],
+      "hub": {
+        "title": "Victorian Criticism MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Victorian Criticism. Three sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Victorian Criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Victorian Criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "1837 to 1901 &middot; Three sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-early-twentieth",
+      "name": "Early Twentieth Century",
+      "years": "1900 to 1930s",
+      "article": "literary-criticism-early-twentieth",
+      "notesName": "Early Twentieth-Century Literary Criticism",
+      "color": "#6E5A3F",
+      "image": "/assets/literary-criticism/early-twentieth.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-early-twentieth/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of early twentieth-century criticism, and A. C. Bradley",
+          "meta": "50 questions at each level &middot; From the poet to the poem; English enters the university; A map of the age; Shakespearean Tragedy (1904); \"Poetry for Poetry's Sake\" (1901/1909)",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of early twentieth-century criticism, and A. C. Bradley",
+          "lede": "Fifty questions at each level on: The world of early twentieth-century criticism, and A. C. Bradley."
+        },
+        {
+          "n": 2,
+          "title": "The reaction to Bradley, T. S. Eliot, and I. A. Richards on language",
+          "meta": "50 questions at each level &middot; The backlash against Bradley; \"Tradition and the Individual Talent\" (1919); The impersonal theory of poetry; Objective correlative and dissociation of sensibility; Two uses of language and pseudo-statements",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The reaction to Bradley, T. S. Eliot, and I. A. Richards on language",
+          "lede": "Fifty questions at each level on: The reaction to Bradley, T. S. Eliot, and I. A. Richards on language."
+        },
+        {
+          "n": 3,
+          "title": "I. A. Richards' Practical Criticism, and the legacy",
+          "meta": "50 questions at each level &middot; Practical Criticism (1929) and the Four Kinds of Meaning; Ideas that stayed; The road to New Criticism and Theory; How to read these three critics",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "I. A. Richards' Practical Criticism, and the legacy",
+          "lede": "Fifty questions at each level on: I. A. Richards' Practical Criticism, and the legacy."
+        }
+      ],
+      "hub": {
+        "title": "Early Twentieth Century MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Early Twentieth Century. Three sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Early Twentieth Century MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Early Twentieth Century. The questions are being written; read the notes in the meantime.",
+        "heroSub": "1900 to 1930s &middot; Three sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "history-mid-twentieth",
+      "name": "Mid Twentieth Century",
+      "years": "1930 to 1960s",
+      "article": "literary-criticism-mid-twentieth",
+      "notesName": "Mid Twentieth-Century Literary Criticism",
+      "color": "#3F5165",
+      "image": "/assets/literary-criticism/mid-twentieth.webp",
+      "tradition": "history",
+      "eyebrow": "History of Literary Criticism",
+      "noun": "period",
+      "notesHref": "/notes/literary-criticism-mid-twentieth/",
+      "notesSub": "The notes behind this hub",
+      "sets": [
+        {
+          "n": 1,
+          "title": "The world of mid twentieth-century criticism, and William Empson",
+          "meta": "50 questions at each level &middot; The triumph of close reading; Two paths: text alone or culture and myth; A map of the age; Seven Types of Ambiguity (1930); Why Empson stands apart",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The world of mid twentieth-century criticism, and William Empson",
+          "lede": "Fifty questions at each level on: The world of mid twentieth-century criticism, and William Empson."
+        },
+        {
+          "n": 2,
+          "title": "F. R. Leavis and the New Critics",
+          "meta": "50 questions at each level &middot; Scrutiny, \"life\" and moral seriousness; The Great Tradition (1948); The \"Two Cultures\" clash; The autonomous text and the two fallacies; Paradox, irony, tension and the heresy of paraphrase",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "F. R. Leavis and the New Critics",
+          "lede": "Fifty questions at each level on: F. R. Leavis and the New Critics."
+        },
+        {
+          "n": 3,
+          "title": "Northrop Frye, and how mid twentieth-century criticism shaped what came after",
+          "meta": "50 questions at each level &middot; Criticism as a science and the order of words; The four mythoi and the five fictional modes; Ideas that stayed; From New Criticism and Frye to Structuralism and Theory; How to read these critics",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Northrop Frye, and how mid twentieth-century criticism shaped what came after",
+          "lede": "Fifty questions at each level on: Northrop Frye, and how mid twentieth-century criticism shaped what came after."
+        }
+      ],
+      "hub": {
+        "title": "Mid Twentieth Century MCQ Practice (History of Literary Criticism) | AK Explained",
+        "description": "History of Literary Criticism MCQ practice: Mid Twentieth Century. Three sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Mid Twentieth Century MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for History of Literary Criticism: Mid Twentieth Century. The questions are being written; read the notes in the meantime.",
+        "heroSub": "1930 to 1960s &middot; Three sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "theory-form-language-and-structure",
+      "name": "Form, language and structure",
+      "years": "7 chapters",
+      "article": "literary-theory-introduction",
+      "notesName": "Literary Theory: Form, language and structure",
+      "color": "#5B4B6E",
+      "image": "/assets/literary-theory/form-language-and-structure.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/form-language-and-structure/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; a review across the whole part: Shklovsky, Jakobson, Propp, Saussure, Lévi-Strauss, Barthes, Genette, Peirce, Umberto Eco, Bakhtin",
+          "topics": [
+            "literary-theory-introduction",
+            "russian-formalism-new-criticism",
+            "literary-theory-saussure",
+            "structuralism",
+            "narratology",
+            "semiotics",
+            "bakhtin-dialogism"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        },
+        {
+          "n": 2,
+          "title": "What literary theory is, and what came before it",
+          "meta": "50 questions at each level &middot; Introduction to Literary Theory &middot; A working definition; Where the word comes from; Literary criticism and literary theory; A newer and wider meaning of theory; An old habit with a new name; and 2 more",
+          "topics": [
+            "literary-theory-introduction"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "What literary theory is, and what came before it",
+          "lede": "Fifty questions at each level on: What literary theory is, and what came before it."
+        },
+        {
+          "n": 3,
+          "title": "The rise of Theory, and the ideas many theories share",
+          "meta": "50 questions at each level &middot; Introduction to Literary Theory &middot; Why the old agreement came under pressure; A timeline of Theory; The quarrels over Theory; Five recurring ideas; The subject, the text and discourse; and 1 more",
+          "topics": [
+            "literary-theory-introduction"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The rise of Theory, and the ideas many theories share",
+          "lede": "Fifty questions at each level on: The rise of Theory, and the ideas many theories share."
+        },
+        {
+          "n": 4,
+          "title": "How theory works, the case against it, and the landmark works of each school",
+          "meta": "50 questions at each level &middot; Introduction to Literary Theory &middot; One story, many questions; Reading a theory with care; The case against Theory; After the age of grand theory",
+          "topics": [
+            "literary-theory-introduction"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "How theory works, the case against it, and the landmark works of each school",
+          "lede": "Fifty questions at each level on: How theory works, the case against it, and the landmark works of each school."
+        },
+        {
+          "n": 5,
+          "title": "Where Russian Formalism came from; literariness and defamiliarization",
+          "meta": "50 questions at each level &middot; Russian Formalism and the Prague Circle &middot; A new kind of literary study; Two centres of the movement; Art in a changing society; Literariness and the literary device; Defamiliarization and habitual perception",
+          "topics": [
+            "russian-formalism-new-criticism"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where Russian Formalism came from; literariness and defamiliarization",
+          "lede": "Fifty questions at each level on: Where Russian Formalism came from; literariness and defamiliarization."
+        },
+        {
+          "n": 6,
+          "title": "Practical language, fabula and syuzhet, the dominant; Shklovsky and Jakobson",
+          "meta": "50 questions at each level &middot; Russian Formalism and the Prague Circle &middot; Practical language and the poetic function; Fabula and syuzhet; Literary change and the dominant; Viktor Shklovsky (1893-1984); Roman Jakobson (1896-1982)",
+          "topics": [
+            "russian-formalism-new-criticism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Practical language, fabula and syuzhet, the dominant; Shklovsky and Jakobson",
+          "lede": "Fifty questions at each level on: Practical language, fabula and syuzhet, the dominant; Shklovsky and Jakobson."
+        },
+        {
+          "n": 7,
+          "title": "Eichenbaum, Tynianov, Propp and the Prague Circle",
+          "meta": "50 questions at each level &middot; Russian Formalism and the Prague Circle &middot; Boris Eichenbaum (1886-1959); Yuri Tynianov (1894-1943); Vladimir Propp (1895-1970); The Prague Linguistic Circle and Jan Mukařovský (1891-1975)",
+          "topics": [
+            "russian-formalism-new-criticism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Eichenbaum, Tynianov, Propp and the Prague Circle",
+          "lede": "Fifty questions at each level on: Eichenbaum, Tynianov, Propp and the Prague Circle."
+        },
+        {
+          "n": 8,
+          "title": "Reading with Russian Formalism, its limits and its legacy",
+          "meta": "50 questions at each level &middot; Russian Formalism and the Prague Circle &middot; The crossing seen again; Tolstoy's horse; The case against Russian Formalism; What lasted and what came next; How to read these thinkers",
+          "topics": [
+            "russian-formalism-new-criticism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with Russian Formalism, its limits and its legacy",
+          "lede": "Fifty questions at each level on: Reading with Russian Formalism, its limits and its legacy."
+        },
+        {
+          "n": 9,
+          "title": "New Criticism and how it differs from Russian Formalism",
+          "meta": "25 questions at each level &middot; Russian Formalism and the Prague Circle &middot; New Criticism and Russian Formalism side by side",
+          "topics": [
+            "russian-formalism-new-criticism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 25,
+          "titleCase": "New Criticism and how it differs from Russian Formalism",
+          "lede": "Twenty-five questions at each level on: New Criticism and how it differs from Russian Formalism."
+        },
+        {
+          "n": 10,
+          "title": "Where structural linguistics came from; langue, parole and the sign",
+          "meta": "50 questions at each level &middot; Saussure and Structural Linguistics &middot; The nineteenth-century study of language; A different kind of question; A shared system rather than a private invention; Langue and parole; The linguistic sign; and 2 more",
+          "topics": [
+            "literary-theory-saussure"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where structural linguistics came from; langue, parole and the sign",
+          "lede": "Fifty questions at each level on: Where structural linguistics came from; langue, parole and the sign."
+        },
+        {
+          "n": 11,
+          "title": "Value, synchrony and syntagmatic relations; Saussure's Course and semiology",
+          "meta": "50 questions at each level &middot; Saussure and Structural Linguistics &middot; Difference, signification and linguistic value; Synchrony and diachrony; Syntagmatic and associative relations; Saussure and the Course; Semiology and the study of culture; and 1 more",
+          "topics": [
+            "literary-theory-saussure"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Value, synchrony and syntagmatic relations; Saussure's Course and semiology",
+          "lede": "Fifty questions at each level on: Value, synchrony and syntagmatic relations; Saussure's Course and semiology."
+        },
+        {
+          "n": 12,
+          "title": "Reading with structural linguistics, its limits and what remained",
+          "meta": "50 questions at each level &middot; Saussure and Structural Linguistics &middot; Back to the vegetable market; A reading of a literary text; The case against structural linguistics; What remained important; How to read these thinkers",
+          "topics": [
+            "literary-theory-saussure"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with structural linguistics, its limits and what remained",
+          "lede": "Fifty questions at each level on: Reading with structural linguistics, its limits and what remained."
+        },
+        {
+          "n": 13,
+          "title": "Where structuralism came from; difference, binary opposition, signs and codes",
+          "meta": "50 questions at each level &middot; Structuralism &middot; From language to cultural systems; From formalism to structuralism; The growth of French structuralism; The system behind the individual example; Difference and binary opposition; and 1 more",
+          "topics": [
+            "structuralism"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where structuralism came from; difference, binary opposition, signs and codes",
+          "lede": "Fifty questions at each level on: Where structuralism came from; difference, binary opposition, signs and codes."
+        },
+        {
+          "n": 14,
+          "title": "Narrative grammar and roles; Lévi-Strauss, Barthes, Todorov and Greimas",
+          "meta": "50 questions at each level &middot; Structuralism &middot; Narrative grammar and transformation; Roles rather than individual characters; Claude Lévi-Strauss: the structure of myths; Roland Barthes: from myth to the plural text; Tzvetan Todorov: the grammar of stories; and 1 more",
+          "topics": [
+            "structuralism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Narrative grammar and roles; Lévi-Strauss, Barthes, Todorov and Greimas",
+          "lede": "Fifty questions at each level on: Narrative grammar and roles; Lévi-Strauss, Barthes, Todorov and Greimas."
+        },
+        {
+          "n": 15,
+          "title": "Reading with structuralism, its limits and its legacy",
+          "meta": "50 questions at each level &middot; Structuralism &middot; Returning to the village story; A literary example: Shakespeare's The Tempest; The case against structuralism; What structuralism left behind; How to read these thinkers",
+          "topics": [
+            "structuralism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with structuralism, its limits and its legacy",
+          "lede": "Fifty questions at each level on: Reading with structuralism, its limits and its legacy."
+        },
+        {
+          "n": 16,
+          "title": "Where narratology came from; story and discourse, order, duration and frequency",
+          "meta": "50 questions at each level &middot; Narratology &middot; From the study of plot to the study of narrative; The structuralist background; Story, discourse and the act of telling; Narrative order; Narrative duration; and 1 more",
+          "topics": [
+            "narratology"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where narratology came from; story and discourse, order, duration and frequency",
+          "lede": "Fifty questions at each level on: Where narratology came from; story and discourse, order, duration and frequency."
+        },
+        {
+          "n": 17,
+          "title": "Voice and focalization; Genette, Bal, Prince and Chatman",
+          "meta": "50 questions at each level &middot; Narratology &middot; Voice and narrative levels; Focalization and the distribution of knowledge; Gérard Genette and Narrative Discourse; Mieke Bal and the three levels of narrative; Gerald Prince and the reader within the narrative; and 1 more",
+          "topics": [
+            "narratology"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Voice and focalization; Genette, Bal, Prince and Chatman",
+          "lede": "Fifty questions at each level on: Voice and focalization; Genette, Bal, Prince and Chatman."
+        },
+        {
+          "n": 18,
+          "title": "Reading with narratology, its limits and its legacy",
+          "meta": "50 questions at each level &middot; Narratology &middot; Meera's missed train; Pip in Great Expectations; The case against narratology; From classical to postclassical narratology; How to read these thinkers",
+          "topics": [
+            "narratology"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with narratology, its limits and its legacy",
+          "lede": "Fifty questions at each level on: Reading with narratology, its limits and its legacy."
+        },
+        {
+          "n": 19,
+          "title": "Where semiotics came from; the sign, icon, index, symbol, semiosis and codes",
+          "meta": "50 questions at each level &middot; Semiotics &middot; Two routes to the study of signs; The two-part sign and the three-part sign; Icon, index and symbol; Semiosis and the growth of meaning; Codes, signification and communication",
+          "topics": [
+            "semiotics"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where semiotics came from; the sign, icon, index, symbol, semiosis and codes",
+          "lede": "Fifty questions at each level on: Where semiotics came from; the sign, icon, index, symbol, semiosis and codes."
+        },
+        {
+          "n": 20,
+          "title": "Denotation, connotation and myth; Peirce, Eco and Barthes",
+          "meta": "50 questions at each level &middot; Semiotics &middot; Denotation, connotation and myth; Charles Sanders Peirce: signs and reasoning; Umberto Eco: the code and the active reader; Roland Barthes: from ordinary images to cultural criticism",
+          "topics": [
+            "semiotics"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Denotation, connotation and myth; Peirce, Eco and Barthes",
+          "lede": "Fifty questions at each level on: Denotation, connotation and myth; Peirce, Eco and Barthes."
+        },
+        {
+          "n": 21,
+          "title": "Reading with semiotics, its limits and its legacy",
+          "meta": "50 questions at each level &middot; Semiotics &middot; Returning to the tea shop; The handkerchief in Shakespeare's Othello; The case against unrestricted semiotic readings; What lasted and what came next; How to read these thinkers",
+          "topics": [
+            "semiotics"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with semiotics, its limits and its legacy",
+          "lede": "Fifty questions at each level on: Reading with semiotics, its limits and its legacy."
+        },
+        {
+          "n": 22,
+          "title": "Where dialogism came from; the utterance, dialogism and polyphony",
+          "meta": "50 questions at each level &middot; Bakhtin and Dialogism &middot; A thinker in a changing Russia; The Bakhtin Circle and the study of language; From literary form to living voices; The utterance and its listeners; Dialogism and monologism; and 1 more",
+          "topics": [
+            "bakhtin-dialogism"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where dialogism came from; the utterance, dialogism and polyphony",
+          "lede": "Fifty questions at each level on: Where dialogism came from; the utterance, dialogism and polyphony."
+        },
+        {
+          "n": 23,
+          "title": "Heteroglossia, double-voiced discourse, the chronotope and carnival",
+          "meta": "50 questions at each level &middot; Bakhtin and Dialogism &middot; Heteroglossia and the social life of words; Double-voiced discourse; The chronotope and the meeting of worlds; Carnival and the temporary reversal of authority",
+          "topics": [
+            "bakhtin-dialogism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Heteroglossia, double-voiced discourse, the chronotope and carnival",
+          "lede": "Fifty questions at each level on: Heteroglossia, double-voiced discourse, the chronotope and carnival."
+        },
+        {
+          "n": 24,
+          "title": "Bakhtin's major works",
+          "meta": "50 questions at each level &middot; Bakhtin and Dialogism &middot; Dostoevsky and the discovery of polyphony; The Dialogic Imagination and the novel; Rabelais and popular laughter; Speech Genres and Other Late Essays",
+          "topics": [
+            "bakhtin-dialogism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Bakhtin's major works",
+          "lede": "Fifty questions at each level on: Bakhtin's major works."
+        },
+        {
+          "n": 25,
+          "title": "Reading with dialogism, its limits and its legacy",
+          "meta": "50 questions at each level &middot; Bakhtin and Dialogism &middot; Back at the tea stall; A literary example: Don Quixote; The case against dialogism; From dialogue to intertextuality and cultural studies; How to read these thinkers",
+          "topics": [
+            "bakhtin-dialogism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with dialogism, its limits and its legacy",
+          "lede": "Fifty questions at each level on: Reading with dialogism, its limits and its legacy."
+        }
+      ],
+      "hub": {
+        "title": "Form, language and structure MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Form, language and structure. Twenty-five sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Form, language and structure MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Form, language and structure. The questions are being written; read the notes in the meantime.",
+        "heroSub": "7 chapters &middot; Twenty-five sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "literary-theory-introduction",
+          "label": "Introduction to Literary Theory"
+        },
+        {
+          "value": "russian-formalism-new-criticism",
+          "label": "Russian Formalism and the Prague Circle"
+        },
+        {
+          "value": "literary-theory-saussure",
+          "label": "Saussure and Structural Linguistics"
+        },
+        {
+          "value": "structuralism",
+          "label": "Structuralism"
+        },
+        {
+          "value": "narratology",
+          "label": "Narratology"
+        },
+        {
+          "value": "semiotics",
+          "label": "Semiotics"
+        },
+        {
+          "value": "bakhtin-dialogism",
+          "label": "Bakhtin and Dialogism"
+        }
+      ]
+    },
+    {
+      "slug": "theory-reader-and-meaning",
+      "name": "Reader and meaning",
+      "years": "2 chapters",
+      "article": "phenomenology-hermeneutics",
+      "notesName": "Literary Theory: Reader and meaning",
+      "color": "#3E6258",
+      "image": "/assets/literary-theory/reader-and-meaning.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/reader-and-meaning/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; a review across the whole part: Husserl, Heidegger, Gadamer, Ricoeur, Iser, Jauss, Fish, Rosenblatt, Holland",
+          "topics": [
+            "phenomenology-hermeneutics",
+            "reader-response-reception-theory"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        },
+        {
+          "n": 2,
+          "title": "Where phenomenology came from; intentionality, the epoché and being-in-the-world",
+          "meta": "50 questions at each level &middot; Phenomenology and Hermeneutics &middot; Before the twentieth century; A new starting point in experience; Intentionality: consciousness is directed; The epoché and the phenomenological reduction; Being-in-the-world: Heidegger's turn",
+          "topics": [
+            "phenomenology-hermeneutics"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where phenomenology came from; intentionality, the epoché and being-in-the-world",
+          "lede": "Fifty questions at each level on: Where phenomenology came from; intentionality, the epoché and being-in-the-world."
+        },
+        {
+          "n": 3,
+          "title": "The hermeneutic circle, from speech to text; Husserl, Heidegger, Gadamer and Ricoeur",
+          "meta": "50 questions at each level &middot; Phenomenology and Hermeneutics &middot; The hermeneutic circle; From a spoken word to a written text; Edmund Husserl (1859-1938); Martin Heidegger (1889-1976); Hans-Georg Gadamer (1900-2002); and 1 more",
+          "topics": [
+            "phenomenology-hermeneutics"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The hermeneutic circle, from speech to text; Husserl, Heidegger, Gadamer and Ricoeur",
+          "lede": "Fifty questions at each level on: The hermeneutic circle, from speech to text; Husserl, Heidegger, Gadamer and Ricoeur."
+        },
+        {
+          "n": 4,
+          "title": "Reading with phenomenology and hermeneutics, its limits and what lasted",
+          "meta": "50 questions at each level &middot; Phenomenology and Hermeneutics &middot; Returning to the letter; A literary example: Mrs Dalloway; The case against phenomenology and hermeneutics; What lasted and what came next; How to read these thinkers",
+          "topics": [
+            "phenomenology-hermeneutics"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with phenomenology and hermeneutics, its limits and what lasted",
+          "lede": "Fifty questions at each level on: Reading with phenomenology and hermeneutics, its limits and what lasted."
+        },
+        {
+          "n": 5,
+          "title": "Where reader-response came from; the reader, the implied reader and the horizon of expectations",
+          "meta": "50 questions at each level &middot; Reader-Response and Reception Theory &middot; From the finished object to the experience of reading; Two paths towards the reader; The Constance School; The reader and the literary work; Gaps, anticipation and the implied reader; and 1 more",
+          "topics": [
+            "reader-response-reception-theory"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where reader-response came from; the reader, the implied reader and the horizon of expectations",
+          "lede": "Fifty questions at each level on: Where reader-response came from; the reader, the implied reader and the horizon of expectations."
+        },
+        {
+          "n": 6,
+          "title": "Communities of readers and transaction; Rosenblatt, Holland, Jauss and Iser",
+          "meta": "50 questions at each level &middot; Reader-Response and Reception Theory &middot; Communities of readers; Transaction and personal identity; Louise Rosenblatt: reading as an event; Norman Holland: reading and the self; Hans Robert Jauss: literature has a history of readers; and 1 more",
+          "topics": [
+            "reader-response-reception-theory"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Communities of readers and transaction; Rosenblatt, Holland, Jauss and Iser",
+          "lede": "Fifty questions at each level on: Communities of readers and transaction; Rosenblatt, Holland, Jauss and Iser."
+        },
+        {
+          "n": 7,
+          "title": "Fish, reading with reader-response, its limits and what lasted",
+          "meta": "50 questions at each level &middot; Reader-Response and Reception Theory &middot; Stanley Fish: from the reading process to communities; Returning to the railway platform; A literary example: Great Expectations; The case against unrestricted interpretation; What lasted and what came next; and 1 more",
+          "topics": [
+            "reader-response-reception-theory"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Fish, reading with reader-response, its limits and what lasted",
+          "lede": "Fifty questions at each level on: Fish, reading with reader-response, its limits and what lasted."
+        }
+      ],
+      "hub": {
+        "title": "Reader and meaning MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Reader and meaning. Seven sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Reader and meaning MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Reader and meaning. The questions are being written; read the notes in the meantime.",
+        "heroSub": "2 chapters &middot; Seven sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "phenomenology-hermeneutics",
+          "label": "Phenomenology and Hermeneutics"
+        },
+        {
+          "value": "reader-response-reception-theory",
+          "label": "Reader-Response and Reception Theory"
+        }
+      ]
+    },
+    {
+      "slug": "theory-beyond-structure",
+      "name": "Beyond structure",
+      "years": "2 chapters",
+      "article": "literary-theory-post-structuralism",
+      "notesName": "Literary Theory: Beyond structure",
+      "color": "#7A4A4A",
+      "image": "/assets/literary-theory/beyond-structure.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/beyond-structure/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; planned when every chapter of this part has an article",
+          "topics": [
+            "literary-theory-post-structuralism",
+            "literary-theory-deconstruction"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        },
+        {
+          "n": 2,
+          "title": "Where post-structuralism came from; the limits of final meaning, discourse and power-knowledge",
+          "meta": "50 questions at each level &middot; Post-structuralism &middot; From the study of language to the limits of structure; A change in the intellectual climate; Meaning and the limits of a final reading; Discourse and the production of knowledge; Power, knowledge and the making of subjects",
+          "topics": [],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where post-structuralism came from; the limits of final meaning, discourse and power-knowledge",
+          "lede": "Fifty questions at each level on: Where post-structuralism came from; the limits of final meaning, discourse and power-knowledge."
+        },
+        {
+          "n": 3,
+          "title": "Intertextuality and the divided subject; Barthes, Foucault, Kristeva and Lacan",
+          "meta": "50 questions at each level &middot; Post-structuralism &middot; Other texts within a text; A subject divided by language; Roland Barthes (1915-1980): from the author to the text; Michel Foucault (1926-1984): from the author to the institution; Julia Kristeva (born 1941): the text in motion; and 1 more",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Intertextuality and the divided subject; Barthes, Foucault, Kristeva and Lacan",
+          "lede": "Fifty questions at each level on: Intertextuality and the divided subject; Barthes, Foucault, Kristeva and Lacan."
+        },
+        {
+          "n": 4,
+          "title": "Reading with post-structuralism, its limits and what lasted",
+          "meta": "50 questions at each level &middot; Post-structuralism &middot; Back to the college magazine; Reading Shakespeare's Hamlet; The case against post-structuralism; What lasted and what came next; How to read these thinkers",
+          "topics": [],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with post-structuralism, its limits and what lasted",
+          "lede": "Fifty questions at each level on: Reading with post-structuralism, its limits and what lasted."
+        }
+      ],
+      "hub": {
+        "title": "Beyond structure MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Beyond structure. Four sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Beyond structure MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Beyond structure. The questions are being written; read the notes in the meantime.",
+        "heroSub": "2 chapters &middot; Four sets planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "theory-society-history-and-culture",
+      "name": "Society, history and culture",
+      "years": "2 chapters",
+      "article": "literary-theory-marxist",
+      "notesName": "Literary Theory: Society, history and culture",
+      "color": "#4A5E7A",
+      "image": "/assets/literary-theory/society-history-and-culture.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/society-history-and-culture/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; a review across the whole part: Lukács, Brecht, Gramsci, Althusser, Williams, Eagleton, Jameson, Greenblatt, Montrose, Dollimore, Sinfield",
+          "topics": [
+            "literary-theory-marxist",
+            "literary-theory-new-historicism"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        },
+        {
+          "n": 2,
+          "title": "Where Marxist literary theory came from; class, alienation, and base and superstructure",
+          "meta": "50 questions at each level &middot; Marxist Literary Theory &middot; A changing world of work; Materialism and the turn towards history; From social theory to literary criticism; Class and the organisation of labour; Alienation and commodities; and 1 more",
+          "topics": [
+            "literary-theory-marxist"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where Marxist literary theory came from; class, alienation, and base and superstructure",
+          "lede": "Fifty questions at each level on: Where Marxist literary theory came from; class, alienation, and base and superstructure."
+        },
+        {
+          "n": 3,
+          "title": "Ideology and literature as a social practice; Lukács and Brecht",
+          "meta": "50 questions at each level &middot; Marxist Literary Theory &middot; Ideology and the meaning of common sense; Literature as a shaped social practice; Georg Lukács: the novel and the social whole; Bertolt Brecht: making the familiar strange",
+          "topics": [
+            "literary-theory-marxist"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Ideology and literature as a social practice; Lukács and Brecht",
+          "lede": "Fifty questions at each level on: Ideology and literature as a social practice; Lukács and Brecht."
+        },
+        {
+          "n": 4,
+          "title": "Gramsci, Althusser, Williams, Eagleton and Jameson",
+          "meta": "50 questions at each level &middot; Marxist Literary Theory &middot; Antonio Gramsci: how consent is won; Louis Althusser: becoming a subject; Raymond Williams: culture as lived practice; Terry Eagleton: the conditions of literary production; Fredric Jameson: the political unconscious",
+          "topics": [
+            "literary-theory-marxist"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Gramsci, Althusser, Williams, Eagleton and Jameson",
+          "lede": "Fifty questions at each level on: Gramsci, Althusser, Williams, Eagleton and Jameson."
+        },
+        {
+          "n": 5,
+          "title": "Reading with Marxist literary theory, its limits and what lasted",
+          "meta": "50 questions at each level &middot; Marxist Literary Theory &middot; Returning to Nisha's factory; Charles Dickens and industrial society; The case against Marxist literary theory; What lasted and what came next; How to read these thinkers",
+          "topics": [
+            "literary-theory-marxist"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with Marxist literary theory, its limits and what lasted",
+          "lede": "Fifty questions at each level on: Reading with Marxist literary theory, its limits and what lasted."
+        },
+        {
+          "n": 6,
+          "title": "Where New Historicism and Cultural Materialism came from; the historicity of texts and self-fashioning",
+          "meta": "50 questions at each level &middot; New Historicism and Cultural Materialism &middot; History returns to literary studies; The American and British developments; Foucault and Williams: two important foundations; The historicity of texts and the textuality of history; Reading literary and non-literary texts together; and 1 more",
+          "topics": [
+            "literary-theory-new-historicism"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where New Historicism and Cultural Materialism came from; the historicity of texts and self-fashioning",
+          "lede": "Fifty questions at each level on: Where New Historicism and Cultural Materialism came from; the historicity of texts and self-fashioning."
+        },
+        {
+          "n": 7,
+          "title": "Cultural poetics, subversion and containment, cultural materialism; Greenblatt, Montrose, Dollimore and Sinfield",
+          "meta": "50 questions at each level &middot; New Historicism and Cultural Materialism &middot; Cultural poetics and the circulation of social energy; Subversion and containment; Cultural materialism, hegemony and dissidence; Stephen Greenblatt: the theatre of power; Louis Montrose: gender, imagination and history; and 2 more",
+          "topics": [
+            "literary-theory-new-historicism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Cultural poetics, subversion and containment, cultural materialism; Greenblatt, Montrose, Dollimore and Sinfield",
+          "lede": "Fifty questions at each level on: Cultural poetics, subversion and containment, cultural materialism; Greenblatt, Montrose, Dollimore and Sinfield."
+        },
+        {
+          "n": 8,
+          "title": "Reading with New Historicism and Cultural Materialism, its limits and its legacy",
+          "meta": "50 questions at each level &middot; New Historicism and Cultural Materialism &middot; Returning to Farah's photograph; A literary example: Shakespeare's Richard II; The case against New Historicism and Cultural Materialism; Differences and continuing influence; How to read these thinkers",
+          "topics": [
+            "literary-theory-new-historicism"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with New Historicism and Cultural Materialism, its limits and its legacy",
+          "lede": "Fifty questions at each level on: Reading with New Historicism and Cultural Materialism, its limits and its legacy."
+        }
+      ],
+      "hub": {
+        "title": "Society, history and culture MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Society, history and culture. Eight sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Society, history and culture MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Society, history and culture. The questions are being written; read the notes in the meantime.",
+        "heroSub": "2 chapters &middot; Eight sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "literary-theory-marxist",
+          "label": "Marxist Literary Theory"
+        },
+        {
+          "value": "literary-theory-new-historicism",
+          "label": "New Historicism and Cultural Materialism"
+        }
+      ]
+    },
+    {
+      "slug": "theory-mind-and-myth",
+      "name": "Mind and myth",
+      "years": "2 chapters",
+      "article": "literary-theory-psychoanalytic",
+      "notesName": "Literary Theory: Mind and myth",
+      "color": "#6E5A3F",
+      "image": "/assets/literary-theory/mind-and-myth.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/mind-and-myth/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; a review across the whole part: Freud, Jung, Klein, Lacan, Bloom, Bodkin, Frye, Campbell, Frazer",
+          "topics": [
+            "literary-theory-psychoanalytic",
+            "literary-theory-myth-archetypal"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        },
+        {
+          "n": 2,
+          "title": "Where psychoanalytic criticism came from; the divided mind, dreams, desire and defences",
+          "meta": "50 questions at each level &middot; Psychoanalytic Criticism &middot; Before the discovery of a new method; From the consulting room to the library; A family of approaches rather than one doctrine; Consciousness, repression and the divided mind; Dreams and the transformation of wishes; and 2 more",
+          "topics": [
+            "literary-theory-psychoanalytic"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where psychoanalytic criticism came from; the divided mind, dreams, desire and defences",
+          "lede": "Fifty questions at each level on: Where psychoanalytic criticism came from; the divided mind, dreams, desire and defences."
+        },
+        {
+          "n": 3,
+          "title": "Freud, Jung, Klein, Lacan and Bloom",
+          "meta": "50 questions at each level &middot; Psychoanalytic Criticism &middot; Sigmund Freud (1856-1939): reading beneath the surface; Carl Gustav Jung (1875-1961): the traveller and the shared story; Melanie Klein (1882-1960): the loved and feared object; Jacques Lacan (1901-1981): a self made through images and words; Harold Bloom (1930-2019): the struggle with earlier poets",
+          "topics": [
+            "literary-theory-psychoanalytic"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Freud, Jung, Klein, Lacan and Bloom",
+          "lede": "Fifty questions at each level on: Freud, Jung, Klein, Lacan and Bloom."
+        },
+        {
+          "n": 4,
+          "title": "Reading with psychoanalytic criticism, its limits and what lasted",
+          "meta": "50 questions at each level &middot; Psychoanalytic Criticism &middot; Returning to Ravi's classroom; A real example from Shakespeare; The case against psychoanalytic criticism; What lasted and what came next; How to read these thinkers",
+          "topics": [
+            "literary-theory-psychoanalytic"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with psychoanalytic criticism, its limits and what lasted",
+          "lede": "Fifty questions at each level on: Reading with psychoanalytic criticism, its limits and what lasted."
+        },
+        {
+          "n": 5,
+          "title": "Where myth and archetypal criticism came from; the ideas of Frazer, Jung, Frye and Campbell",
+          "meta": "50 questions at each level &middot; Myth and Archetypal Criticism &middot; From sacred stories to literary patterns; Frazer and the rise of comparative anthropology; From anthropology to psychology and literature; Frazer: magic, ritual and renewal; Jung: patterns beneath conscious experience; and 2 more",
+          "topics": [
+            "literary-theory-myth-archetypal"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Where myth and archetypal criticism came from; the ideas of Frazer, Jung, Frye and Campbell",
+          "lede": "Fifty questions at each level on: Where myth and archetypal criticism came from; the ideas of Frazer, Jung, Frye and Campbell."
+        },
+        {
+          "n": 6,
+          "title": "Frazer and Jung compared; Bodkin, Frye and Campbell",
+          "meta": "50 questions at each level &middot; Myth and Archetypal Criticism &middot; Frazer and Jung: two different explanations; Maud Bodkin: from the psyche to the poem; Northrop Frye: a grammar of literary forms; Joseph Campbell: the hero's many faces",
+          "topics": [
+            "literary-theory-myth-archetypal"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Frazer and Jung compared; Bodkin, Frye and Campbell",
+          "lede": "Fifty questions at each level on: Frazer and Jung compared; Bodkin, Frye and Campbell."
+        },
+        {
+          "n": 7,
+          "title": "Reading with myth and archetypal criticism, its limits and what lasted",
+          "meta": "50 questions at each level &middot; Myth and Archetypal Criticism &middot; Returning to Tara's village; Reading a real poem: The Waste Land; The case against myth and archetypal criticism; What lasted; How to read these thinkers",
+          "topics": [
+            "literary-theory-myth-archetypal"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Reading with myth and archetypal criticism, its limits and what lasted",
+          "lede": "Fifty questions at each level on: Reading with myth and archetypal criticism, its limits and what lasted."
+        }
+      ],
+      "hub": {
+        "title": "Mind and myth MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Mind and myth. Seven sets are planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Mind and myth MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Mind and myth. The questions are being written; read the notes in the meantime.",
+        "heroSub": "2 chapters &middot; Seven sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "literary-theory-psychoanalytic",
+          "label": "Psychoanalytic Criticism"
+        },
+        {
+          "value": "literary-theory-myth-archetypal",
+          "label": "Myth and Archetypal Criticism"
+        }
+      ]
+    },
+    {
+      "slug": "theory-gender-and-sexuality",
+      "name": "Gender and sexuality",
+      "years": "4 chapters",
+      "article": "literary-theory-feminism-anglo-american",
+      "notesName": "Literary Theory: Gender and sexuality",
+      "color": "#3F5165",
+      "image": "/assets/literary-theory/gender-and-sexuality.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/gender-and-sexuality/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; planned when every chapter of this part has an article",
+          "topics": [
+            "literary-theory-feminism-anglo-american",
+            "literary-theory-french-feminism",
+            "literary-theory-intersectional-feminism",
+            "literary-theory-gender-queer"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        }
+      ],
+      "hub": {
+        "title": "Gender and sexuality MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Gender and sexuality. One set is planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Gender and sexuality MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Gender and sexuality. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; One set planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "theory-race-empire-and-nation",
+      "name": "Empire, race and postcolonial thought",
+      "years": "3 chapters",
+      "article": "literary-theory-postcolonial",
+      "notesName": "Literary Theory: Empire, race and postcolonial thought",
+      "color": "#7A5C3E",
+      "image": "/assets/literary-theory/race-empire-and-nation.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/race-empire-and-nation/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; planned when every chapter of this part has an article",
+          "topics": [
+            "literary-theory-postcolonial",
+            "literary-theory-subaltern-studies",
+            "literary-theory-race-africana"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        }
+      ],
+      "hub": {
+        "title": "Empire, race and postcolonial thought MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Empire, race and postcolonial thought. One set is planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Empire, race and postcolonial thought MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Empire, race and postcolonial thought. The questions are being written; read the notes in the meantime.",
+        "heroSub": "3 chapters &middot; One set planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "theory-postmodern-and-contemporary",
+      "name": "Postmodern and contemporary",
+      "years": "6 chapters",
+      "article": "literary-theory-postmodernism",
+      "notesName": "Literary Theory: Postmodern and contemporary",
+      "color": "#6B5A2E",
+      "image": "/assets/literary-theory/postmodern-and-contemporary.webp",
+      "tradition": "theory",
+      "eyebrow": "Literary Theory",
+      "noun": "part",
+      "notesHref": "/literary-criticism/literary-theory/postmodern-and-contemporary/",
+      "notesSub": "The chapters of this part",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole part",
+          "meta": "50 questions at each level &middot; planned when every chapter of this part has an article",
+          "topics": [
+            "literary-theory-postmodernism",
+            "literary-theory-ecocriticism",
+            "literary-theory-posthumanism",
+            "literary-theory-trauma-memory",
+            "literary-theory-translation-world-literature",
+            "literary-theory-newer-directions"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole part",
+          "lede": "Fifty questions at each level on: Across the whole part."
+        }
+      ],
+      "hub": {
+        "title": "Postmodern and contemporary MCQ Practice (Literary Theory) | AK Explained",
+        "description": "Literary Theory MCQ practice: Postmodern and contemporary. One set is planned. The questions are being written; the notes are ready to read.",
+        "ogTitle": "Postmodern and contemporary MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Literary Theory: Postmodern and contemporary. The questions are being written; read the notes in the meantime.",
+        "heroSub": "6 chapters &middot; One set planned, questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "cultural-studies-culture-class-and-ideology",
+      "name": "Culture, class and ideology",
+      "years": "5 chapters",
+      "article": "cultural-studies-introduction",
+      "notesName": "Cultural Studies: Culture, class and ideology",
+      "color": "#3E6258",
+      "image": "/assets/cultural-studies/culture-class-and-ideology.webp",
+      "tradition": "cultural-studies",
+      "eyebrow": "Cultural Studies",
+      "noun": "part",
+      "notesHref": "/literary-criticism/cultural-studies/culture-class-and-ideology/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Culture, class and ideology MCQ Practice (Cultural Studies) | AK Explained",
+        "description": "Cultural Studies MCQ practice: Culture, class and ideology. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Culture, class and ideology MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Cultural Studies: Culture, class and ideology. The questions are being written; read the notes in the meantime.",
+        "heroSub": "5 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "cultural-studies-popular-culture-media-and-subculture",
+      "name": "Popular culture, media and subculture",
+      "years": "4 chapters",
+      "article": "cultural-studies-frankfurt-school",
+      "notesName": "Cultural Studies: Popular culture, media and subculture",
+      "color": "#7A4A4A",
+      "image": "/assets/cultural-studies/popular-culture-media-and-subculture.webp",
+      "tradition": "cultural-studies",
+      "eyebrow": "Cultural Studies",
+      "noun": "part",
+      "notesHref": "/literary-criticism/cultural-studies/popular-culture-media-and-subculture/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Popular culture, media and subculture MCQ Practice (Cultural Studies) | AK Explained",
+        "description": "Cultural Studies MCQ practice: Popular culture, media and subculture. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Popular culture, media and subculture MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Cultural Studies: Popular culture, media and subculture. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "cultural-studies-identity-diaspora-and-globalisation",
+      "name": "Identity, diaspora and globalisation",
+      "years": "3 chapters",
+      "article": "cultural-studies-gender-identity",
+      "notesName": "Cultural Studies: Identity, diaspora and globalisation",
+      "color": "#4A5E7A",
+      "image": "/assets/cultural-studies/identity-diaspora-and-globalisation.webp",
+      "tradition": "cultural-studies",
+      "eyebrow": "Cultural Studies",
+      "noun": "part",
+      "notesHref": "/literary-criticism/cultural-studies/identity-diaspora-and-globalisation/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Identity, diaspora and globalisation MCQ Practice (Cultural Studies) | AK Explained",
+        "description": "Cultural Studies MCQ practice: Identity, diaspora and globalisation. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Identity, diaspora and globalisation MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Cultural Studies: Identity, diaspora and globalisation. The questions are being written; read the notes in the meantime.",
+        "heroSub": "3 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-drama-rasa-and-the-schools",
+      "name": "Drama, rasa and the schools",
+      "years": "6 chapters",
+      "article": "indian-poetics-introduction",
+      "notesName": "Indian Poetics: Drama, rasa and the schools",
+      "color": "#3F5165",
+      "image": "/assets/indian-poetics/drama-rasa-and-the-schools.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/drama-rasa-and-the-schools/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Drama, rasa and the schools MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Drama, rasa and the schools. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Drama, rasa and the schools MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Drama, rasa and the schools. The questions are being written; read the notes in the meantime.",
+        "heroSub": "6 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-alankara-guna-and-riti",
+      "name": "Alankara, guna and riti",
+      "years": "4 chapters",
+      "article": "indian-poetics-bhamaha",
+      "notesName": "Indian Poetics: Alankara, guna and riti",
+      "color": "#7A5C3E",
+      "image": "/assets/indian-poetics/alankara-guna-and-riti.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/alankara-guna-and-riti/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Alankara, guna and riti MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Alankara, guna and riti. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Alankara, guna and riti MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Alankara, guna and riti. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-dhvani-vakrokti-and-auchitya",
+      "name": "Dhvani, vakrokti and auchitya",
+      "years": "4 chapters",
+      "article": "indian-poetics-anandavardhana",
+      "notesName": "Indian Poetics: Dhvani, vakrokti and auchitya",
+      "color": "#6B5A2E",
+      "image": "/assets/indian-poetics/dhvani-vakrokti-and-auchitya.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/dhvani-vakrokti-and-auchitya/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Dhvani, vakrokti and auchitya MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Dhvani, vakrokti and auchitya. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Dhvani, vakrokti and auchitya MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Dhvani, vakrokti and auchitya. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-later-systems-and-other-traditions",
+      "name": "Later systems and other traditions",
+      "years": "4 chapters",
+      "article": "indian-poetics-mammata",
+      "notesName": "Indian Poetics: Later systems and other traditions",
+      "color": "#5B4B6E",
+      "image": "/assets/indian-poetics/later-systems-and-other-traditions.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/later-systems-and-other-traditions/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Later systems and other traditions MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Later systems and other traditions. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Later systems and other traditions MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Later systems and other traditions. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-medieval-indian-thought",
+      "name": "Medieval Indian thought",
+      "years": "5 chapters",
+      "article": "indian-poetics-jnanesvara",
+      "notesName": "Indian Poetics: Medieval Indian thought",
+      "color": "#3E6258",
+      "image": "/assets/indian-poetics/medieval-indian-thought.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/medieval-indian-thought/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Medieval Indian thought MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Medieval Indian thought. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Medieval Indian thought MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Medieval Indian thought. The questions are being written; read the notes in the meantime.",
+        "heroSub": "5 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-modern-indian-aesthetics",
+      "name": "Modern Indian aesthetics",
+      "years": "7 chapters",
+      "article": "indian-poetics-ghalib",
+      "notesName": "Indian Poetics: Modern Indian aesthetics",
+      "color": "#7A4A4A",
+      "image": "/assets/indian-poetics/modern-indian-aesthetics.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/modern-indian-aesthetics/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Modern Indian aesthetics MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Modern Indian aesthetics. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Modern Indian aesthetics MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Modern Indian aesthetics. The questions are being written; read the notes in the meantime.",
+        "heroSub": "7 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "indian-poetics-nativism-the-margins-and-the-contemporary",
+      "name": "Nativism, the margins and the contemporary",
+      "years": "5 chapters",
+      "article": "indian-poetics-nemade",
+      "notesName": "Indian Poetics: Nativism, the margins and the contemporary",
+      "color": "#4A5E7A",
+      "image": "/assets/indian-poetics/nativism-the-margins-and-the-contemporary.webp",
+      "tradition": "indian-poetics",
+      "eyebrow": "Indian Poetics",
+      "noun": "part",
+      "notesHref": "/literary-criticism/indian-poetics/nativism-the-margins-and-the-contemporary/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Nativism, the margins and the contemporary MCQ Practice (Indian Poetics) | AK Explained",
+        "description": "Indian Poetics MCQ practice: Nativism, the margins and the contemporary. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Nativism, the margins and the contemporary MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Indian Poetics: Nativism, the margins and the contemporary. The questions are being written; read the notes in the meantime.",
+        "heroSub": "5 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-figures-of-speech",
+      "name": "Figures of speech",
+      "years": "5 chapters",
+      "article": "key-terms-comparison",
+      "notesName": "Key Terms & Concepts: Figures of speech",
+      "color": "#6B5A2E",
+      "image": "/assets/key-terms/figures-of-speech.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/figures-of-speech/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Figures of speech MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Figures of speech. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Figures of speech MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Figures of speech. The questions are being written; read the notes in the meantime.",
+        "heroSub": "5 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-sound-metre-and-rhyme",
+      "name": "Sound, metre and rhyme",
+      "years": "6 chapters",
+      "article": "key-terms-sound-devices",
+      "notesName": "Key Terms & Concepts: Sound, metre and rhyme",
+      "color": "#5B4B6E",
+      "image": "/assets/key-terms/sound-metre-and-rhyme.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/sound-metre-and-rhyme/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Sound, metre and rhyme MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Sound, metre and rhyme. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Sound, metre and rhyme MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Sound, metre and rhyme. The questions are being written; read the notes in the meantime.",
+        "heroSub": "6 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-poetic-forms",
+      "name": "Poetic forms",
+      "years": "5 chapters",
+      "article": "key-terms-sonnet",
+      "notesName": "Key Terms & Concepts: Poetic forms",
+      "color": "#3E6258",
+      "image": "/assets/key-terms/poetic-forms.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/poetic-forms/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Poetic forms MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Poetic forms. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Poetic forms MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Poetic forms. The questions are being written; read the notes in the meantime.",
+        "heroSub": "5 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-genres-and-modes",
+      "name": "Genres and modes",
+      "years": "4 chapters",
+      "article": "key-terms-drama-kinds",
+      "notesName": "Key Terms & Concepts: Genres and modes",
+      "color": "#7A4A4A",
+      "image": "/assets/key-terms/genres-and-modes.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/genres-and-modes/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Genres and modes MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Genres and modes. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Genres and modes MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Genres and modes. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-drama-and-narrative",
+      "name": "Drama and narrative",
+      "years": "6 chapters",
+      "article": "key-terms-shape-of-a-play",
+      "notesName": "Key Terms & Concepts: Drama and narrative",
+      "color": "#4A5E7A",
+      "image": "/assets/key-terms/drama-and-narrative.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/drama-and-narrative/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Drama and narrative MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Drama and narrative. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Drama and narrative MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Drama and narrative. The questions are being written; read the notes in the meantime.",
+        "heroSub": "6 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-rhetoric-and-general-terms",
+      "name": "Rhetoric and general terms",
+      "years": "4 chapters",
+      "article": "key-terms-rhetoric-wit",
+      "notesName": "Key Terms & Concepts: Rhetoric and general terms",
+      "color": "#6E5A3F",
+      "image": "/assets/key-terms/rhetoric-and-general-terms.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/rhetoric-and-general-terms/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Rhetoric and general terms MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Rhetoric and general terms. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Rhetoric and general terms MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Rhetoric and general terms. The questions are being written; read the notes in the meantime.",
+        "heroSub": "4 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-terms-of-criticism",
+      "name": "Terms of criticism",
+      "years": "3 chapters",
+      "article": "key-terms-classical",
+      "notesName": "Key Terms & Concepts: Terms of criticism",
+      "color": "#3F5165",
+      "image": "/assets/key-terms/terms-of-criticism.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/terms-of-criticism/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Terms of criticism MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Terms of criticism. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Terms of criticism MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Terms of criticism. The questions are being written; read the notes in the meantime.",
+        "heroSub": "3 chapters &middot; questions coming soon"
+      },
+      "topics": []
+    },
+    {
+      "slug": "key-terms-terms-of-modern-theory",
+      "name": "Terms of modern theory",
+      "years": "7 chapters",
+      "article": "key-terms-structuralism",
+      "notesName": "Key Terms & Concepts: Terms of modern theory",
+      "color": "#7A5C3E",
+      "image": "/assets/key-terms/terms-of-modern-theory.webp",
+      "tradition": "key-terms",
+      "eyebrow": "Key Terms & Concepts",
+      "noun": "part",
+      "notesHref": "/literary-criticism/key-terms/terms-of-modern-theory/",
+      "notesSub": "The chapters of this part",
+      "sets": [],
+      "hub": {
+        "title": "Terms of modern theory MCQ Practice (Key Terms & Concepts) | AK Explained",
+        "description": "Key Terms & Concepts MCQ practice: Terms of modern theory. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "ogTitle": "Terms of modern theory MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Terms of modern theory. The questions are being written; read the notes in the meantime.",
+        "heroSub": "7 chapters &middot; questions coming soon"
+      },
+      "topics": []
     }
   ]
 }
