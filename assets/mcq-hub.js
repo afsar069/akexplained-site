@@ -2,13 +2,13 @@
    MCQ HUB  —  /quizzes/mcq/   (owner, 2026-11-30)
    assets/mcq-hub.js
 
-   The category cards are already in the HTML (made from _data/mcqHubCards.js). A card that is still
-   "Coming soon" because no set was live at build time is opened here when a set of that category
+   The category cards are already in the HTML (made from _data/mcqHubCards.js). A series card that
+   shows "View plan" because no set was live at build time turns into "Open" when a set of that series
    is live NOW, with no rebuild (CLAUDE.md rule 17):
      - a free set is a public file, listed in /assets/mcq-live-ages.json;
      - a login or paid set is a Live row of public.paper_catalog (set id = <age>-set-<n>).
-   A card carries data-ages (the ages of its series) and data-href (its page). If a read fails, nothing
-   changes. It also sends an old link such as /quizzes/mcq/#american-literature to its own page.
+   A card carries data-ages (the ages of its series). If a read fails, nothing changes.
+   It also sends an old link such as /quizzes/mcq/#american-literature to its own page.
    ========================================================= */
 (function () {
   'use strict';
@@ -19,22 +19,21 @@
   };
   if (OLD_HASH[location.hash]) { location.replace(OLD_HASH[location.hash]); return; }
 
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.mcq-cat.is-soon[data-ages][data-href]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.mcq-cat.is-plan[data-ages]'));
   if (!cards.length) return;
 
   function open(card) {
-    card.classList.remove('is-soon');
-    card.removeAttribute('aria-disabled');
-    card.setAttribute('href', card.getAttribute('data-href'));
+    card.classList.remove('is-plan');
     var st = card.querySelector('.mcq-cat-state');
     if (st) st.textContent = 'Open';
+    var meta = card.querySelector('.mcq-cat-meta');
+    if (meta) meta.textContent = meta.textContent.replace(/\s*·\s*Questions coming soon\s*$/, '');
   }
   function slugsOf(card) { return (card.getAttribute('data-ages') || '').split(/\s+/).filter(Boolean); }
   function check(liveAges, setIds) {
     cards.forEach(function (card) {
-      if (!card.classList.contains('is-soon')) return;
-      var slugs = slugsOf(card);
-      var hit = slugs.some(function (s) {
+      if (!card.classList.contains('is-plan')) return;
+      var hit = slugsOf(card).some(function (s) {
         if (liveAges.indexOf(s) >= 0) return true;
         var re = new RegExp('^' + s + '-set-\\d+$');
         return setIds.some(function (id) { return re.test(id); });

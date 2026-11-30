@@ -48,18 +48,18 @@ hubScript: mcq-hub.js
     <div class="sechead">
       <h2>Choose Your MCQ Practice</h2>
     </div>
-    <p class="seclede">Open a category to see its sets. A card marked Coming soon opens when its questions are ready.</p>
+    <p class="seclede">Open a category to see its sets. A card marked Coming soon opens when its questions are ready. A card marked View plan opens a page with the plan of its sets.</p>
 
     <div class="mcq-catgrid">
 {% for c in mcqHubCards.cards %}
-      <a class="mcq-cat{% if not c.live %} is-soon{% endif %}"{% if c.live %} href="{{ c.href }}"{% else %} aria-disabled="true"{% if c.href and c.ages %} data-href="{{ c.href }}"{% endif %}{% endif %}{% if c.ages %} data-ages="{{ c.ages | join(' ') }}"{% endif %}>
+      <a class="mcq-cat{% if c.plan %} is-plan{% elif not c.live %} is-soon{% endif %}"{% if c.live or c.plan %} href="{{ c.href }}"{% else %} aria-disabled="true"{% endif %}{% if c.ages %} data-ages="{{ c.ages | join(' ') }}"{% endif %}>
         <span class="mcq-cat-ic" aria-hidden="true"><img src="/assets/icons/{{ c.icon }}.svg" alt="" width="26" height="26"></span>
         <span class="mcq-cat-txt">
           <strong>{{ c.title }}</strong>
           <span class="mcq-cat-blurb">{{ c.blurb }}</span>
           {%- if c.meta %}<span class="mcq-cat-meta">{{ c.meta }}</span>{% endif %}
         </span>
-        <span class="mcq-cat-state">{% if c.live %}Open{% else %}Coming soon{% endif %}</span>
+        <span class="mcq-cat-state">{% if c.live %}Open{% elif c.plan %}View plan{% else %}Coming soon{% endif %}</span>
       </a>
 {% endfor %}
     </div>
