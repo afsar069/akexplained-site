@@ -4869,3 +4869,32 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .fqq-o li.right{color:#0B5B4D}
 .fqq-x{margin:0 0 4px;font-size:.93rem;color:var(--body)}
 .fqq-t{margin:0;font-size:.85rem;color:var(--body)}
+
+/* ---------- MCQ hub: category cards (owner, 2026-11-30; _data/mcqHubCards.js, assets/mcq-hub.js) ---------- */
+.mcq-catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mcq-cat{
+  display:flex;align-items:flex-start;gap:14px;text-decoration:none;color:inherit;position:relative;
+  background:var(--mcq-paper);border:1px solid var(--mcq-line);border-radius:14px;padding:18px 18px 52px;
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.mcq-cat:not(.is-soon):hover{border-color:var(--mcq-teal);box-shadow:0 10px 22px -14px rgba(15,118,110,.55);transform:translateY(-2px)}
+.mcq-cat-ic{width:46px;height:46px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:#E4F0ED}
+.mcq-cat-txt{flex:1;min-width:0}
+.mcq-cat-txt strong{display:block;font-family:Literata,Georgia,serif;font-size:17px;line-height:1.3;font-weight:600;margin-bottom:4px}
+.mcq-cat-blurb{display:block;font-size:14px;line-height:1.45;color:var(--mcq-ink-soft)}
+.mcq-cat-meta{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--mcq-teal)}
+.mcq-cat-state{
+  position:absolute;left:18px;bottom:14px;display:inline-flex;align-items:center;justify-content:center;
+  min-height:30px;padding:0 16px;border-radius:8px;background:var(--mcq-teal);color:#fff;font-size:13.5px;font-weight:700;line-height:1;
+}
+.mcq-cat:not(.is-soon):hover .mcq-cat-state{background:var(--mcq-teal-deep)}
+.mcq-cat.is-soon{border-style:dashed;cursor:default;background:transparent}
+.mcq-cat.is-soon .mcq-cat-ic{background:#EEF0F2;opacity:.75}
+.mcq-cat.is-soon .mcq-cat-txt strong{color:#5F6B78}
+.mcq-cat.is-soon .mcq-cat-meta{color:#8A97A6}
+.mcq-cat.is-soon .mcq-cat-state{background:none;border:1px dashed #B4BEC9;color:#8A97A6;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.mcq-back{margin:0 0 16px;font-size:.92rem;font-weight:600}
+.mcq-back a{color:var(--teal)}
+.mcq-back a:hover{color:var(--teal-dark)}
+@media (max-width:1040px){.mcq-catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.mcq-catgrid{grid-template-columns:1fr}}

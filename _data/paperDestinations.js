@@ -165,7 +165,7 @@ const DESTINATIONS = [
     autoPage: false,
     usesRegistryPlan: true,
     ages: BRITISH_AGES,
-    hub: "quizzes/mcq/index.html"
+    hub: "quizzes/mcq/british-literature/index.njk"
   },
   /* American Literature MCQ sets (owner, 2026-11-23): the same upload as the British sets, with its own age
      list. The id is <age>-set-N (american-renaissance-set-1) and there is no exam, exactly as for a British
@@ -182,7 +182,7 @@ const DESTINATIONS = [
     autoPage: false,
     usesRegistryPlan: true,
     ages: AMERICAN_AGES,
-    hub: "quizzes/mcq/index.html"
+    hub: "quizzes/mcq/american-literature/index.njk"
   },
   /* Indian English Literature MCQ sets (owner, 2026-11-24): the same upload again, with its own age list (the
      Introduction and the five period articles). The id is <age>-set-N (indian-english-freedom-years-set-1) and
@@ -199,7 +199,7 @@ const DESTINATIONS = [
     autoPage: false,
     usesRegistryPlan: true,
     ages: INDIAN_AGES,
-    hub: "quizzes/mcq/index.html"
+    hub: "quizzes/mcq/indian-english-literature/index.njk"
   }
 ];
 
