@@ -1,0 +1,112 @@
+---
+layout: mcq-hub-layout.njk
+title: "American Literature MCQs — Practice by Age"
+description: "MCQ practice for the five American literary ages, from Colonial to Contemporary. The sets are written and opened one at a time."
+crumbLabel: "American Literature"
+series: american
+eleventyComputed:
+  robots: "{% if not mcqHubCards.bySeries['american'].live %}noindex,follow{% endif %}"
+---
+<!-- The picture is the Daily page's (/assets/daily-header.webp), set in site.css (.pagehead-daily). -->
+<section class="pagehead pagehead-practice pagehead-daily">
+  <span class="mark" aria-hidden="true">M</span>
+  <div class="wrap">
+    <p class="eyebrow">Practice &middot; MCQ &middot; American Literature</p>
+    <h1>American Literature <em>MCQs</em></h1>
+    <p class="lede">Pick an American literary age to see its plan. The sets open one at a time, as the questions are written.</p>
+
+    <nav class="mcq-modes" aria-label="Practice sections">
+      <a href="/quizzes/daily/">Daily Quiz</a>
+      <a href="/quizzes/mcq/" aria-current="true">MCQs</a>
+      <a href="/quizzes/pyq/">PYQs</a>
+      <a href="/quizzes/mock-tests/">Mock Tests</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap mcq-body">
+
+  <p class="mcq-back"><a href="/quizzes/mcq/">&larr; All MCQ categories</a></p>
+
+  <div class="mcq-top">
+
+    <!-- filled by mcq.js when this browser has history -->
+    <section id="carryOn" class="mcq-carry" aria-labelledby="carryTitle" hidden>
+      <div class="mcq-carry-head">
+        <h2 id="carryTitle">Carry On Where You Left</h2>
+        <p>Kept on this device only.</p>
+      </div>
+      <div class="mcq-carry-rows" id="resumeGrid"></div>
+    </section>
+
+  </div>
+
+  <!-- ====== AMERICAN LITERATURE BY AGE (owner, 2026-11-23) ======
+       Five cards in one line, under the British ages. The plan of each age (five sets, six for the
+       biggest) is in _data/mcqSpec.json, and each hub page is built from it. The cards stay
+       "Questions coming soon" and link to their hub through SOON_HUBS in assets/mcq.js. When an age's first
+       set is marked Live on /admin/papers/, assets/mcq.js turns its card into a ready card by itself, with
+       no rebuild (it reads the live paper_catalog, CLAUDE.md rule 17). -->
+  <section class="mcq-sec" id="american-literature">
+    <div class="sechead">
+      <h2>American Literature By Age</h2>
+      <a class="more" href="/english-literature/#american-literature">Read the notes instead &rarr;</a>
+    </div>
+    <p class="seclede">Every American age has a plan of five or six sets of fifty questions. The questions are being written, so the sets open one at a time. Open an age to see its plan.</p>
+
+    <div class="mcq-agegrid">
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="american-colonial" style="--mark:#7A5C3E">
+        <img class="mcq-pic" src="/assets/age-cards/american-colonial-painted.webp" srcset="/assets/age-cards/american-colonial-painted-240.webp 240w, /assets/age-cards/american-colonial-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>American Colonial and Early National</strong>
+          <span class="mcq-years">1600&ndash;1830</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="american-renaissance" style="--mark:#4F6F52">
+        <img class="mcq-pic" src="/assets/age-cards/american-renaissance-painted.webp" srcset="/assets/age-cards/american-renaissance-painted-240.webp 240w, /assets/age-cards/american-renaissance-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>American Renaissance</strong>
+          <span class="mcq-years">1830&ndash;1865</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="american-realism" style="--mark:#5B6F86">
+        <img class="mcq-pic" src="/assets/age-cards/american-realism-painted.webp" srcset="/assets/age-cards/american-realism-painted-240.webp 240w, /assets/age-cards/american-realism-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>American Realism and Naturalism</strong>
+          <span class="mcq-years">1865&ndash;1914</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="american-modernism" style="--mark:#7B5575">
+        <img class="mcq-pic" src="/assets/age-cards/american-modernism-painted.webp" srcset="/assets/age-cards/american-modernism-painted-240.webp 240w, /assets/age-cards/american-modernism-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>American Modernism</strong>
+          <span class="mcq-years">1914&ndash;1945</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="american-contemporary" style="--mark:#8A4B4B">
+        <img class="mcq-pic" src="/assets/age-cards/american-contemporary-painted.webp" srcset="/assets/age-cards/american-contemporary-painted-240.webp 240w, /assets/age-cards/american-contemporary-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>American Postwar and Contemporary</strong>
+          <span class="mcq-years">1945&ndash;present</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+    </div>
+  </section>
+
+</div>

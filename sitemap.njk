@@ -115,6 +115,9 @@ eleventyExcludeFromCollections: true
   <url><loc>https://akexplained.com/quizzes/daily/postmodern/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mock-tests/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mcq/</loc><priority>0.8</priority></url>
+{%- for c in mcqHubCards.cards %}{% if c.internal and c.live %}
+  <url><loc>https://akexplained.com{{ c.href }}</loc><priority>0.7</priority></url>
+{%- endif %}{% endfor %}
   <url><loc>https://akexplained.com/quizzes/mcq/old-english/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mcq/anglo-norman/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mcq/age-of-chaucer/</loc><priority>0.7</priority></url>

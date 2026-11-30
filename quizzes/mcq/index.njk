@@ -1,0 +1,179 @@
+---
+layout: mcq-hub-layout.njk
+title: "MCQ Practice — Choose Your Category"
+description: "Choose your MCQ practice: British, American and Indian English literature, UP PGT English and more. Every answer carries its reason."
+hubScript: mcq-hub.js
+---
+<!-- ====== PAGE HEAD ====== -->
+<!-- The picture is the Daily page's (/assets/daily-header.webp), set in site.css (.pagehead-daily). -->
+<section class="pagehead pagehead-practice pagehead-daily">
+  <span class="mark" aria-hidden="true">M</span>
+  <div class="wrap">
+    <p class="eyebrow">Practice &middot; MCQ</p>
+    <h1>MCQ <em>Practice</em></h1>
+    <p class="lede">Choose a category to start. Every answer carries its reason and a link back to the notes it came from.</p>
+
+    <nav class="mcq-modes" aria-label="Practice sections">
+      <a href="/quizzes/daily/">Daily Quiz</a>
+      <span aria-current="page">MCQs</span>
+      <a href="/quizzes/pyq/">PYQs</a>
+      <a href="/quizzes/mock-tests/">Mock Tests</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap mcq-body">
+
+  <div class="mcq-top">
+
+    <!-- Owner's call (2026-11-07): this goes to the login page, and the person picks their path there.
+         /login/?path=1 is the same link the Account page uses for "Change paths": a person who is not
+         signed in sees the login page; a person who is signed in goes straight to "Choose your path".
+         (It used to go to /quizzes/daily/.) -->
+    <a class="mcq-start" href="/login/?path=1">
+      <span class="mcq-start-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="m12 2 2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5Z"/></svg>
+      </span>
+      <span class="mcq-start-txt">
+        <strong>Not Sure Where To Begin?</strong>
+        <span>Sign in or make a free account, then choose your path. You can change it later.</span>
+      </span>
+      <span class="mcq-start-go">Choose Your Path</span>
+    </a>
+
+  </div>
+
+  <!-- ====== CATEGORIES (made from _data/mcqHubCards.js) ====== -->
+  <section class="mcq-sec" id="categories">
+    <div class="sechead">
+      <h2>Choose Your MCQ Practice</h2>
+    </div>
+    <p class="seclede">Open a category to see its sets. A card marked Coming soon opens when its questions are ready.</p>
+
+    <div class="mcq-catgrid">
+{% for c in mcqHubCards.cards %}
+      <a class="mcq-cat{% if not c.live %} is-soon{% endif %}"{% if c.live %} href="{{ c.href }}"{% else %} aria-disabled="true"{% if c.href and c.ages %} data-href="{{ c.href }}"{% endif %}{% endif %}{% if c.ages %} data-ages="{{ c.ages | join(' ') }}"{% endif %}>
+        <span class="mcq-cat-ic" aria-hidden="true"><img src="/assets/icons/{{ c.icon }}.svg" alt="" width="26" height="26"></span>
+        <span class="mcq-cat-txt">
+          <strong>{{ c.title }}</strong>
+          <span class="mcq-cat-blurb">{{ c.blurb }}</span>
+          {%- if c.meta %}<span class="mcq-cat-meta">{{ c.meta }}</span>{% endif %}
+        </span>
+        <span class="mcq-cat-state">{% if c.live %}Open{% else %}Coming soon{% endif %}</span>
+      </a>
+{% endfor %}
+    </div>
+  </section>
+
+  <!-- ====== BY TOPIC ====== -->
+  <section class="mcq-sec">
+    <div class="sechead">
+      <h2>Practise By Topic</h2>
+      <span class="more more-soon">Mix topics and ages &middot; coming soon</span>
+    </div>
+    <p class="seclede">One topic, every period at once. Useful in the last two weeks before a paper.</p>
+
+    <div class="mcq-topicgrid">
+
+      <div class="mcq-topic is-soon">
+        <span class="ic" style="background:#F0ECFA;color:#6D28D9" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h14v17l-7-3.5-7 3.5Z"/></svg>
+        </span>
+        <span class="txt"><strong>Poetry</strong><span>Verse from every age</span></span>
+        <span class="soon-tag">Coming soon</span>
+      </div>
+
+      <div class="mcq-topic is-soon">
+        <span class="ic" style="background:#FBF0E4;color:#C2410C" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11H4Z"/><path d="M9 20h6"/><path d="M12 15.5V20"/></svg>
+        </span>
+        <span class="txt"><strong>Drama</strong><span>Plays and the stage</span></span>
+        <span class="soon-tag">Coming soon</span>
+      </div>
+
+      <div class="mcq-topic is-soon">
+        <span class="ic" style="background:#E7F2EA;color:#15803D" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4v13H5Z"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+        </span>
+        <span class="txt"><strong>Prose and the Novel</strong><span>Fiction and the essay</span></span>
+        <span class="soon-tag">Coming soon</span>
+      </div>
+
+      <div class="mcq-topic is-soon">
+        <span class="ic" style="background:#E8F0FA;color:#2563EB" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+        </span>
+        <span class="txt"><strong>Criticism and Theory</strong><span>Critics and their arguments</span></span>
+        <span class="soon-tag">Coming soon</span>
+      </div>
+
+      <div class="mcq-topic is-soon">
+        <span class="ic" style="background:#F7F2E3;color:#B9892F" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h11"/><path d="M4 18h7"/></svg>
+        </span>
+        <span class="txt"><strong>Literary Terms</strong><span>Figures, forms and devices</span></span>
+        <span class="soon-tag">Coming soon</span>
+      </div>
+
+      <div class="mcq-topic is-soon">
+        <span class="ic" style="background:#E4F0ED;color:#0F766E" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.5 7.2-5.5s6.3 1.9 7.2 5.5"/></svg>
+        </span>
+        <span class="txt"><strong>Writers and Works</strong><span>Who wrote what, and when</span></span>
+        <span class="soon-tag">Coming soon</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== BUILD YOUR OWN ====== -->
+  <div class="mcq-build is-soon">
+    <span class="ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/><circle cx="9" cy="7" r="2.3" fill="#fff"/><circle cx="15" cy="12" r="2.3" fill="#fff"/><circle cx="8" cy="17" r="2.3" fill="#fff"/></svg>
+    </span>
+    <span class="txt">
+      <strong>Build Your Own Set</strong>
+      <span>Choose the ages, the topics, how hard and how many. Up to a hundred questions at a time.</span>
+    </span>
+    <span class="go soon-tag">Coming soon</span>
+  </div>
+
+  <!-- ====== ALSO IN THE PRACTICE ZONE ====== -->
+  <section class="mcq-sec mcq-sec-last">
+    <div class="sechead">
+      <h2>Also In The Practice Zone</h2>
+      <a class="more" href="/quizzes/">Go to practice section &rarr;</a>
+    </div>
+    <p class="seclede">Different habits for different weeks.</p>
+
+    <div class="mcq-othergrid">
+
+      <a class="mcq-other" href="/quizzes/daily/">
+        <span class="ic" style="background:#FDECEC;color:#DC2626" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3.5 10h17"/></svg>
+        </span>
+        <strong>Daily Quiz</strong>
+        <p>Quick quizzes with instant answers. Start with the Anglo-Saxon quiz.</p>
+      </a>
+
+      <a class="mcq-other" href="/quizzes/pyq/">
+        <span class="ic" style="background:#E7F2EA;color:#15803D" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/></svg>
+        </span>
+        <strong>Previous Year Papers</strong>
+        <p>Questions from past exam papers, with the reasoning behind each answer.</p>
+      </a>
+
+      <a class="mcq-other" href="/quizzes/mock-tests/">
+        <span class="ic" style="background:#E4F0ED;color:#0F766E" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 20h18v2H3z"/><rect x="4" y="11" width="4" height="7" rx="1.2"/><rect x="10" y="6" width="4" height="12" rx="1.2"/><rect x="16" y="14" width="4" height="4" rx="1.2" opacity=".6"/></svg>
+        </span>
+        <strong>Mock Tests</strong>
+        <p>Full-length timed papers that follow the pattern of the real exam. Coming soon.</p>
+      </a>
+
+    </div>
+  </section>
+
+</div>
+

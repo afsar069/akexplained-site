@@ -1,0 +1,257 @@
+---
+layout: mcq-hub-layout.njk
+title: "British Literature MCQs — Practice by Age"
+description: "MCQ practice for every British literary age, from Old English to Postmodern. Every answer carries its reason."
+crumbLabel: "British Literature"
+series: british
+eleventyComputed:
+  robots: "{% if not mcqHubCards.bySeries['british'].live %}noindex,follow{% endif %}"
+---
+<!-- The picture is the Daily page's (/assets/daily-header.webp), set in site.css (.pagehead-daily). -->
+<section class="pagehead pagehead-practice pagehead-daily">
+  <span class="mark" aria-hidden="true">M</span>
+  <div class="wrap">
+    <p class="eyebrow">Practice &middot; MCQ &middot; British Literature</p>
+    <h1>British Literature <em>MCQs</em></h1>
+    <p class="lede">Pick a literary age. Every answer carries its reason and a link back to the notes it came from.</p>
+
+    <nav class="mcq-modes" aria-label="Practice sections">
+      <a href="/quizzes/daily/">Daily Quiz</a>
+      <a href="/quizzes/mcq/" aria-current="true">MCQs</a>
+      <a href="/quizzes/pyq/">PYQs</a>
+      <a href="/quizzes/mock-tests/">Mock Tests</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap mcq-body">
+
+  <p class="mcq-back"><a href="/quizzes/mcq/">&larr; All MCQ categories</a></p>
+
+  <div class="mcq-top">
+
+    <!-- filled by mcq.js when this browser has history -->
+    <section id="carryOn" class="mcq-carry" aria-labelledby="carryTitle" hidden>
+      <div class="mcq-carry-head">
+        <h2 id="carryTitle">Carry On Where You Left</h2>
+        <p>Kept on this device only.</p>
+      </div>
+      <div class="mcq-carry-rows" id="resumeGrid"></div>
+    </section>
+
+  </div>
+
+  <!-- ====== BY AGE ====== -->
+  <section class="mcq-sec">
+    <div class="sechead">
+      <h2>British Literature By Age</h2>
+      <a class="more" href="/english-literature/">Read the notes instead &rarr;</a>
+    </div>
+    <p class="seclede">Sets of twenty-five in every age. One set is about a quarter of an hour.</p>
+
+    <div class="mcq-agegrid">
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="old-english" style="--mark:#3F5165">
+        <img class="mcq-pic" src="/assets/age-cards/old-english-painted.webp" srcset="/assets/age-cards/old-english-painted-240.webp 240w, /assets/age-cards/old-english-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Old English</strong>
+          <span class="mcq-years">450&ndash;1066</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="anglo-norman" style="--mark:#45596C">
+        <img class="mcq-pic" src="/assets/age-cards/anglo-norman-painted.webp" srcset="/assets/age-cards/anglo-norman-painted-240.webp 240w, /assets/age-cards/anglo-norman-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Anglo-Norman Period</strong>
+          <span class="mcq-years">1066&ndash;1340</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="age-of-chaucer" style="--mark:#4A6473">
+        <img class="mcq-pic" src="/assets/age-cards/age-of-chaucer-painted.webp" srcset="/assets/age-cards/age-of-chaucer-painted-240.webp 240w, /assets/age-cards/age-of-chaucer-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Age of Chaucer</strong>
+          <span class="mcq-years">1340&ndash;1400</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="fifteenth-century" style="--mark:#4D6A6E">
+        <img class="mcq-pic" src="/assets/age-cards/fifteenth-century-painted.webp" srcset="/assets/age-cards/fifteenth-century-painted-240.webp 240w, /assets/age-cards/fifteenth-century-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Fifteenth Century</strong>
+          <span class="mcq-years">1400&ndash;1500</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="renaissance" style="--mark:#4F6F68">
+        <img class="mcq-pic" src="/assets/age-cards/renaissance-painted.webp" srcset="/assets/age-cards/renaissance-painted-240.webp 240w, /assets/age-cards/renaissance-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Renaissance Period</strong>
+          <span class="mcq-years">1500&ndash;1660</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="early-tudor" style="--mark:#517063">
+        <img class="mcq-pic" src="/assets/age-cards/early-tudor-painted.webp" srcset="/assets/age-cards/early-tudor-painted-240.webp 240w, /assets/age-cards/early-tudor-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Early Tudor Period</strong>
+          <span class="mcq-years">1500&ndash;1558</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="elizabethan" style="--mark:#53705F">
+        <img class="mcq-pic" src="/assets/age-cards/elizabethan-painted.webp" srcset="/assets/age-cards/elizabethan-painted-240.webp 240w, /assets/age-cards/elizabethan-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Elizabethan Age</strong>
+          <span class="mcq-years">1558&ndash;1603</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="jacobean" style="--mark:#566F5A">
+        <img class="mcq-pic" src="/assets/age-cards/jacobean-painted.webp" srcset="/assets/age-cards/jacobean-painted-240.webp 240w, /assets/age-cards/jacobean-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Jacobean Age</strong>
+          <span class="mcq-years">1603&ndash;1625</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="caroline" style="--mark:#5F7254">
+        <img class="mcq-pic" src="/assets/age-cards/caroline-painted.webp" srcset="/assets/age-cards/caroline-painted-240.webp 240w, /assets/age-cards/caroline-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Caroline Age</strong>
+          <span class="mcq-years">1625&ndash;1649</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="commonwealth" style="--mark:#627254">
+        <img class="mcq-pic" src="/assets/age-cards/commonwealth-painted.webp" srcset="/assets/age-cards/commonwealth-painted-240.webp 240w, /assets/age-cards/commonwealth-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Commonwealth Period</strong>
+          <span class="mcq-years">1649&ndash;1660</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="neoclassical" style="--mark:#697451">
+        <img class="mcq-pic" src="/assets/age-cards/neoclassical-painted.webp" srcset="/assets/age-cards/neoclassical-painted-240.webp 240w, /assets/age-cards/neoclassical-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Neoclassical Period</strong>
+          <span class="mcq-years">1660&ndash;1785</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="restoration" style="--mark:#6F744F">
+        <img class="mcq-pic" src="/assets/age-cards/restoration-painted.webp" srcset="/assets/age-cards/restoration-painted-240.webp 240w, /assets/age-cards/restoration-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Restoration Age</strong>
+          <span class="mcq-years">1660&ndash;1700</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="augustan-age" style="--mark:#7D7548">
+        <img class="mcq-pic" src="/assets/age-cards/augustan-painted.webp" srcset="/assets/age-cards/augustan-painted-240.webp 240w, /assets/age-cards/augustan-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Augustan Age</strong>
+          <span class="mcq-years">1700&ndash;1745</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="age-of-sensibility" style="--mark:#847247">
+        <img class="mcq-pic" src="/assets/age-cards/age-of-sensibility-painted.webp" srcset="/assets/age-cards/age-of-sensibility-painted-240.webp 240w, /assets/age-cards/age-of-sensibility-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Age of Sensibility</strong>
+          <span class="mcq-years">1745&ndash;1785</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="romantic-age" style="--mark:#8A6A44">
+        <img class="mcq-pic" src="/assets/age-cards/romantic-painted.webp" srcset="/assets/age-cards/romantic-painted-240.webp 240w, /assets/age-cards/romantic-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Romantic Period</strong>
+          <span class="mcq-years">1785&ndash;1832</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="victorian-age" style="--mark:#8D5A45">
+        <img class="mcq-pic" src="/assets/age-cards/victorian-painted.webp" srcset="/assets/age-cards/victorian-painted-240.webp 240w, /assets/age-cards/victorian-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Victorian Period</strong>
+          <span class="mcq-years">1832&ndash;1901</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="edwardian" style="--mark:#8C5446">
+        <img class="mcq-pic" src="/assets/age-cards/edwardian-painted.webp" srcset="/assets/age-cards/edwardian-painted-240.webp 240w, /assets/age-cards/edwardian-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Edwardian Period</strong>
+          <span class="mcq-years">1901&ndash;1914</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="georgian" style="--mark:#87494D">
+        <img class="mcq-pic" src="/assets/age-cards/georgian-painted.webp" srcset="/assets/age-cards/georgian-painted-240.webp 240w, /assets/age-cards/georgian-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Georgian Period</strong>
+          <span class="mcq-years">1910&ndash;1936</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="modern" style="--mark:#85484F">
+        <img class="mcq-pic" src="/assets/age-cards/modern-painted.webp" srcset="/assets/age-cards/modern-painted-240.webp 240w, /assets/age-cards/modern-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Modern Period</strong>
+          <span class="mcq-years">1914&ndash;1945</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+      <a class="mcq-agecard" aria-disabled="true" data-age="postmodern" style="--mark:#7A4258">
+        <img class="mcq-pic" src="/assets/age-cards/postmodern-painted.webp" srcset="/assets/age-cards/postmodern-painted-240.webp 240w, /assets/age-cards/postmodern-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>Postmodern Period</strong>
+          <span class="mcq-years">1945&ndash;present</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">Questions coming soon</span>
+      </a>
+
+    </div>
+  </section>
+
+</div>
