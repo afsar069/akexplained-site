@@ -1,0 +1,60 @@
+---
+layout: net-layout.njk
+title: UGC NET Paper 1 PYQs
+description: "Take real UGC-NET Paper 1 (General Paper) previous-year papers online, free and with no login, with a clock and a full answer review."
+crumb_label: Paper 1 PYQs
+eyebrow: Previous-year question papers
+---
+{# CLAUDE.md rule 18 (Paper 1 added 2026-11-30). Cards come from _data/netPaper1Pyqs.json (grouped in _data/netPaper1PyqYears.js).
+   A new paper is one registry line plus its question file. All Paper 1 papers so far are free and need no login. #}
+<section class="net-pyq" aria-labelledby="net-pyq-title">
+  <header class="net-pyq-intro">
+    <div>
+      <h2 id="net-pyq-title">Choose a paper</h2>
+      <p>Paper 1 is the General Paper that is common to all subjects. Each paper opens as a real test, with one question at a time, a clock and a full review at the end. These papers are free for everyone, with no login.</p>
+    </div>
+    <span class="net-pyq-total">{{ netPaper1PyqPapers.length }} paper{% if netPaper1PyqPapers.length != 1 %}s{% endif %}</span>
+  </header>
+
+  <div class="net-pyq-years">
+    {% for group in netPaper1PyqYears %}
+    <details class="net-pyq-year" open>
+      <summary>
+        <span class="net-pyq-year-icon" aria-hidden="true"></span>
+        <span class="net-pyq-year-name">{{ group.year }}</span>
+        <small>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}</small>
+        <img class="net-pyq-chevron" src="/assets/icons/feather/chevron-down.svg" alt="" width="22" height="22">
+      </summary>
+      <div class="net-pyq-sections net-pyq-sections-single">
+        <section class="net-pyq-section" aria-labelledby="net-pyq-{{ group.year }}-i">
+          <header class="net-pyq-section-head">
+            <h3 id="net-pyq-{{ group.year }}-i">Paper 1</h3>
+            <small>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}, oldest first</small>
+          </header>
+          <ol class="net-pyq-grid">
+            {% for paper in group.papers %}
+            <li>
+              <a class="net-pyq-card" href="{{ paper.href }}" aria-label="Start {{ paper.title }}">
+                <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>
+                <span class="net-pyq-card-copy">
+                  <strong>{{ paper.session }}</strong>
+                  <span>Paper 1 · {{ paper.count }} questions · Free · No login</span>
+                </span>
+                <span class="net-pyq-go" aria-hidden="true">Start</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ol>
+        </section>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="net-reading net-pyq-note" aria-labelledby="net-pyq-note-title">
+  <h2 id="net-pyq-note-title">How these papers are marked</h2>
+  <p>The questions and answers are given as in the solved paper we received. This site counts one right answer for each question. Not every question has a written explanation. Your answers stay in this browser. Log in if you also want your results kept with your account. <a href="/exams/net/">Back to NET preparation</a></p>
+</section>
+
+{% set hubLinksText = "Pages that help you prepare for UGC-NET." %}{% include "hub-links.njk" %}
