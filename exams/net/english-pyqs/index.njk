@@ -30,7 +30,7 @@ eyebrow: Previous-year question papers
         <small>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}</small>
         <img class="net-pyq-chevron" src="/assets/icons/feather/chevron-down.svg" alt="" width="22" height="22">
       </summary>
-      <div class="net-pyq-sections">
+      <div class="net-pyq-sections{% if group.sections.length == 1 %} net-pyq-sections-single{% endif %}">
       {% for section in group.sections %}
       <section class="net-pyq-section" aria-labelledby="net-pyq-{{ group.year }}-{{ section.paper | lower }}">
         <header class="net-pyq-section-head">
