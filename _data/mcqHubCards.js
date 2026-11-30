@@ -61,6 +61,15 @@ module.exports = function () {
       meta: "", href: "/exams/state-psc/up-assistant-professor/paper-2-mcqs/", live: !!ap.live
     }
   ];
+  // American and Indian English: the card always opens its series page, which shows the plan of every age
+  // (owner, 2026-11-30: "cards khulne par plan dikhai dena chahiye, usme coming soon aana chahiye").
+  // `plan` = opens, but no set is live yet (chip says "View plan"); `live` = a set is live (chip says "Open").
+  cards.forEach(function (c) {
+    if (c.internal) {
+      c.plan = !c.live;
+      if (!c.live) c.meta += " · Questions coming soon";
+    }
+  });
   const bySeries = {};
   cards.forEach(function (c) { if (c.internal) bySeries[c.key] = c; });
   return { cards: cards, bySeries: bySeries };

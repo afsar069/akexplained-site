@@ -4898,3 +4898,6 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .mcq-back a:hover{color:var(--teal-dark)}
 @media (max-width:1040px){.mcq-catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.mcq-catgrid{grid-template-columns:1fr}}
+.mcq-cat.is-plan .mcq-cat-state{background:#fff;color:var(--mcq-teal);border:1px solid var(--mcq-teal)}
+.mcq-cat.is-plan:hover{border-color:var(--mcq-teal);box-shadow:0 10px 22px -14px rgba(15,118,110,.55);transform:translateY(-2px)}
+.mcq-cat.is-plan:hover .mcq-cat-state{background:var(--mcq-teal);color:#fff}
