@@ -56,7 +56,7 @@ eleventyExcludeFromCollections: true
     <div class="cbt-start">
       <h2>This test needs JavaScript</h2>
       <p class="lede">The test screen keeps the clock, the question grid and your answers, and all of that runs in your own browser. Turn JavaScript on for this site and reload the page.</p>
-      <p>You can still read the notes on this age:</p>
+      <p>You can still read the notes on this {{ age.noun or 'age' }}:</p>
       <p><a class="btn" href="{{ age.notes }}">{{ age.notesName }} &mdash; the full notes</a></p>
     </div>
   </noscript>

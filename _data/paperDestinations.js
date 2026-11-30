@@ -52,12 +52,15 @@ const pgtLoginPapers = require("./pgtPyqPapers")().filter(function (p) { return 
    "British Literature By Age", "American Literature By Age" and "Indian English Literature By Age"). An age in
    the registry that says "tradition": "american" is American, "tradition": "indian" is Indian English; every
    other age is British. */
+const CRIT = ["history", "theory", "cultural-studies", "indian-poetics", "key-terms"];   // the Literary Criticism series (owner, 2026-11-30)
 const ALL_AGES = (mcqSpec.ages || []).map(function (a) {
-  return { slug: a.slug, name: a.name, american: a.tradition === "american", indian: a.tradition === "indian" };
+  return { slug: a.slug, name: a.name, tradition: a.tradition || "british" };
 });
-const BRITISH_AGES = ALL_AGES.filter(function (a) { return !a.american && !a.indian; });
-const AMERICAN_AGES = ALL_AGES.filter(function (a) { return a.american; });
-const INDIAN_AGES = ALL_AGES.filter(function (a) { return a.indian; });
+const BRITISH_AGES = ALL_AGES.filter(function (a) { return a.tradition === "british"; });
+const AMERICAN_AGES = ALL_AGES.filter(function (a) { return a.tradition === "american"; });
+const INDIAN_AGES = ALL_AGES.filter(function (a) { return a.tradition === "indian"; });
+const CRIT_AGES = {};
+CRIT.forEach(function (t) { CRIT_AGES[t] = ALL_AGES.filter(function (a) { return a.tradition === t; }); });
 
 const DESTINATIONS = [
   {
@@ -200,6 +203,75 @@ const DESTINATIONS = [
     usesRegistryPlan: true,
     ages: INDIAN_AGES,
     hub: "quizzes/mcq/indian-english-literature/index.njk"
+  },
+  /* The five Literary Criticism series (owner, 2026-11-30): History of Literary Criticism, Literary Theory, Cultural Studies,
+     Indian Poetics, Key Terms & Concepts. Same upload as the literature sets, each with its own list of hubs (the "age" is a
+     hub of the series). The id is <hub>-set-N (theory-reader-and-meaning-set-2) and there is no exam. Every planned set already
+     has its pages (set-pending-*.njk), so a set marked Live opens with no rebuild (rule 17). */
+  {
+    id: "history-mcq",
+    label: "History of Literary Criticism — MCQ set",
+    examId: null,
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    autoPage: false,
+    usesRegistryPlan: true,
+    ages: CRIT_AGES["history"],
+    hub: "quizzes/mcq/criticism-series.njk"
+  },
+  {
+    id: "theory-mcq",
+    label: "Literary Theory — MCQ set",
+    examId: null,
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    autoPage: false,
+    usesRegistryPlan: true,
+    ages: CRIT_AGES["theory"],
+    hub: "quizzes/mcq/criticism-series.njk"
+  },
+  {
+    id: "cultural-studies-mcq",
+    label: "Cultural Studies — MCQ set",
+    examId: null,
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    autoPage: false,
+    usesRegistryPlan: true,
+    ages: CRIT_AGES["cultural-studies"],
+    hub: "quizzes/mcq/criticism-series.njk"
+  },
+  {
+    id: "indian-poetics-mcq",
+    label: "Indian Poetics — MCQ set",
+    examId: null,
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    autoPage: false,
+    usesRegistryPlan: true,
+    ages: CRIT_AGES["indian-poetics"],
+    hub: "quizzes/mcq/criticism-series.njk"
+  },
+  {
+    id: "key-terms-mcq",
+    label: "Key Terms & Concepts — MCQ set",
+    examId: null,
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    autoPage: false,
+    usesRegistryPlan: true,
+    ages: CRIT_AGES["key-terms"],
+    hub: "quizzes/mcq/criticism-series.njk"
   }
 ];
 

@@ -54,6 +54,7 @@ function units(slug) {
   return out;
 }
 module.exports = { units, norm, root };
+/* SECTIONS (the plan as data) is added to the exports below, so a registry builder can read it. */
 
 /* ============================================================ the registries ============================================================ */
 const quiet = (f) => { const l = console.log; console.log = () => {}; try { return f(); } finally { console.log = l; } };
@@ -115,6 +116,24 @@ const CH = {
     { t: "Where post-structuralism came from; the limits of final meaning, discourse and power-knowledge", u: [[1, 5]] },
     { t: "Intertextuality and the divided subject; Barthes, Foucault, Kristeva and Lacan", u: [[6, 11]] },
     { t: "Reading with post-structuralism, its limits and what lasted", u: [[12, 16]] } ],
+  // ---- Literary Theory, Part 3 (the first chapter): see above. Parts 4 and 5 (articles published 2026-11-29/30) ----
+  "literary-theory-marxist": [
+    { t: "Where Marxist literary theory came from; class, alienation, and base and superstructure", u: [[1, 6]] },
+    { t: "Ideology and literature as a social practice; Lukács and Brecht", u: [[7, 10]] },
+    { t: "Gramsci, Althusser, Williams, Eagleton and Jameson", u: [[11, 15]] },
+    { t: "Reading with Marxist literary theory, its limits and what lasted", u: [[16, 20]] } ],
+  "literary-theory-new-historicism": [
+    { t: "Where New Historicism and Cultural Materialism came from; the historicity of texts and self-fashioning", u: [[1, 6]] },
+    { t: "Cultural poetics, subversion and containment, cultural materialism; Greenblatt, Montrose, Dollimore and Sinfield", u: [[7, 13]] },
+    { t: "Reading with New Historicism and Cultural Materialism, its limits and its legacy", u: [[14, 18]] } ],
+  "literary-theory-psychoanalytic": [
+    { t: "Where psychoanalytic criticism came from; the divided mind, dreams, desire and defences", u: [[1, 7]] },
+    { t: "Freud, Jung, Klein, Lacan and Bloom", u: [[8, 12]] },
+    { t: "Reading with psychoanalytic criticism, its limits and what lasted", u: [[13, 17]] } ],
+  "literary-theory-myth-archetypal": [
+    { t: "Where myth and archetypal criticism came from; the ideas of Frazer, Jung, Frye and Campbell", u: [[1, 7]] },
+    { t: "Frazer and Jung compared; Bodkin, Frye and Campbell", u: [[8, 11]] },
+    { t: "Reading with myth and archetypal criticism, its limits and what lasted", u: [[12, 16]] } ],
   // ---- History of Literary Criticism: one hub per article ----
   "literary-criticism-introduction": [
     { t: "What criticism is, and what critics do", u: [[1, 7]] },
@@ -162,6 +181,8 @@ const NC_SET = {
 const WHOLE = {
   "form-language-and-structure": ["Shklovsky", "Jakobson", "Propp", "Saussure", "Lévi-Strauss", "Barthes", "Genette", "Peirce", "Umberto Eco", "Bakhtin"],
   "reader-and-meaning": ["Husserl", "Heidegger", "Gadamer", "Ricoeur", "Iser", "Jauss", "Fish", "Rosenblatt", "Holland"],
+  "society-history-and-culture": ["Lukács", "Brecht", "Gramsci", "Althusser", "Williams", "Eagleton", "Jameson", "Greenblatt", "Montrose", "Dollimore", "Sinfield"],
+  "mind-and-myth": ["Freud", "Jung", "Klein", "Lacan", "Bloom", "Bodkin", "Frye", "Campbell", "Frazer"],
 };
 
 /* ============================================================ building the hubs ============================================================ */
@@ -216,6 +237,9 @@ SECTIONS.forEach((sec) => sec.hubs.forEach((hub) => {
   // History hubs have no whole-part set: the first set is free. A Theory hub with no whole-part set ready still reserves Set 1.
   hub.reservedWhole = hub.whole && !hub.whole.ready;
 }));
+
+module.exports.SECTIONS = SECTIONS;
+module.exports.hubSets = hubSets;
 
 /* ============================================================ checks ============================================================ */
 function check() {

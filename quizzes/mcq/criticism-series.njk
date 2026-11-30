@@ -1,0 +1,73 @@
+---
+layout: mcq-hub-layout.njk
+pagination:
+  data: mcqCriticismSeries
+  size: 1
+  alias: ser
+permalink: "/quizzes/mcq/{{ ser.path }}/index.html"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ ser.title }}"
+  description: "{{ ser.description }}"
+  crumbLabel: "{{ ser.name }}"
+  series: "{{ ser.key }}"
+  robots: "{% if not mcqHubCards.bySeries[ser.key].live %}noindex,follow{% endif %}"
+---
+{# One page for each Literary Criticism MCQ series (owner, 2026-11-30). The cards come from _data/mcqAges.js (the registry entries
+   whose tradition is the series key), so nothing is typed twice. A card links to its hub, which shows the plan. #}
+<section class="pagehead pagehead-practice pagehead-daily">
+  <span class="mark" aria-hidden="true">M</span>
+  <div class="wrap">
+    <p class="eyebrow">Practice &middot; MCQ &middot; {{ ser.name }}</p>
+    <h1>{{ ser.name | replace("&", "&amp;") | safe }} <em>MCQs</em></h1>
+    <p class="lede">{{ ser.lede }}</p>
+
+    <nav class="mcq-modes" aria-label="Practice sections">
+      <a href="/quizzes/daily/">Daily Quiz</a>
+      <a href="/quizzes/mcq/" aria-current="true">MCQs</a>
+      <a href="/quizzes/pyq/">PYQs</a>
+      <a href="/quizzes/mock-tests/">Mock Tests</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap mcq-body">
+
+  <p class="mcq-back"><a href="/quizzes/mcq/">&larr; All MCQ categories</a></p>
+
+  <div class="mcq-top">
+
+    <!-- filled by mcq.js when this browser has history -->
+    <section id="carryOn" class="mcq-carry" aria-labelledby="carryTitle" hidden>
+      <div class="mcq-carry-head">
+        <h2 id="carryTitle">Carry On Where You Left</h2>
+        <p>Kept on this device only.</p>
+      </div>
+      <div class="mcq-carry-rows" id="resumeGrid"></div>
+    </section>
+
+  </div>
+
+  <section class="mcq-sec mcq-sec-crit" id="{{ ser.key }}">
+    <div class="sechead">
+      <h2>{{ ser.name | replace("&", "&amp;") | safe }} By {{ ser.unit }}</h2>
+      <a class="more" href="{{ ser.notesHref }}">Read the notes instead &rarr;</a>
+    </div>
+    <p class="seclede">{{ ser.seclede }}</p>
+
+    <div class="mcq-agegrid">
+{% for a in mcqAges %}{% if a.tradition == ser.key %}
+      <a class="mcq-agecard" href="/quizzes/mcq/{{ a.slug }}/" data-age="{{ a.slug }}" style="--mark:{{ a.color }}">
+        <img class="mcq-pic" src="{{ a.image }}" srcset="{{ a.image | replace('.webp', '-240.webp') }} 240w, {{ a.image }} 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
+        <span class="mcq-agename">
+          <strong>{{ a.name }}</strong>
+          <span class="mcq-years">{{ a.years }}</span>
+        </span>
+        <span class="mcq-bar" aria-hidden="true"><i></i></span>
+        <span class="mcq-state">{% if a.hasLive %}Ready when you are{% else %}Questions coming soon{% endif %}</span>
+      </a>
+{% endif %}{% endfor %}
+    </div>
+  </section>
+
+</div>

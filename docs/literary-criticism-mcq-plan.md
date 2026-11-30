@@ -1,6 +1,6 @@
 # Literary Criticism MCQs — the plan, version 2 (DRAFT, 2026-11-27)
 
-> **Status: a draft that follows the owner's answers of 2026-11-27. Nothing is built yet** (no registry entry, page, upload slot or question file).
+> **Status (2026-11-30): the plan is now in the registry.** The owner said "in sabke alag cards bnao mcqs hub me, or fir en ages ko isi trah plan karo jese american british or indian english ko plan kiya hai". `node tools/build-criticism-registry.js` writes the five series into `_data/mcqSpec.json` (34 hubs, 81 sets, tradition `history`, `theory`, `cultural-studies`, `indian-poetics`, `key-terms`); each hub is a Coming-soon plan page, and no question file or upload exists yet. Cultural Studies, Indian Poetics and Key Terms have hubs but no sets, because none of their articles is live (the owner's rule of 2026-11-27).
 > The one thing already done is the **21 thinker nodes** the owner approved: they are in the master taxonomy and live in the database (section 6).
 > This file replaces version 1 (`docs/literary-theory-mcq-plan.md`, 34 sets for Literary Theory only). The plan is a living file:
 > **when a chapter's article is published, its sets are planned by the same rule and added here.**
@@ -58,6 +58,8 @@
 ## 4. The sets that can be made now
 **Ready** = the chapter's article is live, so its questions can be made now. **Free** = Set 1 of the hub. The tables below are printed by
 `node tools/criticism-mcq-plan.js --md`; "Covers" lists the sub-headings of the article that the set draws on.
+**Updated 2026-11-30:** four more articles were published (Marxist Literary Theory, New Historicism and Cultural Materialism, Psychoanalytic Criticism, Myth and
+Archetypal Criticism), so those chapters are now planned by the same rule (4, 3, 3 and 3 sets), and Parts 4 and 5 of Literary Theory now have their whole-part Set 1.
 
 ## History of Literary Criticism
 
@@ -197,17 +199,28 @@
 
 | Set | Chapter | Title | Levels | Layer | Covers |
 |---|---|---|---|---|---|
-| 1 | whole part | Across the whole part | easy + medium | **free** | **Reserved.** Planned when every chapter of the part has an article. |
+| 1 | whole part | Across the whole part | easy + medium | **free** | **Ready.** A review across all chapters of the part: Lukács, Brecht, Gramsci, Althusser, Williams, Eagleton, Jameson, Greenblatt, Montrose, Dollimore, Sinfield |
+| 2 | Marxist Literary Theory | Where Marxist literary theory came from; class, alienation, and base and superstructure | easy + medium | paid | 6 sub-headings: A changing world of work; Materialism and the turn towards history; From social theory to literary criticism; Class and the organisation of labour; Alienation and commodities; Base and superstructure |
+| 3 | Marxist Literary Theory | Ideology and literature as a social practice; Lukács and Brecht | medium + hard | paid | 4 sub-headings: Ideology and the meaning of common sense; Literature as a shaped social practice; Georg Lukács: the novel and the social whole; Bertolt Brecht: making the familiar strange |
+| 4 | Marxist Literary Theory | Gramsci, Althusser, Williams, Eagleton and Jameson | medium + hard | paid | 5 sub-headings: Antonio Gramsci: how consent is won; Louis Althusser: becoming a subject; Raymond Williams: culture as lived practice; Terry Eagleton: the conditions of literary producti…; Fredric Jameson: the political unconscious |
+| 5 | Marxist Literary Theory | Reading with Marxist literary theory, its limits and what lasted | medium + hard | paid | 5 sub-headings: Returning to Nisha's factory; Charles Dickens and industrial society; The case against Marxist literary theory; What lasted and what came next; How to read these thinkers |
+| 6 | New Historicism and Cultural Materialism | Where New Historicism and Cultural Materialism came from; the historicity of texts and self-fashioning | easy + medium | paid | 6 sub-headings: History returns to literary studies; The American and British developments; Foucault and Williams: two important foundations; The historicity of texts and the textuality of hist…; Reading literary and non-literary texts together; Self-fashioning and the making of identity |
+| 7 | New Historicism and Cultural Materialism | Cultural poetics, subversion and containment, cultural materialism; Greenblatt, Montrose, Dollimore and Sinfield | medium + hard | paid | 7 sub-headings: Cultural poetics and the circulation of social ener…; Subversion and containment; Cultural materialism, hegemony and dissidence; Stephen Greenblatt: the theatre of power; Louis Montrose: gender, imagination and history; Jonathan Dollimore: tragedy and ideological contrad…; Alan Sinfield: faultlines and the politics of readi… |
+| 8 | New Historicism and Cultural Materialism | Reading with New Historicism and Cultural Materialism, its limits and its legacy | medium + hard | paid | 5 sub-headings: Returning to Farah's photograph; A literary example: Shakespeare's Richard II; The case against New Historicism and Cultural Mater…; Differences and continuing influence; How to read these thinkers |
 
-*Chapters waiting for their article, not planned yet (2):* 12. Marxist Literary Theory; 13. New Historicism and Cultural Materialism.
 
 ### 5. Mind and myth (`theory-mind-and-myth`)
 
 | Set | Chapter | Title | Levels | Layer | Covers |
 |---|---|---|---|---|---|
-| 1 | whole part | Across the whole part | easy + medium | **free** | **Reserved.** Planned when every chapter of the part has an article. |
+| 1 | whole part | Across the whole part | easy + medium | **free** | **Ready.** A review across all chapters of the part: Freud, Jung, Klein, Lacan, Bloom, Bodkin, Frye, Campbell, Frazer |
+| 2 | Psychoanalytic Criticism | Where psychoanalytic criticism came from; the divided mind, dreams, desire and defences | easy + medium | paid | 7 sub-headings: Before the discovery of a new method; From the consulting room to the library; A family of approaches rather than one doctrine; Consciousness, repression and the divided mind; Dreams and the transformation of wishes; Childhood, desire and the Oedipus complex; Defences, creativity and the uncanny |
+| 3 | Psychoanalytic Criticism | Freud, Jung, Klein, Lacan and Bloom | medium + hard | paid | 5 sub-headings: Sigmund Freud (1856-1939): reading beneath the surf…; Carl Gustav Jung (1875-1961): the traveller and the…; Melanie Klein (1882-1960): the loved and feared obj…; Jacques Lacan (1901-1981): a self made through imag…; Harold Bloom (1930-2019): the struggle with earlier… |
+| 4 | Psychoanalytic Criticism | Reading with psychoanalytic criticism, its limits and what lasted | medium + hard | paid | 5 sub-headings: Returning to Ravi's classroom; A real example from Shakespeare; The case against psychoanalytic criticism; What lasted and what came next; How to read these thinkers |
+| 5 | Myth and Archetypal Criticism | Where myth and archetypal criticism came from; the ideas of Frazer, Jung, Frye and Campbell | easy + medium | paid | 7 sub-headings: From sacred stories to literary patterns; Frazer and the rise of comparative anthropology; From anthropology to psychology and literature; Frazer: magic, ritual and renewal; Jung: patterns beneath conscious experience; Frye: literature as a connected order; Campbell: the journey and transformation |
+| 6 | Myth and Archetypal Criticism | Frazer and Jung compared; Bodkin, Frye and Campbell | medium + hard | paid | 4 sub-headings: Frazer and Jung: two different explanations; Maud Bodkin: from the psyche to the poem; Northrop Frye: a grammar of literary forms; Joseph Campbell: the hero's many faces |
+| 7 | Myth and Archetypal Criticism | Reading with myth and archetypal criticism, its limits and what lasted | medium + hard | paid | 5 sub-headings: Returning to Tara's village; Reading a real poem: The Waste Land; The case against myth and archetypal criticism; What lasted; How to read these thinkers |
 
-*Chapters waiting for their article, not planned yet (2):* 14. Psychoanalytic Criticism; 15. Myth and Archetypal Criticism.
 
 ### 6. Gender and sexuality (`theory-gender-and-sexuality`)
 
@@ -272,7 +285,7 @@
 | Terms of criticism | 3 |
 | Terms of modern theory | 7 |
 
-**Totals (ready now):** 62 sets, 6200 questions at the standard 50 per level (the New Criticism set is smaller); 10 of the sets are free, the rest paid.
+**Totals (ready now):** 77 sets, 7700 questions at the standard 50 per level (the New Criticism set is smaller); 12 of the sets are free, the rest paid.
 
 ## 5. Waiting: chapters with no article yet (not planned)
 The sets of these chapters are planned **the day their article is published**, by the rule in section 2 (at least 3 sets each). Totals are read from the registries.

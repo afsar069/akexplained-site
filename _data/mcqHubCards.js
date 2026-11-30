@@ -5,14 +5,14 @@
 //  - UP PGT MCQs: hamesha live (/exams/pgt/up-pgt/mcqs/).
 //  - UGC NET Paper 1 MCQs: _data/netResources.json me "paper-1-mcqs" ka available true hote hi live.
 //  - UP Assistant Professor Paper 2 MCQs: _data/statePscResources.json me "paper-2-mcqs" par "live": true hote hi live.
-//  - Literary Criticism and Theory MCQs: sirf plan hai (docs/literary-criticism-mcq-plan.md), isliye Coming soon.
+//  - Literary Criticism ke paanch series (History, Theory, Cultural Studies, Indian Poetics, Key Terms): registry me tradition se, American jaisa.
 // Naya MCQ category: neeche ek entry jodo.
 module.exports = function () {
   const spec = require("./mcqSpec.json");
   const ages = require("./mcqAges.js")();
   const bySlug = {};
   ages.forEach(function (a) { bySlug[a.slug] = a; });
-  const series = { british: [], american: [], indian: [] };
+  const series = { british: [], american: [], indian: [], history: [], theory: [], "cultural-studies": [], "indian-poetics": [], "key-terms": [] };
   (spec.ages || []).forEach(function (a) { series[a.tradition || "british"].push(a.slug); });
   function seriesLive(key) {
     return series[key].some(function (s) { return bySlug[s] && bySlug[s].hasLive; });
@@ -39,10 +39,36 @@ module.exports = function () {
       meta: series.indian.length + " parts · Introduction to 2000",
       href: "/quizzes/mcq/indian-english-literature/", ages: series.indian, live: seriesLive("indian"), internal: true
     },
+    // The five Literary Criticism series (owner, 2026-11-30): one card each, named as on the Literary Criticism pages.
     {
-      key: "criticism", title: "Literary Criticism and Theory MCQs", icon: "feather/target",
-      blurb: "Sets on the history of criticism, literary theory, cultural studies, Indian poetics and key terms.",
-      meta: "", live: false
+      key: "history", title: "History of Literary Criticism", icon: "feather/book-open",
+      blurb: "Practice sets for each period of criticism, from the classical critics to the middle of the twentieth century.",
+      meta: series.history.length + " periods",
+      href: "/quizzes/mcq/history-of-literary-criticism/", ages: series.history, live: seriesLive("history"), internal: true
+    },
+    {
+      key: "theory", title: "Literary Theory", icon: "feather/layers",
+      blurb: "Practice sets for each part of Literary Theory, chapter by chapter.",
+      meta: series.theory.length + " parts",
+      href: "/quizzes/mcq/literary-theory/", ages: series.theory, live: seriesLive("theory"), internal: true
+    },
+    {
+      key: "cultural-studies", title: "Cultural Studies", icon: "feather/target",
+      blurb: "Practice sets for Cultural Studies, planned chapter by chapter as the articles are published.",
+      meta: series["cultural-studies"].length + " parts",
+      href: "/quizzes/mcq/cultural-studies/", ages: series["cultural-studies"], live: seriesLive("cultural-studies"), internal: true
+    },
+    {
+      key: "indian-poetics", title: "Indian Poetics", icon: "feather/file-text",
+      blurb: "Practice sets for Indian Poetics, planned chapter by chapter as the articles are published.",
+      meta: series["indian-poetics"].length + " parts",
+      href: "/quizzes/mcq/indian-poetics/", ages: series["indian-poetics"], live: seriesLive("indian-poetics"), internal: true
+    },
+    {
+      key: "key-terms", title: "Key Terms & Concepts", icon: "feather/book-open",
+      blurb: "Practice sets on literary terms and concepts, planned as the articles on the terms are published.",
+      meta: series["key-terms"].length + " parts",
+      href: "/quizzes/mcq/key-terms-and-concepts/", ages: series["key-terms"], live: seriesLive("key-terms"), internal: true
     },
     {
       key: "up-pgt", title: "UP PGT English MCQs", icon: "tabler/school",
