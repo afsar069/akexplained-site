@@ -16,6 +16,11 @@ module.exports = function () {
   const pgtN = pgt.length;
   const pgtLoginN = pgt.filter(function (p) { return p.access === "login"; }).length;
   const pgtSpan = Math.min.apply(null, pgtYears) === Math.max.apply(null, pgtYears) ? String(pgtYears[0]) : Math.min.apply(null, pgtYears) + "–" + Math.max.apply(null, pgtYears);
+  // UGC NET Paper 1 (General Paper) PYQs (rule 18, owner 2026-11-30): free, read from _data/netPaper1PyqPapers.js.
+  const p1 = require("./netPaper1PyqPapers.js")();
+  const p1Years = p1.map(function (p) { return p.year; });
+  const p1Min = Math.min.apply(null, p1Years), p1Max = Math.max.apply(null, p1Years);
+  const p1Span = p1Min === p1Max ? String(p1Min) : p1Min + "–" + p1Max;
   const paid = require("./paidLayer.js").live;            // rule 22: launch switch
   const gate = paid ? "the All Access pass" : "a free login";
   const access = loginN === 0 ? "Free, no login"
@@ -29,6 +34,15 @@ module.exports = function () {
       blurb: "Real UGC-NET English papers as an online test, with a clock and a full review.",
       meta: n + " paper" + (n === 1 ? "" : "s") + " · " + span + " · " + access,
       href: "/exams/net/english-pyqs/",
+      live: true
+    },
+    {
+      slug: "net-paper-1",
+      title: "UGC NET Paper 1",
+      icon: "check-square",
+      blurb: "Real UGC-NET Paper 1 (General Paper) papers as an online test, with a clock and a full review.",
+      meta: p1.length + " paper" + (p1.length === 1 ? "" : "s") + " · " + p1Span + " · Free, no login",
+      href: "/exams/net/paper-1-pyqs/",
       live: true
     },
     {
