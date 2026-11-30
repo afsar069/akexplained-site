@@ -25,6 +25,13 @@ Ek paper = **ek JSON file**, naam `<setId>.json`. `setId` ka dhancha:
 `ugc-net-english-<saal>-<jun|dec>-paper-<i|ii|iii>`, jaise `ugc-net-english-2013-jun-paper-ii`.
 Saath me ek chhoti **report** (section 6).
 
+**Question id poori site me unique hona chahiye** (ek id do papers me nahi ja sakta; database mana kar deta hai:
+"These question ids already belong to another paper"). Isliye id ka prefix us paper ka apna ho, jisme mahina/saal
+aur, agar ek hi mahine ke do paper hon, to **shift / re-exam ka naam bhi** ho. Jaise Shift 2 ke liye
+`ugc-net-english-paper-2-jun-2020-shift-2-q01`, aur 21 Aug 2024 Re-Exam Shift 2 ke liye
+`ugc-net-english-paper-2-aug-2024-shift-2-q01`. June 2024 (Cancelled) paper ka prefix
+`ugc-net-english-paper-2-jun-2024-` pehle se liya ja chuka hai: koi doosra 2024 paper use na kare.
+
 File ka dhancha (poora object, sirf list nahi):
 
 ```json
