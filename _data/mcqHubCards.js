@@ -39,6 +39,14 @@ module.exports = function () {
       meta: series.indian.length + " parts · Introduction to 2000",
       href: "/quizzes/mcq/indian-english-literature/", ages: series.indian, live: seriesLive("indian"), internal: true
     },
+    // World Literature (owner, 2026-11-30: "ab ek section bacha vo hai world literature"). Site par abhi iska koi article, hub ya syllabus
+    // nahi hai (taxonomy me sirf 9 non-English writers hain), isliye plan nahi bana: Coming soon, link nahi (404 nahi).
+    // Jab owner scope bataye aur articles aayein: registry me ek tradition jodo (British/American jaisa) aur live: true karo.
+    {
+      key: "world", title: "World Literature MCQs", icon: "feather/layers",
+      blurb: "Practice sets on world literature will be added here.",
+      meta: "", live: false
+    },
     // The five Literary Criticism series (owner, 2026-11-30): one card each, named as on the Literary Criticism pages.
     {
       key: "history", title: "History of Literary Criticism", icon: "feather/book-open",
