@@ -1,43 +1,46 @@
 ---
 layout: net-layout.njk
 title: UGC NET Paper 1 PYQs
-description: "Take real UGC-NET Paper 1 (General Paper) previous-year papers online, free and with no login, with a clock and a full answer review."
+description: "Take real UGC-NET Paper 1 (General Paper) previous-year papers online, with a clock and a full answer review. Many are free, with no login."
 crumb_label: Paper 1 PYQs
 eyebrow: Previous-year question papers
 ---
-{# CLAUDE.md rule 18 (Paper 1 added 2026-11-30). Cards come from _data/netPaper1Pyqs.json (grouped in _data/netPaper1PyqYears.js).
-   A new paper is one registry line plus its question file. All Paper 1 papers so far are free and need no login. #}
+{# CLAUDE.md rule 18 (Paper 1 added 2026-11-30; free and login engines 2026-12-03). The FREE cards come from the public files
+   assets/questions/ugc-net-paper-1-*.json (_data/netPaper1PyqPapers.js, grouped in _data/netPaper1PyqYears.js): no registry line.
+   The LOGIN cards are added in the browser from the live paper catalog (assets/net-paper1-live.js): a paper the owner uploads at
+   /admin/upload-paper/ and marks Live shows here with no rebuild, and a Draft hides it again. Every login paper opens on the one page
+   /exams/net/paper-1-pyqs/paper/?id=<set id>. A year group with only login papers is made by the script too. #}
 <section class="net-pyq" aria-labelledby="net-pyq-title">
   <header class="net-pyq-intro">
     <div>
       <h2 id="net-pyq-title">Choose a paper</h2>
-      <p>Paper 1 is the General Paper that is common to all subjects. Each paper opens as a real test, with one question at a time, a clock and a full review at the end. These papers are free for everyone, with no login.</p>
+      <p>Paper 1 is the General Paper that is common to all subjects. Each paper opens as a real test, with one question at a time, a clock and a full review at the end. Free papers need no login. <span data-p1-lock-note hidden>{% if paidLayer.live %}A paper with a padlock opens with the <a href="/pass/">All Access pass</a>.{% else %}A paper with a padlock needs a free login.{% endif %}</span></p>
     </div>
-    <span class="net-pyq-total">{{ netPaper1PyqPapers.length }} paper{% if netPaper1PyqPapers.length != 1 %}s{% endif %}</span>
+    <span class="net-pyq-total" data-p1-total>{{ netPaper1PyqPapers.length }} paper{% if netPaper1PyqPapers.length != 1 %}s{% endif %}</span>
   </header>
 
-  <div class="net-pyq-years">
+  <div class="net-pyq-years" data-p1-years>
     {% for group in netPaper1PyqYears %}
-    <details class="net-pyq-year" open>
+    <details class="net-pyq-year" open data-p1-year="{{ group.year }}">
       <summary>
         <span class="net-pyq-year-icon" aria-hidden="true"></span>
         <span class="net-pyq-year-name">{{ group.year }}</span>
-        <small>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}</small>
+        <small data-p1-year-count>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}</small>
         <img class="net-pyq-chevron" src="/assets/icons/feather/chevron-down.svg" alt="" width="22" height="22">
       </summary>
       <div class="net-pyq-sections net-pyq-sections-single">
         <section class="net-pyq-section" aria-labelledby="net-pyq-{{ group.year }}-i">
           <header class="net-pyq-section-head">
             <h3 id="net-pyq-{{ group.year }}-i">Paper 1</h3>
-            <small>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}, oldest first</small>
+            <small data-p1-section-count>{{ group.papers.length }} paper{% if group.papers.length != 1 %}s{% endif %}, oldest first</small>
           </header>
-          <ol class="net-pyq-grid">
+          <ol class="net-pyq-grid" data-p1-grid>
             {% for paper in group.papers %}
-            <li>
+            <li data-p1-month="{{ paper.month }}" data-p1-label="{{ paper.variantSlug }}">
               <a class="net-pyq-card" href="{{ paper.href }}" aria-label="Start {{ paper.title }}">
                 <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>
                 <span class="net-pyq-card-copy">
-                  <strong>{{ paper.session }}</strong>
+                  <strong>{{ paper.session }}{% if paper.variant %} · {{ paper.variant }}{% endif %}</strong>
                   <span>Paper 1 · {{ paper.count }} questions · Free · No login</span>
                 </span>
                 <span class="net-pyq-go" aria-hidden="true">Start</span>
@@ -58,3 +61,4 @@ eyebrow: Previous-year question papers
 </section>
 
 {% set hubLinksText = "Pages that help you prepare for UGC-NET." %}{% include "hub-links.njk" %}
+<script src="/assets/net-paper1-live.js" defer></script>

@@ -290,6 +290,15 @@
   var CAT_PAID = false;
   function applyCatalogMeta(row) {
     if (row && row.access === 'paid') CAT_PAID = true;
+    /* Ek hi page jo ?id= se alag-alag paper kholta hai (UGC NET Paper 1 login papers) build ke waqt paper ka naam nahi jaanta:
+       data-title-from-catalog ho to heading aur tab ka title live catalog ke paper-title se bharta hai. Attribute na ho to kuch nahi badalta. */
+    if (row && root.hasAttribute('data-title-from-catalog') && String(row.title || '').trim()) {
+      var isRev = root.getAttribute('data-mode') === 'review';
+      var ttl = String(row.title).trim();
+      var h = document.getElementById('cbtTitle');
+      if (h && !isRev) h.textContent = ttl;
+      document.title = ttl + (isRev ? ' \u2014 Review your answers' : '') + ' | AK Explained';
+    }
     if (!row || root.getAttribute('data-mode') === 'review') return;
     var qn = parseInt(row.question_count, 10);
     if (!(qn > 0)) return;
@@ -1884,11 +1893,21 @@
   /* ---------- 5. paanch button ----------
      Review ab isi page par nahi khulta — uske liye apna page hai,
      taaki score board yahin khatam ho jaye. */
+  /* Review ka address: seedha <page>/review/. Jis page ka paper address me ?id= se aata hai (UGC NET Paper 1 login papers,
+     ek hi page sabke liye) wo data-review-href deta hai, jaise /exams/net/paper-1-pyqs/paper/review/?id=<set>. Attribute na ho to
+     bilkul purana tarika. `extra` (jaise only=wrong) ?/& dekh kar judta hai. */
+  function reviewBase() {
+    return root.getAttribute('data-review-href') || (location.pathname.replace(/\/+$/, '') + '/review/');
+  }
+  function reviewUrl(extra) {
+    var b = reviewBase();
+    return extra ? b + (b.indexOf('?') > -1 ? '&' : '?') + extra : b;
+  }
   function actionRow() {
-    var rev = (location.pathname.replace(/\/+$/, '') + '/review/');
+    var rev = reviewBase();
     return '<div class="cbt-after">' +
       '<a class="cbt-btn is-lead" href="' + esc(rev) + '">Review all questions</a>' +
-      '<a class="cbt-btn" href="' + esc(rev) + '?only=wrong">Review incorrect only</a>' +
+      '<a class="cbt-btn" href="' + esc(reviewUrl('only=wrong')) + '">Review incorrect only</a>' +
       '<button type="button" class="cbt-btn" id="cbtPrint">Download result (PDF)</button>' +
       '<button type="button" class="cbt-btn" id="cbtAgain">Take a new test</button>' +
       '<a class="cbt-btn is-gold" href="' + esc(root.getAttribute('data-back') || '/quizzes/mcq/') +
@@ -2460,7 +2479,7 @@
       grid.addEventListener('click', function (e) {
         var cell = e.target.closest('[data-go]');
         if (!cell) return;
-        location.href = location.pathname.replace(/\/+$/, '') + '/review/#q' +
+        location.href = reviewBase() + '#q' +
           (+cell.getAttribute('data-go') + 1);
       });
     }

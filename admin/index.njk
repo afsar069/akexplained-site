@@ -1,0 +1,141 @@
+---
+permalink: /admin/index.html
+---
+{#- Admin home. Nunjucks since 2026-12-03: the Upload centre cards are drawn from _data/uploadCentre.js,
+    so a count or a range printed here always comes from the site's own data. -#}
+{%- macro opt(label, o, name) -%}
+<div class="upc-opt-cell">
+  {%- if o.kind == "link" %}
+  <a class="upc-opt upc-opt-{{ label | lower }}" href="{{ o.href }}" aria-label="{{ label }} upload for {{ name }}"{% if o.hint %} title="{{ o.hint }}"{% endif %}>{{ label }}</a>
+  {%- elif o.kind == "claude" %}
+  <span class="upc-opt upc-opt-claude">{{ label }} &middot; ask Claude</span>
+  {%- else %}
+  <span class="upc-opt upc-opt-off">{{ label }} &middot; {{ o.short }}</span>
+  {%- endif %}
+  {%- if o.hint and o.kind != "link" %}
+  <span class="upc-hint">{{ o.hint }}</span>
+  {%- elif o.hint and o.kind == "link" and label == "Free" %}
+  <span class="upc-hint">{{ o.hint }}</span>
+  {%- endif %}
+</div>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | AK Explained</title>
+<meta name="description" content="Owner-only admin area.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-admin="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header"></header>
+
+<main id="main">
+
+<section class="pagehead">
+  <span class="mark" aria-hidden="true">A</span>
+  <div class="wrap">
+    <p class="eyebrow">Owner only</p>
+    <h1>Admin</h1>
+    <p class="lede">Your tools for running the site. Only you can see this page.</p>
+  </div>
+</section>
+
+<div class="wrap authwrap">
+  <div id="adminNotice" class="authnotice" role="status">Checking your account&hellip;</div>
+  <nav id="adminNav" class="adminnav" aria-label="Admin tools" hidden></nav>
+
+  <div id="adminBody" hidden>
+
+    <section class="upc" id="upload-centre" aria-labelledby="upcTitle">
+      <h2 id="upcTitle">Upload centre</h2>
+      <p class="upc-lead">Find the exam or series, then choose <strong>Free</strong> or <strong>Paid</strong>. The button opens the right upload page, already set up for that place.</p>
+      <ul class="upc-key" aria-label="What the options mean">
+        <li><span class="upc-opt upc-opt-free upc-static">Free</span> Open to everyone, with no login. It is a public file, so it stays on the website for good.</li>
+        <li><span class="upc-opt upc-opt-paid upc-static">Paid</span> Kept in the database. A student needs the All Access pass to open it.</li>
+        <li><span class="upc-opt upc-opt-claude upc-static">ask Claude</span> There is no admin page for this yet, so Claude adds it.</li>
+      </ul>
+
+      <div class="upc-areas">
+        {%- for area in uploadCentre.areas %}
+        <section class="upc-area{% if area.wide %} upc-wide{% endif %}" id="upc-{{ area.id }}" aria-labelledby="upc-{{ area.id }}-h">
+          <h3 id="upc-{{ area.id }}-h">{{ area.title }}</h3>
+          <p class="upc-blurb">{{ area.blurb }}</p>
+          <ul class="upc-items">
+            {%- for it in area.items %}
+            <li class="upc-item">
+              <div class="upc-name"><strong>{{ it.name }}</strong><span class="upc-meta">{{ it.meta }}</span></div>
+              <div class="upc-opts">
+                {{ opt("Free", it.free, it.name) }}
+                {{ opt("Paid", it.paid, it.name) }}
+                {%- if it.shared %}
+                <p class="upc-hint upc-hint-wide">{{ it.shared }}</p>
+                {%- endif %}
+              </div>
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endfor %}
+      </div>
+
+      <p class="upc-more">Prefer the full pages? <a href="/admin/upload-paper/">Upload a paper</a> &middot; <a href="/admin/upload-mcq/">Free MCQ set</a> &middot; <a href="/admin/upload-paper1-free/">Free Paper 1 PYQ</a>. After an upload, switch the paper between Live and Draft in <a href="/admin/papers/">All papers</a>.</p>
+    </section>
+
+    <h2 class="upc-other">Other tools</h2>
+    <div class="admcards">
+      <a class="admcard" href="/admin/upload-article/">
+        <h2>Publish an article</h2>
+        <p>Put a notes article on the website from its file. It becomes a normal page, open to everyone.</p>
+      </a>
+      <a class="admcard" href="/admin/articles/">
+        <h2>All articles</h2>
+        <p>Every notes article on the site, and the chapters still to be written.</p>
+      </a>
+      <a class="admcard" href="/admin/upload-daily/">
+        <h2>Correct a Daily quiz</h2>
+        <p>Put corrected questions on one of the Daily quizzes. It shows you what changes first.</p>
+      </a>
+      <a class="admcard" href="/admin/papers/">
+        <h2>All papers</h2>
+        <p>See every paper and switch it between Live and Draft.</p>
+      </a>
+      <a class="admcard" href="/admin/notify/">
+        <h2>Send a notice</h2>
+        <p>Put a message on the dashboard bell, for one student or everyone.</p>
+      </a>
+      <a class="admcard" href="/admin/announcements/">
+        <h2>Announcement bar</h2>
+        <p>Put an offer or notice in the green bar at the top of every page, and turn it on or off.</p>
+      </a>
+      <a class="admcard" href="/admin/students/">
+        <h2>Students</h2>
+        <p>See who has signed up, how active they are, and how they are doing.</p>
+      </a>
+      <a class="admcard" href="/admin/reviews/">
+        <h2>Reviews</h2>
+        <p>Read every review, and hide or delete a rude one.</p>
+      </a>
+      <a class="admcard" href="/admin/payments/">
+        <h2>Payments</h2>
+        <p>Set the pass price, make promo codes, and see orders and refunds.</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="/assets/admin.js" defer></script>
+</body>
+</html>

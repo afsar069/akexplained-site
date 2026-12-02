@@ -6,6 +6,22 @@ Keep it updated when the state changes.
 
 _Last updated: 2026-11-29 (global free trial for everyone below, profile photo uploads, and the Marks tile and the dropped index; the Daily quiz engine and the free MCQ engine are from 2026-11-27; the article engine entries are from 2026-11-26); the Indian English entries are from 2026-11-24, and the rest were last read from the live database on 2026-11-19._
 
+## Admin home: the Upload centre, 2026-12-03 (site code on branch, not merged; no database or Edge Function change)
+
+- **What the owner asked for (Hinglish):** separate cards on the admin page so it is easy to see where to upload: all the MCQ series in one card (British, American, Indian English, and the Literary Criticism ones), a **Free / Paid** choice for each, and the same for NET (Paper 1, Paper 2 PYQs, mock tests), then UP PGT, then UP Assistant Professor.
+- **What it is:** `admin/index.njk` (was `index.html`) draws four area cards from `_data/uploadCentre.js`; each row has a Free and a Paid option. A button opens the upload page already set up: `/admin/upload-paper/?dest=<id>` and `/admin/upload-mcq/?series=<key>` (small additions in `assets/upload-paper.js` and `assets/upload-mcq.js`; they only preselect). Rule 16 in `CLAUDE.md` has the full list.
+- **Honest about what does not exist:** every free option that has no admin page yet (NET Paper 2 English PYQs, UP PGT MCQ days / mock tests / PYQs, UP AP English PYQ 2026) says **ask Claude**; pages not built yet say so. These are the next candidates for a free engine if the owner wants one.
+- **Checked:** `npx @11ty/eleventy` clean; Playwright with Supabase mocked (Upload centre 58, Paper 1 free page 36, Paper 1 login upload 39). Not merged: the owner has not said "live kar do".
+
+## UGC NET Paper 1 PYQs — free and login upload engines, 2026-12-03 (DB and Edge Function live; site code on branch, not merged)
+
+- **What the owner asked for (Hinglish):** free and login engines for UGC NET Paper 1 PYQs on the admin page, easy to use, **with no topic tags**.
+- **Live now (already in Supabase):** migration `20261203120000_net_paper_1_untagged.sql` (a Paper 1 question may have no `topicId`; a given tag must be real; `ugc-net-paper-1-<year>-...` follows the previous-year duplicate rules) — scratch Postgres 13/13, applied through a guarded replace, live function md5 equal to the tested one (`e9248878…`), advisors unchanged. New Edge Function **`publish-paper1`** (version 1, `verify_jwt` off; health check: no token says "Please log in first.", a fake token says "Please log in again."). It does nothing until the new admin page is live.
+- **On the branch, not merged:** `/admin/upload-paper1-free/` (free engine: writes `assets/questions/ugc-net-paper-1-...json`, live in about 2–3 minutes), the Paper 1 destination in `/admin/upload-paper/` (login engine, year + session + label), the one login page `/exams/net/paper-1-pyqs/paper/?id=...`, the hub cards read from the live catalog (`assets/net-paper1-live.js`), `_data/netPaper1PyqPapers.js` now scans the files (the registry `_data/netPaper1Pyqs.json` was removed), two small attribute-gated additions in `assets/cbt.js`. Details and rules: CLAUDE.md rule 18.
+- **Checked:** `npx @11ty/eleventy` clean; the December 2004 page address is unchanged; Playwright with Supabase mocked (hub 15, login page 30 + a full test-to-review run, login upload 39, free page 36, and the earlier 37 + 9 + 16 still pass); `check.ts` 32 unit checks and the whole handler with a mocked Deno, GitHub and Supabase 25 checks; a throw-away free file made the build produce the hub card, the test page, the review page and the sitemap lines (the file was removed afterwards, nothing was committed).
+- **Not proven from a session:** a real publish through `publish-paper1` (it needs the owner's login and the GitHub token in Supabase) and a real login Paper 1 upload. The owner's first of each is the end-to-end proof. **No question text or question file was added to the repo.**
+- **Not built:** Paper 1 mock tests; the `/pass/` free table does not count Paper 1.
+
 ## UP PGT English PYQs — upload by year, 2026-12-02 (site code on branch, not merged)
 
 - **What the owner asked for (Hinglish):** the UP PGT PYQ files (2003, 2004, 2005, 2009, 2010, 2011, 2013, 2016, 2022) should go behind the login / paid wall through an admin-page upload engine, like the UP PGT mock tests and MCQ days.

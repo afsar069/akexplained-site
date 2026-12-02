@@ -1,0 +1,61 @@
+{% extends "mcq-page.njk" %}
+{# UGC-NET Paper 1 LOGIN previous-year paper: the ONE test page (and its review page) for every login Paper 1 paper
+   (CLAUDE.md rule 18; owner, 2026-12-03). The build cannot know which papers the owner will upload and a static host cannot make a page
+   later, so the paper comes from the address: /exams/net/paper-1-pyqs/paper/?id=ugc-net-paper-1-<year>-<jan..dec>[-<label>].
+   The small script below sets the page's data-* attributes from ?id= BEFORE assets/cbt.js runs (cbt.js reads them once, when it starts).
+   Same engine as every other login paper: data-gated (login wall, the questions are rows of mcq_papers), data-catalog-check (opens only
+   while the paper is a LIVE paper_catalog row, else "This paper is not open yet"), data-title-from-catalog (the heading is the paper's own
+   title). An id that does not look like a Paper 1 id is checked as a paper that does not exist, so it ends on "not open yet".
+   noindex: a login page is never for search engines. #}
+{% set base = "/exams/net/paper-1-pyqs/" %}
+{% set pageTitle %}UGC NET Paper 1 — Previous-year paper{% if examReview %} — Review your answers{% endif %} | AK Explained{% endset %}
+{% set pageDescription %}Take a UGC NET Paper 1 previous-year paper as an online test, with a clock and a full answer review. {% if paidLayer.live %}It needs the All Access pass.{% else %}Log in to take it.{% endif %}{% endset %}
+{% set canonical %}https://akexplained.com{{ base }}paper/{% if examReview %}review/{% endif %}{% endset %}
+{% set robots = "noindex,follow" %}
+{% set crumbs = [{t:'Home',h:'/'},{t:'Exams',h:'/exams/'},{t:'UGC-NET',h:'/exams/net/'},{t:'Paper 1 PYQs',h:base},{t:'Paper',h:''}] %}
+{% set mainClass = "cbt" %}
+{% set bodyClass = "net-pyq-page" %}
+{% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% block main %}
+<section class="pagehead pagehead-practice">
+  <span class="mark" aria-hidden="true">I</span>
+  <div class="wrap">
+    <p class="eyebrow" id="cbtEyebrow">Practice &middot; UGC NET Paper 1 &middot; Previous-year paper</p>
+    <h1 id="cbtTitle">{% if examReview %}Review your answers{% else %}UGC NET Paper 1 — Previous-year paper{% endif %}</h1>
+    <p class="lede" id="cbtLede">{% if examReview %}Your answer, the right one, and the explanation for each question.{% elif paidLayer.live %}This paper needs the All Access pass.{% else %}Log in to take this paper.{% endif %}</p>
+  </div>
+</section>
+<div class="cbt-printhead" aria-hidden="true">
+  <img src="/assets/logo.png" alt="" width="34" height="34">
+  <span><b>AK Explained</b> &middot; The Student's Library<br>akexplained.com</span>
+</div>
+<div class="wrap cbt-body" data-cbt data-exam-pyq data-title-from-catalog{% if examReview %} data-mode="review"{% endif %}
+     data-exam-home="/exams/net/" data-exam-home-label="UGC-NET preparation"
+     data-exam-index-label="UGC NET Paper 1 PYQs"
+     data-suggest-href="/exams/net/syllabus/#net-syllabus-paper-1" data-suggest-label="NET Paper 1 syllabus" data-suggest-note="See the units of the General Paper"
+     data-back="{{ base }}" data-back-label="Paper 1 PYQs">
+  <noscript><div class="cbt-start"><h2>This page needs JavaScript</h2><p>Turn on JavaScript and reload to use the test and review screens.</p></div></noscript>
+</div>
+<script>
+/* The paper is named by the address (?id=...): set what cbt.js needs, before it starts. */
+(function () {
+  var root = document.querySelector('[data-cbt]');
+  if (!root) return;
+  var id = '';
+  try { id = (new URLSearchParams(location.search).get('id') || '').trim().toLowerCase(); } catch (e) {}
+  var good = id.length > 0 && id.length <= 80 &&
+    /^ugc-net-paper-1-[0-9]{4}-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(-[a-z0-9]+)*$/.test(id);
+  if (!good) id = 'ugc-net-paper-1-no-such-paper';   // no such catalog row: the page ends on "This paper is not open yet"
+  var page = '/exams/net/paper-1-pyqs/paper/';
+  var review = root.getAttribute('data-mode') === 'review';
+  root.setAttribute('data-set', id);
+  root.setAttribute('data-gated', id);
+  root.setAttribute('data-catalog-check', id);
+  root.setAttribute('data-levels', 'medium');
+  root.setAttribute('data-default-level', 'medium');
+  if (!review) root.setAttribute('data-review-href', page + 'review/?id=' + encodeURIComponent(id));
+  root.setAttribute('data-back', review ? page + '?id=' + encodeURIComponent(id) : '/exams/net/paper-1-pyqs/');
+  root.setAttribute('data-back-label', review ? 'the paper' : 'Paper 1 PYQs');
+})();
+</script>
+{% endblock %}

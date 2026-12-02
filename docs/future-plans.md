@@ -99,6 +99,8 @@ registry line plus a build (rules 18 and 23).
   worded (the free hub uses `printedCount` and `leftOutNote`).
 
 ### 7.2 UGC NET Paper 1 PYQs — free and paid
+- **BUILT 2026-12-03 (owner: "free aur login dono engine ... bina kisi tag ke"):** a free engine (`/admin/upload-paper1-free/`) and a login engine (`/admin/upload-paper/`, destination UGC NET Paper 1), both with **no topic tags** (the taxonomy blocker below was settled by publishing untagged, as the December 2004 paper already is). See CLAUDE.md rule 18. Not built: Paper 1 mock tests, the `/pass/` free table does not count Paper 1, and the owner's first real publish of each engine is still the end-to-end proof. The older notes below are kept as history.
+
 - **Today:** `paper-1-pyqs` is `available: false` in `_data/netResources.json`. `/exams/net/english-pyqs/` is Paper II only and rule 18
   says not to mix Paper 1 into it, so Paper 1 needs **its own hub**. The site's own NET pages already describe Paper 1 (common
   to all subjects; "General Paper on Teaching & Research Aptitude"; 50 questions, 100 marks as `/exams/net/about/` states).
