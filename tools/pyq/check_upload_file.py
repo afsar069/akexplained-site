@@ -91,9 +91,13 @@ def main():
         if qid and not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', qid): warn('%s: id "%s" should be lower-case letters, digits and hyphens' % (w, qid))
 
         stem = str(q.get('question') or '').strip()
+        # The same question = the same words AND the same four options (order ignored). One stem may carry many
+        # different questions ("Choose the correctly spelled word."), each with its own options (2002, 2011).
+        _opts = q.get('options')
+        qkey = (stem, tuple(sorted(str(x).strip() for x in _opts)) if isinstance(_opts, list) else ())
         if not stem: err('%s: has no question text' % w)
-        elif stem in seen_q: err('%s: this question is in the file twice' % w)
-        else: seen_q.add(stem)
+        elif qkey in seen_q: err('%s: this question is in the file twice (same words and same options)' % w)
+        else: seen_q.add(qkey)
 
         opts = q.get('options')
         if not (isinstance(opts, list) and len(opts) == 4 and all(isinstance(o, str) for o in opts)):

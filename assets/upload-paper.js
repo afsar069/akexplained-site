@@ -122,9 +122,14 @@
       else seenId[q.id] = 1;
 
       var stem = String(q.question == null ? '' : q.question).trim();
+      /* The same question = the same words AND the same four options (order does not matter). A paper may use one
+         stem for many different questions ("Choose the correctly spelled word."), each with its own options. */
+      var optKey = Array.isArray(q.options)
+        ? q.options.map(function (o) { return String(o == null ? '' : o).trim(); }).sort().join('\u001f') : '';
+      var qKey = stem + '\u001e' + optKey;
       if (!stem) bad(at + 'has no question text.');
-      else if (seenQ[stem]) bad(at + 'this question is in the file twice.');
-      else seenQ[stem] = 1;
+      else if (seenQ[qKey]) bad(at + 'this question is in the file twice (same words and same options).');
+      else seenQ[qKey] = 1;
 
       if (!Array.isArray(q.options) || q.options.length !== 4) {
         bad(at + 'must have exactly 4 options.');
