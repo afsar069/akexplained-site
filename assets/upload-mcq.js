@@ -65,11 +65,27 @@
 
   /* ---------- 1. kaunsa set ---------- */
 
+  /* The admin Upload centre links here with ?series=<key> (owner, 2026-12-03) to show only that series' planned sets.
+     It only narrows the list: a key that matches no slot is ignored, and the plan, the checks and the server are unchanged. */
+  function seriesFromCentre() {
+    var want = '';
+    try { want = new URLSearchParams(window.location.search).get('series') || ''; } catch (e) { want = ''; }
+    if (!want) return null;
+    var mine = SLOTS.filter(function (s) { return s.seriesKey === want; });
+    return mine.length ? { key: want, name: mine[0].series, slots: mine } : null;
+  }
+
   function fillSlots() {
     var sel = el('fqSlot');
     if (!sel) return;
+    var only = seriesFromCentre();
+    var shown = only ? only.slots : SLOTS;
+    var from = el('fqFrom');
+    if (from) {
+      if (only) { var nm = el('fqFromName'); if (nm) nm.textContent = only.name; show(from); } else { hide(from); }
+    }
     var bySeries = {};
-    SLOTS.forEach(function (s) { (bySeries[s.series] || (bySeries[s.series] = [])).push(s); });
+    shown.forEach(function (s) { (bySeries[s.series] || (bySeries[s.series] = [])).push(s); });
     var html = '<option value="">Choose a set&hellip;</option>';
     Object.keys(bySeries).forEach(function (series) {
       html += '<optgroup label="' + esc(series) + '">';
@@ -82,8 +98,8 @@
     sel.innerHTML = html;
     var hint = el('fqSlotHint');
     if (hint) {
-      hint.textContent = PLAN.slots.filter(function (s) { return !s.published; }).length +
-        ' of the ' + PLAN.slots.length + ' planned free sets have no questions yet.';
+      hint.textContent = shown.filter(function (s) { return !s.published; }).length +
+        ' of the ' + shown.length + ' planned sets' + (only ? ' in ' + only.name : '') + ' have no free file yet.';
     }
   }
 

@@ -498,6 +498,24 @@
     levelSelect && levelSelect.addEventListener('change', function () { refreshPreview(); });
     titleInput && titleInput.addEventListener('input', function () { titleTouched = true; });
 
+    /* --- the admin Upload centre links here with ?dest=<destination id> (owner, 2026-12-03) ---
+       Only a preselection: the destination can still be changed, and every check below stays as it was.
+       An id that is not one of the options is ignored, so a wrong link can do nothing but show the page as usual. */
+    (function preselectFromCentre() {
+      var want = '';
+      try { want = new URLSearchParams(window.location.search).get('dest') || ''; } catch (e) { want = ''; }
+      if (!want || !destSelect) return;
+      var found = null;
+      Array.prototype.slice.call(destSelect.options).forEach(function (o) { if (o.value === want) found = o; });
+      if (!found) return;
+      destSelect.value = want;
+      var from = el('upFrom');
+      var name = el('upFromName');
+      if (name) name.textContent = (found.textContent || '').trim();
+      if (from) show(from);
+      refreshPreview();
+    })();
+
     /* --- who is this? --- */
     whenAuth().then(function (auth) {
       if (!auth || !auth.configured || !auth.client) { notice.textContent = 'You are not allowed to use this page.'; return; }

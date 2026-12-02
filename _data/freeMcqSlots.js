@@ -39,6 +39,7 @@ module.exports = function () {
         age: age.slug,
         ageName: age.name,
         series: SERIES[age.tradition] || "British Literature",
+        seriesKey: age.tradition || "british",   // /admin/upload-mcq/?series=<key> (the admin Upload centre)
         n: set.n,
         title: set.title,
         levels: set.levels || [],
