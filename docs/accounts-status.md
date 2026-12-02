@@ -6,6 +6,15 @@ Keep it updated when the state changes.
 
 _Last updated: 2026-11-29 (global free trial for everyone below, profile photo uploads, and the Marks tile and the dropped index; the Daily quiz engine and the free MCQ engine are from 2026-11-27; the article engine entries are from 2026-11-26); the Indian English entries are from 2026-11-24, and the rest were last read from the live database on 2026-11-19._
 
+## UP PGT English PYQs — upload by year, 2026-12-02 (site code on branch, not merged)
+
+- **What the owner asked for (Hinglish):** the UP PGT PYQ files (2003, 2004, 2005, 2009, 2010, 2011, 2013, 2016, 2022) should go behind the login / paid wall through an admin-page upload engine, like the UP PGT mock tests and MCQ days.
+- **What it does:** a new year needs no registry line, no rebuild and no Claude. `_data/pgtPyqSeries.js` (1990 to 2035) makes a pre-built, noindex, catalog-checked test and review page for every year that is not a free year; the upload page (`/admin/upload-paper/`, destination **UP PGT English — Previous-year paper**) asks for the **year**, guesses it from the file name, refuses the free years (2000, 2002, 2006) and years out of range, and saves the paper as paid. Mark it Live on `/admin/papers/` and the hub reveals that year's card at once (`assets/net-pyq-live.js`); Draft hides it again. Rules: CLAUDE.md rule 23.
+- **Nothing was uploaded.** The question files are on the owner's computer only; **no question file or SQL was added to the repo** (rule 15). Live today: 2003 and 2004 only. 2005, 2009, 2010, 2011, 2013, 2016 and 2022 appear when the owner uploads them.
+- **Checks:** `npx @11ty/eleventy` clean; the 2003 and 2004 pages are byte-identical to before; only PGT hub, upload page, PYQ include, one script and one CSS rule changed (other diffs are cache-version hashes). Playwright 53/53 with Supabase mocked. Not run: a real upload to the live database (needs the owner's login), so the owner's first real upload is the end-to-end proof; the database trigger and row shape are the same as the 2003 and 2004 loads, minus `setNumber`.
+- **Not built:** several years in one upload (each year is one upload today); a year with two sessions.
+- **Merge** is the owner's call (rule 5): the upload page and hub changes reach the live site only after the branch is merged.
+
 ## Global free trial for everyone — 2026-11-29 (RLS live; site code on branch, not merged)
 
 - **What the owner asked for (Hinglish):** a switch on the admin dashboard to make **every paid test free for all logged-in students** for a chosen number of days (e.g. 5), a trial that **ends by itself** and locks the paid tests again; students who sign up during the trial get it too. Owner's AskUserQuestion answers: open **all paid content** (not only MCQ sets), and **show students a small banner**.

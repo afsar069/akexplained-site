@@ -175,6 +175,10 @@
     var paperSelect = el('upPaper');
     var numberWrap = el('upNumberWrap');
     var numberInput = el('upNumber');
+    var numberLabelEl = el('upNumberLabel');
+    var numberHintEl = el('upNumberHint');
+    var numberLabelDefault = numberLabelEl ? numberLabelEl.textContent : '';
+    var numberHintDefault = numberHintEl ? numberHintEl.textContent : '';
     var slugPreview = el('upSlugPreview');
     var levelWrap = el('upLevelWrap');
     var levelSelect = el('upLevel');
@@ -251,6 +255,9 @@
     var passOnSale = false; // the All Access pass is on sale -> new exam papers are paid (rule 22)
     var papers = [];        // one per chosen file: { name, body }
     var titleTouched = false;
+    var numberTouched = false;   // the owner typed the year/number themselves
+    var numberAuto = false;      // the number box holds a year this page filled in itself
+    var yearGuess = 0;           // a year found in the file's name or set id (PGT previous-year papers)
 
     function line(kind, text) { return '<li class="' + kind + '">' + esc(text) + '</li>'; }
     function paint(items) { report.innerHTML = items.join(''); }
@@ -291,6 +298,15 @@
         registryPlan: o.getAttribute('data-registry-plan') === 'yes',
         ids: parseIds(o.getAttribute('data-ids')),
         titleNote: o.getAttribute('data-title-note') || '',
+        /* UP PGT previous-year papers (rule 23): the "number" is the paper's YEAR. The title comes from a
+           template, the page's label is "Year of the paper", no setNumber is saved, the free years are
+           refused (their questions are public files) and the year is guessed from the file's name. */
+        titleTemplate: o.getAttribute('data-title-template') || '',
+        numberLabel: o.getAttribute('data-number-label') || '',
+        numberHint: o.getAttribute('data-number-hint') || '',
+        noSetNumber: o.getAttribute('data-no-set-number') === 'yes',
+        yearFromFile: o.getAttribute('data-year-from-file') === 'yes',
+        blocked: (o.getAttribute('data-blocked') || '').split(',').map(function (v) { return parseInt(v, 10); }).filter(function (v) { return v > 0; }),
         label: (o.textContent || '').trim()
       };
     }
@@ -299,6 +315,7 @@
       if (!dest || !number) return true;
       if (dest.min && number < dest.min) return false;
       if (dest.max && number > dest.max) return false;
+      if (dest.blocked && dest.blocked.indexOf(number) > -1) return false;
       return true;
     }
     /* The planned paper picked in the "Which paper?" list (only for a destination that needs one). */
@@ -326,6 +343,12 @@
     function refreshPreview() {
       var dest = currentDest();
       if (needsLevel()) { show(levelWrap); } else { hide(levelWrap); }
+      /* The number field says "Year of the paper" for the PGT previous-year papers, and its usual words otherwise. */
+      if (numberLabelEl) numberLabelEl.textContent = (dest && dest.numberLabel) || numberLabelDefault;
+      if (numberHintEl) numberHintEl.textContent = (dest && dest.numberHint) || numberHintDefault;
+      /* The year is read from the file's name or its set id ("up-pgt-english-2005") and put in the box, once,
+         unless the owner has typed one. A wrong guess is caught below, where the two years are compared. */
+      if (dest && dest.yearFromFile && yearGuess && !numberInput.value && !numberTouched) { numberInput.value = String(yearGuess); numberAuto = true; }
       var number = currentNumber();
       fillAges(dest && dest.needsAge ? dest.id : '');
       fillPapers(dest && dest.needsPaper ? dest.id : '');
@@ -351,12 +374,16 @@
           (dest.selfServe ? ' — once it is Live it shows on its page at once. No rebuild is needed.'
             : dest.autoPage ? ' — it will show on its page after the site is next built.'
                          : ' — the questions go into the database. When you upload, this page checks that the set has a page on the site.');
+        /* If the file's own year is not the year chosen, say so before anything is saved. */
+        if (dest.yearFromFile && yearGuess && yearGuess !== number) {
+          slugPreview.innerHTML += '<br><strong>Check the year:</strong> the file says ' + esc(yearGuess) + ', but you chose ' + esc(number) + '.';
+        }
       }
 
       if (dest && dest.needsPaper) {
         if (picked && !titleTouched) titleInput.value = picked.title;
       } else if (dest && number && !titleTouched) {
-        titleInput.value = dest.titleWord + ' ' + number;
+        titleInput.value = dest.titleTemplate ? dest.titleTemplate.replace('{n}', number) : dest.titleWord + ' ' + number;
       }
       if (titleNote) titleNote.textContent = dest ? dest.titleNote : '';
       updateReplaceNote();
@@ -407,7 +434,7 @@
     destSelect && destSelect.addEventListener('change', function () { refreshPreview(); });
     ageSelect && ageSelect.addEventListener('change', function () { refreshPreview(); });
     paperSelect && paperSelect.addEventListener('change', function () { refreshPreview(); });
-    numberInput && numberInput.addEventListener('input', function () { refreshPreview(); });
+    numberInput && numberInput.addEventListener('input', function () { numberTouched = true; numberAuto = false; refreshPreview(); });
     levelSelect && levelSelect.addEventListener('change', function () { refreshPreview(); });
     titleInput && titleInput.addEventListener('input', function () { titleTouched = true; });
 
@@ -435,7 +462,9 @@
       clearFail(fileError); clearFail(goError);
       hide(details); hide(goCard); hide(doneCard);
       paint([]);
-      papers = []; titleTouched = false;
+      papers = []; titleTouched = false; numberTouched = false; yearGuess = 0;
+      if (numberAuto && numberInput) { numberInput.value = ''; }   // a year this page filled in for the last file is not kept
+      numberAuto = false;
 
       var chosen = Array.prototype.slice.call(filesInput.files || []);
       if (!chosen.length) return;
@@ -478,6 +507,20 @@
           fail(fileError, 'This file cannot be uploaded yet. Fix what is marked above, or ask for a corrected file.');
           return;
         }
+
+        /* A year in the file's name or set id, such as up-pgt-english-2005.json (used by the PGT previous-year papers). */
+        (function () {
+          var found = {};
+          read.forEach(function (r) {
+            var from = [r.name, r.body && r.body.setId];
+            from.forEach(function (t) {
+              var m = /(?:^|[^0-9])((?:19|20)\d\d)(?:[^0-9]|$)/.exec(String(t || ''));
+              if (m) found[m[1]] = 1;
+            });
+          });
+          var ys = Object.keys(found);
+          yearGuess = ys.length === 1 ? parseInt(ys[0], 10) : 0;
+        })();
 
         // The files must be one set (same inner id), each level once, same rev. The inner id is a
         // sanity check that they belong together; it does NOT decide where the paper goes.
@@ -808,7 +851,7 @@
           Object.keys(p.body).forEach(function (k) { out[k] = p.body[k]; });
           delete out.bare;
           out.setId = setId;
-          if (number) { out.setNumber = number; } else { delete out.setNumber; }
+          if (number && !dest.noSetNumber) { out.setNumber = number; } else { delete out.setNumber; }
           out.title = title;
           out.kind = dest.kind;
           out.level = levelOf(p);

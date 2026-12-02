@@ -11,7 +11,7 @@ module.exports = function () {
   // How many need a login, so the card says it plainly (the free 2012 papers are open to all).
   const loginN = net.filter(function (p) { return p.access === "login"; }).length;
   // UP PGT English PYQs (rule 23): free, read from _data/pgtPyqPapers.js so a new year changes the card by itself.
-  const pgt = require("./pgtPyqPapers.js")();
+  const pgt = require("./pgtPyqPapers.js")().filter(function (p) { return p.live; });   // only papers open now: the series has a slot for every year, most are empty
   const pgtYears = pgt.map(function (p) { return p.year; });
   const pgtN = pgt.length;
   const pgtLoginN = pgt.filter(function (p) { return p.access === "login"; }).length;

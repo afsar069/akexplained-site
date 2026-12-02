@@ -18,6 +18,12 @@
    state stays, the page is never blank. A card without data-net-pyq-slot
    (a free paper) is never touched.
 
+   UP PGT hub (rule 23): its year groups carry data-pyq-group and a year with no open
+   paper is printed hidden. After the cards are flipped, a group is shown when it holds
+   a free card or a live card and hidden again when it holds neither, and the header
+   count (data-pyq-total) is made right. A page without data-pyq-group (the NET hub)
+   is untouched by this part.
+
    Like paper-list.js, the read asks for status = 'live' itself: an admin can
    read drafts by RLS, and without this the owner would see a Draft as open.
    ========================================================= */
@@ -61,6 +67,24 @@
     return true;
   }
 
+  /* A year group is open when it has a free card (no data-pyq-slot) or a card in the live state. */
+  function syncGroups() {
+    var groups = document.querySelectorAll('[data-pyq-group]');
+    if (!groups.length) return;
+    var open = 0;
+    for (var g = 0; g < groups.length; g++) {
+      var cs = groups[g].querySelectorAll('.pgt-practice-card');
+      var any = false;
+      for (var c = 0; c < cs.length; c++) {
+        var isSlot = cs[c].hasAttribute('data-pyq-slot') || cs[c].hasAttribute('data-net-pyq-slot');
+        if (!isSlot || cs[c].getAttribute('data-slot-state') === 'live') { any = true; open++; }
+      }
+      groups[g].hidden = !any;
+    }
+    var total = document.querySelector('[data-pyq-total]');
+    if (total) total.textContent = open + ' paper' + (open === 1 ? '' : 's');
+  }
+
   whenAuth().then(function (a) {
     if (!a || !a.configured || !a.client) return;   /* Supabase off: keep the build-time state */
 
@@ -82,6 +106,7 @@
           if (row) setCount(cards[j], parseInt(row.question_count, 10));
           if (setState(cards[j], !!row)) changed = true;
         }
+        syncGroups();
         /* The buttons now showing were printed hidden; let auth.js paint them for the login state. */
         if (changed && window.akAuth && window.akAuth.refreshHeader && window.akAuth.session) {
           window.akAuth.session().then(function (s) {

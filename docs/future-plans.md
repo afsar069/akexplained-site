@@ -82,6 +82,7 @@ British / American / Indian English literature MCQ sets. `/admin/upload-mcq/` ta
 registry line plus a build (rules 18 and 23).
 
 ### 7.1 UP PGT English PYQs — paid
+- **Self-serve by year since 2026-12-02** (owner: "inko admin page par upload engine bnao"): the owner uploads any year at `/admin/upload-paper/` (destination UP PGT English — Previous-year paper, then the year) and marks it Live; its card and pages open with no rebuild and no registry line (CLAUDE.md rule 23). The owner has files for 2005, 2009, 2010, 2011, 2013, 2016 and 2022 waiting to be uploaded this way (2003 and 2004 are already live). Not built: uploading several years in one go (each year is one upload today).
 - **Implemented 2026-11-29:** 2003 is the first login/paid year (81 supplied, verified questions). The test/review routes, catalog-driven lock/Start card and UP PGT upload destination are ready. Questions are stored live in Supabase only; existing pass/trial rules apply. The public files for 2000, 2002 and 2006 remain free (rule 23).
 - **The three free years stay free.** A file that went live is public in git history for good (rule 15); never move it to paid.
   Paid is for **new** years only.
