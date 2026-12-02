@@ -133,6 +133,7 @@ const DESTINATIONS = [
     kind: "mcq-set",
     prefix: pgtPyqSeries.prefix,
     titleWord: "Paper",
+    isPyq: true,   // a previous-year paper: it may repeat questions of another year (migration 20261202120000)
     titleTemplate: pgtPyqSeries.titleBefore + "{n}" + pgtPyqSeries.titleAfter,
     needsAge: false,
     autoPage: true,
@@ -164,6 +165,7 @@ const DESTINATIONS = [
     titleWord: "Paper",
     needsAge: false,
     needsPaper: true,
+    isPyq: true,
     papers: netLoginPapers.map(function (p) { return { id: p.setId, title: p.title, path: p.href }; }),
     autoPage: true,
     selfServe: true,

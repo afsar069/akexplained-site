@@ -306,6 +306,8 @@
         numberHint: o.getAttribute('data-number-hint') || '',
         noSetNumber: o.getAttribute('data-no-set-number') === 'yes',
         yearFromFile: o.getAttribute('data-year-from-file') === 'yes',
+        /* A previous-year paper may repeat many questions of another year; the database only refuses a copy. */
+        pyq: o.getAttribute('data-pyq') === 'yes',
         blocked: (o.getAttribute('data-blocked') || '').split(',').map(function (v) { return parseInt(v, 10); }).filter(function (v) { return v > 0; }),
         label: (o.textContent || '').trim()
       };
@@ -706,11 +708,17 @@
     /* A few questions may be the same as a question in another paper (owner, 2026-11-18; the database allows
        up to 10 and refuses a copy). They are saved and live; this only TELLS the owner which ones, as plain
        information (kind 'info'), never as a failure. Admin-only RPC, ids only. If it cannot be read, say nothing. */
-    function similarCheck(setId) {
+    function similarCheck(setId, isPyq) {
       return client.rpc('paper_similar_questions', { p_set_id: setId }).then(function (res) {
         var rows = (!res.error && Array.isArray(res.data)) ? res.data : [];
         if (!rows.length) return [];
         var list = rows.slice(0, 10).map(function (r) { return r.question_id + ' = ' + r.other_set_id + ' ' + r.other_question_id; }).join('; ');
+        if (isPyq) {
+          /* Previous-year papers repeat questions of other years; only a copy (more than half the same) is refused. */
+          return [{ k: 'info', t: rows.length + ' question' + (rows.length === 1 ? ' has' : 's have') +
+            ' the same text as a question in another paper (some may have other options): ' + list +
+            '. Papers of different years often repeat questions, so this is saved as it is. Nothing to fix.' }];
+        }
         return [{ k: 'info', t: rows.length + ' question' + (rows.length === 1 ? ' is' : 's are') +
           ' the same as a question in another paper (up to 10 is allowed): ' + list +
           '. They are saved and the paper is live. Nothing to fix unless this was not meant to be shared.' }];
@@ -902,7 +910,7 @@
             });
             goButton.textContent = 'Checking the site…';
             var next = allMatch
-              ? Promise.all([finalChecks(ctx), similarCheck(setId)]).then(function (got) {
+              ? Promise.all([finalChecks(ctx), similarCheck(setId, dest.pyq)]).then(function (got) {
                   var head = [];
                   if (removed.length) head.push({ k: 'ok', t: 'Removed the old copy of this paper that was saved at the ' + removed.map(cap).join(' and ') + ' level (the wrong level for this page) and put this file in its place.' });
                   else if (replacing) head.push({ k: 'ok', t: 'This replaced the paper that was already saved here (rev ' + highest + ' → rev ' + newRev + '). The old questions are gone; students now get this file.' });
