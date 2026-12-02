@@ -1,0 +1,13 @@
+# AK Explained — response headers. Cloudflare Pages reads this file.
+# Added 2026-12-02 with the installable app (owner: "Android app ki building start karo").
+# Only these two addresses are touched; every other page and file is served exactly as before.
+
+# A phone only accepts the app's settings file when it arrives as a manifest.
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
+# The service worker must never be served from an old copy, or a correction —
+# and the "turn it off" switch written inside sw.js — would not reach people.
+/sw.js
+  Content-Type: text/javascript
+  Cache-Control: no-cache

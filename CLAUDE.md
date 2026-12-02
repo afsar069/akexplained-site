@@ -1343,3 +1343,54 @@ Start, "Get access" twin), Draft and a failed read changing nothing, the free sl
 test opening for a student, the NET hub band and the front door, the free engine (guest and non-admin blocked, only the free numbers
 offered, a good file's payload and wrapper, no tag / unreal tag / three options / a paid clash each blocking), the Upload centre row and
 `?dest=net-mock`. 375px has no sideways scroll.
+
+## 28. The installable app (PWA) — step 1 of the Android app (owner, 2026-12-02)
+The owner asked to start the Android app ("Android app ki building start karo"). **The website itself becomes the app; nothing is
+rewritten.** Three steps: (1) the installable app, **done**; (2) app mode (how it looks running as an app), **not started**;
+(3) the Android package for the Play Store, a Trusted Web Activity, **not started**. Flutter, React Native or Kotlin would mean writing
+the CBT engine, the dashboard, the pass gate and the admin tools a second time and keeping two copies correct for ever: not advised.
+**Full plan, what was tested and the open decisions: `docs/android-app.md`.** Read it before touching any of this.
+- **The files**: `manifest.webmanifest` (name, icons, colours, start page, three shortcuts), `sw.js` (the service worker),
+  `offline.html` (copied, not built, so it needs no stylesheet — like `404.html`), `assets/pwa.js` (switches the worker on),
+  `assets/icon-192.png` / `icon-512.png` / `icon-maskable-512.png`, `tools/make-app-icons.py` (makes those three again),
+  `_headers` (two response headers, read by Cloudflare Pages). `404.html` carries the app tags **by hand**, because it is copied.
+- **`appTags` in `eleventy.config.js`** puts the manifest link, `theme-color` and the Apple touch icon on every built page, and
+  `pwa.js` before `</body>`. It is **its own transform, not part of `syncChrome`**, because `syncChrome` stops early on a page with no
+  site header and those pages are part of the app too; and it sits **before `cacheBust`**, so the script tag gets its `?v=` stamp.
+  A page that already sets one of these keeps its own.
+- **Colours**: `theme_color` `#FAF5E9` is the cream of the site's own sticky top bar (`.topbar`), so the phone's status bar and the page
+  read as one; `background_color` `#FDFBF5` is `--bg`. The theme colour is written in **two** places — `manifest.webmanifest` and the
+  `THEME_COLOR` constant in `eleventy.config.js`. Change both together.
+- **The icons are stretched from the 120 x 120 `assets/logo.png`** (LANCZOS + a mild unsharp mask: resampling, not new artwork), because
+  that is the only logo there is and the owner said "abhi jo hai usi se kam chala lo baad me change kar lenge". At 512 it is a little
+  soft. Nothing bigger exists in the repo or in Drive (checked); the likeliest bigger copy is the YouTube channel picture
+  (YouTube Studio -> Customisation -> Branding). **When a bigger logo arrives: replace `assets/logo.png`, run
+  `python3 tools/make-app-icons.py`, nothing else changes.** PNG, not WebP, because launchers and the Play Console read PNG for icons.
+- **What the service worker may never do** (the rules are written at the top of `sw.js`; keep them there):
+  **paid papers are never saved** — they are Supabase rows, and the worker touches **same-origin GET requests only**, so every Supabase
+  call goes straight to the network; **never add another origin to that file**. **`/admin/` is never saved.** **Pages and question files
+  are asked for with `cache: 'no-cache'`** — that does not skip the saved copy, it makes the browser check with the server every time,
+  and a saved copy is used **only** when the request fails. That line was found by testing: with a plain `fetch` the worker showed a
+  **stale page after a self-serve publish (rule 17)** and a **stale answer after a Daily correction (rule 26)**, while the same site
+  without the worker showed both correctly. A worker that makes this site stale is worse than no worker. A page is fetched with
+  `redirect: 'manual'`, so the old addresses in `_redirects` still move the address bar. Everything else under `/assets/` is served from
+  the saved copy and refreshed in the background — safe, because CSS and JS links carry `?v=<hash>` and a replaced picture already gets
+  a new file name.
+- **To turn it off on the live site**: replace everything in `sw.js` with the three lines written in its own comment and deploy; every
+  browser removes the worker by itself on the next visit and the site is exactly what it was. `_headers` keeps `/sw.js` at
+  `Cache-Control: no-cache` so that switch actually reaches people.
+- **Tested 2026-12-02** (Playwright against `_site`, 48 checks, all passed): manifest, icons and the three shortcut pages; the worker
+  installs, claims the whole site and takes control; **nothing from `/admin/` and nothing from any other website is ever saved**; a page
+  already opened works offline and one never opened shows the offline page; a Daily quiz and a free MCQ set still run; **a newly
+  published page shows at once**; **a corrected question file is never answered from the saved copy**; offline the last saved questions
+  still open the quiz; header, footer and the MCQ hub unchanged; no sideways scroll at 375px; no new console errors. A cloud session
+  cannot open akexplained.com (rule 14), so the live site and a real phone are still the owner's check.
+- **Not built, do not tell the owner otherwise**: app mode (a bottom tab bar needs the owner's word, because rule 3 says the default
+  footer belongs on every public page), `/.well-known/assetlinks.json` (and Eleventy does **not** copy that dot-folder today), the Play
+  Store package and listing, and anything about payment. **Payment is the open risk**: Google generally wants digital goods sold inside a
+  Play app to go through Play Billing and India has an alternative-billing programme, but **none of that has been read on Google's own
+  pages** — `support.google.com` and `developer.chrome.com` are blocked by this environment's network policy — so **state no Google fee
+  or rule as a fact** (rules 2 and 14). The owner can allow those two hosts under the environment's Network access.
+- **Existing students need nothing**: a pass lives in `public.passes` by `user_id`, so the same login carries pass, progress and
+  dashboard into the app. `/privacy/` needs no change: the worker stores nothing new about anybody; it only keeps copies of public pages
+  and public files in the browser's own store.
