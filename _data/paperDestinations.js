@@ -46,7 +46,10 @@ pgtMcqDays.forEach(function (d) {
 
 /* UGC NET previous-year papers that are login papers (no public file, rule 18). The owner picks one by name. */
 const netLoginPapers = require("./netPyqPapers")().filter(function (p) { return p.access === "login"; });
-const pgtLoginPapers = require("./pgtPyqPapers")().filter(function (p) { return p.access === "login"; });
+/* UP PGT English previous-year papers (rule 23): the owner types the YEAR; the id is up-pgt-english-<year>. Every year of
+   _data/pgtPyqSeries.js except the free years has its pages pre-built, so a login paper can be any of those years. */
+const pgtPyqSeries = require("./pgtPyqSeries");
+const pgtPyqFreeYears = require("./pgtPyqs.json").map(function (e) { return e.year; }).sort(function (a, b) { return a - b; });
 
 /* The literature MCQ ages, kept in three lists because the site keeps them as three series (/quizzes/mcq/ has
    "British Literature By Age", "American Literature By Age" and "Indian English Literature By Age"). An age in
@@ -125,19 +128,31 @@ const DESTINATIONS = [
   },
   {
     id: "pgt-pyq",
-    label: "UP PGT English — Previous-year paper",
+    label: "UP PGT English \u2014 Previous-year paper",
     examId: "pgt",
     kind: "mcq-set",
-    prefix: null,
+    prefix: pgtPyqSeries.prefix,
     titleWord: "Paper",
+    titleTemplate: pgtPyqSeries.titleBefore + "{n}" + pgtPyqSeries.titleAfter,
     needsAge: false,
-    needsPaper: true,
-    papers: pgtLoginPapers.map(function (p) { return { id: p.setId, title: p.title, path: p.href }; }),
     autoPage: true,
     selfServe: true,
-    pageBase: "/exams/pgt/up-pgt/pyqs/",
+    /* The "number" is the paper's year: no setNumber is saved with it (2003 and 2004 were loaded without one),
+       it is not a count, and the free years may not be used (their questions are public files, rule 15). */
+    numberLabel: "Year of the paper",
+    numberHint: "The year the paper was held, for example 2005. The paper's id is made from it.",
+    noSetNumber: true,
+    yearFromFile: true,
+    blocked: pgtPyqFreeYears,
+    minNumber: pgtPyqSeries.firstYear,
+    maxNumber: pgtPyqSeries.lastYear,
+    pageBase: pgtPyqSeries.base,
+    pageRoute: "{n}/",
     pageLevels: ["medium"],
-    titleNote: "Filled in from the paper you choose. Students see this name on the paper's pages.",
+    titleNote: "Filled in from the year. Students see this name on the paper's pages.",
+    numberNote: "Pages are ready for the years " + pgtPyqSeries.firstYear + " to " + pgtPyqSeries.lastYear + ". " +
+      pgtPyqFreeYears.join(", ") + " are free papers (public files), so they cannot be uploaded here as login papers. " +
+      "For another year, ask Claude to change the range first.",
     hub: "exams/pgt/up-pgt/pyqs/index.njk"
   },
   {
