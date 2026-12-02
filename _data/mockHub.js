@@ -26,6 +26,24 @@ module.exports = function () {
   const pgtFree = pgtTests.filter(function (t) { return t.access === "free"; }).length;
   const pgtLogin = pgtTests.length - pgtFree;
 
+  /* UGC NET English (Paper 2) mock tests, rule 3. Free slots are public files and paid slots are
+     self-serve (rule 17), so the card goes live when the first test is open and never names a number
+     that can change without a rebuild: free tests are counted from their files, the paid side is only
+     named. Nothing is open yet -> the card stays "Coming soon" and links nowhere (no 404). */
+  const netMock = require("./netMockTests.js");
+  const netFree = netMock.freeTests.filter(function (t) { return t.live; });
+  const netPaidLive = netMock.paidTests.filter(function (t) { return t.live; }).length;
+  const netOpen = netFree.length + netPaidLive;
+  const netCounts = netFree.map(function (t) { return t.questionCount; })
+    .filter(function (v, i, a) { return a.indexOf(v) === i; });
+  const netMeta = netOpen
+    ? [
+        netFree.length ? netFree.length + " free test" + (netFree.length === 1 ? "" : "s") : "",
+        netCounts.length === 1 ? netCounts[0] + " questions each" : "",
+        netPaidLive ? (require("./paidLayer.js").live ? "more with the All Access pass" : "more with a free login") : ""
+      ].filter(Boolean).join(" \u00b7 ")
+    : null;
+
   const ap = require("./statePscMockTests.js");
   const apCounts = ap.tests.map(function (t) { return t.questionCount; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
 
@@ -53,8 +71,12 @@ module.exports = function () {
       slug: "net",
       title: "UGC NET English",
       icon: "book-open",
-      blurb: "UGC-NET mock tests will be added here.",
-      live: false
+      blurb: netOpen
+        ? "Full-length UGC NET English Paper 2 mock tests, with a clock and a full review."
+        : "UGC-NET mock tests will be added here.",
+      meta: netMeta,
+      href: netOpen ? "/exams/net/mock-tests/" : null,
+      live: !!netOpen
     },
     {
       slug: "tgt",
