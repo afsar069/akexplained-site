@@ -41,7 +41,7 @@ module.exports = function () {
       title: "UGC NET Paper 1",
       icon: "check-square",
       blurb: "Real UGC-NET Paper 1 (General Paper) papers as an online test, with a clock and a full review.",
-      meta: p1.length + " paper" + (p1.length === 1 ? "" : "s") + " · " + p1Span + " · Free, no login",
+      meta: p1.length + " free paper" + (p1.length === 1 ? "" : "s") + " · " + p1Span + " · Free, no login · More with " + gate,   // login Paper 1 papers are added with no rebuild (rule 18), so only the free ones are counted here
       href: "/exams/net/paper-1-pyqs/",
       live: true
     },

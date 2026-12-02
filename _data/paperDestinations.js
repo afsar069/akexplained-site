@@ -49,6 +49,8 @@ const netLoginPapers = require("./netPyqPapers")().filter(function (p) { return 
 /* UP PGT English previous-year papers (rule 23): the owner types the YEAR; the id is up-pgt-english-<year>. Every year of
    _data/pgtPyqSeries.js except the free years has its pages pre-built, so a login paper can be any of those years. */
 const pgtPyqSeries = require("./pgtPyqSeries");
+/* UGC NET Paper 1 (rule 18): the papers that are ALREADY free public files. A login upload with the same id is refused (rule 15). */
+const netPaper1FreeIds = require("./netPaper1PyqPapers")().map(function (p) { return p.setId; });
 const pgtPyqFreeYears = require("./pgtPyqs.json").map(function (e) { return e.year; }).sort(function (a, b) { return a - b; });
 
 /* The literature MCQ ages, kept in three lists because the site keeps them as three series (/quizzes/mcq/ has
@@ -155,6 +157,36 @@ const DESTINATIONS = [
       pgtPyqFreeYears.join(", ") + " are free papers (public files), so they cannot be uploaded here as login papers. " +
       "For another year, ask Claude to change the range first.",
     hub: "exams/pgt/up-pgt/pyqs/index.njk"
+  },
+  /* UGC NET Paper 1 login papers (owner, 2026-12-03): the owner picks the file, types the YEAR, chooses the SESSION (the month) and may add a
+     LABEL (Shift 1, Set W ...). The id is ugc-net-paper-1-<year>-<jan..dec>[-<label>]. The questions need NO topic tags (the taxonomy has
+     no Paper 1 topics, rule 11): `untagged`. All login Paper 1 papers open on ONE page, /exams/net/paper-1-pyqs/paper/?id=<id>, which
+     is pre-built; a paper marked Live shows on the hub and opens at once, with no rebuild (rule 17). */
+  {
+    id: "net-paper1",
+    label: "UGC NET Paper 1 \u2014 Previous-year paper",
+    examId: "ugc-net",
+    kind: "mcq-set",
+    prefix: "ugc-net-paper-1-",
+    titleWord: "Paper",
+    needsAge: false,
+    autoPage: true,
+    selfServe: true,
+    isPyq: true,
+    paper1: true,
+    untagged: true,
+    freeIds: netPaper1FreeIds,
+    numberLabel: "Year of the paper",
+    numberHint: "The year of the exam, for example 2019. Then choose the session below. The paper's id is made from both.",
+    noSetNumber: true,
+    yearFromFile: true,
+    minNumber: 1990,
+    maxNumber: 2035,
+    pageBase: "/exams/net/paper-1-pyqs/paper/",
+    pageLevels: ["medium"],
+    titleNote: "Filled in from the year, session and label. Students see this name on the paper's pages.",
+    numberNote: "Years 1990 to 2035 can be used. For another year, ask Claude to change the range first.",
+    hub: "exams/net/paper-1-pyqs/index.njk"
   },
   {
     id: "net-pyq",

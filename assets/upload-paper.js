@@ -143,7 +143,8 @@
         bad(at + 'must mark the right option as 0, 1, 2 or 3.');
       }
       if (!String(q.explanation == null ? '' : q.explanation).trim()) bad(at + 'has no explanation.');
-      if (!q.topicId) bad(at + 'has no topic tag (topicId).');
+      /* A missing topicId is NOT a file error: UGC NET Paper 1 papers have no tags (the taxonomy has no Paper 1 topics, rule 11).
+         It is counted when the file is read and judged once the destination is known (see untaggedTotal). */
     });
 
     return problems;
@@ -153,10 +154,22 @@
      the file cannot send the paper to the wrong place. A series may name the id of a paper that
      was loaded before the series became self-serve (UP PGT MCQ Days 11 and 12): that id wins, so
      uploading the same day again replaces it instead of making a second copy. */
-  function slugFor(dest, number, age, paperId) {
+  var MON3 = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /* "Shift 1" -> "shift-1", "Set W" -> "set-w": lower-case letters and digits with hyphens, at most 30 characters. */
+  function labelSlug(text) {
+    return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '');
+  }
+  function slugFor(dest, number, age, paperId, extra) {
     /* A previous-year paper has no number: its id is the paper the owner picked from the planned list. */
     if (dest && dest.needsPaper) return paperId || '';
     if (!dest || !(number >= 1)) return '';
+    /* UGC NET Paper 1 (login): ugc-net-paper-1-<year>-<jan..dec>[-<label>]. The year is the number box. */
+    if (dest.paper1) {
+      var month = extra && extra.month >= 1 && extra.month <= 12 ? extra.month : 0;
+      if (!month) return '';
+      return dest.prefix + number + '-' + MON3[month - 1] + (extra.labelSlug ? '-' + extra.labelSlug : '');
+    }
     if (dest.needsAge) return age ? age + '-set-' + number : '';
     if (dest.ids && dest.ids[String(number)]) return dest.ids[String(number)];
     return dest.prefix + number;
@@ -180,6 +193,10 @@
     var paperSelect = el('upPaper');
     var numberWrap = el('upNumberWrap');
     var numberInput = el('upNumber');
+    var sessionWrap = el('upSessionWrap');
+    var sessionSelect = el('upSession');
+    var labelWrap = el('upLabelWrap');
+    var labelInput = el('upLabel');
     var numberLabelEl = el('upNumberLabel');
     var numberHintEl = el('upNumberHint');
     var numberLabelDefault = numberLabelEl ? numberLabelEl.textContent : '';
@@ -262,6 +279,9 @@
     var titleTouched = false;
     var numberTouched = false;   // the owner typed the year/number themselves
     var numberAuto = false;      // the number box holds a year this page filled in itself
+    var monthGuess = 0, labelGuess = '';   // UGC NET Paper 1: a session month / label found in the file's name
+    var sessionTouched = false, labelTouched = false;
+    var untaggedTotal = 0;       // questions with no topicId in the chosen file(s): fine only for UGC NET Paper 1
     var yearGuess = 0;           // a year found in the file's name or set id (PGT previous-year papers)
 
     function line(kind, text) { return '<li class="' + kind + '">' + esc(text) + '</li>'; }
@@ -313,6 +333,11 @@
         yearFromFile: o.getAttribute('data-year-from-file') === 'yes',
         /* A previous-year paper may repeat many questions of another year; the database only refuses a copy. */
         pyq: o.getAttribute('data-pyq') === 'yes',
+        /* UGC NET Paper 1 (rule 18): year + session month + optional label; questions need NO topic tags; a paper that is already a
+           free public file cannot also be uploaded as a login paper (rule 15). */
+        paper1: o.getAttribute('data-paper1') === 'yes',
+        untagged: o.getAttribute('data-untagged') === 'yes',
+        freeIds: (o.getAttribute('data-free-ids') || '').split(',').filter(Boolean),
         blocked: (o.getAttribute('data-blocked') || '').split(',').map(function (v) { return parseInt(v, 10); }).filter(function (v) { return v > 0; }),
         label: (o.textContent || '').trim()
       };
@@ -332,6 +357,12 @@
       if (!o || !o.value || !dest || o.getAttribute('data-dest') !== dest.id) return null;
       return { id: o.value, title: o.getAttribute('data-title') || '', path: o.getAttribute('data-path') || '' };
     }
+    /* Session month and the optional label of a UGC NET Paper 1 paper, as typed on the page. */
+    function p1Extra() {
+      var m = parseInt(sessionSelect && sessionSelect.value, 10) || 0;
+      var text = String((labelInput && labelInput.value) || '').trim();
+      return { month: m, labelText: text, labelSlug: labelSlug(text) };
+    }
     function currentNumber() {
       var n = parseInt(numberInput.value, 10);
       return (n >= 1 && String(n) === String(numberInput.value).trim()) ? n : 0;
@@ -346,6 +377,11 @@
       return (levelSelect && LEVELS.indexOf(levelSelect.value) > -1) ? levelSelect.value : 'medium';
     }
 
+    /* The title and the paper's own names for UGC NET Paper 1: "UGC NET Paper 1 — June 2019 (Shift 1)". */
+    function p1Title(year, extra) {
+      return 'UGC NET Paper 1 \u2014 ' + MONTHS[extra.month - 1] + ' ' + year + (extra.labelText ? ' (' + extra.labelText + ')' : '');
+    }
+
     // Live preview: show the id that will be used, and fill the title unless the owner typed one.
     function refreshPreview() {
       var dest = currentDest();
@@ -356,21 +392,34 @@
       /* The year is read from the file's name or its set id ("up-pgt-english-2005") and put in the box, once,
          unless the owner has typed one. A wrong guess is caught below, where the two years are compared. */
       if (dest && dest.yearFromFile && yearGuess && !numberInput.value && !numberTouched) { numberInput.value = String(yearGuess); numberAuto = true; }
+      /* UGC NET Paper 1: the session month and the label are read from the file name too ("ugc-net-paper-1-2019-jun-shift-1.json"). */
+      if (dest && dest.paper1) {
+        show(sessionWrap); show(labelWrap);
+        if (monthGuess && sessionSelect && !sessionSelect.value && !sessionTouched) { sessionSelect.value = String(monthGuess); }
+        if (labelGuess && labelInput && !labelInput.value && !labelTouched) { labelInput.value = labelGuess; }
+      } else { hide(sessionWrap); hide(labelWrap); }
       var number = currentNumber();
       fillAges(dest && dest.needsAge ? dest.id : '');
       fillPapers(dest && dest.needsPaper ? dest.id : '');
       var age = ageSelect.value;
       var picked = chosenPaper();
+      var extra = p1Extra();
       if (dest && dest.needsAge) { show(ageWrap); } else { hide(ageWrap); }
       if (dest && dest.needsPaper) { show(paperWrap); hide(numberWrap); } else { hide(paperWrap); show(numberWrap); }
 
-      var slug = slugFor(dest, number, age, picked && picked.id);
+      var slug = slugFor(dest, number, age, picked && picked.id, extra);
       if (!dest) {
         slugPreview.textContent = '';
       } else if (dest.needsPaper && !picked) {
         slugPreview.textContent = 'Now choose the paper.';
       } else if (!dest.needsPaper && !number) {
-        slugPreview.textContent = 'Now type the number.';
+        slugPreview.textContent = dest.paper1 ? 'Now type the year.' : 'Now type the number.';
+      } else if (dest.paper1 && !extra.month) {
+        slugPreview.textContent = 'Now choose the session (the month the exam was held).';
+      } else if (dest.paper1 && extra.labelText && !extra.labelSlug) {
+        slugPreview.textContent = 'The label needs at least one letter or digit.';
+      } else if (dest.paper1 && dest.freeIds.indexOf(slug) > -1) {
+        slugPreview.textContent = 'This paper is already on the website as a FREE paper (' + slug + '), so it cannot also be a login paper.';
       } else if (dest.needsAge && !age) {
         slugPreview.textContent = 'Now choose the age.';
       } else if (!dest.needsPaper && !numberFits(dest, number)) {
@@ -389,6 +438,8 @@
 
       if (dest && dest.needsPaper) {
         if (picked && !titleTouched) titleInput.value = picked.title;
+      } else if (dest && dest.paper1) {
+        if (!titleTouched && number && extra.month) titleInput.value = p1Title(number, extra);
       } else if (dest && number && !titleTouched) {
         titleInput.value = dest.titleTemplate ? dest.titleTemplate.replace('{n}', number) : dest.titleWord + ' ' + number;
       }
@@ -407,14 +458,14 @@
       if (!dest) { summary.textContent = ''; return; }
       var number = currentNumber();
       var picked = chosenPaper();
-      var slug = slugFor(dest, number, ageSelect.value, picked && picked.id);
+      var slug = slugFor(dest, number, ageSelect.value, picked && picked.id, p1Extra());
       if (!slug || (!dest.needsPaper && !numberFits(dest, number))) { summary.textContent = ''; return; }
       var levels = papers.map(function (p) { return p.body.level || chosenLevel(); });
       clearTimeout(replaceTimer);
       var mySlug = slug;
       replaceTimer = setTimeout(function () {
         client.from('mcq_papers').select('level, rev, status').eq('set_id', mySlug).then(function (res) {
-          var curSlug = slugFor(currentDest(), currentNumber(), ageSelect.value, (chosenPaper() || {}).id);
+          var curSlug = slugFor(currentDest(), currentNumber(), ageSelect.value, (chosenPaper() || {}).id, p1Extra());
           if (curSlug !== mySlug) return;   // the choice moved on: drop this answer
           var rows = (!res.error && res.data) ? res.data : [];
           var hit = rows.filter(function (r) { return levels.indexOf(r.level) > -1; });
@@ -441,6 +492,8 @@
     destSelect && destSelect.addEventListener('change', function () { refreshPreview(); });
     ageSelect && ageSelect.addEventListener('change', function () { refreshPreview(); });
     paperSelect && paperSelect.addEventListener('change', function () { refreshPreview(); });
+    sessionSelect && sessionSelect.addEventListener('change', function () { sessionTouched = true; refreshPreview(); });
+    labelInput && labelInput.addEventListener('input', function () { labelTouched = true; refreshPreview(); });
     numberInput && numberInput.addEventListener('input', function () { numberTouched = true; numberAuto = false; refreshPreview(); });
     levelSelect && levelSelect.addEventListener('change', function () { refreshPreview(); });
     titleInput && titleInput.addEventListener('input', function () { titleTouched = true; });
@@ -470,6 +523,9 @@
       hide(details); hide(goCard); hide(doneCard);
       paint([]);
       papers = []; titleTouched = false; numberTouched = false; yearGuess = 0;
+      monthGuess = 0; labelGuess = ''; sessionTouched = false; labelTouched = false; untaggedTotal = 0;
+      if (sessionSelect) sessionSelect.value = '';
+      if (labelInput) labelInput.value = '';
       if (numberAuto && numberInput) { numberInput.value = ''; }   // a year this page filled in for the last file is not kept
       numberAuto = false;
 
@@ -527,7 +583,25 @@
           });
           var ys = Object.keys(found);
           yearGuess = ys.length === 1 ? parseInt(ys[0], 10) : 0;
+          /* UGC NET Paper 1: a month (jun, june, dec ...) and a label (shift-1, set-w, day-2) from the same names. */
+          var names = [];
+          read.forEach(function (r) { names.push(String(r.name || '').toLowerCase()); names.push(String(r.body && r.body.setId || '').toLowerCase()); });
+          for (var ni = 0; ni < names.length && !monthGuess; ni++) {
+            var mm = /(?:^|[^a-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?=[^a-z]|$)/.exec(names[ni]);
+            if (mm) monthGuess = MON3.indexOf(mm[1]) + 1;
+          }
+          for (var li = 0; li < names.length && !labelGuess; li++) {
+            var lm = /(?:^|[^a-z])((?:shift|set|day)[-_ ]*[a-z0-9]+)/.exec(names[li]);
+            if (lm) labelGuess = lm[1].replace(/[-_ ]+/g, ' ').replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); }).replace(/^([A-Za-z]+) ([A-Za-z0-9]+)$/, '$1 $2');
+          }
         })();
+        papers.forEach(function (p) {
+          p.body.questions.forEach(function (q) { if (!String(q && q.topicId || '').trim()) untaggedTotal++; });
+        });
+        if (untaggedTotal) {
+          items.push(line('info', untaggedTotal + ' question' + (untaggedTotal === 1 ? ' has' : 's have') + ' no topic tag. That is fine for a UGC NET Paper 1 paper. For any other destination the upload will be stopped.'));
+          paint(items);
+        }
 
         // The files must be one set (same inner id), each level once, same rev. The inner id is a
         // sanity check that they belong together; it does NOT decide where the paper goes.
@@ -570,7 +644,7 @@
         Object.keys(tags).forEach(function (k) { if (k.charAt(0) === 't') topicIds.push(tags[k]); else periodIds.push(tags[k]); });
         var all = topicIds.concat(periodIds).filter(function (v, i, a) { return a.indexOf(v) === i; });
 
-        client.from('topics').select('id, kind').in('id', all).then(function (res) {
+        (all.length ? client.from('topics').select('id, kind').in('id', all) : Promise.resolve({ data: [], error: null })).then(function (res) {
           var known = {};
           if (!res.error && res.data) res.data.forEach(function (r) { known[r.id] = r.kind; });
           var missingTopics = topicIds.filter(function (id) { return !known[id]; });
@@ -582,7 +656,7 @@
             items.push(line('no', 'These topic tags are not in the topic list: ' + missingTopics.slice(0, 8).join(', ') + (missingTopics.length > 8 ? '…' : '')));
           } else if (notPeriods.length) {
             items.push(line('no', 'These period tags are not a period: ' + notPeriods.slice(0, 8).join(', ') + (notPeriods.length > 8 ? '…' : '')));
-          } else {
+          } else if (all.length) {
             items.push(line('ok', 'All ' + all.length + ' tags are real nodes of the topic list.'));
           }
           paint(items);
@@ -608,6 +682,8 @@
        saaf shabdon me likhta hai. Agar kuch theek karna ho to ek "Copy for Claude" text deta hai. */
     function pageUrlFor(dest, setId, number) {
       if (dest && dest.needsPaper && dest.paperPath) return dest.paperPath;
+      /* UGC NET Paper 1 (login): one page for every paper, named by ?id= (rule 18). The page and its review page are what must exist. */
+      if (dest && dest.paper1 && dest.pageBase) return dest.pageBase;
       if (plan[setId] && plan[setId].path) return plan[setId].path;
       if (dest && dest.pageBase && number) return dest.pageBase + (dest.pageRoute || 'test-{n}/').replace('{n}', number);
       return '';
@@ -811,12 +887,26 @@
         dest.paperPath = picked.path;
         number = 0;       /* a previous-year paper has no number */
       } else {
-        if (!number) { fail(goError, 'Type the test or set number (a whole number, 1 or more).'); return; }
+        if (!number) { fail(goError, dest.paper1 ? 'Type the year of the paper.' : 'Type the test or set number (a whole number, 1 or more).'); return; }
         if (!numberFits(dest, number)) { fail(goError, 'This number cannot be used here. ' + dest.numberNote); return; }
       }
+      var p1 = p1Extra();
+      if (dest.paper1) {
+        if (!p1.month) { fail(goError, 'Choose the session (the month the exam was held).'); return; }
+        if (p1.labelText && !p1.labelSlug) { fail(goError, 'The label needs at least one letter or digit.'); return; }
+      }
       if (!title) { fail(goError, 'Give the paper a title.'); return; }
+      /* Only UGC NET Paper 1 may go without topic tags (rule 18); the database says the same. */
+      if (untaggedTotal && !dest.untagged) {
+        fail(goError, untaggedTotal + ' question' + (untaggedTotal === 1 ? ' has' : 's have') + ' no topic tag (topicId). Only a UGC NET Paper 1 paper can be uploaded without tags. Choose that destination, or ask for a tagged file.');
+        return;
+      }
 
-      var setId = slugFor(dest, number, age, picked && picked.id);
+      var setId = slugFor(dest, number, age, picked && picked.id, p1);
+      if (dest.paper1 && dest.freeIds.indexOf(setId) > -1) {
+        fail(goError, 'This paper is already on the website as a FREE paper (' + setId + '). A free paper is public, so it cannot also be a login paper.');
+        return;
+      }
       /* A file may name its own level and rev. When it does not, the level is the one chosen above
          and the rev is worked out below, once we know what is already saved under this id. */
       var fileRev = parseInt(papers[0].body.rev, 10);
@@ -866,6 +956,14 @@
           out.setId = setId;
           if (number && !dest.noSetNumber) { out.setNumber = number; } else { delete out.setNumber; }
           out.title = title;
+          if (dest.paper1) {
+            /* The paper's own names, so the test page, the hub card and the review all read the same. */
+            out.ageName = 'UGC NET Paper 1';
+            out.paper = 'I';
+            out.session = MONTHS[p1.month - 1] + ' ' + number;
+            if (p1.labelText) { out.variant = p1.labelText; } else { delete out.variant; }
+            out.setName = 'Paper I \u2014 ' + out.session + (p1.labelText ? ' (' + p1.labelText + ')' : '');
+          }
           out.kind = dest.kind;
           out.level = levelOf(p);
           out.rev = newRev;

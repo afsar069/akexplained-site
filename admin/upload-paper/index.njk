@@ -58,7 +58,7 @@ permalink: /admin/upload-paper/index.html
         <select id="upDest">
           <option value="">Choose one&hellip;</option>
           {%- for d in paperDestinations %}
-          <option value="{{ d.id }}" data-exam="{{ d.examId or '' }}" data-kind="{{ d.kind }}" data-prefix="{{ d.prefix or '' }}" data-needs-age="{{ 'yes' if d.needsAge else '' }}" data-needs-paper="{{ 'yes' if d.needsPaper else '' }}" data-title-word="{{ d.titleWord }}" data-auto="{{ 'yes' if d.autoPage else '' }}" data-self-serve="{{ 'yes' if d.selfServe else '' }}" data-min="{{ d.minNumber or '' }}" data-max="{{ d.maxNumber or '' }}" data-number-note="{{ d.numberNote or '' }}" data-page-base="{{ d.pageBase or '' }}" data-page-route="{{ d.pageRoute or '' }}" data-page-levels="{{ (d.pageLevels or []) | join(',') }}" data-registry-plan="{{ 'yes' if d.usesRegistryPlan else '' }}" data-ids="{{ d.idsJson }}" data-title-note="{{ d.titleNote or '' }}" data-title-template="{{ d.titleTemplate or '' }}" data-number-label="{{ d.numberLabel or '' }}" data-number-hint="{{ d.numberHint or '' }}" data-no-set-number="{{ 'yes' if d.noSetNumber else '' }}" data-year-from-file="{{ 'yes' if d.yearFromFile else '' }}" data-pyq="{{ 'yes' if d.isPyq else '' }}" data-blocked="{{ (d.blocked or []) | join(',') }}">{{ d.label }}</option>
+          <option value="{{ d.id }}" data-exam="{{ d.examId or '' }}" data-kind="{{ d.kind }}" data-prefix="{{ d.prefix or '' }}" data-needs-age="{{ 'yes' if d.needsAge else '' }}" data-needs-paper="{{ 'yes' if d.needsPaper else '' }}" data-title-word="{{ d.titleWord }}" data-auto="{{ 'yes' if d.autoPage else '' }}" data-self-serve="{{ 'yes' if d.selfServe else '' }}" data-min="{{ d.minNumber or '' }}" data-max="{{ d.maxNumber or '' }}" data-number-note="{{ d.numberNote or '' }}" data-page-base="{{ d.pageBase or '' }}" data-page-route="{{ d.pageRoute or '' }}" data-page-levels="{{ (d.pageLevels or []) | join(',') }}" data-registry-plan="{{ 'yes' if d.usesRegistryPlan else '' }}" data-ids="{{ d.idsJson }}" data-title-note="{{ d.titleNote or '' }}" data-title-template="{{ d.titleTemplate or '' }}" data-number-label="{{ d.numberLabel or '' }}" data-number-hint="{{ d.numberHint or '' }}" data-no-set-number="{{ 'yes' if d.noSetNumber else '' }}" data-year-from-file="{{ 'yes' if d.yearFromFile else '' }}" data-pyq="{{ 'yes' if d.isPyq else '' }}" data-paper1="{{ 'yes' if d.paper1 else '' }}" data-untagged="{{ 'yes' if d.untagged else '' }}" data-free-ids="{{ (d.freeIds or []) | join(',') }}" data-blocked="{{ (d.blocked or []) | join(',') }}">{{ d.label }}</option>
           {%- endfor %}
         </select>
       </label>
@@ -86,6 +86,22 @@ permalink: /admin/upload-paper/index.html
         <span id="upNumberLabel">Test / set number</span>
         <input id="upNumber" type="number" min="1" step="1" inputmode="numeric" autocomplete="off">
         <span class="hint" id="upNumberHint">For a mock test, its number (for example 5). For an MCQ day, the day number (for example 13). For an MCQ set, the set number for that age.</span>
+      </label>
+      <label class="field" id="upSessionWrap" hidden>
+        <span>Session (the month the exam was held)</span>
+        <select id="upSession">
+          <option value="">Choose the month&hellip;</option>
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+          <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+        <span class="hint">Used only for UGC NET Paper 1. A year can have a June paper and a December paper.</span>
+      </label>
+      <label class="field" id="upLabelWrap" hidden>
+        <span>Label (only if the exam had more than one paper that month)</span>
+        <input id="upLabel" type="text" maxlength="40" autocomplete="off" placeholder="For example Shift 1 or Set W">
+        <span class="hint">Leave it empty if there is only one paper that month. A label like &ldquo;Shift 1&rdquo; keeps two papers of the same month apart.</span>
       </label>
       <p class="small" id="upSlugPreview" aria-live="polite"></p>
       <label class="field" id="upLevelWrap" hidden>
