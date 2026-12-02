@@ -6,15 +6,14 @@ permalink: /admin/index.html
 {%- macro opt(label, o, name) -%}
 <div class="upc-opt-cell">
   {%- if o.kind == "link" %}
-  <a class="upc-opt upc-opt-{{ label | lower }}" href="{{ o.href }}" aria-label="{{ label }} upload for {{ name }}"{% if o.hint %} title="{{ o.hint }}"{% endif %}>{{ label }}</a>
+  <a class="upc-opt upc-opt-{{ label | lower }}" href="{{ o.href }}" aria-label="{{ label }} upload for {{ name }}">{{ label }}</a>
   {%- elif o.kind == "claude" %}
   <span class="upc-opt upc-opt-claude">{{ label }} &middot; ask Claude</span>
   {%- else %}
   <span class="upc-opt upc-opt-off">{{ label }} &middot; {{ o.short }}</span>
   {%- endif %}
-  {%- if o.hint and o.kind != "link" %}
-  <span class="upc-hint">{{ o.hint }}</span>
-  {%- elif o.hint and o.kind == "link" and label == "Free" %}
+  {#- The hint is plain text, never a title= tooltip: a phone shows no tooltip at all. -#}
+  {%- if o.hint %}
   <span class="upc-hint">{{ o.hint }}</span>
   {%- endif %}
 </div>

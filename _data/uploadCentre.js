@@ -67,7 +67,10 @@ function mcqItems() {
       meta,
       free: mine.length
         ? link("/admin/upload-mcq/?series=" + s.key,
-            (mine.length - waiting) + " of " + mine.length + " planned sets are already on the website as free files.")
+            // The row's own line counts every planned set, free and paid, so say here how many of them are free.
+            mine.length + " of these are free sets. " + (mine.length - waiting
+              ? (mine.length - waiting) + " are already on the website."
+              : "None is on the website yet."))
         : none("No free slots in this series.", "no free slots"),
       paid: link("/admin/upload-paper/?dest=" + s.dest, ""),
     };
