@@ -26,6 +26,7 @@ const pgtPyqFree = require("./pgtPyqs.json");
 const statePscMockTests = require("./statePscMockTests");
 const netPyqPapers = require("./netPyqPapers")();
 const netPaper1Papers = require("./netPaper1PyqPapers")();
+const netMock = require("./netMockTests");
 
 const link = (href, hint) => ({ kind: "link", href, hint });
 const claude = (hint) => ({ kind: "claude", hint });
@@ -102,10 +103,16 @@ function netItems() {
       paid: none("The Paper 1 MCQs page is not built yet (Coming soon on the NET hub).", "not built yet"),
     },
     {
-      name: "Mock tests (Paper 1 and Paper 2)",
+      name: "Paper 2 English mock tests",
+      meta: "Tests 1 to " + netMock.freeMax + " free · Tests " + (netMock.freeMax + 1) + " to " + netMock.total + " paid",
+      free: link("/admin/upload-free-paper/", "Tests 1 to " + netMock.freeMax + ". Free for everyone, for good."),
+      paid: link("/admin/upload-paper/?dest=net-mock", "Tests " + (netMock.freeMax + 1) + " to " + netMock.total + ". It opens at once when Live."),
+    },
+    {
+      name: "Paper 1 mock tests",
       meta: "Not built yet",
-      free: none("The NET mock tests pages are not built yet (Coming soon on the NET hub).", "not built yet"),
-      paid: none("The NET mock tests pages are not built yet (Coming soon on the NET hub).", "not built yet"),
+      free: none("The Paper 1 mock tests page is not built yet (Coming soon on the NET hub).", "not built yet"),
+      paid: none("The Paper 1 mock tests page is not built yet (Coming soon on the NET hub).", "not built yet"),
     },
   ];
 }
