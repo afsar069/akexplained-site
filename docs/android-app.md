@@ -85,15 +85,20 @@ holds the real key), but it is far easier to keep the zip.
 All of this is Play Console work; a cloud session cannot do it — give click-by-click steps,
 one at a time (rule 9). None of it needs a rebuild of the app.
 
-1. **Identity verification** — still processing at Google's end (a few days). Production and
-   the closed-test requirement wait on it. Phone-number verification is blocked until it
-   clears. Ask the owner whether it is approved yet.
-2. **Store listing** (Console -> Grow -> Store presence -> Main store listing): paste the
-   text from `docs/play-store-listing.md`; upload the **512 icon** (`assets/icon-512-v2.png`,
-   or a sharper real 512 if the owner supplies the YouTube channel picture — see section 2),
-   the **feature graphic** (`tools/play-feature-graphic.png`), and **at least 2 phone
-   screenshots** the owner takes on the working second phone (home, a notes page, a quiz, the
-   MCQ hub, the dashboard).
+**Progress update 2026-12-03 (late evening):** identity verification is **DONE** (step 1
+cleared). The **Store listing is DONE** (step 2): both the default `en-GB` and an added
+`en-IN` language are filled (app name "AK Explained", the short + full description from
+`docs/play-store-listing.md`, feature graphic, 5 phone screenshots at 720 px wide — below the
+1080 px "promotion" nicety but accepted; raise later if wanted). The **app icon was redesigned
+this session**: the old `icon-512-v2`/`icon-512-v4` square filled the frame edge-to-edge, so
+Play's rounded corners clipped it; the live Play Store icon is now **`tools/play-app-icon-v4.png`**
+(the portrait at 90% on a solid `#FFC641` yellow square, safe rounded-corner clearance; made by
+the scratch script, kept in `tools/` — a Play Store asset, **the website PWA icons are
+unchanged**). The dashboard shows **"Finish setting up your app — 1 of 12 complete"**. The app
+is still a **Draft app**, Production **Inactive**. **Next up: step 3, App content declarations.**
+
+1. ~~**Identity verification**~~ — **DONE** (cleared 2026-12-03).
+2. ~~**Store listing**~~ — **DONE** (2026-12-03; see progress update above).
 3. **App content** declarations (Console -> Policy -> App content): privacy policy URL
    (`https://akexplained.com/privacy/`), ads = **No**, Data safety (login email/name + quiz
    answers, stored in Supabase; no selling), content rating questionnaire (comes out
