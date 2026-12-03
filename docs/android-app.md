@@ -7,7 +7,40 @@ Owner asked for this on 2026-12-02 ("Android app ki building start karo") and as
 2026-12-03 for the rest of the plan to be written down, because the Android app itself
 will be built in a new session.
 
-Last updated: 2026-12-03 (step 2 built, and the logo rebuilt from the owner's 250 x 250 original, the same day).
+Last updated: 2026-12-03 (step 2 built, logo rebuilt, AND — later the same day — the
+developer account was created and step-3 website prep began; see the progress note below).
+
+## Progress note — 2026-12-03 (later the same day)
+
+- **Google Play developer account CREATED** (Personal, "AK Explained",
+  Account ID 5999173883120776094). The $25 fee is paid (an OR_CCR_123
+  "different currency" card error came up and was resolved). Trader status
+  declared (**trader** — the owner earns from the pass). Android-device check
+  done. **Identity verification is in progress at Google's end (a few days);
+  phone-number verification is blocked until that is approved** — both normal.
+- **Package name CONFIRMED: `com.akexplained.app`** (permanent once published).
+- **Payment decision MADE (owner):** the pass WILL be sold **inside the app via
+  Google Play Billing** (plus Razorpay on the website; both grant the same
+  `public.passes` row, so one pass works in both). The owner does not want users
+  sent to Chrome to pay, and accepts that commission applies only on actual
+  sales. The owner declined to spend time unblocking Google's policy pages. So
+  the policy-safe path (Play Billing for in-app digital sales) is settled; the
+  exact commission figure is still to be seen in the Console, not quoted here
+  (rules 2, 14). **This is more than the plain shell** — it needs (1) a Play
+  Console in-app product, (2) the Digital Goods API in the website's pass flow
+  (feature-detected: Play Billing inside the TWA, Razorpay on the web), and (3) a
+  server step that verifies the Google purchase and grants the pass in Supabase.
+  Most of it needs the live Console, so it is built after the account is fully
+  ready. **Do not touch `/pass/` or the paid layer until then** (rule 22).
+- **Website-side prep DONE and pushed** (branch `claude/clever-cori-jwpkj1`, not
+  merged): `.well-known/assetlinks.json` (placeholder SHA-256 until the signing
+  key exists), the Eleventy passthrough for `.well-known`, the `_headers`
+  JSON type, and `docs/play-store-listing.md` (store text, simple English,
+  nothing invented).
+- **Still to do:** build the TWA package with PWABuilder (owner-run, gives the
+  signing-key SHA-256 → fill assetlinks; can be done before identity approval);
+  make a 1024 x 500 feature graphic; take phone screenshots; then the Play
+  Billing build (3 parts above) once the Console is usable.
 
 ---
 
