@@ -1,0 +1,67 @@
+---
+layout: net-layout.njk
+title: UGC NET Paper 1 MCQs
+description: "Practise UGC-NET Paper 1 (General Paper) with topic-wise MCQ sets — Teaching and Research Aptitude, Reasoning, Data Interpretation, ICT and more. Many sets are free, with no login."
+crumb_label: Paper 1 MCQs
+eyebrow: Topic-wise multiple-choice practice
+---
+{# CLAUDE.md rule 18 (Paper 1 MCQs, owner 2026-12-03). The General Paper's ten units, each a section. FREE sets are printed
+   at build from the public files assets/questions/ugc-net-paper-1-<unit>-set-N.json (_data/netPaper1Mcq.js): no registry line.
+   PAID sets have no file and no line: their questions are rows of public.mcq_papers and they join a unit from the LIVE paper
+   catalog in the browser (assets/net-paper1-mcq-live.js), opening on the one page /exams/net/paper-1-mcqs/set/?id=<set id>.
+   The owner uploads a set at /admin/upload-paper/ (paid) or /admin/upload-paper1-mcq-free/ (free), marks it Live, and its card
+   appears with no rebuild (paid) or on the next build (free). #}
+<section class="net-pyq" aria-labelledby="net-p1m-title">
+  <header class="net-pyq-intro">
+    <div>
+      <h2 id="net-p1m-title">Choose a unit</h2>
+      <p>Paper 1 is the General Paper that every subject shares. Pick a unit and take its sets as a real test, with one question at a time, a clock and a full review at the end. Free sets need no login. <span data-p1m-lock-note hidden>{% if paidLayer.live %}A set with a padlock opens with the <a href="/pass/">All Access pass</a>.{% else %}A set with a padlock needs a free login.{% endif %}</span></p>
+    </div>
+    <span class="net-pyq-total" data-p1m-total>{{ netPaper1Mcq.freeSets.length }} free set{% if netPaper1Mcq.freeSets.length != 1 %}s{% endif %}</span>
+  </header>
+
+  <div class="net-pyq-years" data-p1m-units>
+    {% for unit in netPaper1Mcq.units %}
+    <details class="net-pyq-year" data-p1m-unit="{{ unit.slug }}" data-p1m-number="{{ unit.number }}"{% if unit.live %} open{% endif %}>
+      <summary>
+        <span class="net-pyq-year-icon" aria-hidden="true"></span>
+        <span class="net-pyq-year-name"><small class="net-p1m-unit-no">Unit {{ unit.number }}</small>{{ unit.name }}</span>
+        <small data-p1m-unit-count>{% if unit.sets.length %}{{ unit.sets.length }} set{% if unit.sets.length != 1 %}s{% endif %}{% else %}Coming soon{% endif %}</small>
+        <img class="net-pyq-chevron" src="/assets/icons/feather/chevron-down.svg" alt="" width="22" height="22">
+      </summary>
+      <div class="net-pyq-sections net-pyq-sections-single">
+        <section class="net-pyq-section" aria-labelledby="net-p1m-{{ unit.slug }}-h">
+          <header class="net-pyq-section-head">
+            <h3 id="net-p1m-{{ unit.slug }}-h">{{ unit.name }}</h3>
+            <small data-p1m-section-count>{% if unit.sets.length %}{{ unit.sets.length }} set{% if unit.sets.length != 1 %}s{% endif %}{% else %}Coming soon{% endif %}</small>
+          </header>
+          <p class="net-p1m-blurb">{{ unit.blurb }}</p>
+          <ol class="net-pyq-grid" data-p1m-grid>
+            {% for set in unit.sets %}
+            <li data-p1m-set="{{ set.number }}">
+              <a class="net-pyq-card" href="{{ set.href }}" aria-label="Start {{ set.title }}">
+                <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>
+                <span class="net-pyq-card-copy">
+                  <strong>Set {{ set.number }}</strong>
+                  <span>{{ set.count }} questions &middot; Free &middot; No login</span>
+                </span>
+                <span class="net-pyq-go" aria-hidden="true">Start</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ol>
+          <p class="net-p1m-soon" data-p1m-empty{% if unit.sets.length %} hidden{% endif %}>Sets for this unit are coming soon.</p>
+        </section>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="net-reading net-pyq-note" aria-labelledby="net-p1m-note-title">
+  <h2 id="net-p1m-note-title">How these sets work</h2>
+  <p>Each set is a short online test: one question at a time, a clock you can set, and a full review with the right answer and a short reason at the end. The questions are checked for the General Paper syllabus. Your answers stay in this browser; log in if you also want your results kept with your account. <a href="/exams/net/">Back to NET preparation</a></p>
+</section>
+
+{% set hubLinksText = "Pages that help you prepare for UGC-NET." %}{% include "hub-links.njk" %}
+<script src="/assets/net-paper1-mcq-live.js" defer></script>

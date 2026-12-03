@@ -52,6 +52,11 @@ const netLoginPapers = require("./netPyqPapers")().filter(function (p) { return 
 const pgtPyqSeries = require("./pgtPyqSeries");
 /* UGC NET Paper 1 (rule 18): the papers that are ALREADY free public files. A login upload with the same id is refused (rule 15). */
 const netPaper1FreeIds = require("./netPaper1PyqPapers")().map(function (p) { return p.setId; });
+/* UGC NET Paper 1 MCQ sets (rule 18, owner 2026-12-03): the ten units of the General Paper. The "age" picked on the upload
+   page is a unit, whose slug is the full ugc-net-paper-1-<unit> so that <age>-set-N is ugc-net-paper-1-<unit>-set-N. */
+const NET_P1_UNITS = require("./netPaper1Mcq")().units.map(function (u) {
+  return { slug: "ugc-net-paper-1-" + u.slug, name: u.name };
+});
 const pgtPyqFreeYears = require("./pgtPyqs.json").map(function (e) { return e.year; }).sort(function (a, b) { return a - b; });
 
 /* The literature MCQ ages, kept in three lists because the site keeps them as three series (/quizzes/mcq/ has
@@ -188,6 +193,30 @@ const DESTINATIONS = [
     titleNote: "Filled in from the year, session and label. Students see this name on the paper's pages.",
     numberNote: "Years 1990 to 2035 can be used. For another year, ask Claude to change the range first.",
     hub: "exams/net/paper-1-pyqs/index.njk"
+  },
+  /* UGC NET Paper 1 MCQ sets, by unit (owner, 2026-12-03). The owner picks the unit and a set number; the id is
+     ugc-net-paper-1-<unit-slug>-set-<n> (needsAge builds <age>-set-<n>, and the "age" slug is the full ugc-net-paper-1-<unit>).
+     Questions need NO topic tags (rule 11): untagged. Every paid set opens on ONE pre-built page,
+     /exams/net/paper-1-mcqs/set/?id=<id> (dynamicPage), so a set marked Live shows on the hub at once, with no rebuild (rule 17).
+     No number range: the page is dynamic, so any set number can open. */
+  {
+    id: "net-paper1-mcq",
+    label: "UGC NET Paper 1 \u2014 MCQ set",
+    examId: "ugc-net",
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    ageLabel: "Which unit?",
+    ages: NET_P1_UNITS,
+    untagged: true,
+    autoPage: true,
+    selfServe: true,
+    dynamicPage: true,
+    pageBase: "/exams/net/paper-1-mcqs/set/",
+    pageLevels: ["medium"],
+    titleNote: "Filled in from the unit and set number. Students see this name on the set's card and page.",
+    hub: "exams/net/paper-1-mcqs/index.njk"
   },
   {
     id: "net-pyq",

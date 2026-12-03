@@ -310,6 +310,10 @@ div.net-pyq-card:hover{background:var(--card-paper);border-color:var(--border);b
 .net-pyq-go-lock svg{display:block;width:1.5em;height:1.65em}
 .net-pyq-soon{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:.92rem;line-height:1}
 .net-pyq-note{margin-top:14px;border-top:1px solid var(--border)}
+/* Paper 1 MCQs hub (by unit): the small "Unit N" eyebrow, each unit's one-line blurb, and the "coming soon" note (CLAUDE.md rule 18). */
+.net-p1m-unit-no{display:block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
+.net-p1m-blurb{margin:0 0 14px;color:var(--muted);font-size:.95rem;line-height:1.5}
+.net-p1m-soon{margin:0;padding:14px 16px;border:1px dashed var(--border);border-radius:10px;background:var(--surface,#faf7f0);color:var(--muted);font-size:.95rem}
 @media (max-width:640px){
   .net-pyq-intro{flex-direction:column;gap:8px}
   .net-pyq-total{display:none}
