@@ -26,6 +26,7 @@ const pgtPyqFree = require("./pgtPyqs.json");
 const statePscMockTests = require("./statePscMockTests");
 const netPyqPapers = require("./netPyqPapers")();
 const netPaper1Papers = require("./netPaper1PyqPapers")();
+const netPaper1Mcq = require("./netPaper1Mcq")();
 
 const link = (href, hint) => ({ kind: "link", href, hint });
 const claude = (hint) => ({ kind: "claude", hint });
@@ -94,9 +95,9 @@ function netItems() {
     },
     {
       name: "Paper 1 MCQs",
-      meta: "Not built yet",
-      free: none("The Paper 1 MCQs page is not built yet (Coming soon on the NET hub).", "not built yet"),
-      paid: none("The Paper 1 MCQs page is not built yet (Coming soon on the NET hub).", "not built yet"),
+      meta: plural(netPaper1Mcq.freeSets.length, "free set", "free sets") + " on the site · by unit · no topic tags needed",
+      free: link("/admin/upload-paper1-mcq-free/", "Free for everyone, for good. Pick the unit and the set number."),
+      paid: link("/admin/upload-paper/?dest=net-paper1-mcq", "Behind the All Access pass. Pick the unit and the set number."),
     },
     {
       name: "Mock tests (Paper 1 and Paper 2)",

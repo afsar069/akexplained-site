@@ -1,0 +1,58 @@
+{% extends "mcq-page.njk" %}
+{# UGC-NET Paper 1 MCQ — the ONE paid-set page (and its review) for every PAID Paper 1 MCQ set (CLAUDE.md rule 18; owner, 2026-12-03).
+   The build cannot know which sets the owner will upload and a static host cannot make a page later, so the set comes from the address:
+   /exams/net/paper-1-mcqs/set/?id=ugc-net-paper-1-<unit>-set-<n>. The small script sets the data-* attributes from ?id= BEFORE cbt.js runs.
+   data-gated (the questions are rows of mcq_papers), data-catalog-check (opens only while the set is a LIVE paper_catalog row, else
+   "This set is not open yet"), data-title-from-catalog (the heading is the set's own title), data-exam-mcq (MCQ wording). noindex. #}
+{% set base = "/exams/net/paper-1-mcqs/" %}
+{% set pageTitle %}UGC NET Paper 1 — MCQ set{% if examReview %} — Review your answers{% endif %} | AK Explained{% endset %}
+{% set pageDescription %}Take a UGC NET Paper 1 MCQ practice set as an online test, with a clock and a full answer review. {% if paidLayer.live %}It needs the All Access pass.{% else %}Log in to take it.{% endif %}{% endset %}
+{% set canonical %}https://akexplained.com{{ base }}set/{% if examReview %}review/{% endif %}{% endset %}
+{% set robots = "noindex,follow" %}
+{% set crumbs = [{t:'Home',h:'/'},{t:'Exams',h:'/exams/'},{t:'UGC-NET',h:'/exams/net/'},{t:'Paper 1 MCQs',h:base},{t:'MCQ set',h:''}] %}
+{% set mainClass = "cbt" %}
+{% set bodyClass = "net-pyq-page" %}
+{% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% block main %}
+<section class="pagehead pagehead-practice">
+  <span class="mark" aria-hidden="true">I</span>
+  <div class="wrap">
+    <p class="eyebrow" id="cbtEyebrow">Practice &middot; UGC NET Paper 1 &middot; MCQ set</p>
+    <h1 id="cbtTitle">{% if examReview %}Review your answers{% else %}UGC NET Paper 1 — MCQ set{% endif %}</h1>
+    <p class="lede" id="cbtLede">{% if examReview %}Your answer, the right one, and the explanation for each question.{% elif paidLayer.live %}This set needs the All Access pass.{% else %}Log in to take this set.{% endif %}</p>
+  </div>
+</section>
+<div class="cbt-printhead" aria-hidden="true">
+  <img src="/assets/logo.png" alt="" width="34" height="34">
+  <span><b>AK Explained</b> &middot; The Student's Library<br>akexplained.com</span>
+</div>
+<div class="wrap cbt-body" data-cbt data-exam-mcq data-title-from-catalog{% if examReview %} data-mode="review"{% endif %}
+     data-exam-home="/exams/net/" data-exam-home-label="UGC-NET preparation"
+     data-exam-index-label="UGC NET Paper 1 MCQs"
+     data-suggest-href="/exams/net/syllabus/#net-syllabus-paper-1" data-suggest-label="NET Paper 1 syllabus" data-suggest-note="See the units of the General Paper"
+     data-back="{{ base }}" data-back-label="Paper 1 MCQs">
+  <noscript><div class="cbt-start"><h2>This page needs JavaScript</h2><p>Turn on JavaScript and reload to use the test and review screens.</p></div></noscript>
+</div>
+<script>
+/* The set is named by the address (?id=...): set what cbt.js needs, before it starts. */
+(function () {
+  var root = document.querySelector('[data-cbt]');
+  if (!root) return;
+  var id = '';
+  try { id = (new URLSearchParams(location.search).get('id') || '').trim().toLowerCase(); } catch (e) {}
+  var good = id.length > 0 && id.length <= 80 &&
+    /^ugc-net-paper-1-[a-z][a-z0-9]*(-[a-z0-9]+)*-set-[0-9]+$/.test(id);
+  if (!good) id = 'ugc-net-paper-1-no-such-set';   // no such catalog row: the page ends on "This set is not open yet"
+  var page = '/exams/net/paper-1-mcqs/set/';
+  var review = root.getAttribute('data-mode') === 'review';
+  root.setAttribute('data-set', id);
+  root.setAttribute('data-gated', id);
+  root.setAttribute('data-catalog-check', id);
+  root.setAttribute('data-levels', 'medium');
+  root.setAttribute('data-default-level', 'medium');
+  if (!review) root.setAttribute('data-review-href', page + 'review/?id=' + encodeURIComponent(id));
+  root.setAttribute('data-back', review ? page + '?id=' + encodeURIComponent(id) : '/exams/net/paper-1-mcqs/');
+  root.setAttribute('data-back-label', review ? 'the set' : 'Paper 1 MCQs');
+})();
+</script>
+{% endblock %}

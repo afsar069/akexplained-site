@@ -1,0 +1,37 @@
+{% extends "mcq-page.njk" %}
+{# UGC-NET Paper 1 MCQ set — FREE set CBT page (CLAUDE.md rule 18; owner, 2026-12-03). A copy of net-paper1-pyq-cbt.njk
+   for the by-unit MCQ practice sets: `set` aliases one free set of _data/netPaper1Mcq.js (routes in exams/net/paper-1-mcqs/test.njk
+   and review.njk). Every set here is free: the questions are the public file assets/questions/<setId>.json, no login.
+   data-exam-mcq switches cbt.js to MCQ wording (the set's own name, not "Previous-year paper"). #}
+{% set base = "/exams/net/paper-1-mcqs/" %}
+{% set pageTitle %}{{ set.title }}{% if examReview %} — Review your answers{% endif %} | AK Explained{% endset %}
+{% set pageDescription %}Take {{ set.title }} as an online MCQ test with {{ set.count }} questions, a clock and a full answer review. Free, with no login required.{% endset %}
+{% set canonical %}https://akexplained.com{{ set.href }}{% if examReview %}review/{% endif %}{% endset %}
+{% if examReview %}{% set robots = "noindex,follow" %}{% endif %}
+{% set crumbs = [{t:'Home',h:'/'},{t:'Exams',h:'/exams/'},{t:'UGC-NET',h:'/exams/net/'},{t:'Paper 1 MCQs',h:base},{t:set.title,h:set.href}] %}
+{% set mainClass = "cbt" %}
+{% set bodyClass = "net-pyq-page" %}
+{% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% block main %}
+<section class="pagehead pagehead-practice">
+  <span class="mark" aria-hidden="true">{{ set.unitNumber }}</span>
+  <div class="wrap">
+    <p class="eyebrow" id="cbtEyebrow">Practice &middot; UGC NET Paper 1 &middot; {{ set.unit }}</p>
+    <h1 id="cbtTitle">{% if examReview %}Review your answers{% else %}{{ set.title }}{% endif %}</h1>
+    <p class="lede" id="cbtLede">{% if examReview %}Your answer, the right one, and the explanation for each question.{% else %}{{ set.count }} questions. Free for everyone, with no login required.{% endif %}</p>
+  </div>
+</section>
+<div class="cbt-printhead" aria-hidden="true">
+  <img src="/assets/logo.png" alt="" width="34" height="34">
+  <span><b>AK Explained</b> &middot; The Student's Library<br>akexplained.com</span>
+</div>
+<div class="wrap cbt-body" data-cbt data-exam-mcq{% if examReview %} data-mode="review"{% endif %}
+     data-set="{{ set.setId }}" data-src="/assets/questions/{{ set.setId }}.json"
+     data-exam-home="/exams/net/" data-exam-home-label="UGC-NET preparation"
+     data-exam-index-label="UGC NET Paper 1 MCQs"
+     data-suggest-href="/exams/net/syllabus/#net-syllabus-paper-1" data-suggest-label="NET Paper 1 syllabus" data-suggest-note="See the units of the General Paper"
+     data-back="{{ base }}{% if examReview %}{{ set.slug }}/{% endif %}"
+     data-back-label="{% if examReview %}the set{% else %}Paper 1 MCQs{% endif %}">
+  <noscript><div class="cbt-start"><h2>This page needs JavaScript</h2><p>Turn on JavaScript and reload to use the test and review screens.</p></div></noscript>
+</div>
+{% endblock %}

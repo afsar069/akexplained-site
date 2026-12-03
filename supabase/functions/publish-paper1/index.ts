@@ -21,7 +21,7 @@
 // SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY Supabase khud deta hai. verify_jwt = false (token yahin jaanchta hai).
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { checkPaper1, cleanPaper1, PAPER1_SET, paper1Slug, readTags } from "./check.ts";
+import { checkPaper1, checkPaper1Mcq, cleanPaper1, PAPER1_MCQ_SET, PAPER1_SET, paper1McqSlug, paper1Slug, readTags } from "./check.ts";
 
 const ALLOWED_ORIGINS = ["https://akexplained.com"];
 const REPO = "afsar069/akexplained-site";
@@ -130,8 +130,10 @@ Deno.serve(async (req: Request) => {
   const setId = String(body.setId ?? "").trim().toLowerCase();
   const text = String(body.text ?? "");
   const replace = body.replace === true;
-  const slug = PAPER1_SET.test(setId) ? paper1Slug(setId) : null;
-  if (!slug) return json({ error: "That is not a UGC NET Paper 1 paper name this page can use." }, 400, origin);
+  // A FREE paper (year/month PYQ) or a FREE MCQ set (by unit): both are public files; the id shape decides which.
+  const isMcq = PAPER1_MCQ_SET.test(setId);
+  const slug = isMcq ? paper1McqSlug(setId) : (PAPER1_SET.test(setId) ? paper1Slug(setId) : null);
+  if (!slug) return json({ error: "That is not a UGC NET Paper 1 paper or MCQ set name this page can use." }, 400, origin);
   if (new TextEncoder().encode(text).length > MAX_BYTES) {
     return json({ error: "The file is too big. The limit is 400 KB." }, 400, origin);
   }
@@ -143,7 +145,7 @@ Deno.serve(async (req: Request) => {
 
   const csv = await repoText("supabase/data/taxonomy-master-reference.csv", repoToken);
   if (csv === null) return json({ error: "The topic list could not be read. Please try again." }, 502, origin);
-  const problem = checkPaper1(parsed, setId, readTags(csv));
+  const problem = isMcq ? checkPaper1Mcq(parsed, setId, readTags(csv)) : checkPaper1(parsed, setId, readTags(csv));
   if (problem) return json({ error: problem }, 400, origin);
 
   // 4. Login paper ki id nahi? (caller ke login se; padh na paye to rukte hain — free hamesha ke liye public hai)
@@ -183,7 +185,8 @@ Deno.serve(async (req: Request) => {
   const sent = await gh("/repos/" + REPO + "/contents/" + path, repoToken, {
     method: "PUT",
     body: JSON.stringify({
-      message: (sha ? "Update free UGC NET Paper 1 paper: " : "Publish free UGC NET Paper 1 paper: ") + setId + " (from /admin/upload-paper1-free/)",
+      message: (sha ? "Update free UGC NET Paper 1 " : "Publish free UGC NET Paper 1 ") + (isMcq ? "MCQ set: " : "paper: ") + setId +
+        (isMcq ? " (from /admin/upload-paper1-mcq-free/)" : " (from /admin/upload-paper1-free/)"),
       content: toBase64(JSON.stringify(clean, null, 2) + "\n"),
       branch: BRANCH,
       ...(sha ? { sha } : {}),
@@ -199,6 +202,6 @@ Deno.serve(async (req: Request) => {
     setId,
     replaced: !!sha,
     questions: (clean.questions as unknown[]).length,
-    url: "/exams/net/paper-1-pyqs/" + slug + "/",
+    url: (isMcq ? "/exams/net/paper-1-mcqs/" : "/exams/net/paper-1-pyqs/") + slug + "/",
   }, 200, origin);
 });

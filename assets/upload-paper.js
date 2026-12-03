@@ -337,6 +337,10 @@
            free public file cannot also be uploaded as a login paper (rule 15). */
         paper1: o.getAttribute('data-paper1') === 'yes',
         untagged: o.getAttribute('data-untagged') === 'yes',
+        /* A series whose paid sets all open on ONE pre-built page named by ?id= (UGC NET Paper 1 MCQs, rule 18):
+           the final check looks for that one page, not a per-number route. ageLabel renames the "Which age?" field. */
+        dynamicPage: o.getAttribute('data-dynamic-page') === 'yes',
+        ageLabel: o.getAttribute('data-age-label') || '',
         freeIds: (o.getAttribute('data-free-ids') || '').split(',').filter(Boolean),
         blocked: (o.getAttribute('data-blocked') || '').split(',').map(function (v) { return parseInt(v, 10); }).filter(function (v) { return v > 0; }),
         label: (o.textContent || '').trim()
@@ -404,7 +408,11 @@
       var age = ageSelect.value;
       var picked = chosenPaper();
       var extra = p1Extra();
-      if (dest && dest.needsAge) { show(ageWrap); } else { hide(ageWrap); }
+      if (dest && dest.needsAge) {
+        var ageLab = ageWrap.querySelector('span');
+        if (ageLab) ageLab.textContent = (dest.ageLabel || 'Which age?');
+        show(ageWrap);
+      } else { hide(ageWrap); }
       if (dest && dest.needsPaper) { show(paperWrap); hide(numberWrap); } else { hide(paperWrap); show(numberWrap); }
 
       var slug = slugFor(dest, number, age, picked && picked.id, extra);
@@ -702,6 +710,8 @@
       if (dest && dest.needsPaper && dest.paperPath) return dest.paperPath;
       /* UGC NET Paper 1 (login): one page for every paper, named by ?id= (rule 18). The page and its review page are what must exist. */
       if (dest && dest.paper1 && dest.pageBase) return dest.pageBase;
+      /* UGC NET Paper 1 MCQ sets: one pre-built page for every paid set, named by ?id= (rule 18). */
+      if (dest && dest.dynamicPage && dest.pageBase) return dest.pageBase;
       if (plan[setId] && plan[setId].path) return plan[setId].path;
       if (dest && dest.pageBase && number) return dest.pageBase + (dest.pageRoute || 'test-{n}/').replace('{n}', number);
       return '';
