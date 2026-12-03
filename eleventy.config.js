@@ -97,6 +97,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("manifest.webmanifest");
   eleventyConfig.addPassthroughCopy("sw.js");
   eleventyConfig.addPassthroughCopy("offline.html");
+  // The Play Store app (owner, 2026-12-03): assetlinks.json proves the app and
+  // the website belong to the same owner, so the app opens with no browser bar.
+  // Eleventy does not copy dot-folders by default, so name it explicitly.
+  eleventyConfig.addPassthroughCopy(".well-known");
 
   // Purane pages ka header/footer nikaal kar base.njk wala naya laga do
   eleventyConfig.addTransform("syncChrome", function (content) {
