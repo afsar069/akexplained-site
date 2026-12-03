@@ -7,7 +7,7 @@ Owner asked for this on 2026-12-02 ("Android app ki building start karo") and as
 2026-12-03 for the rest of the plan to be written down, because the Android app itself
 will be built in a new session.
 
-Last updated: 2026-12-03 (step 2 built the same day).
+Last updated: 2026-12-03 (step 2 built, and the logo rebuilt from the owner's 250 x 250 original, the same day).
 
 ---
 
@@ -42,8 +42,9 @@ for ever. Do not propose this again unless the owner asks.
 | `sw.js` | The service worker. **Read the rules written at the top of it** |
 | `offline.html` | Shown when there is no connection. Copied, not built, so it needs no stylesheet |
 | `assets/pwa.js` | Three lines that switch the service worker on |
-| `assets/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | The app icons |
-| `tools/make-app-icons.py` | Makes those three again from `assets/logo.png` |
+| `assets/icon-192-v2.png`, `icon-512-v2.png`, `icon-maskable-512-v2.png` | The app icons (the `-v2` names are explained below) |
+| `tools/logo-source.png` | **The owner's own logo original** (250 x 250). `tools/` is left out of the build |
+| `tools/make-app-icons.py` | Makes the site logo and all three icons again from that original |
 | `_headers` | Two response headers. Cloudflare Pages reads this file |
 | `eleventy.config.js` | Passthrough copies, the `THEME_COLOR` constant and the `appTags` transform |
 | `404.html` | Carries the app tags by hand, because it is copied and not built |
@@ -60,26 +61,47 @@ A page that already sets one of these keeps its own.
 `manifest.webmanifest` and the `THEME_COLOR` constant in `eleventy.config.js`. Change both
 together.
 
-### The icons are stretched, and the owner knows
+### The logo: where it comes from, and what is still missing
 
-The only logo in the repo is `assets/logo.png`, **120 x 120**. Android wants 192 and 512.
-The owner's answer on 2026-12-02 was "abhi jo hai usi se kam chala lo baad me change kar
-lenge", so the icons are made by stretching that file (LANCZOS plus a mild unsharp mask —
-resampling, not new artwork). At 512 it is a little soft; the logo is a flat drawing, so it
-holds up better than a photograph would.
+**Everything published is made from one file, `tools/logo-source.png`** — the owner's own original, 250 x 250,
+supplied on 2026-12-03. It lives in `tools/`, which the build leaves out, exactly as
+`tools/share-card-source.webp` is kept for the share card. `python3 tools/make-app-icons.py`
+writes all four published files from it:
 
-Checked and nothing bigger exists: the repo (the logo inside `tools/share-card-source.webp`
-is about 130 px too) and Google Drive. **The likeliest bigger copy is the YouTube channel's
-profile picture** — YouTube Studio -> Customisation -> Branding -> Picture.
+| File | Size | What it is |
+| --- | --- | --- |
+| `assets/logo.png` | 250 | the site logo: tab icon, header, footer, JSON-LD |
+| `assets/icon-192-v2.png` | 192 | Android home screen |
+| `assets/icon-512-v2.png` | 512 | the Play Store listing and large tiles |
+| `assets/icon-maskable-512-v2.png` | 512 | the same on the logo's own yellow |
 
-**When a bigger logo arrives:** replace `assets/logo.png` (or point `SOURCE` in
-`tools/make-app-icons.py` at the new file), run `python3 tools/make-app-icons.py`, and
-nothing else changes. A 512 icon is also needed for the Play Store listing in step 3, so
-this is worth chasing before step 3.
+**To change the logo: replace `tools/logo-source.png`, run the script. Nothing else changes.**
 
-The maskable icon sits on the logo's own yellow (`#FFC641`) with the logo at 86%, because
-Android crops a maskable icon to a circle or squircle and the logo's hair reaches about 7%
-from the top. At 86% it comes in to about 13%, inside the safe area.
+**The site logo got lighter, not heavier.** It is the original's own 250 px saved in 192 colours:
+15 KB against the 23 KB of the 120 px file it replaced, at twice the size. Palette works here because
+the art is flat — 64 colours banded the skin, 192 did not (checked at 4x zoom, not assumed). Measure
+the quality on the *visible* pixels: the first measurement looked terrible only because it was counting
+invisible fully-transparent pixels.
+
+**Why the icons are `-v2`.** A phone keeps the icon it was installed with, and the service worker serves
+anything under `/assets/` from its saved copy first. A new file name is the one way to be sure a replaced
+picture actually reaches people, and the owner's picture rule says so. **The three old files are still in
+`assets/`**, so nothing still sitting in a cache ever asks for a file that is gone; they can be deleted
+once the owner confirms the new icon shows on their phone.
+
+**It is still not a true 512, and this matters for step 3.** 250 to 512 is a 2.05x stretch — much better
+than the 4.27x from the old 120 x 120, and the beard, the glasses frame and the collar are visibly
+sharper — but the Play Store listing wants a real 512 x 512 image. **The likeliest bigger copy is the
+YouTube channel's profile picture** (YouTube Studio -> Customisation -> Branding -> Picture); it is
+usually 800 x 800. This session cannot fetch it: `www.youtube.com` and `yt3.googleusercontent.com` are
+blocked by the network policy, as Drive was (rule 14). So the owner has to download it and hand it over.
+
+**The maskable safe area was re-measured** against the new original, not assumed: the portrait's hair
+reaches 4.4% from the top (4.2% in the old file), so at `MASKABLE_SCALE` 0.86, centred, it comes in to
+10.8% — inside the 10% safe area. Re-measure it if the artwork is ever reframed.
+
+**History:** on 2026-12-02 there was no original at all, and the icons were blown up from the 120 x 120
+`assets/logo.png` (owner: "abhi jo hai usi se kam chala lo baad me change kar lenge"), which was soft at 512.
 
 ### What the service worker may and may not do
 
@@ -319,8 +341,10 @@ Ask these; do not decide them.
 4. **The Google Play developer account** — **asked again 2026-12-03: the owner has NOT made it yet**
    ("abhi nahi banaya"). Give click-by-click steps and raise it again: approval takes days and step 3
    waits on it.
-5. **A logo bigger than 120 x 120** — likewise, the owner said **next session**. Needed for
-   the Play Store listing, so chase it before step 3's listing work.
+5. ~~**A logo bigger than 120 x 120**~~ **Part-answered 2026-12-03: the owner supplied a 250 x 250**, and
+   the logo and all three icons are rebuilt from it. **Still wanted: a real 512 x 512** for the Play Store
+   listing — ask for the YouTube channel picture (Studio -> Customisation -> Branding -> Picture), which is
+   usually 800 x 800. Chase it before step 3's listing work.
 6. ~~How did the install test go?~~ **Answered 2026-12-03: it worked.** (See section 2.)
 
 ---
@@ -328,8 +352,8 @@ Ask these; do not decide them.
 ## 6. Order of work for the next session
 
 1. Step 1 is live and the owner has installed it on a phone, so nothing there is waiting.
-   Two things the owner carried over to this session on purpose: the **Play developer
-   account** and a **bigger logo**. Ask for both early — each takes time outside the session.
+   The **bigger logo** arrived on 2026-12-03 (250 x 250; a true 512 is still wanted, see section 2).
+   The **Play developer account** is still not made — ask for it early, approval takes days.
 2. If the owner reports anything wrong with the app on the live site, fix that first.
 3. **Step 2 (app mode) is built** (section 3). What is left is the owner looking at it on their phone, and
    their word to merge. Social icons in the drawer and an `/app/` start page are open questions, not tasks.

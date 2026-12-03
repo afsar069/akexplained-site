@@ -1354,7 +1354,8 @@ the CBT engine, the dashboard, the pass gate and the admin tools a second time a
 **Steps 2 and 3 are for a new session** (owner, 2026-12-03: "isse aage jo android app banegi vo new sesion me banegi"); that file is written as the handover.
 - **The files**: `manifest.webmanifest` (name, icons, colours, start page, three shortcuts), `sw.js` (the service worker),
   `offline.html` (copied, not built, so it needs no stylesheet — like `404.html`), `assets/pwa.js` (switches the worker on),
-  `assets/icon-192.png` / `icon-512.png` / `icon-maskable-512.png`, `tools/make-app-icons.py` (makes those three again),
+  `assets/icon-192-v2.png` / `icon-512-v2.png` / `icon-maskable-512-v2.png`, `tools/logo-source.png` (the owner's original) and
+  `tools/make-app-icons.py` (makes the site logo and those three again),
   `_headers` (two response headers, read by Cloudflare Pages). `404.html` carries the app tags **by hand**, because it is copied.
 - **`appTags` in `eleventy.config.js`** puts the manifest link, `theme-color` and the Apple touch icon on every built page, and
   `pwa.js` before `</body>`. It is **its own transform, not part of `syncChrome`**, because `syncChrome` stops early on a page with no
@@ -1363,11 +1364,24 @@ the CBT engine, the dashboard, the pass gate and the admin tools a second time a
 - **Colours**: `theme_color` `#FAF5E9` is the cream of the site's own sticky top bar (`.topbar`), so the phone's status bar and the page
   read as one; `background_color` `#FDFBF5` is `--bg`. The theme colour is written in **two** places — `manifest.webmanifest` and the
   `THEME_COLOR` constant in `eleventy.config.js`. Change both together.
-- **The icons are stretched from the 120 x 120 `assets/logo.png`** (LANCZOS + a mild unsharp mask: resampling, not new artwork), because
-  that is the only logo there is and the owner said "abhi jo hai usi se kam chala lo baad me change kar lenge". At 512 it is a little
-  soft. Nothing bigger exists in the repo or in Drive (checked); the likeliest bigger copy is the YouTube channel picture
-  (YouTube Studio -> Customisation -> Branding). **When a bigger logo arrives: replace `assets/logo.png`, run
-  `python3 tools/make-app-icons.py`, nothing else changes.** PNG, not WebP, because launchers and the Play Console read PNG for icons.
+- **The logo and the icons all come from the owner's own original, `tools/logo-source.png`** (250 x 250, supplied 2026-12-03;
+  `tools/` is left out of the build, the same way `tools/share-card-source.webp` is kept for the share card). `python3
+  tools/make-app-icons.py` writes **all four** published files from it: `assets/logo.png` (the site logo, tab icon, header, footer,
+  JSON-LD) and the three app icons. **To change the logo: replace `tools/logo-source.png`, run the script, nothing else changes.**
+  PNG, not WebP, because launchers and the Play Console read PNG for icons.
+  - `assets/logo.png` is the original's own 250 px saved in **192 colours** — the same picture to the eye (checked at 4x zoom: 64
+    colours banded the skin, 192 did not), and at 15 KB it is **lighter than the 23 KB 120 px file it replaced** while being twice the
+    size. Palette was the right choice here because the art is flat; measure it, do not assume (the first measurement looked terrible
+    only because it counted invisible fully-transparent pixels).
+  - **The icons carry `-v2` in their file names** (owner's picture rule: a replaced picture gets a new name). A phone keeps the icon
+    it was installed with, and the service worker serves anything under `/assets/` from its saved copy first, so a new name is the one
+    way to be sure the new icon actually reaches people. **The three old files are still in `assets/`** so nothing cached ever asks for
+    a file that is gone; delete them once the owner confirms the new icon shows on their phone.
+  - **It is still not a true 512.** 250 to 512 is a 2.05x stretch (it was 4.27x from the old 120, and the beard, glasses and collar are
+    visibly sharper now), but the Play Store listing wants a real 512 x 512. The likeliest bigger copy is the YouTube channel picture
+    (YouTube Studio -> Customisation -> Branding); this session cannot open youtube.com or Drive to fetch it (rule 14).
+  - The maskable icon's `MASKABLE_SCALE` 0.86 was **re-measured** against the new original: the portrait's hair reaches 4.4% from the
+    top (4.2% before), so at 86% centred it comes in to 10.8%, inside the safe area. Re-measure it if the artwork is ever reframed.
 - **What the service worker may never do** (the rules are written at the top of `sw.js`; keep them there):
   **paid papers are never saved** — they are Supabase rows, and the worker touches **same-origin GET requests only**, so every Supabase
   call goes straight to the network; **never add another origin to that file**. **`/admin/` is never saved.** **Pages and question files
