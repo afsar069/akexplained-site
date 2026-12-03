@@ -56,6 +56,10 @@ eleventyExcludeFromCollections: true
 {%- for set in netPaper1Mcq.freeSets %}
   <url><loc>https://akexplained.com{{ set.href }}</loc><priority>0.7</priority></url>
 {%- endfor %}
+  <url><loc>https://akexplained.com/exams/net/paper-1-mock-tests/</loc><priority>0.7</priority></url>
+{%- for mock in netPaper1MockTests.tests %}{% if mock.live %}
+  <url><loc>https://akexplained.com{{ mock.url }}</loc><priority>0.6</priority></url>
+{%- endif %}{% endfor %}
   <url><loc>https://akexplained.com/exams/pgt/</loc><priority>0.8</priority></url>
   <url><loc>https://akexplained.com/exams/pgt/up-pgt/</loc><priority>0.8</priority></url>
   <url><loc>https://akexplained.com/exams/pgt/up-pgt/mcqs/</loc><priority>0.7</priority></url>

@@ -53,12 +53,24 @@
   };
 
   /* ---------- 1. where does it go? ---------- */
+
+  /* The admin Upload centre links here with ?series=<id> (owner, 2026-12-03), so the owner lands with the
+     right series already chosen. It only PRESELECTS: every series stays in the list, an id that is not a
+     real series is ignored, and the checks and the server are unchanged. */
+  function seriesFromCentre() {
+    var want = '';
+    try { want = new URLSearchParams(window.location.search).get('series') || ''; } catch (e) { want = ''; }
+    return SERIES.filter(function (s) { return s.id === want; })[0] || null;
+  }
+
   function fillSeries() {
     var sel = el('fpSeries');
     sel.innerHTML = '<option value="">Choose a series&hellip;</option>' + SERIES.map(function (s) {
       return '<option value="' + esc(s.id) + '">' + esc(s.label) + '</option>';
     }).join('');
-    if (SERIES.length === 1) { sel.value = SERIES[0].id; }
+    var want = seriesFromCentre();
+    if (want) { sel.value = want.id; }
+    else if (SERIES.length === 1) { sel.value = SERIES[0].id; }
     pickSeries();
   }
 

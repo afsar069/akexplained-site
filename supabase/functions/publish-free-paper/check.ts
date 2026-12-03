@@ -34,6 +34,21 @@ export const SERIES: Series[] = [
     needsTags: true,
     page: "/exams/net/mock-tests/test-{n}/",
   },
+  {
+    id: "net-paper1-mock",
+    label: "UGC NET Paper 1 — Mock Test",
+    word: "Mock Test",
+    prefix: "ugc-net-paper-1-mock-test-",
+    min: 1,
+    max: 2,
+    ageName: "UGC NET Paper 1",
+    level: "all",
+    levelName: "Full paper",
+    // Paper 1 ke sawalon par topic tag nahi lagta: master taxonomy me Paper 1 ke topics hain hi nahi (rule 11),
+    // isliye free Paper 1 PYQs aur MCQ sets ki tarah yahan bhi tag optional hai. Jo tag diya jaye wo asli hona chahiye.
+    needsTags: false,
+    page: "/exams/net/paper-1-mock-tests/test-{n}/",
+  },
 ];
 
 export function seriesFor(setId: string): { series: Series; number: number } | null {

@@ -28,6 +28,7 @@ const netPyqPapers = require("./netPyqPapers")();
 const netPaper1Papers = require("./netPaper1PyqPapers")();
 const netPaper1Mcq = require("./netPaper1Mcq")();
 const netMock = require("./netMockTests");
+const netPaper1Mock = require("./netPaper1MockTests");
 
 const link = (href, hint) => ({ kind: "link", href, hint });
 const claude = (hint) => ({ kind: "claude", hint });
@@ -106,14 +107,14 @@ function netItems() {
     {
       name: "Paper 2 English mock tests",
       meta: "Tests 1 to " + netMock.freeMax + " free · Tests " + (netMock.freeMax + 1) + " to " + netMock.total + " paid",
-      free: link("/admin/upload-free-paper/", "Tests 1 to " + netMock.freeMax + ". Free for everyone, for good."),
+      free: link("/admin/upload-free-paper/?series=net-mock", "Tests 1 to " + netMock.freeMax + ". Free for everyone, for good."),
       paid: link("/admin/upload-paper/?dest=net-mock", "Tests " + (netMock.freeMax + 1) + " to " + netMock.total + ". It opens at once when Live."),
     },
     {
       name: "Paper 1 mock tests",
-      meta: "Not built yet",
-      free: none("The Paper 1 mock tests page is not built yet (Coming soon on the NET hub).", "not built yet"),
-      paid: none("The Paper 1 mock tests page is not built yet (Coming soon on the NET hub).", "not built yet"),
+      meta: "Tests 1 to " + netPaper1Mock.freeMax + " free · Tests " + (netPaper1Mock.freeMax + 1) + " to " + netPaper1Mock.total + " paid",
+      free: link("/admin/upload-free-paper/?series=net-paper1-mock", "Tests 1 to " + netPaper1Mock.freeMax + ". Free for everyone, for good. No topic tags needed."),
+      paid: link("/admin/upload-paper/?dest=net-paper1-mock", "Tests " + (netPaper1Mock.freeMax + 1) + " to " + netPaper1Mock.total + ". It opens at once when Live."),
     },
   ];
 }
