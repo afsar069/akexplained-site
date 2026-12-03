@@ -19,7 +19,7 @@ Three steps:
 
 | Step | What it is | State |
 | --- | --- | --- |
-| 1 | **Installable app (PWA)** — the site can be added to the home screen and opens with no browser bar | **DONE and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03) |
+| 1 | **Installable app (PWA)** — the site can be added to the home screen and opens with no browser bar | **DONE, live on `main`** (PR #321, merge commit `97258ce`) **and installed on the owner's phone**, 2026-12-03 |
 | 2 | **App mode** — how the site looks while running as an app (bottom tab bar, smaller header) | **Not started.** Needs the owner's answer on the footer |
 | 3 | **The Android package** — a Trusted Web Activity on the Play Store | **Not started.** Needs a Play developer account and a payment decision |
 
@@ -134,9 +134,14 @@ sideways scroll at 375 px; no new console errors.
 The test scripts were written in the session's scratchpad and are gone. A new session that
 changes `sw.js` should write them again — the recipe is in section 7.
 
-**Still unproven:** the live site and a real phone. A cloud session cannot open
-akexplained.com (rule 14). The owner was given the install steps on 2026-12-03; **ask them
-how that went before building on top of it.**
+**Proven on a real phone (owner, 2026-12-03: "phone par install test ho gya").** The owner
+installed the app from Chrome on the live site and it worked. That also proves the parts a
+cloud session can never check itself: Cloudflare serves `manifest.webmanifest` as a manifest
+(the `_headers` line works), the icons are accepted, Chrome offers the install, and the app
+opens in standalone mode.
+
+The owner did not separately report the **offline** check, so that one is still only proven
+in the test browser. It is worth one question, not a blocker.
 
 ---
 
@@ -273,16 +278,20 @@ Ask these; do not decide them.
 2. **Which tabs** the bottom bar should hold.
 3. **Whether the pass is sold inside the app at all** (step 3a) — after Google's own pages
    have been read.
-4. **Is there a Google Play developer account?** (asked 2026-12-03, no answer yet)
-5. **A logo bigger than 120 x 120**, whenever convenient.
-6. How did the install test on their phone go? (steps given 2026-12-03)
+4. **The Google Play developer account** — the owner said on 2026-12-03 they will deal with
+   it **in the next session**. Raise it early there: approval takes days and step 3 waits on it.
+5. **A logo bigger than 120 x 120** — likewise, the owner said **next session**. Needed for
+   the Play Store listing, so chase it before step 3's listing work.
+6. ~~How did the install test go?~~ **Answered 2026-12-03: it worked.** (See section 2.)
 
 ---
 
 ## 6. Order of work for the next session
 
-1. Ask the owner how the phone test went, and whether they have a Play developer account.
-2. If anything is wrong with step 1 on the live site, fix that first.
+1. Step 1 is live and the owner has installed it on a phone, so nothing there is waiting.
+   Two things the owner carried over to this session on purpose: the **Play developer
+   account** and a **bigger logo**. Ask for both early — each takes time outside the session.
+2. If the owner reports anything wrong with the app on the live site, fix that first.
 3. **Step 2 (app mode)** can start as soon as the footer and tabs are answered. It is
    self-contained and does not wait on Google.
 4. **Step 3** starts in parallel on the owner's side (developer account) and on Claude's
