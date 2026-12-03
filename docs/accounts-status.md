@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-03 (the UGC NET Paper 1 mock-test engine and the Literary Criticism MCQ slots and Key Terms free+paid demo below; the UGC NET Paper 1 MCQ engine, the Paper 1 PYQ engines and the Upload centre earlier the same day); 2026-12-02 (UGC NET English Paper 2 mock tests and the free test engine); the global free trial, profile photo uploads, the Marks tile and the dropped index are from 2026-11-29; the Daily quiz engine and the free MCQ engine are from 2026-11-27; the article engine entries are from 2026-11-26; the Indian English entries are from 2026-11-24, and the rest were last read from the live database on 2026-11-19._
+_Last updated: 2026-12-03 (UGC NET Paper 1 mock tests merged to main, PR #332)_
 
-## UGC NET Paper 1 mock tests — free and paid engines, 2026-12-03 (on branch `claude/wonderful-euler-3wu9ua`, NOT merged)
+## UGC NET Paper 1 mock tests — free and paid engines, 2026-12-03 (**merged to main**, PR #332, merge commit `770f3e7`)
 
 - **What the owner asked for (Hinglish):** a screenshot of the `/admin/` Upload centre showing the **Paper 1 mock tests** row as two dead labels, with "paper 1 ka mock test ka engine nahi bna hai, iska bhi bnao".
 - **What was built:** the UGC NET English (Paper 2) mock-test series again, for the General Paper, in the same shape, so there is one thing to maintain and not two. New hub `/exams/net/paper-1-mock-tests/` with **60 slots in six groups of ten** (`_data/netPaper1MockTests.js`, `_data/netPaper1MockTestGroups.js`, `index.njk` / `test.njk` / `review.njk`, `_includes/net-paper1-mock-cbt.njk`). Tests **1 and 2 are FREE** (public files, no registry line); **3 to 60 are PAID and self-serve** (rule 17), pre-built with `data-gated` + `data-catalog-check`, hub cards flipped by `assets/paper-list.js` in slot mode.
@@ -18,6 +18,7 @@ _Last updated: 2026-12-03 (the UGC NET Paper 1 mock-test engine and the Literary
 - **Nothing was invented (rule 2):** no Paper 1 mock test exists yet. Both free slots say "Free &middot; Coming soon" and every paid slot says "Coming soon". The owner publishes the questions &mdash; free at `/admin/upload-free-paper/` (series **UGC NET Paper 1 — Mock Test**, numbers 1 to 2), paid at `/admin/upload-paper/` (destination **UGC NET Paper 1 — Mock Test**, numbers 3 to 60) then Live on `/admin/papers/`.
 - **Checked:** `npx @11ty/eleventy` clean (1491 files, 121 new); no broken internal links across 1490 pages; **98 checks** &mdash; 29 on the hub and test pages, 42 on the two upload pages, 14 regressions (Paper 2 hub, NET hub, mock front door, Upload centre), 13 Node unit checks on `check.ts`.
 - **Not proven from a session:** a real publish with the live GitHub token, and the live site itself (rule 14). The owner's first real publish is the end-to-end proof, as it was for `publish-paper1`.
+- **Merged** on the owner's word ("Yes kr do"): `main` had moved on by 7 commits, so `origin/main` was merged into the branch first, the site rebuilt, the link check re-run and all 98 checks re-run green, then PR #332 was merged (merge commit `770f3e7`). Cloudflare Pages builds `main`, so the hub is live at **https://akexplained.com/exams/net/paper-1-mock-tests/** with every slot Coming soon until the owner publishes a test.
 
 ## Literary Criticism MCQs — the three set-less series opened, plus a free+paid demo pair, 2026-12-03 (**merged to main**, PR #328; the paid row is in the DB as **Draft** until the owner marks it Live)
 
