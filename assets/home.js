@@ -589,6 +589,10 @@
              '<img class="face" src="' + pic + '" alt="" width="46" height="46" loading="lazy" ' +
              'onerror="this.onerror=null;this.src=\'' + ava + '\'">' +
              '<span><b>' + esc(r.name) + '</b>' + (r.role ? '<i>' + esc(r.role) + '</i>' : '') + '</span>' +
+             // Har review par "Report" link: padhne wala galat ya bura review bata sake.
+             // Contact form khulta hai aur review ki id us message me pehle se bhar jaati hai.
+             (r.id ? '<a class="rvflag" href="/contact/?report=review&amp;id=' +
+                     encodeURIComponent(r.id) + '" title="Report this review">Report</a>' : '') +
              '</div></div>';
     }).join('');
 
@@ -701,7 +705,7 @@
     var cfg = window.AK_SUPABASE || {};
     if (!cfg.url || !cfg.publishableKey) return Promise.resolve();
     var url = cfg.url + '/rest/v1/reviews' +
-      '?select=name,role,stars,heading,text:body,avatar_id,photo_path&visible=eq.true&order=created_at.desc';
+      '?select=id,name,role,stars,heading,text:body,avatar_id,photo_path&visible=eq.true&order=created_at.desc';
     return fetch(url, {
       headers: { apikey: cfg.publishableKey, Authorization: 'Bearer ' + cfg.publishableKey }
     })
