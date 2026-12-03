@@ -5032,15 +5032,70 @@
       "noun": "part",
       "notesHref": "/literary-criticism/cultural-studies/culture-class-and-ideology/",
       "notesSub": "The chapters of this part",
-      "sets": [],
+      "sets": [
+        {
+          "n": 1,
+          "title": "Culture, Raymond Williams and the Birmingham School",
+          "meta": "50 questions at each level &middot; Introduction to Cultural Studies; Raymond Williams: Meanings of Culture and Structure of Feeling; Cultural Studies: the Birmingham School",
+          "topics": [
+            "cultural-studies-introduction",
+            "cultural-studies-raymond-williams",
+            "cultural-studies-birmingham-school"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Culture, Raymond Williams and the Birmingham School",
+          "lede": "Fifty questions at each level on: Culture, Raymond Williams and the Birmingham School."
+        },
+        {
+          "n": 2,
+          "title": "Ideology, hegemony and Bourdieu",
+          "meta": "50 questions at each level &middot; Ideology and Hegemony; Bourdieu: Class, Taste and Cultural Capital",
+          "topics": [
+            "cultural-studies-ideology-hegemony",
+            "cultural-studies-bourdieu"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Ideology, hegemony and Bourdieu",
+          "lede": "Fifty questions at each level on: Ideology, hegemony and Bourdieu."
+        }
+      ],
       "hub": {
         "title": "Culture, class and ideology MCQ Practice (Cultural Studies) | AK Explained",
-        "description": "Cultural Studies MCQ practice: Culture, class and ideology. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "description": "Cultural Studies MCQ practice: Culture, class and ideology. Two sets are planned. The questions are being written; the notes are ready to read.",
         "ogTitle": "Culture, class and ideology MCQ Practice — AK Explained",
         "ogDescription": "MCQ practice for Cultural Studies: Culture, class and ideology. The questions are being written; read the notes in the meantime.",
-        "heroSub": "5 chapters &middot; questions coming soon"
+        "heroSub": "5 chapters &middot; Two sets planned, questions coming soon"
       },
-      "topics": []
+      "topics": [
+        {
+          "value": "cultural-studies-introduction",
+          "label": "Introduction to Cultural Studies"
+        },
+        {
+          "value": "cultural-studies-raymond-williams",
+          "label": "Raymond Williams: Meanings of Culture and Structure of Feeling"
+        },
+        {
+          "value": "cultural-studies-birmingham-school",
+          "label": "Cultural Studies: the Birmingham School"
+        },
+        {
+          "value": "cultural-studies-ideology-hegemony",
+          "label": "Ideology and Hegemony"
+        },
+        {
+          "value": "cultural-studies-bourdieu",
+          "label": "Bourdieu: Class, Taste and Cultural Capital"
+        }
+      ]
     },
     {
       "slug": "cultural-studies-popular-culture-media-and-subculture",
@@ -5101,15 +5156,75 @@
       "noun": "part",
       "notesHref": "/literary-criticism/indian-poetics/drama-rasa-and-the-schools/",
       "notesSub": "The chapters of this part",
-      "sets": [],
+      "sets": [
+        {
+          "n": 1,
+          "title": "Bharata, the Natyashastra and the ten types of Sanskrit drama",
+          "meta": "50 questions at each level &middot; Introduction to Indian Poetics; Bharata and the Natyashastra; The Ten Types of Sanskrit Drama",
+          "topics": [
+            "indian-poetics-introduction",
+            "indian-poetics-natyashastra",
+            "indian-poetics-ten-types-of-drama"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Bharata, the Natyashastra and the ten types of Sanskrit drama",
+          "lede": "Fifty questions at each level on: Bharata, the Natyashastra and the ten types of Sanskrit drama."
+        },
+        {
+          "n": 2,
+          "title": "The Sanskrit dramatists, rasa and the rasa sutra",
+          "meta": "50 questions at each level &middot; Sanskrit Dramatists: Bhasa, Kalidasa and Bhavabhuti; Rasa: Bharata's Theory; Interpretations of the Rasa Sutra",
+          "topics": [
+            "indian-poetics-sanskrit-dramatists",
+            "indian-poetics-rasa",
+            "indian-poetics-rasa-sutra"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Sanskrit dramatists, rasa and the rasa sutra",
+          "lede": "Fifty questions at each level on: The Sanskrit dramatists, rasa and the rasa sutra."
+        }
+      ],
       "hub": {
         "title": "Drama, rasa and the schools MCQ Practice (Indian Poetics) | AK Explained",
-        "description": "Indian Poetics MCQ practice: Drama, rasa and the schools. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "description": "Indian Poetics MCQ practice: Drama, rasa and the schools. Two sets are planned. The questions are being written; the notes are ready to read.",
         "ogTitle": "Drama, rasa and the schools MCQ Practice — AK Explained",
         "ogDescription": "MCQ practice for Indian Poetics: Drama, rasa and the schools. The questions are being written; read the notes in the meantime.",
-        "heroSub": "6 chapters &middot; questions coming soon"
+        "heroSub": "6 chapters &middot; Two sets planned, questions coming soon"
       },
-      "topics": []
+      "topics": [
+        {
+          "value": "indian-poetics-introduction",
+          "label": "Introduction to Indian Poetics"
+        },
+        {
+          "value": "indian-poetics-natyashastra",
+          "label": "Bharata and the Natyashastra"
+        },
+        {
+          "value": "indian-poetics-ten-types-of-drama",
+          "label": "The Ten Types of Sanskrit Drama"
+        },
+        {
+          "value": "indian-poetics-sanskrit-dramatists",
+          "label": "Sanskrit Dramatists: Bhasa, Kalidasa and Bhavabhuti"
+        },
+        {
+          "value": "indian-poetics-rasa",
+          "label": "Rasa: Bharata's Theory"
+        },
+        {
+          "value": "indian-poetics-rasa-sutra",
+          "label": "Interpretations of the Rasa Sutra"
+        }
+      ]
     },
     {
       "slug": "indian-poetics-alankara-guna-and-riti",
@@ -5262,15 +5377,70 @@
       "noun": "part",
       "notesHref": "/literary-criticism/key-terms/figures-of-speech/",
       "notesSub": "The chapters of this part",
-      "sets": [],
+      "sets": [
+        {
+          "n": 1,
+          "title": "Comparison, substitution and address",
+          "meta": "20 questions at each level &middot; Comparing One Thing to Another; Substitution and Address",
+          "topics": [
+            "key-terms-comparison",
+            "key-terms-substitution"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 20,
+          "titleCase": "Comparison, substitution and address",
+          "lede": "Twenty questions at each level on: Comparison, substitution and address."
+        },
+        {
+          "n": 2,
+          "title": "Exaggeration, contrast, symbol and irony",
+          "meta": "20 questions at each level &middot; Exaggeration, Understatement and Contrast; Symbol, Allegory and Hidden Meaning; Irony and Wit",
+          "topics": [
+            "key-terms-exaggeration-contrast",
+            "key-terms-symbol-allegory",
+            "key-terms-irony-wit"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 20,
+          "titleCase": "Exaggeration, contrast, symbol and irony",
+          "lede": "Twenty questions at each level on: Exaggeration, contrast, symbol and irony."
+        }
+      ],
       "hub": {
         "title": "Figures of speech MCQ Practice (Key Terms & Concepts) | AK Explained",
-        "description": "Key Terms & Concepts MCQ practice: Figures of speech. No sets are planned yet: they are planned chapter by chapter, as each chapter's article is published. The notes are ready to read.",
+        "description": "Key Terms & Concepts MCQ practice: Figures of speech. Two sets are planned. One of them is open now, with the reason for every answer.",
         "ogTitle": "Figures of speech MCQ Practice — AK Explained",
-        "ogDescription": "MCQ practice for Key Terms & Concepts: Figures of speech. The questions are being written; read the notes in the meantime.",
-        "heroSub": "5 chapters &middot; questions coming soon"
+        "ogDescription": "MCQ practice for Key Terms & Concepts: Figures of speech. One set is open now; every answer carries its reason.",
+        "heroSub": "5 chapters &middot; Two sets planned, one open now"
       },
-      "topics": []
+      "topics": [
+        {
+          "value": "key-terms-comparison",
+          "label": "Comparing One Thing to Another"
+        },
+        {
+          "value": "key-terms-substitution",
+          "label": "Substitution and Address"
+        },
+        {
+          "value": "key-terms-exaggeration-contrast",
+          "label": "Exaggeration, Understatement and Contrast"
+        },
+        {
+          "value": "key-terms-symbol-allegory",
+          "label": "Symbol, Allegory and Hidden Meaning"
+        },
+        {
+          "value": "key-terms-irony-wit",
+          "label": "Irony and Wit"
+        }
+      ]
     },
     {
       "slug": "key-terms-sound-metre-and-rhyme",

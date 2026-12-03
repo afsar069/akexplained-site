@@ -1,0 +1,344 @@
+{
+  "setId": "key-terms-figures-of-speech-set-1",
+  "rev": 1,
+  "age": "key-terms-figures-of-speech",
+  "ageName": "Figures of speech",
+  "setNumber": 1,
+  "setName": "Comparison, substitution and address",
+  "notes": "/literary-criticism/key-terms/figures-of-speech/",
+  "notesTitle": "Key Terms & Concepts: Figures of speech — the full notes",
+  "topics": {
+    "key-terms-comparison": "Comparing One Thing to Another",
+    "key-terms-substitution": "Substitution and Address"
+  },
+  "topicRead": {},
+  "quote": {
+    "text": "O my Luve is like a red, red rose",
+    "source": "Robert Burns, 'A Red, Red Rose'"
+  },
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "The plain meaning of each figure of speech, and the clearest examples.",
+  "questions": [
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-01",
+      "question": "What is a simile?",
+      "options": [
+        "A comparison between two things that uses a word such as 'like' or 'as'",
+        "A comparison that says one thing is another, with no connecting word",
+        "A word whose sound imitates the thing it stands for, such as 'buzz'",
+        "A repeated consonant sound at the start of neighbouring words"
+      ],
+      "correct_option_id": 0,
+      "explanation": "A simile compares two different things openly, with a connecting word such as 'like', 'as' or 'than'.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Simile",
+      "topicId": "simile",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-02",
+      "question": "Which line is a simile?",
+      "options": [
+        "All the world's a stage",
+        "O my Luve is like a red, red rose",
+        "Death, be not proud",
+        "The wind whispered through the trees"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Burns joins the two things with 'like', which is the mark of a simile. The others are a metaphor, an apostrophe and personification.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Simile",
+      "topicId": "simile",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-03",
+      "question": "What is a metaphor?",
+      "options": [
+        "A comparison that is made openly, with 'like' or 'as' between the two",
+        "A deliberate exaggeration that is not meant to be believed literally",
+        "A comparison that calls one thing another, with no connecting word",
+        "Two words of opposite meaning placed together, such as 'bitter sweet'"
+      ],
+      "correct_option_id": 2,
+      "explanation": "A metaphor carries the comparison across without a connecting word: it says one thing is another instead of saying it is like another.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-04",
+      "question": "In Shakespeare's 'All the world's a stage', which figure of speech is used?",
+      "options": [
+        "Simile",
+        "Metaphor",
+        "Metonymy",
+        "Litotes"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The world is called a stage outright, with no 'like' or 'as', so the comparison is a metaphor.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-05",
+      "question": "What is the main difference between a simile and a metaphor?",
+      "options": [
+        "A simile belongs to poetry alone, while a metaphor belongs to prose alone",
+        "A simile compares two things, while a metaphor contrasts them",
+        "A simile is always longer than a metaphor and ends the sentence",
+        "A simile shows the comparison with a connecting word, a metaphor does not"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both compare two things. The simile shows the join with a word such as 'like' or 'as'; the metaphor leaves it out.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Simile",
+      "topicId": "simile",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-06",
+      "question": "What is an extended metaphor?",
+      "options": [
+        "A metaphor carried on through several lines, or through a whole work",
+        "A metaphor that runs for more than four words in a single phrase",
+        "A metaphor placed at the end of a poem, where it closes the argument",
+        "A metaphor whose meaning is explained in a note by the poet"
+      ],
+      "correct_option_id": 0,
+      "explanation": "An extended metaphor keeps one comparison going, drawing more than one point of likeness between the two things.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Extended_metaphor",
+      "topicId": "extended-metaphor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-07",
+      "question": "In I. A. Richards' terms, what is the 'tenor' of a metaphor?",
+      "options": [
+        "The image that is borrowed to describe the subject",
+        "The subject that the metaphor is really about",
+        "The sound pattern of the line",
+        "The poet's attitude to the reader"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Richards called the real subject the tenor, and the borrowed image the vehicle.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor-vehicle-tenor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-08",
+      "question": "In the metaphor 'he is a lion in battle', what is the vehicle?",
+      "options": [
+        "Battle",
+        "He",
+        "Lion",
+        "Courage"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The lion is the borrowed image, so it is the vehicle; the man himself is the tenor.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor-vehicle-tenor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-09",
+      "question": "What is a conceit in poetry?",
+      "options": [
+        "A short poem of fourteen lines, usually on love",
+        "A line or two repeated at the end of every stanza",
+        "A poet's boastful opening, in which the coming work is praised in advance",
+        "A long and surprising comparison between two very unlike things"
+      ],
+      "correct_option_id": 3,
+      "explanation": "A conceit is an elaborate comparison whose appeal is more intellectual than emotional, holding together two things that seem far apart.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Extended_metaphor",
+      "topicId": "conceit",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-10",
+      "question": "What is personification?",
+      "options": [
+        "Giving human qualities to something that is not human",
+        "Naming a person by a title instead of describing them in full",
+        "Comparing a person to an animal in order to judge their character",
+        "Addressing someone who is absent, or dead, as though present"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Personification treats an object, an animal or an idea as if it had human feelings or actions.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Personification",
+      "topicId": "personification",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-11",
+      "question": "Which sentence uses personification?",
+      "options": [
+        "She ran as fast as the wind",
+        "The sea was as flat as glass",
+        "The sun smiled down on the village",
+        "He has read the whole of Dickens"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Smiling is something a person does, so giving it to the sun is personification. The first two are similes and the last is metonymy.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Personification",
+      "topicId": "personification",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-12",
+      "question": "What does the pathetic fallacy mean?",
+      "options": [
+        "A mistake in the logic of an argument that the reader is meant to catch",
+        "Giving human feelings to nature, so the weather matches the mood",
+        "An appeal to the reader's pity that stands in place of an argument",
+        "A false statement made by a narrator who cannot be trusted"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In the pathetic fallacy the natural world seems to share a character's feelings, as when a storm breaks at a moment of grief.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Pathetic_fallacy",
+      "topicId": "pathetic-fallacy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-13",
+      "question": "In which sentence is the pathetic fallacy at work?",
+      "options": [
+        "He fought as bravely as a lion on the open field",
+        "The storm raged all night as the hero lay dying",
+        "The crown has approved the new law",
+        "She asked for his hand in marriage"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The weather is made to share the moment's grief, which is the pathetic fallacy. The others are a simile, metonymy and synecdoche.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Pathetic_fallacy",
+      "topicId": "pathetic-fallacy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-14",
+      "question": "What is a transferred epithet?",
+      "options": [
+        "An adjective moved from the thing it describes to a neighbouring word",
+        "A standing name given to a hero in epic verse, repeated at each mention",
+        "An adjective repeated two or three times for the sake of emphasis",
+        "A title placed before a person's name to mark their rank"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In a transferred epithet the describing word is attached to the wrong noun on purpose, as in 'a sleepless night': the person, not the night, is sleepless.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Hypallage",
+      "topicId": "transferred-epithet",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-15",
+      "question": "What is metonymy?",
+      "options": [
+        "Calling something by the name of a thing closely connected with it",
+        "Calling something by the name of its opposite, so as to mock it",
+        "Repeating the same word at the start of each line of a passage",
+        "Using a part of a thing to stand for the whole of it, or the reverse"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Metonymy works by association: the thing named sits close to what is meant, as 'the crown' sits close to the monarchy. The last option describes synecdoche.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Metonymy",
+      "topicId": "metonymy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-16",
+      "question": "In 'the crown announced a new law', the word 'crown' stands for the monarchy. Which figure of speech is this?",
+      "options": [
+        "Synecdoche",
+        "Metonymy",
+        "Simile",
+        "Euphemism"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The crown is an object associated with the monarchy, not a part of it, so the figure is metonymy.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Metonymy",
+      "topicId": "metonymy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-17",
+      "question": "What is synecdoche?",
+      "options": [
+        "A comparison made openly with 'as', between two things that are quite unlike",
+        "A deliberate understatement, which says less than the speaker means",
+        "A figure in which a part stands for the whole, or the whole for a part",
+        "A sudden turn to address a person who is absent, or an idea"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Synecdoche substitutes a part for a whole, as in 'all hands on deck', where 'hands' means the sailors.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Synecdoche",
+      "topicId": "synecdoche",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-18",
+      "question": "In 'all hands on deck', what does 'hands' stand for?",
+      "options": [
+        "The ropes",
+        "The ship itself",
+        "The captain's orders",
+        "The whole crew"
+      ],
+      "correct_option_id": 3,
+      "explanation": "A part of the sailors, their hands, stands for the whole men, which makes it synecdoche.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Synecdoche",
+      "topicId": "synecdoche",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-19",
+      "question": "What is apostrophe as a figure of speech?",
+      "options": [
+        "A mark used in writing to show that a letter has been left out",
+        "Turning aside to address someone absent or dead, or a thing or an idea",
+        "A break in the middle of a line of verse, marked by a pause",
+        "A speech made by a character who is alone on the stage and thinking aloud"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In apostrophe the speaker turns from the audience to address a third party, often someone who is not there, or an object or abstraction.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Apostrophe_(figure_of_speech)",
+      "topicId": "apostrophe-device",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-e-20",
+      "question": "What is a euphemism?",
+      "options": [
+        "A harsh word chosen on purpose, so that the reader is shocked by it",
+        "A word borrowed from another language and kept in its foreign form",
+        "A mild or indirect word used in place of a blunt or unpleasant one",
+        "A word whose sound imitates the thing it names, such as 'hiss'"
+      ],
+      "correct_option_id": 2,
+      "explanation": "A euphemism softens something painful or impolite, as 'passed away' softens 'died'.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Euphemism",
+      "topicId": "euphemism-device",
+      "qtype": "direct"
+    }
+  ]
+}

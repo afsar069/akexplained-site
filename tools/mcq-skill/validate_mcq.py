@@ -158,6 +158,7 @@ def load_registry(path):
     out = {}
     for a in d.get('ages', []):
         out[a['slug']] = {'name': a.get('name'), 'article': a.get('article'), 'notesName': a.get('notesName'),
+                          'notesHref': a.get('notesHref'),
                           'sets': {s['n']: s for s in a.get('sets', [])}}
     return out
 
@@ -223,7 +224,11 @@ def check_set(path, d, anchors, count):
     elif STRICT and d['age'] not in HUB_AGES:
         err(w, 'age "%s" is a notes-article slug; use the hub slug of the age (one of: %s)' % (d['age'], ', '.join(HUB_AGES)))
     if d['setId'] != '%s-set-%s' % (d['age'], d['setNumber']): err(w, 'setId must be "<age>-set-<number>", here "%s-set-%s"' % (d['age'], d['setNumber']))
-    if not (d['notes'].startswith('/notes/') and d['notes'].endswith('/')): err(w, '"notes" must look like /notes/<article>/')
+    # Most ages read from one notes article. A hub that gathers several chapters points at its own part page
+    # instead (the "notesHref" of _data/mcqSpec.json, which _data/mcqAges.js already honours), so a Literary
+    # Criticism set's notes link is /literary-criticism/<series>/<part>/ and that is right, not a mistake.
+    if not (d['notes'].endswith('/') and (d['notes'].startswith('/notes/') or d['notes'].startswith('/literary-criticism/'))):
+        err(w, '"notes" must look like /notes/<article>/ (or /literary-criticism/<series>/<part>/ for a criticism hub)')
     if d['level'] not in LEVELS: err(w, 'level must be one of %s' % ', '.join(LEVELS))
     elif d['levelName'] != d['level'].capitalize(): err(w, 'levelName must be "%s"' % d['level'].capitalize())
     if len(d['levelNote']) > 140: warn(w, 'levelNote is long; keep it to one short sentence')
@@ -248,7 +253,8 @@ def check_set(path, d, anchors, count):
     if REG is not None and d['age'] in REG:
         a = REG[d['age']]
         if a['name'] and d['ageName'] != a['name']: sr('ageName is "%s"; the site calls this age "%s"' % (d['ageName'], a['name']))
-        if a['article'] and d['notes'] != '/notes/%s/' % a['article']: sr('notes should be "/notes/%s/" for this age' % a['article'])
+        want_notes = a['notesHref'] or (('/notes/%s/' % a['article']) if a['article'] else None)
+        if want_notes and d['notes'] != want_notes: sr('notes should be "%s" for this age' % want_notes)
         nt = ('%s \u2014 the full notes' % a['notesName']) if a['notesName'] else None
         if nt and d['notesTitle'] != nt: warn(w, 'notesTitle is usually "%s"' % nt)
         st = a['sets'].get(d['setNumber'])
@@ -263,9 +269,13 @@ def check_set(path, d, anchors, count):
     t = d['topics']
     if not isinstance(t, dict) or not t: err(w, '"topics" must be an object of key: label'); return False
     for k, v in t.items():
-        if not re.match(r'^[a-z][a-z0-9-]{1,23}$', k): err(w, 'topic key "%s": use 2-24 lowercase letters, digits or hyphens' % k)
+        # A criticism hub's topic key IS its chapter slug in _data/mcqSpec.json (the hub's own filter is built
+        # from those), and those run longer than an age's short keys: "key-terms-exaggeration-contrast" is 31.
+        if not re.match(r'^[a-z][a-z0-9-]{1,43}$', k): err(w, 'topic key "%s": use 2-44 lowercase letters, digits or hyphens' % k)
         if not isinstance(v, str) or not v.strip(): err(w, 'topic "%s" needs a label' % k)
-        elif len(v) > 30: warn(w, 'topic label "%s" is long; keep it under 30 characters' % v)
+        # A criticism set's labels are the owner's own chapter titles, which are longer than an age's topic names.
+        elif len(v) > (45 if k.count('-') >= 2 and len(k) > 24 else 30):
+            warn(w, 'topic label "%s" is long; keep it short enough to read on a phone' % v)
     if not 3 <= len(t) <= 8: warn(w, 'a set usually has 4 to 6 topics; this one has %d' % len(t))
     tr = d['topicRead']
     if not isinstance(tr, dict): err(w, '"topicRead" must be an object of topic key: anchor'); return False

@@ -1,0 +1,344 @@
+{
+  "setId": "key-terms-figures-of-speech-set-1",
+  "rev": 1,
+  "age": "key-terms-figures-of-speech",
+  "ageName": "Figures of speech",
+  "setNumber": 1,
+  "setName": "Comparison, substitution and address",
+  "notes": "/literary-criticism/key-terms/figures-of-speech/",
+  "notesTitle": "Key Terms & Concepts: Figures of speech — the full notes",
+  "topics": {
+    "key-terms-comparison": "Comparing One Thing to Another",
+    "key-terms-substitution": "Substitution and Address"
+  },
+  "topicRead": {},
+  "quote": {
+    "text": "O my Luve is like a red, red rose",
+    "source": "Robert Burns, 'A Red, Red Rose'"
+  },
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Telling near neighbours apart, and naming the figure in a line of verse.",
+  "questions": [
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-01",
+      "question": "Which of these comparisons is NOT a simile?",
+      "options": [
+        "My love is deeper than the sea",
+        "He fought as bravely as a lion",
+        "Her voice was music to his ears",
+        "The room was like an oven"
+      ],
+      "correct_option_id": 2,
+      "explanation": "'Her voice was music' states the comparison outright, with no connecting word, so it is a metaphor. The other three use 'than', 'as' and 'like'.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Simile",
+      "topicId": "simile",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-02",
+      "question": "Which description fits a dead metaphor?",
+      "options": [
+        "One used so often that its figurative force is no longer felt",
+        "One that compares a living thing with a dead one, for contrast",
+        "One that is found only in elegies, laments and funeral verse",
+        "One coined by a poet who has since died, and then kept in use"
+      ],
+      "correct_option_id": 0,
+      "explanation": "A dead metaphor, such as 'the leg of a table', has worn into ordinary language and is no longer heard as a comparison.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-03",
+      "question": "Which description fits a mixed metaphor?",
+      "options": [
+        "Two metaphors explained by a simile placed in the following line",
+        "Two metaphors joined so that their borrowed images clash",
+        "One metaphor used by two speakers in turn, each adding to it",
+        "One metaphor drawn from two different languages at once"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In a mixed metaphor the borrowed images do not fit together, as in 'nip it in the bud before it snowballs'.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-04",
+      "question": "How does an extended metaphor chiefly differ from a simple one?",
+      "options": [
+        "It never names its real subject anywhere in the poem",
+        "It has to run for exactly one stanza, neither more nor less than that",
+        "It always stands in the opening line of the poem",
+        "It is sustained at length and draws more than one point of likeness"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Length and the number of points of contact between tenor and vehicle are what mark the extended metaphor.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Extended_metaphor",
+      "topicId": "extended-metaphor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-05",
+      "question": "Donne's comparison of two lovers to the legs of a pair of compasses appears in which poem?",
+      "options": [
+        "The Sun Rising",
+        "A Valediction: Forbidding Mourning",
+        "The Good-Morrow",
+        "The Canonization"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The compass image closes 'A Valediction: Forbidding Mourning' and is the best-known metaphysical conceit in English.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Extended_metaphor",
+      "topicId": "conceit",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-06",
+      "question": "What chiefly marks a metaphysical conceit?",
+      "options": [
+        "The width of the gap between the two things, and the wit joining them",
+        "Its steady use of classical mythology for its images and names",
+        "Its regular rhyme scheme, and an even, unbroken metre from first to last",
+        "Its plain and everyday language, drawn from common speech"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The metaphysical conceit yokes together ideas that seem far apart and holds them by intellectual argument.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Extended_metaphor",
+      "topicId": "conceit",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-07",
+      "question": "Who introduced the terms 'tenor' and 'vehicle'?",
+      "options": [
+        "T. S. Eliot",
+        "William Empson",
+        "I. A. Richards",
+        "F. R. Leavis"
+      ],
+      "correct_option_id": 2,
+      "explanation": "I. A. Richards introduced the pair to separate the subject of a metaphor from the image used to describe it.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor-vehicle-tenor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-08",
+      "question": "In 'the camel is the ship of the desert', which pair gives the tenor and then the vehicle?",
+      "options": [
+        "Ship and camel",
+        "Desert and ship",
+        "Camel and desert",
+        "Camel and ship"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The camel is the real subject, so it is the tenor; the ship is the borrowed image, so it is the vehicle.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Metaphor",
+      "topicId": "metaphor-vehicle-tenor",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-09",
+      "question": "In Donne's 'Death, be not proud', death is given human pride and is also spoken to directly. What is the name of the second of these two figures?",
+      "options": [
+        "Apostrophe",
+        "Synecdoche",
+        "Litotes",
+        "Periphrasis"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Personification gives death human pride; apostrophe is the turn to address it as though it could hear. The two often work together.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Personification",
+      "topicId": "personification",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-10",
+      "question": "What separates the pathetic fallacy from ordinary personification?",
+      "options": [
+        "The pathetic fallacy is found in prose alone, and personification in verse",
+        "The pathetic fallacy narrows it to nature reflecting a character's mood",
+        "The pathetic fallacy never uses adjectives, while personification does",
+        "The pathetic fallacy compares two people, personification only things"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Personification can give human qualities to anything; the pathetic fallacy narrows this to nature echoing a mood.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Pathetic_fallacy",
+      "topicId": "pathetic-fallacy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-11",
+      "question": "In Gray's line 'The ploughman homeward plods his weary way', to whom or what does the epithet 'weary' properly belong?",
+      "options": [
+        "The way",
+        "The ploughman",
+        "The evening",
+        "The plough"
+      ],
+      "correct_option_id": 1,
+      "explanation": "It is the ploughman who is weary, not the road, so 'weary' has been transferred to the neighbouring noun.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Hypallage",
+      "topicId": "transferred-epithet",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-12",
+      "question": "What is the classical name for the figure in which a modifier is attached to the wrong noun?",
+      "options": [
+        "Hypallage",
+        "Hyperbole",
+        "Hypotaxis",
+        "Hendiadys"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Hypallage is the classical term; in English criticism it is usually called the transferred epithet.",
+      "topic": "key-terms-comparison",
+      "src": "https://en.wikipedia.org/wiki/Hypallage",
+      "topicId": "transferred-epithet",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-13",
+      "question": "Why is 'Downing Street has refused to comment' metonymy rather than synecdoche?",
+      "options": [
+        "The street is a part of the government itself, not a thing linked to it",
+        "The street is a place associated with the government, not a part of it",
+        "The street is compared to the government by means of 'like'",
+        "The street is addressed directly although it cannot answer"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Metonymy names something closely associated with what is meant; synecdoche names a part of it. Downing Street is where the government works, not a piece of it.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Metonymy",
+      "topicId": "metonymy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-14",
+      "question": "Which statement about the relation of synecdoche to metonymy is accurate?",
+      "options": [
+        "They are unrelated figures, with no shared ground between them at all",
+        "Metonymy is always a kind of synecdoche, never the other way round",
+        "Many critics treat synecdoche as a particular kind of metonymy",
+        "Synecdoche belongs to prose and metonymy to verse, by convention"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both work by substitution rather than likeness, and synecdoche is commonly classed as a kind of metonymy, though the classification has been disputed.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Metonymy",
+      "topicId": "metonymy",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-15",
+      "question": "'Fifty sails came into the harbour' uses which figure, and in which direction?",
+      "options": [
+        "Metonymy, naming an effect for its cause",
+        "Synecdoche, the whole standing for a part",
+        "Synecdoche, a part standing for the whole",
+        "Periphrasis, many words for one"
+      ],
+      "correct_option_id": 2,
+      "explanation": "A sail is part of a ship, and here it stands for the whole ship.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Synecdoche",
+      "topicId": "synecdoche",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-16",
+      "question": "Which sentence uses synecdoche rather than metonymy?",
+      "options": [
+        "The White House denied the report",
+        "She has read the whole of Shakespeare",
+        "The kettle is boiling",
+        "He asked for her hand in marriage"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The hand is part of the woman and stands for the whole person. The others substitute an associated thing: a building, an author's name, a container.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Synecdoche",
+      "topicId": "synecdoche",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-17",
+      "question": "Which figure does Whitman's 'O Captain! My Captain!' most precisely show?",
+      "options": [
+        "Apostrophe",
+        "Metonymy",
+        "Litotes",
+        "A conceit"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The poet turns aside to address a dead man directly, which is apostrophe.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Apostrophe_(figure_of_speech)",
+      "topicId": "apostrophe-device",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-18",
+      "question": "Eighteenth-century poets called fish 'the finny tribe'. Which figure is this roundabout naming?",
+      "options": [
+        "Periphrasis",
+        "Synecdoche",
+        "A transferred epithet",
+        "A conceit"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Periphrasis uses several words where one plain word would do, a habit of eighteenth-century poetic diction.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Glossary_of_rhetorical_terms",
+      "topicId": "periphrasis",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-19",
+      "question": "Which pair shows a euphemism and the blunt term it replaces?",
+      "options": [
+        "'Crown' and 'monarchy'",
+        "'Letting someone go' and 'dismissing them'",
+        "'Finny tribe' and 'fish'",
+        "'Weary way' and 'weary ploughman'"
+      ],
+      "correct_option_id": 1,
+      "explanation": "'Letting someone go' softens the harsher 'dismissing'. The others are metonymy, periphrasis and a transferred epithet.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Euphemism",
+      "topicId": "euphemism-device",
+      "qtype": "direct"
+    },
+    {
+      "id": "key-terms-figures-of-speech-set-1-m-20",
+      "question": "Why are euphemism and periphrasis related?",
+      "options": [
+        "Both reverse the normal order of the words within a given sentence",
+        "Both compare two unlike things in order to explain one",
+        "Both state something positive by denying its opposite",
+        "The blunt word is often avoided by going round it, in more words"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Circumlocution is the usual means of a euphemism: the blunt word is avoided by going round it, and in time the roundabout phrase settles into the language.",
+      "topic": "key-terms-substitution",
+      "src": "https://en.wikipedia.org/wiki/Euphemism",
+      "topicId": "euphemism-device",
+      "qtype": "direct"
+    }
+  ]
+}
