@@ -4953,3 +4953,94 @@ a.upc-opt:focus-visible{outline:3px solid #16304A;outline-offset:2px}
 /* "You came from the Upload centre" line on the upload pages (owner, 2026-12-03). */
 .upc-from{margin:0 0 14px;padding:10px 14px;max-width:none;background:var(--teal-soft);border:1px solid #BFDAD4;border-radius:12px;font-size:.92rem;color:var(--ink)}
 .upc-from a{font-weight:600}
+
+/* ==========================================================
+   APP MODE (owner, 2026-12-03; CLAUDE.md rule 28, step 2 of the Android app)
+   How the site looks when it runs as an installed app on a phone, with no browser bar and no
+   footer. Everything here sits behind (display-mode: standalone) and (max-width:1023px), so an
+   ordinary web visitor, and the installed app on a desktop, see the site exactly as before.
+   The owner's choices: the footer is hidden in app mode; four tabs: Home, Notes, Quizzes, Dashboard.
+   Markup: .app-tabs in the shared header (_includes/base.njk, 404.html) and .app-legal in the drawer
+   footer. The tab you are on is marked by assets/nav.js.
+   ========================================================== */
+.app-tabs,.app-legal{display:none}
+
+@media (display-mode: standalone) and (max-width:1023px){
+  /* The footer is hidden here, so its legal links are in the drawer (.app-legal below). */
+  .site-footer{display:none}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+
+  /* Smaller header: the top bar and the account bar become one thin row (menu button, brand,
+     account), because there is no browser bar above and the page needs the room. It scrolls away
+     with the page, as it always did; the tab bar below is the part that stays. */
+  .site-header{
+    display:flex;align-items:center;gap:8px;padding:6px 10px;
+    background:rgba(250,245,233,.97);border-bottom:2px solid var(--teal);
+  }
+  .topbar{
+    position:static;flex:none;padding:0;gap:8px;background:none;border:0;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  /* The brand shrinks to the logo, so the account buttons and a signed-in name fit on a narrow
+     phone. The name stays in the page for screen readers (a link with no name would be a fault),
+     it is only taken out of sight. (On a phone the account bar's own brand is already hidden, above.) */
+  .topbar .brand{gap:0}
+  .topbar .brand img{width:36px;height:36px}
+  .topbar .brand .nm{
+    position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;
+    clip:rect(0 0 0 0);clip-path:inset(50%);
+  }
+  .homebar{
+    flex:1 1 auto;min-width:0;width:auto;margin:0;padding:0;
+    background:none;border:0;border-radius:0;box-shadow:none;
+  }
+
+  /* Bigger tap targets where they were tight (the account buttons were about 36px high). */
+  .homebar-login,.homebar-signup{display:inline-flex;align-items:center;min-height:40px;padding-top:0;padding-bottom:0}
+  .homebar-bell{width:40px;height:40px}
+  .homebar-user{min-height:40px}
+
+  /* The bottom tab bar. Above the page (z 130), under the menu drawer (200) and its dark
+     cover (150). env(safe-area-inset-bottom) keeps it clear of a phone's gesture bar. */
+  .app-tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    background:rgba(250,245,233,.98);border-top:2px solid var(--teal);
+    box-shadow:0 -6px 18px -8px rgba(22,48,74,.18);
+  }
+  .app-tabs a{
+    position:relative;flex:1 1 0;min-width:0;min-height:58px;padding:7px 2px 6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:.75rem;font-weight:600;line-height:1.1;color:var(--body);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .app-tabs svg{width:24px;height:24px;color:var(--body)}
+  .app-tabs a:active{background:var(--teal-soft)}
+  .app-tabs a[aria-current="page"]{color:var(--teal-dark)}
+  .app-tabs a[aria-current="page"] svg{color:var(--teal)}
+  .app-tabs a[aria-current="page"]::before{
+    content:"";position:absolute;top:-2px;left:24%;right:24%;height:3px;
+    border-radius:0 0 3px 3px;background:var(--teal);
+  }
+
+  /* No tab bar where it would be in the way: while a test is being taken (the student should not
+     leave it by accident, and the palette needs the room), on the login page (its Save / Skip bar
+     sits at the bottom), and while a text box has the keyboard open (a quiz's radio buttons do not count). */
+  body:has([data-cbt]) .app-tabs,
+  .login-page .app-tabs,
+  body:has(input:not([type="radio"]):not([type="checkbox"]):not([type="button"]):not([type="submit"]):not([type="range"]):focus,textarea:focus,select:focus) .app-tabs{display:none}
+  body:has([data-cbt]),.login-page{padding-bottom:0}
+
+  /* The footer's legal links, in the menu drawer instead. */
+  .navfoot .app-legal{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 10px}
+  .side-nav .app-legal a{
+    display:inline;width:auto;padding:8px 0;border-radius:0;background:none;box-shadow:none;
+    font-size:.84rem;font-weight:600;color:var(--teal-dark);transform:none;
+  }
+  .side-nav .app-legal a:hover{background:none;box-shadow:none;transform:none;text-decoration:underline}
+}
+/* A narrow phone: the account bar has less room, so a signed-in name is cut shorter. */
+@media (display-mode: standalone) and (max-width:400px){
+  .homebar-name{max-width:7ch}
+  .homebar-login,.homebar-signup{padding-left:12px;padding-right:12px}
+}
