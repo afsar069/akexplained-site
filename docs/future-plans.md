@@ -168,3 +168,19 @@ registry line plus a build (rules 18 and 23).
 1. **7.4 plan** and **7.1** can start at once: neither is blocked.
 2. **7.3** NET Paper II mock tests next: the pattern is proven, only the owner's numbers are needed.
 3. **7.2** and any Paper 1 mock test come last, because they wait for the Paper 1 taxonomy nodes.
+
+## 8. The Android app (owner, 2026-12-02: "Android app ki building start karo")
+Step 1, the installable app (PWA), is **done** on the branch `claude/pwa-android-step-1` and is not merged.
+Step 2 (app mode) and step 3 (the Play Store package) are **not started**.
+Everything about it — what was built, what was tested, how to turn the service worker off, and the open
+decisions — is in **`docs/android-app.md`**. CLAUDE.md rule 28 is the short version.
+
+Owed by the owner before step 2 and step 3 can move:
+1. App mode vs the footer. Rule 3 says the default footer belongs on every public page; a bottom tab bar in
+   app mode would normally replace it there. Ask, do not decide.
+2. Whether the All Access pass is sold **inside** the app at all. This is the biggest risk and nothing about
+   Google's payment rules has been read on Google's own pages yet (`support.google.com` and
+   `developer.chrome.com` are blocked by the environment's network policy). State no Google fee or rule as a
+   fact until it has been read (rules 2 and 14).
+3. Is there a Google Play developer account?
+4. A logo bigger than 120 x 120, whenever convenient — the app icons are stretched from it today.
