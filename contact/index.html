@@ -181,5 +181,39 @@
   </div>
 </footer>
 
+
+<!-- Reporting a review: the home page sends ?report=review&id=<review id> here.
+     We fill the message box so the reader only has to write the reason, and we
+     mark the subject so the email is easy to spot. No JavaScript = plain form. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('report') !== 'review') return;
+  var id = q.get('id') || '';
+  // Only a real review id (a uuid) is accepted; anything else is ignored.
+  if (!/^[0-9a-fA-F-]{36}$/.test(id)) id = '';
+
+  var form = document.querySelector('form[action*="web3forms"]');
+  if (!form) return;
+  var subject = form.querySelector('input[name="subject"]');
+  var box = form.querySelector('textarea[name="message"]');
+  if (subject) subject.value = 'Report a review on akexplained.com';
+
+  var note = document.createElement('p');
+  note.className = 'small';
+  note.style.cssText = 'border-left:3px solid var(--gold);padding:8px 12px;margin:0 0 14px;background:#fff';
+  note.textContent = 'You are reporting a student review. Please say below what is wrong with it. ' +
+                     'Every review is written by a logged-in student; one that breaks the site rules is removed.';
+  form.parentNode.insertBefore(note, form);
+
+  if (box) {
+    box.value = 'I want to report a student review on the home page.' +
+                (id ? '\n\nReview id: ' + id : '') +
+                '\n\nWhat is wrong with it: ';
+    try { box.focus({ preventScroll: true }); box.setSelectionRange(box.value.length, box.value.length); } catch (e) {}
+  }
+  note.scrollIntoView({ block: 'center' });
+}());
+</script>
 </body>
 </html>

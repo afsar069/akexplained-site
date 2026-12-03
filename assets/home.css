@@ -539,6 +539,8 @@
 .rvcard .face{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 10px rgba(22,48,74,.16);flex:none}
 .rvcard .who b{display:block;color:var(--ink);font-size:.92rem}
 .rvcard .who i{font-style:normal;font-size:.8rem;color:var(--teal)}
+.rvflag{margin-left:auto;align-self:center;flex:none;font-size:.72rem;line-height:1;color:var(--body);opacity:.7;text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:6px 10px}
+.rvflag:hover,.rvflag:focus{opacity:1;color:var(--teal);border-color:var(--teal)}
 .rvcard.placeholder{
   border-style:dashed;align-items:center;justify-content:center;text-align:center;
   min-height:184px;gap:13px;
