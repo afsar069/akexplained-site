@@ -11,3 +11,8 @@
 /sw.js
   Content-Type: text/javascript
   Cache-Control: no-cache
+
+# The Play Store app (owner, 2026-12-03): the Android link-check reads this file
+# as JSON, so it must arrive as application/json.
+/.well-known/assetlinks.json
+  Content-Type: application/json

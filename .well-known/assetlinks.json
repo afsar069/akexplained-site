@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.akexplained.app",
+      "sha256_cert_fingerprints": [
+        "A2:E7:5B:8F:F9:A1:FC:AA:81:78:8D:0A:9B:3F:73:FD:DC:CB:01:8C:05:BD:31:8A:54:23:BF:3B:4F:DB:10:9C",
+        "6A:3D:EE:BE:C4:D9:CE:FB:32:1B:4D:AA:DE:5F:C2:FC:8A:82:C2:CB:F7:43:96:64:E2:6B:2C:0B:3D:E7:89:2B"
+      ]
+    }
+  }
+]
