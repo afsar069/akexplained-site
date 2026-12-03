@@ -170,8 +170,10 @@ registry line plus a build (rules 18 and 23).
 3. **7.2** and any Paper 1 mock test come last, because they wait for the Paper 1 taxonomy nodes.
 
 ## 8. The Android app (owner, 2026-12-02: "Android app ki building start karo")
-Step 1, the installable app (PWA), is **done** on the branch `claude/pwa-android-step-1` and is not merged.
-Step 2 (app mode) and step 3 (the Play Store package) are **not started**.
+Step 1, the installable app (PWA), is **done, merged and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03).
+Step 2 (app mode) and step 3 (the Play Store package) are **not started, and are for a new session**
+(owner, 2026-12-03). The owner wants **both** the Chrome-installed app and a Play Store app; they are
+not alternatives, because the Play Store package shows the same site.
 Everything about it — what was built, what was tested, how to turn the service worker off, and the open
 decisions — is in **`docs/android-app.md`**. CLAUDE.md rule 28 is the short version.
 

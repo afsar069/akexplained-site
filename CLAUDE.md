@@ -1346,10 +1346,11 @@ offered, a good file's payload and wrapper, no tag / unreal tag / three options 
 
 ## 28. The installable app (PWA) — step 1 of the Android app (owner, 2026-12-02)
 The owner asked to start the Android app ("Android app ki building start karo"). **The website itself becomes the app; nothing is
-rewritten.** Three steps: (1) the installable app, **done**; (2) app mode (how it looks running as an app), **not started**;
+rewritten.** Three steps: (1) the installable app, **done and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03); (2) app mode (how it looks running as an app), **not started**;
 (3) the Android package for the Play Store, a Trusted Web Activity, **not started**. Flutter, React Native or Kotlin would mean writing
 the CBT engine, the dashboard, the pass gate and the admin tools a second time and keeping two copies correct for ever: not advised.
-**Full plan, what was tested and the open decisions: `docs/android-app.md`.** Read it before touching any of this.
+**Full plan, what was tested, the test recipe and the open decisions: `docs/android-app.md`.** Read it before touching any of this.
+**Steps 2 and 3 are for a new session** (owner, 2026-12-03: "isse aage jo android app banegi vo new sesion me banegi"); that file is written as the handover.
 - **The files**: `manifest.webmanifest` (name, icons, colours, start page, three shortcuts), `sw.js` (the service worker),
   `offline.html` (copied, not built, so it needs no stylesheet — like `404.html`), `assets/pwa.js` (switches the worker on),
   `assets/icon-192.png` / `icon-512.png` / `icon-maskable-512.png`, `tools/make-app-icons.py` (makes those three again),
