@@ -30,19 +30,25 @@ module.exports = function () {
      self-serve (rule 17), so the card goes live when the first test is open and never names a number
      that can change without a rebuild: free tests are counted from their files, the paid side is only
      named. Nothing is open yet -> the card stays "Coming soon" and links nowhere (no 404). */
-  const netMock = require("./netMockTests.js");
-  const netFree = netMock.freeTests.filter(function (t) { return t.live; });
-  const netPaidLive = netMock.paidTests.filter(function (t) { return t.live; }).length;
-  const netOpen = netFree.length + netPaidLive;
-  const netCounts = netFree.map(function (t) { return t.questionCount; })
-    .filter(function (v, i, a) { return a.indexOf(v) === i; });
-  const netMeta = netOpen
-    ? [
-        netFree.length ? netFree.length + " free test" + (netFree.length === 1 ? "" : "s") : "",
-        netCounts.length === 1 ? netCounts[0] + " questions each" : "",
-        netPaidLive ? (require("./paidLayer.js").live ? "more with the All Access pass" : "more with a free login") : ""
-      ].filter(Boolean).join(" \u00b7 ")
-    : null;
+  function netSeries(S) {
+    const free = S.freeTests.filter(function (t) { return t.live; });
+    const paidLive = S.paidTests.filter(function (t) { return t.live; }).length;
+    const counts = free.map(function (t) { return t.questionCount; })
+      .filter(function (v, i, a) { return a.indexOf(v) === i; });
+    const open = free.length + paidLive;
+    return {
+      open: open,
+      meta: open
+        ? [
+            free.length ? free.length + " free test" + (free.length === 1 ? "" : "s") : "",
+            counts.length === 1 ? counts[0] + " questions each" : "",
+            paidLive ? (require("./paidLayer.js").live ? "more with the All Access pass" : "more with a free login") : ""
+          ].filter(Boolean).join(" \u00b7 ")
+        : null,
+    };
+  }
+  const netMock = netSeries(require("./netMockTests.js"));
+  const netP1Mock = netSeries(require("./netPaper1MockTests.js"));
 
   const ap = require("./statePscMockTests.js");
   const apCounts = ap.tests.map(function (t) { return t.questionCount; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
@@ -71,12 +77,23 @@ module.exports = function () {
       slug: "net",
       title: "UGC NET English",
       icon: "book-open",
-      blurb: netOpen
+      blurb: netMock.open
         ? "Full-length UGC NET English Paper 2 mock tests, with a clock and a full review."
-        : "UGC-NET mock tests will be added here.",
-      meta: netMeta,
-      href: netOpen ? "/exams/net/mock-tests/" : null,
-      live: !!netOpen
+        : "UGC-NET English mock tests will be added here.",
+      meta: netMock.meta,
+      href: netMock.open ? "/exams/net/mock-tests/" : null,
+      live: !!netMock.open
+    },
+    {
+      slug: "net-paper-1",
+      title: "UGC NET Paper 1",
+      icon: "target",
+      blurb: netP1Mock.open
+        ? "Full-length UGC NET Paper 1 mock tests, the General Paper every subject takes."
+        : "UGC-NET Paper 1 mock tests will be added here.",
+      meta: netP1Mock.meta,
+      href: netP1Mock.open ? "/exams/net/paper-1-mock-tests/" : null,
+      live: !!netP1Mock.open
     },
     {
       slug: "tgt",

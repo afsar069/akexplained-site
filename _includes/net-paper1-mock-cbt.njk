@@ -1,0 +1,41 @@
+{% extends "mcq-page.njk" %}
+{# UGC NET Paper 1 (General Paper) mock test — CBT page (CLAUDE.md rule 3, rule 17 and rule 27).
+   `mock` aliases one slot of _data/netPaper1MockTests.js; test.njk and review.njk pre-build all 60 slots.
+   FREE slot with its public file (assets/questions/<setId>.json): open to everyone, indexable.
+   Every other slot: the questions are the Supabase row public.mcq_papers (level medium), read for a
+   logged-in student only (data-gated), and data-catalog-check opens the page only while the paper is
+   LIVE in the paper catalog — otherwise "This test is not open yet". A slot that is not open at build
+   is noindex, and every review page is noindex. #}
+{% set n = mock.number %}
+{% set openFree = mock.live and mock.access == "free" %}
+{% set base = "/exams/net/paper-1-mock-tests/" %}
+{% set pageTitle %}UGC NET Paper 1 Mock Test {{ n }}{% if examReview %} — Review your answers{% endif %} | AK Explained{% endset %}
+{% set pageDescription %}Take UGC NET Paper 1 Mock Test {{ n }}{% if mock.questionCount %} with {{ mock.questionCount }} questions{% endif %}, with a clock and a full answer review. {% if openFree %}Free, with no login required.{% elif paidLayer.live %}It needs the All Access pass.{% else %}Log in with a free account to take it.{% endif %}{% endset %}
+{% set canonical %}https://akexplained.com{{ mock.url }}{% if examReview %}review/{% endif %}{% endset %}
+{% if examReview or not mock.live %}{% set robots = "noindex,follow" %}{% endif %}
+{% set crumbs = [{t:'Home',h:'/'},{t:'Exams',h:'/exams/'},{t:'UGC-NET',h:'/exams/net/'},{t:'Paper 1 Mock Tests',h:base},{t:'Mock Test ' ~ n,h:mock.url}] %}
+{% set mainClass = "cbt" %}
+{% set bodyClass = "net-pyq-page" %}
+{% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% block main %}
+<section class="pagehead pagehead-practice">
+  <span class="mark" aria-hidden="true">{{ n }}</span>
+  <div class="wrap">
+    <p class="eyebrow" id="cbtEyebrow">Practice &middot; UGC NET Paper 1 &middot; Mock test</p>
+    <h1 id="cbtTitle">{% if examReview %}Review your answers{% else %}Mock Test {{ n }}{% endif %}</h1>
+    <p class="lede" id="cbtLede">{% if examReview %}Your answer, the right one, and the explanation for each question.{% elif openFree %}{{ mock.questionCount }} questions. Free for everyone, with no login required.{% else %}{% if mock.questionCount %}{{ mock.questionCount }} questions. {% endif %}{% if paidLayer.live %}This test needs the All Access pass.{% else %}Log in with a free account to take this test.{% endif %}{% endif %}</p>
+  </div>
+</section>
+<div class="cbt-printhead" aria-hidden="true">
+  <img src="/assets/logo.png" alt="" width="34" height="34">
+  <span><b>AK Explained</b> &middot; The Student's Library<br>akexplained.com</span>
+</div>
+<div class="wrap cbt-body" data-cbt data-exam-mock{% if examReview %} data-mode="review"{% endif %}
+     data-set="{{ mock.setId }}"{% if openFree %} data-src="/assets/questions/{{ mock.setId }}.json"{% else %} data-gated="{{ mock.setId }}" data-catalog-check="{{ mock.setId }}" data-levels="medium" data-default-level="medium"{% endif %}
+     data-exam-home="/exams/net/" data-exam-home-label="UGC-NET preparation"
+     data-exam-index-label="UGC NET Paper 1 mock tests"
+     data-back="{{ base }}{% if examReview %}test-{{ n }}/{% endif %}"
+     data-back-label="{% if examReview %}Mock Test {{ n }}{% else %}Paper 1 Mock Tests{% endif %}">
+  <noscript><div class="cbt-start"><h2>This page needs JavaScript</h2><p>Turn on JavaScript and reload to use the test and review screens.</p></div></noscript>
+</div>
+{% endblock %}

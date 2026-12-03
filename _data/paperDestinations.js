@@ -31,6 +31,7 @@ const pgtMockTests = require("./pgtMockTests");
 const statePscMockTests = require("./statePscMockTests");
 const pgtMcqSeries = require("./pgtMcqSeries");
 const netMockTests = require("./netMockTests");
+const netPaper1MockTests = require("./netPaper1MockTests");
 const pgtMcqDays = require("./pgtMcqDays");
 const pgtLoginNumbers = pgtMockTests.filter(function (t) { return t.access === "login"; }).map(function (t) { return t.number; });
 const pgtFreeNumbers = pgtMockTests.filter(function (t) { return t.access === "free"; }).map(function (t) { return t.number; });
@@ -254,6 +255,30 @@ const DESTINATIONS = [
     numberNote: "Mock Tests 1 to " + netMockTests.freeMax + " are the free tests. A paid test here must be number " +
       netMockTests.paidTests[0].number + " to " + netMockTests.paidTests[netMockTests.paidTests.length - 1].number + ".",
     hub: "exams/net/mock-tests/index.njk"
+  },
+  {
+    /* UGC NET Paper 1 mock tests (owner, 2026-12-03). The English series above, for the General Paper.
+       untagged: Paper 1 questions carry no topicId — the master taxonomy has no Paper 1 topics (rule 11),
+       and the database already allows this for every id that starts with ugc-net-paper-1-
+       (migration 20261203120000_net_paper_1_untagged.sql), so no new migration was needed. */
+    id: "net-paper1-mock",
+    label: "UGC NET Paper 1 \u2014 Mock Test",
+    examId: netPaper1MockTests.examId,
+    kind: netPaper1MockTests.kind,
+    prefix: netPaper1MockTests.prefix,
+    titleWord: "Mock Test",
+    needsAge: false,
+    untagged: true,
+    autoPage: true,
+    selfServe: true,
+    minNumber: netPaper1MockTests.paidTests[0].number,
+    maxNumber: netPaper1MockTests.paidTests[netPaper1MockTests.paidTests.length - 1].number,
+    pageBase: netPaper1MockTests.base,
+    pageRoute: "test-{n}/",
+    pageLevels: ["medium"],
+    numberNote: "Mock Tests 1 to " + netPaper1MockTests.freeMax + " are the free tests. A paid test here must be number " +
+      netPaper1MockTests.paidTests[0].number + " to " + netPaper1MockTests.paidTests[netPaper1MockTests.paidTests.length - 1].number + ".",
+    hub: "exams/net/paper-1-mock-tests/index.njk"
   },
   {
     id: "lit-mcq",
