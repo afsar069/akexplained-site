@@ -218,7 +218,7 @@ module.exports = function (eleventyConfig) {
     const add = [];
     if (!/rel=["']manifest["']/i.test(content)) add.push('<link rel="manifest" href="/manifest.webmanifest">');
     if (!/name=["']theme-color["']/i.test(content)) add.push('<meta name="theme-color" content="' + THEME_COLOR + '">');
-    if (!/rel=["']apple-touch-icon["']/i.test(content)) add.push('<link rel="apple-touch-icon" href="/assets/icon-192.png">');
+    if (!/rel=["']apple-touch-icon["']/i.test(content)) add.push('<link rel="apple-touch-icon" href="/assets/icon-192-v2.png">');
     let out = add.length ? content.replace("</head>", add.join("\n") + "\n</head>") : content;
     if (!out.includes("/assets/pwa.js") && out.includes("</body>")) {
       out = out.replace("</body>", '<script src="/assets/pwa.js" defer></script>\n</body>');
