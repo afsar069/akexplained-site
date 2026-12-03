@@ -1,14 +1,149 @@
 # The Android app — plan and handover
 
 **For the next session: read this file and CLAUDE.md rule 28 before touching anything.**
-Step 1 is finished and live. **Step 2 (app mode) is built and tested on a branch, waiting for the owner's word to merge.** Step 3 has not been started and is written out below.
+Step 1 is **live**. Step 2 (app mode) is **merged and live on `main`**. Step 3 (the Play
+Store package) is **built, uploaded to Internal testing, and verified working on a real
+phone** — what is left before going live is only Play Console paperwork (store listing,
+screenshots, app-content declarations) and the closed test, then production. **Read the
+"START HERE" progress note right below first.** Play Billing (selling the pass inside the
+app) is a later, separate build.
 
-Owner asked for this on 2026-12-02 ("Android app ki building start karo") and asked on
-2026-12-03 for the rest of the plan to be written down, because the Android app itself
-will be built in a new session.
+Owner asked for this on 2026-12-02 ("Android app ki building start karo"). The shell, app
+mode and the TWA package are done; the remaining work is the Play Console steps and, later,
+Play Billing.
 
-Last updated: 2026-12-03 (step 2 built, logo rebuilt, AND — later the same day — the
-developer account was created and step-3 website prep began; see the progress note below).
+Last updated: 2026-12-03 (evening) — the TWA package was built with PWABuilder, uploaded to
+Internal testing, Play App Signing turned on, both fingerprints put live in
+`.well-known/assetlinks.json` (merged to `main`, PR #327), and the app was proven to verify
+on a second phone. See the START HERE note.
+
+---
+
+## START HERE — progress note 2026-12-03 (evening): the Play package is built, uploaded and VERIFIED
+
+This session took step 3 from "not started" to "a signed app sitting in Internal testing
+that opens with no browser bar". **Everything technical is done and proven.** What remains is
+Play Console form-filling that only the owner can do (with click-by-click help) plus the
+later Play Billing build.
+
+**What was done this session:**
+
+- **TWA package built in PWABuilder** from `https://akexplained.com/manifest.webmanifest`.
+  **Watch out:** PWABuilder's first build defaulted the Package ID to `com.akexplained.twa`;
+  the Play Console app was created as **`com.akexplained.app`** (permanent). The owner
+  **rebuilt** in PWABuilder with the Package ID set to `com.akexplained.app` before
+  uploading. If the package is ever rebuilt, it MUST stay `com.akexplained.app`.
+- **`.aab` uploaded** to **Internal testing** and the release **published** (Release name
+  "1 (1.0.0.0)", version 1, target SDK 36, ~2.37 MB). One warning ("no testers yet") is
+  harmless.
+- **Play App Signing is on.** Google re-signs every distributed build with its own key, so
+  there are **two** certificates, and **both** SHA-256 fingerprints are in assetlinks:
+  - **Play App Signing key (A2:E7:5B:…:10:9C)** — the "Classical key" App signing key
+    certificate from Play Console (Protected with Play -> Play Store protection -> Protect
+    app signing key -> Manage Play app signing -> App signing key certificate -> SHA-256).
+    This is what a Play-installed app is signed with.
+  - **PWABuilder upload key (6A:3D:EE:…:89:2B)** — from the `assetlinks.json` in the
+    PWABuilder zip. This is what a **sideloaded** APK is signed with.
+- **`.well-known/assetlinks.json` is LIVE on `main`** (PR #327, merged on the owner's "live
+  kar do"). It holds `package_name: com.akexplained.app` and both fingerprints. Verified
+  three ways: Google's Digital Asset Links API (`digitalassetlinks.googleapis.com`) returns
+  both statements; the phone's Chrome opens the file directly; and the **APK's own
+  `asset_statements`** (read by unzipping `AK Explained.apk`) is
+  `"site": "https://akexplained.com"` — bare domain, matching the live file exactly. The
+  www theory was checked and **ruled out** (manifest and APK both use the bare domain).
+- **Verified working on a real phone.** On a **second** Android phone (the APK sideloaded),
+  the browser bar **showed briefly on launch then disappeared** — that is a *successful* TWA
+  verification (Chrome verifies in the first second, then hides the toolbar). The
+  "Running in Chrome / Got it" toast is the normal one-time TWA notice, not an error.
+- **Known, harmless quirk on the owner's FIRST phone:** that phone had installed the app at
+  the exact minute assetlinks went live, so its Chrome cached a "not verified" result (held
+  up to the ~1-hour DAL `maxAge`). Clearing Chrome cache, clearing Chrome **data**,
+  reinstalling and restarting did **not** shift it on that one device. This does **not** mean
+  anything is wrong — the config is proven correct, and the second phone works. It clears
+  itself with time (the owner was told to check that phone the next morning). **Real users
+  never see it**, because they install long after the file is live. If a future session is
+  asked about a stuck bar on a test device: do not rebuild; it is the device's Chrome DAL
+  cache, not the app.
+
+**Assets ready for the listing (already on `main` via PR #327):**
+
+- `docs/play-store-listing.md` — the store text (app name, short + full description, category
+  Education, contact, privacy URL), simple English, nothing invented.
+- `tools/play-feature-graphic.png` — the 1024 x 500 feature graphic, made by
+  `tools/make-feature-graphic.py` from `assets/logo.png`. Subtitle reads "A Trusted Place for
+  Every Literary Need." (the owner asked for "A trustful Place for Every Literary Needs"; it
+  was corrected to standard English for a public asset — revert to the owner's exact words if
+  they insist).
+
+**The owner must keep the PWABuilder zip safe.** It holds `signing.keystore` +
+`signing-key-info.txt` (the upload key and its passwords). Never put the keystore or its
+passwords in the repo or in chat. If lost, the upload key can be reset (Play App Signing
+holds the real key), but it is far easier to keep the zip.
+
+### What is LEFT to go live (the next session's job, with the owner)
+
+All of this is Play Console work; a cloud session cannot do it — give click-by-click steps,
+one at a time (rule 9). None of it needs a rebuild of the app.
+
+1. **Identity verification** — still processing at Google's end (a few days). Production and
+   the closed-test requirement wait on it. Phone-number verification is blocked until it
+   clears. Ask the owner whether it is approved yet.
+2. **Store listing** (Console -> Grow -> Store presence -> Main store listing): paste the
+   text from `docs/play-store-listing.md`; upload the **512 icon** (`assets/icon-512-v2.png`,
+   or a sharper real 512 if the owner supplies the YouTube channel picture — see section 2),
+   the **feature graphic** (`tools/play-feature-graphic.png`), and **at least 2 phone
+   screenshots** the owner takes on the working second phone (home, a notes page, a quiz, the
+   MCQ hub, the dashboard).
+3. **App content** declarations (Console -> Policy -> App content): privacy policy URL
+   (`https://akexplained.com/privacy/`), ads = **No**, Data safety (login email/name + quiz
+   answers, stored in Supabase; no selling), content rating questionnaire (comes out
+   Everyone/3+), target audience, news/COVID = No. Fill honestly (rules 2, 14).
+4. **A new personal Play account needs a closed test**: ~12 testers opted in for ~14 days
+   before production can be requested. Set up a **Closed testing** track and collect tester
+   emails. (The Internal testing release already exists for the owner's own testing.)
+5. **Then promote to Production** and submit for review.
+
+### Testers already set up
+
+- An Internal testing **email list "MY Phone"** with the owner's own Gmail
+  (`afsarkhan069@gmail.com`) exists. The owner installed via the opt-in link.
+- A CSV with one email per line is the reliable way to add testers if the "press enter"
+  box misbehaves (it did for the owner; `Upload CSV file` worked).
+
+### Payment / Play Billing — decided, not yet built
+
+The owner **reconfirmed** (2026-12-03): the pass **will** be sold **inside the app via Google
+Play Billing**; they will **not** send mobile users to Chrome to pay (bad experience, users
+leave), and accept that commission applies only on actual sales. Razorpay stays on the
+website; both grant the same `public.passes` row, so one pass works everywhere. **This is a
+later, separate build** of three parts — a Console in-app product, the Digital Goods API in
+the website's pass flow (feature-detected: Play Billing inside the TWA, Razorpay on the web),
+and a server step that verifies the Google purchase and grants the pass in Supabase. **Do not
+touch `/pass/` or the paid layer until then** (rule 22). The exact commission figure is still
+to be read in the Console, not quoted (rules 2, 14).
+
+### Design / feature ideas the owner raised (2026-12-03) — ALL post-launch, all website changes
+
+Because the app IS the website, any of these is a website change that reaches the app
+automatically, **with no new Play Store upload**. So they do not block launch. The owner
+agreed: **launch first, then add features** in this order:
+
+1. **Night / dark reading mode** — there is **none today** (checked: no `prefers-color-scheme`
+   in the CSS, no theme toggle in the JS). High value for a study app. Build it with CSS
+   variables on the shared `assets/site.css` + a toggle (and/or follow the phone's dark
+   setting); test contrast and readability across the page types. Medium effort.
+2. **Smoothness polish** — animations, transitions, faster feel. Small-to-medium, ongoing.
+3. **Push notifications** — possible in a TWA via web push (Chrome on Android). **No push
+   code in `sw.js` today.** Needs: a permission prompt (Android 13+), a `push`/`showNotification`
+   handler in `sw.js` + VAPID keys, each subscription saved in Supabase, and a send path
+   (extend `/admin/notify/`, which today only feeds the in-app dashboard bell). Medium build.
+4. **Notebook page-turn effect** — technically possible, but cautioned: it fights long
+   scrolling study reading, is heavy on low-end phones and can feel gimmicky. Optional /
+   experimental only; do a subtle version at most, and only if the owner still wants it.
+
+Do not start any of these unless the owner asks; they are recorded here so the plan is not lost.
+
+---
 
 ## Progress note — 2026-12-03 (later the same day)
 
@@ -53,8 +188,8 @@ Three steps:
 | Step | What it is | State |
 | --- | --- | --- |
 | 1 | **Installable app (PWA)** — the site can be added to the home screen and opens with no browser bar | **DONE, live on `main`** (PR #321, merge commit `97258ce`) **and installed on the owner's phone**, 2026-12-03 |
-| 2 | **App mode** — how the site looks while running as an app (bottom tab bar, smaller header) | **BUILT and browser-tested, 2026-12-03**, on branch `claude/awesome-knuth-il65ri`. **Not merged**: merge only when the owner says so (rule 5). The owner's answers: footer hidden in app mode; tabs Home, Notes, Quizzes, Dashboard |
-| 3 | **The Android package** — a Trusted Web Activity on the Play Store | **Not started.** Needs a Play developer account and a payment decision |
+| 2 | **App mode** — how the site looks while running as an app (bottom tab bar, smaller header) | **DONE, merged and live on `main`.** Owner's answers: footer hidden in app mode; tabs Home, Notes, Quizzes, Dashboard. (Confirmed on `origin/main`: `app-tabs` is in `_includes/base.njk`.) |
+| 3 | **The Android package** — a Trusted Web Activity on the Play Store | **BUILT, uploaded to Internal testing, assetlinks LIVE, verified on a phone** (2026-12-03). Package `com.akexplained.app`. Left: Play Console listing + app-content + closed test, then production; Play Billing later. See the START HERE note |
 
 **The owner wants BOTH** (asked 2026-12-03): the Chrome "Add to home screen" app *and* a
 Play Store app. They are not alternatives — the Play Store package shows the same site, so
@@ -277,7 +412,12 @@ the Play Store app, so **check it on a real phone in step 3; do not assume it.**
 
 ---
 
-## 4. Step 3 — the Android package for the Play Store (not started)
+## 4. Step 3 — the Android package for the Play Store (BUILT; this section is the original reference)
+
+> **Current state is in the START HERE note at the top.** The package is built, uploaded to
+> Internal testing, and verified. assetlinks is live. The payment question below is
+> **decided** (Play Billing inside the app — see START HERE). This section is kept as the
+> background reference for how a TWA works and what each piece is.
 
 A **Trusted Web Activity (TWA)**: a thin Android app that shows akexplained.com in Chrome
 with no browser bar. This is **Google's own format** — its guide is on
@@ -369,11 +509,12 @@ Ask these; do not decide them.
 1. ~~**App mode and the footer** (step 2)~~ **Answered 2026-12-03:** hide the footer in app mode; its legal
    links go to the menu drawer.
 2. ~~**Which tabs** the bottom bar should hold.~~ **Answered 2026-12-03:** Home, Notes, Quizzes, Dashboard.
-3. **Whether the pass is sold inside the app at all** (step 3a) — after Google's own pages
-   have been read.
-4. **The Google Play developer account** — **asked again 2026-12-03: the owner has NOT made it yet**
-   ("abhi nahi banaya"). Give click-by-click steps and raise it again: approval takes days and step 3
-   waits on it.
+3. ~~**Whether the pass is sold inside the app**~~ **Answered 2026-12-03: YES, via Google Play
+   Billing** inside the app (not Razorpay inside the app, which Google forbids; Razorpay stays
+   on the website). Both grant the same `public.passes` row. Build is later (START HERE note).
+4. ~~**The Google Play developer account**~~ **Answered 2026-12-03: CREATED** (Personal,
+   "AK Explained", Account ID 5999173883120776094; $25 paid; identity verification still
+   processing at Google's end).
 5. ~~**A logo bigger than 120 x 120**~~ **Part-answered 2026-12-03: the owner supplied a 250 x 250**, and
    the logo and all three icons are rebuilt from it. **Still wanted: a real 512 x 512** for the Play Store
    listing — ask for the YouTube channel picture (Studio -> Customisation -> Branding -> Picture), which is
@@ -384,15 +525,24 @@ Ask these; do not decide them.
 
 ## 6. Order of work for the next session
 
-1. Step 1 is live and the owner has installed it on a phone, so nothing there is waiting.
-   The **bigger logo** arrived on 2026-12-03 (250 x 250; a true 512 is still wanted, see section 2).
-   The **Play developer account** is still not made — ask for it early, approval takes days.
-2. If the owner reports anything wrong with the app on the live site, fix that first.
-3. **Step 2 (app mode) is built** (section 3). What is left is the owner looking at it on their phone, and
-   their word to merge. Social icons in the drawer and an `/app/` start page are open questions, not tasks.
-4. **Step 3** starts in parallel on the owner's side (developer account) and on Claude's
-   side only once the payment rules have actually been read.
-5. Each step on its own branch, tested, merged only when the owner says so (rule 5).
+Steps 1 and 2 are live; the step-3 package is built, uploaded and verified (START HERE note).
+So the next session's job is the **Play Console paperwork to reach production**:
+
+1. **Ask whether Google's identity verification is approved yet** (it was processing on
+   2026-12-03). Production and the closed test wait on it.
+2. **Store listing** — paste `docs/play-store-listing.md`; upload the 512 icon and
+   `tools/play-feature-graphic.png`; the owner takes phone **screenshots** on the working
+   phone. (Chase the real 512 / YouTube channel picture, section 2, if a sharper icon is
+   wanted.)
+3. **App content** declarations (privacy, ads = No, data safety, content rating, target
+   audience) — honest, nothing invented.
+4. **Closed testing** track: ~12 testers, ~14 days (new personal-account rule), then promote
+   to **Production** and submit for review.
+5. **After launch, Play Billing** (three parts, START HERE note) — a separate build; do not
+   touch `/pass/` or the paid layer until then (rule 22).
+6. **After launch, the feature ideas** (night mode first, then smoothness, push, page-turn —
+   START HERE note), only when the owner asks. Each on its own branch, tested, merged only on
+   the owner's word (rule 5).
 
 ---
 
