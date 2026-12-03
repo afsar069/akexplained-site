@@ -34,6 +34,9 @@ steps, one at a time. Chat may be in Hinglish. **Everything a visitor reads on t
    Supabase, not in this repo — can never be saved on a phone. Never add another origin to that file, and never let it save
    `/admin/`. Pages and question files must stay `cache: 'no-cache'`: a stale page after a self-serve publish, or a stale answer
    after a correction, is worse than having no service worker at all. To switch it off, use the three lines in its own comment.
+11. **The footer is hidden in exactly one place: the installed app on a phone** (`display-mode: standalone`, up to 1023px, "APP MODE" in
+   `assets/site.css`, rule 28). A web visitor always has it. If you touch the footer's legal links, keep the copy in the menu drawer
+   (`.app-legal` in `_includes/base.njk` and `404.html`) in step, because in the app they live only there.
 
 ## The jobs you will meet most
 - **Publish an MCQ set**: free = `CLAUDE.md` rule 7 (files in `assets/questions/`, registry row in

@@ -141,7 +141,7 @@ Names and years come from the Daily page. Invent none of them. The landing page 
 The menu lives in three places and must stay in step: `_includes/base.njk` and the
 sidebar markup copied into `index.html` and `404.html` (every other page gets it from base.njk at build).
 
-**The default footer belongs on every public page**, including custom exam hubs and their related pages (owner, 2026-11-07). Keep the shared footer from `_includes/base.njk`; custom layouts use `<footer class="site-footer"></footer>` so `syncChrome` supplies it automatically. A new page design must not replace it with a page-specific footer.
+**The default footer belongs on every public page**, including custom exam hubs and their related pages (owner, 2026-11-07). Keep the shared footer from `_includes/base.njk`; custom layouts use `<footer class="site-footer"></footer>` so `syncChrome` supplies it automatically. A new page design must not replace it with a page-specific footer. **The one exception (owner, 2026-12-03): in the installed app on a phone (`display-mode: standalone`, up to 1023px wide) the footer is hidden and a bottom tab bar takes its place; its Privacy, Terms and Refund links move into the menu drawer (rule 28, "App mode"). A web visitor always has the footer.**
 
 **Literary-age article headers (owner, 2026-11-19):** every age article and its query-specific period view uses its own continuous, full-width painting with `hero-article-full`, the fade approved on Old English. Keep period-specific `hero_variants` working. New artwork is WebP under about 200 KB; preserve original dimensions and keep old artwork available. This treatment does not apply to the dashboard, landing page or non-article headers.
 
@@ -1346,7 +1346,7 @@ offered, a good file's payload and wrapper, no tag / unreal tag / three options 
 
 ## 28. The installable app (PWA) — step 1 of the Android app (owner, 2026-12-02)
 The owner asked to start the Android app ("Android app ki building start karo"). **The website itself becomes the app; nothing is
-rewritten.** Three steps: (1) the installable app, **done and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03); (2) app mode (how it looks running as an app), **not started**;
+rewritten.** Three steps: (1) the installable app, **done and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03); (2) app mode (how it looks running as an app), **built and browser-tested on branch `claude/awesome-knuth-il65ri`, NOT yet merged to `main`** (2026-12-03);
 (3) the Android package for the Play Store, a Trusted Web Activity, **not started**. Flutter, React Native or Kotlin would mean writing
 the CBT engine, the dashboard, the pass gate and the admin tools a second time and keeping two copies correct for ever: not advised.
 **Full plan, what was tested, the test recipe and the open decisions: `docs/android-app.md`.** Read it before touching any of this.
@@ -1386,8 +1386,31 @@ the CBT engine, the dashboard, the pass gate and the admin tools a second time a
   published page shows at once**; **a corrected question file is never answered from the saved copy**; offline the last saved questions
   still open the quiz; header, footer and the MCQ hub unchanged; no sideways scroll at 375px; no new console errors. A cloud session
   cannot open akexplained.com (rule 14), so the live site and a real phone are still the owner's check.
-- **Not built, do not tell the owner otherwise**: app mode (a bottom tab bar needs the owner's word, because rule 3 says the default
-  footer belongs on every public page), `/.well-known/assetlinks.json` (and Eleventy does **not** copy that dot-folder today), the Play
+- **App mode — step 2 (owner, 2026-12-03).** The owner's answers: **hide the footer in app mode**; **four tabs: Home, Notes, Quizzes,
+  Dashboard** (no Account tab: log in and the account menu stay in the top bar). Everything is behind
+  `@media (display-mode: standalone) and (max-width:1023px)` at the end of `assets/site.css` ("APP MODE"), so an ordinary web visit, and the
+  installed app on a desktop, are exactly as before (checked: the built HTML of 1349 pages differs from `main` only by the two new blocks and
+  the `?v=` stamps). **Markup** is in `_includes/base.njk` (so `syncChrome` puts it on every page) and, by hand, in `404.html`: a `<nav
+  class="app-tabs">` at the end of the header, and a `<p class="app-legal">` in the drawer footer. `assets/nav.js` marks the current tab
+  (`aria-current`): Home only for `/`, the others for everything under `/notes/`, `/quizzes/`, `/dashboard/`.
+  What it does on a phone in the app: hides `.site-footer`; the tab bar is fixed to the bottom (z-index 130: under the drawer 200 and its cover
+  150; `env(safe-area-inset-bottom)` for the gesture bar); the top bar and account bar become **one thin row** (menu button, logo, account
+  buttons) — the brand shrinks to the **logo only** (its name stays in the page for screen readers), because a signed-in name will not fit
+  beside the full name at 320–375px; tap targets for the account buttons are 40px; the drawer footer shows **Privacy Policy, Terms and Refund
+  Policy**, because the footer was their only home. **The tab bar is hidden** on a test page (`[data-cbt]`, review pages too), on the login
+  page (its Save / Skip bar sits at the bottom) and while a **text** box has focus (a radio or checkbox does not count). **Not carried into the
+  drawer: the footer's four social icons** (YouTube, Telegram, WhatsApp, Instagram); the drawer still has Video Lessons and Contact Us. Ask
+  the owner before adding them.
+  **Tested 2026-12-03 (Playwright, 186 checks, all passed):** ordinary browser at 375 and 1280px unchanged (tab bar and legal links hidden,
+  footer shown, header a plain block); app mode at 375, 360, 320 and 412px (four labels and links, bar on the bottom edge, 58–64px high,
+  one header row, no overlap, no sideways scroll, page end clears the bar); the current tab on ten addresses; the bar hidden on a test, its
+  review and the login page, and while typing; the drawer covers the bar, a tap on the dark cover only closes the menu, the three legal links
+  are tappable; signed-in layout at 375 and 320; the dashboard. **How to test it again: headless Chromium in this environment CANNOT be put in
+  standalone mode** (CDP media emulation and `--app` both leave `display-mode: browser`), so the test serves the real `_site/assets/site.css`
+  with only the text `(display-mode: standalone)` replaced by `all` (every other rule, including `max-width` and `:has()`, is the shipped
+  one), next to a control run on the unchanged file. **Not proven:** that the installed app on the owner's phone shows it (the owner's check),
+  and whether a Trusted Web Activity (step 3) reports `display-mode: standalone` — check that on a real phone in step 3, do not assume it.
+- **Not built, do not tell the owner otherwise**: `/.well-known/assetlinks.json` (and Eleventy does **not** copy that dot-folder today), the Play
   Store package and listing, and anything about payment. **Payment is the open risk**: Google generally wants digital goods sold inside a
   Play app to go through Play Billing and India has an alternative-billing programme, but **none of that has been read on Google's own
   pages** — `support.google.com` and `developer.chrome.com` are blocked by this environment's network policy — so **state no Google fee

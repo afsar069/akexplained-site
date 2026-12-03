@@ -1,13 +1,13 @@
 # The Android app — plan and handover
 
 **For the next session: read this file and CLAUDE.md rule 28 before touching anything.**
-Step 1 is finished and live. Steps 2 and 3 have not been started and are written out below.
+Step 1 is finished and live. **Step 2 (app mode) is built and tested on a branch, waiting for the owner's word to merge.** Step 3 has not been started and is written out below.
 
 Owner asked for this on 2026-12-02 ("Android app ki building start karo") and asked on
 2026-12-03 for the rest of the plan to be written down, because the Android app itself
 will be built in a new session.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-03 (step 2 built the same day).
 
 ---
 
@@ -20,7 +20,7 @@ Three steps:
 | Step | What it is | State |
 | --- | --- | --- |
 | 1 | **Installable app (PWA)** — the site can be added to the home screen and opens with no browser bar | **DONE, live on `main`** (PR #321, merge commit `97258ce`) **and installed on the owner's phone**, 2026-12-03 |
-| 2 | **App mode** — how the site looks while running as an app (bottom tab bar, smaller header) | **Not started.** Needs the owner's answer on the footer |
+| 2 | **App mode** — how the site looks while running as an app (bottom tab bar, smaller header) | **BUILT and browser-tested, 2026-12-03**, on branch `claude/awesome-knuth-il65ri`. **Not merged**: merge only when the owner says so (rule 5). The owner's answers: footer hidden in app mode; tabs Home, Notes, Quizzes, Dashboard |
 | 3 | **The Android package** — a Trusted Web Activity on the Play Store | **Not started.** Needs a Play developer account and a payment decision |
 
 **The owner wants BOTH** (asked 2026-12-03): the Chrome "Add to home screen" app *and* a
@@ -145,42 +145,80 @@ in the test browser. It is worth one question, not a blocker.
 
 ---
 
-## 3. Step 2 — app mode (not started)
+## 3. Step 2 — app mode (built 2026-12-03, not merged)
 
-The site already works on a phone. App mode is about how it feels once it is running
-**without a browser bar**, where there is no back button and no address bar.
+The site already worked on a phone. App mode is about how it feels once it runs **without a browser
+bar**, where there is no back button and no address bar. **The owner's answers (2026-12-03):** hide the
+footer in app mode; four tabs, **Home, Notes, Quizzes, Dashboard**.
 
-### What to build
+### What was built
 
-CSS under `@media (display-mode: standalone)` so **nothing changes for ordinary web
-visitors**:
+All of it is CSS behind `@media (display-mode: standalone) and (max-width:1023px)` ("APP MODE", the end of
+`assets/site.css`), so **nothing changes for an ordinary web visitor, nor for the installed app on a
+desktop**. Proof: the built HTML of 1349 pages differs from `main` only by the two new blocks below and
+the `?v=` cache stamps; `offline.html` is untouched.
 
-- A **bottom tab bar** — the usual four or five: Home, Notes, Quizzes, Dashboard, Account.
-  (The owner has not chosen these; ask.)
-- A **smaller header**, since there is no browser bar above it.
-- **Bigger tap targets** where they are tight.
-- Possibly an **app home route** (`/app/`) as `start_url`, if the landing page turns out to
-  be the wrong first screen in an app. Decide after seeing it on a phone, not before.
+| Where | What |
+| --- | --- |
+| `_includes/base.njk` | `<nav class="app-tabs">` at the end of the header (4 links) and `<p class="app-legal">` in the drawer footer. `syncChrome` copies the header to every page |
+| `404.html` | The same two blocks, **by hand** (the page is copied, not built) |
+| `assets/nav.js` | Marks the current tab with `aria-current`. Home only for `/`; the others for everything under `/notes/`, `/quizzes/`, `/dashboard/` |
+| `assets/site.css` | The "APP MODE" block |
 
-### The decision only the owner can make
+On a phone in the app:
 
-**CLAUDE.md rule 3 says the default footer belongs on every public page** (owner,
-2026-11-07). A bottom tab bar in app mode would normally replace the footer there. **Ask
-before hiding the footer in app mode.** Do not decide this.
+- **The footer is hidden**, and its **Privacy Policy, Terms and Refund Policy** links move into the menu
+  drawer's footer (they had no other home, and a policy page must stay reachable).
+- **Bottom tab bar**, fixed, 58–64px high, with `env(safe-area-inset-bottom)` for the gesture bar. It sits
+  **under the drawer and its dark cover** (z-index 130 against 200 and 150), so opening the menu covers it.
+  Labels are plain English (rule 1).
+- **A smaller header:** the top bar and the account bar become **one thin row**: menu button, logo,
+  account buttons. The brand is **the logo only**, because a signed-in name does not fit beside the full
+  name at 320–375px. The name is still in the page (taken out of sight, not removed) so a screen reader
+  still hears it. On a phone the account bar's own brand was already hidden by an older rule.
+- **Tap targets:** the account buttons went from about 36px to 40px high; the menu button was already 44px.
+- **The tab bar hides itself** on a test page (`[data-cbt]`, so a review too: the student should not leave a
+  test by accident and the palette needs the room), on the login page (its Save / Skip bar sits at the
+  bottom), and while a **text** box has focus (a radio button or checkbox does not count, so a quiz's
+  options never hide it).
+- There is **no "Account" tab**: log in, the bell and the account menu stay in the top bar.
+
+### Not done, on purpose
+
+- **The footer's four social icons** (YouTube, Telegram, WhatsApp, Instagram) are not in the drawer. It has
+  Video Lessons and Contact Us. Ask the owner before adding them.
+- **An app home route** (`/app/` as `start_url`). Decide after the owner has seen the landing page as an
+  app on a phone, not before.
+- **A sticky top bar.** The header scrolls away with the page, as it always did on a phone; only the tab
+  bar stays. A persistent top bar plus the tab bar would take about 120px of a small screen.
+
+### Tested (2026-12-03, Playwright, 186 checks, all passed)
+
+Ordinary browser at 375 and 1280px unchanged (tab bar and legal links hidden, footer shown, header a plain
+block); app mode at 375, 360, 320 and 412px (labels and links, bar on the bottom edge, one header row, no
+overlap, no sideways scroll, the end of the page clears the bar); the current tab on ten addresses; the bar
+hidden on a test, its review, the login page and while typing, and kept while a radio button or checkbox has
+focus; the drawer covers the bar, a tap on its dark cover only closes the menu, the three legal links are
+tappable; signed-in layout at 375 and 320; the dashboard.
+
+**How to test it again — read this first.** Headless Chromium here **cannot** be put in standalone mode:
+CDP media emulation and `--app` both leave `display-mode: browser`. So serve `_site` and, in Playwright,
+`route` `**/assets/site.css*` and return the real file with only the text `(display-mode: standalone)`
+replaced by `all`. Every other rule (`max-width`, `:has()`) is the shipped one. Run the same pages beside it
+on the unchanged file as the control. The script was in the session's scratchpad and is gone.
+
+**Not proven:** that the owner's installed app shows it (their phone), and whether a **Trusted Web
+Activity** (step 3) reports `display-mode: standalone`. That second one decides whether app mode shows in
+the Play Store app, so **check it on a real phone in step 3; do not assume it.**
 
 ### Rules that still apply
 
 - Every word a visitor reads is **simple English** (rule 1), the tab labels included.
-- The default footer rule above.
-- `npx @11ty/eleventy` clean, no internal link 404s (rule 4).
-- Browser-test at 375 px and on a desktop, and test **both** display modes: Playwright can
-  emulate standalone with `--app`-style testing, or simply test the CSS by forcing the media
-  feature. Prove an ordinary browser visit is unchanged.
-
-### Risk
-
-Low. It is CSS plus a small amount of markup, behind a media query, and it can be reverted
-on its own branch. It does not touch the quiz engines, the pass gate or the admin area.
+- The default footer rule (rule 3) now has this one exception, written into rule 3 itself.
+- `npx @11ty/eleventy` clean, no internal link 404s (rule 4). All seven new links
+  (`/`, `/notes/`, `/quizzes/`, `/dashboard/`, `/privacy/`, `/terms/`, `/refund-policy/`) answer 200.
+- Risk: low. It is CSS and a little markup behind a media query; it does not touch the quiz engines, the
+  pass gate or the admin area, and it can be reverted on its own.
 
 ---
 
@@ -202,7 +240,7 @@ in India with conditions attached.
 
 **None of that has been read on Google's own pages.** `support.google.com` and
 `developer.chrome.com` were **blocked by this environment's network policy** on 2026-12-02;
-`developer.android.com` was reachable but did not carry the payment rules.
+`developer.android.com` was reachable but did not carry the payment rules. **Checked again 2026-12-03: `support.google.com` and `developer.chrome.com` are still blocked** (no connection), `developer.android.com` answers.
 **So state no Google fee, percentage or rule as a fact** (rules 2 and 14).
 
 To read them, the owner allows those two hosts: in the session's title bar open the cloud
@@ -273,13 +311,14 @@ progress and dashboard into the app.
 
 Ask these; do not decide them.
 
-1. **App mode and the footer** (step 2). Rule 3 says the default footer belongs on every
-   public page; a bottom tab bar would normally replace it in app mode.
-2. **Which tabs** the bottom bar should hold.
+1. ~~**App mode and the footer** (step 2)~~ **Answered 2026-12-03:** hide the footer in app mode; its legal
+   links go to the menu drawer.
+2. ~~**Which tabs** the bottom bar should hold.~~ **Answered 2026-12-03:** Home, Notes, Quizzes, Dashboard.
 3. **Whether the pass is sold inside the app at all** (step 3a) — after Google's own pages
    have been read.
-4. **The Google Play developer account** — the owner said on 2026-12-03 they will deal with
-   it **in the next session**. Raise it early there: approval takes days and step 3 waits on it.
+4. **The Google Play developer account** — **asked again 2026-12-03: the owner has NOT made it yet**
+   ("abhi nahi banaya"). Give click-by-click steps and raise it again: approval takes days and step 3
+   waits on it.
 5. **A logo bigger than 120 x 120** — likewise, the owner said **next session**. Needed for
    the Play Store listing, so chase it before step 3's listing work.
 6. ~~How did the install test go?~~ **Answered 2026-12-03: it worked.** (See section 2.)
@@ -292,8 +331,8 @@ Ask these; do not decide them.
    Two things the owner carried over to this session on purpose: the **Play developer
    account** and a **bigger logo**. Ask for both early — each takes time outside the session.
 2. If the owner reports anything wrong with the app on the live site, fix that first.
-3. **Step 2 (app mode)** can start as soon as the footer and tabs are answered. It is
-   self-contained and does not wait on Google.
+3. **Step 2 (app mode) is built** (section 3). What is left is the owner looking at it on their phone, and
+   their word to merge. Social icons in the drawer and an `/app/` start page are open questions, not tasks.
 4. **Step 3** starts in parallel on the owner's side (developer account) and on Claude's
    side only once the payment rules have actually been read.
 5. Each step on its own branch, tested, merged only when the owner says so (rule 5).
