@@ -57,10 +57,11 @@ net_hub: true
     </div>
   </section>
 
+  {#- The band reads the "mock" resource in _data/netResources.json, so the day its page opens the words follow by themselves. -#}
   <section class="net-mock" aria-labelledby="net-mock-title">
     <img class="net-mock-icon" src="/assets/icons/tabler/target-arrow.svg" alt="" width="64" height="64">
-    <div class="net-mock-copy"><h2 id="net-mock-title">Mock Tests</h2><p>Put your preparation into practice.</p></div>
-    <a href="/exams/net/mock-tests/" class="net-mock-link" aria-label="Mock Tests — Coming soon">Coming soon<img src="/assets/icons/feather/arrow-right.svg" alt="" width="24" height="24"></a>
+    <div class="net-mock-copy"><h2 id="net-mock-title">{{ netMockResource.title }}</h2><p>{% if netMockResource.available %}{{ netMockResource.description }}{% else %}Put your preparation into practice.{% endif %}</p></div>
+    <a href="/exams/net/{{ netMockResource.slug }}/" class="net-mock-link" aria-label="{{ netMockResource.title }} &mdash; {% if netMockResource.available %}open the tests{% else %}Coming soon{% endif %}">{% if netMockResource.available %}Open{% else %}Coming soon{% endif %}<img src="/assets/icons/feather/arrow-right.svg" alt="" width="24" height="24"></a>
   </section>
 
   <section class="net-overview" aria-labelledby="net-overview-title">

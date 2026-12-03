@@ -6,6 +6,22 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
+    /* App tab bar (installed app only, see "APP MODE" in site.css): mark the tab you are on.
+       Done first, so it works even on a page with no sidebar. Home is only the home page
+       itself; the other tabs cover everything under their folder. */
+    (function () {
+      const tabs = document.querySelectorAll('.app-tabs a[data-tab]');
+      if (!tabs.length) return;
+      const p = location.pathname.replace(/\/+$/, '/') || '/';
+      const on = p === '/' ? 'home'
+        : p.indexOf('/notes/') === 0 ? 'notes'
+        : p.indexOf('/quizzes/') === 0 ? 'quizzes'
+        : p.indexOf('/dashboard/') === 0 ? 'dashboard' : '';
+      tabs.forEach(function (a) {
+        if (a.getAttribute('data-tab') === on) a.setAttribute('aria-current', 'page');
+      });
+    })();
+
     const body = document.body;
     const btn = document.getElementById('navToggle');
     const nav = document.getElementById('sideNav');

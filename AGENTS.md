@@ -30,6 +30,14 @@ steps, one at a time. Chat may be in Hinglish. **Everything a visitor reads on t
 
 9. **Article artwork:** change the style with the literary age and keep scenes distinct within each article. Match clothing, buildings and weapons to the period; identify imagined scenes and reconstructions. Use small portraits of relevant writers or rulers beside prose where useful, labelled as modern interpretations when generated (see `CLAUDE.md`).
 
+10. **The service worker (`sw.js`, rule 28).** It handles **same-origin GET requests only**, so a paid paper — which lives in
+   Supabase, not in this repo — can never be saved on a phone. Never add another origin to that file, and never let it save
+   `/admin/`. Pages and question files must stay `cache: 'no-cache'`: a stale page after a self-serve publish, or a stale answer
+   after a correction, is worse than having no service worker at all. To switch it off, use the three lines in its own comment.
+11. **The footer is hidden in exactly one place: the installed app on a phone** (`display-mode: standalone`, up to 1023px, "APP MODE" in
+   `assets/site.css`, rule 28). A web visitor always has it. If you touch the footer's legal links, keep the copy in the menu drawer
+   (`.app-legal` in `_includes/base.njk` and `404.html`) in step, because in the app they live only there.
+
 ## The jobs you will meet most
 - **Publish an MCQ set**: free = `CLAUDE.md` rule 7 (files in `assets/questions/`, registry row in
   `_data/mcqSpec.json`; check new files with `python3 tools/mcq-skill/validate_mcq.py <files> --strict`; files from the UGC NET skill
@@ -60,3 +68,4 @@ Question ids and tags: rules 11 and 12. Accounts, login, dashboard: rule 10. Acc
 rule 15. The owner-only **admin area** (`/admin/...`: upload, papers, notices to the dashboard bell, students,
 reviews, payments — one allow list, `public.paper_admins`): rule 16. The paid layer (All Access pass, promo codes,
 Razorpay; Razorpay secrets never in the repo or chat): rule 22. What is not built yet (R2 for big PDFs): rule 13. Daily quiz: rule 8. NET PYQs: rule 18. Self-serve publishing (a live paper shows with no rebuild): rule 17.
+The installable app and the Android plan: rule 28 and `docs/android-app.md`.

@@ -27,6 +27,7 @@ const statePscMockTests = require("./statePscMockTests");
 const netPyqPapers = require("./netPyqPapers")();
 const netPaper1Papers = require("./netPaper1PyqPapers")();
 const netPaper1Mcq = require("./netPaper1Mcq")();
+const netMock = require("./netMockTests");
 
 const link = (href, hint) => ({ kind: "link", href, hint });
 const claude = (hint) => ({ kind: "claude", hint });
@@ -68,7 +69,10 @@ function mcqItems() {
       meta,
       free: mine.length
         ? link("/admin/upload-mcq/?series=" + s.key,
-            (mine.length - waiting) + " of " + mine.length + " planned sets are already on the website as free files.")
+            // The row's own line counts every planned set, free and paid, so say here how many of them are free.
+            mine.length + " of these are free sets. " + (mine.length - waiting
+              ? (mine.length - waiting) + " are already on the website."
+              : "None is on the website yet."))
         : none("No free slots in this series.", "no free slots"),
       paid: link("/admin/upload-paper/?dest=" + s.dest, ""),
     };
@@ -100,10 +104,16 @@ function netItems() {
       paid: link("/admin/upload-paper/?dest=net-paper1-mcq", "Behind the All Access pass. Pick the unit and the set number."),
     },
     {
-      name: "Mock tests (Paper 1 and Paper 2)",
+      name: "Paper 2 English mock tests",
+      meta: "Tests 1 to " + netMock.freeMax + " free · Tests " + (netMock.freeMax + 1) + " to " + netMock.total + " paid",
+      free: link("/admin/upload-free-paper/", "Tests 1 to " + netMock.freeMax + ". Free for everyone, for good."),
+      paid: link("/admin/upload-paper/?dest=net-mock", "Tests " + (netMock.freeMax + 1) + " to " + netMock.total + ". It opens at once when Live."),
+    },
+    {
+      name: "Paper 1 mock tests",
       meta: "Not built yet",
-      free: none("The NET mock tests pages are not built yet (Coming soon on the NET hub).", "not built yet"),
-      paid: none("The NET mock tests pages are not built yet (Coming soon on the NET hub).", "not built yet"),
+      free: none("The Paper 1 mock tests page is not built yet (Coming soon on the NET hub).", "not built yet"),
+      paid: none("The Paper 1 mock tests page is not built yet (Coming soon on the NET hub).", "not built yet"),
     },
   ];
 }

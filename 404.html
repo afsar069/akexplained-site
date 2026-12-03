@@ -12,6 +12,11 @@
 <meta property="og:image:alt" content="AK Explained: English Literature, explained. Notes, literary timeline, topic-wise MCQs and PYQs for UGC NET/JRF, PGT/TGT, BA/MA and state exams.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.png" type="image/png">
+<!-- Installable app: this page is copied, not built, so it carries these by hand
+     (the appTags transform in eleventy.config.js does it for every built page). -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FAF5E9">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -92,6 +97,8 @@
     </ul>
 
     <div class="navfoot">
+      <!-- The footer is hidden in the installed app (owner, 2026-12-03), so its legal links live here. Hidden for web visitors. -->
+      <p class="app-legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/refund-policy/">Refund Policy</a></p>
       <p style="margin:0">&copy; 2026 AK Explained<br>Prof. Afsar Khan</p>
     </div>
   </nav>
@@ -150,6 +157,16 @@
       </span>
     </div>
   </div>
+
+  <!-- App tab bar (owner, 2026-12-03). Shown ONLY when the site runs as an installed app on a phone
+       (display-mode: standalone, assets/site.css "APP MODE"); an ordinary web visitor never sees it.
+       The tab you are on is marked by assets/nav.js. -->
+  <nav class="app-tabs" aria-label="App tabs">
+    <a href="/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></a>
+    <a href="/notes/" data-tab="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5"/><path d="M9.5 13h6"/><path d="M9.5 17h6"/></svg><span>Notes</span></a>
+    <a href="/quizzes/" data-tab="quizzes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/></svg><span>Quizzes</span></a>
+    <a href="/dashboard/" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6"/><path d="M12 20V5"/><path d="M19 20v-10"/></svg><span>Dashboard</span></a>
+  </nav>
 </header>
 
 <div class="wrap"><p class="crumb"><a href="/">Home</a><span>/</span>Not found</p></div>
@@ -246,5 +263,6 @@
 <script src="/assets/track.js" defer></script>
 <script src="/assets/account-menu.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/pwa.js" defer></script>
 </body>
 </html>

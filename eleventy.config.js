@@ -25,6 +25,12 @@ const buildSyllabus = require("./tools/build-syllabus.js");
 const SHARE_IMAGE = "https://akexplained.com/assets/share-card.jpg";
 const SHARE_ALT = "AK Explained: English Literature, explained. Notes, literary timeline, topic-wise MCQs and PYQs for UGC NET/JRF, PGT/TGT, BA/MA and state exams.";
 
+// The colour a phone paints its status bar with when the site runs as an installed app
+// (owner, 2026-12-02). It is the cream of the site's own sticky top bar — rgba(250,245,233)
+// in .topbar, assets/site.css — so the bar and the page read as one. The app's settings file
+// manifest.webmanifest carries the same value; change both together.
+const THEME_COLOR = "#FAF5E9";
+
 module.exports = function (eleventyConfig) {
   // Publish-time safety: every question's topicId must exist in the master
   // taxonomy, and no two questions may share an id. Throwing fails the build.
@@ -67,6 +73,10 @@ module.exports = function (eleventyConfig) {
   require("./eleventy.article.js")(eleventyConfig);
 
   eleventyConfig.ignores.add("404.html");
+  // Offline page of the installable app (owner, 2026-12-02). Copied, not built,
+  // exactly like 404.html: it must stay self-contained, because it is the page
+  // the app shows when the network is down.
+  eleventyConfig.ignores.add("offline.html");
   // Internal file hai — isse koi public page nahi banna chahiye.
   eleventyConfig.ignores.add("CLAUDE.md");
   eleventyConfig.ignores.add("AGENTS.md");   // dusre AI ke liye ek page ka note — site ka page nahi
@@ -79,7 +89,14 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("404.html");
   eleventyConfig.addPassthroughCopy("_redirects");
+  eleventyConfig.addPassthroughCopy("_headers");
   eleventyConfig.addPassthroughCopy("robots.txt");
+  // The installable app (owner, 2026-12-02): its settings file, its service
+  // worker and its offline page. The worker must sit at the root, or it is
+  // only allowed to look after part of the site.
+  eleventyConfig.addPassthroughCopy("manifest.webmanifest");
+  eleventyConfig.addPassthroughCopy("sw.js");
+  eleventyConfig.addPassthroughCopy("offline.html");
 
   // Purane pages ka header/footer nikaal kar base.njk wala naya laga do
   eleventyConfig.addTransform("syncChrome", function (content) {
@@ -187,6 +204,26 @@ module.exports = function (eleventyConfig) {
     }
     if (!add.length) return content;
     return content.replace("</head>", add.join("\n") + "\n</head>");
+  });
+
+  // The installable app, on EVERY built page (owner, 2026-12-02: "Android app ki building
+  // start karo"). A phone can only offer "Add to home screen" when the page points at the
+  // settings file, and the status bar only takes the site's colour from theme-color. This is
+  // its own transform, not part of syncChrome above, because syncChrome stops early on a page
+  // that carries no site header — and those pages are part of the app too.
+  // A page that already sets one of these keeps its own.
+  eleventyConfig.addTransform("appTags", function (content) {
+    if (!(this.page && this.page.outputPath && this.page.outputPath.endsWith(".html"))) return content;
+    if (!content.includes("</head>")) return content;
+    const add = [];
+    if (!/rel=["']manifest["']/i.test(content)) add.push('<link rel="manifest" href="/manifest.webmanifest">');
+    if (!/name=["']theme-color["']/i.test(content)) add.push('<meta name="theme-color" content="' + THEME_COLOR + '">');
+    if (!/rel=["']apple-touch-icon["']/i.test(content)) add.push('<link rel="apple-touch-icon" href="/assets/icon-192.png">');
+    let out = add.length ? content.replace("</head>", add.join("\n") + "\n</head>") : content;
+    if (!out.includes("/assets/pwa.js") && out.includes("</body>")) {
+      out = out.replace("</body>", '<script src="/assets/pwa.js" defer></script>\n</body>');
+    }
+    return out;
   });
 
   // Cache se purani file na dikhe: har CSS/JS link me file ka chhota "version" jod do

@@ -44,6 +44,10 @@ eleventyExcludeFromCollections: true
 {%- for pyq in netPyqPapers %}{% if pyq.access != "login" or pyq.live %}
   <url><loc>https://akexplained.com{{ pyq.href }}</loc><priority>0.7</priority></url>
 {%- endif %}{% endfor %}
+  <url><loc>https://akexplained.com/exams/net/mock-tests/</loc><priority>0.7</priority></url>
+{%- for mock in netMockTests.tests %}{% if mock.live %}
+  <url><loc>https://akexplained.com{{ mock.url }}</loc><priority>0.6</priority></url>
+{%- endif %}{% endfor %}
   <url><loc>https://akexplained.com/exams/net/paper-1-pyqs/</loc><priority>0.8</priority></url>
 {%- for pyq in netPaper1PyqPapers %}
   <url><loc>https://akexplained.com{{ pyq.href }}</loc><priority>0.7</priority></url>

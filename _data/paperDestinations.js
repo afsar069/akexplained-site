@@ -30,6 +30,7 @@ const mcqSpec = require("./mcqSpec.json");
 const pgtMockTests = require("./pgtMockTests");
 const statePscMockTests = require("./statePscMockTests");
 const pgtMcqSeries = require("./pgtMcqSeries");
+const netMockTests = require("./netMockTests");
 const pgtMcqDays = require("./pgtMcqDays");
 const pgtLoginNumbers = pgtMockTests.filter(function (t) { return t.access === "login"; }).map(function (t) { return t.number; });
 const pgtFreeNumbers = pgtMockTests.filter(function (t) { return t.access === "free"; }).map(function (t) { return t.number; });
@@ -234,6 +235,25 @@ const DESTINATIONS = [
     pageLevels: ["medium"],
     titleNote: "Filled in from the paper you choose. Students see this name on the paper's pages.",
     hub: "exams/net/english-pyqs/index.njk"
+  },
+  {
+    id: "net-mock",
+    label: "UGC NET English \u2014 Mock Test",
+    examId: netMockTests.examId,
+    kind: netMockTests.kind,
+    prefix: netMockTests.prefix,
+    titleWord: "Mock Test",
+    needsAge: false,
+    autoPage: true,
+    selfServe: true,
+    minNumber: netMockTests.paidTests[0].number,
+    maxNumber: netMockTests.paidTests[netMockTests.paidTests.length - 1].number,
+    pageBase: netMockTests.base,
+    pageRoute: "test-{n}/",
+    pageLevels: ["medium"],
+    numberNote: "Mock Tests 1 to " + netMockTests.freeMax + " are the free tests. A paid test here must be number " +
+      netMockTests.paidTests[0].number + " to " + netMockTests.paidTests[netMockTests.paidTests.length - 1].number + ".",
+    hub: "exams/net/mock-tests/index.njk"
   },
   {
     id: "lit-mcq",
