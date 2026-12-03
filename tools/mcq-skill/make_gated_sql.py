@@ -16,8 +16,9 @@ through the Supabase connector (owner's permission, rule 14), and reads the tabl
 CHECKS (any error = no SQL is written)
   * every file is a question file for ONE set, with the same setId and rev, and its name is
     <setId>-<level>.json
-  * the set is in _data/mcqSpec.json with "live": true, the same "access", the same "rev",
-    the same levels, and "count" equal to the number of questions in each file
+  * the set is in _data/mcqSpec.json with the same levels and "count" equal to the number of questions in
+    each file, and, where the registry states them, the same "access" and "rev". A self-serve planned slot
+    (rule 17) states neither: the row in the table is the set, and the page opens it from the live catalog.
   * every question has a stable id of the form <setId>-<e|m|h>-NN, no id twice
   * 4 options (2 for True / False), correct_option_id in range, no duplicate question text
   * topicId / periodId (when present) exist in supabase/data/taxonomy-master-reference.csv
@@ -46,7 +47,9 @@ def norm(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+')
-    ap.add_argument('--access', required=True, choices=['login'])   # paid is not built yet
+    # paid is the normal choice since the All Access pass launched (rule 22); login still works for a set
+    # the owner wants open to any logged-in student.
+    ap.add_argument('--access', required=True, choices=['login', 'paid'])
     ap.add_argument('--out', required=True)
     ap.add_argument('--chunk', type=int, default=0, help='questions per statement (0 = one statement per level)')
     a = ap.parse_args()
@@ -104,18 +107,26 @@ def main():
 
     # ---- registry entry for the set
     m = re.match(r'^(.+)-set-(\d+)$', str(set_id))
-    ent = None
+    ent = age_ent = None
     if not m:
         err('setId "%s" does not look like <age>-set-<n>' % set_id)
     else:
         age = next((x for x in spec['ages'] if x['slug'] == m.group(1)), None)
+        age_ent = age
         ent = age and next((s for s in age.get('sets', []) if s.get('n') == int(m.group(2))), None)
         if not ent:
             err('%s is not in _data/mcqSpec.json (add the set first: number, title, meta, topics, levels, count)' % set_id)
+    # A Literary Criticism set carries NO periodId on purpose (CLAUDE.md rule 3): its hub is a part or a
+    # chapter, not a literary period, so there is no period node to point at. Only a missing topicId is a gap.
+    CRITICISM = {'history', 'theory', 'cultural-studies', 'indian-poetics', 'key-terms'}
+    wants_period = (age_ent or {}).get('tradition') not in CRITICISM
     if ent:
-        if ent.get('access') != a.access:
+        # A self-serve planned slot (rule 17) states no "access" and no "rev": the database row IS the set, and
+        # the hub row and the pre-built page open from the live paper_catalog at view time. So only compare what
+        # the registry actually states; an older live-login entry still has both and is still checked.
+        if ent.get('access') is not None and ent.get('access') != a.access:
             err('mcqSpec has "access": %r for %s but you are loading it as %r' % (ent.get('access'), set_id, a.access))
-        if ent.get('rev') != rev:
+        if ent.get('rev') is not None and ent.get('rev') != rev:
             err('mcqSpec "rev" is %r but the files say %r. Make them equal' % (ent.get('rev'), rev))
         levels_in_files = sorted(d.get('level') for _, d in papers)
         if sorted(ent.get('levels', [])) != levels_in_files:
@@ -162,7 +173,7 @@ def main():
                 err('%s: same question text as a public question in %s' % (where, pub_text[txt]))
             seen_text.setdefault(txt, qid)
             t, p = q.get('topicId'), q.get('periodId')
-            if not t or not p:
+            if not t or (wants_period and not p):
                 untagged += 1
             if t and t not in topic_kind:
                 err('%s: topicId "%s" is not in the master reference' % (where, t))

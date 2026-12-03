@@ -177,6 +177,39 @@ const NC_SET = {
   own: ["A comparison with New Criticism"],
   x: { slug: "literary-criticism-mid-twentieth", titles: ["The autonomous text and the two fallacies", "Paradox, irony, tension and the heresy of paraphrase"] },
 };
+/* Hubs that carry planned sets although their chapters have NO article yet (owner, 2026-12-03:
+   "unka free or paid engine nahi bana hai ... bas ye feature enable karo").
+   -------------------------------------------------------------------------------------------
+   Cultural Studies, Indian Poetics and Key Terms & Concepts had no planned set at all, so their rows in the
+   admin Upload centre were dead "no sets yet" labels: there was no slot for a free file or a paid paper to
+   land in. One hub of each series is opened here so both engines work; the rest of each series is still
+   planned chapter by chapter as its articles are published (the owner's rule of 2026-11-27 stands).
+
+   There is no article to take sub-headings from, so a set's scope is the part's OWN chapters, read from the
+   part registry (_data/culturalStudies.js, indianPoetics.js, keyTerms.js) by the chapter numbers in `c`.
+   Nothing is invented: every title below names chapters that are already on the Literary Criticism pages.
+     t      the set's title            c  [first, last] chapter of the part it covers (1-based)
+     n      questions per level        levels  the two levels of the set
+   As everywhere else, Set 1 of a hub is free and the rest are paid. A slot carries no layer of its own: it
+   becomes free when its question FILES land (rule 25) and paid when it is uploaded to the database (rule 15). */
+const MANUAL = {
+  "cultural-studies-culture-class-and-ideology": [
+    { t: "Culture, Raymond Williams and the Birmingham School", c: [1, 3], n: 50, levels: ["easy", "medium"] },
+    { t: "Ideology, hegemony and Bourdieu", c: [4, 5], n: 50, levels: ["medium", "hard"] },
+  ],
+  "indian-poetics-drama-rasa-and-the-schools": [
+    { t: "Bharata, the Natyashastra and the ten types of Sanskrit drama", c: [1, 3], n: 50, levels: ["easy", "medium"] },
+    { t: "The Sanskrit dramatists, rasa and the rasa sutra", c: [4, 6], n: 50, levels: ["medium", "hard"] },
+  ],
+  /* The two test sets the owner asked for (2026-12-03): Set 1 free, Set 2 paid. They are smaller than the
+     usual fifty a level because they were written by hand to prove both engines end to end; the engine takes
+     any size, so a later fifty-question set drops into the same slot unchanged. */
+  "key-terms-figures-of-speech": [
+    { t: "Comparison, substitution and address", c: [1, 2], n: 20, levels: ["easy", "medium"] },
+    { t: "Exaggeration, contrast, symbol and irony", c: [3, 5], n: 20, levels: ["medium", "hard"] },
+  ],
+};
+
 /* Whole-part sets (Set 1 of a Literary Theory part: free, easy + medium): only when EVERY chapter of the part has an article. */
 const WHOLE = {
   "form-language-and-structure": ["Shklovsky", "Jakobson", "Propp", "Saussure", "Lévi-Strauss", "Barthes", "Genette", "Peirce", "Umberto Eco", "Bakhtin"],
@@ -187,7 +220,7 @@ const WHOLE = {
 
 /* ============================================================ building the hubs ============================================================ */
 const SECTIONS = [];
-const hubSets = (hub) => hub.chapters.reduce((a, c) => a.concat(c.sets || []), []).concat(hub.whole ? [hub.whole] : []);
+const hubSets = (hub) => hub.chapters.reduce((a, c) => a.concat(c.sets || []), []).concat(hub.whole ? [hub.whole] : []).concat(hub.manual || []);
 
 /* History of Literary Criticism: eight hubs, each is one article */
 SECTIONS.push({ id: "history", name: "History of Literary Criticism", hubs: history.map((h) => ({
@@ -220,6 +253,9 @@ SECTIONS.forEach((sec) => sec.hubs.forEach((hub) => {
     const allReady = hub.chapters.length > 0 && hub.chapters.every((c) => c.ready);
     hub.whole = { t: "Across the whole part", whole: true, ready: allReady, names: WHOLE[hub.partSlug] || [], chapters: hub.chapters.map((c) => c.n) };
   }
+  /* Slots planned without an article (see MANUAL): each one carries the chapters of the part it covers. */
+  if (MANUAL[hub.id]) hub.manual = MANUAL[hub.id].map((s) =>
+    Object.assign({ manual: true, n: 50 }, s, { covers: hub.chapters.slice(s.c[0] - 1, s.c[1]) }));
 }));
 
 /* number the sets of each hub in the order planned: the whole-part set first (Set 1), then the chapters in order */
@@ -227,12 +263,14 @@ SECTIONS.forEach((sec) => sec.hubs.forEach((hub) => {
   let k = 0;
   if (hub.whole) hub.whole.k = ++k;
   hub.chapters.forEach((c) => (c.sets || []).forEach((s) => { s.k = ++k; }));
+  (hub.manual || []).forEach((s) => { s.k = ++k; });
   hub.setCount = k;
   // layer and levels: the first set of the hub is free; the first set of a chapter is easy + medium, later ones medium + hard
   const all = [];
   if (hub.whole) all.push(hub.whole);
   hub.chapters.forEach((c) => (c.sets || []).forEach((s, i) => { s.levels = i === 0 && !s.nc ? ["easy", "medium"] : ["medium", "hard"]; all.push(s); }));
   if (hub.whole) hub.whole.levels = ["easy", "medium"];
+  (hub.manual || []).forEach((s) => all.push(s));   // a manual slot brings its own levels
   all.forEach((s) => { s.free = s.k === 1; s.id = hub.id + "-set-" + s.k; });
   // History hubs have no whole-part set: the first set is free. A Theory hub with no whole-part set ready still reserves Set 1.
   hub.reservedWhole = hub.whole && !hub.whole.ready;
@@ -273,8 +311,33 @@ function check() {
   SECTIONS[0].hubs.forEach((h) => { if (!articleText(h.chapters[0].slug)) fail("History hub without an article: " + h.id); });
   // levels and layer
   SECTIONS.forEach((sec) => sec.hubs.forEach((hub) => { const first = hub.setCount ? 1 : 0; if (first && hubSets(hub).filter((s) => s.free).length !== 1) fail(hub.id + ": exactly one free set expected"); }));
+  /* Slots planned without an article (MANUAL, owner 2026-12-03): the hub must be real, the chapter range must
+     exist in that part, and the levels and the count must be usable. Completeness is not checked here: there is
+     no article yet to be complete against. */
+  const hubIds = {};
+  SECTIONS.forEach((sec) => sec.hubs.forEach((h) => { hubIds[h.id] = h; }));
+  Object.keys(MANUAL).forEach((id) => { if (!hubIds[id]) fail("MANUAL names a hub that does not exist: " + id); });
+  let nManual = 0;
+  SECTIONS.forEach((sec) => sec.hubs.forEach((hub) => (hub.manual || []).forEach((s) => {
+    nManual++;
+    const a = s.c[0], b = s.c[1];
+    if (!(a >= 1 && b >= a && b <= hub.chapters.length))
+      fail(hub.id + ": '" + s.t + "' covers chapters " + a + " to " + b + ", but the part has " + hub.chapters.length);
+    else if (s.covers.length !== b - a + 1) fail(hub.id + ": '" + s.t + "' did not resolve its chapters");
+    if (s.levels.length !== 2 || s.levels.some((l) => ["easy", "medium", "hard"].indexOf(l) < 0))
+      fail(hub.id + ": '" + s.t + "' has levels " + s.levels.join(" + ") + "; two of easy, medium, hard are expected");
+    if (!(s.n > 0)) fail(hub.id + ": '" + s.t + "' has no question count");
+  })));
+  // no chapter of a manual hub may be left out of every set of that hub
+  SECTIONS.forEach((sec) => sec.hubs.forEach((hub) => {
+    if (!(hub.manual || []).length) return;
+    const seen = {};
+    hub.manual.forEach((s) => s.covers.forEach((c) => { seen[c.slug] = (seen[c.slug] || 0) + 1; }));
+    hub.chapters.forEach((c) => { if (seen[c.slug] !== 1) fail(hub.id + ": chapter '" + c.title + "' is in " + (seen[c.slug] || 0) + " sets, not exactly 1"); });
+  }));
   console.log(bad.length ? bad.join("\n") + "\n" + bad.length + " problem(s)." :
-    "OK: " + nCh + " ready chapters, " + nSets + " sets; each chapter has at least 3 sets, every sub-heading of every article is in exactly one set, every set covers 3 to 9 sub-headings, and every whole-part name is in its articles.");
+    "OK: " + nCh + " ready chapters, " + nSets + " sets; each chapter has at least 3 sets, every sub-heading of every article is in exactly one set, every set covers 3 to 9 sub-headings, and every whole-part name is in its articles."
+    + (nManual ? "\nPlus " + nManual + " slot(s) planned without an article (Cultural Studies, Indian Poetics, Key Terms): hub, chapter range, levels and count all check out, and every chapter of those parts is in exactly one set." : ""));
   process.exitCode = bad.length ? 1 : 0;
 }
 
@@ -288,20 +351,32 @@ function covers(c, s) {
 }
 function md() {
   const out = [];
-  let ready = 0, free = 0;
+  let ready = 0, free = 0, qtotal = 0;
   SECTIONS.forEach((sec) => {
     out.push("## " + sec.name);
     out.push("");
     if (sec.waiting) {
       const ch = sec.hubs.reduce((a, h) => a + h.chapters.length, 0);
       const terms = sec.hubs.reduce((a, h) => a + h.chapters.reduce((b, c) => b + c.terms, 0), 0);
-      out.push("**Waiting: no article is live yet, so no set is planned.** " + sec.hubs.length + " hubs, " + ch + " chapters" + (terms ? ", " + terms + " terms (each term has its own article)" : "") +
+      const open = sec.hubs.filter((h) => (h.manual || []).length);
+      out.push("**No article of this series is live yet, so the chapter-by-chapter plan is still waiting.** " + sec.hubs.length + " hubs, " + ch + " chapters" + (terms ? ", " + terms + " terms (each term has its own article)" : "") +
         ". When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least " + ch * 3 + " sets" + (sec.id === "key-terms" ? " (counting a chapter of terms as one chapter)" : "") + ".");
       out.push("");
       out.push("| Hub (named as on the Literary Criticism page) | Chapters waiting |");
       out.push("|---|---|");
       sec.hubs.forEach((h) => out.push("| " + h.name + " | " + h.chapters.length + " |"));
       out.push("");
+      if (open.length) {
+        out.push("**Open for upload now** (owner, 2026-12-03: one hub of each of these three series carries slots so the free and the paid engine both have somewhere to land). The scope is the part's own chapters, not an article.");
+        out.push("");
+        out.push("| Hub | Set | Title | Levels | Layer | Covers |");
+        out.push("|---|---|---|---|---|---|");
+        open.forEach((h) => h.manual.forEach((s) => {
+          ready++; if (s.free) free++; qtotal += s.n * 2;
+          out.push("| " + h.name + " | " + s.k + " | " + s.t + " (" + s.n + " per level) | " + s.levels.join(" + ") + " | " + (s.free ? "**free**" : "paid") + " | " + s.covers.map((c) => c.title).join("; ") + " |");
+        }));
+        out.push("");
+      }
       return;
     }
     sec.hubs.forEach((hub, hi) => {
@@ -313,12 +388,12 @@ function md() {
         const w = hub.whole;
         out.push("| " + w.k + " | whole part | Across the whole part | easy + medium | **free** | " +
           (w.ready ? "**Ready.** A review across all chapters of the part: " + w.names.join(", ") : "**Reserved.** Planned when every chapter of the part has an article.") + " |");
-        if (w.ready) { ready++; free++; }
+        if (w.ready) { ready++; free++; qtotal += 50 * 2; }
       }
       hub.chapters.forEach((c) => {
         if (!c.sets) return;
         c.sets.forEach((s, i) => {
-          ready++; if (s.free) free++;
+          ready++; if (s.free) free++; qtotal += (s.n || 50) * 2;
           out.push("| " + s.k + " | " + c.title + (s.nc ? " (compared)" : "") + " | " + s.t + (s.n !== 50 ? " (" + s.n + " per level)" : "") + " | " + s.levels.join(" + ") + " | " + (s.free ? "**free**" : "paid") + " | " + covers(c, s) + " |");
         });
       });
@@ -328,7 +403,7 @@ function md() {
       out.push("");
     });
   });
-  out.push("**Totals (ready now):** " + ready + " sets, " + ready * 100 + " questions at the standard 50 per level (the New Criticism set is smaller); " + free + " of the sets are free, the rest paid.");
+  out.push("**Totals (ready now):** " + ready + " sets, " + qtotal + " questions (most sets are fifty a level; the New Criticism set and the three series' test sets are smaller); " + free + " of the sets are free, the rest paid.");
   console.log(out.join("\n"));
 }
 
