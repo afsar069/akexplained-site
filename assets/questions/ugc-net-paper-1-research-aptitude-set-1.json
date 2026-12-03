@@ -1,0 +1,278 @@
+{
+  "setId": "ugc-net-paper-1-research-aptitude-set-1",
+  "rev": 1,
+  "ageName": "UGC NET Paper 1",
+  "setName": "Research Aptitude — Set 1",
+  "level": "all",
+  "levelName": "Mixed",
+  "title": "UGC NET Paper 1 — Research Aptitude (Set 1)",
+  "exam": "UGC NET",
+  "subject": "General Paper on Teaching and Research Aptitude",
+  "paper": "I",
+  "unit": "Research Aptitude",
+  "unitNumber": 2,
+  "topics": {},
+  "topicRead": {},
+  "questions": [
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q01",
+      "questionNumber": 1,
+      "question": "Research is best described as a",
+      "options": [
+        "systematic and objective search for answers to a question",
+        "random collection of facts without any plan",
+        "method of proving one's existing beliefs",
+        "process of memorising known information"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Research is a systematic, objective and purposive enquiry carried out to find answers to a defined question or problem."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q02",
+      "questionNumber": 2,
+      "question": "Research undertaken to find an immediate solution to a practical problem in a particular setting is called",
+      "options": [
+        "Fundamental research",
+        "Action research",
+        "Historical research",
+        "Survey research"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Action research is applied, small-scale research done to solve an immediate, local problem, often by practitioners in their own setting."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q03",
+      "questionNumber": 3,
+      "question": "Research carried out to add to existing knowledge or theory, without any immediate practical use in mind, is called",
+      "options": [
+        "Applied research",
+        "Action research",
+        "Fundamental (basic) research",
+        "Evaluative research"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Fundamental or basic research aims at developing knowledge and theory for its own sake, not at an immediate application."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q04",
+      "questionNumber": 4,
+      "question": "Research methodology refers to",
+      "options": [
+        "the systematic study of the methods used to carry out research",
+        "a single technique of collecting data",
+        "the final report of a research study",
+        "the funding available for research"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Methodology is the systematic study of the methods and logic by which research is conducted; a method is one particular tool or technique within it."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q05",
+      "questionNumber": 5,
+      "question": "The positivistic approach to research depends mainly on",
+      "options": [
+        "subjective personal experience",
+        "observable and measurable (quantitative) evidence",
+        "religious authority",
+        "unverified opinion"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Positivism holds that knowledge should rest on objective, observable and measurable facts, and so favours quantitative methods."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q06",
+      "questionNumber": 6,
+      "question": "Which one of the following is essentially a qualitative method of research?",
+      "options": [
+        "Experimental method",
+        "Ethnography",
+        "Statistical survey",
+        "Correlational study"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ethnography studies people and cultures through observation and description, producing qualitative rather than numerical data."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q07",
+      "questionNumber": 7,
+      "question": "A hypothesis which states that there is no significant difference or relationship between variables is called a",
+      "options": [
+        "Directional hypothesis",
+        "Research hypothesis",
+        "Null hypothesis",
+        "Working hypothesis"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The null hypothesis (H0) asserts that there is no effect, no difference or no relationship; statistical testing tries to reject it."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q08",
+      "questionNumber": 8,
+      "question": "A hypothesis that clearly states the expected direction of the relationship between variables is called a",
+      "options": [
+        "Null hypothesis",
+        "Directional hypothesis",
+        "Non-directional hypothesis",
+        "Statistical hypothesis"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A directional hypothesis predicts the direction of the result (for example, that one group will score higher than another)."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q09",
+      "questionNumber": 9,
+      "question": "In an experiment, the variable that the researcher deliberately manipulates is the",
+      "options": [
+        "Dependent variable",
+        "Independent variable",
+        "Extraneous variable",
+        "Intervening variable"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The independent variable is the cause that the researcher changes or manipulates to study its effect."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q10",
+      "questionNumber": 10,
+      "question": "The variable whose change is observed and measured as an effect in an experiment is the",
+      "options": [
+        "Independent variable",
+        "Control variable",
+        "Dependent variable",
+        "Moderator variable"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The dependent variable is the outcome that is measured; it is expected to change in response to the independent variable."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q11",
+      "questionNumber": 11,
+      "question": "A variable that is not of primary interest but may influence the outcome of a study is called a(n)",
+      "options": [
+        "Dependent variable",
+        "Independent variable",
+        "Extraneous variable",
+        "Criterion variable"
+      ],
+      "correct_option_id": 2,
+      "explanation": "An extraneous variable is an unwanted variable that may affect the dependent variable and must be controlled."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q12",
+      "questionNumber": 12,
+      "question": "Which of the following is a probability sampling technique?",
+      "options": [
+        "Quota sampling",
+        "Purposive sampling",
+        "Convenience sampling",
+        "Stratified random sampling"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In stratified random sampling every unit has a known, non-zero chance of selection, so it is a probability method; the others are non-probability methods."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q13",
+      "questionNumber": 13,
+      "question": "Selecting every kth unit from a complete list after a random start is known as",
+      "options": [
+        "Cluster sampling",
+        "Systematic sampling",
+        "Snowball sampling",
+        "Quota sampling"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Systematic sampling picks every kth element from an ordered list after choosing a random starting point."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q14",
+      "questionNumber": 14,
+      "question": "Purposive (judgemental) sampling is an example of",
+      "options": [
+        "Probability sampling",
+        "Non-probability sampling",
+        "Random sampling",
+        "Stratified sampling"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In purposive sampling the researcher deliberately selects units on judgement, so the chance of selection is not known; it is non-probability sampling."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q15",
+      "questionNumber": 15,
+      "question": "Data collected afresh and for the first time by the researcher are called",
+      "options": [
+        "Secondary data",
+        "Primary data",
+        "Tertiary data",
+        "Processed data"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Primary data are original data gathered directly by the researcher; secondary data are those already collected by someone else."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q16",
+      "questionNumber": 16,
+      "question": "A set of written questions that respondents complete by themselves is called a",
+      "options": [
+        "Schedule",
+        "Questionnaire",
+        "Interview guide",
+        "Observation checklist"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A questionnaire is answered by the respondents themselves; a schedule is filled in by the investigator."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q17",
+      "questionNumber": 17,
+      "question": "Unlike a questionnaire, a schedule is",
+      "options": [
+        "always sent by post",
+        "filled in by the investigator or enumerator",
+        "answered only in writing by the respondent",
+        "used only for secondary data"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A schedule is a set of questions that a trained investigator or enumerator asks and records on behalf of the respondent."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q18",
+      "questionNumber": 18,
+      "question": "Temperature measured on the Celsius scale is an example of which level of measurement?",
+      "options": [
+        "Nominal scale",
+        "Ordinal scale",
+        "Interval scale",
+        "Ratio scale"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Celsius scale has equal intervals but no true zero (0 degrees C is not an absence of temperature), so it is an interval scale."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q19",
+      "questionNumber": 19,
+      "question": "The degree to which a test actually measures what it is intended to measure is called its",
+      "options": [
+        "Reliability",
+        "Validity",
+        "Objectivity",
+        "Practicability"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Validity is the extent to which a tool measures what it is supposed to measure; reliability is the consistency of its results."
+    },
+    {
+      "id": "ugc-net-paper-1-research-aptitude-set-1-q20",
+      "questionNumber": 20,
+      "question": "Using another person's ideas or words in one's own work without proper acknowledgement is known as",
+      "options": [
+        "Citation",
+        "Paraphrasing",
+        "Plagiarism",
+        "Peer review"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Plagiarism is presenting someone else's work, ideas or words as one's own without due acknowledgement, and is a serious breach of research ethics."
+    }
+  ]
+}

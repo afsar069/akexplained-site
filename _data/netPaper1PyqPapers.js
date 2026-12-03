@@ -19,7 +19,9 @@ const SET_ID = /^ugc-net-paper-1-(\d{4})-(jan|feb|mar|apr|may|jun|jul|aug|sep|oc
 module.exports = function () {
   const root = path.join(__dirname, "..");
   const dir = path.join(root, "assets", "questions");
-  const files = fs.readdirSync(dir).filter(function (f) { return /^ugc-net-paper-1-.*\.json$/.test(f); }).sort();
+  // Only the year papers (ugc-net-paper-1-<year>-...). The Paper 1 MCQ sets share the prefix but end in
+  // "-<unit>-set-<n>" (no year); they are a different series (_data/netPaper1Mcq.js), so they are left out here.
+  const files = fs.readdirSync(dir).filter(function (f) { return /^ugc-net-paper-1-\d{4}-.*\.json$/.test(f); }).sort();
   const slugs = new Set();
   const papers = files.map(function (file) {
     const setId = file.replace(/\.json$/, "");

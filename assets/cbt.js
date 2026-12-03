@@ -111,7 +111,11 @@
      isliye EXAM_MOCK bhi on hota hai; bas naam aur kuch lines PYQ ki hain ("Previous-year paper", paper ka naam). */
   var PYQ = root.hasAttribute('data-exam-pyq');
   var EXAM_DAY = root.hasAttribute('data-exam-day');
-  var EXAM_MOCK = root.hasAttribute('data-exam-mock') || PYQ || EXAM_DAY;
+  /* MCQEXAM = ek NET Paper 1 ka MCQ set (data-exam-mcq, CLAUDE.md rule 18, owner 2026-12-03). PYQ ki tarah
+     ek hi file/row ka poora set hai (koi level nahi, age ke notes ke link nahi), isliye EXAM_MOCK on; par naam
+     set ka apna hai ("Research Aptitude — Set 1"), "Previous-year paper" nahi. */
+  var MCQEXAM = root.hasAttribute('data-exam-mcq');
+  var EXAM_MOCK = root.hasAttribute('data-exam-mock') || PYQ || EXAM_DAY || MCQEXAM;
   /* "Kitne sawal, kitna waqt" ka chunav: mock test aur MCQ set dono par, custom par nahi. */
   var PLAN_CHOICE = !CUSTOM;
   var AGE = root.getAttribute('data-age') || '';
@@ -353,9 +357,10 @@
   }
 
   /* "Set 2" ya custom me "Your own test"; "this set" / "this test". */
-  function setTag() { return PYQ ? 'Previous-year paper' : EXAM_DAY ? 'Day ' + (paper.setNumber || 1) : EXAM_MOCK ? 'Mock Test ' + (paper.setNumber || 1) : CUSTOM ? 'Your own test' : 'Set ' + String(paper.setNumber || 1); }
-  /* PYQ: paper ka apna naam (file ka setName, jaise "Paper II — December 2012"); upar ageName "UGC NET English" judta hai. */
-  function testName() { return PYQ ? (paper.setName || 'Previous-year paper') : EXAM_DAY ? (paper.setName || setTag()) : EXAM_MOCK ? setTag() : CUSTOM ? 'Your own test' : 'Practice Test ' + (paper.setNumber || 1); }
+  function setTag() { return PYQ ? 'Previous-year paper' : MCQEXAM ? (paper.setName || 'MCQ set') : EXAM_DAY ? 'Day ' + (paper.setNumber || 1) : EXAM_MOCK ? 'Mock Test ' + (paper.setNumber || 1) : CUSTOM ? 'Your own test' : 'Set ' + String(paper.setNumber || 1); }
+  /* PYQ: paper ka apna naam (file ka setName, jaise "Paper II — December 2012"); upar ageName "UGC NET English" judta hai.
+     MCQEXAM: set ka apna naam (setName, jaise "Research Aptitude — Set 1"). */
+  function testName() { return PYQ ? (paper.setName || 'Previous-year paper') : MCQEXAM ? (paper.setName || setTag()) : EXAM_DAY ? (paper.setName || setTag()) : EXAM_MOCK ? setTag() : CUSTOM ? 'Your own test' : 'Practice Test ' + (paper.setNumber || 1); }
   function thisSet() { return CUSTOM || EXAM_MOCK ? 'this test' : 'this set'; }
 
   /* Kaun sa level kholna hai: pehle jo attempt is browser me rakha hai
@@ -2039,7 +2044,7 @@
             : '<li><a href="' + esc(paper.notes || '/notes/') + '">' +
               esc(paper.ageName || 'This age') + ' — the full notes</a><span>the reading behind this age</span></li>') +
           '<li><a href="' + esc(root.getAttribute('data-back') || '/quizzes/mcq/') + '">' +
-            (EXAM_MOCK ? esc(root.getAttribute('data-exam-index-label') || 'UP PGT Mock Tests') + '</a><span>' + (PYQ ? 'Browse the papers' : EXAM_DAY ? 'Browse the practice days' : 'Browse the mock tests') : 'More sets in ' + esc(paper.ageName || 'this age') + '</a><span>Browse the sets') + '</span></li>' +
+            (EXAM_MOCK ? esc(root.getAttribute('data-exam-index-label') || 'UP PGT Mock Tests') + '</a><span>' + (PYQ ? 'Browse the papers' : EXAM_DAY ? 'Browse the practice days' : MCQEXAM ? 'Browse the MCQ sets' : 'Browse the mock tests') : 'More sets in ' + esc(paper.ageName || 'this age') + '</a><span>Browse the sets') + '</span></li>' +
           '<li><a href="/quizzes/mcq/">Every age</a><span>Old English to the present day</span></li>' +
         '</ul>' +
       '</section>' +
