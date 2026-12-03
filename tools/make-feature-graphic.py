@@ -5,7 +5,9 @@ BG_TOP = (253, 251, 245)
 BG_BOT = (247, 242, 227)
 INK    = (31, 41, 37)
 TEAL   = (15, 118, 110)
-SAFE_R = 952   # keep content inside this x (Play crops edges)
+SAFE_R = 958
+
+TAGLINE = "A Trusted Place for Every Literary Need."
 
 img = Image.new("RGB", (W, H), BG_TOP)
 d = ImageDraw.Draw(img)
@@ -21,32 +23,33 @@ img.paste(logo, (lx, ly), logo)
 
 tx = lx + LS + 48
 avail = SAFE_R - tx
+fb = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+fr = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 
-fontpath_b = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-fontpath_r = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-
-# largest title size that fits
+# title: biggest that fits
 size = 86
 while size > 40:
-    f = ImageFont.truetype(fontpath_b, size)
-    if d.textlength("AK Explained", font=f) <= avail:
-        break
+    f = ImageFont.truetype(fb, size)
+    if d.textlength("AK Explained", font=f) <= avail: break
     size -= 2
-title_f = ImageFont.truetype(fontpath_b, size)
-tagline_f = ImageFont.truetype(fontpath_r, max(28, round(size*0.42)))
-
+title_f = ImageFont.truetype(fb, size)
 tw = d.textlength("AK Explained", font=title_f)
-th = size
+
+# tagline: biggest that fits the same width
+tsize = 34
+while tsize > 20:
+    tf = ImageFont.truetype(fr, tsize)
+    if d.textlength(TAGLINE, font=tf) <= avail: break
+    tsize -= 1
+tagline_f = ImageFont.truetype(fr, tsize)
+
 gap = 22
-tagh = tagline_f.size
-block_h = th + 14 + gap + tagh
+block_h = size + 14 + gap + tsize
 top = (H - block_h)//2
-
 d.text((tx, top), "AK Explained", font=title_f, fill=INK)
-uly = top + th + 10
+uly = top + size + 10
 d.line([(tx+3, uly), (tx+tw*0.60, uly)], fill=TEAL, width=4)
-d.text((tx, uly + gap), "English literature, explained.", font=tagline_f, fill=TEAL)
+d.text((tx, uly + gap), TAGLINE, font=tagline_f, fill=TEAL)
 
-out = "tools/play-feature-graphic.png"
-img.save(out, "PNG")
-print("title size", size, "width", round(tw), "avail", avail)
+img.save("tools/play-feature-graphic.png", "PNG")
+print("title", size, "tagline", tsize, "tagw", round(d.textlength(TAGLINE, font=tagline_f)), "avail", avail)
