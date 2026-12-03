@@ -137,6 +137,12 @@ module.exports = function () {
           ", at " + levelsText(s.levels) + " level."),
       });
     });
+    /* "Fifty questions in each set" used to be typed into the hub template, but a set may be any size
+       (the Literary Criticism test sets are twenty a level), so the line is counted here instead. */
+    const setCounts = sets.map((s) => s.count).filter((v, i, all) => all.indexOf(v) === i);
+    const countsText = setCounts.length === 1
+      ? cap(words(setCounts[0])) + " questions in each set"
+      : "Each set has its own number of questions";
     const liveSets = sets.filter((s) => s.live);
     const levels = ["easy", "medium", "hard"].filter((l) => liveSets.some((s) => s.levels.includes(l)));
     const gatedIds = sets.filter((s) => s.live && s.access).map((s) => s.id).join(",");
@@ -184,7 +190,7 @@ module.exports = function () {
       pos, posText, notes, notesName: a.notesName, yearsText: yearsText(a.years),
       // image bare slug ho to /assets/ages/<slug>.webp; poora path ("/assets/topics/..") ho to waisa hi
       image: a.image.charAt(0) === "/" ? a.image : "/assets/ages/" + a.image + ".webp",
-      sets, liveSets, gatedIds, levels, levelAttr: levels.join(","), hasPlan: sets.length > 0, hasLive: liveSets.length > 0,
+      sets, liveSets, gatedIds, levels, levelAttr: levels.join(","), countsText, hasPlan: sets.length > 0, hasLive: liveSets.length > 0,
       setsWord: words(sets.length), totalQuestions: sets.reduce((n, s) => n + s.count, 0),
       quickQuiz, read, hub, topics: a.topics || [],
     });

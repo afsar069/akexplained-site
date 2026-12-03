@@ -146,6 +146,12 @@ eleventyExcludeFromCollections: true
   <url><loc>https://akexplained.com/quizzes/mcq/georgian/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mcq/modern/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mcq/postmodern/</loc><priority>0.7</priority></url>
+{#- Hubs of the other series (American, Indian English and the five Literary Criticism series). The 20 British
+    hubs are listed by hand above; these follow the registry, and a hub is listed only once a set of it is open
+    (a hub with nothing open is noindex, so it must stay out of the sitemap). -#}
+{%- for a in mcqAges %}{% if a.tradition and a.hasLive %}
+  <url><loc>https://akexplained.com/quizzes/mcq/{{ a.slug }}/</loc><priority>0.7</priority></url>
+{%- endif %}{% endfor %}
 {#- Free MCQ sets (public question file, no login): indexable. Login sets are noindex and stay out. -#}
 {%- for e in mcqLiveSets %}{% if not e.set.access %}
   <url><loc>https://akexplained.com/quizzes/mcq/{{ e.age.slug }}/set-{{ e.set.n }}/</loc><priority>0.6</priority></url>

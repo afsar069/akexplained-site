@@ -1,6 +1,11 @@
 # Literary Criticism MCQs — the plan, version 2 (DRAFT, 2026-11-27)
 
-> **Status (2026-11-30): the plan is now in the registry.** The owner said "in sabke alag cards bnao mcqs hub me, or fir en ages ko isi trah plan karo jese american british or indian english ko plan kiya hai". `node tools/build-criticism-registry.js` writes the five series into `_data/mcqSpec.json` (34 hubs, 81 sets, tradition `history`, `theory`, `cultural-studies`, `indian-poetics`, `key-terms`); each hub is a Coming-soon plan page, and no question file or upload exists yet. Cultural Studies, Indian Poetics and Key Terms have hubs but no sets, because none of their articles is live (the owner's rule of 2026-11-27).
+> **Status (2026-11-30): the plan is now in the registry.** The owner said "in sabke alag cards bnao mcqs hub me, or fir en ages ko isi trah plan karo jese american british or indian english ko plan kiya hai". `node tools/build-criticism-registry.js` writes the five series into `_data/mcqSpec.json` (34 hubs, 81 sets, tradition `history`, `theory`, `cultural-studies`, `indian-poetics`, `key-terms`); each hub is a Coming-soon plan page, and no question file or upload exists yet. Cultural Studies, Indian Poetics and Key Terms had hubs but no sets, because none of their articles is live (the owner's rule of 2026-11-27).
+>
+> **Status (2026-12-03): both engines are open for all five series, and the Key Terms demo is published.** The owner said "men chhata hu tum ek test bnao or ek ko free me lgao or ek paid me lagao or ese engine bnao ... agr tagging nahi to tagging bhi karo". One hub of each of the three
+> set-less series now carries **two slots** (Set 1 free, Set 2 paid), so the Upload Centre rows are real **Free** and **Paid** buttons instead of dead "no sets yet" labels. The demo pair is **Key Terms &rarr; Figures of speech**: Set 1 is free (two public files, 20 questions each, open to
+> everyone with no login) and Set 2 is paid (20 medium + 20 hard as `public.mcq_papers` rows, `access = 'paid'`), left at **Draft** so the owner publishes it from `/admin/papers/`. Every question carries a real `topicId` from the master taxonomy (the terms are taxonomy nodes already) and, as the plan
+> says, **no `periodId`**. All 80 questions were checked against the 5,851 public questions on the site; three that repeated a free UP PGT Figures of Speech question were replaced.
 > The one thing already done is the **21 thinker nodes** the owner approved: they are in the master taxonomy and live in the database (section 6).
 > This file replaces version 1 (`docs/literary-theory-mcq-plan.md`, 34 sets for Literary Theory only). The plan is a living file:
 > **when a chapter's article is published, its sets are planned by the same rule and added here.**
@@ -60,6 +65,11 @@
 `node tools/criticism-mcq-plan.js --md`; "Covers" lists the sub-headings of the article that the set draws on.
 **Updated 2026-11-30:** four more articles were published (Marxist Literary Theory, New Historicism and Cultural Materialism, Psychoanalytic Criticism, Myth and
 Archetypal Criticism), so those chapters are now planned by the same rule (4, 3, 3 and 3 sets), and Parts 4 and 5 of Literary Theory now have their whole-part Set 1.
+**Updated 2026-12-03 (owner: "men chhata hu tum ek test bnao or ek ko free me lgao or ek paid me lagao or ese engine bnao"):** Cultural Studies, Indian
+Poetics and Key Terms & Concepts had hubs but no sets, so their rows in the Upload Centre were dead labels ("Free / Paid · no sets yet") and neither engine
+had anywhere to land. One hub of each now carries **two slots**, Set 1 free and Set 2 paid, in a `MANUAL` table in `tools/criticism-mcq-plan.js`. These are the
+only slots whose scope is **the part's own chapters** instead of an article's sub-headings, because none of these articles is written; `--check` still proves
+every chapter of that part sits in exactly one set. When the articles arrive, plan the chapters by the usual rule and drop the manual slot.
 
 ## History of Literary Criticism
 
@@ -248,7 +258,7 @@ Archetypal Criticism), so those chapters are now planned by the same rule (4, 3,
 
 ## Cultural Studies
 
-**Waiting: no article is live yet, so no set is planned.** 3 hubs, 12 chapters. When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least 36 sets.
+**No article of this series is live yet, so the chapter-by-chapter plan is still waiting.** 3 hubs, 12 chapters. When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least 36 sets.
 
 | Hub (named as on the Literary Criticism page) | Chapters waiting |
 |---|---|
@@ -256,9 +266,16 @@ Archetypal Criticism), so those chapters are now planned by the same rule (4, 3,
 | Popular culture, media and subculture | 4 |
 | Identity, diaspora and globalisation | 3 |
 
+**Open for upload now** (owner, 2026-12-03: one hub of each of these three series carries slots so the free and the paid engine both have somewhere to land). The scope is the part's own chapters, not an article.
+
+| Hub | Set | Title | Levels | Layer | Covers |
+|---|---|---|---|---|---|
+| Culture, class and ideology | 1 | Culture, Raymond Williams and the Birmingham School (50 per level) | easy + medium | **free** | Introduction to Cultural Studies; Raymond Williams: Meanings of Culture and Structure of Feeling; Cultural Studies: the Birmingham School |
+| Culture, class and ideology | 2 | Ideology, hegemony and Bourdieu (50 per level) | medium + hard | paid | Ideology and Hegemony; Bourdieu: Class, Taste and Cultural Capital |
+
 ## Indian Poetics
 
-**Waiting: no article is live yet, so no set is planned.** 7 hubs, 35 chapters. When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least 105 sets.
+**No article of this series is live yet, so the chapter-by-chapter plan is still waiting.** 7 hubs, 35 chapters. When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least 105 sets.
 
 | Hub (named as on the Literary Criticism page) | Chapters waiting |
 |---|---|
@@ -270,9 +287,16 @@ Archetypal Criticism), so those chapters are now planned by the same rule (4, 3,
 | Modern Indian aesthetics | 7 |
 | Nativism, the margins and the contemporary | 5 |
 
+**Open for upload now** (owner, 2026-12-03: one hub of each of these three series carries slots so the free and the paid engine both have somewhere to land). The scope is the part's own chapters, not an article.
+
+| Hub | Set | Title | Levels | Layer | Covers |
+|---|---|---|---|---|---|
+| Drama, rasa and the schools | 1 | Bharata, the Natyashastra and the ten types of Sanskrit drama (50 per level) | easy + medium | **free** | Introduction to Indian Poetics; Bharata and the Natyashastra; The Ten Types of Sanskrit Drama |
+| Drama, rasa and the schools | 2 | The Sanskrit dramatists, rasa and the rasa sutra (50 per level) | medium + hard | paid | Sanskrit Dramatists: Bhasa, Kalidasa and Bhavabhuti; Rasa: Bharata's Theory; Interpretations of the Rasa Sutra |
+
 ## Key Terms & Concepts
 
-**Waiting: no article is live yet, so no set is planned.** 8 hubs, 40 chapters, 271 terms (each term has its own article). When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least 120 sets (counting a chapter of terms as one chapter).
+**No article of this series is live yet, so the chapter-by-chapter plan is still waiting.** 8 hubs, 40 chapters, 271 terms (each term has its own article). When an article is published its sets are planned by the same rule. At the owner's minimum of 3 sets per chapter this series will need at least 120 sets (counting a chapter of terms as one chapter).
 
 | Hub (named as on the Literary Criticism page) | Chapters waiting |
 |---|---|
@@ -285,7 +309,14 @@ Archetypal Criticism), so those chapters are now planned by the same rule (4, 3,
 | Terms of criticism | 3 |
 | Terms of modern theory | 7 |
 
-**Totals (ready now):** 77 sets, 7700 questions at the standard 50 per level (the New Criticism set is smaller); 12 of the sets are free, the rest paid.
+**Open for upload now** (owner, 2026-12-03: one hub of each of these three series carries slots so the free and the paid engine both have somewhere to land). The scope is the part's own chapters, not an article.
+
+| Hub | Set | Title | Levels | Layer | Covers |
+|---|---|---|---|---|---|
+| Figures of speech | 1 | Comparison, substitution and address (20 per level) | easy + medium | **free** | Comparing One Thing to Another; Substitution and Address |
+| Figures of speech | 2 | Exaggeration, contrast, symbol and irony (20 per level) | medium + hard | paid | Exaggeration, Understatement and Contrast; Symbol, Allegory and Hidden Meaning; Irony and Wit |
+
+**Totals (ready now):** 83 sets, 8130 questions (most sets are fifty a level; the New Criticism set and the three series' test sets are smaller); 15 of the sets are free, the rest paid.
 
 ## 5. Waiting: chapters with no article yet (not planned)
 The sets of these chapters are planned **the day their article is published**, by the rule in section 2 (at least 3 sets each). Totals are read from the registries.
