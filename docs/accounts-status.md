@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature: full-width intro and closing text prepared; Key Terms: all 271 term thumbnails complete, PR #348)_
+_Last updated: 2026-12-04 (World Literature: full-width intro and closing text, PR #352; Key Terms: all 271 term thumbnails complete, PR #348)_
 
-## World Literature text width — 2026-12-04 (feature branch, awaiting merge approval)
+## World Literature text width — 2026-12-04 (PR #352)
 
 - The owner asked for the **Jump to a region** paragraph and the text at the bottom of `/world-literature/`
   to fill the available content width. Both sections now use `wl-copy`; its direct paragraphs, including
@@ -16,8 +16,7 @@ _Last updated: 2026-12-04 (World Literature: full-width intro and closing text p
   from 679px to the full 1136px content width. All 14 regions, 359 cards and 14 jump targets remain present.
   All **150,295 internal references** across **1,637 HTML pages** resolve. A before/after comparison of
   **3,673 built files** changes only `/world-literature/index.html` and `assets/site.css` (ignoring cache stamps).
-- Branch: `codex/world-literature-text-width`. **Not merged or live yet**; CLAUDE.md rule 5 requires the
-  owner's instruction before merging to `main`.
+- The owner approved merging **PR #352** to `main` on 2026-12-04. Cloudflare Pages publishes from `main`.
 
 ## Key Terms term-strip thumbnails — 2026-12-04 (PR #348)
 
