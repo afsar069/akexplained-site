@@ -4,7 +4,7 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature live on main; taxonomy nodes applied; the master-reference drift fixed)_
+_Last updated: 2026-12-04 (World Literature re-planned to one card per writer, 325 cards, on the branch and NOT merged)_
 
 ## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
 
@@ -14,7 +14,10 @@ _Last updated: 2026-12-04 (World Literature live on main; taxonomy nodes applied
   leke chalti hai na ke sirf ugc net or ye net m bhi hai to agr taggigg nahi to tagging plan bnao or tag bhi karna hai uska
   structure bhi dekho.. or build karo". Earlier: "world wise bnana hai cards", "pehle article plan kro ... topic plan baad m krenge".
 - **What was built:** `/world-literature/`, a hub of **14 region cards**, each opening its own page of chapters and the topics
-  under them — **58 chapters, 313 topics**, every one Coming soon. Ten regions are read in English translation (Greek, Roman,
+  under them. **Re-planned the same day on the owner's word** (the first version put three writers in one card, so a writer's
+  life and works had nowhere to go): now **325 cards — 233 writers, each with a card of their own, and 92 shared topics** — every
+  one Coming soon, in order of time, numbered from 1 inside each region. The 14 region cards themselves were approved and did not
+  change, and nothing had been published (0 live), so no address broke. Ten regions are read in English translation (Greek, Roman,
   French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian) and four are written in
   English (African, Australian and New Zealand, Canadian, Caribbean). Menu item added in all three places, right after Literary
   Criticism. One registry `_data/worldLiterature.js` drives everything; the sitemap lines are a loop, not typed. Full behaviour:
@@ -41,6 +44,9 @@ _Last updated: 2026-12-04 (World Literature live on main; taxonomy nodes applied
   scratch local Postgres 16 with every earlier topic migration run in order, then applied through the connector
   and **read back: 1738 rows before, 1748 after, 0 orphans, all 14 region card nodes `kind = 'period'`** (what
   `mcq_papers_check_body` needs of a `periodId`), children of `new-literatures-in-english` still 4.
+- **WAITING ON THE OWNER after the re-plan: the writer nodes.** The 233 writer cards mostly have **no taxonomy node**
+  (of the sixteen Russian writers only Chekhov had one). Rule 11 says the owner approves every name, so **nothing was
+  drafted or applied for them**. Ask **region by region** &mdash; Russian's twenty-two first &mdash; not in one list of 250.
 - **The nine writers: seven moved, two stayed.** `20261204130000_reparent_world_literature_writers.sql`, same
   test-then-apply-then-read-back: Chekhov → `russian-literature`; Molière, Jean Bodel, Jean Froissart →
   `french-literature`; Petrarch, Pico della Mirandola → `italian-literature`; Ibsen → `scandinavian-literature`.
