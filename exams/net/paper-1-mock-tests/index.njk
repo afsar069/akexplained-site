@@ -1,0 +1,80 @@
+---
+layout: net-layout.njk
+title: UGC NET Paper 1 Mock Tests
+eleventyComputed:
+  description: "Take full-length UGC NET Paper 1 mock tests online, with a clock and a full answer review. The first tests are free, and the rest {% if paidLayer.live %}need the All Access pass{% else %}are open to logged-in students{% endif %}."
+crumb_label: Paper 1 Mock Tests
+eyebrow: Full-length practice papers
+extra_css: /assets/pgt.css
+---
+{#- CLAUDE.md rule 3, rule 17 and rule 27, the same as the English Paper 2 mock tests. Tests 1–2 are
+    FREE slots: their questions are public files, so a slot opens the moment its file is on the site
+    (the free upload engine writes it and the site rebuilds). They carry no data-paper-slot, so
+    assets/paper-list.js never touches them. Slots 3–60 are paid and self-serve-published: each card
+    carries data-paper-slot, and paper-list.js (slot mode) flips it between "Coming soon" and
+    lock/Start from the LIVE paper catalog when the page is opened. What is printed here is the
+    build-time picture, kept as the fallback for no-JS, search engines and a failed read. -#}
+<section class="pgt-practice-index" aria-labelledby="net-p1-mock-title">
+  <header class="pgt-practice-intro">
+    <div>
+      <h2 id="net-p1-mock-title">Choose a mock test</h2>
+      <p>Each test opens as a real paper, with one question at a time, a clock and a full review at the end. Mock Tests 1 and 2 are free for everyone. {% if paidLayer.live %}The other open tests need the <a href="/pass/">All Access pass</a>.{% else %}Log in with a free account to take the other open tests.{% endif %} More tests are coming soon.</p>
+    </div>
+    <span>{{ netPaper1MockTests.total }} tests</span>
+  </header>
+  <div class="pgt-practice-groups"
+       data-paper-slots
+       data-exam-id="{{ netPaper1MockTests.examId }}"
+       data-kind="{{ netPaper1MockTests.kind }}"
+       data-prefix="{{ netPaper1MockTests.prefix }}"
+       data-base="{{ netPaper1MockTests.base }}"
+       data-route="test-{n}/"
+       data-label="Mock Test">
+    {% for group in netPaper1MockTestGroups %}
+    <details class="pgt-practice-group"{% if loop.first %} open{% endif %}>
+      <summary>
+        <img class="pgt-practice-group-icon" src="/assets/icons/tabler/stopwatch.svg" alt="" width="28" height="28">
+        <span>Tests {{ group.startLabel }}&ndash;{{ group.endLabel }}</span>
+        <small>{{ group.tests.length }} tests</small>
+        <img class="pgt-practice-chevron" src="/assets/icons/feather/chevron-down.svg" alt="" width="22" height="22">
+      </summary>
+      <div class="pgt-practice-card-grid">
+        {% for test in group.tests %}
+        {% if test.access == 'free' and test.live %}
+        <div class="pgt-practice-card">
+          <span class="pgt-practice-card-copy"><strong>Mock Test {{ test.label }}</strong><span>{{ test.questionCount }} questions &middot; Free &middot; No login</span></span>
+          <a class="agehub-go is-solid" href="{{ test.url }}" aria-label="Start Mock Test {{ test.number }}">Start</a>
+        </div>
+        {% elif test.access == 'free' %}
+        {#- A free slot with no file yet: a plain box, no link and no arrow (there is nothing to open). -#}
+        <div class="pgt-practice-card">
+          <span class="pgt-practice-card-copy"><strong>Mock Test {{ test.label }}</strong><span>Free &middot; Coming soon</span></span>
+        </div>
+        {% elif test.live %}
+        <div class="pgt-practice-card" data-paper-slot="{{ test.number }}" data-slot-state="live" data-slot-copy="{% if test.questionCount %}{{ test.questionCount }} questions{% endif %}">
+          <span class="pgt-practice-card-copy"><strong>Mock Test {{ test.label }}</strong>{% if test.questionCount %}<span>{{ test.questionCount }} questions</span>{% endif %}</span>
+          <a class="agehub-go agehub-go-lock" data-guest-only hidden href="/login/?next={{ test.url | urlencode }}" aria-label="Mock Test {{ test.number }} needs a login. Log in to open it." title="Log in to open Mock Test {{ test.number }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+          <a class="agehub-go is-solid" data-auth-only data-pass-start hidden href="{{ test.url }}">Start</a>
+        </div>
+        {% else %}
+        <a class="pgt-practice-card" data-paper-slot="{{ test.number }}" data-slot-state="soon" data-slot-copy="" href="{{ test.url }}" aria-label="Mock Test {{ test.number }} — coming soon">
+          <span class="pgt-practice-card-copy">
+            <strong>Mock Test {{ test.label }}</strong>
+            <span>Coming soon</span>
+          </span>
+          <img src="/assets/icons/feather/arrow-right.svg" alt="" width="24" height="24">
+        </a>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="net-reading net-pyq-note" aria-labelledby="net-p1-mock-note-title">
+  <h2 id="net-p1-mock-note-title">How these tests work</h2>
+  <p>A mock test follows the shape of the real UGC NET Paper 1, the General Paper that every subject takes. You choose how many questions and how long you want, answer one question at a time with a clock running, and see your score, the right answers and the explanations at the end. You can take a test again, and practise only the questions you missed.</p>
+  <p>On a free test, your answers stay in this browser. Log in if you also want your results kept with your account. {% if paidLayer.live %}A test with a padlock opens with the <a href="/pass/">All Access pass</a>.{% else %}A test with a padlock needs a free login to open.{% endif %} <a href="/exams/net/paper-1-pyqs/">Paper 1 previous-year papers</a> &middot; <a href="/exams/net/paper-1-mcqs/">Paper 1 MCQs</a> &middot; <a href="/exams/net/">Back to NET preparation</a></p>
+</section>
+<script src="/assets/paper-list.js" defer></script>

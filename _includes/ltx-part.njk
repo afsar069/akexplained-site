@@ -41,10 +41,13 @@
 {%- endif %}
 {%- endmacro -%}
 
+{#- Series apna shabd de sakti hai: World Literature ke liye "Region", warna "Part" (purana text). -#}
+{%- set unitWord = series.unit or "Part" -%}
+{%- set unitsWord = series.unitPlural or "parts" -%}
 <section class="pagehead">
   <span class="mark" aria-hidden="true">{{ part.number }}</span>
   <div class="wrap">
-    <p class="eyebrow">{{ series.name }} · Part {{ part.number }} of {{ series.parts | length }}</p>
+    <p class="eyebrow">{{ series.name }} · {{ unitWord }} {{ part.number }} of {{ series.parts | length }}</p>
     <h1>{{ part.name }}</h1>
     <p class="lede">{{ part.summary }}</p>
   </div>
@@ -52,8 +55,8 @@
 
 <section style="border-top:1px solid var(--border)">
   <div class="wrap">
-    <p class="ltx-back"><a href="{{ series.back }}">&larr; All parts</a></p>
-    <h2>Chapters in this part</h2>
+    <p class="ltx-back"><a href="{{ series.back }}">&larr; All {{ unitsWord }}</a></p>
+    <h2>Chapters in this {{ unitWord | lower }}</h2>
     <p>{% if series.note %}{{ series.note }}{% else %}{% if part.count == 1 %}One chapter{% else %}{{ part.count }} chapters{% endif %}, in order. Each chapter is one article. It opens with the thinkers of that school, and every name leads to a page of its own.{% endif %}</p>
     <ol class="grid ltx-chcards">
       {%- for ch in part.chapters %}
@@ -89,12 +92,12 @@
     <nav class="ltx-nav" aria-label="Other parts">
       {%- if part.prev %}
       <a class="ltx-nav-link" href="{{ part.prev.href }}">
-        <span>&larr; Part {{ part.prev.number }}</span><strong>{{ part.prev.name }}</strong>
+        <span>&larr; {{ unitWord }} {{ part.prev.number }}</span><strong>{{ part.prev.name }}</strong>
       </a>
       {%- else %}<span></span>{%- endif %}
       {%- if part.next %}
       <a class="ltx-nav-link ltx-nav-next" href="{{ part.next.href }}">
-        <span>Part {{ part.next.number }} &rarr;</span><strong>{{ part.next.name }}</strong>
+        <span>{{ unitWord }} {{ part.next.number }} &rarr;</span><strong>{{ part.next.name }}</strong>
       </a>
       {%- else %}<span></span>{%- endif %}
     </nav>

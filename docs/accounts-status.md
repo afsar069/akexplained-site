@@ -4,9 +4,120 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-03 (the Literary Criticism MCQ slots and the Key Terms free+paid demo below; the UGC NET Paper 1 MCQ engine, the Paper 1 PYQ engines and the Upload centre earlier the same day); 2026-12-02 (UGC NET English Paper 2 mock tests and the free test engine); the global free trial, profile photo uploads, the Marks tile and the dropped index are from 2026-11-29; the Daily quiz engine and the free MCQ engine are from 2026-11-27; the article engine entries are from 2026-11-26; the Indian English entries are from 2026-11-24, and the rest were last read from the live database on 2026-11-19._
+_Last updated: 2026-12-04 (article navigation merged to main; World Literature live; master-reference drift fixed)_
 
-## Literary Criticism MCQs — the three set-less series opened, plus a free+paid demo pair, 2026-12-03 (paid row in the DB as **Draft**; site code on branch `claude/wonderful-euler-3wu9ua`, NOT merged)
+## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
+
+- Audited all **55 notes articles** on current main (`2030b76`): **19 had no navigation at the end** — all 5 American
+  Literature articles, all 6 Indian English Literature articles and all 8 History of Literary Criticism articles.
+- Extended the existing `_data/eleventyComputed.js` fallback to these three series. Their existing registries supply the order,
+  `notesIndex.js` supplies the article titles, and only written articles are linked. Each series stays separate; the first and
+  last articles have only the available neighbour. Explicit `prev:` / `next:` links still win.
+- **Validation:** clean Eleventy build (1506 pages); all 55 articles now have end navigation; exactly the 19 affected HTML pages
+  changed, with the other built files byte-identical. All **104,732 internal link occurrences** resolved, including redirects.
+  Playwright with mocked Supabase passed **38 article/viewport checks** (375px and 1280px) and **64 forward/back link clicks**;
+  labels, titles, end placement, series boundaries and touch targets passed. All **56 existing front-matter links** were preserved.
+- No database or access changes. The owner approved merging PR #338 to `main` on 2026-12-04; Cloudflare Pages rebuilds from `main`.
+
+## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
+
+- **What the owner asked for (Hinglish):** "ek alag section banega word literature ka ek pura page jo literary theory ki trah
+  menu me list hoga .. ye ek hub page hoga jisme greek roman african australiaan or jo bhi list m aata hai unke cards honge jab
+  usar unko kholega to unke andar topic milenge hai country ke . Ye english literature m aata hia or hamro website pura literature
+  leke chalti hai na ke sirf ugc net or ye net m bhi hai to agr taggigg nahi to tagging plan bnao or tag bhi karna hai uska
+  structure bhi dekho.. or build karo". Earlier: "world wise bnana hai cards", "pehle article plan kro ... topic plan baad m krenge".
+- **What was built:** `/world-literature/`, a hub of **14 region cards**, each opening its own page of chapters and the topics
+  under them — **58 chapters, 313 topics**, every one Coming soon. Ten regions are read in English translation (Greek, Roman,
+  French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian) and four are written in
+  English (African, Australian and New Zealand, Canadian, Caribbean). Menu item added in all three places, right after Literary
+  Criticism. One registry `_data/worldLiterature.js` drives everything; the sitemap lines are a loop, not typed. Full behaviour:
+  CLAUDE.md rule 3. Full plan and evidence: `docs/world-literature-scope.md`.
+- **No new page pattern.** It is the fourth copy of the Literary Theory / Cultural Studies / Indian Poetics shape, through the same
+  shared include `_includes/ltx-part.njk`, which learned two optional words (`series.unit`, `series.unitPlural`) so a "Part" can
+  read as a "Region". Left out, the include prints its old text exactly: the built site was diffed against `main` and, apart from
+  the new folder, **every existing page differs only by the new menu `<li>`** — 1490 pages checked, and only three changed for a
+  real reason (`sitemap.xml`, and the two `/admin/` article pages, which now know the 58 new planned chapters).
+- **NET, checked from the source, not from memory (rule 14):** the official UGC NET Bureau syllabus for English (code 30) was
+  downloaded and read in this session (`https://ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/30/English_English.pdf`; the
+  `www.` host is blocked by the environment's network policy, the bare host is allowed). **It gives only the ten unit titles, with
+  no topic and no author under any of them**, and its own note says the first four units "will cover all literatures in English".
+  **So the owner is right that there is no World Literature unit, but the second half of their sentence — that it is in the
+  syllabus — is not true of the official text, and the site does not say it.** What the site says instead is what the papers do:
+  our own free 2012 English papers carry **sixteen** questions on world writers (Goethe and Herder on the concept of "World
+  Literature", Judith Wright, Patrick White, Tolstoy, Dante, Brecht, Kafka, Homer, Aristophanes, Dostoevsky, Borges, Aristotle,
+  Rilke and more), each one listed with its question number in the scope doc.
+- **Tagging — APPROVED AND APPLIED (owner said yes, 2026-12-04).** Four of the fourteen regions already had
+  nodes: African, Australian, Canadian and Caribbean are `kind = 'period'` under `new-literatures-in-english`
+  (they are written in English), with writers and works under them. Nothing about them was touched. The other
+  ten got **one `period` node each under `world-literature`** (the area had no sub-structure at all — just nine
+  writers sitting directly under it): `20261204120000_add_world_literature_region_nodes.sql`. Tested first on a
+  scratch local Postgres 16 with every earlier topic migration run in order, then applied through the connector
+  and **read back: 1738 rows before, 1748 after, 0 orphans, all 14 region card nodes `kind = 'period'`** (what
+  `mcq_papers_check_body` needs of a `periodId`), children of `new-literatures-in-english` still 4.
+- **The nine writers: seven moved, two stayed.** `20261204130000_reparent_world_literature_writers.sql`, same
+  test-then-apply-then-read-back: Chekhov → `russian-literature`; Molière, Jean Bodel, Jean Froissart →
+  `french-literature`; Petrarch, Pico della Mirandola → `italian-literature`; Ibsen → `scandinavian-literature`.
+  **Erasmus and Hugh of Saint Victor were deliberately left under the area** — both wrote in Latin and belong to
+  no one region's literature. Row count unchanged at 1748, 0 orphans, idempotent. **No id changed, only
+  `parent_id`**, so every `attempts` row, every `topicId` and every `exam_topics` row works exactly as before.
+- **Advisors: no new finding.** The two standing `SECURITY DEFINER` WARNs (`leaderboard()`, `admin_clear_photo`)
+  are unchanged. A third WARN — leaked-password protection off in Auth — is an account setting unrelated to this
+  work; the owner can switch it on in Supabase → Authentication if they want it.
+- **Repo files updated in the same commit:** `taxonomy-world-literature.csv`, `taxonomy-master-reference.csv`,
+  the tagger skill's copy at `tools/mcq-tagger-skill/references/`, and `python3 tools/build_skill_zip.py` was run
+  so `--check` is clean again (it had been out of date since the 2026-12-03 `validate_mcq.py` fix; the rebuild
+  carries both). The build gate now reads **1748 valid topic ids** and all 111 question files still pass.
+- **The master-reference drift: FOUND, then FIXED the same day on the owner's word.** Comparing
+  `taxonomy-master-reference.csv` with the live database row by row showed **49 rows disagreeing**: 23 whose
+  `kind` the database calls `movement` and the CSV called `concept` (aestheticism, romanticism, modernism,
+  the-lake-poets, university-wits, the-war-poets and the rest), and **26 writers the CSV filed under their school
+  instead of their period** — the four Cavalier poets under `cavalier-poets` rather than `jacobean`, the war poets
+  under `the-war-poets` rather than `modern`, the Beats and confessionals rather than `american-contemporary`, the
+  Graveyard and Gothic writers rather than `augustan-age`, the Pre-Raphaelites rather than `victorian-age`, and
+  Larkin, Beckett and Osborne rather than `contemporary`.
+- **The database was right on both counts**, and this is checkable, not a judgement call: CLAUDE.md rule 11 states
+  the convention outright — *"a writer sits directly under its period; named schools are `movement` siblings"* —
+  and **the per-area CSVs needed no change at all** (`taxonomy-british-v2.csv`, `taxonomy-american.csv` and the
+  rest were already correct), so only the master reference, which is built from them, had gone stale.
+- **So NOTHING in the database was touched and there is no migration for this.** The two master copies
+  (`supabase/data/` and `tools/mcq-tagger-skill/references/`) were corrected, the tagger skill zip was rebuilt, and
+  the whole file was then compared against the live database: **all 1748 rows, every id, name, kind and parent, give
+  the same fingerprint on both sides (`6c59ffb32c70686f9c2b5c8f0e6018db`)**. The build gate still reads 1748 valid
+  topic ids, all 111 question files pass, and the 124 Playwright checks are still green.
+- **Nothing had been broken by the drift** — `tools/check-topics.js` only asks whether a `topicId` exists and whether
+  a `periodId` is `kind = 'period'`, and both of those always matched on both sides. It was a reference file that
+  disagreed with the live data, which is a trap for whoever reads it next.
+
+
+## UP PGT is COMPLETE — off the build list, 2026-12-04 (owner's word)
+
+- **The owner's words:** "Up pgt ko exclude kr do q k vo complete ho chuka h", then, when asked what to take out,
+  "Hatana kahin se nhi hai bas sb usko building list m nhi rakhna h".
+- **So: nothing was removed, switched off or changed on the site or in the database.** The UP PGT hub, the MCQ days, the mock
+  tests, the PYQs, the syllabus downloads and both upload destinations are exactly as they were, and the owner can still upload a
+  day, a test or a year any time (all three are self-serve, rules 17 and 23). Only the **planning** changed: UP PGT is no longer
+  something to build, so do not plan UP PGT work, and do not suggest it unasked.
+- **Live on 2026-12-04** (read from `paper_catalog`): **43 MCQ days, 45 mock tests, 9 PYQ years**, plus the free days 1–10, the
+  free mock tests 1–5 and the free PYQ years 2000, 2002 and 2006.
+- **Not pending, by design:** the unfilled day and mock-test slots up to 60 show "Coming soon" and are meant to. They are the
+  owner's to fill, not a build task.
+- Recorded in `docs/future-plans.md` too (the section 3 bullet and section 7.1).
+
+## UGC NET Paper 1 mock tests — free and paid engines, 2026-12-03 (**merged to main**, PR #332, merge commit `770f3e7`)
+
+- **What the owner asked for (Hinglish):** a screenshot of the `/admin/` Upload centre showing the **Paper 1 mock tests** row as two dead labels, with "paper 1 ka mock test ka engine nahi bna hai, iska bhi bnao".
+- **What was built:** the UGC NET English (Paper 2) mock-test series again, for the General Paper, in the same shape, so there is one thing to maintain and not two. New hub `/exams/net/paper-1-mock-tests/` with **60 slots in six groups of ten** (`_data/netPaper1MockTests.js`, `_data/netPaper1MockTestGroups.js`, `index.njk` / `test.njk` / `review.njk`, `_includes/net-paper1-mock-cbt.njk`). Tests **1 and 2 are FREE** (public files, no registry line); **3 to 60 are PAID and self-serve** (rule 17), pre-built with `data-gated` + `data-catalog-check`, hub cards flipped by `assets/paper-list.js` in slot mode.
+- **Both upload engines:** FREE is one new row in `_data/freePaperSeries.js` and the twin row in `SERIES` of `supabase/functions/publish-free-paper/check.ts`; PAID is the new destination `net-paper1-mock` in `_data/paperDestinations.js` (`untagged: true`, numbers 3 to 60). Nothing else needed building: both pages are data-driven.
+- **NO MIGRATION AND NO SCHEMA CHANGE.** Paper 1 questions carry no `topicId` (the master taxonomy has no Paper 1 topics, rule 11), and the live trigger already allows that for **every** id starting `ugc-net-paper-1-` (`20261203120000_net_paper_1_untagged.sql`, a prefix match), so these mock tests were covered the day they were named. A tag that IS given must still be a real node. The id has no 4-digit year, so the **normal** 10-shared-question duplicate rule applies, not the previous-year one.
+- **The one live change: the Edge Function `publish-free-paper` was redeployed** (version 1 &rarr; **version 2**, 2026-12-03, `verify_jwt` still false). Only `check.ts` changed (the one new series row); `index.ts` was uploaded unchanged. Read back and compared, and the health check answers **"Please log in first."** with no token, which also proves both files parse and link. No secret moved.
+- **The free page learned `?series=<id>`** (`assets/upload-free-paper.js`), because with two series none preselects itself any more. It only preselects: every series stays in the list, an unknown id is ignored.
+- **Doors opened:** `paper-1-mock-tests` in `_data/netResources.json` is `available` with an **Open** badge; `/quizzes/mock-tests/` has its own **UGC NET Paper 1** card (Coming soon, no link, until a test is open); the Upload centre row is two real buttons; the hub has a sitemap line and live slots will add theirs.
+- **Nothing was invented (rule 2):** no Paper 1 mock test exists yet. Both free slots say "Free &middot; Coming soon" and every paid slot says "Coming soon". The owner publishes the questions &mdash; free at `/admin/upload-free-paper/` (series **UGC NET Paper 1 — Mock Test**, numbers 1 to 2), paid at `/admin/upload-paper/` (destination **UGC NET Paper 1 — Mock Test**, numbers 3 to 60) then Live on `/admin/papers/`.
+- **Checked:** `npx @11ty/eleventy` clean (1491 files, 121 new); no broken internal links across 1490 pages; **98 checks** &mdash; 29 on the hub and test pages, 42 on the two upload pages, 14 regressions (Paper 2 hub, NET hub, mock front door, Upload centre), 13 Node unit checks on `check.ts`.
+- **Not proven from a session:** a real publish with the live GitHub token, and the live site itself (rule 14). The owner's first real publish is the end-to-end proof, as it was for `publish-paper1`.
+- **Merged** on the owner's word ("Yes kr do"): `main` had moved on by 7 commits, so `origin/main` was merged into the branch first, the site rebuilt, the link check re-run and all 98 checks re-run green, then PR #332 was merged (merge commit `770f3e7`). Cloudflare Pages builds `main`, so the hub is live at **https://akexplained.com/exams/net/paper-1-mock-tests/** with every slot Coming soon until the owner publishes a test.
+
+## Literary Criticism MCQs — the three set-less series opened, plus a free+paid demo pair, 2026-12-03 (**merged to main**, PR #328; the paid row is in the DB as **Draft** until the owner marks it Live)
 
 - **What the owner asked for (Hinglish):** a screenshot of `/admin/` showing the **Cultural Studies**, **Indian Poetics** and **Key Terms & Concepts** rows as dead labels, with "admin page par jo screen shot me dikhai de rahe hai unka free or paid engine nahi bana hai, men chhata hu tum ek test bnao or ek ko free me lgao or ek paid me lagao or ese engine bnao, inka jese upar bna hua hai, agr tagging nahi to tagging bhi karo, matlab jo karna hai karo bas ye feature enable karo". They then chose the **Key Terms demo**: open all three series' engines, Claude writes one authentic free set and one paid set, the owner uploads their own for the other two series.
 - **What was actually wrong:** not a missing engine. The five criticism upload destinations and the free MCQ page already supported all five series; those three series simply had **no planned slot** in `_data/mcqSpec.json` (their articles are not written, owner's rule of 2026-11-27), and `_data/uploadCentre.js` is data-driven, so with nothing planned it printed "Free &middot; no sets yet" / "Paid &middot; no sets yet". Planning the slots turned all six rows into real Free and Paid buttons with **no change to the Upload Centre**.
@@ -17,7 +128,7 @@ _Last updated: 2026-12-03 (the Literary Criticism MCQ slots and the Key Terms fr
 - **Authenticity:** all 80 questions were checked against the **5,851 public questions** on the site. Three repeated a free UP PGT Figures of Speech question (the Mercutio pun, "the pen is mightier than the sword", who coined "pathetic fallacy") and were replaced; two that share only a quotation with a question asking something else were kept. Sources are Wikipedia pages confirmed by search; where a term had no confirmed page of its own, the confirmed glossary page that defines it is used (nothing guessed).
 - **Three tool fixes that this uncovered** (each predated the criticism series and wrongly failed a correct file): `validate_mcq.py` now accepts a part-page `notes` link and a registry chapter slug as a topic key; `make_gated_sql.py` takes `--access paid` (it only offered `login`, from before the pass launched), accepts a self-serve slot that states no `access`/`rev`, and no longer calls a criticism question untagged for lacking a `periodId` it must not have. One copy bug fixed too: the Upload Centre said "1 are already on the website".
 - **Checked:** `node tools/criticism-mcq-plan.js --check` and the registry tool clean; `npx @11ty/eleventy` clean (1371 files); no broken internal links across 1370 pages; **47 Playwright checks** with Supabase mocked (guest and non-admin on `/admin/`, all six rows and their links, the MCQ hub card and series page, the hub with Set 2 draft / live-as-guest / live-as-student-without-a-pass, the free set opening and answering, the paid set saying "not open yet" while draft and opening from the database once live with a pass, 375px on three pages).
-- **Not merged** (rule 5): the branch waits for the owner's "live kar do". Until then the free files are not on akexplained.com, which is why Set 2 was left Draft &mdash; a Live row would otherwise flip the Key Terms card on the already-published `/quizzes/mcq/`.
+- **Merged** (rule 5): the owner said "Yes, main par merge kar do" on 2026-12-03, so PR #328 is merged to main (merge commit `b989a7b`) and Cloudflare has rebuilt. The free Set 1 is live on akexplained.com. **Set 2 is still Draft on purpose** &mdash; the owner publishes it from `/admin/papers/`, which is the point of the demo; now that the pages are on main, marking it Live is safe and needs no rebuild.
 
 ## UGC NET Paper 1 MCQs — topic-wise practice by unit, free and login/paid, 2026-12-03 (DB row for the test set + Edge Function live; site code merged to main)
 
