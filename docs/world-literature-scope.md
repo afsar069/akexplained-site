@@ -101,8 +101,9 @@ on the site and not a new one:
   2026-12-04 it is laid out like the Literary Criticism hub (owner: "main section fir uske sare topics"), with the
   exact Literary Theory chapter card (owner: "mujhe vahi design chhaiye jo desgin literary theory ka bnaya hua hai"):
   **each region is a section and all of its cards are on the hub page**, each card labelled "Card N" with its topic list
-  inside it, from the shared macro `_includes/ltx-chcards.njk`, and the region's own painting in the section header
-  (text on the left, painting on the right; above the text on a phone).
+  inside it, from the shared macro `_includes/ltx-chcards.njk`. A section is only the heading, the region's one
+  paragraph and the cards (owner, 2026-12-04: the second paragraph and the painting were removed); the cards are small,
+  five to a line on a wide screen, white on a section background that alternates soft teal and sand.
 - `/world-literature/<region>/` — **no page any more** (owner, 2026-12-04: "region pages ko hub par redirect kar do").
   It first showed a region's chapters with the topics under each (owner: "unke andar topic milenge hai country ke"),
   but the hub section shows exactly the same cards, so it was a duplicate. `world-literature/region.njk` was deleted

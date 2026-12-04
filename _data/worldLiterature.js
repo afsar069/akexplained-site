@@ -5367,14 +5367,6 @@ module.exports = regions.map(function (r, i) {
     });
   });
   const writers = r.chapters.filter(function (c) { return c.kind === "writer"; }).length;
-  const hasWriterPortraits = chapters.some(c => c.kind === "writer" && c.picture);
-  // Hub par region ke section ki doosri line: kitne cards, kitne writer cards, aur ye literature
-  // translation me padhi jaati hai ya English me likhi gayi hai.
-  const note =
-    r.chapters.length + " cards, in order of time. " + writers +
-    " of them are writers, with that writer's life and works in one place; the rest are topics " +
-    "the whole region shares. " + r.reading + "." +
-    (hasWriterPortraits ? " Writer portraits are modern painted interpretations." : "");
   return Object.assign({}, r, {
     number: i + 1,
     // Region ka apna page nahi hai (owner, 2026-12-04): hub par uska section hi uska ghar hai. Purane
@@ -5384,7 +5376,6 @@ module.exports = regions.map(function (r, i) {
     writerCount: writers,
     chapters: chapters,
     liveCount: chapters.filter(function (c) { return c.live; }).length,
-    note: note,
     picture: pic(r.image, r.alt)
   });
 });
