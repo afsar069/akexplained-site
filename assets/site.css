@@ -4818,6 +4818,8 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
    - card safed (#fff), section ka rang halka teal / halka sand baari-baari se, border aur parchhai ke saath, taaki
      card kisi section me background me ghul na jaaye. Section ka rang card ke rang se kam se kam ~1.1 contrast ka hai
      aur border use alag karta hai; "Coming soon" card bhi safed hai, farq uski dashed border se dikhta hai. */
+/* Hub ke intro aur aakhri section ka text poori content width mein. */
+.wl-copy > .wrap > p{max-width:none}
 .wl-jump{margin:16px 0 14px}
 .wl-region{background:#E4EEEB;border-top:1px solid #C3D6D0;scroll-margin-top:84px}
 .wl-region-alt{background:#F1EAD5;border-top-color:#DCD1B1}
