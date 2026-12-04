@@ -4809,13 +4809,43 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 }
 
 /* ---------- World Literature hub (owner, 2026-12-04) ----------
-   /world-literature/ Literary Theory jaisa hai: har region ek section (h2), aur us region ke saare
-   chapter cards usi page par. Card aur grid wahi `.ltx-card` / `.ltx-chcards` hain jo part pages par
-   hain (teen ek line me, do 1120px se neeche, phone par patli row), isliye yahan sirf section ki
-   apni cheezein hain: region chips, section ke beech ka rang, aur jump ke baad sticky bar se bachna. */
+   /world-literature/ Literary Theory jaisa hai: har region ek section (h2 + uska pehla paragraph), aur us region ke
+   saare cards usi page par. Card markup wahi `.ltx-card` / `.ltx-chcards` hai jo part pages par hai, isliye yahan sirf
+   hub ki apni cheezein hain (owner, 2026-12-04: "cards bade hain, chhote karke ek line me 5 laga do, or background
+   or card ke colour me difference hona chahiye"; header me painting aur doosra paragraph nahi):
+   - cards chhote: ek line me 5 (1240px se), 4 (900px se), 3 (640px se), 2 (560px se); phone par wahi patli row jo
+     baaki series par hai (phone ka rule `@media(max-width:559px)` upar hai, isliye yahan sab min-width par hai);
+   - card safed (#fff), section ka rang halka teal / halka sand baari-baari se, border aur parchhai ke saath, taaki
+     card kisi section me background me ghul na jaaye. Section ka rang card ke rang se kam se kam ~1.1 contrast ka hai
+     aur border use alag karta hai; "Coming soon" card bhi safed hai, farq uski dashed border se dikhta hai. */
 .wl-jump{margin:16px 0 14px}
-.wl-region{border-top:1px solid var(--border);scroll-margin-top:84px}
-.wl-region-alt{background:linear-gradient(180deg,var(--cream),var(--bg))}
+.wl-region{background:#E4EEEB;border-top:1px solid #C3D6D0;scroll-margin-top:84px}
+.wl-region-alt{background:#F1EAD5;border-top-color:#DCD1B1}
+.wl-region .ltx-card{
+  background:#fff;border-color:#CBC4AB;
+  box-shadow:0 1px 2px rgba(22,48,74,.10),0 8px 16px -10px rgba(22,48,74,.30);
+}
+.wl-region .ltx-card-soon{border-style:dashed;border-color:#B9B096}
+.wl-region .ltx-card-soon:hover{border-color:#B9B096;box-shadow:0 1px 2px rgba(22,48,74,.10),0 8px 16px -10px rgba(22,48,74,.30)}
+.wl-region a.ltx-card:hover{border-color:var(--teal);box-shadow:var(--glow),0 14px 26px -12px rgba(22,48,74,.34)}
+@media(min-width:560px){
+  .wl-region .ltx-chcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .wl-region .ltx-card{padding:8px 8px 11px;border-radius:12px}
+  .wl-region .ltx-thumb{margin-bottom:8px;border-radius:9px}
+  .wl-region .ltx-fig{font-size:2rem}
+  .wl-region .ltx-meta{margin:0 2px 2px;font-size:.62rem}
+  .wl-region .ltx-name{margin:0 2px 4px;font-size:.9rem;line-height:1.22}
+  .wl-region .ltx-sum{margin:0 2px;font-size:.74rem;line-height:1.42}
+  .wl-region .ltx-subs{margin:8px 2px 0;padding-top:8px;gap:3px}
+  .wl-region .ltx-subs li{padding-left:12px;font-size:.72rem;line-height:1.36}
+  .wl-region .ltx-subs li::before{left:1px;top:.5em;width:4px;height:4px}
+  .wl-region .ltx-cta{padding:9px 2px 0}
+  .wl-region .ltx-ch-soon{font-size:.62rem}
+  .wl-region .ltx-ch-go{min-height:32px;padding:0 12px;font-size:.82rem}
+}
+@media(min-width:640px){.wl-region .ltx-chcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.wl-region .ltx-chcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1240px){.wl-region .ltx-chcards{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 /* ---------- /admin/upload-article/ ka preview (owner, 2026-11-26) ----------
    Article ko publish se pehle usi design me dikhane ke liye ek framed box.

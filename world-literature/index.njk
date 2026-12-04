@@ -10,7 +10,12 @@ description: "World literature for English students — Greek, Roman, French, Ru
     topics ki list, Coming soon / Read) — markup _includes/ltx-chcards.njk me, region page ke saath saanjha.
     Region ka apna page ab nahi hai (owner, 2026-12-04): purane /world-literature/<slug>/ pate _redirects se
     yahin ke #<slug> anchor par aate hain, aur MCQ hubs ka "notes" link bhi wahi anchor hai. Sab kuch
-    _data/worldLiterature.js se — koi card ya number yahan haath se nahi likha. -#}
+    _data/worldLiterature.js se — koi card ya number yahan haath se nahi likha.
+    Card par "Card N" likha aata hai (owner 2026-12-04, "Chapter N" nahi). Section ka header sirf heading + region ka
+    pehla paragraph hai (owner, 2026-12-04: doosra paragraph aur painting hata do), phir cards: chhote, ek line me 5
+    (assets/site.css `.wl-region .ltx-chcards`), safed card, section ka rang halka sand / halka teal baari-baari se,
+    taaki card aur background alag dikhein. Region ki painting is page par ab nahi lagti (files assets/world-literature/
+    me hain, registry me `picture` bhi, MCQ hub cards use karte hain). -#}
 {% from "ltx-chcards.njk" import chcards %}
 
 <section class="pagehead">
@@ -25,13 +30,13 @@ description: "World literature for English students — Greek, Roman, French, Ru
 <section style="border-top:1px solid var(--border)">
   <div class="wrap">
     <h2>Jump to a region</h2>
-    <p>Each of the {{ worldLiteratureTotals.regions }} regions below is a section of its own. In a section you get one chapter for every writer, and one for every topic the whole region shares &mdash; a movement, a verse form, a theatre, an idea &mdash; in order of time, with the topics each chapter covers listed inside it. Some of these literatures are read in English translation; others &mdash; African, Australian, New Zealand, Canadian and Caribbean writing &mdash; were written in English, and each section says which.</p>
+    <p>Each of the {{ worldLiteratureTotals.regions }} regions below is a section of its own. In a section you get one card for every writer, and one for every topic the whole region shares &mdash; a movement, a verse form, a theatre, an idea &mdash; in order of time, with the topics each card covers listed inside it. Some of these literatures are read in English translation; others &mdash; African, Australian, New Zealand, Canadian and Caribbean writing &mdash; were written in English. The pictures on the cards are modern painted interpretations, not historical images.</p>
     <nav class="chips wl-jump" aria-label="Jump to a region">
       {%- for region in worldLiterature %}
       <a class="chip" href="#{{ region.slug }}">{{ region.name | replace(" Literature", "") }}</a>
       {%- endfor %}
     </nav>
-    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} chapters &middot; {{ worldLiteratureTotals.writers }} writers &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
+    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} cards &middot; {{ worldLiteratureTotals.writers }} writers &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
   </div>
 </section>
 {%- for region in worldLiterature %}
@@ -40,10 +45,8 @@ description: "World literature for English students — Greek, Roman, French, Ru
   <div class="wrap">
     <h2>{{ region.name }}</h2>
     <p>{{ region.summary }}</p>
-    <p>{{ region.note }}</p>
-    <ol class="grid ltx-chcards">{{ chcards(region.chapters) }}
+    <ol class="grid ltx-chcards">{{ chcards(region.chapters, "Card") }}
     </ol>
-    <p class="meta">{{ region.count }} chapters &middot; {{ region.writerCount }} writers{% if region.liveCount == 0 %} &middot; Articles coming soon{% endif %}</p>
   </div>
 </section>
 {%- endfor %}
