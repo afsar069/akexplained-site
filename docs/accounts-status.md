@@ -4,7 +4,7 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (article navigation merged to main; World Literature live; master-reference drift fixed)_
+_Last updated: 2026-12-04 (World Literature: 359 cards, one per writer; all 219 writer taxonomy nodes applied)_
 
 ## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
 
@@ -27,16 +27,28 @@ _Last updated: 2026-12-04 (article navigation merged to main; World Literature l
   leke chalti hai na ke sirf ugc net or ye net m bhi hai to agr taggigg nahi to tagging plan bnao or tag bhi karna hai uska
   structure bhi dekho.. or build karo". Earlier: "world wise bnana hai cards", "pehle article plan kro ... topic plan baad m krenge".
 - **What was built:** `/world-literature/`, a hub of **14 region cards**, each opening its own page of chapters and the topics
-  under them — **58 chapters, 313 topics**, every one Coming soon. Ten regions are read in English translation (Greek, Roman,
+  under them. **Re-planned the same day on the owner's word** (the first version put three writers in one card, so a writer's
+  life and works had nowhere to go): now **359 cards — 266 writers, each with a card of their own, and 93 shared topics** — every
+  one Coming soon, in order of time, numbered from 1 inside each region. The 14 region cards themselves were approved and did not
+  change, and nothing had been published (0 live), so no address broke. Ten regions are read in English translation (Greek, Roman,
   French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian) and four are written in
   English (African, Australian and New Zealand, Canadian, Caribbean). Menu item added in all three places, right after Literary
   Criticism. One registry `_data/worldLiterature.js` drives everything; the sitemap lines are a loop, not typed. Full behaviour:
   CLAUDE.md rule 3. Full plan and evidence: `docs/world-literature-scope.md`.
+- **The artwork of the first plan, re-matched (2026-12-04).** While this branch was being finished, `main` gained 72 painted
+  pictures for World Literature (PR #340): the 14 region cards and the 58 grouped chapter cards of the **first** plan. The
+  re-plan had replaced those 58 cards, so the pictures were matched again by hand: **all 14 region pictures carry over**, and
+  **16 chapter pictures** where the new card is the same card under a new slug (the fourteen introductions, `african-negritude`
+  which kept its slug, and `latin-american-boom` &rarr; `spanish-the-latin-american-boom`). The other **42 files are kept unused
+  on purpose** &mdash; a picture painted for a group (*Greek Tragedy*, *The Great Russian Novel*, *Japanese Literature*) does not
+  honestly stand for one writer, so none was attached to a writer card; the owner can point any of them at a card with two lines
+  in the registry. So 30 of the 359 cards have artwork and the rest show their number on a plain tinted panel, which is a
+  finished look. The list of the 42 is in `docs/world-literature-scope.md`.
 - **No new page pattern.** It is the fourth copy of the Literary Theory / Cultural Studies / Indian Poetics shape, through the same
   shared include `_includes/ltx-part.njk`, which learned two optional words (`series.unit`, `series.unitPlural`) so a "Part" can
   read as a "Region". Left out, the include prints its old text exactly: the built site was diffed against `main` and, apart from
   the new folder, **every existing page differs only by the new menu `<li>`** — 1490 pages checked, and only three changed for a
-  real reason (`sitemap.xml`, and the two `/admin/` article pages, which now know the 58 new planned chapters).
+  real reason (`sitemap.xml`, and the two `/admin/` article pages, which now know the new planned chapters: 58 at first, 359 after the re-plan).
 - **NET, checked from the source, not from memory (rule 14):** the official UGC NET Bureau syllabus for English (code 30) was
   downloaded and read in this session (`https://ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/30/English_English.pdf`; the
   `www.` host is blocked by the environment's network policy, the bare host is allowed). **It gives only the ten unit titles, with
@@ -54,6 +66,28 @@ _Last updated: 2026-12-04 (article navigation merged to main; World Literature l
   scratch local Postgres 16 with every earlier topic migration run in order, then applied through the connector
   and **read back: 1738 rows before, 1748 after, 0 orphans, all 14 region card nodes `kind = 'period'`** (what
   `mcq_papers_check_body` needs of a `periodId`), children of `new-literatures-in-english` still 4.
+- **The writer nodes: DONE, 2026-12-04** (owner: "major writers list ho gye cards me sabhi countries ke? unki texanomy add
+  ho gyi, agr ya nahi hua to ye karo or fir live kar do"). Two halves, both answered honestly:
+  - **The cards were not complete, so 34 writers were added** (Aesop, Theocritus, Martial, Apuleius, La Fontaine, Madame de
+    Lafayette, Beaumarchais, Dumas, Babel, the Brothers Grimm, Nietzsche, Remarque, Verga, Perez Galdos, Ruben Dario, Rulfo,
+    Laxness, Lao She, Mo Yan, Kobo Abe, Han Kang, Hedayat, Taha Hussein, Tawfiq al-Hakim, Schreiner, Paton, Mariama Ba, Aidoo,
+    Nuruddin Farah, Grenville, Alexis Wright, Leonard Cohen, Thomas King, Merle Hodge, Olive Senior), plus a Roman Love Elegy
+    topic card &mdash; each inserted at its own place in the region's chronological spine. 325 cards &rarr; **359**; 233 writer
+    cards &rarr; **266**. Nothing published yet (0 live), so no address broke.
+  - **Then the taxonomy: 219 nodes added, 47 reused, nothing moved.** 47 writer cards already had a node and **not one was
+    re-parented** &mdash; Horace stays under `classical-criticism`, Frye under `archetypal-criticism`, Beauvoir under
+    `feminist-criticism`, Fanon under `postcolonial-criticism`, Mansfield under `modern`, Mistry under `iwe-fiction`, Eco under
+    `literary-criticism-and-theory`; each is where that writer is actually taught, and the card points at the series that owns
+    them. The other **219 got a `kind = 'writer'` node under their own region node**:
+    `20261204140000_add_world_literature_writer_nodes.sql` (`sort_order` 8021&ndash;8203 for the ten translated regions,
+    5078&ndash;5113 for the four English-language ones). Tested on a fresh scratch Postgres 16 with every earlier topic
+    migration first (**1748 &rarr; 1967 rows, 0 orphans, second run changed nothing**), then applied through the connector and
+    **read back from the live database: 1967 rows, 0 orphans, 261 writer nodes under the 14 region nodes** (261, not 266: seven
+    card writers keep a node elsewhere, and Jean Bodel and Jean Froissart have nodes but no card), and the seven outside-region
+    writers confirmed still in place. **Advisors unchanged.**
+  - **The 93 topic cards are deliberately NOT tagged.** A topic card is an introduction, a movement, a verse form or a shared
+    idea, and several are already nodes in another area (the terms in Key Terms, the schools in Criticism). Nothing was guessed;
+    the owner decides each (rule 11). **No `work` node was added either.**
 - **The nine writers: seven moved, two stayed.** `20261204130000_reparent_world_literature_writers.sql`, same
   test-then-apply-then-read-back: Chekhov → `russian-literature`; Molière, Jean Bodel, Jean Froissart →
   `french-literature`; Petrarch, Pico della Mirandola → `italian-literature`; Ibsen → `scandinavian-literature`.
@@ -66,7 +100,9 @@ _Last updated: 2026-12-04 (article navigation merged to main; World Literature l
 - **Repo files updated in the same commit:** `taxonomy-world-literature.csv`, `taxonomy-master-reference.csv`,
   the tagger skill's copy at `tools/mcq-tagger-skill/references/`, and `python3 tools/build_skill_zip.py` was run
   so `--check` is clean again (it had been out of date since the 2026-12-03 `validate_mcq.py` fix; the rebuild
-  carries both). The build gate now reads **1748 valid topic ids** and all 111 question files still pass.
+  carries both). With the 219 writer nodes the three CSVs and the zip were updated again, the build gate now reads **1967
+  valid topic ids**, all 111 question files still pass, and the master reference gives the **same fingerprint as the live
+  database over all 1967 rows and every column**: `4eab8086510a991d4cbb384a6bb05d61`.
 - **The master-reference drift: FOUND, then FIXED the same day on the owner's word.** Comparing
   `taxonomy-master-reference.csv` with the live database row by row showed **49 rows disagreeing**: 23 whose
   `kind` the database calls `movement` and the CSV called `concept` (aestheticism, romanticism, modernism,
