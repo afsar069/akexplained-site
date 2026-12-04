@@ -5352,8 +5352,6 @@ function pic(image, alt) {
 }
 
 module.exports = regions.map(function (r, i) {
-  const prev = regions[i - 1];
-  const next = regions[i + 1];
   // Card number har region me 1 se shuru hota hai (owner ka faisla): Russian ka pehla card 1 hai, 79 nahi.
   let counter = 0;
   const chapters = r.chapters.map(function (c) {
@@ -5370,8 +5368,8 @@ module.exports = regions.map(function (r, i) {
   });
   const writers = r.chapters.filter(function (c) { return c.kind === "writer"; }).length;
   const hasWriterPortraits = chapters.some(c => c.kind === "writer" && c.picture);
-  // Region page ka pehla line: kitne cards, kitne writer cards, aur ye literature translation me
-  // padhi jaati hai ya English me likhi gayi hai. Shared include ise `series.note` ki tarah chhapta hai.
+  // Hub par region ke section ki doosri line: kitne cards, kitne writer cards, aur ye literature
+  // translation me padhi jaati hai ya English me likhi gayi hai.
   const note =
     r.chapters.length + " chapters, in order of time. " + writers +
     " of them are writers, with that writer's life and works in one place; the rest are topics " +
@@ -5379,14 +5377,14 @@ module.exports = regions.map(function (r, i) {
     (hasWriterPortraits ? " Writer portraits are modern painted interpretations." : "");
   return Object.assign({}, r, {
     number: i + 1,
-    href: BASE + r.slug + "/",
+    // Region ka apna page nahi hai (owner, 2026-12-04): hub par uska section hi uska ghar hai. Purane
+    // /world-literature/<slug>/ pate _redirects se is anchor par aate hain. MCQ hubs ka "notes" link bhi yahi hai.
+    href: BASE + "#" + r.slug,
     count: r.chapters.length,
     writerCount: writers,
     chapters: chapters,
     liveCount: chapters.filter(function (c) { return c.live; }).length,
     note: note,
-    picture: pic(r.image, r.alt),
-    prev: prev ? { name: prev.name, href: BASE + prev.slug + "/", number: i } : null,
-    next: next ? { name: next.name, href: BASE + next.slug + "/", number: i + 2 } : null
+    picture: pic(r.image, r.alt)
   });
 });

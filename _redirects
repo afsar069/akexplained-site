@@ -45,3 +45,34 @@
 # Same for Key Terms & Concepts: its parts are /literary-criticism/key-terms/<part>/, the folder has no page.
 /literary-criticism/key-terms   /literary-criticism/#key-terms   301
 /literary-criticism/key-terms/  /literary-criticism/#key-terms   301
+
+# World Literature: a region has no page of its own any more (owner, 2026-12-04). Its section on the hub is its home,
+# so the 14 old addresses /world-literature/<region>/ go to that section. A new region needs no line here: it never had a page.
+/world-literature/greek-literature   /world-literature/#greek-literature   301
+/world-literature/greek-literature/  /world-literature/#greek-literature   301
+/world-literature/roman-literature   /world-literature/#roman-literature   301
+/world-literature/roman-literature/  /world-literature/#roman-literature   301
+/world-literature/french-literature   /world-literature/#french-literature   301
+/world-literature/french-literature/  /world-literature/#french-literature   301
+/world-literature/russian-literature   /world-literature/#russian-literature   301
+/world-literature/russian-literature/  /world-literature/#russian-literature   301
+/world-literature/german-literature   /world-literature/#german-literature   301
+/world-literature/german-literature/  /world-literature/#german-literature   301
+/world-literature/italian-literature   /world-literature/#italian-literature   301
+/world-literature/italian-literature/  /world-literature/#italian-literature   301
+/world-literature/spanish-literature   /world-literature/#spanish-literature   301
+/world-literature/spanish-literature/  /world-literature/#spanish-literature   301
+/world-literature/scandinavian-literature   /world-literature/#scandinavian-literature   301
+/world-literature/scandinavian-literature/  /world-literature/#scandinavian-literature   301
+/world-literature/east-asian-literature   /world-literature/#east-asian-literature   301
+/world-literature/east-asian-literature/  /world-literature/#east-asian-literature   301
+/world-literature/west-asian-literature   /world-literature/#west-asian-literature   301
+/world-literature/west-asian-literature/  /world-literature/#west-asian-literature   301
+/world-literature/african-literature   /world-literature/#african-literature   301
+/world-literature/african-literature/  /world-literature/#african-literature   301
+/world-literature/australian-literature   /world-literature/#australian-literature   301
+/world-literature/australian-literature/  /world-literature/#australian-literature   301
+/world-literature/canadian-literature   /world-literature/#canadian-literature   301
+/world-literature/canadian-literature/  /world-literature/#canadian-literature   301
+/world-literature/caribbean-literature   /world-literature/#caribbean-literature   301
+/world-literature/caribbean-literature/  /world-literature/#caribbean-literature   301

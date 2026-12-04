@@ -101,9 +101,12 @@ on the site and not a new one:
   2026-12-04 it is laid out like the Literary Criticism hub (owner: "main section fir uske sare topics"), with the
   exact Literary Theory chapter card (owner: "mujhe vahi design chhaiye jo desgin literary theory ka bnaya hua hai"):
   **each region is a section and all of its cards are on the hub page**, each card with its topic list inside it, from the
-  shared macro `_includes/ltx-chcards.njk`. The region pages show the same cards; the hub no longer links to them.
-- `/world-literature/<region>/` — that region's own page: its chapters, and under each chapter the topics it
-  covers (owner: "unke andar topic milenge hai country ke").
+  shared macro `_includes/ltx-chcards.njk`.
+- `/world-literature/<region>/` — **no page any more** (owner, 2026-12-04: "region pages ko hub par redirect kar do").
+  It first showed a region's chapters with the topics under each (owner: "unke andar topic milenge hai country ke"),
+  but the hub section shows exactly the same cards, so it was a duplicate. `world-literature/region.njk` was deleted
+  and `_redirects` sends each old address, with and without the trailing slash, with a 301 to
+  `/world-literature/#<region>`. The sitemap lists only the hub, and every World MCQ hub's notes link is that anchor.
 - `/notes/<slug>/` — the article for one chapter. **The card opens by itself the moment the article exists**
   (`tools/article-live.js`, CLAUDE.md rule 24), so the owner publishes at `/admin/upload-article/` and
   nothing else has to be done by anyone. Until then the card is a plain dashed "Coming soon" box that links
@@ -111,10 +114,10 @@ on the site and not a new one:
 
 Everything is computed from the one registry `_data/worldLiterature.js` (totals in
 `_data/worldLiteratureTotals.js`, because Nunjucks cannot add a list up). No card, count or chapter name is
-typed into a page. The region pages are drawn by `world-literature/region.njk` through the shared include
-`_includes/ltx-part.njk` — the same include the other three series use — which learned two optional words
-(`series.unit`, `series.unitPlural`) so that World Literature reads "Region 1 of 14" where the others read
-"Part 1 of 8". With those words left out the include prints exactly its old text, and the whole built site
+typed into a page. The hub draws its cards with the shared macro `_includes/ltx-chcards.njk`, the same one the
+other three series use. (Until 2026-12-04 the region pages were drawn by `world-literature/region.njk` through
+`_includes/ltx-part.njk`, which learned two optional words, `series.unit` and `series.unitPlural`, so that World
+Literature read "Region 1 of 14"; the pages are gone and nothing passes those words now.) With those words left out the include prints exactly its old text, and the whole built site
 was checked byte for byte: apart from the new `world-literature/` folder it is identical to `main`.
 
 ## The re-plan of 2026-12-04: one card per writer
