@@ -100,9 +100,17 @@ Its chapter cards also show a list of subchapters (`sub` in the registry) under 
 Its eight part cards sit in the default four-column grid (four and four), and its chapter cards show the terms
 (`sub`) under the title, as in Indian Poetics. Pictures go in `assets/key-terms/`.
 
-Figures of Speech also has pictures for all 33 term strips. A term strip uses one
+All 271 term strips across the eight parts have their own pictures. A term strip uses one
 192 × 120 WebP, set by the term's name in `termArtwork` in `_data/keyTerms.js`. Its 56px thumbnail sits to the
 left of the centred label.
+
+On 4 December 2026, the remaining 238 pictures were added to match the original 33 Figures of Speech
+thumbnails: small painted interpretations, with dark teal or navy backgrounds, warm gold and ivory,
+and a distinct visual for each term. The original 33 files and mappings are preserved. The additions are
+3,666–11,478 bytes each (1,804,536 bytes altogether), exported from seven original generated artwork sheets.
+Only the individual WebP thumbnails are published; the sheets stay out of the repository. Alt text
+describes the pictured scene and labels it a painted interpretation. Term names, order, article addresses
+and live/coming-soon behaviour are unchanged.
 
 ## World Literature
 
