@@ -4,7 +4,29 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature: full-width intro and closing text, PR #352; Key Terms: all 271 term thumbnails complete, PR #348)_
+_Last updated: 2026-12-04 (Homepage statistics strip, PR #353; World Literature width fix, PR #352)_
+
+## Homepage statistics strip — 2026-12-04 (PR #353)
+
+- Owner confirmed the **homepage**, immediately beneath its header image: dark navy strip, light numbers and
+  labels, gold separators, continuous **left-to-right** scrolling. The owner chose title case in the heading
+  typeface and asked to remove the pause button. The strip keeps moving on hover. It shows a static wrapping
+  list with reduced motion or without JavaScript.
+- `_data/homeStats.js` counts articles and free question files using the existing published registries and
+  gathers the pre-built paid slots. `assets/home-stats.js` fetches only public `paper_catalog` metadata,
+  paginated and restricted to Live; it never fetches question bodies. Dynamic Paper 1 routes are also supported.
+  Unknown slots, Draft rows and duplicate/free set ids are excluded. A failed catalog read shows only the
+  verified free statistics, not stale paid totals. Newly published articles/free files update with their build;
+  paid publications update on the next homepage visit or when returning to its tab.
+- Verified on 2026-12-04: **55 articles; 18,732 practice questions** comprising **3,559 UGC NET, 8,353 UP PGT,
+  890 UP AP, 3,930 general Literature MCQs and 2,000 free quick-quiz questions**. Also **58 mock tests** and
+  **57 previous-year papers**. These are question entries across available papers, not a claim of unique stems;
+  mock/PYQ counts overlap the exam question totals. All 163 live catalog rows were matched to usable routes.
+- Validation: clean Eleventy build; browser checks at 320, 375, 768, 1280, 1440 and 1920px; animation direction
+  and seamless copies, reduced motion, Draft, failed fetch and no-JavaScript fallback passed.
+  No page errors or horizontal overflow; all **150,296 internal references** across **1,637 HTML pages** resolve.
+  Only the homepage, `assets/home.css` and the new script differ in the built output (ignoring cache stamps).
+- The owner approved merging **PR #353** to `main` on 2026-12-04. Cloudflare Pages publishes from `main`.
 
 ## World Literature text width — 2026-12-04 (PR #352)
 

@@ -30,6 +30,42 @@
   margin-bottom:15px;letter-spacing:.01em;
 }
 
+/* Live inventory directly beneath the hero. Left-to-right, with a seamless second copy. */
+.stats-ticker{
+  display:flex;align-items:center;
+  background:#141629;color:#E7E5EF;border-top:1px solid #45415A;border-bottom:2px solid #BDA366;
+  min-height:76px;
+}
+.stats-window{flex:1;min-width:0;overflow:hidden}
+.stats-track{width:100%}
+.stats-list{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 30px;
+  list-style:none;max-width:none;margin:0;padding:20px 24px;
+}
+.stats-list li{display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-size:1rem;font-weight:600;line-height:1.3}
+.stats-list li span{font-family:var(--serif)}
+.stats-ticker:not(.is-moving) .stats-list li{white-space:normal}
+.stats-list li::before{content:'•';color:#D6B568;margin-right:14px;align-self:center}
+.stats-list strong{color:#FFFCF4;font-size:1.85rem;letter-spacing:-.035em;font-weight:700;font-variant-numeric:tabular-nums}
+.stats-ticker.is-moving .stats-track{
+  display:flex;width:max-content;animation:stats-drift var(--stats-duration,60s) linear infinite;
+}
+.stats-ticker.is-moving .stats-list{flex:none;flex-wrap:nowrap;min-width:var(--stats-width,0px);justify-content:space-around;gap:40px;padding:20px 20px}
+@keyframes stats-drift{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:559px){
+  .stats-ticker{min-height:68px}
+  .stats-list li{font-size:.85rem;gap:8px}
+  .stats-list strong{font-size:1.5rem}
+  .stats-ticker.is-moving .stats-list{padding:20px 16px;gap:24px}
+  .stats-list li::before{margin-right:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stats-ticker .stats-track,.stats-ticker.is-moving .stats-track{animation:none;transform:none;width:100%}
+  .stats-ticker [data-stats-copy]{display:none}
+  .stats-list{justify-content:flex-start;gap:16px;padding:20px}
+  .stats-list li{white-space:normal}
+}
+
 /* Today in Literary History */
 .today{
   display:inline-flex;align-items:center;gap:13px;flex-wrap:wrap;justify-content:center;
