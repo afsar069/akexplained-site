@@ -1,11 +1,21 @@
 id,name,parent_id,kind,sort_order
 world-literature,World Literature,,area,8001
-anton-chekhov,Anton Chekhov,world-literature,writer,8002
+anton-chekhov,Anton Chekhov,russian-literature,writer,8002
 desiderius-erasmus,Desiderius Erasmus,world-literature,writer,8003
-francesco-petrarch,Francesco Petrarch,world-literature,writer,8004
-giovanni-pico-della-mirandola,Giovanni Pico della Mirandola,world-literature,writer,8005
-henrik-ibsen,Henrik Ibsen,world-literature,writer,8006
+francesco-petrarch,Francesco Petrarch,italian-literature,writer,8004
+giovanni-pico-della-mirandola,Giovanni Pico della Mirandola,italian-literature,writer,8005
+henrik-ibsen,Henrik Ibsen,scandinavian-literature,writer,8006
 hugh-of-saint-victor,Hugh of Saint Victor,world-literature,writer,8007
-jean-bodel,Jean Bodel,world-literature,writer,8008
-jean-froissart,Jean Froissart,world-literature,writer,8009
-moliere,Molière,world-literature,writer,8010
+jean-bodel,Jean Bodel,french-literature,writer,8008
+jean-froissart,Jean Froissart,french-literature,writer,8009
+moliere,Molière,french-literature,writer,8010
+greek-literature,Greek Literature,world-literature,period,8011
+roman-literature,Roman Literature,world-literature,period,8012
+french-literature,French Literature,world-literature,period,8013
+russian-literature,Russian Literature,world-literature,period,8014
+german-literature,German Literature,world-literature,period,8015
+italian-literature,Italian Literature,world-literature,period,8016
+spanish-literature,Spanish and Latin American Literature,world-literature,period,8017
+scandinavian-literature,Scandinavian Literature,world-literature,period,8018
+east-asian-literature,East Asian Literature,world-literature,period,8019
+west-asian-literature,West Asian Literature,world-literature,period,8020
