@@ -4809,19 +4809,13 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 }
 
 /* ---------- World Literature hub (owner, 2026-12-04) ----------
-   /world-literature/ ab Literary Criticism jaisa hai: har region ek section (h2), aur us region ke
-   saare cards usi page par. Card wahi `.ltx-card` hai jo part pages ke chapter cards ka hai
-   (`.ltx-chcards` ki list aur phone ki patli row bhi wahi), sirf grid yahan chaar column ka hai,
-   Literary Criticism hub ke part cards jaisa. Do class saath (`.ltx-chcards.wl-cards`) isliye,
-   taaki cascade ka kram kuch na badle. */
+   /world-literature/ Literary Theory jaisa hai: har region ek section (h2), aur us region ke saare
+   chapter cards usi page par. Card aur grid wahi `.ltx-card` / `.ltx-chcards` hain jo part pages par
+   hain (teen ek line me, do 1120px se neeche, phone par patli row), isliye yahan sirf section ki
+   apni cheezein hain: region chips, section ke beech ka rang, aur jump ke baad sticky bar se bachna. */
 .wl-jump{margin:16px 0 14px}
 .wl-region{border-top:1px solid var(--border);scroll-margin-top:84px}
 .wl-region-alt{background:linear-gradient(180deg,var(--cream),var(--bg))}
-.ltx-chcards.wl-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 14px}
-.wl-more{margin:0;font-size:.92rem}
-@media(max-width:1120px){.ltx-chcards.wl-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.ltx-chcards.wl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:559px){.ltx-chcards.wl-cards{grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0 12px}}
 
 /* ---------- /admin/upload-article/ ka preview (owner, 2026-11-26) ----------
    Article ko publish se pehle usi design me dikhane ke liye ek framed box.

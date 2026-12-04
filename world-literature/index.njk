@@ -3,14 +3,14 @@ layout: world-literature-layout.njk
 title: "World Literature"
 description: "World literature for English students — Greek, Roman, French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian, African, Australian, Canadian and Caribbean writing, region by region."
 ---
-{#- Hub: Literary Criticism jaisa dhancha (owner, 2026-12-04: "main section fir uske sare topics ... Greek
-    Literature = 1 section, Introduction to Greek Literature = 1st card ... sabhi countries ke section").
-    Har region ek section hai (h2), aur us region ke SAARE cards usi page par hain, samay ke kram me.
-    Pehle yahan 14 region cards the jo region page kholte the; ab section hi region hai.
-    Region page (/world-literature/<slug>/) rehta hai: wahan har card ke andar ke topics ki list hai,
-    aur MCQ sets ka "notes" link wahi hai. Sab kuch _data/worldLiterature.js se — koi card ya number
-    yahan haath se nahi likha. -#}
-{% set cardImageSizes = "(max-width: 559px) 84px, (max-width: 860px) calc((100vw - 108px) / 2), (max-width: 1023px) calc((100vw - 148px) / 3), (max-width: 1120px) calc((100vw - 420px) / 3), min(248px, calc((100vw - 460px) / 4))" %}
+{#- Hub: Literary Theory jaisa dhancha (owner, 2026-12-04: "mujhe vahi design chhaiye jo literary theory ka bnaya hua hai,
+    ek section or uske neeche ... sabhi 14 section or unke andar ke sare cards"; page lamba ho to koi fark nahi).
+    Har region ek section hai (h2), aur us region ke SAARE chapter cards usi page par hain, samay ke kram me, wahi
+    card jo Literary Theory ke part page par chapter ka hota hai (picture, "Chapter N", naam, rachnayein, andar ke
+    topics ki list, Coming soon / Read) — markup _includes/ltx-chcards.njk me, region page ke saath saanjha.
+    Region page (/world-literature/<slug>/) rehta hai: MCQ ka "notes" link wahi hai. Sab kuch
+    _data/worldLiterature.js se — koi card ya number yahan haath se nahi likha. -#}
+{% from "ltx-chcards.njk" import chcards %}
 
 <section class="pagehead">
   <span class="mark" aria-hidden="true">W</span>
@@ -24,51 +24,25 @@ description: "World literature for English students — Greek, Roman, French, Ru
 <section style="border-top:1px solid var(--border)">
   <div class="wrap">
     <h2>Jump to a region</h2>
-    <p>Each of the {{ worldLiteratureTotals.regions }} regions below is a section of its own. In a section you get one card for every writer, and one card for every topic the whole region shares &mdash; a movement, a verse form, a theatre, an idea &mdash; in order of time. Some of these literatures are read in English translation; others &mdash; African, Australian, New Zealand, Canadian and Caribbean writing &mdash; were written in English, and each section says which.</p>
+    <p>Each of the {{ worldLiteratureTotals.regions }} regions below is a section of its own. In a section you get one chapter for every writer, and one for every topic the whole region shares &mdash; a movement, a verse form, a theatre, an idea &mdash; in order of time, with the topics each chapter covers listed inside it. Some of these literatures are read in English translation; others &mdash; African, Australian, New Zealand, Canadian and Caribbean writing &mdash; were written in English, and each section says which.</p>
     <nav class="chips wl-jump" aria-label="Jump to a region">
       {%- for region in worldLiterature %}
       <a class="chip" href="#{{ region.slug }}">{{ region.name | replace(" Literature", "") }}</a>
       {%- endfor %}
     </nav>
-    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} cards &middot; {{ worldLiteratureTotals.writers }} writers &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
+    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} chapters &middot; {{ worldLiteratureTotals.writers }} writers &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
   </div>
 </section>
-
 {%- for region in worldLiterature %}
 
 <section class="ltx wl-region{% if region.number is odd %} wl-region-alt{% endif %}" id="{{ region.slug }}">
   <div class="wrap">
     <h2>{{ region.name }}</h2>
-    <p>{{ region.summary }} {{ region.reading }}.</p>
-    <ol class="grid ltx-chcards wl-cards" aria-label="Cards in {{ region.name }}">
-      {%- for ch in region.chapters %}
-      <li>
-        {%- if ch.live %}
-        <a class="ltx-card" href="/notes/{{ ch.slug }}/">
-        {%- else %}
-        <div class="ltx-card ltx-card-soon">
-        {%- endif %}
-          {%- if ch.picture %}
-          <span class="ltx-thumb"><img src="{{ ch.picture.src }}" srcset="{{ ch.picture.small }} 240w, {{ ch.picture.src }} 480w" sizes="{{ cardImageSizes }}" alt="{{ ch.picture.alt }}" width="480" height="300" loading="lazy"></span>
-          {%- else %}
-          <span class="ltx-thumb ltx-thumb-plain" aria-hidden="true"><span class="ltx-fig">{{ ch.n }}</span></span>
-          {%- endif %}
-          <span class="ltx-meta">Card {{ ch.n }}{% if ch.sub %} &middot; {{ ch.sub | length }} topics{% endif %}</span>
-          <h3 class="ltx-name">{{ ch.title }}</h3>
-          {%- if ch.people %}
-          <span class="ltx-sum">{{ ch.people | safe }}</span>
-          {%- endif %}
-          <span class="ltx-cta">{% if ch.live %}<span class="ltx-ch-go">Read</span>{% else %}<span class="ltx-ch-soon">Coming soon</span>{% endif %}</span>
-        {%- if ch.live %}
-        </a>
-        {%- else %}
-        </div>
-        {%- endif %}
-      </li>
-      {%- endfor %}
+    <p>{{ region.summary }}</p>
+    <p>{{ region.note }}</p>
+    <ol class="grid ltx-chcards">{{ chcards(region.chapters) }}
     </ol>
-    <p class="meta">{{ region.count }} cards &middot; {{ region.writerCount }} writers{% if region.hasPortraits %} &middot; Writer portraits are modern painted interpretations{% endif %}{% if region.liveCount == 0 %} &middot; Articles coming soon{% endif %}</p>
-    <p class="wl-more"><a href="{{ region.href }}">See the topics inside every card of {{ region.name }} &rarr;</a></p>
+    <p class="meta">{{ region.count }} chapters &middot; {{ region.writerCount }} writers{% if region.liveCount == 0 %} &middot; Articles coming soon{% endif %}</p>
   </div>
 </section>
 {%- endfor %}
