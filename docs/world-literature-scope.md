@@ -378,8 +378,18 @@ guessed:
   `roman-satire-and-prose`, `russian-chekhov-and-drama`, `russian-great-novel`, `russian-pushkin-and-gogol`,
   `russian-soviet-century`, `spanish-golden-age`, `spanish-modern`, `strindberg-and-nordic-prose`.
 
-So **30 of the 359 cards have artwork** and the other 329 show their number on a plain tinted panel, which is a
-finished look, not a placeholder gap. Cards with and without a picture sit side by side correctly.
+At the end of the re-plan, artwork remained on all 14 region cards and on 16 of the 359 cards inside the regions.
+
+### Writer portraits and topic illustrations, first batch (2026-12-04)
+
+Greek, Roman, French and Russian Literature now have pictures on every card. This batch added 78 writer portraits
+and 27 topic illustrations. Across the 14 regions, 121 of the 359 cards inside the region pages now have artwork.
+
+For new writer cards, use the owner's Tagore portrait as the style reference: a painted bust on cream paper with a
+soft teal and ochre wash. Use known likenesses where available and describe the artwork as a modern painted
+interpretation. Give shared topics a subject-specific scene or symbol. Keep separate 480 × 300 and 240 × 150 WebP
+files for each card so smaller screens can load the smaller image. Set the card's `image` and `alt` in the registry.
+The next batch starts with German Literature.
 
 ### A pre-existing drift found while checking this, and FIXED (2026-12-04)
 
