@@ -4,7 +4,23 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Trial countdown fix prepared; Homepage statistics strip, PR #353)_
+_Last updated: 2026-12-04 (Homepage literature previews prepared; trial countdown and upgrade banner, PR #355)_
+
+## Homepage literature previews — 2026-12-04 (feature branch)
+
+- The owner asked to remove the More arrow from **Indian English Literature by Ages** and **History of
+  Literary Criticism**, then to fill spare space with another available card or enlarge the existing cards.
+  Each section now holds its first six cards in `.age-preview`. Six fit in one row from 1120px of content
+  width, five fill the width from 900px, and tablets show six in complete rows of two or three. The first five
+  form a list on phones. Cards grow to fill the row if fewer are available.
+- The heading links open the complete Indian timeline and all criticism notes, including on phones. The
+  complete pages hold all six Indian English cards and all eight History cards.
+- Validation: clean Eleventy build and 28 section checks across 14 viewport widths from 320 to 1833px.
+  Every row fills its container, the sixth card appears when space allows, and five cards grow across the
+  row when no extra card is available. Both full-page links open, all original cards are present, and the
+  previews also work without JavaScript. No sideways scroll or page errors. All internal references resolve.
+  The built output changes only `index.html`, `assets/home.css` and `assets/home.js`, ignoring cache stamps.
+  Branch: `codex/home-literature-previews`.
 
 ## Green trial countdown — 2026-12-04
 
