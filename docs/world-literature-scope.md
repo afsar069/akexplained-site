@@ -455,6 +455,15 @@ were the ones Claude was least sure of:
 `www.ugcnetonline.in` with the `www.` — the bare `ugcnetonline.in` is allowed and was used, so the official
 syllabus was read in full. Nothing else was needed and nothing was filled in from memory.
 
+## The MCQ sets inside the cards (planned 2026-12-04)
+
+The owner asked what was left to plan inside the cards and chose the full plan at once. There are now
+**14 MCQ hubs, one per region, and 65 planned sets** (14 free, 51 paid), with nothing live yet. The plan,
+why it could be made before any article is written, the tagging decision for the 75 topic cards with no
+node, and the four card-order mistakes it turned up, are all in **`docs/world-literature-mcq-plan.md`**.
+
+The card order in the listing below is the corrected one.
+
 ## The fourteen regions, card by card
 
 Generated from `_data/worldLiterature.js` on 2026-12-04. Each card is marked *writer* or *topic*. The slug

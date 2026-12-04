@@ -48,6 +48,7 @@ const SERIES = [
   { key: "cultural-studies", name: "Cultural Studies", dest: "cultural-studies-mcq", unit: "hub" },
   { key: "indian-poetics", name: "Indian Poetics", dest: "indian-poetics-mcq", unit: "hub" },
   { key: "key-terms", name: "Key Terms & Concepts", dest: "key-terms-mcq", unit: "hub" },
+  { key: "world", name: "World Literature", dest: "world-mcq", unit: "region" },
 ];
 
 function mcqItems() {
@@ -189,7 +190,7 @@ module.exports = function () {
         id: "mcq",
         title: "MCQ sets",
         wide: true,
-        blurb: "British, American and Indian English literature, and the five Literary Criticism series. Pick Free or Paid for the series you are adding to.",
+        blurb: "British, American and Indian English literature, the five Literary Criticism series and World Literature. Pick Free or Paid for the series you are adding to.",
         items: mcqItems(),
       },
       {

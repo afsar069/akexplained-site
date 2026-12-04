@@ -64,8 +64,14 @@ def generated():
     vm = validator_module()
     spec = json.loads(read(p('_data', 'mcqSpec.json')).decode('utf-8'))
     ages, plan = [], []
-    md_ages = ['# The 20 ages of the site\n',
+    md_ages = ['# The hubs of the site this skill writes for\n',
                'Generated from `_data/mcqSpec.json` and the validator. **Copy these values exactly** into a set file.\n',
+               'The first 20 rows are the British literary ages. The 14 rows after them are the **World Literature**',
+               'regions (owner, 2026-12-04): a region\'s `age` is its own slug, and that same slug is its only',
+               '`periodId`, because the region card is itself the taxonomy `period` node. A World Literature',
+               '`topicId` is the writer\'s own node for a writer card, or the region node for a topic card that has',
+               'no node of its own. A World Literature set leaves `topicRead` **empty** (`{}`): no region article is',
+               'written yet, so there is no anchor to point a per-topic "read this" link at.\n',
                '| `age` (hub slug) | `ageName` | Years | `notes` | `notesTitle` | `periodId` values used by this age |',
                '|---|---|---|---|---|---|']
     md_plan = ['# The set plan, age by age\n',
@@ -73,15 +79,21 @@ def generated():
                'questions yet. "live, free" means its files are public; "live, login" means only logged-in students read them. Use the title as',
                '`setName` and the scope to choose the set-local `topics`. The levels column is what the plan expects.\n']
     for a in spec['ages']:
-        if a.get('tradition') not in (None, 'british'):   # this skill is the UGC NET one: British ages only (American: owner, 2026-11-23; Indian English follows the same rule, 2026-11-24)
+        # This skill is the UGC NET one. British ages plus, since 2026-12-04, World Literature, which the owner
+        # asked to be carried in the zip ("NET skill ko zip me lana"): real NET papers do ask world-literature
+        # questions (sixteen in our own free 2012 papers). American and Indian English stay out until the owner
+        # says so (owner, 2026-11-23 / 2026-11-24: "to be decided later"), and so do the Literary Criticism series.
+        if a.get('tradition') not in (None, 'british', 'world'):
             continue
         slug = a['slug']
         nt = '%s — the full notes' % a.get('notesName', '')
         periods = ', '.join('`%s`' % x for x in sorted(vm.HUB_PERIODS.get(slug, [])))
-        md_ages.append('| `%s` | %s | %s | `/notes/%s/` | %s | %s |' % (slug, a['name'], a['years'], a['article'], nt, periods))
+        # A World Literature hub points at its region page (notesHref), not at /notes/<article>/.
+        notes = a.get('notesHref') or ('/notes/%s/' % a['article'])
+        md_ages.append('| `%s` | %s | %s | `%s` | %s | %s |' % (slug, a['name'], a['years'], notes, nt, periods))
         sets = []
         md_plan.append('## `%s` — %s (%s)\n' % (slug, a['name'], a['years']))
-        md_plan.append('Notes: `/notes/%s/` (%s). `age` = `%s`, `ageName` = `%s`.\n' % (a['article'], nt, slug, a['name']))
+        md_plan.append('Notes: `%s` (%s). `age` = `%s`, `ageName` = `%s`.\n' % (notes, nt, slug, a['name']))
         if a.get('sets'):
             md_plan.append('| Set | Title (`setName`) | Levels | Status | Scope |')
             md_plan.append('|---|---|---|---|---|')

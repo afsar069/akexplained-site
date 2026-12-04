@@ -50,6 +50,16 @@ HUB_PERIODS = {
     'victorian-age': {'victorian'}, 'edwardian': {'edwardian'}, 'georgian': {'georgian'}, 'modern': {'modern-era'},
     'postmodern': {'postmodern'},
 }
+# World Literature (owner, 2026-12-04): one hub per region of /world-literature/, and the hub slug IS its
+# taxonomy `period` node, so a region's only periodId is its own slug. Added here so an `age` of a World
+# Literature file is known and its periodId is checked like any other hub's.
+WORLD_HUBS = ['greek-literature', 'roman-literature', 'french-literature', 'russian-literature',
+              'german-literature', 'italian-literature', 'spanish-literature', 'scandinavian-literature',
+              'east-asian-literature', 'west-asian-literature', 'african-literature',
+              'australian-literature', 'canadian-literature', 'caribbean-literature']
+for _w in WORLD_HUBS:
+    HUB_PERIODS[_w] = {_w}
+
 HUB_AGES = list(HUB_PERIODS)
 # older files (before the hub slugs were fixed) also used the notes-article slugs; still accepted, but not in --strict
 AGES = HUB_AGES + ['middle-english', 'contemporary']
@@ -226,9 +236,12 @@ def check_set(path, d, anchors, count):
     if d['setId'] != '%s-set-%s' % (d['age'], d['setNumber']): err(w, 'setId must be "<age>-set-<number>", here "%s-set-%s"' % (d['age'], d['setNumber']))
     # Most ages read from one notes article. A hub that gathers several chapters points at its own part page
     # instead (the "notesHref" of _data/mcqSpec.json, which _data/mcqAges.js already honours), so a Literary
-    # Criticism set's notes link is /literary-criticism/<series>/<part>/ and that is right, not a mistake.
-    if not (d['notes'].endswith('/') and (d['notes'].startswith('/notes/') or d['notes'].startswith('/literary-criticism/'))):
-        err(w, '"notes" must look like /notes/<article>/ (or /literary-criticism/<series>/<part>/ for a criticism hub)')
+    # A criticism set's notes link is /literary-criticism/<series>/<part>/ and a World Literature set's is
+    # /world-literature/<region>/: both are right, not a mistake.
+    if not (d['notes'].endswith('/') and (d['notes'].startswith('/notes/') or d['notes'].startswith('/literary-criticism/')
+                                          or d['notes'].startswith('/world-literature/'))):
+        err(w, '"notes" must look like /notes/<article>/ (or /literary-criticism/<series>/<part>/ for a criticism hub, '
+               'or /world-literature/<region>/ for a World Literature hub)')
     if d['level'] not in LEVELS: err(w, 'level must be one of %s' % ', '.join(LEVELS))
     elif d['levelName'] != d['level'].capitalize(): err(w, 'levelName must be "%s"' % d['level'].capitalize())
     if len(d['levelNote']) > 140: warn(w, 'levelNote is long; keep it to one short sentence')

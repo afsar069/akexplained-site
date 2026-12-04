@@ -104,7 +104,9 @@ const SERIES_WORDS = {
   american: "American ages", indian: "Indian English parts",
   // Literary Criticism series (owner, 2026-11-30): one registry entry per hub of the Literary Criticism pages
   history: "History of Literary Criticism periods", theory: "Literary Theory parts", "cultural-studies": "Cultural Studies parts",
-  "indian-poetics": "Indian Poetics parts", "key-terms": "Key Terms and Concepts parts"
+  "indian-poetics": "Indian Poetics parts", "key-terms": "Key Terms and Concepts parts",
+  // World Literature (owner, 2026-12-04): ek hub per region card, /world-literature/ ke 14 cards jaisa
+  world: "World Literature regions"
 };
 
 module.exports = function () {

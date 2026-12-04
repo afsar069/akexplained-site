@@ -73,6 +73,7 @@ const AMERICAN_AGES = ALL_AGES.filter(function (a) { return a.tradition === "ame
 const INDIAN_AGES = ALL_AGES.filter(function (a) { return a.tradition === "indian"; });
 const CRIT_AGES = {};
 CRIT.forEach(function (t) { CRIT_AGES[t] = ALL_AGES.filter(function (a) { return a.tradition === t; }); });
+const WORLD_AGES = ALL_AGES.filter(function (a) { return a.tradition === "world"; });
 
 const DESTINATIONS = [
   {
@@ -394,6 +395,23 @@ const DESTINATIONS = [
     autoPage: false,
     usesRegistryPlan: true,
     ages: CRIT_AGES["key-terms"],
+    hub: "quizzes/mcq/criticism-series.njk"
+  },
+  /* World Literature MCQ sets (owner, 2026-12-04): one hub per region of /world-literature/, the id is
+     <region>-set-N (greek-literature-set-3) and there is no exam. Every set is already planned in the
+     registry and its pages are pre-built, so a set marked Live opens at once with no rebuild (rule 17).
+     Set 1 of every region is free and goes through /admin/upload-mcq/ instead. */
+  {
+    id: "world-mcq",
+    label: "World Literature — MCQ set",
+    examId: null,
+    kind: "mcq-set",
+    prefix: null,
+    titleWord: "Set",
+    needsAge: true,
+    autoPage: false,
+    usesRegistryPlan: true,
+    ages: WORLD_AGES,
     hub: "quizzes/mcq/criticism-series.njk"
   }
 ];

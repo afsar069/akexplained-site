@@ -1,6 +1,8 @@
-// The five Literary Criticism MCQ series (owner, 2026-11-30): one page each under /quizzes/mcq/, with one card per hub.
-// Code comment, Hinglish allowed. Har series ek "tradition" hai _data/mcqSpec.json me (tools/build-criticism-registry.js likhta hai).
-// Page quizzes/mcq/criticism-series.njk is list se paanchon pages banata hai.
+// MCQ series pages: one page each under /quizzes/mcq/, with one card per hub of that series.
+// Code comment, Hinglish allowed. Har series ek "tradition" hai _data/mcqSpec.json me.
+// Pehle sirf Literary Criticism ke paanch series the (owner, 2026-11-30; tools/build-criticism-registry.js likhta hai);
+// 2026-12-04 ko World Literature bhi isi list me jud gaya (tools/build-world-literature-registry.js), kyunki page
+// bilkul generic hai — tradition ke hisaab se cards chunta hai. Page quizzes/mcq/criticism-series.njk saare bana deta hai.
 module.exports = [
   {
     key: "history", path: "history-of-literary-criticism", name: "History of Literary Criticism", unit: "Period",
@@ -41,5 +43,15 @@ module.exports = [
     lede: "Pick a part of Key Terms and Concepts. The notes are ready to read while the sets are being planned.",
     seclede: "No sets are planned yet. They are planned chapter by chapter, as the articles on the terms are published. Open a part to read about it.",
     notesHref: "/literary-criticism/#key-terms", icon: "feather/book-open"
+  },
+  // World Literature (owner, 2026-12-04). Iske hub region hain, chapters nahi: scope har region ke apne cards hain,
+  // isliye set har hub ka pehle din se planned hai (article ka intezaar nahi).
+  {
+    key: "world", path: "world-literature", name: "World Literature", unit: "Region",
+    title: "World Literature MCQs — Practice by Region",
+    description: "MCQ practice for world literature, region by region: Greek, Roman, French, Russian, German, Italian, Spanish, Scandinavian, East Asian, West Asian, African, Australian, Canadian and Caribbean.",
+    lede: "Pick a region. Every answer carries its reason and a link back to that region's own cards.",
+    seclede: "Each region has its own plan of sets of fifty questions, drawn from the cards of that region. The questions are being written, so the sets open one at a time. Open a region to see its plan.",
+    notesHref: "/world-literature/", icon: "feather/globe"
   }
 ];

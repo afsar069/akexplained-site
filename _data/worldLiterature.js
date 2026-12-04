@@ -157,18 +157,6 @@ const regions = [
         ]
       },
       {
-        title: "Aesop",
-        kind: "writer",
-        people: "the <i>Fables</i>",
-        slug: "greek-aesop",
-        sub: [
-          "What is known, and what is only told, of his life",
-          "The fables, and the beasts in them",
-          "The moral at the end",
-          "Caxton, L'Estrange, and the fable in English",
-        ]
-      },
-      {
         title: "The Greek Lyric Poets",
         kind: "topic",
         people: "Anacreon &middot; Alcaeus &middot; Simonides",
@@ -178,6 +166,18 @@ const regions = [
           "Anacreon, and the Anacreontic in English",
           "Alcaeus and Simonides",
           "Melic, elegiac and iambic verse",
+        ]
+      },
+      {
+        title: "Aesop",
+        kind: "writer",
+        people: "the <i>Fables</i>",
+        slug: "greek-aesop",
+        sub: [
+          "What is known, and what is only told, of his life",
+          "The fables, and the beasts in them",
+          "The moral at the end",
+          "Caxton, L'Estrange, and the fable in English",
         ]
       },
       {
@@ -1590,18 +1590,6 @@ const regions = [
         ]
       },
       {
-        title: "Heinrich Heine",
-        kind: "writer",
-        people: "<i>Book of Songs</i> &middot; <i>Germany: A Winter's Tale</i>",
-        slug: "german-heinrich-heine",
-        sub: [
-          "His life, and his years in Paris",
-          "Book of Songs, and the lieder set to music",
-          "Germany: A Winter's Tale",
-          "Wit, politics and exile",
-        ]
-      },
-      {
         title: "The Brothers Grimm",
         kind: "writer",
         people: "<i>Children's and Household Tales</i>",
@@ -1611,6 +1599,18 @@ const regions = [
           "Children's and Household Tales",
           "Collecting, and how much they edited",
           "The fairy tale in English",
+        ]
+      },
+      {
+        title: "Heinrich Heine",
+        kind: "writer",
+        people: "<i>Book of Songs</i> &middot; <i>Germany: A Winter's Tale</i>",
+        slug: "german-heinrich-heine",
+        sub: [
+          "His life, and his years in Paris",
+          "Book of Songs, and the lieder set to music",
+          "Germany: A Winter's Tale",
+          "Wit, politics and exile",
         ]
       },
       {
@@ -1626,18 +1626,6 @@ const regions = [
         ]
       },
       {
-        title: "Gerhart Hauptmann",
-        kind: "writer",
-        people: "<i>The Weavers</i> &middot; <i>Before Dawn</i>",
-        slug: "german-gerhart-hauptmann",
-        sub: [
-          "His life and his long career",
-          "The Weavers",
-          "Naturalism on the German stage",
-          "His later symbolic plays",
-        ]
-      },
-      {
         title: "Friedrich Nietzsche",
         kind: "writer",
         people: "<i>The Birth of Tragedy</i> &middot; <i>Thus Spoke Zarathustra</i>",
@@ -1648,6 +1636,18 @@ const regions = [
           "Thus Spoke Zarathustra",
           "What Yeats, Lawrence and Mann took from him",
           "His place in later theory: see the Literary Theory notes",
+        ]
+      },
+      {
+        title: "Gerhart Hauptmann",
+        kind: "writer",
+        people: "<i>The Weavers</i> &middot; <i>Before Dawn</i>",
+        slug: "german-gerhart-hauptmann",
+        sub: [
+          "His life and his long career",
+          "The Weavers",
+          "Naturalism on the German stage",
+          "His later symbolic plays",
         ]
       },
       {
@@ -2168,6 +2168,18 @@ const regions = [
         ]
       },
       {
+        title: "The Spanish Golden Age Comedia",
+        kind: "topic",
+        people: "",
+        slug: "spanish-the-spanish-golden-age-comedia",
+        sub: [
+          "Three acts, and a full theatre",
+          "The corral de comedias",
+          "Honour, disguise and the gracioso",
+          "What it shares with the Elizabethan stage, and what it does not",
+        ]
+      },
+      {
         title: "Benito Perez Galdos",
         kind: "writer",
         people: "<i>Fortunata and Jacinta</i>",
@@ -2189,18 +2201,6 @@ const regions = [
           "Azul, and Prosas Profanas",
           "Modernismo, and what it changed in Spanish verse",
           "His debt to the French Symbolists",
-        ]
-      },
-      {
-        title: "The Spanish Golden Age Comedia",
-        kind: "topic",
-        people: "",
-        slug: "spanish-the-spanish-golden-age-comedia",
-        sub: [
-          "Three acts, and a full theatre",
-          "The corral de comedias",
-          "Honour, disguise and the gracioso",
-          "What it shares with the Elizabethan stage, and what it does not",
         ]
       },
       {
@@ -3290,18 +3290,6 @@ const regions = [
         ]
       },
       {
-        title: "Sadegh Hedayat",
-        kind: "writer",
-        people: "<i>The Blind Owl</i>",
-        slug: "west-asian-sadegh-hedayat",
-        sub: [
-          "His life, and his end in Paris",
-          "The Blind Owl",
-          "The modern Persian novel begins",
-          "What he took from Europe, and what he did not",
-        ]
-      },
-      {
         title: "The Hebrew Bible as Literature in English",
         kind: "topic",
         people: "",
@@ -3335,6 +3323,18 @@ const regions = [
           "Free verse in Turkish",
           "Human Landscapes from My Country",
           "The prison poems",
+        ]
+      },
+      {
+        title: "Sadegh Hedayat",
+        kind: "writer",
+        people: "<i>The Blind Owl</i>",
+        slug: "west-asian-sadegh-hedayat",
+        sub: [
+          "His life, and his end in Paris",
+          "The Blind Owl",
+          "The modern Persian novel begins",
+          "What he took from Europe, and what he did not",
         ]
       },
       {
@@ -3486,20 +3486,6 @@ const regions = [
         ]
       },
       {
-        title: "Negritude",
-        kind: "topic",
-        people: "",
-        slug: "african-negritude",
-        image: "african-negritude",
-        alt: "Painted interpretation of a poet reading aloud beside a microphone and a red curtain.",
-        sub: [
-          "The idea, and the three who began it",
-          "Paris in the 1930s",
-          "Soyinka's objection to it",
-          "Negritude, the Harlem Renaissance and Indian writing",
-        ]
-      },
-      {
         title: "Olive Schreiner",
         kind: "writer",
         people: "<i>The Story of an African Farm</i>",
@@ -3521,6 +3507,20 @@ const regions = [
           "Cry, the Beloved Country",
           "Too Late the Phalarope",
           "The book that put apartheid before the world",
+        ]
+      },
+      {
+        title: "Negritude",
+        kind: "topic",
+        people: "",
+        slug: "african-negritude",
+        image: "african-negritude",
+        alt: "Painted interpretation of a poet reading aloud beside a microphone and a red curtain.",
+        sub: [
+          "The idea, and the three who began it",
+          "Paris in the 1930s",
+          "Soyinka's objection to it",
+          "Negritude, the Harlem Renaissance and Indian writing",
         ]
       },
       {

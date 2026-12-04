@@ -113,7 +113,24 @@
     'key-terms-drama-and-narrative',
     'key-terms-rhetoric-and-general-terms',
     'key-terms-terms-of-criticism',
-    'key-terms-terms-of-modern-theory'
+    'key-terms-terms-of-modern-theory',
+    /* World Literature (owner, 2026-12-04): the fourteen region hubs of /world-literature/. The slug is the
+       region's own slug, which is also its taxonomy period node. Generated from the registry by
+       tools/build-world-literature-registry.js (--slugs prints this list). Same rule as the ages above. */
+    'greek-literature',
+    'roman-literature',
+    'french-literature',
+    'russian-literature',
+    'german-literature',
+    'italian-literature',
+    'spanish-literature',
+    'scandinavian-literature',
+    'east-asian-literature',
+    'west-asian-literature',
+    'african-literature',
+    'australian-literature',
+    'canadian-literature',
+    'caribbean-literature'
   ];
 
   /* How many questions each age holds, once it is live.

@@ -4,7 +4,7 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature: 359 cards, one per writer; all 219 writer taxonomy nodes applied)_
+_Last updated: 2026-12-04 (World Literature MCQs planned: 14 hubs, 65 sets; 359 cards; all 219 writer taxonomy nodes applied)_
 
 ## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
 
@@ -35,6 +35,38 @@ _Last updated: 2026-12-04 (World Literature: 359 cards, one per writer; all 219 
   English (African, Australian and New Zealand, Canadian, Caribbean). Menu item added in all three places, right after Literary
   Criticism. One registry `_data/worldLiterature.js` drives everything; the sitemap lines are a loop, not typed. Full behaviour:
   CLAUDE.md rule 3. Full plan and evidence: `docs/world-literature-scope.md`.
+- **The MCQ sets inside the cards: PLANNED, 2026-12-04** (owner: "topic cards ke andar ke sets me kya plan karna baki hai, kya kar
+  sakte hia usme ham"; they picked the full plan now, and the region node for the untagged topic cards).
+  - Before this World Literature had **no MCQ anything**: no hub in `_data/mcqSpec.json`, no planned set, no upload destination, no card
+    on `/quizzes/mcq/`. Now **14 hubs (one per region) and 65 planned sets** &mdash; 14 free (set 1 of every region) and 51 paid.
+    **Nothing is live**: no question is written, so every set says Coming soon and every hub is noindex and out of the sitemap.
+  - **The hub slug is the region's slug** (`greek-literature`), which is also its taxonomy `period` node, as for the American and
+    Indian English ages; a set id is `<region>-set-N`. The plan is data (`tools/world-literature-mcq-plan.js`) and the registry entries
+    are written by `tools/build-world-literature-registry.js` &mdash; never hand-edited. Full plan: `docs/world-literature-mcq-plan.md`.
+  - **Why it could be planned with no article written** (0 of 359): the Literary Criticism rule *no article, no plan* exists so a set's
+    scope is checkable against something real, and here the **359 cards are that scope**. `--check` proves every card of every region
+    sits in exactly one set.
+  - **Tagging is ready, which is the real gain of the earlier work today:** `periodId` = the region node, `topicId` = the writer's own
+    node (all 266 writer cards have one). For the 75 topic cards with no node the owner chose the **region node** (rule 12's last rung),
+    so no node was invented and no migration was needed. World Literature is therefore the first new series that can be **tagged properly
+    from its first set** &mdash; UGC NET Paper 1 had to ship untagged.
+  - **Four card-order mistakes were found while grouping the cards and fixed** (Greek lyric poets after Aesop; Grimm after Heine and
+    Nietzsche after Hauptmann; Perez Galdos and Ruben Dario before the Spanish Golden Age Comedia; Schreiner and Paton inside Negritude;
+    Hedayat between Yunus Emre and the Hebrew Bible). No article existed, so only the card numbers moved.
+  - **No new page pattern again:** the series page is one more row in `_data/mcqCriticismSeries.js` (the template was already generic);
+    the fifth copy of the shape, nothing invented. Browser-tested: **133 checks** for the MCQ series and the 156 region-page checks
+    still pass.
+  - **The owner answered on 2026-12-04:** the **depth of 65 sets is approved** ("agr kam hogi to usko baad me detail me kiya ja sakta
+    hai" &mdash; raise a region's set count later if it needs more; a set number is only ever appended, so nothing breaks), and the series
+    **goes into the UGC NET skill zip** ("NET skill ko zip me lana"). The zip now carries 34 hubs (20 British ages + 14 regions) and all
+    65 sets; `validate_mcq.py` learned the 14 hubs (`periodId` = the region's own slug) and accepts `/world-literature/<region>/` as a
+    `notes` address; a 50-question Greek file passes it with no errors. **Still open:** whether World Literature joins a **dashboard
+    level** (the owner answered only the skill-zip half), and whether to approve concept nodes for the 75 topic cards and re-tag later.
+  - **The article and MCQ upload engines already cover it** (the owner asked for both on 2026-12-04; nothing new was needed):
+    `/admin/upload-article/` checks a World Literature address against the 359 planned slugs in `_data/articlePlan.js`, `/admin/articles/`
+    lists all 359 chapters still to write, and a card opens by itself once its article exists (rule 24). For the sets,
+    `/admin/upload-mcq/?series=world` publishes a free set as a public file and `/admin/upload-paper/?dest=world-mcq` a paid one as a
+    database row, both reached from the Upload centre's World Literature row (14 regions, 65 planned sets).
 - **The artwork of the first plan, re-matched (2026-12-04).** While this branch was being finished, `main` gained 72 painted
   pictures for World Literature (PR #340): the 14 region cards and the 58 grouped chapter cards of the **first** plan. The
   re-plan had replaced those 58 cards, so the pictures were matched again by hand: **all 14 region pictures carry over**, and
