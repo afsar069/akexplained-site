@@ -1670,6 +1670,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "german-sturm-und-drang",
+        image: "german-sturm-und-drang-painted",
+        alt: "Painted illustration. A young poet stands on a ridge as lightning breaks over windblown trees.",
         sub: [
           "Storm and stress: where the name comes from",
           "Feeling against rule",
@@ -1682,6 +1684,8 @@ const regions = [
         kind: "writer",
         people: "<i>Laocoon</i> &middot; <i>Hamburg Dramaturgy</i> &middot; <i>Nathan the Wise</i>",
         slug: "german-gotthold-ephraim-lessing",
+        image: "german-gotthold-ephraim-lessing-painted",
+        alt: "Modern painted interpretation of Gotthold Ephraim Lessing.",
         sub: [
           "His life, and the theatre at Hamburg",
           "Laocoon: what poetry can do and painting cannot",
@@ -1694,6 +1698,8 @@ const regions = [
         kind: "writer",
         people: "<i>Treatise on the Origin of Language</i> &middot; the essays on Shakespeare",
         slug: "german-johann-gottfried-herder",
+        image: "german-johann-gottfried-herder-painted",
+        alt: "Modern painted interpretation of Johann Gottfried Herder.",
         sub: [
           "His life, and his meeting with Goethe",
           "Nations, folk song and the spirit of a people",
@@ -1706,6 +1712,8 @@ const regions = [
         kind: "writer",
         people: "<i>Faust</i> &middot; <i>The Sorrows of Young Werther</i> &middot; <i>Wilhelm Meister</i>",
         slug: "german-johann-wolfgang-von-goethe",
+        image: "german-johann-wolfgang-von-goethe-painted",
+        alt: "Modern painted interpretation of Johann Wolfgang von Goethe.",
         sub: [
           "His life, and the long years at Weimar",
           "The Sorrows of Young Werther",
@@ -1719,6 +1727,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "german-weltliteratur-the-idea-of-world-literature",
+        image: "german-weltliteratur-the-idea-of-world-literature-painted",
+        alt: "Painted illustration. An open book and globe sit before a world map with illuminated routes between continents.",
         sub: [
           "Goethe's word, and what he meant by it",
           "Herder before him",
@@ -1731,6 +1741,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "german-the-bildungsroman",
+        image: "german-the-bildungsroman-painted",
+        alt: "Painted illustration. A young traveler carries books along a winding road toward a city at sunrise.",
         sub: [
           "The novel of growing up",
           "Wilhelm Meister, and the pattern it set",
@@ -1743,6 +1755,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Robbers</i> &middot; <i>Mary Stuart</i> &middot; <i>On the Aesthetic Education of Man</i>",
         slug: "german-friedrich-schiller",
+        image: "german-friedrich-schiller-painted",
+        alt: "Modern painted interpretation of Friedrich Schiller.",
         sub: [
           "His life, and his friendship with Goethe",
           "The Robbers and Don Carlos",
@@ -1756,6 +1770,8 @@ const regions = [
         kind: "topic",
         people: "Friedrich Schlegel &middot; A. W. Schlegel",
         slug: "german-the-jena-circle-and-german-romanticism",
+        image: "german-the-jena-circle-and-german-romanticism-painted",
+        alt: "Painted illustration. Young poets talk around a candlelit table with a moonlit window behind them.",
         sub: [
           "The circle at Jena, and its journal",
           "Friedrich Schlegel, the fragment and Romantic irony",
@@ -1768,6 +1784,8 @@ const regions = [
         kind: "writer",
         people: "<i>Hymns to the Night</i> &middot; <i>Heinrich von Ofterdingen</i>",
         slug: "german-novalis",
+        image: "german-novalis-painted",
+        alt: "Modern painted interpretation of Novalis.",
         sub: [
           "His short life",
           "Hymns to the Night",
@@ -1780,6 +1798,8 @@ const regions = [
         kind: "writer",
         people: "<i>Hyperion</i> &middot; the late hymns",
         slug: "german-friedrich-holderlin",
+        image: "german-friedrich-holderlin-painted",
+        alt: "Modern painted interpretation of Friedrich Holderlin.",
         sub: [
           "His life, and his long illness",
           "Hyperion",
@@ -1792,6 +1812,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Prince of Homburg</i> &middot; <i>Michael Kohlhaas</i> &middot; <i>The Marquise of O</i>",
         slug: "german-heinrich-von-kleist",
+        image: "german-heinrich-von-kleist-painted",
+        alt: "Modern painted interpretation of Heinrich von Kleist.",
         sub: [
           "His life, and its end",
           "The Prince of Homburg and Penthesilea",
@@ -1804,6 +1826,8 @@ const regions = [
         kind: "writer",
         people: "<i>Children's and Household Tales</i>",
         slug: "german-the-brothers-grimm",
+        image: "german-the-brothers-grimm-painted",
+        alt: "Modern painted interpretation of The Brothers Grimm.",
         sub: [
           "Their lives, and their work on the language",
           "Children's and Household Tales",
@@ -1816,6 +1840,8 @@ const regions = [
         kind: "writer",
         people: "<i>Book of Songs</i> &middot; <i>Germany: A Winter's Tale</i>",
         slug: "german-heinrich-heine",
+        image: "german-heinrich-heine-painted",
+        alt: "Modern painted interpretation of Heinrich Heine.",
         sub: [
           "His life, and his years in Paris",
           "Book of Songs, and the lieder set to music",
@@ -1828,6 +1854,8 @@ const regions = [
         kind: "writer",
         people: "<i>Woyzeck</i> &middot; <i>Danton's Death</i>",
         slug: "german-georg-buchner",
+        image: "german-georg-buchner-painted",
+        alt: "Modern painted interpretation of Georg Buchner.",
         sub: [
           "His very short life",
           "Danton's Death",
@@ -1840,6 +1868,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Birth of Tragedy</i> &middot; <i>Thus Spoke Zarathustra</i>",
         slug: "german-friedrich-nietzsche",
+        image: "german-friedrich-nietzsche-painted",
+        alt: "Modern painted interpretation of Friedrich Nietzsche.",
         sub: [
           "His life, and his collapse",
           "The Birth of Tragedy: the Apollonian and the Dionysian",
@@ -1853,6 +1883,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Weavers</i> &middot; <i>Before Dawn</i>",
         slug: "german-gerhart-hauptmann",
+        image: "german-gerhart-hauptmann-painted",
+        alt: "Modern painted interpretation of Gerhart Hauptmann.",
         sub: [
           "His life and his long career",
           "The Weavers",
@@ -1865,6 +1897,8 @@ const regions = [
         kind: "writer",
         people: "<i>Duino Elegies</i> &middot; <i>Sonnets to Orpheus</i> &middot; <i>Letters to a Young Poet</i>",
         slug: "german-rainer-maria-rilke",
+        image: "german-rainer-maria-rilke-painted",
+        alt: "Modern painted interpretation of Rainer Maria Rilke.",
         sub: [
           "His life, and his patrons",
           "New Poems, and the thing-poem",
@@ -1878,6 +1912,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Magic Mountain</i> &middot; <i>Death in Venice</i> &middot; <i>Buddenbrooks</i>",
         slug: "german-thomas-mann",
+        image: "german-thomas-mann-painted",
+        alt: "Modern painted interpretation of Thomas Mann.",
         sub: [
           "His life, and his exile",
           "Buddenbrooks",
@@ -1892,6 +1928,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Trial</i> &middot; <i>The Castle</i> &middot; <i>The Metamorphosis</i>",
         slug: "german-franz-kafka",
+        image: "german-franz-kafka-painted",
+        alt: "Modern painted interpretation of Franz Kafka.",
         sub: [
           "His life in Prague, and his office work",
           "The Metamorphosis",
@@ -1906,6 +1944,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "german-the-kafkaesque",
+        image: "german-the-kafkaesque-painted",
+        alt: "Painted illustration. A lone figure stands beneath a vast maze of shadowed stairways and stone arches.",
         sub: [
           "What the word has come to mean",
           "The law that cannot be reached",
@@ -1918,6 +1958,8 @@ const regions = [
         kind: "writer",
         people: "<i>Siddhartha</i> &middot; <i>Steppenwolf</i> &middot; <i>The Glass Bead Game</i>",
         slug: "german-hermann-hesse",
+        image: "german-hermann-hesse-painted",
+        alt: "Modern painted interpretation of Hermann Hesse.",
         sub: [
           "His life, and his reading in Indian thought",
           "Siddhartha",
@@ -1930,6 +1972,8 @@ const regions = [
         kind: "writer",
         people: "<i>Mother Courage</i> &middot; <i>The Caucasian Chalk Circle</i> &middot; <i>Galileo</i>",
         slug: "german-bertolt-brecht",
+        image: "german-bertolt-brecht-painted",
+        alt: "Modern painted interpretation of Bertolt Brecht.",
         sub: [
           "His life, and his years away from Germany",
           "The Threepenny Opera",
@@ -1943,6 +1987,8 @@ const regions = [
         kind: "writer",
         people: "<i>All Quiet on the Western Front</i>",
         slug: "german-erich-maria-remarque",
+        image: "german-erich-maria-remarque-painted",
+        alt: "Modern painted interpretation of Erich Maria Remarque.",
         sub: [
           "His life, and his exile",
           "All Quiet on the Western Front",
@@ -1954,6 +2000,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "german-epic-theatre-and-the-alienation-effect",
+        image: "german-epic-theatre-and-the-alienation-effect-painted",
+        alt: "Painted illustration. A stagehand raises a placard while an actor holds a mask on a stage with its rigging exposed.",
         sub: [
           "What Brecht wanted the audience to do",
           "The alienation effect",
@@ -1967,6 +2015,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Tin Drum</i> &middot; <i>Cat and Mouse</i> &middot; <i>Dog Years</i>",
         slug: "german-gunter-grass",
+        image: "german-gunter-grass-painted",
+        alt: "Modern painted interpretation of Gunter Grass.",
         sub: [
           "His life, and the war he wrote about",
           "The Tin Drum",
@@ -2005,6 +2055,8 @@ const regions = [
         kind: "topic",
         people: "Dante &middot; Petrarch &middot; Boccaccio",
         slug: "italian-the-three-crowns-of-florence",
+        image: "italian-the-three-crowns-of-florence-painted",
+        alt: "Painted illustration. Dante, Petrarch, and Boccaccio converse in front of the rooftops and cathedral of Florence.",
         sub: [
           "Who the three are, and why they are counted together",
           "The making of a literary language",
@@ -2016,6 +2068,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Divine Comedy</i> &middot; <i>La Vita Nuova</i>",
         slug: "italian-dante-alighieri",
+        image: "italian-dante-alighieri-painted",
+        alt: "Modern painted interpretation of Dante Alighieri.",
         sub: [
           "His life, and his exile from Florence",
           "La Vita Nuova, and Beatrice",
@@ -2030,6 +2084,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "italian-terza-rima-and-the-allegory-of-the-journey",
+        image: "italian-terza-rima-and-the-allegory-of-the-journey-painted",
+        alt: "Painted illustration. Dante and Virgil follow a winding stone path from a dark ravine toward a hilltop in sunlight.",
         sub: [
           "The three-line stanza, and its chain of rhyme",
           "Terza rima in English",
@@ -2042,6 +2098,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Canzoniere</i> &middot; <i>Secretum</i>",
         slug: "italian-francesco-petrarch",
+        image: "italian-francesco-petrarch-painted",
+        alt: "Modern painted interpretation of Francesco Petrarch.",
         sub: [
           "His life, and his letters",
           "The Canzoniere, and Laura",
@@ -2054,6 +2112,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "italian-the-petrarchan-sonnet-in-english",
+        image: "italian-the-petrarchan-sonnet-in-english-painted",
+        alt: "Painted illustration. A sonnet manuscript, golden quill, and laurel branch sit beside a window with a view of timbered buildings.",
         sub: [
           "The octave and the sestet",
           "Wyatt and Surrey bring it over",
@@ -2066,6 +2126,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Decameron</i> &middot; <i>Il Filostrato</i> &middot; <i>Teseida</i>",
         slug: "italian-giovanni-boccaccio",
+        image: "italian-giovanni-boccaccio-painted",
+        alt: "Modern painted interpretation of Giovanni Boccaccio.",
         sub: [
           "His life, and his friendship with Petrarch",
           "The Decameron",
@@ -2078,6 +2140,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "italian-the-frame-story-and-the-italian-novella",
+        image: "italian-the-frame-story-and-the-italian-novella-painted",
+        alt: "Painted illustration. Young Florentines trade stories in a villa loggia overlooking a garden and the city beyond.",
         sub: [
           "What a frame story does",
           "The Decameron's ten days",
@@ -2090,6 +2154,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Prince</i> &middot; <i>The Discourses</i> &middot; <i>Mandragola</i>",
         slug: "italian-niccolo-machiavelli",
+        image: "italian-niccolo-machiavelli-painted",
+        alt: "Modern painted interpretation of Niccolo Machiavelli.",
         sub: [
           "His life in and out of office",
           "The Prince",
@@ -2102,6 +2168,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "italian-the-machiavel-on-the-english-stage",
+        image: "italian-the-machiavel-on-the-english-stage-painted",
+        alt: "Painted illustration. A schemer studies a chessboard under the red curtains of an Elizabethan theater.",
         sub: [
           "How his name turned into a stage villain",
           "Gentillet, and the English misreading",
@@ -2114,6 +2182,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Book of the Courtier</i>",
         slug: "italian-baldassare-castiglione",
+        image: "italian-baldassare-castiglione-painted",
+        alt: "Modern painted interpretation of Baldassare Castiglione.",
         sub: [
           "His life at Urbino",
           "The Book of the Courtier",
@@ -2126,6 +2196,8 @@ const regions = [
         kind: "writer",
         people: "<i>Oration on the Dignity of Man</i>",
         slug: "italian-giovanni-pico-della-mirandola",
+        image: "italian-giovanni-pico-della-mirandola-painted",
+        alt: "Modern painted interpretation of Giovanni Pico della Mirandola.",
         sub: [
           "His life, and his nine hundred theses",
           "The Oration on the Dignity of Man",
@@ -2137,6 +2209,8 @@ const regions = [
         kind: "writer",
         people: "<i>Orlando Furioso</i>",
         slug: "italian-ludovico-ariosto",
+        image: "italian-ludovico-ariosto-painted",
+        alt: "Modern painted interpretation of Ludovico Ariosto.",
         sub: [
           "His life at the court of Ferrara",
           "Orlando Furioso",
@@ -2149,6 +2223,8 @@ const regions = [
         kind: "writer",
         people: "<i>Jerusalem Delivered</i> &middot; <i>Aminta</i>",
         slug: "italian-torquato-tasso",
+        image: "italian-torquato-tasso-painted",
+        alt: "Modern painted interpretation of Torquato Tasso.",
         sub: [
           "His life, and his long confinement",
           "Jerusalem Delivered",
@@ -2161,6 +2237,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Canti</i> &middot; <i>Operette morali</i>",
         slug: "italian-giacomo-leopardi",
+        image: "italian-giacomo-leopardi-painted",
+        alt: "Modern painted interpretation of Giacomo Leopardi.",
         sub: [
           "His life, and his illness",
           "The Canti",
@@ -2173,6 +2251,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Betrothed</i>",
         slug: "italian-alessandro-manzoni",
+        image: "italian-alessandro-manzoni-painted",
+        alt: "Modern painted interpretation of Alessandro Manzoni.",
         sub: [
           "His life, and the language question",
           "The Betrothed",
@@ -2184,6 +2264,8 @@ const regions = [
         kind: "writer",
         people: "<i>The House by the Medlar Tree</i> &middot; <i>Cavalleria Rusticana</i>",
         slug: "italian-giovanni-verga",
+        image: "italian-giovanni-verga-painted",
+        alt: "Modern painted interpretation of Giovanni Verga.",
         sub: [
           "His life, and Sicily",
           "Verismo",
@@ -2196,6 +2278,8 @@ const regions = [
         kind: "writer",
         people: "<i>Six Characters in Search of an Author</i> &middot; <i>Henry IV</i>",
         slug: "italian-luigi-pirandello",
+        image: "italian-luigi-pirandello-painted",
+        alt: "Modern painted interpretation of Luigi Pirandello.",
         sub: [
           "His life, and his wife's illness",
           "Six Characters in Search of an Author",
@@ -2209,6 +2293,8 @@ const regions = [
         kind: "topic",
         people: "Filippo Tommaso Marinetti",
         slug: "italian-futurism-and-marinetti",
+        image: "italian-futurism-and-marinetti-painted",
+        alt: "Painted illustration. An early racing car cuts through slanted bands of color and electric city lights.",
         sub: [
           "The Futurist manifesto",
           "Speed, machines and the noise of the city",
@@ -2221,6 +2307,8 @@ const regions = [
         kind: "writer",
         people: "<i>If This Is a Man</i> &middot; <i>The Periodic Table</i>",
         slug: "italian-primo-levi",
+        image: "italian-primo-levi-painted",
+        alt: "Modern painted interpretation of Primo Levi.",
         sub: [
           "His life, and Auschwitz",
           "If This Is a Man",
@@ -2234,6 +2322,8 @@ const regions = [
         kind: "writer",
         people: "<i>Invisible Cities</i> &middot; <i>If on a Winter's Night a Traveller</i>",
         slug: "italian-italo-calvino",
+        image: "italian-italo-calvino-painted",
+        alt: "Modern painted interpretation of Italo Calvino.",
         sub: [
           "His life, and the partisans",
           "Our Ancestors",
@@ -2247,6 +2337,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Name of the Rose</i> &middot; <i>Foucault's Pendulum</i>",
         slug: "italian-umberto-eco",
+        image: "italian-umberto-eco-painted",
+        alt: "Modern painted interpretation of Umberto Eco.",
         sub: [
           "His life as scholar and novelist",
           "The Name of the Rose",
@@ -2285,6 +2377,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-the-picaresque-and-lazarillo-de-tormes",
+        image: "spanish-the-picaresque-and-lazarillo-de-tormes-painted",
+        alt: "Painted illustration. A boy accompanies a blind traveler carrying a staff by a stone bridge in Renaissance Spain.",
         sub: [
           "What a picaro is",
           "Lazarillo de Tormes",
@@ -2297,6 +2391,8 @@ const regions = [
         kind: "writer",
         people: "<i>Don Quixote</i> &middot; <i>Exemplary Novels</i>",
         slug: "spanish-miguel-de-cervantes",
+        image: "spanish-miguel-de-cervantes-painted",
+        alt: "Modern painted interpretation of Miguel de Cervantes.",
         sub: [
           "His life: the soldier, the captive, the clerk",
           "Don Quixote, Part One",
@@ -2310,6 +2406,8 @@ const regions = [
         kind: "writer",
         people: "<i>Fuenteovejuna</i> &middot; <i>The Dog in the Manger</i>",
         slug: "spanish-lope-de-vega",
+        image: "spanish-lope-de-vega-painted",
+        alt: "Modern painted interpretation of Lope de Vega.",
         sub: [
           "His life, and how much he wrote",
           "Fuenteovejuna",
@@ -2322,6 +2420,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Trickster of Seville</i>",
         slug: "spanish-tirso-de-molina",
+        image: "spanish-tirso-de-molina-painted",
+        alt: "Modern painted interpretation of Tirso de Molina.",
         sub: [
           "His life as friar and playwright",
           "The Trickster of Seville",
@@ -2333,6 +2433,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-the-don-juan-story",
+        image: "spanish-the-don-juan-story-painted",
+        alt: "Painted illustration. Don Juan faces a stone statue across a candlelit banquet table.",
         sub: [
           "From Tirso to Moliere",
           "Mozart's Don Giovanni",
@@ -2345,6 +2447,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Solitudes</i> &middot; <i>Polifemo</i>",
         slug: "spanish-luis-de-gongora",
+        image: "spanish-luis-de-gongora-painted",
+        alt: "Modern painted interpretation of Luis de Gongora.",
         sub: [
           "His life, and his quarrels",
           "The Solitudes",
@@ -2357,6 +2461,8 @@ const regions = [
         kind: "writer",
         people: "<i>El Buscon</i> &middot; the <i>Suenos</i>",
         slug: "spanish-francisco-de-quevedo",
+        image: "spanish-francisco-de-quevedo-painted",
+        alt: "Modern painted interpretation of Francisco de Quevedo.",
         sub: [
           "His life at court, and in prison",
           "El Buscon",
@@ -2369,6 +2475,8 @@ const regions = [
         kind: "writer",
         people: "<i>Life Is a Dream</i> &middot; <i>The Mayor of Zalamea</i>",
         slug: "spanish-pedro-calderon-de-la-barca",
+        image: "spanish-pedro-calderon-de-la-barca-painted",
+        alt: "Modern painted interpretation of Pedro Calderon de la Barca.",
         sub: [
           "His life, and the court theatre",
           "Life Is a Dream",
@@ -2382,6 +2490,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-the-spanish-golden-age-comedia",
+        image: "spanish-the-spanish-golden-age-comedia-painted",
+        alt: "Painted illustration. Actors perform before spectators in an open Spanish courtyard theater with balconies.",
         sub: [
           "Three acts, and a full theatre",
           "The corral de comedias",
@@ -2394,6 +2504,8 @@ const regions = [
         kind: "writer",
         people: "<i>Fortunata and Jacinta</i>",
         slug: "spanish-benito-perez-galdos",
+        image: "spanish-benito-perez-galdos-painted",
+        alt: "Modern painted interpretation of Benito Perez Galdos.",
         sub: [
           "His life, and Madrid",
           "Fortunata and Jacinta",
@@ -2406,6 +2518,8 @@ const regions = [
         kind: "writer",
         people: "<i>Azul</i> &middot; <i>Prosas Profanas</i>",
         slug: "spanish-ruben-dario",
+        image: "spanish-ruben-dario-painted",
+        alt: "Modern painted interpretation of Ruben Dario.",
         sub: [
           "His life, and his travels",
           "Azul, and Prosas Profanas",
@@ -2418,6 +2532,8 @@ const regions = [
         kind: "writer",
         people: "<i>Mist</i> &middot; <i>The Tragic Sense of Life</i>",
         slug: "spanish-miguel-de-unamuno",
+        image: "spanish-miguel-de-unamuno-painted",
+        alt: "Modern painted interpretation of Miguel de Unamuno.",
         sub: [
           "His life, and his exile",
           "The Tragic Sense of Life",
@@ -2430,6 +2546,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-the-generation-of-1898",
+        image: "spanish-the-generation-of-1898-painted",
+        alt: "Painted illustration. Writers debate around a café table with Castilian scenery visible through the window.",
         sub: [
           "The defeat of 1898, and the question it raised",
           "Who is counted in the group",
@@ -2442,6 +2560,8 @@ const regions = [
         kind: "writer",
         people: "<i>Campos de Castilla</i> &middot; <i>Soledades</i>",
         slug: "spanish-antonio-machado",
+        image: "spanish-antonio-machado-painted",
+        alt: "Modern painted interpretation of Antonio Machado.",
         sub: [
           "His life, and his flight to France",
           "Soledades",
@@ -2454,6 +2574,8 @@ const regions = [
         kind: "writer",
         people: "<i>Platero and I</i> &middot; the later poems",
         slug: "spanish-juan-ramon-jimenez",
+        image: "spanish-juan-ramon-jimenez-painted",
+        alt: "Modern painted interpretation of Juan Ramon Jimenez.",
         sub: [
           "His life, and his exile",
           "Platero and I",
@@ -2466,6 +2588,8 @@ const regions = [
         kind: "writer",
         people: "<i>Blood Wedding</i> &middot; <i>Yerma</i> &middot; <i>The House of Bernarda Alba</i>",
         slug: "spanish-federico-garcia-lorca",
+        image: "spanish-federico-garcia-lorca-painted",
+        alt: "Modern painted interpretation of Federico Garcia Lorca.",
         sub: [
           "His life, and his death in 1936",
           "Gypsy Ballads",
@@ -2480,6 +2604,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-duende-and-the-spanish-ballad",
+        image: "spanish-duende-and-the-spanish-ballad-painted",
+        alt: "Painted illustration. A singer raises her hands beside a guitarist in a lamplit Andalusian courtyard.",
         sub: [
           "What Lorca meant by duende",
           "The romance, and the ballad tradition",
@@ -2492,6 +2618,8 @@ const regions = [
         kind: "writer",
         people: "<i>Twenty Love Poems</i> &middot; <i>Canto General</i>",
         slug: "spanish-pablo-neruda",
+        image: "spanish-pablo-neruda-painted",
+        alt: "Modern painted interpretation of Pablo Neruda.",
         sub: [
           "His life, his politics and his posts abroad",
           "Twenty Love Poems and a Song of Despair",
@@ -2505,6 +2633,8 @@ const regions = [
         kind: "writer",
         people: "<i>Ficciones</i> &middot; <i>The Aleph</i> &middot; <i>Labyrinths</i>",
         slug: "spanish-jorge-luis-borges",
+        image: "spanish-jorge-luis-borges-painted",
+        alt: "Modern painted interpretation of Jorge Luis Borges.",
         sub: [
           "His life, the library and his blindness",
           "Ficciones",
@@ -2519,6 +2649,8 @@ const regions = [
         kind: "writer",
         people: "<i>Pedro Paramo</i> &middot; <i>The Burning Plain</i>",
         slug: "spanish-juan-rulfo",
+        image: "spanish-juan-rulfo-painted",
+        alt: "Modern painted interpretation of Juan Rulfo.",
         sub: [
           "His life, and how little he published",
           "The Burning Plain",
@@ -2531,6 +2663,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-magic-realism",
+        image: "spanish-magic-realism-painted",
+        alt: "Painted illustration. A woman rises above a village clothesline as yellow butterflies flutter around her.",
         sub: [
           "Where the term comes from",
           "Carpentier's lo real maravilloso",
@@ -2543,6 +2677,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Kingdom of This World</i> &middot; <i>The Lost Steps</i>",
         slug: "spanish-alejo-carpentier",
+        image: "spanish-alejo-carpentier-painted",
+        alt: "Modern painted interpretation of Alejo Carpentier.",
         sub: [
           "His life, and his years in Europe",
           "The Kingdom of This World, and its preface",
@@ -2555,6 +2691,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Labyrinth of Solitude</i> &middot; <i>Sunstone</i>",
         slug: "spanish-octavio-paz",
+        image: "spanish-octavio-paz-painted",
+        alt: "Modern painted interpretation of Octavio Paz.",
         sub: [
           "His life, and his years as a diplomat",
           "The Labyrinth of Solitude",
@@ -2568,6 +2706,8 @@ const regions = [
         kind: "writer",
         people: "<i>Hopscotch</i> &middot; <i>Blow-Up and Other Stories</i>",
         slug: "spanish-julio-cortazar",
+        image: "spanish-julio-cortazar-painted",
+        alt: "Modern painted interpretation of Julio Cortazar.",
         sub: [
           "His life in Argentina and Paris",
           "Hopscotch, and its two ways of reading",
@@ -2580,6 +2720,8 @@ const regions = [
         kind: "writer",
         people: "<i>One Hundred Years of Solitude</i> &middot; <i>Love in the Time of Cholera</i>",
         slug: "spanish-gabriel-garcia-marquez",
+        image: "spanish-gabriel-garcia-marquez-painted",
+        alt: "Modern painted interpretation of Gabriel Garcia Marquez.",
         sub: [
           "His life, and journalism",
           "One Hundred Years of Solitude",
@@ -2607,6 +2749,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Death of Artemio Cruz</i> &middot; <i>Aura</i>",
         slug: "spanish-carlos-fuentes",
+        image: "spanish-carlos-fuentes-painted",
+        alt: "Modern painted interpretation of Carlos Fuentes.",
         sub: [
           "His life, and Mexico",
           "The Death of Artemio Cruz",
@@ -2619,6 +2763,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Time of the Hero</i> &middot; <i>Conversation in the Cathedral</i>",
         slug: "spanish-mario-vargas-llosa",
+        image: "spanish-mario-vargas-llosa-painted",
+        alt: "Modern painted interpretation of Mario Vargas Llosa.",
         sub: [
           "His life, and his politics",
           "The Time of the Hero",
@@ -2632,6 +2778,8 @@ const regions = [
         kind: "writer",
         people: "<i>The House of the Spirits</i> &middot; <i>Eva Luna</i>",
         slug: "spanish-isabel-allende",
+        image: "spanish-isabel-allende-painted",
+        alt: "Modern painted interpretation of Isabel Allende.",
         sub: [
           "Her life, and Chile",
           "The House of the Spirits",
@@ -2670,6 +2818,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "scandinavian-the-poetic-edda-and-the-prose-edda",
+        image: "scandinavian-the-poetic-edda-and-the-prose-edda-painted",
+        alt: "Painted illustration. An illustrated Icelandic manuscript is open against a backdrop of snowy mountains and a fjord.",
         sub: [
           "The Poetic Edda: the poems of gods and heroes",
           "The Voluspa and the Havamal",
@@ -2682,6 +2832,8 @@ const regions = [
         kind: "writer",
         people: "<i>Prose Edda</i> &middot; <i>Heimskringla</i>",
         slug: "scandinavian-snorri-sturluson",
+        image: "scandinavian-snorri-sturluson-painted",
+        alt: "Modern painted interpretation of Snorri Sturluson.",
         sub: [
           "His life, and Icelandic politics",
           "The Prose Edda",
@@ -2694,6 +2846,8 @@ const regions = [
         kind: "topic",
         people: "<i>Njal's Saga</i> &middot; <i>Egil's Saga</i> &middot; <i>Laxdaela Saga</i>",
         slug: "scandinavian-the-icelandic-sagas",
+        image: "scandinavian-the-icelandic-sagas-painted",
+        alt: "Painted illustration. Two figures talk outside a turf-roofed Icelandic farmhouse with a boat on the fjord behind them.",
         sub: [
           "What a family saga is",
           "Njal's Saga",
@@ -2707,6 +2861,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "scandinavian-skaldic-poetry-and-the-kenning",
+        image: "scandinavian-skaldic-poetry-and-the-kenning-painted",
+        alt: "Painted illustration. A Norse poet recites beneath an image of a whale and a longship, evoking the whale-road kenning.",
         sub: [
           "The skald, and his patron",
           "The kenning",
@@ -2719,6 +2875,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "scandinavian-norse-myth-in-english-poetry",
+        image: "scandinavian-norse-myth-in-english-poetry-painted",
+        alt: "Painted illustration. A poet looks up from an open book toward ravens and a rainbow bridge over a northern mountain range.",
         sub: [
           "Gray's Norse odes",
           "William Morris and the saga translations",
@@ -2731,6 +2889,8 @@ const regions = [
         kind: "writer",
         people: "<i>Fairy Tales</i>",
         slug: "scandinavian-hans-christian-andersen",
+        image: "scandinavian-hans-christian-andersen-painted",
+        alt: "Modern painted interpretation of Hans Christian Andersen.",
         sub: [
           "His life, and his travels",
           "The Little Mermaid and The Ugly Duckling",
@@ -2743,6 +2903,8 @@ const regions = [
         kind: "writer",
         people: "<i>Either/Or</i> &middot; <i>Fear and Trembling</i>",
         slug: "scandinavian-soren-kierkegaard",
+        image: "scandinavian-soren-kierkegaard-painted",
+        alt: "Modern painted interpretation of Soren Kierkegaard.",
         sub: [
           "His life, and his broken engagement",
           "Either/Or",
@@ -2756,6 +2918,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Doll's House</i> &middot; <i>Hedda Gabler</i> &middot; <i>Ghosts</i>",
         slug: "scandinavian-henrik-ibsen",
+        image: "scandinavian-henrik-ibsen-painted",
+        alt: "Modern painted interpretation of Henrik Ibsen.",
         sub: [
           "His life, and his years out of Norway",
           "Brand and Peer Gynt",
@@ -2770,6 +2934,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "scandinavian-the-problem-play-and-the-well-made-play",
+        image: "scandinavian-the-problem-play-and-the-well-made-play-painted",
+        alt: "Painted illustration. Three people face one another in a tense discussion in a late nineteenth-century parlor.",
         sub: [
           "Scribe, Sardou and the well-made play",
           "What Ibsen kept of it, and what he changed",
@@ -2782,6 +2948,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "scandinavian-ibsen-shaw-and-the-english-stage",
+        image: "scandinavian-ibsen-shaw-and-the-english-stage-painted",
+        alt: "Painted illustration. Two playwrights speak in theater seats in front of a Victorian drawing-room set.",
         sub: [
           "William Archer's translations",
           "Shaw's The Quintessence of Ibsenism",
@@ -2794,6 +2962,8 @@ const regions = [
         kind: "writer",
         people: "<i>Synnove Solbakken</i> &middot; the plays",
         slug: "scandinavian-bjornstjerne-bjornson",
+        image: "scandinavian-bjornstjerne-bjornson-painted",
+        alt: "Modern painted interpretation of Bjornstjerne Bjornson.",
         sub: [
           "His life, and his public work",
           "The peasant tales",
@@ -2806,6 +2976,8 @@ const regions = [
         kind: "writer",
         people: "<i>Miss Julie</i> &middot; <i>The Father</i> &middot; <i>A Dream Play</i>",
         slug: "scandinavian-august-strindberg",
+        image: "scandinavian-august-strindberg-painted",
+        alt: "Modern painted interpretation of August Strindberg.",
         sub: [
           "His life, and his crises",
           "The Father and Miss Julie",
@@ -2819,6 +2991,8 @@ const regions = [
         kind: "writer",
         people: "<i>Hunger</i> &middot; <i>Growth of the Soil</i>",
         slug: "scandinavian-knut-hamsun",
+        image: "scandinavian-knut-hamsun-painted",
+        alt: "Modern painted interpretation of Knut Hamsun.",
         sub: [
           "His life, and the disgrace at the end of it",
           "Hunger",
@@ -2832,6 +3006,8 @@ const regions = [
         kind: "writer",
         people: "<i>Gosta Berling's Saga</i> &middot; <i>The Wonderful Adventures of Nils</i>",
         slug: "scandinavian-selma-lagerlof",
+        image: "scandinavian-selma-lagerlof-painted",
+        alt: "Modern painted interpretation of Selma Lagerlof.",
         sub: [
           "Her life, and her teaching",
           "Gosta Berling's Saga",
@@ -2844,6 +3020,8 @@ const regions = [
         kind: "writer",
         people: "<i>Kristin Lavransdatter</i>",
         slug: "scandinavian-sigrid-undset",
+        image: "scandinavian-sigrid-undset-painted",
+        alt: "Modern painted interpretation of Sigrid Undset.",
         sub: [
           "Her life, and her exile in the war",
           "Kristin Lavransdatter",
@@ -2856,6 +3034,8 @@ const regions = [
         kind: "writer",
         people: "<i>Independent People</i>",
         slug: "scandinavian-halldor-laxness",
+        image: "scandinavian-halldor-laxness-painted",
+        alt: "Modern painted interpretation of Halldor Laxness.",
         sub: [
           "His life in Iceland",
           "Independent People",
@@ -2894,6 +3074,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-the-book-of-songs-shijing",
+        image: "east-asian-the-book-of-songs-shijing-painted",
+        alt: "Painted illustration. A singer and a qin player sit among reeds beside a river in ancient China.",
         sub: [
           "The oldest collection of Chinese poetry",
           "Airs, odes and hymns",
@@ -2906,6 +3088,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Analects</i>",
         slug: "east-asian-confucius",
+        image: "east-asian-confucius-painted",
+        alt: "Modern painted interpretation of Confucius.",
         sub: [
           "His life, and his pupils",
           "The Analects",
@@ -2918,6 +3102,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Tao Te Ching</i>",
         slug: "east-asian-laozi",
+        image: "east-asian-laozi-painted",
+        alt: "Modern painted interpretation of Laozi.",
         sub: [
           "What is known, and what is only said, of his life",
           "The Tao Te Ching",
@@ -2930,6 +3116,8 @@ const regions = [
         kind: "writer",
         people: "the <i>shi</i> poems",
         slug: "east-asian-li-bai",
+        image: "east-asian-li-bai-painted",
+        alt: "Modern painted interpretation of Li Bai.",
         sub: [
           "His life, and his wandering",
           "Wine, the moon and the road",
@@ -2942,6 +3130,8 @@ const regions = [
         kind: "writer",
         people: "the <i>shi</i> poems",
         slug: "east-asian-du-fu",
+        image: "east-asian-du-fu-painted",
+        alt: "Modern painted interpretation of Du Fu.",
         sub: [
           "His life, and the An Lushan rebellion",
           "The poems of war and hunger",
@@ -2954,6 +3144,8 @@ const regions = [
         kind: "writer",
         people: "the quatrains &middot; the Wang River poems",
         slug: "east-asian-wang-wei",
+        image: "east-asian-wang-wei-painted",
+        alt: "Modern painted interpretation of Wang Wei.",
         sub: [
           "His life as official and recluse",
           "Poems of mountain and water",
@@ -2966,6 +3158,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-tang-poetry-and-the-english-translators",
+        image: "east-asian-tang-poetry-and-the-english-translators-painted",
+        alt: "Painted illustration. A translator looks up from a desk as two Tang poets gather beside a moonlit river.",
         sub: [
           "Why the Tang is called the great age",
           "The regulated verse and the quatrain",
@@ -2978,6 +3172,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-the-four-great-classical-chinese-novels",
+        image: "east-asian-the-four-great-classical-chinese-novels-painted",
+        alt: "Painted illustration. The Monkey King, a Red Chamber garden, armed warriors, and riverside outlaws share a mountain landscape.",
         sub: [
           "Which four, and when they were written",
           "Romance of the Three Kingdoms",
@@ -2991,6 +3187,8 @@ const regions = [
         kind: "writer",
         people: "<i>Journey to the West</i>",
         slug: "east-asian-wu-chengen",
+        image: "east-asian-wu-chengen-painted",
+        alt: "Modern painted interpretation of Wu Cheng'en.",
         sub: [
           "What is known of his life",
           "Journey to the West",
@@ -3003,6 +3201,8 @@ const regions = [
         kind: "writer",
         people: "<i>Dream of the Red Chamber</i>",
         slug: "east-asian-cao-xueqin",
+        image: "east-asian-cao-xueqin-painted",
+        alt: "Modern painted interpretation of Cao Xueqin.",
         sub: [
           "His life, and his family's fall",
           "Dream of the Red Chamber",
@@ -3015,6 +3215,8 @@ const regions = [
         kind: "writer",
         people: "<i>The True Story of Ah Q</i> &middot; <i>A Madman's Diary</i>",
         slug: "east-asian-lu-xun",
+        image: "east-asian-lu-xun-painted",
+        alt: "Modern painted interpretation of Lu Xun.",
         sub: [
           "His life, and his turn from medicine",
           "A Madman's Diary",
@@ -3028,6 +3230,8 @@ const regions = [
         kind: "writer",
         people: "<i>Rickshaw Boy</i> &middot; <i>Teahouse</i>",
         slug: "east-asian-lao-she",
+        image: "east-asian-lao-she-painted",
+        alt: "Modern painted interpretation of Lao She.",
         sub: [
           "His life, and his years in London",
           "Rickshaw Boy",
@@ -3040,6 +3244,8 @@ const regions = [
         kind: "writer",
         people: "<i>Red Sorghum</i> &middot; <i>Life and Death Are Wearing Me Out</i>",
         slug: "east-asian-mo-yan",
+        image: "east-asian-mo-yan-painted",
+        alt: "Modern painted interpretation of Mo Yan.",
         sub: [
           "His life, and the name he writes under",
           "Red Sorghum",
@@ -3052,6 +3258,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-the-manyoshu-tanka-and-renga",
+        image: "east-asian-the-manyoshu-tanka-and-renga-painted",
+        alt: "Painted illustration. Court poets write and read together beside a folding screen and autumn leaves.",
         sub: [
           "The Man'yoshu, the oldest Japanese collection",
           "The tanka: thirty-one syllables",
@@ -3064,6 +3272,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Tale of Genji</i>",
         slug: "east-asian-murasaki-shikibu",
+        image: "east-asian-murasaki-shikibu-painted",
+        alt: "Modern painted interpretation of Murasaki Shikibu.",
         sub: [
           "Her life at the Heian court",
           "The Tale of Genji",
@@ -3076,6 +3286,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Pillow Book</i>",
         slug: "east-asian-sei-shonagon",
+        image: "east-asian-sei-shonagon-painted",
+        alt: "Modern painted interpretation of Sei Shonagon.",
         sub: [
           "Her life at court, beside Murasaki",
           "The Pillow Book",
@@ -3088,6 +3300,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Narrow Road to the Deep North</i> &middot; the haiku",
         slug: "east-asian-matsuo-basho",
+        image: "east-asian-matsuo-basho-painted",
+        alt: "Modern painted interpretation of Matsuo Basho.",
         sub: [
           "His life, and his journeys on foot",
           "The old pond, and the frog",
@@ -3101,6 +3315,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-haiku-imagism-and-the-english-poets",
+        image: "east-asian-haiku-imagism-and-the-english-poets-painted",
+        alt: "Painted illustration. A frog leaps toward a pond with ripples below and a flowering branch above.",
         sub: [
           "What a haiku is, and what it is not",
           "Pound's In a Station of the Metro",
@@ -3113,6 +3329,8 @@ const regions = [
         kind: "writer",
         people: "<i>Fushikaden</i> (The Transmission of the Flower)",
         slug: "east-asian-zeami",
+        image: "east-asian-zeami-painted",
+        alt: "Modern painted interpretation of Zeami.",
         sub: [
           "His life, and the shogun's favour",
           "Noh as he shaped it",
@@ -3126,6 +3344,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-noh-bunraku-and-kabuki",
+        image: "east-asian-noh-bunraku-and-kabuki-painted",
+        alt: "Painted illustration. A Noh mask, a Bunraku puppet, and a painted Kabuki performer stand side by side.",
         sub: [
           "Noh: mask, chorus and slow time",
           "Kyogen between the plays",
@@ -3139,6 +3359,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Love Suicides at Sonezaki</i>",
         slug: "east-asian-chikamatsu-monzaemon",
+        image: "east-asian-chikamatsu-monzaemon-painted",
+        alt: "Modern painted interpretation of Chikamatsu Monzaemon.",
         sub: [
           "His life, and the puppet stage",
           "The Love Suicides at Sonezaki",
@@ -3151,6 +3373,8 @@ const regions = [
         kind: "writer",
         people: "<i>Kokoro</i> &middot; <i>I Am a Cat</i> &middot; <i>Botchan</i>",
         slug: "east-asian-natsume-soseki",
+        image: "east-asian-natsume-soseki-painted",
+        alt: "Modern painted interpretation of Natsume Soseki.",
         sub: [
           "His life, and his years in London",
           "I Am a Cat, and Botchan",
@@ -3163,6 +3387,8 @@ const regions = [
         kind: "writer",
         people: "<i>Snow Country</i> &middot; <i>Thousand Cranes</i>",
         slug: "east-asian-yasunari-kawabata",
+        image: "east-asian-yasunari-kawabata-painted",
+        alt: "Modern painted interpretation of Yasunari Kawabata.",
         sub: [
           "His life, and his Nobel address",
           "Snow Country",
@@ -3175,6 +3401,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Temple of the Golden Pavilion</i> &middot; <i>Confessions of a Mask</i>",
         slug: "east-asian-yukio-mishima",
+        image: "east-asian-yukio-mishima-painted",
+        alt: "Modern painted interpretation of Yukio Mishima.",
         sub: [
           "His life, and its end",
           "Confessions of a Mask",
@@ -3188,6 +3416,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Woman in the Dunes</i>",
         slug: "east-asian-kobo-abe",
+        image: "east-asian-kobo-abe-painted",
+        alt: "Modern painted interpretation of Kobo Abe.",
         sub: [
           "His life, and Manchuria",
           "The Woman in the Dunes",
@@ -3200,6 +3430,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Personal Matter</i> &middot; <i>The Silent Cry</i>",
         slug: "east-asian-kenzaburo-oe",
+        image: "east-asian-kenzaburo-oe-painted",
+        alt: "Modern painted interpretation of Kenzaburo Oe.",
         sub: [
           "His life, and his son",
           "A Personal Matter",
@@ -3213,6 +3445,8 @@ const regions = [
         kind: "writer",
         people: "<i>Norwegian Wood</i> &middot; <i>Kafka on the Shore</i> &middot; <i>The Wind-Up Bird Chronicle</i>",
         slug: "east-asian-haruki-murakami",
+        image: "east-asian-haruki-murakami-painted",
+        alt: "Modern painted interpretation of Haruki Murakami.",
         sub: [
           "His life, and the jazz bar",
           "Norwegian Wood",
@@ -3226,6 +3460,8 @@ const regions = [
         kind: "topic",
         people: "Jeong Cheol &middot; Yi Hwang",
         slug: "east-asian-sijo-the-classical-korean-lyric",
+        image: "east-asian-sijo-the-classical-korean-lyric-painted",
+        alt: "Painted illustration. A Korean scholar holds a poem in a pavilion overlooking mountain peaks and a flowering branch.",
         sub: [
           "What a sijo is, and its three lines",
           "Jeong Cheol, who is credited with perfecting it",
@@ -3238,6 +3474,8 @@ const regions = [
         kind: "writer",
         people: "the sijo",
         slug: "east-asian-hwang-chini",
+        image: "east-asian-hwang-chini-painted",
+        alt: "Modern painted interpretation of Hwang Chini.",
         sub: [
           "Her life, as far as the record allows",
           "Her sijo",
@@ -3249,6 +3487,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-pansori-and-the-song-of-chunhyang",
+        image: "east-asian-pansori-and-the-song-of-chunhyang-painted",
+        alt: "Painted illustration. A singer holding a fan performs beside a drummer, with Chunhyang seated in a pavilion behind them.",
         sub: [
           "Pansori: one singer and one drummer",
           "The Song of Chunhyang",
@@ -3261,6 +3501,8 @@ const regions = [
         kind: "writer",
         people: "<i>Azaleas</i>",
         slug: "east-asian-kim-sowol",
+        image: "east-asian-kim-sowol-painted",
+        alt: "Modern painted interpretation of Kim Sowol.",
         sub: [
           "His short life",
           "Azaleas",
@@ -3272,6 +3514,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Silence of Love</i>",
         slug: "east-asian-han-yong-un",
+        image: "east-asian-han-yong-un-painted",
+        alt: "Modern painted interpretation of Han Yong-un.",
         sub: [
           "His life as monk and patriot",
           "The Silence of Love",
@@ -3283,6 +3527,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Vegetarian</i> &middot; <i>Human Acts</i>",
         slug: "east-asian-han-kang",
+        image: "east-asian-han-kang-painted",
+        alt: "Modern painted interpretation of Han Kang.",
         sub: [
           "Her life, and her family of writers",
           "The Vegetarian",
@@ -3321,6 +3567,8 @@ const regions = [
         kind: "topic",
         people: "Imru' al-Qais",
         slug: "west-asian-the-muallaqat-and-the-pre-islamic-qasida",
+        image: "west-asian-the-muallaqat-and-the-pre-islamic-qasida-painted",
+        alt: "Painted illustration. An early Arabian poet sits beside a tent as a camel caravan crosses the desert at sunrise.",
         sub: [
           "The qasida, and its three movements",
           "The Mu'allaqat, the hanging odes",
@@ -3333,6 +3581,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "west-asian-one-thousand-and-one-nights",
+        image: "west-asian-one-thousand-and-one-nights-painted",
+        alt: "Painted illustration. Scheherazade gestures as she tells a story in a palace lit by lanterns.",
         sub: [
           "How the collection grew",
           "Shahrazad, and the frame story",
@@ -3346,6 +3596,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Diwan</i>",
         slug: "west-asian-al-mutanabbi",
+        image: "west-asian-al-mutanabbi-painted",
+        alt: "Modern painted interpretation of Al-Mutanabbi.",
         sub: [
           "His life, and his patrons",
           "The praise poem, and the boast",
@@ -3357,6 +3609,8 @@ const regions = [
         kind: "writer",
         people: "<i>Shahnameh</i>",
         slug: "west-asian-firdausi",
+        image: "west-asian-firdausi-painted",
+        alt: "Modern painted interpretation of Firdausi.",
         sub: [
           "His life, and the thirty years of work",
           "The Shahnameh, the book of kings",
@@ -3369,6 +3623,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Rubaiyat</i>",
         slug: "west-asian-omar-khayyam",
+        image: "west-asian-omar-khayyam-painted",
+        alt: "Modern painted interpretation of Omar Khayyam.",
         sub: [
           "His life as mathematician and astronomer",
           "The rubai, a four-line stanza",
@@ -3381,6 +3637,8 @@ const regions = [
         kind: "topic",
         people: "Edward FitzGerald",
         slug: "west-asian-fitzgeralds-rubaiyat-and-the-victorians",
+        image: "west-asian-fitzgeralds-rubaiyat-and-the-victorians-painted",
+        alt: "Painted illustration. An open book, wine glass, and rose sit beside an illuminated Persian manuscript in a Victorian study.",
         sub: [
           "How FitzGerald made his version",
           "Translation, or a poem of his own",
@@ -3393,6 +3651,8 @@ const regions = [
         kind: "writer",
         people: "<i>Khamsa</i> &middot; <i>Layla and Majnun</i>",
         slug: "west-asian-nizami-ganjavi",
+        image: "west-asian-nizami-ganjavi-painted",
+        alt: "Modern painted interpretation of Nizami Ganjavi.",
         sub: [
           "His life in Ganja",
           "The Khamsa, his five poems",
@@ -3406,6 +3666,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Conference of the Birds</i>",
         slug: "west-asian-attar-of-nishapur",
+        image: "west-asian-attar-of-nishapur-painted",
+        alt: "Modern painted interpretation of Attar of Nishapur.",
         sub: [
           "His life, as the sources give it",
           "The Conference of the Birds",
@@ -3418,6 +3680,8 @@ const regions = [
         kind: "writer",
         people: "<i>Masnavi</i> &middot; <i>Divan-e Shams</i>",
         slug: "west-asian-rumi",
+        image: "west-asian-rumi-painted",
+        alt: "Modern painted interpretation of Rumi.",
         sub: [
           "His life, and his meeting with Shams",
           "The Masnavi",
@@ -3431,6 +3695,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "west-asian-the-ghazal-in-english-and-indian-poetry",
+        image: "west-asian-the-ghazal-in-english-and-indian-poetry-painted",
+        alt: "Painted illustration. A nightingale perches above roses as two writing tables face moonlit arches.",
         sub: [
           "What a ghazal is: sher, radif, qafia, maqta",
           "The Persian ghazal, and the Urdu one",
@@ -3443,6 +3709,8 @@ const regions = [
         kind: "writer",
         people: "<i>Gulistan</i> &middot; <i>Bustan</i>",
         slug: "west-asian-saadi",
+        image: "west-asian-saadi-painted",
+        alt: "Modern painted interpretation of Saadi.",
         sub: [
           "His life, and his travels",
           "Gulistan, the rose garden",
@@ -3456,6 +3724,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Divan</i>",
         slug: "west-asian-hafiz",
+        image: "west-asian-hafiz-painted",
+        alt: "Modern painted interpretation of Hafiz.",
         sub: [
           "His life in Shiraz",
           "The Divan",
@@ -3468,6 +3738,8 @@ const regions = [
         kind: "writer",
         people: "<i>Muqaddimah</i>",
         slug: "west-asian-ibn-khaldun",
+        image: "west-asian-ibn-khaldun-painted",
+        alt: "Modern painted interpretation of Ibn Khaldun.",
         sub: [
           "His life, and his offices",
           "The Muqaddimah",
@@ -3480,6 +3752,8 @@ const regions = [
         kind: "writer",
         people: "the Persian divans &middot; the Hindavi verses",
         slug: "west-asian-amir-khusrau",
+        image: "west-asian-amir-khusrau-painted",
+        alt: "Modern painted interpretation of Amir Khusrau.",
         sub: [
           "His life at the Delhi courts",
           "His Persian poetry",
@@ -3492,6 +3766,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Divan</i>",
         slug: "west-asian-yunus-emre",
+        image: "west-asian-yunus-emre-painted",
+        alt: "Modern painted interpretation of Yunus Emre.",
         sub: [
           "His life, as tradition gives it",
           "Poems in plain Turkish",
@@ -3504,6 +3780,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "west-asian-the-hebrew-bible-as-literature-in-english",
+        image: "west-asian-the-hebrew-bible-as-literature-in-english-painted",
+        alt: "Painted illustration. A scroll and an open printed Bible rest side by side beneath a sunlit window.",
         sub: [
           "Reading it as literature, beside reading it as scripture",
           "Job, Psalms, Ecclesiastes and the Song of Songs",
@@ -3516,6 +3794,8 @@ const regions = [
         kind: "writer",
         people: "<i>Only Yesterday</i> &middot; <i>A Simple Story</i>",
         slug: "west-asian-s-y-agnon",
+        image: "west-asian-s-y-agnon-painted",
+        alt: "Modern painted interpretation of S. Y. Agnon.",
         sub: [
           "His life, and his two homes",
           "Only Yesterday",
@@ -3528,6 +3808,8 @@ const regions = [
         kind: "writer",
         people: "<i>Human Landscapes from My Country</i>",
         slug: "west-asian-nazim-hikmet",
+        image: "west-asian-nazim-hikmet-painted",
+        alt: "Modern painted interpretation of Nazim Hikmet.",
         sub: [
           "His life, his prison years and his exile",
           "Free verse in Turkish",
@@ -3540,6 +3822,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Blind Owl</i>",
         slug: "west-asian-sadegh-hedayat",
+        image: "west-asian-sadegh-hedayat-painted",
+        alt: "Modern painted interpretation of Sadegh Hedayat.",
         sub: [
           "His life, and his end in Paris",
           "The Blind Owl",
@@ -3552,6 +3836,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Cairo Trilogy</i> &middot; <i>Midaq Alley</i>",
         slug: "west-asian-naguib-mahfouz",
+        image: "west-asian-naguib-mahfouz-painted",
+        alt: "Modern painted interpretation of Naguib Mahfouz.",
         sub: [
           "His life in Cairo",
           "Midaq Alley",
@@ -3565,6 +3851,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Days</i>",
         slug: "west-asian-taha-hussein",
+        image: "west-asian-taha-hussein-painted",
+        alt: "Modern painted interpretation of Taha Hussein.",
         sub: [
           "His life, and his blindness",
           "The Days",
@@ -3577,6 +3865,8 @@ const regions = [
         kind: "writer",
         people: "<i>The People of the Cave</i> &middot; <i>Fate of a Cockroach</i>",
         slug: "west-asian-tawfiq-al-hakim",
+        image: "west-asian-tawfiq-al-hakim-painted",
+        alt: "Modern painted interpretation of Tawfiq al-Hakim.",
         sub: [
           "His life, and his years in Paris",
           "The People of the Cave",
@@ -3589,6 +3879,8 @@ const regions = [
         kind: "writer",
         people: "<i>Poems of Jerusalem</i>",
         slug: "west-asian-yehuda-amichai",
+        image: "west-asian-yehuda-amichai-painted",
+        alt: "Modern painted interpretation of Yehuda Amichai.",
         sub: [
           "His life, and his wars",
           "The everyday voice in his poems",
@@ -3601,6 +3893,8 @@ const regions = [
         kind: "writer",
         people: "<i>Identity Card</i> &middot; <i>Memory for Forgetfulness</i>",
         slug: "west-asian-mahmoud-darwish",
+        image: "west-asian-mahmoud-darwish-painted",
+        alt: "Modern painted interpretation of Mahmoud Darwish.",
         sub: [
           "His life, and his exiles",
           "Identity Card",
@@ -3613,6 +3907,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Songs of Mihyar the Damascene</i>",
         slug: "west-asian-adonis",
+        image: "west-asian-adonis-painted",
+        alt: "Modern painted interpretation of Adonis.",
         sub: [
           "His life, and the name he took",
           "The Songs of Mihyar the Damascene",
@@ -3625,6 +3921,8 @@ const regions = [
         kind: "writer",
         people: "<i>My Michael</i> &middot; <i>A Tale of Love and Darkness</i>",
         slug: "west-asian-amos-oz",
+        image: "west-asian-amos-oz-painted",
+        alt: "Modern painted interpretation of Amos Oz.",
         sub: [
           "His life, and the kibbutz",
           "My Michael",
@@ -3637,6 +3935,8 @@ const regions = [
         kind: "writer",
         people: "<i>My Name Is Red</i> &middot; <i>Snow</i> &middot; <i>Istanbul</i>",
         slug: "west-asian-orhan-pamuk",
+        image: "west-asian-orhan-pamuk-painted",
+        alt: "Modern painted interpretation of Orhan Pamuk.",
         sub: [
           "His life, and Istanbul",
           "My Name Is Red",
@@ -3676,6 +3976,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "african-oral-literature-in-africa",
+        image: "african-oral-literature-in-africa-painted",
+        alt: "Painted illustration. A storyteller gestures as children and adults listen in a West African courtyard.",
         sub: [
           "The spoken story, the praise poem and the proverb",
           "The griot in West Africa",
@@ -3688,6 +3990,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "african-the-language-question",
+        image: "african-the-language-question-painted",
+        alt: "Painted illustration. Two writers discuss books in a school courtyard beside a chalkboard with an outline of Africa.",
         sub: [
           "Should an African write in English",
           "Achebe's answer",
@@ -3700,6 +4004,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Story of an African Farm</i>",
         slug: "african-olive-schreiner",
+        image: "african-olive-schreiner-painted",
+        alt: "Modern painted interpretation of Olive Schreiner.",
         sub: [
           "Her life, and her politics",
           "The Story of an African Farm",
@@ -3712,6 +4018,8 @@ const regions = [
         kind: "writer",
         people: "<i>Cry, the Beloved Country</i>",
         slug: "african-alan-paton",
+        image: "african-alan-paton-painted",
+        alt: "Modern painted interpretation of Alan Paton.",
         sub: [
           "His life, and the reformatory he ran",
           "Cry, the Beloved Country",
@@ -3738,6 +4046,8 @@ const regions = [
         kind: "writer",
         people: "<i>Chants d'ombre</i> &middot; <i>Hosties noires</i>",
         slug: "african-leopold-sedar-senghor",
+        image: "african-leopold-sedar-senghor-painted",
+        alt: "Modern painted interpretation of Leopold Sedar Senghor.",
         sub: [
           "His life, and his presidency",
           "His poems",
@@ -3750,6 +4060,8 @@ const regions = [
         kind: "writer",
         people: "<i>Notebook of a Return to the Native Land</i> &middot; <i>Discourse on Colonialism</i>",
         slug: "african-aime-cesaire",
+        image: "african-aime-cesaire-painted",
+        alt: "Modern painted interpretation of Aime Cesaire.",
         sub: [
           "His life in Martinique",
           "Notebook of a Return to the Native Land",
@@ -3762,6 +4074,8 @@ const regions = [
         kind: "writer",
         people: "<i>Black Skin, White Masks</i> &middot; <i>The Wretched of the Earth</i>",
         slug: "african-frantz-fanon",
+        image: "african-frantz-fanon-painted",
+        alt: "Modern painted interpretation of Frantz Fanon.",
         sub: [
           "His life, and Algeria",
           "Black Skin, White Masks",
@@ -3774,6 +4088,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Palm-Wine Drinkard</i>",
         slug: "african-amos-tutuola",
+        image: "african-amos-tutuola-painted",
+        alt: "Modern painted interpretation of Amos Tutuola.",
         sub: [
           "His life, and how the book was received",
           "The Palm-Wine Drinkard",
@@ -3786,6 +4102,8 @@ const regions = [
         kind: "writer",
         people: "<i>Things Fall Apart</i> &middot; <i>Arrow of God</i> &middot; <i>No Longer at Ease</i>",
         slug: "african-chinua-achebe",
+        image: "african-chinua-achebe-painted",
+        alt: "Modern painted interpretation of Chinua Achebe.",
         sub: [
           "His life, and Biafra",
           "Things Fall Apart",
@@ -3799,6 +4117,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "african-achebe-on-conrad-and-writing-back",
+        image: "african-achebe-on-conrad-and-writing-back-painted",
+        alt: "Painted illustration. A writer reads by a window overlooking a steamer on the Congo River.",
         sub: [
           "An Image of Africa",
           "What the essay changed in the reading of Heart of Darkness",
@@ -3811,6 +4131,8 @@ const regions = [
         kind: "writer",
         people: "<i>Death and the King's Horseman</i> &middot; <i>A Dance of the Forests</i>",
         slug: "african-wole-soyinka",
+        image: "african-wole-soyinka-painted",
+        alt: "Modern painted interpretation of Wole Soyinka.",
         sub: [
           "His life, and his imprisonment",
           "The Lion and the Jewel",
@@ -3825,6 +4147,8 @@ const regions = [
         kind: "writer",
         people: "<i>Labyrinths</i> &middot; <i>Heavensgate</i>",
         slug: "african-christopher-okigbo",
+        image: "african-christopher-okigbo-painted",
+        alt: "Modern painted interpretation of Christopher Okigbo.",
         sub: [
           "His short life, and his death in the war",
           "Heavensgate",
@@ -3837,6 +4161,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Voice</i> &middot; the poems",
         slug: "african-gabriel-okara",
+        image: "african-gabriel-okara-painted",
+        alt: "Modern painted interpretation of Gabriel Okara.",
         sub: [
           "His life and his long career",
           "The Voice",
@@ -3849,6 +4175,8 @@ const regions = [
         kind: "writer",
         people: "<i>This Earth, My Brother</i> &middot; the poems",
         slug: "african-kofi-awoonor",
+        image: "african-kofi-awoonor-painted",
+        alt: "Modern painted interpretation of Kofi Awoonor.",
         sub: [
           "His life, and its end",
           "Ewe dirge, and his poems",
@@ -3861,6 +4189,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Grain of Wheat</i> &middot; <i>Petals of Blood</i> &middot; <i>Decolonising the Mind</i>",
         slug: "african-ngugi-wa-thiongo",
+        image: "african-ngugi-wa-thiongo-painted",
+        alt: "Modern painted interpretation of Ngugi wa Thiong'o.",
         sub: [
           "His life, his detention and his exile",
           "Weep Not, Child, and The River Between",
@@ -3875,6 +4205,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Joys of Motherhood</i> &middot; <i>Second-Class Citizen</i>",
         slug: "african-buchi-emecheta",
+        image: "african-buchi-emecheta-painted",
+        alt: "Modern painted interpretation of Buchi Emecheta.",
         sub: [
           "Her life, in Nigeria and London",
           "Second-Class Citizen",
@@ -3887,6 +4219,8 @@ const regions = [
         kind: "writer",
         people: "<i>So Long a Letter</i>",
         slug: "african-mariama-ba",
+        image: "african-mariama-ba-painted",
+        alt: "Modern painted interpretation of Mariama Ba.",
         sub: [
           "Her life in Senegal",
           "So Long a Letter",
@@ -3899,6 +4233,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Dilemma of a Ghost</i> &middot; <i>Our Sister Killjoy</i>",
         slug: "african-ama-ata-aidoo",
+        image: "african-ama-ata-aidoo-painted",
+        alt: "Modern painted interpretation of Ama Ata Aidoo.",
         sub: [
           "Her life in Ghana",
           "The Dilemma of a Ghost, and Anowa",
@@ -3911,6 +4247,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Question of Power</i> &middot; <i>When Rain Clouds Gather</i>",
         slug: "african-bessie-head",
+        image: "african-bessie-head-painted",
+        alt: "Modern painted interpretation of Bessie Head.",
         sub: [
           "Her life, and her exile in Botswana",
           "When Rain Clouds Gather",
@@ -3923,6 +4261,8 @@ const regions = [
         kind: "writer",
         people: "<i>July's People</i> &middot; <i>Burger's Daughter</i>",
         slug: "african-nadine-gordimer",
+        image: "african-nadine-gordimer-painted",
+        alt: "Modern painted interpretation of Nadine Gordimer.",
         sub: [
           "Her life under apartheid",
           "The Conservationist",
@@ -3936,6 +4276,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "african-apartheid-and-the-south-african-writer",
+        image: "african-apartheid-and-the-south-african-writer-painted",
+        alt: "Painted illustration. Two readers browse a bookstall in apartheid-era South Africa as a guard stands beside a dividing wall.",
         sub: [
           "What apartheid was, in short",
           "Censorship, banning and exile",
@@ -3948,6 +4290,8 @@ const regions = [
         kind: "writer",
         people: "<i>Sizwe Banzi Is Dead</i> &middot; <i>Master Harold and the Boys</i>",
         slug: "african-athol-fugard",
+        image: "african-athol-fugard-painted",
+        alt: "Modern painted interpretation of Athol Fugard.",
         sub: [
           "His life, and the Serpent Players",
           "Sizwe Banzi Is Dead",
@@ -3961,6 +4305,8 @@ const regions = [
         kind: "writer",
         people: "<i>Sirens, Knuckles, Boots</i> &middot; <i>Letters to Martha</i>",
         slug: "african-dennis-brutus",
+        image: "african-dennis-brutus-painted",
+        alt: "Modern painted interpretation of Dennis Brutus.",
         sub: [
           "His life, prison and exile",
           "Sirens, Knuckles, Boots",
@@ -3973,6 +4319,8 @@ const regions = [
         kind: "writer",
         people: "<i>Disgrace</i> &middot; <i>Waiting for the Barbarians</i> &middot; <i>Foe</i>",
         slug: "african-j-m-coetzee",
+        image: "african-j-m-coetzee-painted",
+        alt: "Modern painted interpretation of J. M. Coetzee.",
         sub: [
           "His life, and his move to Australia",
           "Waiting for the Barbarians",
@@ -3987,6 +4335,8 @@ const regions = [
         kind: "writer",
         people: "<i>Nervous Conditions</i>",
         slug: "african-tsitsi-dangarembga",
+        image: "african-tsitsi-dangarembga-painted",
+        alt: "Modern painted interpretation of Tsitsi Dangarembga.",
         sub: [
           "Her life, and her film work",
           "Nervous Conditions",
@@ -3999,6 +4349,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Famished Road</i>",
         slug: "african-ben-okri",
+        image: "african-ben-okri-painted",
+        alt: "Modern painted interpretation of Ben Okri.",
         sub: [
           "His life, and the Biafran war",
           "The Famished Road",
@@ -4011,6 +4363,8 @@ const regions = [
         kind: "writer",
         people: "<i>Half of a Yellow Sun</i> &middot; <i>Purple Hibiscus</i> &middot; <i>Americanah</i>",
         slug: "african-chimamanda-ngozi-adichie",
+        image: "african-chimamanda-ngozi-adichie-painted",
+        alt: "Modern painted interpretation of Chimamanda Ngozi Adichie.",
         sub: [
           "Her life, in Nigeria and America",
           "Purple Hibiscus",
@@ -4025,6 +4379,8 @@ const regions = [
         kind: "writer",
         people: "<i>Maps</i> &middot; <i>From a Crooked Rib</i>",
         slug: "african-nuruddin-farah",
+        image: "african-nuruddin-farah-painted",
+        alt: "Modern painted interpretation of Nuruddin Farah.",
         sub: [
           "His life, and his long exile from Somalia",
           "From a Crooked Rib",
@@ -4063,6 +4419,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "australian-the-bush-ballad-and-the-bulletin",
+        image: "australian-the-bush-ballad-and-the-bulletin-painted",
+        alt: "Painted illustration. A rider carrying a folded newspaper looks out across the Australian bush at sunset.",
         sub: [
           "What a bush ballad is",
           "The Bulletin, and the writers it printed",
@@ -4075,6 +4433,8 @@ const regions = [
         kind: "writer",
         people: "<i>While the Billy Boils</i> &middot; <i>The Drover's Wife</i>",
         slug: "australian-henry-lawson",
+        image: "australian-henry-lawson-painted",
+        alt: "Modern painted interpretation of Henry Lawson.",
         sub: [
           "His life, and his hard years",
           "The Drover's Wife",
@@ -4088,6 +4448,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Man from Snowy River</i> &middot; <i>Waltzing Matilda</i>",
         slug: "australian-a-b-paterson",
+        image: "australian-a-b-paterson-painted",
+        alt: "Modern painted interpretation of A. B. Paterson.",
         sub: [
           "His life, and the name Banjo",
           "The Man from Snowy River",
@@ -4100,6 +4462,8 @@ const regions = [
         kind: "writer",
         people: "<i>My Brilliant Career</i>",
         slug: "australian-miles-franklin",
+        image: "australian-miles-franklin-painted",
+        alt: "Modern painted interpretation of Miles Franklin.",
         sub: [
           "Her life, and the name she published under",
           "My Brilliant Career",
@@ -4112,6 +4476,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Fortunes of Richard Mahony</i>",
         slug: "australian-henry-handel-richardson",
+        image: "australian-henry-handel-richardson-painted",
+        alt: "Modern painted interpretation of Henry Handel Richardson.",
         sub: [
           "Her life, and the name she took",
           "Maurice Guest",
@@ -4124,6 +4490,8 @@ const regions = [
         kind: "writer",
         people: "<i>Five Bells</i> &middot; <i>Beach Burial</i>",
         slug: "australian-kenneth-slessor",
+        image: "australian-kenneth-slessor-painted",
+        alt: "Modern painted interpretation of Kenneth Slessor.",
         sub: [
           "His life, and his war reporting",
           "Five Bells",
@@ -4136,6 +4504,8 @@ const regions = [
         kind: "topic",
         people: "Rex Ingamells",
         slug: "australian-the-jindyworobak-movement",
+        image: "australian-the-jindyworobak-movement-painted",
+        alt: "Painted illustration. Papers and books on a desk frame a view of a river red gum and ochre hills.",
         sub: [
           "What the group wanted",
           "The word, and where it comes from",
@@ -4148,6 +4518,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Man Who Loved Children</i> &middot; <i>For Love Alone</i>",
         slug: "australian-christina-stead",
+        image: "australian-christina-stead-painted",
+        alt: "Modern painted interpretation of Christina Stead.",
         sub: [
           "Her life abroad",
           "The Man Who Loved Children",
@@ -4160,6 +4532,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Wandering Islands</i> &middot; <i>Australia</i>",
         slug: "australian-a-d-hope",
+        image: "australian-a-d-hope-painted",
+        alt: "Modern painted interpretation of A. D. Hope.",
         sub: [
           "His life, and his criticism",
           "Australia",
@@ -4172,6 +4546,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Moving Image</i> &middot; <i>Woman to Man</i>",
         slug: "australian-judith-wright",
+        image: "australian-judith-wright-painted",
+        alt: "Modern painted interpretation of Judith Wright.",
         sub: [
           "Her life, and her work for the land",
           "The Moving Image",
@@ -4185,6 +4561,8 @@ const regions = [
         kind: "writer",
         people: "<i>Voss</i> &middot; <i>The Tree of Man</i> &middot; <i>The Solid Mandala</i>",
         slug: "australian-patrick-white",
+        image: "australian-patrick-white-painted",
+        alt: "Modern painted interpretation of Patrick White.",
         sub: [
           "His life, and the Nobel Prize",
           "The Tree of Man",
@@ -4199,6 +4577,8 @@ const regions = [
         kind: "writer",
         people: "<i>We Are Going</i>",
         slug: "australian-oodgeroo-noonuccal",
+        image: "australian-oodgeroo-noonuccal-painted",
+        alt: "Modern painted interpretation of Oodgeroo Noonuccal.",
         sub: [
           "Her life, and the name she took in 1970",
           "We Are Going",
@@ -4211,6 +4591,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "australian-aboriginal-writing-in-english",
+        image: "australian-aboriginal-writing-in-english-painted",
+        alt: "Painted illustration. An Aboriginal Australian writer reads from loose pages to an audience beneath a river red gum.",
         sub: [
           "The oral tradition before the printed book",
           "Life writing and testimony",
@@ -4223,6 +4605,8 @@ const regions = [
         kind: "writer",
         people: "<i>An Imaginary Life</i> &middot; <i>Remembering Babylon</i>",
         slug: "australian-david-malouf",
+        image: "australian-david-malouf-painted",
+        alt: "Modern painted interpretation of David Malouf.",
         sub: [
           "His life, in Brisbane and abroad",
           "An Imaginary Life",
@@ -4236,6 +4620,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Vernacular Republic</i> &middot; <i>Translations from the Natural World</i>",
         slug: "australian-les-murray",
+        image: "australian-les-murray-painted",
+        alt: "Modern painted interpretation of Les Murray.",
         sub: [
           "His life, and the farm he returned to",
           "The Vernacular Republic",
@@ -4249,6 +4635,8 @@ const regions = [
         kind: "writer",
         people: "<i>Schindler's Ark</i> &middot; <i>The Chant of Jimmie Blacksmith</i>",
         slug: "australian-thomas-keneally",
+        image: "australian-thomas-keneally-painted",
+        alt: "Modern painted interpretation of Thomas Keneally.",
         sub: [
           "His life and his many books",
           "The Chant of Jimmie Blacksmith",
@@ -4261,6 +4649,8 @@ const regions = [
         kind: "writer",
         people: "<i>Oscar and Lucinda</i> &middot; <i>True History of the Kelly Gang</i>",
         slug: "australian-peter-carey",
+        image: "australian-peter-carey-painted",
+        alt: "Modern painted interpretation of Peter Carey.",
         sub: [
           "His life, in Australia and New York",
           "Illywhacker",
@@ -4274,6 +4664,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Secret River</i> &middot; <i>The Idea of Perfection</i>",
         slug: "australian-kate-grenville",
+        image: "australian-kate-grenville-painted",
+        alt: "Modern painted interpretation of Kate Grenville.",
         sub: [
           "Her life, and her research for the novel",
           "The Idea of Perfection",
@@ -4286,6 +4678,8 @@ const regions = [
         kind: "writer",
         people: "<i>Cloudstreet</i> &middot; <i>Dirt Music</i>",
         slug: "australian-tim-winton",
+        image: "australian-tim-winton-painted",
+        alt: "Modern painted interpretation of Tim Winton.",
         sub: [
           "His life, and the Western Australian coast",
           "Cloudstreet",
@@ -4298,6 +4692,8 @@ const regions = [
         kind: "writer",
         people: "<i>Carpentaria</i>",
         slug: "australian-alexis-wright",
+        image: "australian-alexis-wright-painted",
+        alt: "Modern painted interpretation of Alexis Wright.",
         sub: [
           "Her life, and her Waanyi people",
           "Carpentaria",
@@ -4310,6 +4706,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Garden Party</i> &middot; <i>Bliss</i> &middot; <i>Prelude</i>",
         slug: "australian-katherine-mansfield",
+        image: "australian-katherine-mansfield-painted",
+        alt: "Modern painted interpretation of Katherine Mansfield.",
         sub: [
           "Her life, and her short one",
           "Prelude and At the Bay",
@@ -4323,6 +4721,8 @@ const regions = [
         kind: "writer",
         people: "<i>Island and Time</i> &middot; the anthologies",
         slug: "australian-allen-curnow",
+        image: "australian-allen-curnow-painted",
+        alt: "Modern painted interpretation of Allen Curnow.",
         sub: [
           "His life, and his editing",
           "The poems",
@@ -4335,6 +4735,8 @@ const regions = [
         kind: "writer",
         people: "<i>Owls Do Cry</i> &middot; <i>An Angel at My Table</i>",
         slug: "australian-janet-frame",
+        image: "australian-janet-frame-painted",
+        alt: "Modern painted interpretation of Janet Frame.",
         sub: [
           "Her life, and the hospital years",
           "Owls Do Cry",
@@ -4348,6 +4750,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Bone People</i>",
         slug: "australian-keri-hulme",
+        image: "australian-keri-hulme-painted",
+        alt: "Modern painted interpretation of Keri Hulme.",
         sub: [
           "Her life, and her Maori and Pakeha descent",
           "The Bone People",
@@ -4360,6 +4764,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Whale Rider</i> &middot; <i>Tangi</i>",
         slug: "australian-witi-ihimaera",
+        image: "australian-witi-ihimaera-painted",
+        alt: "Modern painted interpretation of Witi Ihimaera.",
         sub: [
           "His life, and his place as a first",
           "Tangi, and Pounamu Pounamu",
@@ -4372,6 +4778,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "australian-maori-writing-in-english",
+        image: "australian-maori-writing-in-english-painted",
+        alt: "Painted illustration. A Māori writer reads to a group beside a coastal meeting house.",
         sub: [
           "Oral forms: whaikorero and waiata",
           "The Maori Renaissance from the 1970s",
@@ -4410,6 +4818,8 @@ const regions = [
         kind: "topic",
         people: "Charles G. D. Roberts &middot; Archibald Lampman &middot; Bliss Carman &middot; Duncan Campbell Scott",
         slug: "canadian-the-confederation-poets",
+        image: "canadian-the-confederation-poets-painted",
+        alt: "Painted illustration. Poets read and write beside a Canadian river framed by autumn trees.",
         sub: [
           "Who they were, and the name",
           "Landscape, and the Canadian seasons",
@@ -4422,6 +4832,8 @@ const regions = [
         kind: "writer",
         people: "<i>Brebeuf and His Brethren</i> &middot; <i>The Titanic</i>",
         slug: "canadian-e-j-pratt",
+        image: "canadian-e-j-pratt-painted",
+        alt: "Modern painted interpretation of E. J. Pratt.",
         sub: [
           "His life, in Newfoundland and Toronto",
           "The narrative poems",
@@ -4434,6 +4846,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Bush Garden</i> &middot; <i>Anatomy of Criticism</i>",
         slug: "canadian-northrop-frye",
+        image: "canadian-northrop-frye-painted",
+        alt: "Modern painted interpretation of Northrop Frye.",
         sub: [
           "His life, and his teaching",
           "The Bush Garden, and his Canadian essays",
@@ -4446,6 +4860,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "canadian-the-garrison-mentality-and-survival",
+        image: "canadian-the-garrison-mentality-and-survival-painted",
+        alt: "Painted illustration. An open book looks out on a palisaded settlement at the edge of a snowy boreal forest.",
         sub: [
           "Frye's phrase, and what it describes",
           "Atwood's Survival, and the victim positions",
@@ -4458,6 +4874,8 @@ const regions = [
         kind: "writer",
         people: "<i>David</i> &middot; <i>Bushed</i>",
         slug: "canadian-earle-birney",
+        image: "canadian-earle-birney-painted",
+        alt: "Modern painted interpretation of Earle Birney.",
         sub: [
           "His life and his travels",
           "David",
@@ -4470,6 +4888,8 @@ const regions = [
         kind: "writer",
         people: "<i>Fifth Business</i> &middot; the Deptford Trilogy",
         slug: "canadian-robertson-davies",
+        image: "canadian-robertson-davies-painted",
+        alt: "Modern painted interpretation of Robertson Davies.",
         sub: [
           "His life as editor, professor and novelist",
           "Fifth Business",
@@ -4482,6 +4902,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Stone Angel</i> &middot; <i>The Diviners</i>",
         slug: "canadian-margaret-laurence",
+        image: "canadian-margaret-laurence-painted",
+        alt: "Modern painted interpretation of Margaret Laurence.",
         sub: [
           "Her life, in Africa and in Canada",
           "The Stone Angel",
@@ -4495,6 +4917,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Apprenticeship of Duddy Kravitz</i> &middot; <i>Solomon Gursky Was Here</i>",
         slug: "canadian-mordecai-richler",
+        image: "canadian-mordecai-richler-painted",
+        alt: "Modern painted interpretation of Mordecai Richler.",
         sub: [
           "His life, in Montreal and London",
           "The Apprenticeship of Duddy Kravitz",
@@ -4508,6 +4932,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Cariboo Horses</i> &middot; <i>In Search of Owen Roblin</i>",
         slug: "canadian-al-purdy",
+        image: "canadian-al-purdy-painted",
+        alt: "Modern painted interpretation of Al Purdy.",
         sub: [
           "His life, and the A-frame at Ameliasburgh",
           "The Cariboo Horses",
@@ -4519,6 +4945,8 @@ const regions = [
         kind: "writer",
         people: "<i>Beautiful Losers</i> &middot; the poems",
         slug: "canadian-leonard-cohen",
+        image: "canadian-leonard-cohen-painted",
+        alt: "Modern painted interpretation of Leonard Cohen.",
         sub: [
           "His life, in Montreal and after",
           "Let Us Compare Mythologies, and the early poems",
@@ -4531,6 +4959,8 @@ const regions = [
         kind: "writer",
         people: "<i>Dance of the Happy Shades</i> &middot; <i>Lives of Girls and Women</i>",
         slug: "canadian-alice-munro",
+        image: "canadian-alice-munro-painted",
+        alt: "Modern painted interpretation of Alice Munro.",
         sub: [
           "Her life, and small-town Ontario",
           "Dance of the Happy Shades",
@@ -4544,6 +4974,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Handmaid's Tale</i> &middot; <i>Surfacing</i> &middot; <i>The Blind Assassin</i>",
         slug: "canadian-margaret-atwood",
+        image: "canadian-margaret-atwood-painted",
+        alt: "Modern painted interpretation of Margaret Atwood.",
         sub: [
           "Her life, and her many kinds of writing",
           "The Edible Woman, and Surfacing",
@@ -4558,6 +4990,8 @@ const regions = [
         kind: "writer",
         people: "<i>The English Patient</i> &middot; <i>Running in the Family</i>",
         slug: "canadian-michael-ondaatje",
+        image: "canadian-michael-ondaatje-painted",
+        alt: "Modern painted interpretation of Michael Ondaatje.",
         sub: [
           "His life, from Sri Lanka to Canada",
           "The Collected Works of Billy the Kid",
@@ -4572,6 +5006,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Stone Diaries</i> &middot; <i>Larry's Party</i>",
         slug: "canadian-carol-shields",
+        image: "canadian-carol-shields-painted",
+        alt: "Modern painted interpretation of Carol Shields.",
         sub: [
           "Her life, in America and Canada",
           "The Stone Diaries",
@@ -4584,6 +5020,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Fine Balance</i> &middot; <i>Such a Long Journey</i>",
         slug: "canadian-rohinton-mistry",
+        image: "canadian-rohinton-mistry-painted",
+        alt: "Modern painted interpretation of Rohinton Mistry.",
         sub: [
           "His life, from Bombay to Toronto",
           "Tales from Firozsha Baag",
@@ -4598,6 +5036,8 @@ const regions = [
         kind: "writer",
         people: "<i>Green Grass, Running Water</i> &middot; <i>The Inconvenient Indian</i>",
         slug: "canadian-thomas-king",
+        image: "canadian-thomas-king-painted",
+        alt: "Modern painted interpretation of Thomas King.",
         sub: [
           "His life, and his Cherokee descent",
           "Green Grass, Running Water",
@@ -4636,6 +5076,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "caribbean-slavery-indenture-and-the-plantation-past",
+        image: "caribbean-slavery-indenture-and-the-plantation-past-painted",
+        alt: "Painted illustration. Caribbean plantation workers stand among rows of sugarcane in front of a colonial estate.",
         sub: [
           "The middle passage, and the plantation",
           "Indenture, and the Indian arrival",
@@ -4648,6 +5090,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "caribbean-creole-patois-and-nation-language",
+        image: "caribbean-creole-patois-and-nation-language-painted",
+        alt: "Painted illustration. A storyteller draws in listeners beside bright Caribbean shutters.",
         sub: [
           "What a creole language is",
           "Brathwaite's nation language",
@@ -4660,6 +5104,8 @@ const regions = [
         kind: "writer",
         people: "<i>Jamaica Labrish</i>",
         slug: "caribbean-louise-bennett",
+        image: "caribbean-louise-bennett-painted",
+        alt: "Modern painted interpretation of Louise Bennett.",
         sub: [
           "Her life, and her broadcasting",
           "Poems in Jamaican Creole",
@@ -4672,6 +5118,8 @@ const regions = [
         kind: "writer",
         people: "<i>In the Castle of My Skin</i> &middot; <i>The Pleasures of Exile</i>",
         slug: "caribbean-george-lamming",
+        image: "caribbean-george-lamming-painted",
+        alt: "Modern painted interpretation of George Lamming.",
         sub: [
           "His life, in Barbados and London",
           "In the Castle of My Skin",
@@ -4684,6 +5132,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Lonely Londoners</i> &middot; <i>A Brighter Sun</i>",
         slug: "caribbean-samuel-selvon",
+        image: "caribbean-samuel-selvon-painted",
+        alt: "Modern painted interpretation of Samuel Selvon.",
         sub: [
           "His life, in Trinidad and London",
           "A Brighter Sun",
@@ -4697,6 +5147,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "caribbean-the-windrush-generation-and-the-london-novel",
+        image: "caribbean-the-windrush-generation-and-the-london-novel-painted",
+        alt: "Painted illustration. Two Windrush-era travelers stand with their luggage between a passenger ship and a London street.",
         sub: [
           "The Empire Windrush, and the years after",
           "Caribbean writers in London",
@@ -4709,6 +5161,8 @@ const regions = [
         kind: "writer",
         people: "<i>Wide Sargasso Sea</i> &middot; <i>Good Morning, Midnight</i>",
         slug: "caribbean-jean-rhys",
+        image: "caribbean-jean-rhys-painted",
+        alt: "Modern painted interpretation of Jean Rhys.",
         sub: [
           "Her life, from Dominica to Europe",
           "The early novels",
@@ -4722,6 +5176,8 @@ const regions = [
         kind: "writer",
         people: "<i>A House for Mr Biswas</i> &middot; <i>A Bend in the River</i>",
         slug: "caribbean-v-s-naipaul",
+        image: "caribbean-v-s-naipaul-painted",
+        alt: "Modern painted interpretation of V. S. Naipaul.",
         sub: [
           "His life, from Trinidad to England",
           "The Mystic Masseur, and Miguel Street",
@@ -4736,6 +5192,8 @@ const regions = [
         kind: "writer",
         people: "<i>Palace of the Peacock</i>",
         slug: "caribbean-wilson-harris",
+        image: "caribbean-wilson-harris-painted",
+        alt: "Modern painted interpretation of Wilson Harris.",
         sub: [
           "His life, and his years as a surveyor",
           "Palace of the Peacock",
@@ -4748,6 +5206,8 @@ const regions = [
         kind: "writer",
         people: "<i>Omeros</i> &middot; <i>A Far Cry from Africa</i> &middot; <i>Dream on Monkey Mountain</i>",
         slug: "caribbean-derek-walcott",
+        image: "caribbean-derek-walcott-painted",
+        alt: "Modern painted interpretation of Derek Walcott.",
         sub: [
           "His life in St Lucia, and the theatre he built",
           "A Far Cry from Africa",
@@ -4762,6 +5222,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Arrivants</i> &middot; <i>History of the Voice</i>",
         slug: "caribbean-kamau-brathwaite",
+        image: "caribbean-kamau-brathwaite-painted",
+        alt: "Modern painted interpretation of Kamau Brathwaite.",
         sub: [
           "His life, and his years in Ghana",
           "The Arrivants: Rights of Passage, Islands, Masks",
@@ -4775,6 +5237,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Dragon Can't Dance</i> &middot; <i>Salt</i>",
         slug: "caribbean-earl-lovelace",
+        image: "caribbean-earl-lovelace-painted",
+        alt: "Modern painted interpretation of Earl Lovelace.",
         sub: [
           "His life, and his staying in Trinidad",
           "The Dragon Can't Dance",
@@ -4788,6 +5252,8 @@ const regions = [
         kind: "writer",
         people: "<i>Annie John</i> &middot; <i>A Small Place</i> &middot; <i>Lucy</i>",
         slug: "caribbean-jamaica-kincaid",
+        image: "caribbean-jamaica-kincaid-painted",
+        alt: "Modern painted interpretation of Jamaica Kincaid.",
         sub: [
           "Her life, from Antigua to New York",
           "At the Bottom of the River",
@@ -4802,6 +5268,8 @@ const regions = [
         kind: "writer",
         people: "<i>Crick Crack, Monkey</i>",
         slug: "caribbean-merle-hodge",
+        image: "caribbean-merle-hodge-painted",
+        alt: "Modern painted interpretation of Merle Hodge.",
         sub: [
           "Her life in Trinidad",
           "Crick Crack, Monkey",
@@ -4814,6 +5282,8 @@ const regions = [
         kind: "writer",
         people: "<i>Crossing the River</i> &middot; <i>Cambridge</i>",
         slug: "caribbean-caryl-phillips",
+        image: "caribbean-caryl-phillips-painted",
+        alt: "Modern painted interpretation of Caryl Phillips.",
         sub: [
           "His life, from St Kitts to England",
           "The Final Passage",
@@ -4827,6 +5297,8 @@ const regions = [
         kind: "writer",
         people: "<i>i is a long memoried woman</i> &middot; <i>The Fat Black Woman's Poems</i>",
         slug: "caribbean-grace-nichols",
+        image: "caribbean-grace-nichols-painted",
+        alt: "Modern painted interpretation of Grace Nichols.",
         sub: [
           "Her life, from Guyana to England",
           "i is a long memoried woman",
@@ -4839,6 +5311,8 @@ const regions = [
         kind: "writer",
         people: "<i>Dread Beat an Blood</i> &middot; <i>Inglan Is a Bitch</i>",
         slug: "caribbean-linton-kwesi-johnson",
+        image: "caribbean-linton-kwesi-johnson-painted",
+        alt: "Modern painted interpretation of Linton Kwesi Johnson.",
         sub: [
           "His life, from Jamaica to Brixton",
           "Dread Beat an Blood",
@@ -4852,6 +5326,8 @@ const regions = [
         kind: "writer",
         people: "<i>Summer Lightning</i> &middot; the poems",
         slug: "caribbean-olive-senior",
+        image: "caribbean-olive-senior-painted",
+        alt: "Modern painted interpretation of Olive Senior.",
         sub: [
           "Her life, in Jamaica and Canada",
           "Summer Lightning",
