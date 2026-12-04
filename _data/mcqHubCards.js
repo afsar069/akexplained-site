@@ -6,13 +6,14 @@
 //  - UGC NET Paper 1 MCQs: _data/netResources.json me "paper-1-mcqs" ka available true hote hi live.
 //  - UP Assistant Professor Paper 2 MCQs: _data/statePscResources.json me "paper-2-mcqs" par "live": true hote hi live.
 //  - Literary Criticism ke paanch series (History, Theory, Cultural Studies, Indian Poetics, Key Terms): registry me tradition se, American jaisa.
+//  - World Literature (14 region hubs): wahi tarika, "tradition": "world" se.
 // Naya MCQ category: neeche ek entry jodo.
 module.exports = function () {
   const spec = require("./mcqSpec.json");
   const ages = require("./mcqAges.js")();
   const bySlug = {};
   ages.forEach(function (a) { bySlug[a.slug] = a; });
-  const series = { british: [], american: [], indian: [], history: [], theory: [], "cultural-studies": [], "indian-poetics": [], "key-terms": [] };
+  const series = { british: [], american: [], indian: [], history: [], theory: [], "cultural-studies": [], "indian-poetics": [], "key-terms": [], world: [] };
   (spec.ages || []).forEach(function (a) { series[a.tradition || "british"].push(a.slug); });
   function seriesLive(key) {
     return series[key].some(function (s) { return bySlug[s] && bySlug[s].hasLive; });
@@ -69,6 +70,12 @@ module.exports = function () {
       blurb: "Practice sets on literary terms and concepts, planned as the articles on the terms are published.",
       meta: series["key-terms"].length + " parts",
       href: "/quizzes/mcq/key-terms-and-concepts/", ages: series["key-terms"], live: seriesLive("key-terms"), internal: true
+    },
+    {
+      key: "world", title: "World Literature MCQs", icon: "feather/globe",
+      blurb: "Practice sets for each region of world literature, from Greek and Roman to African, Australian and Caribbean.",
+      meta: series.world.length + " regions",
+      href: "/quizzes/mcq/world-literature/", ages: series.world, live: seriesLive("world"), internal: true
     },
     {
       key: "up-pgt", title: "UP PGT English MCQs", icon: "tabler/school",

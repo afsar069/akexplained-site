@@ -20,7 +20,8 @@ const tags = require("../tools/taxonomy-ids.js");
 const SERIES = {
   american: "American Literature", indian: "Indian English Literature",
   history: "History of Literary Criticism", theory: "Literary Theory", "cultural-studies": "Cultural Studies",
-  "indian-poetics": "Indian Poetics", "key-terms": "Key Terms & Concepts"
+  "indian-poetics": "Indian Poetics", "key-terms": "Key Terms & Concepts",
+  world: "World Literature"
 };
 
 module.exports = function () {

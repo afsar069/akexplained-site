@@ -3405,6 +3405,1572 @@
       ]
     },
     {
+      "slug": "greek-literature",
+      "name": "Greek Literature",
+      "years": "22 cards",
+      "article": "greek-introduction",
+      "notesName": "World Literature: Greek Literature",
+      "color": "#3F5165",
+      "image": "/assets/world-literature/greek-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/greek-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 22 cards",
+          "topics": [
+            "greek-literature-part-1",
+            "greek-literature-part-2",
+            "greek-literature-part-3"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "Epic, lyric and fable: Homer to Theocritus",
+          "meta": "50 questions at each level &middot; Introduction to Greek Literature; Greek Literature and the English Writers; Homer; The Homeric Question; Epic Conventions; and 6 more",
+          "topics": [
+            "greek-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Epic, lyric and fable: Homer to Theocritus",
+          "lede": "Fifty questions at each level on: Epic, lyric and fable: Homer to Theocritus."
+        },
+        {
+          "n": 3,
+          "title": "The Athenian theatre: tragedy and comedy",
+          "meta": "50 questions at each level &middot; The Festival of Dionysus and the Greek Theatre; Aeschylus; Sophocles; Euripides; The Shape of a Greek Tragedy; and 3 more",
+          "topics": [
+            "greek-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Athenian theatre: tragedy and comedy",
+          "lede": "Fifty questions at each level on: The Athenian theatre: tragedy and comedy."
+        },
+        {
+          "n": 4,
+          "title": "The Greek historians and Plutarch",
+          "meta": "50 questions at each level &middot; Herodotus; Thucydides; Plutarch",
+          "topics": [
+            "greek-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Greek historians and Plutarch",
+          "lede": "Fifty questions at each level on: The Greek historians and Plutarch."
+        }
+      ],
+      "hub": {
+        "title": "Greek Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Greek Literature. Four sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Greek Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Greek Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "22 cards &middot; Four sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "greek-literature-part-1",
+          "label": "Epic, lyric and fable: Homer to Theocritus"
+        },
+        {
+          "value": "greek-literature-part-2",
+          "label": "The Athenian theatre: tragedy and comedy"
+        },
+        {
+          "value": "greek-literature-part-3",
+          "label": "The Greek historians and Plutarch"
+        }
+      ]
+    },
+    {
+      "slug": "roman-literature",
+      "name": "Roman Literature",
+      "years": "23 cards",
+      "article": "roman-introduction",
+      "notesName": "World Literature: Roman Literature",
+      "color": "#7A5C3E",
+      "image": "/assets/world-literature/roman-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/roman-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 23 cards",
+          "topics": [
+            "roman-literature-part-1",
+            "roman-literature-part-2",
+            "roman-literature-part-3"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "Roman comedy, oratory and the early poets",
+          "meta": "50 questions at each level &middot; Introduction to Roman Literature; The Golden Age and the Silver Age; Plautus; Terence; Roman Comedy and the English Stage; and 4 more",
+          "topics": [
+            "roman-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Roman comedy, oratory and the early poets",
+          "lede": "Fifty questions at each level on: Roman comedy, oratory and the early poets."
+        },
+        {
+          "n": 3,
+          "title": "Virgil, Horace, Ovid, Livy and Seneca",
+          "meta": "50 questions at each level &middot; Virgil; The Pastoral and the Epic Simile; Horace; Livy; Ovid; and 2 more",
+          "topics": [
+            "roman-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Virgil, Horace, Ovid, Livy and Seneca",
+          "lede": "Fifty questions at each level on: Virgil, Horace, Ovid, Livy and Seneca."
+        },
+        {
+          "n": 4,
+          "title": "Satire, the novel and the later prose writers",
+          "meta": "50 questions at each level &middot; Petronius; Quintilian; Martial; Tacitus; Juvenal; and 2 more",
+          "topics": [
+            "roman-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Satire, the novel and the later prose writers",
+          "lede": "Fifty questions at each level on: Satire, the novel and the later prose writers."
+        }
+      ],
+      "hub": {
+        "title": "Roman Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Roman Literature. Four sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Roman Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Roman Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "23 cards &middot; Four sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "roman-literature-part-1",
+          "label": "Roman comedy, oratory and the early poets"
+        },
+        {
+          "value": "roman-literature-part-2",
+          "label": "Virgil, Horace, Ovid, Livy and Seneca"
+        },
+        {
+          "value": "roman-literature-part-3",
+          "label": "Satire, the novel and the later prose writers"
+        }
+      ]
+    },
+    {
+      "slug": "french-literature",
+      "name": "French Literature",
+      "years": "40 cards",
+      "article": "french-introduction",
+      "notesName": "World Literature: French Literature",
+      "color": "#6B5A2E",
+      "image": "/assets/world-literature/french-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/french-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 40 cards",
+          "topics": [
+            "french-literature-part-1",
+            "french-literature-part-2",
+            "french-literature-part-3",
+            "french-literature-part-4",
+            "french-literature-part-5",
+            "french-literature-part-6"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "From the Chanson de Geste to the Pleiade",
+          "meta": "50 questions at each level &middot; Introduction to French Literature; The Song of Roland and the Chanson de Geste; Chretien de Troyes; The Roman de la Rose and the Dream Allegory; Francois Villon; and 3 more",
+          "topics": [
+            "french-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "From the Chanson de Geste to the Pleiade",
+          "lede": "Fifty questions at each level on: From the Chanson de Geste to the Pleiade."
+        },
+        {
+          "n": 3,
+          "title": "The age of Louis XIV: Corneille, Moliere, Racine, La Fontaine and Lafayette",
+          "meta": "50 questions at each level &middot; The Three Unities and French Neoclassical Rule; Pierre Corneille; Moliere; Jean Racine; Madame de Lafayette; and 1 more",
+          "topics": [
+            "french-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The age of Louis XIV: Corneille, Moliere, Racine, La Fontaine and Lafayette",
+          "lede": "Fifty questions at each level on: The age of Louis XIV: Corneille, Moliere, Racine, La Fontaine and Lafayette."
+        },
+        {
+          "n": 4,
+          "title": "The Enlightenment: Voltaire, Rousseau, Diderot and Beaumarchais",
+          "meta": "50 questions at each level &middot; Voltaire; Jean-Jacques Rousseau; Denis Diderot; Pierre Beaumarchais",
+          "topics": [
+            "french-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Enlightenment: Voltaire, Rousseau, Diderot and Beaumarchais",
+          "lede": "Fifty questions at each level on: The Enlightenment: Voltaire, Rousseau, Diderot and Beaumarchais."
+        },
+        {
+          "n": 5,
+          "title": "The nineteenth-century novel: Stendhal to Flaubert",
+          "meta": "50 questions at each level &middot; Stendhal; Honore de Balzac; Victor Hugo; Alexandre Dumas; Gustave Flaubert",
+          "topics": [
+            "french-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The nineteenth-century novel: Stendhal to Flaubert",
+          "lede": "Fifty questions at each level on: The nineteenth-century novel: Stendhal to Flaubert."
+        },
+        {
+          "n": 6,
+          "title": "Symbolism and Naturalism: Baudelaire to Maupassant",
+          "meta": "50 questions at each level &middot; Charles Baudelaire; Symbolism and the English Poets; Paul Verlaine; Arthur Rimbaud; Stephane Mallarme; and 3 more",
+          "topics": [
+            "french-literature-part-5"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Symbolism and Naturalism: Baudelaire to Maupassant",
+          "lede": "Fifty questions at each level on: Symbolism and Naturalism: Baudelaire to Maupassant."
+        },
+        {
+          "n": 7,
+          "title": "Proust, Sartre, Camus and the Theatre of the Absurd",
+          "meta": "50 questions at each level &middot; Marcel Proust; Andre Gide; Jean-Paul Sartre; Simone de Beauvoir; Existentialism; and 4 more",
+          "topics": [
+            "french-literature-part-6"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Proust, Sartre, Camus and the Theatre of the Absurd",
+          "lede": "Fifty questions at each level on: Proust, Sartre, Camus and the Theatre of the Absurd."
+        }
+      ],
+      "hub": {
+        "title": "French Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: French Literature. Seven sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "French Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: French Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "40 cards &middot; Seven sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "french-literature-part-1",
+          "label": "From the Chanson de Geste to the Pleiade"
+        },
+        {
+          "value": "french-literature-part-2",
+          "label": "The age of Louis XIV: Corneille, Moliere, Racine, La Fontaine and Lafayette"
+        },
+        {
+          "value": "french-literature-part-3",
+          "label": "The Enlightenment: Voltaire, Rousseau, Diderot and Beaumarchais"
+        },
+        {
+          "value": "french-literature-part-4",
+          "label": "The nineteenth-century novel: Stendhal to Flaubert"
+        },
+        {
+          "value": "french-literature-part-5",
+          "label": "Symbolism and Naturalism: Baudelaire to Maupassant"
+        },
+        {
+          "value": "french-literature-part-6",
+          "label": "Proust, Sartre, Camus and the Theatre of the Absurd"
+        }
+      ]
+    },
+    {
+      "slug": "russian-literature",
+      "name": "Russian Literature",
+      "years": "24 cards",
+      "article": "russian-introduction",
+      "notesName": "World Literature: Russian Literature",
+      "color": "#5B4B6E",
+      "image": "/assets/world-literature/russian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/russian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 24 cards",
+          "topics": [
+            "russian-literature-part-1",
+            "russian-literature-part-2",
+            "russian-literature-part-3"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "Pushkin, Gogol, Turgenev and the superfluous man",
+          "meta": "50 questions at each level &middot; Introduction to Russian Literature; The Russian Novel in English Translation; Alexander Pushkin; The Onegin Stanza and the Novel in Verse; Mikhail Lermontov; and 4 more",
+          "topics": [
+            "russian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Pushkin, Gogol, Turgenev and the superfluous man",
+          "lede": "Fifty questions at each level on: Pushkin, Gogol, Turgenev and the superfluous man."
+        },
+        {
+          "n": 3,
+          "title": "Dostoevsky, Tolstoy, Chekhov and the Moscow stage",
+          "meta": "50 questions at each level &middot; Fyodor Dostoevsky; Leo Tolstoy; Anton Chekhov; Maxim Gorky; Konstantin Stanislavski",
+          "topics": [
+            "russian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Dostoevsky, Tolstoy, Chekhov and the Moscow stage",
+          "lede": "Fifty questions at each level on: Dostoevsky, Tolstoy, Chekhov and the Moscow stage."
+        },
+        {
+          "n": 4,
+          "title": "The Soviet century: the poets, Bulgakov and Solzhenitsyn",
+          "meta": "50 questions at each level &middot; Symbolism, Futurism and Acmeism; Alexander Blok; Vladimir Mayakovsky; Isaac Babel; Anna Akhmatova; and 5 more",
+          "topics": [
+            "russian-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Soviet century: the poets, Bulgakov and Solzhenitsyn",
+          "lede": "Fifty questions at each level on: The Soviet century: the poets, Bulgakov and Solzhenitsyn."
+        }
+      ],
+      "hub": {
+        "title": "Russian Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Russian Literature. Four sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Russian Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Russian Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "24 cards &middot; Four sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "russian-literature-part-1",
+          "label": "Pushkin, Gogol, Turgenev and the superfluous man"
+        },
+        {
+          "value": "russian-literature-part-2",
+          "label": "Dostoevsky, Tolstoy, Chekhov and the Moscow stage"
+        },
+        {
+          "value": "russian-literature-part-3",
+          "label": "The Soviet century: the poets, Bulgakov and Solzhenitsyn"
+        }
+      ]
+    },
+    {
+      "slug": "german-literature",
+      "name": "German Literature",
+      "years": "26 cards",
+      "article": "german-introduction",
+      "notesName": "World Literature: German Literature",
+      "color": "#3E6258",
+      "image": "/assets/world-literature/german-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/german-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 26 cards",
+          "topics": [
+            "german-literature-part-1",
+            "german-literature-part-2",
+            "german-literature-part-3",
+            "german-literature-part-4"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "Lessing, Herder, Goethe and Schiller",
+          "meta": "50 questions at each level &middot; Introduction to German Literature; Sturm und Drang; Gotthold Ephraim Lessing; Johann Gottfried Herder; Johann Wolfgang von Goethe; and 3 more",
+          "topics": [
+            "german-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Lessing, Herder, Goethe and Schiller",
+          "lede": "Fifty questions at each level on: Lessing, Herder, Goethe and Schiller."
+        },
+        {
+          "n": 3,
+          "title": "German Romanticism: the Jena Circle to Buchner",
+          "meta": "50 questions at each level &middot; The Jena Circle and German Romanticism; Novalis; Friedrich Holderlin; Heinrich von Kleist; The Brothers Grimm; and 2 more",
+          "topics": [
+            "german-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "German Romanticism: the Jena Circle to Buchner",
+          "lede": "Fifty questions at each level on: German Romanticism: the Jena Circle to Buchner."
+        },
+        {
+          "n": 4,
+          "title": "Nietzsche, Hauptmann, Rilke, Mann and the Kafkaesque",
+          "meta": "50 questions at each level &middot; Friedrich Nietzsche; Gerhart Hauptmann; Rainer Maria Rilke; Thomas Mann; Franz Kafka; and 1 more",
+          "topics": [
+            "german-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Nietzsche, Hauptmann, Rilke, Mann and the Kafkaesque",
+          "lede": "Fifty questions at each level on: Nietzsche, Hauptmann, Rilke, Mann and the Kafkaesque."
+        },
+        {
+          "n": 5,
+          "title": "Hesse, Brecht, Remarque and Grass: epic theatre and after",
+          "meta": "50 questions at each level &middot; Hermann Hesse; Bertolt Brecht; Erich Maria Remarque; Epic Theatre and the Alienation Effect; Gunter Grass",
+          "topics": [
+            "german-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Hesse, Brecht, Remarque and Grass: epic theatre and after",
+          "lede": "Fifty questions at each level on: Hesse, Brecht, Remarque and Grass: epic theatre and after."
+        }
+      ],
+      "hub": {
+        "title": "German Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: German Literature. Five sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "German Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: German Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "26 cards &middot; Five sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "german-literature-part-1",
+          "label": "Lessing, Herder, Goethe and Schiller"
+        },
+        {
+          "value": "german-literature-part-2",
+          "label": "German Romanticism: the Jena Circle to Buchner"
+        },
+        {
+          "value": "german-literature-part-3",
+          "label": "Nietzsche, Hauptmann, Rilke, Mann and the Kafkaesque"
+        },
+        {
+          "value": "german-literature-part-4",
+          "label": "Hesse, Brecht, Remarque and Grass: epic theatre and after"
+        }
+      ]
+    },
+    {
+      "slug": "italian-literature",
+      "name": "Italian Literature",
+      "years": "22 cards",
+      "article": "italian-introduction",
+      "notesName": "World Literature: Italian Literature",
+      "color": "#7A4A4A",
+      "image": "/assets/world-literature/italian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/italian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 22 cards",
+          "topics": [
+            "italian-literature-part-1",
+            "italian-literature-part-2",
+            "italian-literature-part-3"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The Three Crowns: Dante, Petrarch and Boccaccio",
+          "meta": "50 questions at each level &middot; Introduction to Italian Literature; The Three Crowns of Florence; Dante Alighieri; Terza Rima and the Allegory of the Journey; Francesco Petrarch; and 3 more",
+          "topics": [
+            "italian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The Three Crowns: Dante, Petrarch and Boccaccio",
+          "lede": "Fifty questions at each level on: The Three Crowns: Dante, Petrarch and Boccaccio."
+        },
+        {
+          "n": 3,
+          "title": "The Renaissance: Machiavelli, Castiglione, Ariosto and Tasso",
+          "meta": "50 questions at each level &middot; Niccolo Machiavelli; The Machiavel on the English Stage; Baldassare Castiglione; Giovanni Pico della Mirandola; Ludovico Ariosto; and 1 more",
+          "topics": [
+            "italian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Renaissance: Machiavelli, Castiglione, Ariosto and Tasso",
+          "lede": "Fifty questions at each level on: The Renaissance: Machiavelli, Castiglione, Ariosto and Tasso."
+        },
+        {
+          "n": 4,
+          "title": "From Leopardi to Eco: the modern Italian writers",
+          "meta": "50 questions at each level &middot; Giacomo Leopardi; Alessandro Manzoni; Giovanni Verga; Luigi Pirandello; Futurism and Marinetti; and 3 more",
+          "topics": [
+            "italian-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "From Leopardi to Eco: the modern Italian writers",
+          "lede": "Fifty questions at each level on: From Leopardi to Eco: the modern Italian writers."
+        }
+      ],
+      "hub": {
+        "title": "Italian Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Italian Literature. Four sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Italian Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Italian Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "22 cards &middot; Four sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "italian-literature-part-1",
+          "label": "The Three Crowns: Dante, Petrarch and Boccaccio"
+        },
+        {
+          "value": "italian-literature-part-2",
+          "label": "The Renaissance: Machiavelli, Castiglione, Ariosto and Tasso"
+        },
+        {
+          "value": "italian-literature-part-3",
+          "label": "From Leopardi to Eco: the modern Italian writers"
+        }
+      ]
+    },
+    {
+      "slug": "spanish-literature",
+      "name": "Spanish and Latin American Literature",
+      "years": "30 cards",
+      "article": "spanish-introduction",
+      "notesName": "World Literature: Spanish and Latin American Literature",
+      "color": "#4A5E7A",
+      "image": "/assets/world-literature/spanish-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/spanish-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 30 cards",
+          "topics": [
+            "spanish-literature-part-1",
+            "spanish-literature-part-2",
+            "spanish-literature-part-3",
+            "spanish-literature-part-4"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The picaresque, Cervantes and the first dramatists",
+          "meta": "50 questions at each level &middot; Introduction to Spanish and Latin American Literature; The Picaresque and Lazarillo de Tormes; Miguel de Cervantes; Lope de Vega; Tirso de Molina; and 1 more",
+          "topics": [
+            "spanish-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The picaresque, Cervantes and the first dramatists",
+          "lede": "Fifty questions at each level on: The picaresque, Cervantes and the first dramatists."
+        },
+        {
+          "n": 3,
+          "title": "The Golden Age: Gongora, Quevedo, Calderon and the comedia",
+          "meta": "50 questions at each level &middot; Luis de Gongora; Francisco de Quevedo; Pedro Calderon de la Barca; The Spanish Golden Age Comedia",
+          "topics": [
+            "spanish-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Golden Age: Gongora, Quevedo, Calderon and the comedia",
+          "lede": "Fifty questions at each level on: The Golden Age: Gongora, Quevedo, Calderon and the comedia."
+        },
+        {
+          "n": 4,
+          "title": "Galdos, Dario and the Generation of 1898",
+          "meta": "50 questions at each level &middot; Benito Perez Galdos; Ruben Dario; Miguel de Unamuno; The Generation of 1898; Antonio Machado; and 3 more",
+          "topics": [
+            "spanish-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Galdos, Dario and the Generation of 1898",
+          "lede": "Fifty questions at each level on: Galdos, Dario and the Generation of 1898."
+        },
+        {
+          "n": 5,
+          "title": "Latin America: Neruda, Borges, magic realism and the Boom",
+          "meta": "50 questions at each level &middot; Pablo Neruda; Jorge Luis Borges; Juan Rulfo; Magic Realism; Alejo Carpentier; and 7 more",
+          "topics": [
+            "spanish-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Latin America: Neruda, Borges, magic realism and the Boom",
+          "lede": "Fifty questions at each level on: Latin America: Neruda, Borges, magic realism and the Boom."
+        }
+      ],
+      "hub": {
+        "title": "Spanish and Latin American Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Spanish and Latin American Literature. Five sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Spanish and Latin American Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Spanish and Latin American Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "30 cards &middot; Five sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "spanish-literature-part-1",
+          "label": "The picaresque, Cervantes and the first dramatists"
+        },
+        {
+          "value": "spanish-literature-part-2",
+          "label": "The Golden Age: Gongora, Quevedo, Calderon and the comedia"
+        },
+        {
+          "value": "spanish-literature-part-3",
+          "label": "Galdos, Dario and the Generation of 1898"
+        },
+        {
+          "value": "spanish-literature-part-4",
+          "label": "Latin America: Neruda, Borges, magic realism and the Boom"
+        }
+      ]
+    },
+    {
+      "slug": "scandinavian-literature",
+      "name": "Scandinavian Literature",
+      "years": "17 cards",
+      "article": "scandinavian-introduction",
+      "notesName": "World Literature: Scandinavian Literature",
+      "color": "#6E5A3F",
+      "image": "/assets/world-literature/scandinavian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/scandinavian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 17 cards",
+          "topics": [
+            "scandinavian-literature-part-1",
+            "scandinavian-literature-part-2"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "Old Norse: the Eddas, the sagas and skaldic verse",
+          "meta": "50 questions at each level &middot; Introduction to Scandinavian Literature; The Poetic Edda and the Prose Edda; Snorri Sturluson; The Icelandic Sagas; Skaldic Poetry and the Kenning; and 1 more",
+          "topics": [
+            "scandinavian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Old Norse: the Eddas, the sagas and skaldic verse",
+          "lede": "Fifty questions at each level on: Old Norse: the Eddas, the sagas and skaldic verse."
+        },
+        {
+          "n": 3,
+          "title": "Andersen, Kierkegaard, Ibsen, Strindberg and the Nordic novel",
+          "meta": "50 questions at each level &middot; Hans Christian Andersen; Soren Kierkegaard; Henrik Ibsen; The Problem Play and the Well-Made Play; Ibsen, Shaw and the English Stage; and 6 more",
+          "topics": [
+            "scandinavian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Andersen, Kierkegaard, Ibsen, Strindberg and the Nordic novel",
+          "lede": "Fifty questions at each level on: Andersen, Kierkegaard, Ibsen, Strindberg and the Nordic novel."
+        }
+      ],
+      "hub": {
+        "title": "Scandinavian Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Scandinavian Literature. Three sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Scandinavian Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Scandinavian Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "17 cards &middot; Three sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "scandinavian-literature-part-1",
+          "label": "Old Norse: the Eddas, the sagas and skaldic verse"
+        },
+        {
+          "value": "scandinavian-literature-part-2",
+          "label": "Andersen, Kierkegaard, Ibsen, Strindberg and the Nordic novel"
+        }
+      ]
+    },
+    {
+      "slug": "east-asian-literature",
+      "name": "East Asian Literature",
+      "years": "34 cards",
+      "article": "east-asian-introduction",
+      "notesName": "World Literature: East Asian Literature",
+      "color": "#3F5165",
+      "image": "/assets/world-literature/east-asian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/east-asian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 34 cards",
+          "topics": [
+            "east-asian-literature-part-1",
+            "east-asian-literature-part-2",
+            "east-asian-literature-part-3",
+            "east-asian-literature-part-4",
+            "east-asian-literature-part-5"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The Chinese classics and Tang poetry",
+          "meta": "50 questions at each level &middot; Introduction to East Asian Literature; The Book of Songs (Shijing); Confucius; Laozi; Li Bai; and 3 more",
+          "topics": [
+            "east-asian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The Chinese classics and Tang poetry",
+          "lede": "Fifty questions at each level on: The Chinese classics and Tang poetry."
+        },
+        {
+          "n": 3,
+          "title": "The Chinese novel, Lu Xun and the modern writers",
+          "meta": "50 questions at each level &middot; The Four Great Classical Chinese Novels; Wu Cheng'en; Cao Xueqin; Lu Xun; Lao She; and 1 more",
+          "topics": [
+            "east-asian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Chinese novel, Lu Xun and the modern writers",
+          "lede": "Fifty questions at each level on: The Chinese novel, Lu Xun and the modern writers."
+        },
+        {
+          "n": 4,
+          "title": "Japanese court writing, Basho and the haiku",
+          "meta": "50 questions at each level &middot; The Man'yoshu, Tanka and Renga; Murasaki Shikibu; Sei Shonagon; Matsuo Basho; Haiku, Imagism and the English Poets",
+          "topics": [
+            "east-asian-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Japanese court writing, Basho and the haiku",
+          "lede": "Fifty questions at each level on: Japanese court writing, Basho and the haiku."
+        },
+        {
+          "n": 5,
+          "title": "The Japanese stage and the modern Japanese novel",
+          "meta": "50 questions at each level &middot; Zeami; Noh, Bunraku and Kabuki; Chikamatsu Monzaemon; Natsume Soseki; Yasunari Kawabata; and 4 more",
+          "topics": [
+            "east-asian-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Japanese stage and the modern Japanese novel",
+          "lede": "Fifty questions at each level on: The Japanese stage and the modern Japanese novel."
+        },
+        {
+          "n": 6,
+          "title": "Korean literature: sijo, pansori and the moderns",
+          "meta": "50 questions at each level &middot; Sijo: the Classical Korean Lyric; Hwang Chini; Pansori and The Song of Chunhyang; Kim Sowol; Han Yong-un; and 1 more",
+          "topics": [
+            "east-asian-literature-part-5"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Korean literature: sijo, pansori and the moderns",
+          "lede": "Fifty questions at each level on: Korean literature: sijo, pansori and the moderns."
+        }
+      ],
+      "hub": {
+        "title": "East Asian Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: East Asian Literature. Six sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "East Asian Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: East Asian Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "34 cards &middot; Six sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "east-asian-literature-part-1",
+          "label": "The Chinese classics and Tang poetry"
+        },
+        {
+          "value": "east-asian-literature-part-2",
+          "label": "The Chinese novel, Lu Xun and the modern writers"
+        },
+        {
+          "value": "east-asian-literature-part-3",
+          "label": "Japanese court writing, Basho and the haiku"
+        },
+        {
+          "value": "east-asian-literature-part-4",
+          "label": "The Japanese stage and the modern Japanese novel"
+        },
+        {
+          "value": "east-asian-literature-part-5",
+          "label": "Korean literature: sijo, pansori and the moderns"
+        }
+      ]
+    },
+    {
+      "slug": "west-asian-literature",
+      "name": "West Asian Literature",
+      "years": "28 cards",
+      "article": "west-asian-introduction",
+      "notesName": "World Literature: West Asian Literature",
+      "color": "#7A5C3E",
+      "image": "/assets/world-literature/west-asian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/west-asian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 28 cards",
+          "topics": [
+            "west-asian-literature-part-1",
+            "west-asian-literature-part-2",
+            "west-asian-literature-part-3",
+            "west-asian-literature-part-4"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "Arabic beginnings: the Mu'allaqat, the Nights and Al-Mutanabbi",
+          "meta": "50 questions at each level &middot; Introduction to West Asian Literature; The Mu'allaqat and the Pre-Islamic Qasida; One Thousand and One Nights; Al-Mutanabbi",
+          "topics": [
+            "west-asian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Arabic beginnings: the Mu'allaqat, the Nights and Al-Mutanabbi",
+          "lede": "Fifty questions at each level on: Arabic beginnings: the Mu'allaqat, the Nights and Al-Mutanabbi."
+        },
+        {
+          "n": 3,
+          "title": "The Persian poets: Firdausi, Khayyam, Nizami, Attar and Rumi",
+          "meta": "50 questions at each level &middot; Firdausi; Omar Khayyam; FitzGerald's Rubaiyat and the Victorians; Nizami Ganjavi; Attar of Nishapur; and 2 more",
+          "topics": [
+            "west-asian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Persian poets: Firdausi, Khayyam, Nizami, Attar and Rumi",
+          "lede": "Fifty questions at each level on: The Persian poets: Firdausi, Khayyam, Nizami, Attar and Rumi."
+        },
+        {
+          "n": 4,
+          "title": "Saadi, Hafiz, Ibn Khaldun, Khusrau and Yunus Emre",
+          "meta": "50 questions at each level &middot; Saadi; Hafiz; Ibn Khaldun; Amir Khusrau; Yunus Emre",
+          "topics": [
+            "west-asian-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Saadi, Hafiz, Ibn Khaldun, Khusrau and Yunus Emre",
+          "lede": "Fifty questions at each level on: Saadi, Hafiz, Ibn Khaldun, Khusrau and Yunus Emre."
+        },
+        {
+          "n": 5,
+          "title": "The Hebrew, Arabic and Turkish moderns",
+          "meta": "50 questions at each level &middot; The Hebrew Bible as Literature in English; S. Y. Agnon; Nazim Hikmet; Sadegh Hedayat; Naguib Mahfouz; and 7 more",
+          "topics": [
+            "west-asian-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Hebrew, Arabic and Turkish moderns",
+          "lede": "Fifty questions at each level on: The Hebrew, Arabic and Turkish moderns."
+        }
+      ],
+      "hub": {
+        "title": "West Asian Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: West Asian Literature. Five sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "West Asian Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: West Asian Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "28 cards &middot; Five sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "west-asian-literature-part-1",
+          "label": "Arabic beginnings: the Mu'allaqat, the Nights and Al-Mutanabbi"
+        },
+        {
+          "value": "west-asian-literature-part-2",
+          "label": "The Persian poets: Firdausi, Khayyam, Nizami, Attar and Rumi"
+        },
+        {
+          "value": "west-asian-literature-part-3",
+          "label": "Saadi, Hafiz, Ibn Khaldun, Khusrau and Yunus Emre"
+        },
+        {
+          "value": "west-asian-literature-part-4",
+          "label": "The Hebrew, Arabic and Turkish moderns"
+        }
+      ]
+    },
+    {
+      "slug": "african-literature",
+      "name": "African Literature",
+      "years": "30 cards",
+      "article": "african-introduction",
+      "notesName": "World Literature: African Literature",
+      "color": "#6B5A2E",
+      "image": "/assets/world-literature/african-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/african-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 30 cards",
+          "topics": [
+            "african-literature-part-1",
+            "african-literature-part-2",
+            "african-literature-part-3",
+            "african-literature-part-4",
+            "african-literature-part-5"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The background: oral literature, the language question and the first novels",
+          "meta": "50 questions at each level &middot; Introduction to African Literature; Oral Literature in Africa; The Language Question; Olive Schreiner; Alan Paton",
+          "topics": [
+            "african-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The background: oral literature, the language question and the first novels",
+          "lede": "Fifty questions at each level on: The background: oral literature, the language question and the first novels."
+        },
+        {
+          "n": 3,
+          "title": "Negritude: Senghor, Cesaire and Fanon",
+          "meta": "50 questions at each level &middot; Negritude; Leopold Sedar Senghor; Aime Cesaire; Frantz Fanon",
+          "topics": [
+            "african-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Negritude: Senghor, Cesaire and Fanon",
+          "lede": "Fifty questions at each level on: Negritude: Senghor, Cesaire and Fanon."
+        },
+        {
+          "n": 4,
+          "title": "West African writing: Achebe, Soyinka and the poets",
+          "meta": "50 questions at each level &middot; Amos Tutuola; Chinua Achebe; Achebe on Conrad, and Writing Back; Wole Soyinka; Christopher Okigbo; and 2 more",
+          "topics": [
+            "african-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "West African writing: Achebe, Soyinka and the poets",
+          "lede": "Fifty questions at each level on: West African writing: Achebe, Soyinka and the poets."
+        },
+        {
+          "n": 5,
+          "title": "Ngugi, Emecheta, Mariama Ba, Aidoo and Bessie Head",
+          "meta": "50 questions at each level &middot; Ngugi wa Thiong'o; Buchi Emecheta; Mariama Ba; Ama Ata Aidoo; Bessie Head",
+          "topics": [
+            "african-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Ngugi, Emecheta, Mariama Ba, Aidoo and Bessie Head",
+          "lede": "Fifty questions at each level on: Ngugi, Emecheta, Mariama Ba, Aidoo and Bessie Head."
+        },
+        {
+          "n": 6,
+          "title": "Southern Africa, apartheid and the newer novelists",
+          "meta": "50 questions at each level &middot; Nadine Gordimer; Apartheid and the South African Writer; Athol Fugard; Dennis Brutus; J. M. Coetzee; and 4 more",
+          "topics": [
+            "african-literature-part-5"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Southern Africa, apartheid and the newer novelists",
+          "lede": "Fifty questions at each level on: Southern Africa, apartheid and the newer novelists."
+        }
+      ],
+      "hub": {
+        "title": "African Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: African Literature. Six sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "African Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: African Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "30 cards &middot; Six sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "african-literature-part-1",
+          "label": "The background: oral literature, the language question and the first novels"
+        },
+        {
+          "value": "african-literature-part-2",
+          "label": "Negritude: Senghor, Cesaire and Fanon"
+        },
+        {
+          "value": "african-literature-part-3",
+          "label": "West African writing: Achebe, Soyinka and the poets"
+        },
+        {
+          "value": "african-literature-part-4",
+          "label": "Ngugi, Emecheta, Mariama Ba, Aidoo and Bessie Head"
+        },
+        {
+          "value": "african-literature-part-5",
+          "label": "Southern Africa, apartheid and the newer novelists"
+        }
+      ]
+    },
+    {
+      "slug": "australian-literature",
+      "name": "Australian and New Zealand Literature",
+      "years": "27 cards",
+      "article": "australian-introduction",
+      "notesName": "World Literature: Australian and New Zealand Literature",
+      "color": "#5B4B6E",
+      "image": "/assets/world-literature/australian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/australian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 27 cards",
+          "topics": [
+            "australian-literature-part-1",
+            "australian-literature-part-2",
+            "australian-literature-part-3",
+            "australian-literature-part-4"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The bush ballad and the first Australian novelists",
+          "meta": "50 questions at each level &middot; Introduction to Australian and New Zealand Literature; The Bush Ballad and the Bulletin; Henry Lawson; A. B. Paterson; Miles Franklin; and 1 more",
+          "topics": [
+            "australian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The bush ballad and the first Australian novelists",
+          "lede": "Fifty questions at each level on: The bush ballad and the first Australian novelists."
+        },
+        {
+          "n": 3,
+          "title": "Slessor, the Jindyworobaks, Judith Wright and Patrick White",
+          "meta": "50 questions at each level &middot; Kenneth Slessor; The Jindyworobak Movement; Christina Stead; A. D. Hope; Judith Wright; and 1 more",
+          "topics": [
+            "australian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Slessor, the Jindyworobaks, Judith Wright and Patrick White",
+          "lede": "Fifty questions at each level on: Slessor, the Jindyworobaks, Judith Wright and Patrick White."
+        },
+        {
+          "n": 4,
+          "title": "Oodgeroo to Alexis Wright: Aboriginal writing and the contemporary novel",
+          "meta": "50 questions at each level &middot; Oodgeroo Noonuccal; Aboriginal Writing in English; David Malouf; Les Murray; Thomas Keneally; and 4 more",
+          "topics": [
+            "australian-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Oodgeroo to Alexis Wright: Aboriginal writing and the contemporary novel",
+          "lede": "Fifty questions at each level on: Oodgeroo to Alexis Wright: Aboriginal writing and the contemporary novel."
+        },
+        {
+          "n": 5,
+          "title": "New Zealand: Mansfield, Curnow, Frame, Hulme and Maori writing",
+          "meta": "50 questions at each level &middot; Katherine Mansfield; Allen Curnow; Janet Frame; Keri Hulme; Witi Ihimaera; and 1 more",
+          "topics": [
+            "australian-literature-part-4"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "New Zealand: Mansfield, Curnow, Frame, Hulme and Maori writing",
+          "lede": "Fifty questions at each level on: New Zealand: Mansfield, Curnow, Frame, Hulme and Maori writing."
+        }
+      ],
+      "hub": {
+        "title": "Australian and New Zealand Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Australian and New Zealand Literature. Five sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Australian and New Zealand Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Australian and New Zealand Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "27 cards &middot; Five sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "australian-literature-part-1",
+          "label": "The bush ballad and the first Australian novelists"
+        },
+        {
+          "value": "australian-literature-part-2",
+          "label": "Slessor, the Jindyworobaks, Judith Wright and Patrick White"
+        },
+        {
+          "value": "australian-literature-part-3",
+          "label": "Oodgeroo to Alexis Wright: Aboriginal writing and the contemporary novel"
+        },
+        {
+          "value": "australian-literature-part-4",
+          "label": "New Zealand: Mansfield, Curnow, Frame, Hulme and Maori writing"
+        }
+      ]
+    },
+    {
+      "slug": "canadian-literature",
+      "name": "Canadian Literature",
+      "years": "17 cards",
+      "article": "canadian-introduction",
+      "notesName": "World Literature: Canadian Literature",
+      "color": "#3E6258",
+      "image": "/assets/world-literature/canadian-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/canadian-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 17 cards",
+          "topics": [
+            "canadian-literature-part-1",
+            "canadian-literature-part-2"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The Confederation Poets, Pratt, Frye and Birney",
+          "meta": "50 questions at each level &middot; Introduction to Canadian Literature; The Confederation Poets; E. J. Pratt; Northrop Frye; The Garrison Mentality and Survival; and 1 more",
+          "topics": [
+            "canadian-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The Confederation Poets, Pratt, Frye and Birney",
+          "lede": "Fifty questions at each level on: The Confederation Poets, Pratt, Frye and Birney."
+        },
+        {
+          "n": 3,
+          "title": "The Canadian novel: Davies, Laurence, Munro, Atwood and Ondaatje",
+          "meta": "50 questions at each level &middot; Robertson Davies; Margaret Laurence; Mordecai Richler; Al Purdy; Leonard Cohen; and 6 more",
+          "topics": [
+            "canadian-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "The Canadian novel: Davies, Laurence, Munro, Atwood and Ondaatje",
+          "lede": "Fifty questions at each level on: The Canadian novel: Davies, Laurence, Munro, Atwood and Ondaatje."
+        }
+      ],
+      "hub": {
+        "title": "Canadian Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Canadian Literature. Three sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Canadian Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Canadian Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "17 cards &middot; Three sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "canadian-literature-part-1",
+          "label": "The Confederation Poets, Pratt, Frye and Birney"
+        },
+        {
+          "value": "canadian-literature-part-2",
+          "label": "The Canadian novel: Davies, Laurence, Munro, Atwood and Ondaatje"
+        }
+      ]
+    },
+    {
+      "slug": "caribbean-literature",
+      "name": "Caribbean Literature",
+      "years": "19 cards",
+      "article": "caribbean-introduction",
+      "notesName": "World Literature: Caribbean Literature",
+      "color": "#7A4A4A",
+      "image": "/assets/world-literature/caribbean-literature.webp",
+      "tradition": "world",
+      "eyebrow": "World Literature",
+      "noun": "region",
+      "notesHref": "/world-literature/caribbean-literature/",
+      "notesSub": "The cards of this region",
+      "sets": [
+        {
+          "n": 1,
+          "title": "Across the whole region",
+          "meta": "50 questions at each level &middot; a review across the whole region: all 19 cards",
+          "topics": [
+            "caribbean-literature-part-1",
+            "caribbean-literature-part-2",
+            "caribbean-literature-part-3"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "Across the whole region",
+          "lede": "Fifty questions at each level on: Across the whole region."
+        },
+        {
+          "n": 2,
+          "title": "The plantation past, nation language and the Windrush writers",
+          "meta": "50 questions at each level &middot; Introduction to Caribbean Literature; Slavery, Indenture and the Plantation Past; Creole, Patois and Nation Language; Louise Bennett; George Lamming; and 2 more",
+          "topics": [
+            "caribbean-literature-part-1"
+          ],
+          "levels": [
+            "easy",
+            "medium"
+          ],
+          "count": 50,
+          "titleCase": "The plantation past, nation language and the Windrush writers",
+          "lede": "Fifty questions at each level on: The plantation past, nation language and the Windrush writers."
+        },
+        {
+          "n": 3,
+          "title": "Rhys, Naipaul, Harris, Walcott, Brathwaite and Lovelace",
+          "meta": "50 questions at each level &middot; Jean Rhys; V. S. Naipaul; Wilson Harris; Derek Walcott; Kamau Brathwaite; and 1 more",
+          "topics": [
+            "caribbean-literature-part-2"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Rhys, Naipaul, Harris, Walcott, Brathwaite and Lovelace",
+          "lede": "Fifty questions at each level on: Rhys, Naipaul, Harris, Walcott, Brathwaite and Lovelace."
+        },
+        {
+          "n": 4,
+          "title": "Kincaid, Hodge, Phillips, Nichols, Johnson and Senior",
+          "meta": "50 questions at each level &middot; Jamaica Kincaid; Merle Hodge; Caryl Phillips; Grace Nichols; Linton Kwesi Johnson; and 1 more",
+          "topics": [
+            "caribbean-literature-part-3"
+          ],
+          "levels": [
+            "medium",
+            "hard"
+          ],
+          "count": 50,
+          "titleCase": "Kincaid, Hodge, Phillips, Nichols, Johnson and Senior",
+          "lede": "Fifty questions at each level on: Kincaid, Hodge, Phillips, Nichols, Johnson and Senior."
+        }
+      ],
+      "hub": {
+        "title": "Caribbean Literature MCQ Practice (World Literature) | AK Explained",
+        "description": "World Literature MCQ practice: Caribbean Literature. Four sets are planned. The questions are being written; the region's own cards list what each set covers.",
+        "ogTitle": "Caribbean Literature MCQ Practice — AK Explained",
+        "ogDescription": "MCQ practice for World Literature: Caribbean Literature. The questions are being written; read the region's cards in the meantime.",
+        "heroSub": "19 cards &middot; Four sets planned, questions coming soon"
+      },
+      "topics": [
+        {
+          "value": "caribbean-literature-part-1",
+          "label": "The plantation past, nation language and the Windrush writers"
+        },
+        {
+          "value": "caribbean-literature-part-2",
+          "label": "Rhys, Naipaul, Harris, Walcott, Brathwaite and Lovelace"
+        },
+        {
+          "value": "caribbean-literature-part-3",
+          "label": "Kincaid, Hodge, Phillips, Nichols, Johnson and Senior"
+        }
+      ]
+    },
+    {
       "slug": "history-introduction",
       "name": "Introduction to Literary Criticism",
       "years": "Classical to 1960",
