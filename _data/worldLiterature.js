@@ -4909,6 +4909,8 @@ module.exports = regions.map(function (r, i) {
     chapters: chapters,
     liveCount: chapters.filter(function (c) { return c.live; }).length,
     note: note,
+    // Hub par har region ke section ke neeche "portraits modern painted interpretation hain" ki line isi se aati hai.
+    hasPortraits: hasWriterPortraits,
     picture: pic(r.image, r.alt),
     prev: prev ? { name: prev.name, href: BASE + prev.slug + "/", number: i } : null,
     next: next ? { name: next.name, href: BASE + next.slug + "/", number: i + 2 } : null
