@@ -4,7 +4,7 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature section live on main; its taxonomy nodes approved and applied)_
+_Last updated: 2026-12-04 (World Literature live on main; taxonomy nodes applied; the master-reference drift fixed)_
 
 ## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
 
@@ -54,28 +54,27 @@ _Last updated: 2026-12-04 (World Literature section live on main; its taxonomy n
   the tagger skill's copy at `tools/mcq-tagger-skill/references/`, and `python3 tools/build_skill_zip.py` was run
   so `--check` is clean again (it had been out of date since the 2026-12-03 `validate_mcq.py` fix; the rebuild
   carries both). The build gate now reads **1748 valid topic ids** and all 111 question files still pass.
-- **FOUND WHILE CHECKING, NOT CAUSED BY THIS WORK: `taxonomy-master-reference.csv` has drifted from the live
-  database.** Row by row: every id matches, the 58 `period` ids match exactly, and `name` matches exactly on all
-  1748 rows — but **23 rows the database calls `movement` the CSV calls `concept`** (aestheticism, cavalier-poets,
-  decadence, georgian-poetry, imagism, kitchen-sink-drama, metaphysical-poetry, modernism, neoclassicism,
-  pre-raphaelite-brotherhood, romanticism, scottish-chaucerians, the-angry-young-men, the-bloomsbury-group,
-  the-gothic-novel, the-graveyard-poets, the-irish-literary-revival, the-lake-poets, the-movement,
-  the-thirties-poets, the-war-poets, theatre-of-the-absurd, university-wits), and some `parent_id` rows disagree
-  too, across thirteen first-letter buckets. **Nothing is broken by it** — `tools/check-topics.js` only asks
-  whether a `topicId` exists and whether a `periodId` is `kind = 'period'`, and both of those match — and the
-  seventeen rows this session changed were each checked against the live database and are correct. It is a
-  documentation drift and its own small job: decide which side is right per row, then one migration or one CSV
-  fix. Recorded in `docs/world-literature-scope.md`.
-- **Not built, by design:** no MCQ sets, no `_data/mcqSpec.json` entries, no upload slots (the owner said topics and sets come
-  later), no artwork (cards show their number on a plain tinted panel, which is a finished look), no writer pages.
-- **Checked:** `npx @11ty/eleventy` clean (1506 files, 15 new); **no new broken internal links** (the five "broken" targets are the
-  same five as on `main` — four `/go/*` `_redirects` rules and one JS placeholder); **124 Playwright checks** passed — the hub and
-  its 14 cards, the menu item on four built pages and on `404.html` and in the open drawer at 375px, all 14 region pages at 200
-  with one `h1` each, the printed totals (58 chapters and 313 topics counted on the pages themselves), every Coming-soon card
-  linking nowhere, the crumbs, prev/next on regions 1 and 14, the sitemap's 15 lines, the three sibling series still reading
-  "Part", and no sideways scroll at 375px on three pages.
-- **Not proven from a session:** the live site (rule 14). After a merge the owner should look at
-  **https://akexplained.com/world-literature/**.
+- **The master-reference drift: FOUND, then FIXED the same day on the owner's word.** Comparing
+  `taxonomy-master-reference.csv` with the live database row by row showed **49 rows disagreeing**: 23 whose
+  `kind` the database calls `movement` and the CSV called `concept` (aestheticism, romanticism, modernism,
+  the-lake-poets, university-wits, the-war-poets and the rest), and **26 writers the CSV filed under their school
+  instead of their period** — the four Cavalier poets under `cavalier-poets` rather than `jacobean`, the war poets
+  under `the-war-poets` rather than `modern`, the Beats and confessionals rather than `american-contemporary`, the
+  Graveyard and Gothic writers rather than `augustan-age`, the Pre-Raphaelites rather than `victorian-age`, and
+  Larkin, Beckett and Osborne rather than `contemporary`.
+- **The database was right on both counts**, and this is checkable, not a judgement call: CLAUDE.md rule 11 states
+  the convention outright — *"a writer sits directly under its period; named schools are `movement` siblings"* —
+  and **the per-area CSVs needed no change at all** (`taxonomy-british-v2.csv`, `taxonomy-american.csv` and the
+  rest were already correct), so only the master reference, which is built from them, had gone stale.
+- **So NOTHING in the database was touched and there is no migration for this.** The two master copies
+  (`supabase/data/` and `tools/mcq-tagger-skill/references/`) were corrected, the tagger skill zip was rebuilt, and
+  the whole file was then compared against the live database: **all 1748 rows, every id, name, kind and parent, give
+  the same fingerprint on both sides (`6c59ffb32c70686f9c2b5c8f0e6018db`)**. The build gate still reads 1748 valid
+  topic ids, all 111 question files pass, and the 124 Playwright checks are still green.
+- **Nothing had been broken by the drift** — `tools/check-topics.js` only asks whether a `topicId` exists and whether
+  a `periodId` is `kind = 'period'`, and both of those always matched on both sides. It was a reference file that
+  disagreed with the live data, which is a trap for whoever reads it next.
+
 
 ## UP PGT is COMPLETE — off the build list, 2026-12-04 (owner's word)
 
