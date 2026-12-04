@@ -9,15 +9,18 @@ _Last updated: 2026-12-04 (Homepage literature previews prepared; trial countdow
 ## Homepage literature previews — 2026-12-04 (feature branch)
 
 - The owner asked to remove the More arrow from **Indian English Literature by Ages** and **History of
-  Literary Criticism**. Each homepage section now has its first five cards in a static grid. The heading links
-  open the complete Indian timeline and all criticism notes. Both links stay visible on phones.
-- Removed the two slider controls, the off-screen homepage cards and the shared slider code. The complete
-  pages hold all six Indian English cards and all eight History cards.
-- Validation: clean Eleventy build and browser checks at 320, 375, 560, 768, 1280 and 1833px. Both full-page
-  links open and all original cards are present at their destinations. All five homepage cards and the links
-  also work without JavaScript. No sideways scroll or page errors. All **150,278 internal references** across
-  **1,637 HTML pages** resolve. The built output changes only `index.html`, `assets/home.css` and
-  `assets/home.js`, ignoring cache stamps. Branch: `codex/home-literature-previews`.
+  Literary Criticism**, then to fill spare space with another available card or enlarge the existing cards.
+  Each section now holds its first six cards in `.age-preview`. Six fit in one row from 1120px of content
+  width, five fill the width from 900px, and tablets show six in complete rows of two or three. The first five
+  form a list on phones. Cards grow to fill the row if fewer are available.
+- The heading links open the complete Indian timeline and all criticism notes, including on phones. The
+  complete pages hold all six Indian English cards and all eight History cards.
+- Validation: clean Eleventy build and 28 section checks across 14 viewport widths from 320 to 1833px.
+  Every row fills its container, the sixth card appears when space allows, and five cards grow across the
+  row when no extra card is available. Both full-page links open, all original cards are present, and the
+  previews also work without JavaScript. No sideways scroll or page errors. All internal references resolve.
+  The built output changes only `index.html`, `assets/home.css` and `assets/home.js`, ignoring cache stamps.
+  Branch: `codex/home-literature-previews`.
 
 ## Green trial countdown — 2026-12-04
 
