@@ -4,7 +4,21 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-03 (UGC NET Paper 1 mock tests merged to main, PR #332)_
+_Last updated: 2026-12-04 (UP PGT marked complete and off the build list)_
+
+## UP PGT is COMPLETE — off the build list, 2026-12-04 (owner's word)
+
+- **The owner's words:** "Up pgt ko exclude kr do q k vo complete ho chuka h", then, when asked what to take out,
+  "Hatana kahin se nhi hai bas sb usko building list m nhi rakhna h".
+- **So: nothing was removed, switched off or changed on the site or in the database.** The UP PGT hub, the MCQ days, the mock
+  tests, the PYQs, the syllabus downloads and both upload destinations are exactly as they were, and the owner can still upload a
+  day, a test or a year any time (all three are self-serve, rules 17 and 23). Only the **planning** changed: UP PGT is no longer
+  something to build, so do not plan UP PGT work, and do not suggest it unasked.
+- **Live on 2026-12-04** (read from `paper_catalog`): **43 MCQ days, 45 mock tests, 9 PYQ years**, plus the free days 1–10, the
+  free mock tests 1–5 and the free PYQ years 2000, 2002 and 2006.
+- **Not pending, by design:** the unfilled day and mock-test slots up to 60 show "Coming soon" and are meant to. They are the
+  owner's to fill, not a build task.
+- Recorded in `docs/future-plans.md` too (the section 3 bullet and section 7.1).
 
 ## UGC NET Paper 1 mock tests — free and paid engines, 2026-12-03 (**merged to main**, PR #332, merge commit `770f3e7`)
 

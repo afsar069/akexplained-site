@@ -1,6 +1,6 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-**Newest first: section 7 holds the four plans the owner asked for on 2026-11-27 (the first UP PGT paid PYQ was implemented on 2026-11-29) (UP PGT paid PYQs, UGC NET Paper 1 PYQs, UGC NET mock tests, Literary Theory MCQs). Sections 1 to 6 are older and were last checked on 2026-11-15.**
+**UP PGT is COMPLETE and off the build list (owner, 2026-12-04) — see section 3. Newest first: section 7 holds the four plans the owner asked for on 2026-11-27 (the first UP PGT paid PYQ was implemented on 2026-11-29) (UP PGT paid PYQs, UGC NET Paper 1 PYQs, UGC NET mock tests, Literary Theory MCQs). Sections 1 to 6 are older and were last checked on 2026-11-15.**
 
 A maintainers' note. It lists what is **not built yet** and what the owner still has to decide.
 Source of each line: the repo itself (data files, pages) first, then the older notes in
@@ -42,7 +42,12 @@ Big PDFs on **Cloudflare R2**: nothing built, ask first.
   (the registry lists every planned slot; Old English is the only age with all its sets live).
 - **UGC NET:** Paper 1 PYQs, Paper 1 MCQs, Paper 1 Mock Tests, NET Mock Tests, "Download Important Books", "Download Complete Syllabus"
   (all `available: false`). More English PYQ papers beyond 2012 can be added with a registry line (rule 18).
-- **UP PGT:** 60 MCQ day pages (topics not assigned), Mock Tests 11–60, the other resource cards, and the other state and central exam cards.
+- **UP PGT: COMPLETE — out of the build list (owner, 2026-12-04: "Up pgt ko exclude kr do q k vo complete ho chuka h… bas sb usko building list m nhi rakhna h").**
+  Nothing is removed from the site and nothing is switched off: the hub, the MCQ days, the mock tests, the PYQs and both upload
+  destinations stay exactly as they are, and the owner can still upload a day, a test or a year whenever they like. It is only off
+  the list of things to BUILD, so do not plan UP PGT work or suggest it unasked. Live on 2026-12-04: **43 MCQ days, 45 mock tests,
+  9 PYQ years** (plus the free days 1–10, free mock tests 1–5 and the free years 2000, 2002, 2006). Still Coming soon by design,
+  and not to be treated as pending: the unfilled day and mock-test slots up to 60, and the other state and central exam cards.
 - **UP Assistant Professor:** four resource cards still Coming soon.
 - **UPSC CSE:** no page exists (the dashboard shows it as a plain label).
 - **Daily quiz second bank, "The Literature"** (Anglo-Saxon first): waiting for files. The three button names and the default are undecided.
@@ -82,6 +87,9 @@ British / American / Indian English literature MCQ sets. `/admin/upload-mcq/` ta
 registry line plus a build (rules 18 and 23).
 
 ### 7.1 UP PGT English PYQs — paid
+- **CLOSED 2026-12-04 on the owner's word: UP PGT is complete and off the build list** (see section 3). The engine is finished and
+  self-serve, so uploading another year is the owner's own job, not a plan to carry out. Everything below is the record of how it
+  was built, not work waiting to be done.
 - **Self-serve by year since 2026-12-02** (owner: "inko admin page par upload engine bnao"): the owner uploads any year at `/admin/upload-paper/` (destination UP PGT English — Previous-year paper, then the year) and marks it Live; its card and pages open with no rebuild and no registry line (CLAUDE.md rule 23). The owner has files for 2005, 2009, 2010, 2011, 2013, 2016 and 2022 waiting to be uploaded this way (2003 and 2004 are already live). Not built: uploading several years in one go (each year is one upload today).
 - **Implemented 2026-11-29:** 2003 is the first login/paid year (81 supplied, verified questions). The test/review routes, catalog-driven lock/Start card and UP PGT upload destination are ready. Questions are stored live in Supabase only; existing pass/trial rules apply. The public files for 2000, 2002 and 2006 remain free (rule 23).
 - **The three free years stay free.** A file that went live is public in git history for good (rule 15); never move it to paid.
