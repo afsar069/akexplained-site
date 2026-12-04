@@ -1,3 +1,6 @@
+---
+templateEngineOverride: njk
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -187,6 +190,8 @@
     </div>
   </div>
 </section>
+
+{% include "home-stats.njk" %}
 
 <!-- ====== PICK YOUR EXAM ====== -->
 <section id="exams">
@@ -644,6 +649,7 @@
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/avatars.js" defer></script>
 <script src="/assets/home.js" defer></script>
+<script src="/assets/home-stats.js" defer></script>
 <script src="/assets/quiz-motion.js" defer></script>
 </body>
 </html>

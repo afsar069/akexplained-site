@@ -1,0 +1,13 @@
+<div class="stats-ticker" role="region" aria-label="AK Explained in numbers">
+  <div class="stats-window">
+    <div class="stats-track">
+      <ul class="stats-list" role="list">
+        {%- for stat in homeStats.fallback %}
+        <li><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <button class="stats-pause" type="button" aria-label="Pause scrolling statistics" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+</div>
+<script type="application/json" id="homeStatsData">{{ homeStats.json | safe }}</script>
