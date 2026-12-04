@@ -215,13 +215,74 @@ function examUrl(label) {
 }
 
 // "On this page" ki list: h2 hon to h2, warna h3.
-function tocItems(html) {
+function headingItems(html) {
   const items = [];
   const re = /<h([23])\s[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g;
   let m;
   while ((m = re.exec(html))) items.push({ level: +m[1], id: m[2], text: plain(m[3]) });
+  return items;
+}
+
+function tocItems(html) {
+  const items = headingItems(html);
   const level = items.some((i) => i.level === 2) ? 2 : 3;
   return items.filter((i) => i.level === level);
+}
+
+// Build study maps from the article's own sections and reference table.
+const STUDY_AIDS = /^(writers and works|critics and works|key terms?|important points|did you know|an interesting story|literature in focus|quick\b|frequently asked|faq\b|sources\b|references\b|test yourself|mcqs?\b|quizzes?\b)/i;
+
+function mapBranches(items) {
+  const branches = [];
+  let current;
+  for (const heading of items) {
+    if (heading.level === 2) {
+      current = STUDY_AIDS.test(heading.text) ? null : { ...heading, children: [] };
+      if (current) branches.push(current);
+    } else if (current && !STUDY_AIDS.test(heading.text) && current.children.length < 3) {
+      current.children.push(heading);
+    }
+  }
+  return branches.slice(0, 6);
+}
+
+function peopleMap(html) {
+  for (const table of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)) {
+    const headers = [...table[1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map(m => plain(m[1]));
+    const theory = headers[0] === "Theory or field";
+    if (!theory && !/^(writer\b|thinker$|critic$)/i.test(headers[0] || "")) continue;
+    const workIndex = headers.findIndex(h => /^key thinkers$|\bworks?\b/i.test(h) && !/^writer\b/i.test(h));
+    const detailIndex = headers.findIndex(h => /^(known for|remembered for|what to remember|what to know|remark|note|a central question)$/i.test(h));
+    const entries = [];
+    for (const row of table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
+      const cells = [...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map(m => plain(m[1]));
+      if (!cells[0] || !cells[workIndex]) continue;
+      entries.push({ name: cells[0], work: cells[workIndex], detail: cells[detailIndex] });
+      if (entries.length === 6) break;
+    }
+    if (entries.length) {
+      const tableHeading = headingItems(html.slice(0, table.index)).at(-1);
+      const title = theory ? "Theories and thinkers" : /^writer/i.test(headers[0]) ? "Writers and works" : "Thinkers and ideas";
+      return { title, entries, tableHeading };
+    }
+  }
+  return null;
+}
+
+const characters = require("./_data/articleCharacters.json");
+
+function articleStudyMap(html, url) {
+  const firstSection = html.search(/<h2\b/);
+  if (!url.startsWith("/notes/") || firstSection < 0) return null;
+  const branches = mapBranches(headingItems(html));
+  if (branches.length < 2) return null;
+  return {
+    intro: html.slice(0, firstSection),
+    rest: html.slice(firstSection),
+    branches,
+    people: peopleMap(html),
+    characters: characters[url],
+  };
 }
 
 function ageIndex(item) {
@@ -254,6 +315,7 @@ function relatedArticles(notes, currentUrl) {
 module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("articleHtml", articleHtml);
   eleventyConfig.addFilter("tocItems", tocItems);
+  eleventyConfig.addFilter("articleStudyMap", articleStudyMap);
   eleventyConfig.addFilter("relatedArticles", relatedArticles);
   eleventyConfig.addFilter("examUrl", examUrl);
   // notes/<folder>/index.md — CMS se bane naye articles bhi isme apne aap aa jaate hain.

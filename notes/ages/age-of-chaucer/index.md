@@ -166,6 +166,8 @@ As you move into the fifteenth century, remember that later writers inherit this
 
 | Writer | Works | What to remember |
 |---|---|---|
+| Geoffrey Chaucer | *The Canterbury Tales*; *Troilus and Criseyde* | Pilgrims' voices in a frame story and the uncertainties of love in a longer narrative |
+| William Langland | *Piers Plowman* | An alliterative dream vision that examines society |
 | John Gower | Confessio Amantis | Moral narratives within a confession frame |
 
 ## Important points to remember

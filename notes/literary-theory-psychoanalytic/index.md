@@ -26,6 +26,11 @@ Why does Ravi keep returning to the classroom, even when his waking thoughts con
 
 **Psychoanalytic criticism** studies literature through theories of unconscious mental life, desire and conflict. It examines how these forces might find expression in characters, words, images and the act of writing. This article in the literary theory and cultural studies series follows five different answers to these questions. It begins with Sigmund Freud and moves through Carl Jung, Melanie Klein, Jacques Lacan and Harold Bloom. Ravi's imaginary story will accompany the discussion, but it is an illustration, not a clinical case.
 
+<figure class="article-illustration">
+  <img src="/assets/articles/literary-theory-psychoanalytic/body-illustration.webp" alt="Ink blots on an open notebook suggest two different shapes under lamplight." width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Painted interpretation of how an ambiguous image can prompt different associations.</figcaption>
+</figure>
+
 ## Where psychoanalytic criticism came from
 
 ### Before the discovery of a new method
