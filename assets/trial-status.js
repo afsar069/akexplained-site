@@ -39,7 +39,8 @@
       if (!s || !s.user) return;                              // dashboard needs a login anyway
       var client = a.client;
       Promise.all([
-        client.from('passes').select('starts_at, ends_at, source').gt('ends_at', new Date().toISOString()).limit(50),
+        client.from('passes').select('starts_at, ends_at, source').eq('user_id', s.user.id)
+          .gt('ends_at', new Date().toISOString()).limit(50),
         client.from('site_access').select('free_trial_until').limit(1).maybeSingle(),
         client.from('profiles').select('display_name').eq('id', s.user.id).maybeSingle()
       ]).then(function (r) {

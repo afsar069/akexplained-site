@@ -4267,6 +4267,25 @@ a.net-pyq-go[data-pass-getaccess]:focus-visible,
 .site-ann-msg{opacity:.97;font-size:.92rem}
 .site-ann-msg-wide{flex:1 1 auto;min-width:200px}
 .site-ann-link{margin-left:auto;color:#fff;font-weight:600;text-decoration:underline;white-space:nowrap}
+.site-ann-upgrade .site-ann-in{display:block;max-width:none;padding:0}
+.site-ann-upgrade-link{
+  display:block;overflow:hidden;padding:.55rem 0;color:#fff;text-align:center;font-weight:700;
+}
+.site-ann-upgrade-link:hover,.site-ann-upgrade-link:focus-visible{color:#fff;text-decoration:underline}
+.site-ann-upgrade-link:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.site-ann-upgrade-track{
+  display:flex;width:max-content;min-width:200%;animation:site-ann-slide 18s linear infinite;
+}
+.site-ann-upgrade-track>span{flex:1 0 0;padding:0 12px;white-space:nowrap}
+.site-ann-upgrade-link:hover .site-ann-upgrade-track,
+.site-ann-upgrade-link:focus-visible .site-ann-upgrade-track{animation-play-state:paused}
+@keyframes site-ann-slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:560px){.site-ann-upgrade-track{animation-duration:12s}}
+@media(prefers-reduced-motion:reduce){
+  .site-ann-upgrade-track{display:block;width:auto;min-width:0;animation:none}
+  .site-ann-upgrade-track>span{white-space:normal}
+  .site-ann-upgrade-track>[aria-hidden="true"]{display:none}
+}
 /* Dashboard welcome card (owner, 2026-11-29): a slim info card the student can close with the X. */
 .trial-welcome{margin:0 0 16px}
 .trial-welcome-in{position:relative;background:var(--teal-soft);border:1px solid #BFDCD5;border-radius:12px;padding:12px 40px 12px 16px}
