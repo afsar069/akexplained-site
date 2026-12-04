@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-myth-archetypal/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Painted interpretation of a voyage, a winding maze and a young oak."
 title: Myth and Archetypal Criticism
 description: A guide to myth and archetypal criticism, Frazer, Jung, Frye and the hero's journey, for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory

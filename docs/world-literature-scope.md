@@ -252,10 +252,6 @@ disagrees with the live data is a trap for whoever reads it next, which is why i
   prose. If the owner wants a standalone introduction article it is one line in the registry.
 - **No writer pages.** The same problem the Literary Theory series has: a writer appears in several chapters,
   so a writer page must be one shared page, not a page under a chapter. Not built for any series yet.
-- **No artwork.** Each card shows its number on a plain tinted panel (`.ltx-thumb-plain`), which is a
-  finished look and not a gap. To add a picture: two WebP files in `assets/world-literature/`
-  (`<slug>.webp` 480 x 300 under 200 KB and `<slug>-240.webp` 240 x 150), then `image` and `alt` on that
-  entry — the registry's `pic()` helper does the rest, for a region card and a chapter card alike.
 - **Regions with no card:** Dutch, Polish, Czech, Hungarian, Portuguese and Brazilian, modern Greek, central
   Asian, Pacific and South East Asian writing. Each has real literature, but none of it turns up in the
   English papers or reading lists this site serves, and the owner named none. Add one only on their word.

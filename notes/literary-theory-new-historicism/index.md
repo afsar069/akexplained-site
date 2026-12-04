@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-new-historicism/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Painted interpretation of a play script studied beside archival records."
 title: New Historicism and Cultural Materialism
 description: A guide to New Historicism, Cultural Materialism, power and resistance in literature for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory
