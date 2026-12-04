@@ -153,6 +153,18 @@ const regions = [
         ]
       },
       {
+        title: "Aesop",
+        kind: "writer",
+        people: "the <i>Fables</i>",
+        slug: "greek-aesop",
+        sub: [
+          "What is known, and what is only told, of his life",
+          "The fables, and the beasts in them",
+          "The moral at the end",
+          "Caxton, L'Estrange, and the fable in English",
+        ]
+      },
+      {
         title: "The Greek Lyric Poets",
         kind: "topic",
         people: "Anacreon &middot; Alcaeus &middot; Simonides",
@@ -162,6 +174,18 @@ const regions = [
           "Anacreon, and the Anacreontic in English",
           "Alcaeus and Simonides",
           "Melic, elegiac and iambic verse",
+        ]
+      },
+      {
+        title: "Theocritus",
+        kind: "writer",
+        people: "the <i>Idylls</i>",
+        slug: "greek-theocritus",
+        sub: [
+          "His life, and Sicily",
+          "The Idylls",
+          "The first pastoral poems",
+          "What Virgil, Spenser and Milton took from him",
         ]
       },
       {
@@ -399,6 +423,19 @@ const regions = [
           "The Lesbia poems",
           "The short poem, the insult and the wedding song",
           "Catullus in English translation",
+        ]
+      },
+      {
+        title: "The Roman Love Elegy",
+        kind: "topic",
+        people: "Propertius &middot; Tibullus &middot; Gallus",
+        slug: "roman-the-roman-love-elegy",
+        sub: [
+          "What a Latin elegy is, and its couplet",
+          "Propertius and Cynthia",
+          "Tibullus and Delia",
+          "Ovid's Amores in the same line",
+          "The elegy in English, and how its meaning changed",
         ]
       },
       {
@@ -725,6 +762,30 @@ const regions = [
         ]
       },
       {
+        title: "Madame de Lafayette",
+        kind: "writer",
+        people: "<i>The Princess of Cleves</i>",
+        slug: "french-madame-de-lafayette",
+        sub: [
+          "Her life at court",
+          "The Princess of Cleves",
+          "Why it is called the first modern French novel",
+          "Feeling kept hidden",
+        ]
+      },
+      {
+        title: "Jean de La Fontaine",
+        kind: "writer",
+        people: "the <i>Fables</i>",
+        slug: "french-jean-de-la-fontaine",
+        sub: [
+          "His life, and his patrons",
+          "The Fables",
+          "Aesop retold in French verse",
+          "The fable as a form in Europe",
+        ]
+      },
+      {
         title: "Voltaire",
         kind: "writer",
         people: "<i>Candide</i> &middot; <i>Letters on England</i>",
@@ -758,6 +819,18 @@ const regions = [
           "Rameau's Nephew and Jacques the Fatalist",
           "His writing on the theatre",
           "The Enlightenment in one career",
+        ]
+      },
+      {
+        title: "Pierre Beaumarchais",
+        kind: "writer",
+        people: "<i>The Barber of Seville</i> &middot; <i>The Marriage of Figaro</i>",
+        slug: "french-pierre-beaumarchais",
+        sub: [
+          "His life, and his many trades",
+          "The Barber of Seville",
+          "The Marriage of Figaro",
+          "A servant who answers back, before the revolution",
         ]
       },
       {
@@ -796,6 +869,18 @@ const regions = [
           "Les Miserables",
           "The preface to Cromwell, and French Romantic drama",
           "Hugo the poet",
+        ]
+      },
+      {
+        title: "Alexandre Dumas",
+        kind: "writer",
+        people: "<i>The Three Musketeers</i> &middot; <i>The Count of Monte Cristo</i>",
+        slug: "french-alexandre-dumas",
+        sub: [
+          "His life, and his workshop of collaborators",
+          "The Three Musketeers",
+          "The Count of Monte Cristo",
+          "The serial novel, and its English readers",
         ]
       },
       {
@@ -1244,6 +1329,18 @@ const regions = [
         ]
       },
       {
+        title: "Isaac Babel",
+        kind: "writer",
+        people: "<i>Red Cavalry</i> &middot; <i>Odessa Stories</i>",
+        slug: "russian-isaac-babel",
+        sub: [
+          "His life, and his end",
+          "Red Cavalry",
+          "The Odessa Stories",
+          "The very short story, cut to the bone",
+        ]
+      },
+      {
         title: "Anna Akhmatova",
         kind: "writer",
         people: "<i>Requiem</i> &middot; <i>Poem Without a Hero</i>",
@@ -1485,6 +1582,18 @@ const regions = [
         ]
       },
       {
+        title: "The Brothers Grimm",
+        kind: "writer",
+        people: "<i>Children's and Household Tales</i>",
+        slug: "german-the-brothers-grimm",
+        sub: [
+          "Their lives, and their work on the language",
+          "Children's and Household Tales",
+          "Collecting, and how much they edited",
+          "The fairy tale in English",
+        ]
+      },
+      {
         title: "Georg Buchner",
         kind: "writer",
         people: "<i>Woyzeck</i> &middot; <i>Danton's Death</i>",
@@ -1506,6 +1615,19 @@ const regions = [
           "The Weavers",
           "Naturalism on the German stage",
           "His later symbolic plays",
+        ]
+      },
+      {
+        title: "Friedrich Nietzsche",
+        kind: "writer",
+        people: "<i>The Birth of Tragedy</i> &middot; <i>Thus Spoke Zarathustra</i>",
+        slug: "german-friedrich-nietzsche",
+        sub: [
+          "His life, and his collapse",
+          "The Birth of Tragedy: the Apollonian and the Dionysian",
+          "Thus Spoke Zarathustra",
+          "What Yeats, Lawrence and Mann took from him",
+          "His place in later theory: see the Literary Theory notes",
         ]
       },
       {
@@ -1584,6 +1706,17 @@ const regions = [
           "Mother Courage and Her Children",
           "The Life of Galileo and The Good Person of Szechwan",
           "The Caucasian Chalk Circle",
+        ]
+      },
+      {
+        title: "Erich Maria Remarque",
+        kind: "writer",
+        people: "<i>All Quiet on the Western Front</i>",
+        slug: "german-erich-maria-remarque",
+        sub: [
+          "His life, and his exile",
+          "All Quiet on the Western Front",
+          "The war novel, beside the English war poets",
         ]
       },
       {
@@ -1813,6 +1946,18 @@ const regions = [
         ]
       },
       {
+        title: "Giovanni Verga",
+        kind: "writer",
+        people: "<i>The House by the Medlar Tree</i> &middot; <i>Cavalleria Rusticana</i>",
+        slug: "italian-giovanni-verga",
+        sub: [
+          "His life, and Sicily",
+          "Verismo",
+          "The House by the Medlar Tree",
+          "Cavalleria Rusticana",
+        ]
+      },
+      {
         title: "Luigi Pirandello",
         kind: "writer",
         people: "<i>Six Characters in Search of an Author</i> &middot; <i>Henry IV</i>",
@@ -1995,6 +2140,30 @@ const regions = [
         ]
       },
       {
+        title: "Benito Perez Galdos",
+        kind: "writer",
+        people: "<i>Fortunata and Jacinta</i>",
+        slug: "spanish-benito-perez-galdos",
+        sub: [
+          "His life, and Madrid",
+          "Fortunata and Jacinta",
+          "The National Episodes",
+          "The Spanish realist novel, beside Dickens and Balzac",
+        ]
+      },
+      {
+        title: "Ruben Dario",
+        kind: "writer",
+        people: "<i>Azul</i> &middot; <i>Prosas Profanas</i>",
+        slug: "spanish-ruben-dario",
+        sub: [
+          "His life, and his travels",
+          "Azul, and Prosas Profanas",
+          "Modernismo, and what it changed in Spanish verse",
+          "His debt to the French Symbolists",
+        ]
+      },
+      {
         title: "The Spanish Golden Age Comedia",
         kind: "topic",
         people: "",
@@ -2105,6 +2274,18 @@ const regions = [
           "Pierre Menard, Author of the Quixote",
           "The Aleph",
           "Borges and later theory",
+        ]
+      },
+      {
+        title: "Juan Rulfo",
+        kind: "writer",
+        people: "<i>Pedro Paramo</i> &middot; <i>The Burning Plain</i>",
+        slug: "spanish-juan-rulfo",
+        sub: [
+          "His life, and how little he published",
+          "The Burning Plain",
+          "Pedro Paramo",
+          "The village of the dead, and what later writers took from it",
         ]
       },
       {
@@ -2426,6 +2607,18 @@ const regions = [
           "The medieval novel, and faith",
         ]
       },
+      {
+        title: "Halldor Laxness",
+        kind: "writer",
+        people: "<i>Independent People</i>",
+        slug: "scandinavian-halldor-laxness",
+        sub: [
+          "His life in Iceland",
+          "Independent People",
+          "Iceland's Bell, and the later novels",
+          "The saga manner in a modern novel",
+        ]
+      },
     ]
   },
   {
@@ -2583,6 +2776,30 @@ const regions = [
         ]
       },
       {
+        title: "Lao She",
+        kind: "writer",
+        people: "<i>Rickshaw Boy</i> &middot; <i>Teahouse</i>",
+        slug: "east-asian-lao-she",
+        sub: [
+          "His life, and his years in London",
+          "Rickshaw Boy",
+          "Teahouse",
+          "Peking speech on the page",
+        ]
+      },
+      {
+        title: "Mo Yan",
+        kind: "writer",
+        people: "<i>Red Sorghum</i> &middot; <i>Life and Death Are Wearing Me Out</i>",
+        slug: "east-asian-mo-yan",
+        sub: [
+          "His life, and the name he writes under",
+          "Red Sorghum",
+          "Life and Death Are Wearing Me Out",
+          "The village, the century and the tall tale",
+        ]
+      },
+      {
         title: "The Man'yoshu, Tanka and Renga",
         kind: "topic",
         people: "",
@@ -2719,6 +2936,18 @@ const regions = [
         ]
       },
       {
+        title: "Kobo Abe",
+        kind: "writer",
+        people: "<i>The Woman in the Dunes</i>",
+        slug: "east-asian-kobo-abe",
+        sub: [
+          "His life, and Manchuria",
+          "The Woman in the Dunes",
+          "The Face of Another",
+          "The trap, and the man who cannot leave it",
+        ]
+      },
+      {
         title: "Kenzaburo Oe",
         kind: "writer",
         people: "<i>A Personal Matter</i> &middot; <i>The Silent Cry</i>",
@@ -2799,6 +3028,18 @@ const regions = [
           "His life as monk and patriot",
           "The Silence of Love",
           "Buddhism, longing and the nation",
+        ]
+      },
+      {
+        title: "Han Kang",
+        kind: "writer",
+        people: "<i>The Vegetarian</i> &middot; <i>Human Acts</i>",
+        slug: "east-asian-han-kang",
+        sub: [
+          "Her life, and her family of writers",
+          "The Vegetarian",
+          "Human Acts",
+          "The body, violence and refusal",
         ]
       },
     ]
@@ -3007,6 +3248,18 @@ const regions = [
         ]
       },
       {
+        title: "Sadegh Hedayat",
+        kind: "writer",
+        people: "<i>The Blind Owl</i>",
+        slug: "west-asian-sadegh-hedayat",
+        sub: [
+          "His life, and his end in Paris",
+          "The Blind Owl",
+          "The modern Persian novel begins",
+          "What he took from Europe, and what he did not",
+        ]
+      },
+      {
         title: "The Hebrew Bible as Literature in English",
         kind: "topic",
         people: "",
@@ -3053,6 +3306,30 @@ const regions = [
           "The Cairo Trilogy",
           "Children of Gebelawi",
           "The Arabic novel comes of age",
+        ]
+      },
+      {
+        title: "Taha Hussein",
+        kind: "writer",
+        people: "<i>The Days</i>",
+        slug: "west-asian-taha-hussein",
+        sub: [
+          "His life, and his blindness",
+          "The Days",
+          "His work on pre-Islamic poetry, and the row it caused",
+          "Education, and the modern Arabic essay",
+        ]
+      },
+      {
+        title: "Tawfiq al-Hakim",
+        kind: "writer",
+        people: "<i>The People of the Cave</i> &middot; <i>Fate of a Cockroach</i>",
+        slug: "west-asian-tawfiq-al-hakim",
+        sub: [
+          "His life, and his years in Paris",
+          "The People of the Cave",
+          "Theatre of the mind",
+          "The Arabic play as a form",
         ]
       },
       {
@@ -3172,6 +3449,30 @@ const regions = [
           "Paris in the 1930s",
           "Soyinka's objection to it",
           "Negritude, the Harlem Renaissance and Indian writing",
+        ]
+      },
+      {
+        title: "Olive Schreiner",
+        kind: "writer",
+        people: "<i>The Story of an African Farm</i>",
+        slug: "african-olive-schreiner",
+        sub: [
+          "Her life, and her politics",
+          "The Story of an African Farm",
+          "Woman and Labour",
+          "The first South African novel to be widely read abroad",
+        ]
+      },
+      {
+        title: "Alan Paton",
+        kind: "writer",
+        people: "<i>Cry, the Beloved Country</i>",
+        slug: "african-alan-paton",
+        sub: [
+          "His life, and the reformatory he ran",
+          "Cry, the Beloved Country",
+          "Too Late the Phalarope",
+          "The book that put apartheid before the world",
         ]
       },
       {
@@ -3324,6 +3625,30 @@ const regions = [
         ]
       },
       {
+        title: "Mariama Ba",
+        kind: "writer",
+        people: "<i>So Long a Letter</i>",
+        slug: "african-mariama-ba",
+        sub: [
+          "Her life in Senegal",
+          "So Long a Letter",
+          "The letter as a novel",
+          "Polygamy, friendship and a woman's choices",
+        ]
+      },
+      {
+        title: "Ama Ata Aidoo",
+        kind: "writer",
+        people: "<i>The Dilemma of a Ghost</i> &middot; <i>Our Sister Killjoy</i>",
+        slug: "african-ama-ata-aidoo",
+        sub: [
+          "Her life in Ghana",
+          "The Dilemma of a Ghost, and Anowa",
+          "Our Sister Killjoy",
+          "Return, and the African woman abroad",
+        ]
+      },
+      {
         title: "Bessie Head",
         kind: "writer",
         people: "<i>A Question of Power</i> &middot; <i>When Rain Clouds Gather</i>",
@@ -3435,6 +3760,18 @@ const regions = [
           "Americanah",
           "The Danger of a Single Story",
           "We Should All Be Feminists",
+        ]
+      },
+      {
+        title: "Nuruddin Farah",
+        kind: "writer",
+        people: "<i>Maps</i> &middot; <i>From a Crooked Rib</i>",
+        slug: "african-nuruddin-farah",
+        sub: [
+          "His life, and his long exile from Somalia",
+          "From a Crooked Rib",
+          "Maps",
+          "The Blood in the Sun trilogy",
         ]
       },
     ]
@@ -3671,6 +4008,18 @@ const regions = [
         ]
       },
       {
+        title: "Kate Grenville",
+        kind: "writer",
+        people: "<i>The Secret River</i> &middot; <i>The Idea of Perfection</i>",
+        slug: "australian-kate-grenville",
+        sub: [
+          "Her life, and her research for the novel",
+          "The Idea of Perfection",
+          "The Secret River",
+          "Settlement, and the argument the book started",
+        ]
+      },
+      {
         title: "Tim Winton",
         kind: "writer",
         people: "<i>Cloudstreet</i> &middot; <i>Dirt Music</i>",
@@ -3680,6 +4029,18 @@ const regions = [
           "Cloudstreet",
           "The Riders, and Dirt Music",
           "Sea, family and class",
+        ]
+      },
+      {
+        title: "Alexis Wright",
+        kind: "writer",
+        people: "<i>Carpentaria</i>",
+        slug: "australian-alexis-wright",
+        sub: [
+          "Her life, and her Waanyi people",
+          "Carpentaria",
+          "The Swan Book",
+          "Time, country and a story told the long way",
         ]
       },
       {
@@ -3888,6 +4249,18 @@ const regions = [
         ]
       },
       {
+        title: "Leonard Cohen",
+        kind: "writer",
+        people: "<i>Beautiful Losers</i> &middot; the poems",
+        slug: "canadian-leonard-cohen",
+        sub: [
+          "His life, in Montreal and after",
+          "Let Us Compare Mythologies, and the early poems",
+          "Beautiful Losers",
+          "The songs, and the line between poem and lyric",
+        ]
+      },
+      {
         title: "Alice Munro",
         kind: "writer",
         people: "<i>Dance of the Happy Shades</i> &middot; <i>Lives of Girls and Women</i>",
@@ -3952,6 +4325,18 @@ const regions = [
           "A Fine Balance",
           "Family Matters",
           "The Parsi community, and the Emergency",
+        ]
+      },
+      {
+        title: "Thomas King",
+        kind: "writer",
+        people: "<i>Green Grass, Running Water</i> &middot; <i>The Inconvenient Indian</i>",
+        slug: "canadian-thomas-king",
+        sub: [
+          "His life, and his Cherokee descent",
+          "Green Grass, Running Water",
+          "The Truth About Stories",
+          "First Nations story-telling inside a novel",
         ]
       },
     ]
@@ -4143,6 +4528,18 @@ const regions = [
         ]
       },
       {
+        title: "Merle Hodge",
+        kind: "writer",
+        people: "<i>Crick Crack, Monkey</i>",
+        slug: "caribbean-merle-hodge",
+        sub: [
+          "Her life in Trinidad",
+          "Crick Crack, Monkey",
+          "A child between two kinds of family",
+          "Creole and the schoolroom",
+        ]
+      },
+      {
         title: "Caryl Phillips",
         kind: "writer",
         people: "<i>Crossing the River</i> &middot; <i>Cambridge</i>",
@@ -4180,6 +4577,18 @@ const regions = [
           "Poetry written to be heard",
         ]
       },
+      {
+        title: "Olive Senior",
+        kind: "writer",
+        people: "<i>Summer Lightning</i> &middot; the poems",
+        slug: "caribbean-olive-senior",
+        sub: [
+          "Her life, in Jamaica and Canada",
+          "Summer Lightning",
+          "The poems",
+          "Village childhood, and the voices in it",
+        ]
+      },
     ]
   },
 ];
@@ -4196,11 +4605,10 @@ function pic(image, alt) {
   };
 }
 
-// Number HAR REGION ke andar 1 se shuru hota hai, poori series me nahi (owner ka model: country
-// card kholo, uske andar uske topics). 325 cards me "Chapter 309" padhne me bekaar lagta hai.
 module.exports = regions.map(function (r, i) {
   const prev = regions[i - 1];
   const next = regions[i + 1];
+  // Card number har region me 1 se shuru hota hai (owner ka faisla): Russian ka pehla card 1 hai, 79 nahi.
   let counter = 0;
   const chapters = r.chapters.map(function (c) {
     counter += 1;
