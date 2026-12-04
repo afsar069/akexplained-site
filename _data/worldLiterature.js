@@ -79,6 +79,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-literature-and-the-english-writers",
+        image: "greek-literature-and-the-english-writers-painted",
+        alt: "Painted illustration. An English folio and a Greek scroll side by side.",
         sub: [
           "Translation, from Chapman's Homer onwards",
           "Greek myth in English poetry",
@@ -91,6 +93,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Iliad</i> &middot; <i>The Odyssey</i>",
         slug: "greek-homer",
+        image: "greek-homer-painted",
+        alt: "Modern painted interpretation of Homer.",
         sub: [
           "Who Homer was, as far as anyone knows",
           "The Iliad: the anger of Achilles",
@@ -103,6 +107,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-the-homeric-question",
+        image: "greek-the-homeric-question-painted",
+        alt: "Painted illustration. Greek singers passing on stories beneath a moonlit portico.",
         sub: [
           "Was there one Homer, or many singers",
           "Oral composition and the formula",
@@ -114,6 +120,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-epic-conventions",
+        image: "greek-epic-conventions-painted",
+        alt: "Painted illustration. A lyre, a scroll and an ancient sailing ship beneath the figure of a Muse.",
         sub: [
           "The invocation of the Muse",
           "In medias res",
@@ -127,6 +135,8 @@ const regions = [
         kind: "writer",
         people: "<i>Theogony</i> &middot; <i>Works and Days</i>",
         slug: "greek-hesiod",
+        image: "greek-hesiod-painted",
+        alt: "Modern painted interpretation of Hesiod.",
         sub: [
           "His life and his quarrel with his brother",
           "Theogony: the birth of the gods",
@@ -138,6 +148,8 @@ const regions = [
         kind: "writer",
         people: "the fragments &middot; the Sapphic stanza",
         slug: "greek-sappho",
+        image: "greek-sappho-painted",
+        alt: "Modern painted interpretation of Sappho.",
         sub: [
           "Her life on Lesbos, and what survives",
           "The fragments, and how they reach us",
@@ -150,6 +162,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Epinician Odes</i>",
         slug: "greek-pindar",
+        image: "greek-pindar-painted",
+        alt: "Modern painted interpretation of Pindar.",
         sub: [
           "His life, and the victory ode",
           "The shape of a Pindaric ode",
@@ -161,6 +175,8 @@ const regions = [
         kind: "topic",
         people: "Anacreon &middot; Alcaeus &middot; Simonides",
         slug: "greek-the-greek-lyric-poets",
+        image: "greek-the-greek-lyric-poets-painted",
+        alt: "Painted illustration. A lyre beside a painted Greek vase and a scroll.",
         sub: [
           "What lyric meant to the Greeks",
           "Anacreon, and the Anacreontic in English",
@@ -173,6 +189,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Fables</i>",
         slug: "greek-aesop",
+        image: "greek-aesop-painted",
+        alt: "Modern painted interpretation of Aesop.",
         sub: [
           "What is known, and what is only told, of his life",
           "The fables, and the beasts in them",
@@ -185,6 +203,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Idylls</i>",
         slug: "greek-theocritus",
+        image: "greek-theocritus-painted",
+        alt: "Modern painted interpretation of Theocritus.",
         sub: [
           "His life, and Sicily",
           "The Idylls",
@@ -197,6 +217,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-the-festival-of-dionysus-and-the-greek-theatre",
+        image: "greek-the-festival-of-dionysus-and-the-greek-theatre-painted",
+        alt: "Painted illustration. A procession approaching a Greek theatre, with a mask and vine leaves in the foreground.",
         sub: [
           "The City Dionysia and the competition",
           "The shape of the Greek theatre: orchestra, skene, parodos",
@@ -209,6 +231,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Oresteia</i> &middot; <i>Prometheus Bound</i> &middot; <i>The Persians</i>",
         slug: "greek-aeschylus",
+        image: "greek-aeschylus-painted",
+        alt: "Modern painted interpretation of Aeschylus.",
         sub: [
           "His life, and the wars he fought in",
           "The Oresteia: Agamemnon, The Libation Bearers, The Eumenides",
@@ -221,6 +245,8 @@ const regions = [
         kind: "writer",
         people: "<i>Oedipus Rex</i> &middot; <i>Antigone</i> &middot; <i>Electra</i>",
         slug: "greek-sophocles",
+        image: "greek-sophocles-painted",
+        alt: "Modern painted interpretation of Sophocles.",
         sub: [
           "His life and his long career",
           "Oedipus Rex: the model tragedy for Aristotle",
@@ -234,6 +260,8 @@ const regions = [
         kind: "writer",
         people: "<i>Medea</i> &middot; <i>Hippolytus</i> &middot; <i>The Bacchae</i>",
         slug: "greek-euripides",
+        image: "greek-euripides-painted",
+        alt: "Modern painted interpretation of Euripides.",
         sub: [
           "His life, and his reputation in his own time",
           "Medea and Hippolytus",
@@ -246,6 +274,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-the-shape-of-a-greek-tragedy",
+        image: "greek-the-shape-of-a-greek-tragedy-painted",
+        alt: "Painted illustration. A chorus approaching the stage of an ancient Greek theatre.",
         sub: [
           "Prologue, parodos, episode, stasimon, exodos",
           "The chorus and the messenger speech",
@@ -258,6 +288,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Clouds</i> &middot; <i>The Frogs</i> &middot; <i>Lysistrata</i> &middot; <i>The Birds</i>",
         slug: "greek-aristophanes",
+        image: "greek-aristophanes-painted",
+        alt: "Modern painted interpretation of Aristophanes.",
         sub: [
           "His life, and comedy as public argument",
           "The Clouds, and the caricature of Socrates",
@@ -271,6 +303,8 @@ const regions = [
         kind: "writer",
         people: "<i>Dyskolos</i> (The Bad-Tempered Man)",
         slug: "greek-menander",
+        image: "greek-menander-painted",
+        alt: "Modern painted interpretation of Menander.",
         sub: [
           "His life, and what survives of his plays",
           "The comedy of ordinary people",
@@ -283,6 +317,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-old-comedy-and-new-comedy",
+        image: "greek-old-comedy-and-new-comedy-painted",
+        alt: "Painted illustration. Greek theatre masks above two comedy scenes, one outside and one at a household doorway.",
         sub: [
           "Old Comedy: politics, fantasy and personal attack",
           "Middle Comedy",
@@ -295,6 +331,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Histories</i>",
         slug: "greek-herodotus",
+        image: "greek-herodotus-painted",
+        alt: "Modern painted interpretation of Herodotus.",
         sub: [
           "His life and his travels",
           "The Histories, and the Persian Wars",
@@ -306,6 +344,8 @@ const regions = [
         kind: "writer",
         people: "<i>History of the Peloponnesian War</i>",
         slug: "greek-thucydides",
+        image: "greek-thucydides-painted",
+        alt: "Modern painted interpretation of Thucydides.",
         sub: [
           "His life, and his exile",
           "The History of the Peloponnesian War",
@@ -318,6 +358,8 @@ const regions = [
         kind: "writer",
         people: "<i>Parallel Lives</i> &middot; <i>Moralia</i>",
         slug: "greek-plutarch",
+        image: "greek-plutarch-painted",
+        alt: "Modern painted interpretation of Plutarch.",
         sub: [
           "His life and his purpose",
           "The Parallel Lives",
@@ -355,6 +397,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "roman-the-golden-age-and-the-silver-age",
+        image: "roman-the-golden-age-and-the-silver-age-painted",
+        alt: "Painted illustration. Two arches frame Roman buildings in gold and silver light, with writing tablets in front.",
         sub: [
           "What the two names mean, and who put them there",
           "The Augustan age at Rome",
@@ -367,6 +411,8 @@ const regions = [
         kind: "writer",
         people: "<i>Miles Gloriosus</i> &middot; <i>Menaechmi</i> &middot; <i>Aulularia</i>",
         slug: "roman-plautus",
+        image: "roman-plautus-painted",
+        alt: "Modern painted interpretation of Plautus.",
         sub: [
           "His life, and comedy for a Roman crowd",
           "Menaechmi, and The Comedy of Errors",
@@ -379,6 +425,8 @@ const regions = [
         kind: "writer",
         people: "<i>Andria</i> &middot; <i>Adelphoe</i> &middot; <i>Eunuchus</i>",
         slug: "roman-terence",
+        image: "roman-terence-painted",
+        alt: "Modern painted interpretation of Terence.",
         sub: [
           "His life, from slave to playwright",
           "The double plot",
@@ -391,6 +439,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "roman-comedy-and-the-english-stage",
+        image: "roman-comedy-and-the-english-stage-painted",
+        alt: "Painted illustration. A Roman comedy mask beside an illustration of an English playhouse.",
         sub: [
           "The five-act structure",
           "Stock characters from Rome to the Renaissance",
@@ -402,6 +452,8 @@ const regions = [
         kind: "writer",
         people: "<i>De Oratore</i> &middot; the letters &middot; the orations",
         slug: "roman-cicero",
+        image: "roman-cicero-painted",
+        alt: "Modern painted interpretation of Cicero.",
         sub: [
           "His life, and the end of the Republic",
           "The orations",
@@ -414,6 +466,8 @@ const regions = [
         kind: "writer",
         people: "<i>De Rerum Natura</i>",
         slug: "roman-lucretius",
+        image: "roman-lucretius-painted",
+        alt: "Modern painted interpretation of Lucretius.",
         sub: [
           "His life, as little as is known of it",
           "De Rerum Natura: the nature of things",
@@ -426,6 +480,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Carmina</i>",
         slug: "roman-catullus",
+        image: "roman-catullus-painted",
+        alt: "Modern painted interpretation of Catullus.",
         sub: [
           "His life, and the circle of the new poets",
           "The Lesbia poems",
@@ -438,6 +494,8 @@ const regions = [
         kind: "topic",
         people: "Propertius &middot; Tibullus &middot; Gallus",
         slug: "roman-the-roman-love-elegy",
+        image: "roman-the-roman-love-elegy-painted",
+        alt: "Painted illustration. Folded love poems, a stylus and a rose.",
         sub: [
           "What a Latin elegy is, and its couplet",
           "Propertius and Cynthia",
@@ -451,6 +509,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Aeneid</i> &middot; <i>Eclogues</i> &middot; <i>Georgics</i>",
         slug: "roman-virgil",
+        image: "roman-virgil-painted",
+        alt: "Modern painted interpretation of Virgil.",
         sub: [
           "His life, and the age of Augustus",
           "The Eclogues, and the pastoral",
@@ -464,6 +524,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "roman-the-pastoral-and-the-epic-simile",
+        image: "roman-the-pastoral-and-the-epic-simile-painted",
+        alt: "Painted illustration. A shepherd plays a pipe near his flock while a ship appears in the clouds.",
         sub: [
           "What a pastoral is, from Theocritus to Virgil",
           "The shepherd, the singing match and the golden age",
@@ -476,6 +538,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Odes</i> &middot; the <i>Satires</i> &middot; the <i>Ars Poetica</i>",
         slug: "roman-horace",
+        image: "roman-horace-painted",
+        alt: "Modern painted interpretation of Horace.",
         sub: [
           "His life, and his farm",
           "The Odes, and the Horatian stanza in English",
@@ -489,6 +553,8 @@ const regions = [
         kind: "writer",
         people: "<i>Ab Urbe Condita</i> (The History of Rome)",
         slug: "roman-livy",
+        image: "roman-livy-painted",
+        alt: "Modern painted interpretation of Livy.",
         sub: [
           "His life and his great history",
           "The founding stories: Romulus, Lucretia, Horatius",
@@ -500,6 +566,8 @@ const regions = [
         kind: "writer",
         people: "<i>Metamorphoses</i> &middot; <i>Amores</i> &middot; <i>Ars Amatoria</i>",
         slug: "roman-ovid",
+        image: "roman-ovid-painted",
+        alt: "Modern painted interpretation of Ovid.",
         sub: [
           "His life, and his exile to the Black Sea",
           "Metamorphoses: the book of changes",
@@ -512,6 +580,8 @@ const regions = [
         kind: "writer",
         people: "<i>Phaedra</i> &middot; <i>Medea</i> &middot; <i>Thyestes</i> &middot; the <i>Letters</i>",
         slug: "roman-seneca",
+        image: "roman-seneca-painted",
+        alt: "Modern painted interpretation of Seneca.",
         sub: [
           "His life at Nero's court",
           "The tragedies",
@@ -524,6 +594,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "roman-senecan-tragedy-and-the-english-revenge-play",
+        image: "roman-senecan-tragedy-and-the-english-revenge-play-painted",
+        alt: "Painted illustration. A lantern and a Roman tragedy scroll beside a shadow cast on an English stage.",
         sub: [
           "What the Elizabethans took from Seneca",
           "The ghost, the revenger and the blood on stage",
@@ -536,6 +608,8 @@ const regions = [
         kind: "writer",
         people: "<i>Satyricon</i>",
         slug: "roman-petronius",
+        image: "roman-petronius-painted",
+        alt: "Modern painted interpretation of Petronius.",
         sub: [
           "His life, and Nero's court",
           "The Satyricon, and what survives of it",
@@ -548,6 +622,8 @@ const regions = [
         kind: "writer",
         people: "<i>Institutio Oratoria</i>",
         slug: "roman-quintilian",
+        image: "roman-quintilian-painted",
+        alt: "Modern painted interpretation of Quintilian.",
         sub: [
           "His life, and teaching as a trade",
           "The Institutio Oratoria",
@@ -559,6 +635,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Epigrams</i>",
         slug: "roman-martial",
+        image: "roman-martial-painted",
+        alt: "Modern painted interpretation of Martial.",
         sub: [
           "His life in Rome and in Spain",
           "The Epigrams",
@@ -571,6 +649,8 @@ const regions = [
         kind: "writer",
         people: "<i>Annals</i> &middot; <i>Histories</i> &middot; <i>Agricola</i> &middot; <i>Germania</i>",
         slug: "roman-tacitus",
+        image: "roman-tacitus-painted",
+        alt: "Modern painted interpretation of Tacitus.",
         sub: [
           "His life, and writing under emperors",
           "The Annals and the Histories",
@@ -583,6 +663,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Satires</i>",
         slug: "roman-juvenal",
+        image: "roman-juvenal-painted",
+        alt: "Modern painted interpretation of Juvenal.",
         sub: [
           "His life, as far as it is known",
           "The Satires, and the anger in them",
@@ -595,6 +677,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "roman-horatian-and-juvenalian-satire",
+        image: "roman-horatian-and-juvenalian-satire-painted",
+        alt: "Painted illustration. A laughing mask and an angry mask alongside Roman writing tablets.",
         sub: [
           "The smiling satirist and the angry one",
           "Persius between them",
@@ -607,6 +691,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Golden Ass</i> (Metamorphoses)",
         slug: "roman-apuleius",
+        image: "roman-apuleius-painted",
+        alt: "Modern painted interpretation of Apuleius.",
         sub: [
           "His life, and his trial for magic",
           "The Golden Ass",
@@ -645,6 +731,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "french-the-song-of-roland-and-the-chanson-de-geste",
+        image: "french-the-song-of-roland-and-the-chanson-de-geste-painted",
+        alt: "Painted illustration. A horn and an illuminated manuscript at a rocky pass.",
         sub: [
           "What a chanson de geste is",
           "The Song of Roland: Roncevaux and the rearguard",
@@ -657,6 +745,8 @@ const regions = [
         kind: "writer",
         people: "<i>Yvain</i> &middot; <i>Lancelot</i> &middot; <i>Perceval</i>",
         slug: "french-chretien-de-troyes",
+        image: "french-chretien-de-troyes-painted",
+        alt: "Modern painted interpretation of Chretien de Troyes.",
         sub: [
           "His life, as little as is known of it",
           "The Arthurian romances",
@@ -670,6 +760,8 @@ const regions = [
         kind: "topic",
         people: "Guillaume de Lorris &middot; Jean de Meun",
         slug: "french-the-roman-de-la-rose-and-the-dream-allegory",
+        image: "french-the-roman-de-la-rose-and-the-dream-allegory-painted",
+        alt: "Painted illustration. A dreamer approaching a rose in a walled garden.",
         sub: [
           "The two parts, and their two writers",
           "The dream vision as a shape",
@@ -682,6 +774,8 @@ const regions = [
         kind: "writer",
         people: "<i>Le Testament</i> &middot; <i>Ballade des dames du temps jadis</i>",
         slug: "french-francois-villon",
+        image: "french-francois-villon-painted",
+        alt: "Modern painted interpretation of Francois Villon.",
         sub: [
           "His life, and his crimes",
           "Le Testament and Le Lais",
@@ -694,6 +788,8 @@ const regions = [
         kind: "writer",
         people: "<i>Gargantua and Pantagruel</i>",
         slug: "french-francois-rabelais",
+        image: "french-francois-rabelais-painted",
+        alt: "Modern painted interpretation of Francois Rabelais.",
         sub: [
           "His life: monk, doctor, writer",
           "Gargantua and Pantagruel",
@@ -706,6 +802,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Essais</i>",
         slug: "french-michel-de-montaigne",
+        image: "french-michel-de-montaigne-painted",
+        alt: "Modern painted interpretation of Michel de Montaigne.",
         sub: [
           "His life, and his tower",
           "The Essais, and the birth of the essay",
@@ -718,6 +816,8 @@ const regions = [
         kind: "topic",
         people: "Pierre de Ronsard &middot; Joachim du Bellay",
         slug: "french-the-pleiade-ronsard-and-du-bellay",
+        image: "french-the-pleiade-ronsard-and-du-bellay-painted",
+        alt: "Painted illustration. A poet's folios and quill beneath seven stars.",
         sub: [
           "The group, and its programme",
           "Du Bellay's Defence and Illustration of the French Language",
@@ -730,6 +830,8 @@ const regions = [
         kind: "topic",
         people: "Nicolas Boileau",
         slug: "french-the-three-unities-and-french-neoclassical-rule",
+        image: "french-the-three-unities-and-french-neoclassical-rule-painted",
+        alt: "Painted illustration. Two actors beneath a clock on a single French theatre set.",
         sub: [
           "Action, time and place",
           "Boileau's Art Poetique",
@@ -742,6 +844,8 @@ const regions = [
         kind: "writer",
         people: "<i>Le Cid</i> &middot; <i>Horace</i> &middot; <i>Cinna</i>",
         slug: "french-pierre-corneille",
+        image: "french-pierre-corneille-painted",
+        alt: "Modern painted interpretation of Pierre Corneille.",
         sub: [
           "His life, and the quarrel over Le Cid",
           "Le Cid: love against honour",
@@ -754,6 +858,8 @@ const regions = [
         kind: "writer",
         people: "<i>Tartuffe</i> &middot; <i>The Misanthrope</i> &middot; <i>The Miser</i>",
         slug: "french-moliere",
+        image: "french-moliere-painted",
+        alt: "Modern painted interpretation of Moliere.",
         sub: [
           "His life in the theatre",
           "Tartuffe, and the trouble it caused",
@@ -766,6 +872,8 @@ const regions = [
         kind: "writer",
         people: "<i>Phedre</i> &middot; <i>Andromaque</i> &middot; <i>Berenice</i>",
         slug: "french-jean-racine",
+        image: "french-jean-racine-painted",
+        alt: "Modern painted interpretation of Jean Racine.",
         sub: [
           "His life, and Port-Royal",
           "Phedre",
@@ -778,6 +886,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Princess of Cleves</i>",
         slug: "french-madame-de-lafayette",
+        image: "french-madame-de-lafayette-painted",
+        alt: "Modern painted interpretation of Madame de Lafayette.",
         sub: [
           "Her life at court",
           "The Princess of Cleves",
@@ -790,6 +900,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Fables</i>",
         slug: "french-jean-de-la-fontaine",
+        image: "french-jean-de-la-fontaine-painted",
+        alt: "Modern painted interpretation of Jean de La Fontaine.",
         sub: [
           "His life, and his patrons",
           "The Fables",
@@ -802,6 +914,8 @@ const regions = [
         kind: "writer",
         people: "<i>Candide</i> &middot; <i>Letters on England</i>",
         slug: "french-voltaire",
+        image: "french-voltaire-painted",
+        alt: "Modern painted interpretation of Voltaire.",
         sub: [
           "His life, his exile and his fame",
           "Candide, and the best of all possible worlds",
@@ -814,6 +928,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Confessions</i> &middot; <i>The Social Contract</i> &middot; <i>Emile</i>",
         slug: "french-jean-jacques-rousseau",
+        image: "french-jean-jacques-rousseau-painted",
+        alt: "Modern painted interpretation of Jean-Jacques Rousseau.",
         sub: [
           "His life, told in his own book",
           "The Confessions, and modern autobiography",
@@ -826,6 +942,8 @@ const regions = [
         kind: "writer",
         people: "the <i>Encyclopedie</i> &middot; <i>Rameau's Nephew</i>",
         slug: "french-denis-diderot",
+        image: "french-denis-diderot-painted",
+        alt: "Modern painted interpretation of Denis Diderot.",
         sub: [
           "His life, and the Encyclopedie",
           "Rameau's Nephew and Jacques the Fatalist",
@@ -838,6 +956,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Barber of Seville</i> &middot; <i>The Marriage of Figaro</i>",
         slug: "french-pierre-beaumarchais",
+        image: "french-pierre-beaumarchais-painted",
+        alt: "Modern painted interpretation of Pierre Beaumarchais.",
         sub: [
           "His life, and his many trades",
           "The Barber of Seville",
@@ -850,6 +970,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Red and the Black</i> &middot; <i>The Charterhouse of Parma</i>",
         slug: "french-stendhal",
+        image: "french-stendhal-painted",
+        alt: "Modern painted interpretation of Stendhal.",
         sub: [
           "His life, and Napoleon's armies",
           "The Red and the Black",
@@ -862,6 +984,8 @@ const regions = [
         kind: "writer",
         people: "<i>La Comedie Humaine</i> &middot; <i>Pere Goriot</i> &middot; <i>Eugenie Grandet</i>",
         slug: "french-honore-de-balzac",
+        image: "french-honore-de-balzac-painted",
+        alt: "Modern painted interpretation of Honore de Balzac.",
         sub: [
           "His life, and his debts",
           "La Comedie Humaine: one world in many books",
@@ -875,6 +999,8 @@ const regions = [
         kind: "writer",
         people: "<i>Les Miserables</i> &middot; <i>Notre-Dame de Paris</i> &middot; the poems",
         slug: "french-victor-hugo",
+        image: "french-victor-hugo-painted",
+        alt: "Modern painted interpretation of Victor Hugo.",
         sub: [
           "His life, his politics and his exile",
           "Notre-Dame de Paris",
@@ -888,6 +1014,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Three Musketeers</i> &middot; <i>The Count of Monte Cristo</i>",
         slug: "french-alexandre-dumas",
+        image: "french-alexandre-dumas-painted",
+        alt: "Modern painted interpretation of Alexandre Dumas.",
         sub: [
           "His life, and his workshop of collaborators",
           "The Three Musketeers",
@@ -900,6 +1028,8 @@ const regions = [
         kind: "writer",
         people: "<i>Madame Bovary</i> &middot; <i>Sentimental Education</i> &middot; <i>Three Tales</i>",
         slug: "french-gustave-flaubert",
+        image: "french-gustave-flaubert-painted",
+        alt: "Modern painted interpretation of Gustave Flaubert.",
         sub: [
           "His life, and his years over one book",
           "Madame Bovary, and the trial",
@@ -913,6 +1043,8 @@ const regions = [
         kind: "writer",
         people: "<i>Les Fleurs du Mal</i> &middot; <i>Le Spleen de Paris</i>",
         slug: "french-charles-baudelaire",
+        image: "french-charles-baudelaire-painted",
+        alt: "Modern painted interpretation of Charles Baudelaire.",
         sub: [
           "His life in Paris",
           "Les Fleurs du Mal, and the trial",
@@ -926,6 +1058,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "french-symbolism-and-the-english-poets",
+        image: "french-symbolism-and-the-english-poets-painted",
+        alt: "Painted illustration. A swan and its reflection beside a book on a moonlit shore.",
         sub: [
           "What the Symbolists wanted",
           "Suggestion against statement",
@@ -938,6 +1072,8 @@ const regions = [
         kind: "writer",
         people: "<i>Romances sans paroles</i> &middot; <i>Art poetique</i>",
         slug: "french-paul-verlaine",
+        image: "french-paul-verlaine-painted",
+        alt: "Modern painted interpretation of Paul Verlaine.",
         sub: [
           "His life, and Rimbaud",
           "Music before everything",
@@ -949,6 +1085,8 @@ const regions = [
         kind: "writer",
         people: "<i>Une Saison en Enfer</i> &middot; <i>Illuminations</i> &middot; <i>Le Bateau ivre</i>",
         slug: "french-arthur-rimbaud",
+        image: "french-arthur-rimbaud-painted",
+        alt: "Modern painted interpretation of Arthur Rimbaud.",
         sub: [
           "His short writing life, and his silence after it",
           "Le Bateau ivre",
@@ -961,6 +1099,8 @@ const regions = [
         kind: "writer",
         people: "<i>L'Apres-midi d'un faune</i> &middot; <i>Un Coup de des</i>",
         slug: "french-stephane-mallarme",
+        image: "french-stephane-mallarme-painted",
+        alt: "Modern painted interpretation of Stephane Mallarme.",
         sub: [
           "His life, and his Tuesday evenings",
           "The difficult poem",
@@ -973,6 +1113,8 @@ const regions = [
         kind: "writer",
         people: "<i>Germinal</i> &middot; <i>Nana</i> &middot; <i>Therese Raquin</i>",
         slug: "french-emile-zola",
+        image: "french-emile-zola-painted",
+        alt: "Modern painted interpretation of Emile Zola.",
         sub: [
           "His life, and the Dreyfus affair",
           "The Rougon-Macquart novels",
@@ -986,6 +1128,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "french-naturalism",
+        image: "french-naturalism-painted",
+        alt: "Painted illustration. A writer studying factory rooftops from a room with an open notebook.",
         sub: [
           "What naturalism claims about people",
           "Heredity, environment and the moment",
@@ -998,6 +1142,8 @@ const regions = [
         kind: "writer",
         people: "<i>Boule de Suif</i> &middot; <i>The Necklace</i> &middot; <i>Bel-Ami</i>",
         slug: "french-guy-de-maupassant",
+        image: "french-guy-de-maupassant-painted",
+        alt: "Modern painted interpretation of Guy de Maupassant.",
         sub: [
           "His life, and Flaubert's teaching",
           "The short stories",
@@ -1010,6 +1156,8 @@ const regions = [
         kind: "writer",
         people: "<i>In Search of Lost Time</i>",
         slug: "french-marcel-proust",
+        image: "french-marcel-proust-painted",
+        alt: "Modern painted interpretation of Marcel Proust.",
         sub: [
           "His life, and his cork-lined room",
           "In Search of Lost Time: the seven parts",
@@ -1023,6 +1171,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Immoralist</i> &middot; <i>The Counterfeiters</i>",
         slug: "french-andre-gide",
+        image: "french-andre-gide-painted",
+        alt: "Modern painted interpretation of Andre Gide.",
         sub: [
           "His life, and his journals",
           "The Immoralist and Strait is the Gate",
@@ -1035,6 +1185,8 @@ const regions = [
         kind: "writer",
         people: "<i>Nausea</i> &middot; <i>Being and Nothingness</i> &middot; <i>No Exit</i>",
         slug: "french-jean-paul-sartre",
+        image: "french-jean-paul-sartre-painted",
+        alt: "Modern painted interpretation of Jean-Paul Sartre.",
         sub: [
           "His life, and the Nobel Prize he refused",
           "Nausea",
@@ -1048,6 +1200,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Second Sex</i> &middot; <i>The Mandarins</i>",
         slug: "french-simone-de-beauvoir",
+        image: "french-simone-de-beauvoir-painted",
+        alt: "Modern painted interpretation of Simone de Beauvoir.",
         sub: [
           "Her life and her memoirs",
           "The Second Sex",
@@ -1061,6 +1215,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "french-existentialism",
+        image: "french-existentialism-painted",
+        alt: "Painted illustration. A lone figure facing a fork in a Paris street at night.",
         sub: [
           "Existence before essence",
           "Freedom, choice and bad faith",
@@ -1073,6 +1229,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Outsider</i> &middot; <i>The Myth of Sisyphus</i> &middot; <i>The Plague</i>",
         slug: "french-albert-camus",
+        image: "french-albert-camus-painted",
+        alt: "Modern painted interpretation of Albert Camus.",
         sub: [
           "His life, and Algeria",
           "The Outsider",
@@ -1086,6 +1244,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Bald Soprano</i> &middot; <i>Rhinoceros</i> &middot; <i>The Chairs</i>",
         slug: "french-eugene-ionesco",
+        image: "french-eugene-ionesco-painted",
+        alt: "Modern painted interpretation of Eugene Ionesco.",
         sub: [
           "His life, and the English phrasebook that began it",
           "The Bald Soprano",
@@ -1098,6 +1258,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "french-the-theatre-of-the-absurd",
+        image: "french-the-theatre-of-the-absurd-painted",
+        alt: "Painted illustration. Two mismatched chairs on a bare stage beneath a distorted clock.",
         sub: [
           "Martin Esslin and the name",
           "A world without sense, and a stage to match",
@@ -1110,6 +1272,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Maids</i> &middot; <i>The Balcony</i> &middot; <i>The Thief's Journal</i>",
         slug: "french-jean-genet",
+        image: "french-jean-genet-painted",
+        alt: "Modern painted interpretation of Jean Genet.",
         sub: [
           "His life, from prison to the stage",
           "The Maids and The Balcony",
@@ -1148,6 +1312,8 @@ const regions = [
         kind: "topic",
         people: "Constance Garnett",
         slug: "russian-the-russian-novel-in-english-translation",
+        image: "russian-the-russian-novel-in-english-translation-painted",
+        alt: "Painted illustration. Two books side by side on a desk beneath a snowy window.",
         sub: [
           "How the Russian novel reached England",
           "Constance Garnett, and the translators after her",
@@ -1160,6 +1326,8 @@ const regions = [
         kind: "writer",
         people: "<i>Eugene Onegin</i> &middot; <i>The Bronze Horseman</i> &middot; <i>Boris Godunov</i>",
         slug: "russian-alexander-pushkin",
+        image: "russian-alexander-pushkin-painted",
+        alt: "Modern painted interpretation of Alexander Pushkin.",
         sub: [
           "His life, and the duel that ended it",
           "Eugene Onegin",
@@ -1173,6 +1341,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "russian-the-onegin-stanza-and-the-novel-in-verse",
+        image: "russian-the-onegin-stanza-and-the-novel-in-verse-painted",
+        alt: "Painted illustration. A page of verse beside a carriage in a winter landscape.",
         sub: [
           "The fourteen lines, and how they rhyme",
           "Telling a story in stanzas",
@@ -1185,6 +1355,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Hero of Our Time</i> &middot; <i>The Demon</i>",
         slug: "russian-mikhail-lermontov",
+        image: "russian-mikhail-lermontov-painted",
+        alt: "Modern painted interpretation of Mikhail Lermontov.",
         sub: [
           "His life, and his own early duel",
           "A Hero of Our Time, and its five parts",
@@ -1197,6 +1369,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "russian-the-superfluous-man",
+        image: "russian-the-superfluous-man-painted",
+        alt: "Painted illustration. A solitary man sitting at the edge of a dimly lit salon.",
         sub: [
           "Where the name comes from",
           "Onegin, Pechorin, Oblomov, Rudin",
@@ -1209,6 +1383,8 @@ const regions = [
         kind: "writer",
         people: "<i>Dead Souls</i> &middot; <i>The Overcoat</i> &middot; <i>The Government Inspector</i>",
         slug: "russian-nikolai-gogol",
+        image: "russian-nikolai-gogol-painted",
+        alt: "Modern painted interpretation of Nikolai Gogol.",
         sub: [
           "His life, and the burning of the second part",
           "Dead Souls",
@@ -1222,6 +1398,8 @@ const regions = [
         kind: "writer",
         people: "<i>Fathers and Sons</i> &middot; <i>A Sportsman's Sketches</i> &middot; <i>Rudin</i>",
         slug: "russian-ivan-turgenev",
+        image: "russian-ivan-turgenev-painted",
+        alt: "Modern painted interpretation of Ivan Turgenev.",
         sub: [
           "His life, and his years abroad",
           "A Sportsman's Sketches",
@@ -1235,6 +1413,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "russian-nihilism-and-the-russian-novel",
+        image: "russian-nihilism-and-the-russian-novel-painted",
+        alt: "Painted illustration. An anatomical sketch beside a closed book in a dim room.",
         sub: [
           "Where the word entered Russian fiction",
           "Bazarov, and what he refuses",
@@ -1247,6 +1427,8 @@ const regions = [
         kind: "writer",
         people: "<i>Crime and Punishment</i> &middot; <i>The Brothers Karamazov</i> &middot; <i>Notes from Underground</i>",
         slug: "russian-fyodor-dostoevsky",
+        image: "russian-fyodor-dostoevsky-painted",
+        alt: "Modern painted interpretation of Fyodor Dostoevsky.",
         sub: [
           "His life: the mock execution, Siberia, the debts",
           "Notes from Underground, and the underground man",
@@ -1261,6 +1443,8 @@ const regions = [
         kind: "writer",
         people: "<i>War and Peace</i> &middot; <i>Anna Karenina</i> &middot; <i>The Death of Ivan Ilyich</i>",
         slug: "russian-leo-tolstoy",
+        image: "russian-leo-tolstoy-painted",
+        alt: "Modern painted interpretation of Leo Tolstoy.",
         sub: [
           "His life at Yasnaya Polyana, and his late change",
           "War and Peace",
@@ -1275,6 +1459,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Cherry Orchard</i> &middot; <i>Three Sisters</i> &middot; <i>The Seagull</i>",
         slug: "russian-anton-chekhov",
+        image: "russian-anton-chekhov-painted",
+        alt: "Modern painted interpretation of Anton Chekhov.",
         sub: [
           "His life as doctor and writer",
           "The Seagull and Uncle Vanya",
@@ -1288,6 +1474,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Lower Depths</i> &middot; <i>Mother</i> &middot; <i>My Childhood</i>",
         slug: "russian-maxim-gorky",
+        image: "russian-maxim-gorky-painted",
+        alt: "Modern painted interpretation of Maxim Gorky.",
         sub: [
           "His life, and the name he chose",
           "The Lower Depths",
@@ -1301,6 +1489,8 @@ const regions = [
         kind: "writer",
         people: "<i>An Actor Prepares</i> &middot; <i>My Life in Art</i>",
         slug: "russian-konstantin-stanislavski",
+        image: "russian-konstantin-stanislavski-painted",
+        alt: "Modern painted interpretation of Konstantin Stanislavski.",
         sub: [
           "His life, and the Moscow Art Theatre",
           "The system, and what it asked of an actor",
@@ -1313,6 +1503,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "russian-symbolism-futurism-and-acmeism",
+        image: "russian-symbolism-futurism-and-acmeism-painted",
+        alt: "Painted illustration. A star, angular blocks of colour and a rose on overlapping sheets.",
         sub: [
           "Three movements in Russian poetry",
           "The Symbolists",
@@ -1325,6 +1517,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Twelve</i> &middot; <i>The Stranger</i>",
         slug: "russian-alexander-blok",
+        image: "russian-alexander-blok-painted",
+        alt: "Modern painted interpretation of Alexander Blok.",
         sub: [
           "His life, and the revolution",
           "The Twelve",
@@ -1337,6 +1531,8 @@ const regions = [
         kind: "writer",
         people: "<i>A Cloud in Trousers</i> &middot; <i>The Bedbug</i>",
         slug: "russian-vladimir-mayakovsky",
+        image: "russian-vladimir-mayakovsky-painted",
+        alt: "Modern painted interpretation of Vladimir Mayakovsky.",
         sub: [
           "His life, and its end",
           "A Cloud in Trousers",
@@ -1349,6 +1545,8 @@ const regions = [
         kind: "writer",
         people: "<i>Red Cavalry</i> &middot; <i>Odessa Stories</i>",
         slug: "russian-isaac-babel",
+        image: "russian-isaac-babel-painted",
+        alt: "Modern painted interpretation of Isaac Babel.",
         sub: [
           "His life, and his end",
           "Red Cavalry",
@@ -1361,6 +1559,8 @@ const regions = [
         kind: "writer",
         people: "<i>Requiem</i> &middot; <i>Poem Without a Hero</i>",
         slug: "russian-anna-akhmatova",
+        image: "russian-anna-akhmatova-painted",
+        alt: "Modern painted interpretation of Anna Akhmatova.",
         sub: [
           "Her life, and the years she could not publish",
           "The early lyrics",
@@ -1373,6 +1573,8 @@ const regions = [
         kind: "writer",
         people: "<i>Poem of the End</i> &middot; the lyrics",
         slug: "russian-marina-tsvetaeva",
+        image: "russian-marina-tsvetaeva-painted",
+        alt: "Modern painted interpretation of Marina Tsvetaeva.",
         sub: [
           "Her life, her exile and her return",
           "The lyrics",
@@ -1385,6 +1587,8 @@ const regions = [
         kind: "writer",
         people: "<i>Doctor Zhivago</i> &middot; <i>My Sister, Life</i>",
         slug: "russian-boris-pasternak",
+        image: "russian-boris-pasternak-painted",
+        alt: "Modern painted interpretation of Boris Pasternak.",
         sub: [
           "His life, and the prize he could not take",
           "My Sister, Life, and the early poems",
@@ -1398,6 +1602,8 @@ const regions = [
         kind: "writer",
         people: "<i>The Master and Margarita</i> &middot; <i>Heart of a Dog</i>",
         slug: "russian-mikhail-bulgakov",
+        image: "russian-mikhail-bulgakov-painted",
+        alt: "Modern painted interpretation of Mikhail Bulgakov.",
         sub: [
           "His life, and the plays that were stopped",
           "The Master and Margarita",
@@ -1410,6 +1616,8 @@ const regions = [
         kind: "writer",
         people: "<i>One Day in the Life of Ivan Denisovich</i> &middot; <i>The Gulag Archipelago</i>",
         slug: "russian-aleksandr-solzhenitsyn",
+        image: "russian-aleksandr-solzhenitsyn-painted",
+        alt: "Modern painted interpretation of Aleksandr Solzhenitsyn.",
         sub: [
           "His life: the war, the camps, the exile",
           "One Day in the Life of Ivan Denisovich",
@@ -1422,6 +1630,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "russian-socialist-realism",
+        image: "russian-socialist-realism-painted",
+        alt: "Painted illustration. A foreground worker and an idealised construction site in warm sunlight.",
         sub: [
           "What the state asked writers to produce",
           "The positive hero",
@@ -4683,12 +4893,14 @@ module.exports = regions.map(function (r, i) {
     });
   });
   const writers = r.chapters.filter(function (c) { return c.kind === "writer"; }).length;
+  const hasWriterPortraits = chapters.some(c => c.kind === "writer" && c.picture);
   // Region page ka pehla line: kitne cards, kitne writer cards, aur ye literature translation me
   // padhi jaati hai ya English me likhi gayi hai. Shared include ise `series.note` ki tarah chhapta hai.
   const note =
     r.chapters.length + " chapters, in order of time. " + writers +
     " of them are writers, with that writer's life and works in one place; the rest are topics " +
-    "the whole region shares. " + r.reading + ".";
+    "the whole region shares. " + r.reading + "." +
+    (hasWriterPortraits ? " Writer portraits are modern painted interpretations." : "");
   return Object.assign({}, r, {
     number: i + 1,
     href: BASE + r.slug + "/",
