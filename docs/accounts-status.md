@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Homepage statistics strip prepared; World Literature width fix merged in PR #352)_
+_Last updated: 2026-12-04 (Homepage statistics strip, PR #353; World Literature width fix, PR #352)_
 
-## Homepage statistics strip — 2026-12-04 (feature branch, awaiting merge approval)
+## Homepage statistics strip — 2026-12-04 (PR #353)
 
 - Owner confirmed the **homepage**, immediately beneath its header image: dark navy strip, light numbers and
   labels, gold separators, continuous **left-to-right** scrolling. The owner chose title case in the heading
@@ -26,7 +26,7 @@ _Last updated: 2026-12-04 (Homepage statistics strip prepared; World Literature 
   and seamless copies, reduced motion, Draft, failed fetch and no-JavaScript fallback passed.
   No page errors or horizontal overflow; all **150,296 internal references** across **1,637 HTML pages** resolve.
   Only the homepage, `assets/home.css` and the new script differ in the built output (ignoring cache stamps).
-- Branch: `codex/home-statistics-ticker`. Not merged yet.
+- The owner approved merging **PR #353** to `main` on 2026-12-04. Cloudflare Pages publishes from `main`.
 
 ## World Literature text width — 2026-12-04 (PR #352)
 
