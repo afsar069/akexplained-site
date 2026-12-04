@@ -4,11 +4,11 @@
   const total = t => t.net + t.pgt + t.ap + t.lit + t.daily;
   function items(t, live) {
     const rows = live ? [
-      [t.articles, 'Published articles'], [total(t), 'Practice questions'],
+      [t.articles, 'Published Articles'], [total(t), 'Practice Questions'],
       [t.net, 'UGC NET MCQs'], [t.pgt, 'UP PGT MCQs'], [t.ap, 'UP AP MCQs'],
-      [t.lit, 'Literature MCQs'], [t.daily, 'Free quick-quiz questions'],
-      [t.mocks, 'Mock tests'], [t.pyq, 'Previous-year papers']
-    ] : [[t.articles, 'Published articles'], [total(t), 'Free practice questions'], [t.daily, 'Free quick-quiz questions']];
+      [t.lit, 'Literature MCQs'], [t.daily, 'Free Quick-Quiz Questions'],
+      [t.mocks, 'Mock Tests'], [t.pyq, 'Previous-Year Papers']
+    ] : [[t.articles, 'Published Articles'], [total(t), 'Free Practice Questions'], [t.daily, 'Free Quick-Quiz Questions']];
     return rows.filter(r => r[0] > 0).map(r => ({ value: r[0].toLocaleString('en-IN'), label: r[1] }));
   }
   function tally(data, rows) {
@@ -35,9 +35,7 @@
     if (!bar) return;
     const data = JSON.parse(document.getElementById('homeStatsData').textContent);
     const track = bar.querySelector('.stats-track'), list = bar.querySelector('.stats-list');
-    const button = bar.querySelector('.stats-pause');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = false;
     function size() {
       bar.style.setProperty('--stats-width', bar.querySelector('.stats-window').clientWidth + 'px');
       track.style.setProperty('--stats-duration', (list.getBoundingClientRect().width / 38) + 's');
@@ -45,7 +43,6 @@
     function layout() {
       track.querySelectorAll('[data-stats-copy]').forEach(el => el.remove());
       bar.classList.toggle('is-moving', !motion.matches);
-      button.hidden = motion.matches;
       if (motion.matches) return;
       // One full list is wider than the viewport; its identical copy closes the loop.
       const copy = list.cloneNode(true);
@@ -62,12 +59,6 @@
       }));
       layout();
     }
-    button.addEventListener('click', () => {
-      paused = !paused;
-      bar.classList.toggle('is-paused', paused);
-      button.setAttribute('aria-pressed', String(paused));
-      button.setAttribute('aria-label', paused ? 'Resume scrolling statistics' : 'Pause scrolling statistics');
-    });
     motion.addEventListener('change', layout);
     new ResizeObserver(size).observe(bar.querySelector('.stats-window'));
     layout();

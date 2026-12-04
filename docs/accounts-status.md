@@ -9,8 +9,9 @@ _Last updated: 2026-12-04 (Homepage statistics strip prepared; World Literature 
 ## Homepage statistics strip — 2026-12-04 (feature branch, awaiting merge approval)
 
 - Owner confirmed the **homepage**, immediately beneath its header image: dark navy strip, light numbers and
-  labels, gold separators, continuous **left-to-right** scrolling. Includes a pause/resume control, hover pause,
-  and a static wrapping list for reduced motion. No JavaScript still shows real file-backed counts.
+  labels, gold separators, continuous **left-to-right** scrolling. The owner chose title case in the heading
+  typeface and asked to remove the pause button. The strip keeps moving on hover. It shows a static wrapping
+  list with reduced motion or without JavaScript.
 - `_data/homeStats.js` counts articles and free question files using the existing published registries and
   gathers the pre-built paid slots. `assets/home-stats.js` fetches only public `paper_catalog` metadata,
   paginated and restricted to Live; it never fetches question bodies. Dynamic Paper 1 routes are also supported.
@@ -22,7 +23,7 @@ _Last updated: 2026-12-04 (Homepage statistics strip prepared; World Literature 
   **57 previous-year papers**. These are question entries across available papers, not a claim of unique stems;
   mock/PYQ counts overlap the exam question totals. All 163 live catalog rows were matched to usable routes.
 - Validation: clean Eleventy build; browser checks at 320, 375, 768, 1280, 1440 and 1920px; animation direction
-  and seamless copies, pause/resume, reduced motion, Draft, failed fetch and no-JavaScript fallback passed.
+  and seamless copies, reduced motion, Draft, failed fetch and no-JavaScript fallback passed.
   No page errors or horizontal overflow; all **150,296 internal references** across **1,637 HTML pages** resolve.
   Only the homepage, `assets/home.css` and the new script differ in the built output (ignoring cache stamps).
 - Branch: `codex/home-statistics-ticker`. Not merged yet.
