@@ -7,6 +7,8 @@
       {% from "ltx-chcards.njk" import chcards %}
       <ol class="grid ltx-chcards">{{ chcards(part.chapters) }}
       </ol>
+    Card par "Chapter N" ki jagah doosra shabd chahiye ho to use do: chcards(region.chapters, "Card") (World Literature
+    hub aisa karta hai, owner 2026-12-04); shabd na do to wahi "Chapter" chhapta hai aur baaki series pehle jaisi rehti hain.
     Live chapter <a> hai, baaki <div>; Key Terms ka card sirf dibba hai (link har term ki patti par). -#}
 {%- macro termbody(t) -%}
 {%- if t.picture %}
@@ -14,13 +16,13 @@
 {%- endif %}
 <span>{{ t.name }}{% if not t.live %}<span class="sr-only"> (article coming soon)</span>{% endif %}</span>
 {%- endmacro -%}
-{%- macro chbody(ch) -%}
+{%- macro chbody(ch, word="Chapter") -%}
 {%- if ch.picture %}
 <span class="ltx-thumb"><img src="{{ ch.picture.src }}" srcset="{{ ch.picture.small }} 240w, {{ ch.picture.src }} 480w" sizes="(max-width: 559px) 84px, (max-width: 860px) calc((100vw - 72px) / 2 - 24px), 310px" alt="{{ ch.picture.alt }}" width="480" height="300" loading="lazy"></span>
 {%- else %}
 <span class="ltx-thumb ltx-thumb-plain" aria-hidden="true"><span class="ltx-fig">{{ ch.n }}</span></span>
 {%- endif %}
-<span class="ltx-meta">Chapter {{ ch.n }}</span>
+<span class="ltx-meta">{{ word }} {{ ch.n }}</span>
 <span class="ltx-name">{{ ch.title }}</span>
 {%- if ch.people %}
 <span class="ltx-sum">{{ ch.people | safe }}</span>
@@ -39,30 +41,30 @@
 {%- endfor %}
 </ul>
 {%- elif ch.sub %}
-<ul class="ltx-subs" aria-label="Topics in this chapter">
+<ul class="ltx-subs" aria-label="Topics in this {{ word | lower }}">
 {%- for t in ch.sub %}
 <li>{{ t | safe }}</li>
 {%- endfor %}
 </ul>
 {%- endif %}
 {%- endmacro -%}
-{%- macro chcards(chapters) -%}
+{%- macro chcards(chapters, word="Chapter") -%}
 {%- for ch in chapters %}
       <li>
         {%- if ch.strips %}
         {#- Term wale chapter ka card sirf dibba hai: link har term ki patti par hai, card par nahi (link ke andar link galat hota). -#}
         <div class="ltx-card ltx-card-terms ltx-has-subs{% if ch.termsLive == 0 %} ltx-card-soon{% endif %}">
-          {{ chbody(ch) }}
+          {{ chbody(ch, word) }}
           <span class="ltx-cta"><span class="ltx-ch-soon">{% if ch.termsLive == 0 %}Coming soon{% else %}{{ ch.termsLive }} of {{ ch.sub | length }} articles ready{% endif %}</span></span>
         </div>
         {%- elif ch.live %}
         <a class="ltx-card{% if ch.sub %} ltx-has-subs{% endif %}" href="/notes/{{ ch.slug }}/">
-          {{ chbody(ch) }}
+          {{ chbody(ch, word) }}
           <span class="ltx-cta"><span class="ltx-ch-go">Read</span></span>
         </a>
         {%- else %}
         <div class="ltx-card ltx-card-soon{% if ch.sub %} ltx-has-subs{% endif %}">
-          {{ chbody(ch) }}
+          {{ chbody(ch, word) }}
           <span class="ltx-cta"><span class="ltx-ch-soon">Coming soon</span></span>
         </div>
         {%- endif %}

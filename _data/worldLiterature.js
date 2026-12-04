@@ -5371,7 +5371,7 @@ module.exports = regions.map(function (r, i) {
   // Hub par region ke section ki doosri line: kitne cards, kitne writer cards, aur ye literature
   // translation me padhi jaati hai ya English me likhi gayi hai.
   const note =
-    r.chapters.length + " chapters, in order of time. " + writers +
+    r.chapters.length + " cards, in order of time. " + writers +
     " of them are writers, with that writer's life and works in one place; the rest are topics " +
     "the whole region shares. " + r.reading + "." +
     (hasWriterPortraits ? " Writer portraits are modern painted interpretations." : "");

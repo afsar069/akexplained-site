@@ -4816,6 +4816,18 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .wl-jump{margin:16px 0 14px}
 .wl-region{border-top:1px solid var(--border);scroll-margin-top:84px}
 .wl-region-alt{background:linear-gradient(180deg,var(--cream),var(--bg))}
+/* Section ka header (owner, 2026-12-04): text baayein, region ki painting daayein. Painting 480x300 ki hai, isliye
+   use poori chaudai ki patti nahi banate (2x kheenchne par dhundhli hoti); asli size ke aas-paas rakhte hain.
+   Phone par painting header ke upar aa jati hai. */
+.wl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:30px;align-items:center;margin-bottom:8px}
+.wl-head-nopic{grid-template-columns:minmax(0,1fr)}
+.wl-head-text>:first-child{margin-top:0}
+.wl-pic{margin:0;border-radius:15px;overflow:hidden;background:var(--tint);border:1px solid var(--card-line);box-shadow:0 18px 34px -18px rgba(22,48,74,.4)}
+.wl-pic img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:860px){
+  .wl-head{grid-template-columns:minmax(0,1fr);gap:16px}
+  .wl-pic{order:-1;max-width:480px}
+}
 
 /* ---------- /admin/upload-article/ ka preview (owner, 2026-11-26) ----------
    Article ko publish se pehle usi design me dikhane ke liye ek framed box.
