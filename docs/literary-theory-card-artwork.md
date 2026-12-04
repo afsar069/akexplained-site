@@ -14,7 +14,7 @@ Two sets of cards can each carry a picture:
    shape as the part cards (owner, 2026-11-25).
 
 The Literary Theory, Cultural Studies, Indian Poetics and Key Terms & Concepts parts have pictures on the hub.
-Each Literary Theory and Indian Poetics chapter has its own picture on its part page.
+Each chapter in these four series has its own picture on its part page.
 A chapter without a picture shows its number on a plain tinted panel.
 
 The eight History of Literary Criticism cards are the same size as the part cards (owner, 2026-11-25: "cards bade hai,
@@ -100,6 +100,17 @@ Its chapter cards also show a list of subchapters (`sub` in the registry) under 
 Its eight part cards sit in the default four-column grid (four and four), and its chapter cards show the terms
 (`sub`) under the title, as in Indian Poetics. Pictures go in `assets/key-terms/`.
 
-Figures of Speech also has pictures for all five chapter cards and all 33 term strips. A term strip uses one
+Figures of Speech also has pictures for all 33 term strips. A term strip uses one
 192 × 120 WebP, set by the term's name in `termArtwork` in `_data/keyTerms.js`. Its 56px thumbnail sits to the
 left of the centred label.
+
+## World Literature
+
+The 14 region cards and 58 chapter cards use the same two sizes, in `assets/world-literature/`. Each illustration
+represents its entry's place, genre or literary tradition. Their `image` and `alt` fields live in `_data/worldLiterature.js`.
+
+## Article hero pictures
+
+The article header uses a separate 2086 × 754 WebP. For the full-width treatment, use `hero-age hero-article-full`
+and set `hero_image` to the article's own file. Keep the title area light on the left and the focal subject near the
+right for phone cropping. Caption an imagined or representative scene with `hero_caption`.

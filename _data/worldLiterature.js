@@ -55,6 +55,8 @@ const { resolveChapter } = require("../tools/article-live.js");
 const regions = [
   {
     slug: "greek-literature",
+    image: "greek-literature",
+    alt: "Painted interpretation of a Greek theatre overlooking the Aegean Sea.",
     name: "Greek Literature",
     node: "greek-literature",
     reading: "Read in English translation",
@@ -65,6 +67,8 @@ const regions = [
         title: "Introduction to Greek Literature",
         people: "",
         slug: "greek-literature-introduction",
+        image: "greek-literature-introduction",
+        alt: "Painted interpretation of a reader beside a painted Greek vase.",
         sub: [
           "What Greek literature is, and when it was written",
           "The archaic, classical and Hellenistic periods",
@@ -76,6 +80,8 @@ const regions = [
         title: "Homer and Greek Epic",
         people: "Homer &middot; <i>The Iliad</i> &middot; <i>The Odyssey</i> &middot; Hesiod",
         slug: "greek-epic-homer-and-hesiod",
+        image: "greek-epic-homer-and-hesiod",
+        alt: "Painted interpretation of an ancient sailing ship at sunrise.",
         sub: [
           "The Iliad: the anger of Achilles",
           "The Odyssey: the return of Odysseus",
@@ -88,6 +94,8 @@ const regions = [
         title: "Greek Tragedy",
         people: "Aeschylus &middot; Sophocles &middot; Euripides",
         slug: "greek-tragedy",
+        image: "greek-tragedy",
+        alt: "Painted interpretation of masked actors on a torchlit Greek stage.",
         sub: [
           "The festival of Dionysus and the shape of the Greek theatre",
           "Aeschylus: the Oresteia and Prometheus Bound",
@@ -101,6 +109,8 @@ const regions = [
         title: "Greek Comedy",
         people: "Aristophanes &middot; Menander",
         slug: "greek-comedy",
+        image: "greek-comedy",
+        alt: "Painted interpretation of a comic actor and a laughing audience in a Greek theatre.",
         sub: [
           "Old Comedy and New Comedy",
           "Aristophanes: The Clouds, The Frogs, Lysistrata and The Birds",
@@ -113,6 +123,8 @@ const regions = [
         title: "Greek Lyric, History and Philosophy",
         people: "Sappho &middot; Pindar &middot; Herodotus &middot; Thucydides &middot; Plato &middot; Aristotle",
         slug: "greek-lyric-and-prose",
+        image: "greek-lyric-and-prose",
+        alt: "Painted interpretation of a lyre player beside a group in conversation.",
         sub: [
           "Sappho, Pindar and Anacreon",
           "The ode and the Sapphic stanza",
@@ -125,6 +137,8 @@ const regions = [
   },
   {
     slug: "roman-literature",
+    image: "roman-literature",
+    alt: "Painted interpretation of a reader with a scroll in a Roman portico.",
     name: "Roman Literature",
     node: "roman-literature",
     reading: "Read in English translation",
@@ -135,6 +149,8 @@ const regions = [
         title: "Introduction to Roman Literature",
         people: "",
         slug: "roman-literature-introduction",
+        image: "roman-literature-introduction",
+        alt: "Painted interpretation of wax tablets and a stylus on the steps of a Roman forum.",
         sub: [
           "Latin literature and its Greek models",
           "The Golden Age and the Silver Age",
@@ -146,6 +162,8 @@ const regions = [
         title: "Roman Epic and Lyric",
         people: "Virgil &middot; Ovid &middot; Horace &middot; Catullus &middot; Lucretius",
         slug: "roman-epic-and-lyric",
+        image: "roman-epic-and-lyric",
+        alt: "Painted interpretation of a lyre and a laurel on a ship at sunset.",
         sub: [
           "Virgil: the Aeneid, the Eclogues and the Georgics",
           "Ovid: Metamorphoses, Amores and Ars Amatoria",
@@ -159,6 +177,8 @@ const regions = [
         title: "Roman Drama",
         people: "Plautus &middot; Terence &middot; Seneca",
         slug: "roman-drama",
+        image: "roman-drama",
+        alt: "Painted interpretation of a Roman comic actor in front of an audience.",
         sub: [
           "Plautus and Terence: Roman comedy from Greek plots",
           "The five-act structure",
@@ -171,6 +191,8 @@ const regions = [
         title: "Roman Satire and Prose",
         people: "Juvenal &middot; Martial &middot; Petronius &middot; Apuleius &middot; Cicero &middot; Quintilian",
         slug: "roman-satire-and-prose",
+        image: "roman-satire-and-prose",
+        alt: "Painted interpretation of a Roman speaker holding a scroll in a market.",
         sub: [
           "Horatian and Juvenalian satire",
           "Juvenal, Persius and Martial",
@@ -184,6 +206,8 @@ const regions = [
   },
   {
     slug: "french-literature",
+    image: "french-literature",
+    alt: "Painted interpretation of a bookseller beside the Seine.",
     name: "French Literature",
     node: "french-literature",
     reading: "Read in English translation",
@@ -194,6 +218,8 @@ const regions = [
         title: "Introduction to French Literature",
         people: "",
         slug: "french-literature-introduction",
+        image: "french-literature-introduction",
+        alt: "Painted interpretation of books and a quill beside a rainy window.",
         sub: [
           "French literature and English literature, side by side",
           "The periods, from the medieval to the modern",
@@ -205,6 +231,8 @@ const regions = [
         title: "Medieval and Renaissance France",
         people: "<i>The Song of Roland</i> &middot; Chretien de Troyes &middot; Francois Villon &middot; Rabelais &middot; Montaigne",
         slug: "french-medieval-and-renaissance",
+        image: "french-medieval-and-renaissance",
+        alt: "Painted interpretation of a storyteller reading from a manuscript at a French court.",
         sub: [
           "The Song of Roland and the chanson de geste",
           "Chretien de Troyes and the Arthurian romance",
@@ -219,6 +247,8 @@ const regions = [
         title: "French Classical Drama",
         people: "Pierre Corneille &middot; Jean Racine &middot; Moliere",
         slug: "french-classical-drama",
+        image: "french-classical-drama",
+        alt: "Painted interpretation of actors in seventeenth-century dress on a French stage.",
         sub: [
           "The three unities and the French neoclassical rules",
           "Corneille: Le Cid",
@@ -231,6 +261,8 @@ const regions = [
         title: "The Enlightenment and the Realist Novel",
         people: "Voltaire &middot; Rousseau &middot; Stendhal &middot; Balzac &middot; Flaubert &middot; Zola &middot; Victor Hugo",
         slug: "french-enlightenment-and-realism",
+        image: "french-enlightenment-and-realism",
+        alt: "Painted interpretation of people discussing a book in a French salon.",
         sub: [
           "Voltaire: Candide; Diderot and the Encyclopedie",
           "Rousseau: the Confessions and The Social Contract",
@@ -245,6 +277,8 @@ const regions = [
         title: "Symbolism, Modernism and Existentialism",
         people: "Baudelaire &middot; Rimbaud &middot; Mallarme &middot; Proust &middot; Camus &middot; Sartre",
         slug: "french-symbolism-and-modern",
+        image: "french-symbolism-and-modern",
+        alt: "Painted interpretation of a writer at a Paris café with faces forming in the smoke.",
         sub: [
           "Baudelaire: Les Fleurs du Mal",
           "Verlaine, Rimbaud and Mallarme; Symbolism and the English poets",
@@ -259,6 +293,8 @@ const regions = [
   },
   {
     slug: "russian-literature",
+    image: "russian-literature",
+    alt: "Painted interpretation of a writer at a frosted window.",
     name: "Russian Literature",
     node: "russian-literature",
     reading: "Read in English translation",
@@ -269,6 +305,8 @@ const regions = [
         title: "Introduction to Russian Literature",
         people: "",
         slug: "russian-literature-introduction",
+        image: "russian-literature-introduction",
+        alt: "Painted interpretation of a notebook on the bank of a broad Russian river.",
         sub: [
           "Russian literature and its English readers",
           "The nineteenth century: the golden age of the Russian novel",
@@ -280,6 +318,8 @@ const regions = [
         title: "Pushkin, Lermontov and Gogol",
         people: "Alexander Pushkin &middot; Mikhail Lermontov &middot; Nikolai Gogol",
         slug: "russian-pushkin-and-gogol",
+        image: "russian-pushkin-and-gogol",
+        alt: "Painted interpretation of a horse-drawn carriage at a snowy Russian post station.",
         sub: [
           "Pushkin: Eugene Onegin and The Bronze Horseman",
           "The Onegin stanza and the novel in verse",
@@ -292,6 +332,8 @@ const regions = [
         title: "The Great Russian Novel",
         people: "Ivan Turgenev &middot; Fyodor Dostoevsky &middot; Leo Tolstoy",
         slug: "russian-great-novel",
+        image: "russian-great-novel",
+        alt: "Painted interpretation of a family at supper in a Russian country house.",
         sub: [
           "Turgenev: Fathers and Sons; nihilism",
           "Dostoevsky: Crime and Punishment and The Brothers Karamazov",
@@ -305,6 +347,8 @@ const regions = [
         title: "Chekhov and the Russian Stage",
         people: "Anton Chekhov &middot; Maxim Gorky &middot; Konstantin Stanislavski",
         slug: "russian-chekhov-and-drama",
+        image: "russian-chekhov-and-drama",
+        alt: "Painted interpretation of a samovar on a veranda set for a play.",
         sub: [
           "Chekhov: The Seagull, Uncle Vanya, Three Sisters and The Cherry Orchard",
           "The Chekhovian short story",
@@ -317,6 +361,8 @@ const regions = [
         title: "The Soviet Century",
         people: "Anna Akhmatova &middot; Boris Pasternak &middot; Mikhail Bulgakov &middot; Aleksandr Solzhenitsyn",
         slug: "russian-soviet-century",
+        image: "russian-soviet-century",
+        alt: "Painted interpretation of a typewriter in front of a Soviet-era industrial window.",
         sub: [
           "Mayakovsky, Blok and the poets of the revolution",
           "Anna Akhmatova and Marina Tsvetaeva",
@@ -331,6 +377,8 @@ const regions = [
   },
   {
     slug: "german-literature",
+    image: "german-literature",
+    alt: "Painted interpretation of a printer arranging type at a press.",
     name: "German Literature",
     node: "german-literature",
     reading: "Read in English translation",
@@ -341,6 +389,8 @@ const regions = [
         title: "Introduction to German Literature",
         people: "",
         slug: "german-literature-introduction",
+        image: "german-literature-introduction",
+        alt: "Painted interpretation of a reader under a tree in a German town.",
         sub: [
           "German literature and the idea of world literature",
           "Sturm und Drang, Weimar classicism, Romanticism, modernism",
@@ -352,6 +402,8 @@ const regions = [
         title: "Goethe, Schiller and Weimar",
         people: "J. W. von Goethe &middot; Friedrich Schiller &middot; G. E. Lessing &middot; J. G. Herder",
         slug: "german-goethe-and-schiller",
+        image: "german-goethe-and-schiller",
+        alt: "Painted interpretation of two writers reading a manuscript in a Weimar study.",
         sub: [
           "Goethe: Faust, Parts One and Two",
           "The Sorrows of Young Werther, and the Bildungsroman",
@@ -365,6 +417,8 @@ const regions = [
         title: "German Romanticism and the Nineteenth Century",
         people: "Novalis &middot; Friedrich Holderlin &middot; Heinrich Heine &middot; the Schlegel brothers",
         slug: "german-romanticism",
+        image: "german-romanticism",
+        alt: "Painted interpretation of a lone walker beneath a moonlit forest arch.",
         sub: [
           "The Jena circle: Friedrich and A. W. Schlegel",
           "Novalis and the blue flower",
@@ -378,6 +432,8 @@ const regions = [
         title: "Twentieth-century German Literature",
         people: "Rainer Maria Rilke &middot; Franz Kafka &middot; Thomas Mann &middot; Bertolt Brecht",
         slug: "german-twentieth-century",
+        image: "german-twentieth-century",
+        alt: "Painted interpretation of a book beside a tram stop in Berlin.",
         sub: [
           "Rilke: the Duino Elegies and the Sonnets to Orpheus",
           "Kafka: The Trial, The Castle and The Metamorphosis",
@@ -393,6 +449,8 @@ const regions = [
   },
   {
     slug: "italian-literature",
+    image: "italian-literature",
+    alt: "Painted interpretation of an illuminated manuscript overlooking Florence.",
     name: "Italian Literature",
     node: "italian-literature",
     reading: "Read in English translation",
@@ -403,6 +461,8 @@ const regions = [
         title: "Introduction to Italian Literature",
         people: "",
         slug: "italian-literature-introduction",
+        image: "italian-literature-introduction",
+        alt: "Painted interpretation of a bookbinder working in an Italian arcade.",
         sub: [
           "Italian literature and English literature",
           "The three crowns of Florence",
@@ -414,6 +474,8 @@ const regions = [
         title: "Dante, Petrarch and Boccaccio",
         people: "Dante Alighieri &middot; Francesco Petrarch &middot; Giovanni Boccaccio",
         slug: "italian-three-crowns",
+        image: "italian-three-crowns",
+        alt: "Painted interpretation of illuminated manuscripts and a laurel wreath overlooking Florence.",
         sub: [
           "Dante: the Divine Comedy, from Inferno to Paradiso",
           "Terza rima, and the allegory of the journey",
@@ -427,6 +489,8 @@ const regions = [
         title: "The Italian Renaissance",
         people: "Niccolo Machiavelli &middot; Baldassare Castiglione &middot; Ludovico Ariosto &middot; Torquato Tasso",
         slug: "italian-renaissance",
+        image: "italian-renaissance",
+        alt: "Painted interpretation of a Renaissance artist studying a geometric drawing.",
         sub: [
           "Machiavelli: The Prince; the Machiavel on the English stage",
           "Castiglione: The Book of the Courtier",
@@ -440,6 +504,8 @@ const regions = [
         title: "Modern Italian Literature",
         people: "Luigi Pirandello &middot; Italo Calvino &middot; Primo Levi &middot; Umberto Eco",
         slug: "italian-modern",
+        image: "italian-modern",
+        alt: "Painted interpretation of a notebook and coffee pot at an Italian railway café.",
         sub: [
           "Leopardi, and Manzoni's The Betrothed",
           "Pirandello: Six Characters in Search of an Author",
@@ -453,6 +519,8 @@ const regions = [
   },
   {
     slug: "spanish-literature",
+    image: "spanish-literature",
+    alt: "Painted interpretation of two books in front of an Atlantic map.",
     name: "Spanish and Latin American Literature",
     node: "spanish-literature",
     reading: "Read in English translation",
@@ -463,6 +531,8 @@ const regions = [
         title: "Introduction to Spanish and Latin American Literature",
         people: "",
         slug: "spanish-literature-introduction",
+        image: "spanish-literature-introduction",
+        alt: "Painted interpretation of a bookseller under a stone arch in a Spanish square.",
         sub: [
           "One language, two histories",
           "The Golden Age, the Generation of 1898, and the Boom",
@@ -474,6 +544,8 @@ const regions = [
         title: "The Spanish Golden Age",
         people: "Miguel de Cervantes &middot; Lope de Vega &middot; Pedro Calderon de la Barca",
         slug: "spanish-golden-age",
+        image: "spanish-golden-age",
+        alt: "Painted interpretation of an open folio and a windmill at the end of a dusty road.",
         sub: [
           "Cervantes: Don Quixote",
           "The picaresque, and Lazarillo de Tormes",
@@ -487,6 +559,8 @@ const regions = [
         title: "Modern Spanish Literature",
         people: "Miguel de Unamuno &middot; Federico Garcia Lorca &middot; Antonio Machado",
         slug: "spanish-modern",
+        image: "spanish-modern",
+        alt: "Painted interpretation of a notebook under an orange tree in a Spanish square.",
         sub: [
           "The Generation of 1898, and Unamuno",
           "Machado and Juan Ramon Jimenez",
@@ -499,6 +573,8 @@ const regions = [
         title: "Latin America and Magic Realism",
         people: "Jorge Luis Borges &middot; Gabriel Garcia Marquez &middot; Pablo Neruda &middot; Octavio Paz",
         slug: "latin-american-boom",
+        image: "latin-american-boom",
+        alt: "Painted interpretation of golden butterflies rising above a town square at dusk.",
         sub: [
           "Borges: Ficciones and Labyrinths",
           "Magic realism, and lo real maravilloso",
@@ -513,6 +589,8 @@ const regions = [
   },
   {
     slug: "scandinavian-literature",
+    image: "scandinavian-literature",
+    alt: "Painted interpretation of a storyteller by a timber hall beside a fjord.",
     name: "Scandinavian Literature",
     node: "scandinavian-literature",
     reading: "Read in English translation",
@@ -523,6 +601,8 @@ const regions = [
         title: "Introduction to Scandinavian Literature",
         people: "",
         slug: "scandinavian-literature-introduction",
+        image: "scandinavian-literature-introduction",
+        alt: "Painted interpretation of a reader on the shore opposite a Scandinavian town.",
         sub: [
           "The Nordic languages and their literatures",
           "Old Norse beside Old English",
@@ -534,6 +614,8 @@ const regions = [
         title: "Old Norse Literature",
         people: "Snorri Sturluson &middot; <i>The Poetic Edda</i> &middot; <i>Njal's Saga</i>",
         slug: "old-norse-literature",
+        image: "old-norse-literature",
+        alt: "Painted interpretation of an Old Norse storyteller in a firelit hall.",
         sub: [
           "The Poetic Edda and the Prose Edda",
           "Snorri Sturluson",
@@ -546,6 +628,8 @@ const regions = [
         title: "Ibsen and Modern Drama",
         people: "Henrik Ibsen &middot; Bjornstjerne Bjornson",
         slug: "ibsen-and-modern-drama",
+        image: "ibsen-and-modern-drama",
+        alt: "Painted interpretation of a woman standing at an open door in a Norwegian parlour.",
         sub: [
           "Ibsen: A Doll's House",
           "Ghosts, Hedda Gabler and The Wild Duck",
@@ -559,6 +643,8 @@ const regions = [
         title: "Strindberg and the Nordic Novel",
         people: "August Strindberg &middot; Knut Hamsun &middot; Soren Kierkegaard &middot; Hans Christian Andersen",
         slug: "strindberg-and-nordic-prose",
+        image: "strindberg-and-nordic-prose",
+        alt: "Painted interpretation of a writer at a desk overlooking a pine-lined Nordic lake.",
         sub: [
           "Strindberg: Miss Julie and The Father",
           "Naturalism and expressionism on the Nordic stage",
@@ -572,6 +658,8 @@ const regions = [
   },
   {
     slug: "east-asian-literature",
+    image: "east-asian-literature",
+    alt: "Painted interpretation of ink brushes beside a misty landscape.",
     name: "East Asian Literature",
     node: "east-asian-literature",
     reading: "Read in English translation",
@@ -582,6 +670,8 @@ const regions = [
         title: "Introduction to East Asian Literature",
         people: "",
         slug: "east-asian-literature-introduction",
+        image: "east-asian-literature-introduction",
+        alt: "Painted interpretation of three books bound with different papers and cloth.",
         sub: [
           "China, Japan and Korea: three traditions",
           "The classical and the modern",
@@ -593,6 +683,8 @@ const regions = [
         title: "Chinese Literature",
         people: "Li Bai &middot; Du Fu &middot; <i>Journey to the West</i> &middot; <i>Dream of the Red Chamber</i>",
         slug: "chinese-literature",
+        image: "chinese-literature",
+        alt: "Painted interpretation of a Chinese scholar painting a landscape in ink.",
         sub: [
           "The Book of Songs (Shijing)",
           "Confucius: the Analects; Laozi: the Tao Te Ching",
@@ -606,6 +698,8 @@ const regions = [
         title: "Japanese Literature",
         people: "Murasaki Shikibu &middot; Matsuo Basho &middot; Yasunari Kawabata &middot; Haruki Murakami",
         slug: "japanese-literature",
+        image: "japanese-literature",
+        alt: "Painted interpretation of a printmaker working on a Japanese woodblock print.",
         sub: [
           "The Man'yoshu; tanka and renga",
           "Murasaki Shikibu: The Tale of Genji",
@@ -620,6 +714,8 @@ const regions = [
         title: "Korean Literature",
         people: "Hwang Chini &middot; Kim Sowol &middot; <i>The Song of Chunhyang</i>",
         slug: "korean-literature",
+        image: "korean-literature",
+        alt: "Painted interpretation of a scholar writing in a Korean study during snowfall.",
         sub: [
           "Sijo: the classical Korean lyric",
           "Jeong Cheol, Yi Hwang and Hwang Chini",
@@ -632,6 +728,8 @@ const regions = [
   },
   {
     slug: "west-asian-literature",
+    image: "west-asian-literature",
+    alt: "Painted interpretation of a brass lamp and manuscripts in a tiled courtyard.",
     name: "West Asian Literature",
     node: "west-asian-literature",
     reading: "Read in English translation",
@@ -642,6 +740,8 @@ const regions = [
         title: "Introduction to West Asian Literature",
         people: "",
         slug: "west-asian-literature-introduction",
+        image: "west-asian-literature-introduction",
+        alt: "Painted interpretation of decorated books on a travelling reader’s table.",
         sub: [
           "Arabic, Persian, Hebrew and Turkish: four traditions",
           "The classical and the modern",
@@ -653,6 +753,8 @@ const regions = [
         title: "Arabic Literature",
         people: "<i>One Thousand and One Nights</i> &middot; Ibn Khaldun &middot; Naguib Mahfouz &middot; Mahmoud Darwish",
         slug: "arabic-literature",
+        image: "arabic-literature",
+        alt: "Painted interpretation of a storyteller reading in a lamplit Arabic bookshop.",
         sub: [
           "The pre-Islamic ode: the qasida and the Mu'allaqat",
           "One Thousand and One Nights, and the frame story",
@@ -666,6 +768,8 @@ const regions = [
         title: "Persian Literature",
         people: "Firdausi &middot; Rumi &middot; Hafiz &middot; Saadi &middot; Omar Khayyam",
         slug: "persian-literature",
+        image: "persian-literature",
+        alt: "Painted interpretation of a poet beside a tiled pool in a Persian garden.",
         sub: [
           "Firdausi: the Shahnameh",
           "Rumi: the Masnavi, and the ghazal",
@@ -680,6 +784,8 @@ const regions = [
         title: "Hebrew and Turkish Literature",
         people: "Yehuda Amichai &middot; Amos Oz &middot; Nazim Hikmet &middot; Orhan Pamuk",
         slug: "hebrew-and-turkish-literature",
+        image: "hebrew-and-turkish-literature",
+        alt: "Painted interpretation of two books and a reed pen overlooking the Bosphorus.",
         sub: [
           "The Hebrew Bible as literature in English",
           "S. Y. Agnon and modern Hebrew fiction",
@@ -693,6 +799,8 @@ const regions = [
   },
   {
     slug: "african-literature",
+    image: "african-literature",
+    alt: "Painted interpretation of a storyteller speaking with readers in a bookshop.",
     name: "African Literature",
     node: "african-literature",
     reading: "Mostly written in English, with French and African-language traditions beside it",
@@ -703,6 +811,8 @@ const regions = [
         title: "Introduction to African Literature",
         people: "",
         slug: "african-literature-introduction",
+        image: "african-literature-introduction",
+        alt: "Painted interpretation of two readers in conversation in an African library.",
         sub: [
           "Africa's many literatures: oral, colonial and modern",
           "Writing in English, in French and in African languages",
@@ -714,6 +824,8 @@ const regions = [
         title: "Negritude and Francophone Africa",
         people: "Leopold Sedar Senghor &middot; Aime Cesaire &middot; Frantz Fanon",
         slug: "african-negritude",
+        image: "african-negritude",
+        alt: "Painted interpretation of a poet reading aloud beside a microphone and a red curtain.",
         sub: [
           "Negritude: the idea, and the quarrel about it",
           "Senghor and Leon Damas",
@@ -726,6 +838,8 @@ const regions = [
         title: "The West African Novel",
         people: "Chinua Achebe &middot; Amos Tutuola &middot; Buchi Emecheta &middot; Ben Okri &middot; Chimamanda Ngozi Adichie",
         slug: "african-west-african-novel",
+        image: "african-west-african-novel",
+        alt: "Painted interpretation of a bookseller wrapping a novel at a West African market.",
         sub: [
           "Achebe: Things Fall Apart",
           "Arrow of God and No Longer at Ease",
@@ -739,6 +853,8 @@ const regions = [
         title: "African Drama and Poetry",
         people: "Wole Soyinka &middot; Christopher Okigbo &middot; Athol Fugard",
         slug: "african-drama-and-poetry",
+        image: "african-drama-and-poetry",
+        alt: "Painted interpretation of actors rehearsing with a drummer in a small theatre.",
         sub: [
           "Soyinka: Death and the King's Horseman",
           "A Dance of the Forests, and The Lion and the Jewel",
@@ -751,6 +867,8 @@ const regions = [
         title: "East and Southern African Literature",
         people: "Ngugi wa Thiong'o &middot; J. M. Coetzee &middot; Nadine Gordimer &middot; Bessie Head &middot; Tsitsi Dangarembga",
         slug: "african-east-and-south",
+        image: "african-east-and-south",
+        alt: "Painted interpretation of a reader and a bookseller comparing covers by an East African waterfront.",
         sub: [
           "Ngugi: Weep Not, Child and A Grain of Wheat",
           "Petals of Blood, and Decolonising the Mind",
@@ -764,6 +882,8 @@ const regions = [
   },
   {
     slug: "australian-literature",
+    image: "australian-literature",
+    alt: "Painted interpretation of two books overlooking a coastline.",
     name: "Australian and New Zealand Literature",
     node: "australian-literature",
     reading: "Written in English",
@@ -774,6 +894,8 @@ const regions = [
         title: "Introduction to Australian and New Zealand Literature",
         people: "",
         slug: "australian-literature-introduction",
+        image: "australian-literature-introduction",
+        alt: "Painted interpretation of a traveller unwrapping a book beside a ship’s window.",
         sub: [
           "Two settler literatures written in English",
           "The bush, the city and the land",
@@ -785,6 +907,8 @@ const regions = [
         title: "Australian Poetry",
         people: "Henry Lawson &middot; Judith Wright &middot; A. D. Hope &middot; Les Murray &middot; Oodgeroo Noonuccal",
         slug: "australian-poetry",
+        image: "australian-poetry",
+        alt: "Painted interpretation of a poet writing near Australian grasslands at sunset.",
         sub: [
           "The bush ballad: Henry Lawson and Banjo Paterson",
           "Kenneth Slessor and the modern Australian lyric",
@@ -798,6 +922,8 @@ const regions = [
         title: "The Australian Novel",
         people: "Patrick White &middot; David Malouf &middot; Peter Carey &middot; Thomas Keneally",
         slug: "australian-novel",
+        image: "australian-novel",
+        alt: "Painted interpretation of a writer on a veranda with gum trees outside.",
         sub: [
           "Miles Franklin: My Brilliant Career",
           "Henry Handel Richardson and Christina Stead",
@@ -811,6 +937,8 @@ const regions = [
         title: "New Zealand Literature",
         people: "Katherine Mansfield &middot; Janet Frame &middot; Keri Hulme &middot; Witi Ihimaera",
         slug: "new-zealand-literature",
+        image: "new-zealand-literature",
+        alt: "Painted interpretation of a writer looking out over green New Zealand hills.",
         sub: [
           "Katherine Mansfield: The Garden Party and Bliss",
           "Allen Curnow and the New Zealand poem",
@@ -823,6 +951,8 @@ const regions = [
   },
   {
     slug: "canadian-literature",
+    image: "canadian-literature",
+    alt: "Painted interpretation of a reading desk beside a snowy city street.",
     name: "Canadian Literature",
     node: "canadian-literature",
     reading: "Written in English, with a French-language tradition beside it",
@@ -833,6 +963,8 @@ const regions = [
         title: "Introduction to Canadian Literature",
         people: "",
         slug: "canadian-literature-introduction",
+        image: "canadian-literature-introduction",
+        alt: "Painted interpretation of books on a desk looking out at a Canadian city.",
         sub: [
           "Canadian literature in English and in French",
           "Survival, the garrison and the wilderness",
@@ -844,6 +976,8 @@ const regions = [
         title: "Canadian Poetry and Criticism",
         people: "Northrop Frye &middot; E. J. Pratt &middot; Al Purdy",
         slug: "canadian-poetry-and-criticism",
+        image: "canadian-poetry-and-criticism",
+        alt: "Painted interpretation of an annotated poem beside a radio microphone.",
         sub: [
           "Frye: The Bush Garden, and the garrison mentality",
           "Atwood: Survival",
@@ -855,6 +989,8 @@ const regions = [
         title: "The Canadian Novel and Short Story",
         people: "Margaret Atwood &middot; Alice Munro &middot; Michael Ondaatje &middot; Margaret Laurence",
         slug: "canadian-novel",
+        image: "canadian-novel",
+        alt: "Painted interpretation of a writer with a notebook at a Canadian ferry landing.",
         sub: [
           "Atwood: Surfacing, The Handmaid's Tale and The Blind Assassin",
           "Munro and the Canadian short story",
@@ -868,6 +1004,8 @@ const regions = [
   },
   {
     slug: "caribbean-literature",
+    image: "caribbean-literature",
+    alt: "Painted interpretation of a poet overlooking a Caribbean harbour.",
     name: "Caribbean Literature",
     node: "caribbean-literature",
     reading: "Written in English, in Creole and in nation language",
@@ -878,6 +1016,8 @@ const regions = [
         title: "Introduction to Caribbean Literature",
         people: "",
         slug: "caribbean-literature-introduction",
+        image: "caribbean-literature-introduction",
+        alt: "Painted interpretation of a librarian carrying books on a Caribbean veranda.",
         sub: [
           "The Caribbean: many islands, many languages",
           "Slavery, indenture and the plantation past",
@@ -889,6 +1029,8 @@ const regions = [
         title: "Caribbean Poetry",
         people: "Derek Walcott &middot; Kamau Brathwaite &middot; Louise Bennett &middot; Grace Nichols",
         slug: "caribbean-poetry",
+        image: "caribbean-poetry",
+        alt: "Painted interpretation of a poet reading aloud in a Caribbean courtyard.",
         sub: [
           "Walcott: A Far Cry from Africa, and Omeros",
           "Dream on Monkey Mountain",
@@ -901,6 +1043,8 @@ const regions = [
         title: "The Caribbean Novel",
         people: "V. S. Naipaul &middot; George Lamming &middot; Jean Rhys &middot; Jamaica Kincaid",
         slug: "caribbean-novel",
+        image: "caribbean-novel",
+        alt: "Painted interpretation of a writer looking out at a rain-washed Caribbean street.",
         sub: [
           "Naipaul: A House for Mr Biswas and A Bend in the River",
           "Lamming: In the Castle of My Skin",
