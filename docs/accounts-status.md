@@ -56,9 +56,17 @@ _Last updated: 2026-12-04 (World Literature MCQs planned: 14 hubs, 65 sets; 359 
   - **No new page pattern again:** the series page is one more row in `_data/mcqCriticismSeries.js` (the template was already generic);
     the fifth copy of the shape, nothing invented. Browser-tested: **133 checks** for the MCQ series and the 156 region-page checks
     still pass.
-  - **Open with the owner** (ask, do not decide): whether 65 sets is the right depth; whether World Literature joins a dashboard level
-    and the UGC NET skill zip (left out of both today, like American and Indian English); whether to approve concept nodes for the 75
-    topic cards later and re-tag.
+  - **The owner answered on 2026-12-04:** the **depth of 65 sets is approved** ("agr kam hogi to usko baad me detail me kiya ja sakta
+    hai" &mdash; raise a region's set count later if it needs more; a set number is only ever appended, so nothing breaks), and the series
+    **goes into the UGC NET skill zip** ("NET skill ko zip me lana"). The zip now carries 34 hubs (20 British ages + 14 regions) and all
+    65 sets; `validate_mcq.py` learned the 14 hubs (`periodId` = the region's own slug) and accepts `/world-literature/<region>/` as a
+    `notes` address; a 50-question Greek file passes it with no errors. **Still open:** whether World Literature joins a **dashboard
+    level** (the owner answered only the skill-zip half), and whether to approve concept nodes for the 75 topic cards and re-tag later.
+  - **The article and MCQ upload engines already cover it** (the owner asked for both on 2026-12-04; nothing new was needed):
+    `/admin/upload-article/` checks a World Literature address against the 359 planned slugs in `_data/articlePlan.js`, `/admin/articles/`
+    lists all 359 chapters still to write, and a card opens by itself once its article exists (rule 24). For the sets,
+    `/admin/upload-mcq/?series=world` publishes a free set as a public file and `/admin/upload-paper/?dest=world-mcq` a paid one as a
+    database row, both reached from the Upload centre's World Literature row (14 regions, 65 planned sets).
 - **The artwork of the first plan, re-matched (2026-12-04).** While this branch was being finished, `main` gained 72 painted
   pictures for World Literature (PR #340): the 14 region cards and the 58 grouped chapter cards of the **first** plan. The
   re-plan had replaced those 58 cards, so the pictures were matched again by hand: **all 14 region pictures carry over**, and

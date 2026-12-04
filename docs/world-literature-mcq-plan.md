@@ -81,14 +81,23 @@ address broke; only the card numbers moved):
 | African | Schreiner and Paton sat between *Negritude* and Senghor | Schreiner, Paton, then Negritude, Senghor, Cesaire, Fanon |
 | West Asian | Sadegh Hedayat (1903) sat between Yunus Emre (14th century) and the Hebrew Bible | Hedayat with the moderns, after Nazim Hikmet |
 
-## Still open with the owner (ask, do not decide)
+## The owner's answers, 2026-12-04
 
-- Whether this depth is right: 65 sets is 6,500 questions at 50 a level. The owner may cut or raise any
-  region's set count; it is one line each in `tools/world-literature-mcq-plan.js`.
-- Whether World Literature should go into a dashboard level and into the UGC NET skill zip. It is left out
-  of both today, as American and Indian English are.
-- The 75 topic-card nodes: the owner may approve concept nodes for them later, and the questions can then
-  be re-tagged.
+- **The depth is approved.** "65 sets ki gehrahi agr kam hogi to usko baad me detail me kiya ja sakta hai" &mdash;
+  65 stands, and if a region turns out to need more, its set count is raised in
+  `tools/world-literature-mcq-plan.js` and the registry tool is run again. Adding sets later breaks nothing,
+  because a set number is only ever appended.
+- **The series goes into the UGC NET skill zip.** "NET skill ko zip me lana". `tools/build_skill_zip.py` now
+  accepts `tradition` `world`, so the zip's `site-ages.md` has 34 rows (20 British ages + 14 regions) and
+  `site-plan.md` / `site-plan.json` carry all 65 sets, with each row's `notes` being its region page. Three
+  gates in `tools/mcq-skill/validate_mcq.py` learned the series: the 14 hubs are in `HUB_PERIODS` as
+  `{slug: {slug}}` (a region's only `periodId` is its own slug), and `/world-literature/<region>/` is accepted
+  as a `notes` address. A World Literature set leaves `topicRead` empty, because no region article is written
+  yet. Proved the same day: a 50-question Greek file with `periodId: greek-literature` and `topicId: homer`
+  passes `validate_mcq.py` with **no errors**.
+- **Still open** (ask, do not decide): whether World Literature joins a **dashboard level** &mdash; the owner
+  answered only the skill-zip half of that question, so it is still out, as American and Indian English are;
+  and whether to approve concept nodes for the 75 topic cards later and re-tag their questions.
 
 ## The plan
 
