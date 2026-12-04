@@ -3,10 +3,14 @@ layout: world-literature-layout.njk
 title: "World Literature"
 description: "World literature for English students — Greek, Roman, French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian, African, Australian, Canadian and Caribbean writing, region by region."
 ---
-{#- Hub: ek grid, region cards (owner, 2026-12-04: "world wise bnana hai cards"). Har card
-    apna region page kholta hai, jahan us region ke chapters aur unke topics hain. Sab kuch
-    _data/worldLiterature.js se — koi card aur koi number yahan haath se nahi likha. -#}
-{% set regionCardImageSizes = "(max-width: 559px) 84px, (max-width: 860px) calc((100vw - 108px) / 2), (max-width: 1023px) calc((100vw - 148px) / 3), (max-width: 1120px) calc((100vw - 420px) / 3), min(248px, calc((100vw - 460px) / 4))" %}
+{#- Hub: Literary Theory jaisa dhancha (owner, 2026-12-04: "mujhe vahi design chhaiye jo literary theory ka bnaya hua hai,
+    ek section or uske neeche ... sabhi 14 section or unke andar ke sare cards"; page lamba ho to koi fark nahi).
+    Har region ek section hai (h2), aur us region ke SAARE chapter cards usi page par hain, samay ke kram me, wahi
+    card jo Literary Theory ke part page par chapter ka hota hai (picture, "Chapter N", naam, rachnayein, andar ke
+    topics ki list, Coming soon / Read) — markup _includes/ltx-chcards.njk me, region page ke saath saanjha.
+    Region page (/world-literature/<slug>/) rehta hai: MCQ ka "notes" link wahi hai. Sab kuch
+    _data/worldLiterature.js se — koi card ya number yahan haath se nahi likha. -#}
+{% from "ltx-chcards.njk" import chcards %}
 
 <section class="pagehead">
   <span class="mark" aria-hidden="true">W</span>
@@ -19,25 +23,29 @@ description: "World literature for English students — Greek, Roman, French, Ru
 
 <section style="border-top:1px solid var(--border)">
   <div class="wrap">
-    <h2>Browse by region</h2>
-    <p>One card for each region. Open a card and you get that region in order of time: a card of its own for every writer, with that writer's life and works in one place, and separate cards for the topics a whole region shares — a movement, a verse form, a theatre, an idea. Some of these literatures are read in English translation; others — African, Australian, New Zealand, Canadian and Caribbean writing — were written in English, and each region page says which.</p>
-    <div class="grid ltx-cards">
+    <h2>Jump to a region</h2>
+    <p>Each of the {{ worldLiteratureTotals.regions }} regions below is a section of its own. In a section you get one chapter for every writer, and one for every topic the whole region shares &mdash; a movement, a verse form, a theatre, an idea &mdash; in order of time, with the topics each chapter covers listed inside it. Some of these literatures are read in English translation; others &mdash; African, Australian, New Zealand, Canadian and Caribbean writing &mdash; were written in English, and each section says which.</p>
+    <nav class="chips wl-jump" aria-label="Jump to a region">
       {%- for region in worldLiterature %}
-      <a class="ltx-card" href="{{ region.href }}">
-        {%- if region.picture %}
-        <span class="ltx-thumb"><img src="{{ region.picture.src }}" srcset="{{ region.picture.small }} 240w, {{ region.picture.src }} 480w" sizes="{{ regionCardImageSizes }}" alt="{{ region.picture.alt }}" width="480" height="300" loading="lazy"><span class="ltx-tag">Region {{ region.number }}</span></span>
-        {%- else %}
-        <span class="ltx-thumb ltx-thumb-plain" aria-hidden="true"><span class="ltx-fig">{{ region.number }}</span></span>
-        {%- endif %}
-        <span class="ltx-meta">{{ region.count }} cards &middot; {{ region.writerCount }} writers</span>
-        <span class="ltx-name">{{ region.name }}</span>
-        <span class="ltx-sum">{{ region.summary }}</span>
-      </a>
+      <a class="chip" href="#{{ region.slug }}">{{ region.name | replace(" Literature", "") }}</a>
       {%- endfor %}
-    </div>
-    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} cards &middot; {{ worldLiteratureTotals.writers }} writers &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
+    </nav>
+    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} chapters &middot; {{ worldLiteratureTotals.writers }} writers &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
   </div>
 </section>
+{%- for region in worldLiterature %}
+
+<section class="ltx wl-region{% if region.number is odd %} wl-region-alt{% endif %}" id="{{ region.slug }}">
+  <div class="wrap">
+    <h2>{{ region.name }}</h2>
+    <p>{{ region.summary }}</p>
+    <p>{{ region.note }}</p>
+    <ol class="grid ltx-chcards">{{ chcards(region.chapters) }}
+    </ol>
+    <p class="meta">{{ region.count }} chapters &middot; {{ region.writerCount }} writers{% if region.liveCount == 0 %} &middot; Articles coming soon{% endif %}</p>
+  </div>
+</section>
+{%- endfor %}
 
 <section style="background:linear-gradient(180deg,var(--cream),var(--bg));border-top:1px solid var(--border)">
   <div class="wrap">

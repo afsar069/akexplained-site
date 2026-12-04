@@ -97,7 +97,11 @@ syllabus names none of it. Nothing on the site claims otherwise.
 Two levels, the same shape as Literary Theory, Cultural Studies and Indian Poetics, so there is one pattern
 on the site and not a new one:
 
-- `/world-literature/` — the hub, one card per region (owner: "world wise bnana hai cards").
+- `/world-literature/` — the hub. First it was one card per region (owner: "world wise bnana hai cards"). Since
+  2026-12-04 it is laid out like the Literary Criticism hub (owner: "main section fir uske sare topics"), with the
+  exact Literary Theory chapter card (owner: "mujhe vahi design chhaiye jo desgin literary theory ka bnaya hua hai"):
+  **each region is a section and all of its cards are on the hub page**, each card with its topic list inside it, from the
+  shared macro `_includes/ltx-chcards.njk`. The region pages show the same cards; the hub no longer links to them.
 - `/world-literature/<region>/` — that region's own page: its chapters, and under each chapter the topics it
   covers (owner: "unke andar topic milenge hai country ke").
 - `/notes/<slug>/` — the article for one chapter. **The card opens by itself the moment the article exists**

@@ -4808,6 +4808,15 @@ a.ltx-term:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   .ltx-nav-next{text-align:left}
 }
 
+/* ---------- World Literature hub (owner, 2026-12-04) ----------
+   /world-literature/ Literary Theory jaisa hai: har region ek section (h2), aur us region ke saare
+   chapter cards usi page par. Card aur grid wahi `.ltx-card` / `.ltx-chcards` hain jo part pages par
+   hain (teen ek line me, do 1120px se neeche, phone par patli row), isliye yahan sirf section ki
+   apni cheezein hain: region chips, section ke beech ka rang, aur jump ke baad sticky bar se bachna. */
+.wl-jump{margin:16px 0 14px}
+.wl-region{border-top:1px solid var(--border);scroll-margin-top:84px}
+.wl-region-alt{background:linear-gradient(180deg,var(--cream),var(--bg))}
+
 /* ---------- /admin/upload-article/ ka preview (owner, 2026-11-26) ----------
    Article ko publish se pehle usi design me dikhane ke liye ek framed box.
    Andar wahi .pagehead aur .article hai jo asli page par hota hai, bas box ke

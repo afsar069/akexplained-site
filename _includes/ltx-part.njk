@@ -2,44 +2,8 @@
     Page apne front matter me `part` (pagination alias) deta hai, aur body me ye set karta hai:
       series = { name: "Literary Theory", parts: <poori list>, back: "/literary-criticism/#literary-theory" }
     Live chapter <a> hai, baaki <div>, isliye khol neeche alag-alag hai; andar ka hissa macro me. -#}
-{%- macro termbody(t) -%}
-{%- if t.picture %}
-<img class="ltx-term-thumb" src="{{ t.picture.src }}" alt="{{ t.picture.alt }}" width="192" height="120" loading="lazy">
-{%- endif %}
-<span>{{ t.name }}{% if not t.live %}<span class="sr-only"> (article coming soon)</span>{% endif %}</span>
-{%- endmacro -%}
-{%- macro chbody(ch) -%}
-{%- if ch.picture %}
-<span class="ltx-thumb"><img src="{{ ch.picture.src }}" srcset="{{ ch.picture.small }} 240w, {{ ch.picture.src }} 480w" sizes="(max-width: 559px) 84px, (max-width: 860px) calc((100vw - 72px) / 2 - 24px), 310px" alt="{{ ch.picture.alt }}" width="480" height="300" loading="lazy"></span>
-{%- else %}
-<span class="ltx-thumb ltx-thumb-plain" aria-hidden="true"><span class="ltx-fig">{{ ch.n }}</span></span>
-{%- endif %}
-<span class="ltx-meta">Chapter {{ ch.n }}</span>
-<span class="ltx-name">{{ ch.title }}</span>
-{%- if ch.people %}
-<span class="ltx-sum">{{ ch.people | safe }}</span>
-{%- endif %}
-{%- if ch.sub and ch.strips %}
-{#- Key Terms: har term ek poori-chaudai wali patti. Article ho to link, warna sirf patti (404 nahi). -#}
-<ul class="ltx-subs ltx-terms" aria-label="Terms in this chapter">
-{%- for t in ch.sub %}
-<li>
-  {%- if t.live %}
-  <a class="ltx-term{% if t.picture %} ltx-term-has-picture{% endif %}" href="{{ t.href }}"{% if t.picture %} aria-label="{{ t.name }}"{% endif %}>{{ termbody(t) }}</a>
-  {%- else %}
-  <span class="ltx-term ltx-term-soon{% if t.picture %} ltx-term-has-picture{% endif %}">{{ termbody(t) }}</span>
-  {%- endif %}
-</li>
-{%- endfor %}
-</ul>
-{%- elif ch.sub %}
-<ul class="ltx-subs" aria-label="Topics in this chapter">
-{%- for t in ch.sub %}
-<li>{{ t | safe }}</li>
-{%- endfor %}
-</ul>
-{%- endif %}
-{%- endmacro -%}
+{#- Chapter cards ki shakal _includes/ltx-chcards.njk me hai (hub par bhi wahi use hoti hai). -#}
+{%- from "ltx-chcards.njk" import chcards -%}
 
 {#- Series apna shabd de sakti hai: World Literature ke liye "Region", warna "Part" (purana text). -#}
 {%- set unitWord = series.unit or "Part" -%}
@@ -58,28 +22,7 @@
     <p class="ltx-back"><a href="{{ series.back }}">&larr; All {{ unitsWord }}</a></p>
     <h2>Chapters in this {{ unitWord | lower }}</h2>
     <p>{% if series.note %}{{ series.note }}{% else %}{% if part.count == 1 %}One chapter{% else %}{{ part.count }} chapters{% endif %}, in order. Each chapter is one article. It opens with the thinkers of that school, and every name leads to a page of its own.{% endif %}</p>
-    <ol class="grid ltx-chcards">
-      {%- for ch in part.chapters %}
-      <li>
-        {%- if ch.strips %}
-        {#- Term wale chapter ka card sirf dibba hai: link har term ki patti par hai, card par nahi (link ke andar link galat hota). -#}
-        <div class="ltx-card ltx-card-terms ltx-has-subs{% if ch.termsLive == 0 %} ltx-card-soon{% endif %}">
-          {{ chbody(ch) }}
-          <span class="ltx-cta"><span class="ltx-ch-soon">{% if ch.termsLive == 0 %}Coming soon{% else %}{{ ch.termsLive }} of {{ ch.sub | length }} articles ready{% endif %}</span></span>
-        </div>
-        {%- elif ch.live %}
-        <a class="ltx-card{% if ch.sub %} ltx-has-subs{% endif %}" href="/notes/{{ ch.slug }}/">
-          {{ chbody(ch) }}
-          <span class="ltx-cta"><span class="ltx-ch-go">Read</span></span>
-        </a>
-        {%- else %}
-        <div class="ltx-card ltx-card-soon{% if ch.sub %} ltx-has-subs{% endif %}">
-          {{ chbody(ch) }}
-          <span class="ltx-cta"><span class="ltx-ch-soon">Coming soon</span></span>
-        </div>
-        {%- endif %}
-      </li>
-      {%- endfor %}
+    <ol class="grid ltx-chcards">{{ chcards(part.chapters) }}
     </ol>
     {%- if part.liveCount == 0 %}
     <p class="meta" style="margin-top:16px">Articles coming soon</p>
