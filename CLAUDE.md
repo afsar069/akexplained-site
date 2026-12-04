@@ -1187,8 +1187,11 @@ not only its text.
 typed by hand, so the first two articles published through the engine had none — the reader could not move on. `_data/eleventyComputed.js`
 (the site's only global computed data) now fills them for any article that is a chapter of a series, from the registry's own
 order: the nearest **written** chapter each way, inside the same series, labelled "Previous chapter" / "Next chapter".
-**An article's own `prev:` / `next:` always wins** — nothing typed is ever overwritten — and an article that is not a series
-chapter (age notes, the criticism articles) is untouched. Adding this changed exactly four pages.
+**An article's own `prev:` / `next:` always wins** — nothing typed is ever overwritten. **Extended 2026-12-04:** American
+Literature and Indian English Literature articles follow their separate `mcqSpec.json` age lists; History of Literary Criticism
+follows `criticismHistory.json`. These links say "Previous article" / "Next article" and use each target article's own title from
+`notesIndex.js`. Only existing articles are linked, within the same series. This filled the missing navigation on 19 articles
+(5 American, 6 Indian English, 8 criticism history); the other 36 articles and all other built pages were unchanged.
 
 **2. Editing a published article from the browser.** `/admin/upload-article/?edit=<slug>` (and `&folder=ages`) asks the
 function for that article's text with `action: "read"` — admin-only, read-only — puts it in the paste box, fills the address,

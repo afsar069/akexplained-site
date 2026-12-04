@@ -4,7 +4,20 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature live on main; taxonomy nodes applied; the master-reference drift fixed)_
+_Last updated: 2026-12-04 (article navigation ready on its branch; World Literature live; master-reference drift fixed)_
+
+## Article Previous / Next links — 2026-12-04 (ready on `codex/article-navigation`, not merged)
+
+- Audited all **55 notes articles** on current main (`2030b76`): **19 had no navigation at the end** — all 5 American
+  Literature articles, all 6 Indian English Literature articles and all 8 History of Literary Criticism articles.
+- Extended the existing `_data/eleventyComputed.js` fallback to these three series. Their existing registries supply the order,
+  `notesIndex.js` supplies the article titles, and only written articles are linked. Each series stays separate; the first and
+  last articles have only the available neighbour. Explicit `prev:` / `next:` links still win.
+- **Validation:** clean Eleventy build (1506 pages); all 55 articles now have end navigation; exactly the 19 affected HTML pages
+  changed, with the other built files byte-identical. All **104,732 internal link occurrences** resolved, including redirects.
+  Playwright with mocked Supabase passed **38 article/viewport checks** (375px and 1280px) and **64 forward/back link clicks**;
+  labels, titles, end placement, series boundaries and touch targets passed. All **56 existing front-matter links** were preserved.
+- No database or access changes. Publication awaits a merge to `main` under rule 5.
 
 ## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
 
