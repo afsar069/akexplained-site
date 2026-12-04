@@ -236,12 +236,14 @@ def check_set(path, d, anchors, count):
     if d['setId'] != '%s-set-%s' % (d['age'], d['setNumber']): err(w, 'setId must be "<age>-set-<number>", here "%s-set-%s"' % (d['age'], d['setNumber']))
     # Most ages read from one notes article. A hub that gathers several chapters points at its own part page
     # instead (the "notesHref" of _data/mcqSpec.json, which _data/mcqAges.js already honours), so a Literary
-    # A criticism set's notes link is /literary-criticism/<series>/<part>/ and a World Literature set's is
-    # /world-literature/<region>/: both are right, not a mistake.
-    if not (d['notes'].endswith('/') and (d['notes'].startswith('/notes/') or d['notes'].startswith('/literary-criticism/')
-                                          or d['notes'].startswith('/world-literature/'))):
+    # A criticism set's notes link is /literary-criticism/<series>/<part>/. A World Literature set's is its
+    # region's section on the hub, /world-literature/#<region> (a region has no page of its own since
+    # 2026-12-04; the old /world-literature/<region>/ addresses only redirect there). Both are right.
+    nt = d['notes']
+    if not ((nt.endswith('/') and (nt.startswith('/notes/') or nt.startswith('/literary-criticism/')))
+            or re.match(r'^/world-literature/#[a-z0-9-]+$', nt)):
         err(w, '"notes" must look like /notes/<article>/ (or /literary-criticism/<series>/<part>/ for a criticism hub, '
-               'or /world-literature/<region>/ for a World Literature hub)')
+               'or /world-literature/#<region> for a World Literature hub)')
     if d['level'] not in LEVELS: err(w, 'level must be one of %s' % ', '.join(LEVELS))
     elif d['levelName'] != d['level'].capitalize(): err(w, 'levelName must be "%s"' % d['level'].capitalize())
     if len(d['levelNote']) > 140: warn(w, 'levelNote is long; keep it to one short sentence')

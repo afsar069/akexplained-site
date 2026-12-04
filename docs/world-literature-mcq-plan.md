@@ -42,7 +42,7 @@ This is the fifth copy of the series pattern, so nothing was invented:
   taxonomy `period` node — exactly as for the American and Indian English ages. A set id is
   `<region>-set-N` (`greek-literature-set-3`).
 - **Set 1 of every hub covers the whole region** (easy + medium). The rest are contiguous blocks of that
-  region's own cards, in the order of time the region page already runs in.
+  region's own cards, in the order of time the region's hub section already runs in.
 - **Fifty questions at each level**, as for the British, American and Indian English sets.
 - **The first two sets of a hub are easy + medium, the later ones medium + hard** (the American and
   Indian English pattern).
@@ -89,10 +89,10 @@ address broke; only the card numbers moved):
   because a set number is only ever appended.
 - **The series goes into the UGC NET skill zip.** "NET skill ko zip me lana". `tools/build_skill_zip.py` now
   accepts `tradition` `world`, so the zip's `site-ages.md` has 34 rows (20 British ages + 14 regions) and
-  `site-plan.md` / `site-plan.json` carry all 65 sets, with each row's `notes` being its region page. Three
+  `site-plan.md` / `site-plan.json` carry all 65 sets, with each row's `notes` being its region's section on the hub (`/world-literature/#<region>`). Three
   gates in `tools/mcq-skill/validate_mcq.py` learned the series: the 14 hubs are in `HUB_PERIODS` as
-  `{slug: {slug}}` (a region's only `periodId` is its own slug), and `/world-literature/<region>/` is accepted
-  as a `notes` address. A World Literature set leaves `topicRead` empty, because no region article is written
+  `{slug: {slug}}` (a region's only `periodId` is its own slug), and `/world-literature/#<region>` is accepted
+  as a `notes` address (the old `/world-literature/<region>/` page was removed on 2026-12-04 and only redirects). A World Literature set leaves `topicRead` empty, because no region article is written
   yet. Proved the same day: a 50-question Greek file with `periodId: greek-literature` and `topicId: homer`
   passes `validate_mcq.py` with **no errors**.
 - **It has its own dashboard level.** "dashboard level me bhi World Literature add kar do". Two level cards
