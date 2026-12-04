@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-psychoanalytic/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Imagined scene of an empty chair and a cracked mirror, inspired by the article’s opening dream."
 title: Psychoanalytic Criticism
 description: A guide to psychoanalytic criticism, the unconscious, desire and poetic influence, for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory

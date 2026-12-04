@@ -55,11 +55,41 @@ const parts = [
     image: "culture-class-and-ideology",
     alt: "Painted interpretation of a street market and an art gallery with a newspaper between them.",
     chapters: [
-      { title: "Introduction to Cultural Studies", people: "", slug: "cultural-studies-introduction" },
-      { title: "Raymond Williams: Meanings of Culture and Structure of Feeling", people: "<i>Culture and Society</i> · <i>The Long Revolution</i> · <i>Keywords</i> · <i>Marxism and Literature</i>", slug: "cultural-studies-raymond-williams" },
-      { title: "Cultural Studies: the Birmingham School", people: "Hoggart · Williams · Hall · Thompson", slug: "cultural-studies-birmingham-school" },
-      { title: "Ideology and Hegemony", people: "Gramsci", slug: "cultural-studies-ideology-hegemony" },
-      { title: "Bourdieu: Class, Taste and Cultural Capital", people: "", slug: "cultural-studies-bourdieu" }
+      {
+        title: "Introduction to Cultural Studies",
+        people: "",
+        slug: "cultural-studies-introduction",
+        image: "cultural-studies-introduction",
+        alt: "Painted interpretation of a radio, a noticeboard and household objects at a market."
+      },
+      {
+        title: "Raymond Williams: Meanings of Culture and Structure of Feeling",
+        people: "<i>Culture and Society</i> · <i>The Long Revolution</i> · <i>Keywords</i> · <i>Marxism and Literature</i>",
+        slug: "cultural-studies-raymond-williams",
+        image: "cultural-studies-raymond-williams",
+        alt: "Painted interpretation of a radio and a notebook overlooking a Welsh valley."
+      },
+      {
+        title: "Cultural Studies: the Birmingham School",
+        people: "Hoggart · Williams · Hall · Thompson",
+        slug: "cultural-studies-birmingham-school",
+        image: "cultural-studies-birmingham-school",
+        alt: "Painted interpretation of students talking around a table in a Birmingham seminar room."
+      },
+      {
+        title: "Ideology and Hegemony",
+        people: "Gramsci",
+        slug: "cultural-studies-ideology-hegemony",
+        image: "cultural-studies-ideology-hegemony",
+        alt: "Painted interpretation of shadows cast beside a newspaper stand, a doorway and a public clock."
+      },
+      {
+        title: "Bourdieu: Class, Taste and Cultural Capital",
+        people: "",
+        slug: "cultural-studies-bourdieu",
+        image: "cultural-studies-bourdieu",
+        alt: "Painted interpretation of work boots and dress shoes in front of an art gallery."
+      }
     ]
   },
   {
@@ -70,10 +100,34 @@ const parts = [
     image: "popular-culture-media-and-subculture",
     alt: "Painted interpretation of a young person making a fanzine beside a television and records.",
     chapters: [
-      { title: "The Frankfurt School and Critical Theory", people: "Adorno · Horkheimer · Marcuse · Benjamin · Habermas", slug: "cultural-studies-frankfurt-school" },
-      { title: "Popular Culture, Media and Consumer Society", people: "Barthes's <i>Mythologies</i> · McLuhan · Fiske", slug: "cultural-studies-popular-culture-media" },
-      { title: "Media and Audiences: Encoding and Decoding", people: "Hall", slug: "cultural-studies-media-audiences" },
-      { title: "Subculture", people: "Hebdige's <i>Subculture</i>", slug: "cultural-studies-subculture" }
+      {
+        title: "The Frankfurt School and Critical Theory",
+        people: "Adorno · Horkheimer · Marcuse · Benjamin · Habermas",
+        slug: "cultural-studies-frankfurt-school",
+        image: "cultural-studies-frankfurt-school",
+        alt: "Painted interpretation of a film reel and a ticket beside a row of cinema seats."
+      },
+      {
+        title: "Popular Culture, Media and Consumer Society",
+        people: "Barthes's <i>Mythologies</i> · McLuhan · Fiske",
+        slug: "cultural-studies-popular-culture-media",
+        image: "cultural-studies-popular-culture-media",
+        alt: "Painted interpretation of radios and shop windows in a mid-century arcade."
+      },
+      {
+        title: "Media and Audiences: Encoding and Decoding",
+        people: "Hall",
+        slug: "cultural-studies-media-audiences",
+        image: "cultural-studies-media-audiences",
+        alt: "Painted interpretation of two groups watching the same television broadcast."
+      },
+      {
+        title: "Subculture",
+        people: "Hebdige's <i>Subculture</i>",
+        slug: "cultural-studies-subculture",
+        image: "cultural-studies-subculture",
+        alt: "Painted interpretation of young people trading handmade magazines and pins on a street corner."
+      }
     ]
   },
   {
@@ -84,9 +138,27 @@ const parts = [
     image: "identity-diaspora-and-globalisation",
     alt: "Painted interpretation of travellers with luggage beneath a world map of connected routes.",
     chapters: [
-      { title: "Gender and Identity", people: "", slug: "cultural-studies-gender-identity" },
-      { title: "Race, Ethnicity and Culture", people: "Hall's <i>Policing the Crisis</i> · <i>The Empire Strikes Back</i>", slug: "cultural-studies-race-ethnicity" },
-      { title: "Nation, Diaspora and Globalisation", people: "Anderson · Gilroy · Appadurai · Brah", slug: "cultural-studies-nation-diaspora-globalisation" }
+      {
+        title: "Gender and Identity",
+        people: "",
+        slug: "cultural-studies-gender-identity",
+        image: "cultural-studies-gender-identity",
+        alt: "Painted interpretation of different outfits reflected in a dressing-room mirror beside an open diary."
+      },
+      {
+        title: "Race, Ethnicity and Culture",
+        people: "Hall's <i>Policing the Crisis</i> · <i>The Empire Strikes Back</i>",
+        slug: "cultural-studies-race-ethnicity",
+        image: "cultural-studies-race-ethnicity",
+        alt: "Painted interpretation of people from several generations sharing family photographs."
+      },
+      {
+        title: "Nation, Diaspora and Globalisation",
+        people: "Anderson · Gilroy · Appadurai · Brah",
+        slug: "cultural-studies-nation-diaspora-globalisation",
+        image: "cultural-studies-nation-diaspora-globalisation",
+        alt: "Painted interpretation of a suitcase, letters and a map with routes drawn across it."
+      }
     ]
   }
 ];

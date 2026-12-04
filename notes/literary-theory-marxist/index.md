@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-marxist/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Painted interpretation of printing and labour in an industrial workshop."
 title: Marxist Literary Theory
 description: A simple guide to Marxist literary theory, class, ideology and literary form, for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory
