@@ -11,11 +11,13 @@
 const literaryTheory = require("./literaryTheory.js");
 const culturalStudies = require("./culturalStudies.js");
 const indianPoetics = require("./indianPoetics.js");
+const worldLiterature = require("./worldLiterature.js");
 
 const SERIES = [
   ["Literary Theory", literaryTheory],
   ["Cultural Studies", culturalStudies],
   ["Indian Poetics", indianPoetics],
+  ["World Literature", worldLiterature],
 ];
 
 // Do naam ek hi cheez hain ya nahi, ye dekhne ke liye unhe ek saade roop me le aao.
