@@ -4,7 +4,61 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (UP PGT marked complete and off the build list)_
+_Last updated: 2026-12-04 (World Literature section built; its ten taxonomy nodes await the owner's approval)_
+
+## World Literature — a new section, 2026-12-04 (on branch `claude/world-literature-build`, **NOT merged**)
+
+- **What the owner asked for (Hinglish):** "ek alag section banega word literature ka ek pura page jo literary theory ki trah
+  menu me list hoga .. ye ek hub page hoga jisme greek roman african australiaan or jo bhi list m aata hai unke cards honge jab
+  usar unko kholega to unke andar topic milenge hai country ke . Ye english literature m aata hia or hamro website pura literature
+  leke chalti hai na ke sirf ugc net or ye net m bhi hai to agr taggigg nahi to tagging plan bnao or tag bhi karna hai uska
+  structure bhi dekho.. or build karo". Earlier: "world wise bnana hai cards", "pehle article plan kro ... topic plan baad m krenge".
+- **What was built:** `/world-literature/`, a hub of **14 region cards**, each opening its own page of chapters and the topics
+  under them — **58 chapters, 313 topics**, every one Coming soon. Ten regions are read in English translation (Greek, Roman,
+  French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian) and four are written in
+  English (African, Australian and New Zealand, Canadian, Caribbean). Menu item added in all three places, right after Literary
+  Criticism. One registry `_data/worldLiterature.js` drives everything; the sitemap lines are a loop, not typed. Full behaviour:
+  CLAUDE.md rule 3. Full plan and evidence: `docs/world-literature-scope.md`.
+- **No new page pattern.** It is the fourth copy of the Literary Theory / Cultural Studies / Indian Poetics shape, through the same
+  shared include `_includes/ltx-part.njk`, which learned two optional words (`series.unit`, `series.unitPlural`) so a "Part" can
+  read as a "Region". Left out, the include prints its old text exactly: the built site was diffed against `main` and, apart from
+  the new folder, **every existing page differs only by the new menu `<li>`** — 1490 pages checked, and only three changed for a
+  real reason (`sitemap.xml`, and the two `/admin/` article pages, which now know the 58 new planned chapters).
+- **NET, checked from the source, not from memory (rule 14):** the official UGC NET Bureau syllabus for English (code 30) was
+  downloaded and read in this session (`https://ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/30/English_English.pdf`; the
+  `www.` host is blocked by the environment's network policy, the bare host is allowed). **It gives only the ten unit titles, with
+  no topic and no author under any of them**, and its own note says the first four units "will cover all literatures in English".
+  **So the owner is right that there is no World Literature unit, but the second half of their sentence — that it is in the
+  syllabus — is not true of the official text, and the site does not say it.** What the site says instead is what the papers do:
+  our own free 2012 English papers carry **sixteen** questions on world writers (Goethe and Herder on the concept of "World
+  Literature", Judith Wright, Patrick White, Tolstoy, Dante, Brecht, Kafka, Homer, Aristophanes, Dostoevsky, Borges, Aristotle,
+  Rilke and more), each one listed with its question number in the scope doc.
+- **Tagging — WAITING ON THE OWNER.** Four of the fourteen regions already have nodes: African, Australian, Canadian and
+  Caribbean are `kind = 'period'` under `new-literatures-in-english` (they are written in English), with writers and works under
+  them. Nothing about them is touched. The other ten need **one `period` node each under `world-literature`** (the area had no
+  sub-structure at all — just nine writers sitting directly under it). The migration
+  `supabase/migrations/20261204120000_add_world_literature_region_nodes.sql` is written and **tested on a scratch local Postgres
+  16** with every earlier topic migration run first: **1738 rows before, 1748 after, a second run changed nothing, 0 orphans, and
+  all 14 region card nodes resolve as `kind = 'period'`** (what `mcq_papers_check_body` needs of a `periodId`). **It has NOT been
+  applied to the live database** (rule 11: the owner approves the names first). The CSVs
+  (`taxonomy-world-literature.csv`, `taxonomy-master-reference.csv`, the tagger skill's copy) and the skill zip were **deliberately
+  left alone** — the master reference is the list of *valid* ids, and the build gate reads it. When the owner says yes: apply,
+  read back, run the advisors, update the three CSVs and run `python3 tools/build_skill_zip.py` in the same commit. (That zip was
+  already reported out of date before this branch, over the 2026-12-03 `validate_mcq.py` fix; rebuilding it carries both.)
+- **Also still to ask:** whether to re-parent the nine existing writers under their regions (Chekhov → Russian, Moliere / Bodel /
+  Froissart → French, Petrarch / Pico → Italian, Ibsen → Scandinavian; Erasmus and Hugh of Saint Victor wrote in Latin and would
+  stay). Nothing was moved, because moving a node changes live data; the Indian English change of 2026-11-24 left its own five
+  nodes alone in the same way. No id changes either way, so no tagged question is affected.
+- **Not built, by design:** no MCQ sets, no `_data/mcqSpec.json` entries, no upload slots (the owner said topics and sets come
+  later), no artwork (cards show their number on a plain tinted panel, which is a finished look), no writer pages.
+- **Checked:** `npx @11ty/eleventy` clean (1506 files, 15 new); **no new broken internal links** (the five "broken" targets are the
+  same five as on `main` — four `/go/*` `_redirects` rules and one JS placeholder); **124 Playwright checks** passed — the hub and
+  its 14 cards, the menu item on four built pages and on `404.html` and in the open drawer at 375px, all 14 region pages at 200
+  with one `h1` each, the printed totals (58 chapters and 313 topics counted on the pages themselves), every Coming-soon card
+  linking nowhere, the crumbs, prev/next on regions 1 and 14, the sitemap's 15 lines, the three sibling series still reading
+  "Part", and no sideways scroll at 375px on three pages.
+- **Not proven from a session:** the live site (rule 14). After a merge the owner should look at
+  **https://akexplained.com/world-literature/**.
 
 ## UP PGT is COMPLETE — off the build list, 2026-12-04 (owner's word)
 

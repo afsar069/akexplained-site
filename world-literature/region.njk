@@ -1,0 +1,25 @@
+---
+layout: world-literature-layout.njk
+pagination:
+  data: worldLiterature
+  size: 1
+  alias: part
+permalink: "/world-literature/{{ part.slug }}/index.html"
+eleventyComputed:
+  title: "{{ part.name }}"
+  description: "{{ part.summary }} Region {{ part.number }} of the World Literature notes, with {{ part.count }} chapters, for BA, MA and UGC-NET students."
+  crumb_label: "{{ part.name }}"
+---
+{#- Dhancha _includes/ltx-part.njk me hai (Literary Theory, Cultural Studies aur Indian Poetics ke
+    part pages ke saath saanjha). `unit` se wahi include "Part" ki jagah "Region" likhta hai, aur
+    `note` us region ki apni line hai (registry me banti hai): kitne chapter, aur ye literature
+    translation me padhi jaati hai ya English me likhi gayi hai. -#}
+{% set series = {
+  name: "World Literature",
+  parts: worldLiterature,
+  back: "/world-literature/",
+  unit: "Region",
+  unitPlural: "regions",
+  note: part.note
+} %}
+{% include "ltx-part.njk" %}

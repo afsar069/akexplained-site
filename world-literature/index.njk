@@ -1,0 +1,51 @@
+---
+layout: world-literature-layout.njk
+title: "World Literature"
+description: "World literature for English students — Greek, Roman, French, Russian, German, Italian, Spanish and Latin American, Scandinavian, East Asian, West Asian, African, Australian, Canadian and Caribbean writing, region by region."
+---
+{#- Hub: ek grid, region cards (owner, 2026-12-04: "world wise bnana hai cards"). Har card
+    apna region page kholta hai, jahan us region ke chapters aur unke topics hain. Sab kuch
+    _data/worldLiterature.js se — koi card aur koi number yahan haath se nahi likha. -#}
+{% set regionCardImageSizes = "(max-width: 559px) 84px, (max-width: 860px) calc((100vw - 108px) / 2), (max-width: 1023px) calc((100vw - 148px) / 3), (max-width: 1120px) calc((100vw - 420px) / 3), min(248px, calc((100vw - 460px) / 4))" %}
+
+<section class="pagehead">
+  <span class="mark" aria-hidden="true">W</span>
+  <div class="wrap">
+    <p class="eyebrow">English Literature &middot; Notes</p>
+    <h1>World Literature</h1>
+    <p class="lede">English literature has never stood alone. Chaucer read Dante and Boccaccio, the Elizabethans worked from Seneca, Pope answered Horace and Juvenal, and Shaw learned from Ibsen. These notes take the rest of the world's literature region by region, so the names you meet in an English paper are names you already know.</p>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--border)">
+  <div class="wrap">
+    <h2>Browse by region</h2>
+    <p>One card for each region. Open a card to see that region's chapters and the topics each one covers. Some of these literatures are read in English translation; others — African, Australian, New Zealand, Canadian and Caribbean writing — were written in English, and each region page says which.</p>
+    <div class="grid ltx-cards">
+      {%- for region in worldLiterature %}
+      <a class="ltx-card" href="{{ region.href }}">
+        {%- if region.picture %}
+        <span class="ltx-thumb"><img src="{{ region.picture.src }}" srcset="{{ region.picture.small }} 240w, {{ region.picture.src }} 480w" sizes="{{ regionCardImageSizes }}" alt="{{ region.picture.alt }}" width="480" height="300" loading="lazy"><span class="ltx-tag">Region {{ region.number }}</span></span>
+        {%- else %}
+        <span class="ltx-thumb ltx-thumb-plain" aria-hidden="true"><span class="ltx-fig">{{ region.number }}</span></span>
+        {%- endif %}
+        <span class="ltx-meta">{{ region.count }} chapters</span>
+        <span class="ltx-name">{{ region.name }}</span>
+        <span class="ltx-sum">{{ region.summary }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="meta">{{ worldLiteratureTotals.regions }} regions &middot; {{ worldLiteratureTotals.chapters }} chapters &middot; {{ worldLiteratureTotals.topics }} topics planned{% if worldLiteratureTotals.live == 0 %} &middot; Articles coming soon{% endif %}</p>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,var(--cream),var(--bg));border-top:1px solid var(--border)">
+  <div class="wrap">
+    <h2>Where world literature meets the English syllabus</h2>
+    <p>The idea of a single literature of the world is itself part of the syllabus. Goethe gave it the name <i>Weltliteratur</i>, and a UGC NET English paper has asked whom the concept is associated with.</p>
+    <p>There is no World Literature unit in the official UGC NET English syllabus. That syllabus (subject code 30) gives only its ten unit titles, with no topics and no authors under them, and a note that the first four units &ldquo;will cover all literatures in English&rdquo;. So nothing on this page is an official syllabus heading.</p>
+    <p>What is true is that the papers themselves ask these questions. In the two 2012 English papers, which you can take free on this site, there are questions on Homer, Aristophanes, Aristotle, Dante, Goethe, Tolstoy, Dostoevsky, Chekhov, Kafka, Rilke, Brecht, Borges, Judith Wright and Patrick White. World writers also stand behind three of the units by their nature: Greek and Roman critics in Literary Criticism, post-war European thinkers in Literary Theory, and the drama and fiction of other countries wherever a comparison is asked for.</p>
+    <p>So read this section as literature first, and as exam preparation second. That is why it sits beside the British, American and Indian English notes rather than inside an exam hub.</p>
+    <p class="meta">Linked: <a href="/exams/net/syllabus/">the UGC NET syllabus page</a> &middot; <a href="/exams/net/english-pyqs/">UGC NET English previous-year papers</a> &middot; <a href="/literary-criticism/">Literary Criticism</a> &middot; <a href="/english-literature/">the English Literature timeline</a></p>
+  </div>
+</section>
