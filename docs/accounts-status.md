@@ -4,7 +4,20 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Trial countdown fix prepared; Homepage statistics strip, PR #353)_
+_Last updated: 2026-12-04 (Homepage literature previews prepared; trial countdown and upgrade banner, PR #355)_
+
+## Homepage literature previews — 2026-12-04 (feature branch)
+
+- The owner asked to remove the More arrow from **Indian English Literature by Ages** and **History of
+  Literary Criticism**. Each homepage section now has its first five cards in a static grid. The heading links
+  open the complete Indian timeline and all criticism notes. Both links stay visible on phones.
+- Removed the two slider controls, the off-screen homepage cards and the shared slider code. The complete
+  pages hold all six Indian English cards and all eight History cards.
+- Validation: clean Eleventy build and browser checks at 320, 375, 560, 768, 1280 and 1833px. Both full-page
+  links open and all original cards are present at their destinations. All five homepage cards and the links
+  also work without JavaScript. No sideways scroll or page errors. All **150,278 internal references** across
+  **1,637 HTML pages** resolve. The built output changes only `index.html`, `assets/home.css` and
+  `assets/home.js`, ignoring cache stamps. Branch: `codex/home-literature-previews`.
 
 ## Green trial countdown — 2026-12-04
 

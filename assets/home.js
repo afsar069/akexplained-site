@@ -453,54 +453,6 @@
     grid.innerHTML = ageCardsHtml(americanAges);
   }
 
-  /* Indian English Literature (owner, 2026-11-23): paanch card dikhte hain, baaki (abhi chhatha) slide button se khulte hain.
-     Card seedha index.html me hain (yahan se nahi bante: purani cached home.js ke saath band khali dikha tha), yahan sirf slide button chalta hai.
-     Track ek seedhi line hai jo side me scroll hoti hai (touch, trackpad aur keyboard bhi chalte hain). Gol button:
-       - abhi card baaki hain: "slide" -> track aage khisakta hai (ek baar me utne card jitne dikh rahe hain; aakhir me clamp hota hai,
-         isliye 6 card par ek hi card khisakta hai: line me paanch hi rehte hain, pehla chhup jata hai aur chhatha aa jata hai);
-       - aakhri card dikh gaya (ya sab card pehle se dikh rahe hain): wahi button /english-literature/ ka link ban jata hai.
-     Peeche jane ke liye chhota "<" button tabhi dikhta hai jab track aage khisak chuka ho. Phone par track seedhi list hai
-     (CSS sirf pehle paanch card dikhati hai), isliye wahan sirf neeche timeline ka link dikhta hai.
-     JavaScript na chale to bhi card dikhte hain (aur side me scroll hote hain) aur timeline ka link kaam karta hai. */
-  /* Ek slider band chalata hai (Indian English ages, History of Literary Criticism). `name` = id ka shuruaati hissa,
-     jaise 'indian' -> indianTrack / indianPrev / indianNext / indianEnd / indianCap. `endCap` = aakhir me chhoti patti ka text. */
-  function setupSlider(name, endCap) {
-    const track = document.getElementById(name + 'Track');
-    const prev = document.getElementById(name + 'Prev');
-    const next = document.getElementById(name + 'Next');
-    const end = document.getElementById(name + 'End');
-    const cap = document.getElementById(name + 'Cap');
-    if (!track || !prev || !next || !end) return;
-
-    function update() {
-      const max = track.scrollWidth - track.clientWidth;
-      const slideable = max > 2;                              // koi card nazar ke bahar hai
-      const atStart = track.scrollLeft <= 2;
-      const atEnd = !slideable || track.scrollLeft >= max - 2;
-      prev.hidden = !slideable || atStart;
-      next.hidden = atEnd;
-      end.hidden = !atEnd;
-      if (cap) cap.textContent = atEnd ? endCap : 'More';
-    }
-
-    function moveBy(sign) {
-      const cards = track.querySelectorAll('.agecard');
-      if (!cards.length) return;
-      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;   // card + gap
-      const gap = Math.max(0, step - cards[0].offsetWidth);
-      const shown = Math.max(1, Math.floor((track.clientWidth + gap) / step + 0.01));                 // kitne card dikh rahe hain
-      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      track.scrollBy({ left: sign * shown * step, behavior: smooth ? 'smooth' : 'auto' });
-    }
-
-    next.addEventListener('click', function () { moveBy(1); });
-    prev.addEventListener('click', function () { moveBy(-1); });
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    window.addEventListener('load', update);                  // tasveerein aane ke baad bhi ek baar dekho
-    update();
-  }
-
   function renderAges() {
     const grid = document.getElementById('ageGrid');
     if (!grid) return;
@@ -717,8 +669,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderAges();
     renderAmericanAges();
-    setupSlider('indian', 'Full timeline');
-    setupSlider('criticism', 'All notes');
     renderVideos();
     loadReviews().then(renderReviews);
     renderBirthday();
