@@ -4,7 +4,7 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature MCQs planned: 14 hubs, 65 sets; 359 cards; all 219 writer taxonomy nodes applied)_
+_Last updated: 2026-12-04 (World Literature: 14 MCQ hubs / 65 sets planned, its own dashboard level, in the NET skill zip; 359 cards)_
 
 ## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
 
@@ -62,6 +62,14 @@ _Last updated: 2026-12-04 (World Literature MCQs planned: 14 hubs, 65 sets; 359 
     65 sets; `validate_mcq.py` learned the 14 hubs (`periodId` = the region's own slug) and accepts `/world-literature/<region>/` as a
     `notes` address; a 50-question Greek file passes it with no errors. **Still open:** whether World Literature joins a **dashboard
     level** (the owner answered only the skill-zip half), and whether to approve concept nodes for the 75 topic cards and re-tag later.
+  - **It has its own dashboard level since 2026-12-04** (owner: "dashboard level me bhi World Literature add kar do"). Two level cards now:
+    *Your level in English literature* (20 British ages) and *Your level in world literature* (14 regions). **The same model, not a new one** —
+    the same two gates (60% answered, 60% right, by the latest answer), the same five-stage ladder and the same `computeBritish()`, which was
+    already journey-agnostic. `tools/build-syllabus.js` writes a second file, `assets/syllabus-world.json`; a region has no Daily bank, so
+    `dailyTotal` is 0 and it carries no id prefix, and its pool is only its live MCQ sets. The card's nouns come from the syllabus, so the
+    British card reads exactly as before. **The World card is hidden until its pool is real** — with no live set it would measure nothing — and
+    it appears the moment the owner marks the first World set Live, with **no rebuild** (rule 17), then hides again on Draft or for a student
+    with no pass. Browser-tested: 37 checks. **Not built:** a "progress by region" card and a `/dashboard/regions/` list (ask the owner).
   - **The article and MCQ upload engines already cover it** (the owner asked for both on 2026-12-04; nothing new was needed):
     `/admin/upload-article/` checks a World Literature address against the 359 planned slugs in `_data/articlePlan.js`, `/admin/articles/`
     lists all 359 chapters still to write, and a card opens by itself once its article exists (rule 24). For the sets,

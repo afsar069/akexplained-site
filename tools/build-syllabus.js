@@ -45,13 +45,18 @@ const ORDER = [
 
 // The live MCQ questions of each age, from the registry and the question files.
 // Returns [{ slug, total }] in registry order (one per age; total 0 = no live set yet).
-function mcqPools(root) {
+function mcqPools(root, tradition) {
   const spec = JSON.parse(fs.readFileSync(path.join(root, '_data', 'mcqSpec.json'), 'utf8'));
   const qdir = path.join(root, 'assets', 'questions');
-  // Only the 20 British ages (no "tradition", or "british"): the American ages ("tradition": "american", owner
-  // 2026-11-23) and the Indian English ones ("tradition": "indian", owner 2026-11-24) are separate series
-  // and are not part of the British level pool.
-  return (spec.ages || []).filter(function (age) { return !age.tradition || age.tradition === 'british'; }).map(function (age) {
+  // One series at a time. British = no "tradition", or "british". World Literature = "world" (owner,
+  // 2026-12-04: "dashboard level me bhi World Literature add kar do") and it has its own level, its own
+  // file and its own ladder; its answers never enter the British pool. The American ("american", owner
+  // 2026-11-23), Indian English ("indian", 2026-11-24) and Literary Criticism series have no level yet.
+  const want = tradition || 'british';
+  return (spec.ages || []).filter(function (age) {
+    const t = age.tradition || 'british';
+    return t === want;
+  }).map(function (age) {
     let total = 0;
     const ids = {};
     const liveSets = [];                                        // what went into `total`, set by set (see below)
@@ -83,9 +88,67 @@ function mcqPools(root) {
   });
 }
 
+/* ------------------------------------------------------------
+   World Literature (owner, 2026-12-04). Same model, second journey.
+
+   The 14 regions of /world-literature/, each worth an equal share (100 / 14).
+   A region is "cleared" on the same two gates as a British age: 60% of its
+   questions answered and 60% of those right, by the latest answer.
+
+   What is DIFFERENT, and why it is not a new model:
+     - A region has NO Daily bank, so `dailyTotal` is 0 and there is no id
+       prefix. The pool is only its live MCQ sets. `prefix` is left out, so the
+       dashboard registers no Daily key for it (a Daily id can never carry a
+       hyphen in its first part anyway).
+     - A region's MCQ slug IS its own slug, so an id like
+       `greek-literature-set-3-m-07` is matched by the dashboard's existing MCQ
+       rule with no change.
+
+   Nothing is promised that does not exist: with no live set a region's total is
+   0, and the dashboard shows the World level card only once the pool is real.
+   Because `applyLiveCatalog` adds any live set of a known `mcqSlug`, the card
+   appears the moment the owner marks the first World set Live, with no rebuild.
+   ------------------------------------------------------------ */
+function buildWorld(root) {
+  const mcq = mcqPools(root, 'world');
+  const regions = require(path.join(root, '_data', 'worldLiterature.js'));
+  if (mcq.length !== regions.length) {
+    throw new Error('[syllabus] the MCQ registry has ' + mcq.length + ' World Literature hubs but the registry has ' +
+      regions.length + ' regions — the two must stay in step (CLAUDE.md, section 3)');
+  }
+  const byRegion = {};
+  regions.forEach(function (r) { byRegion[r.slug] = r; });
+  const ages = mcq.map(function (m) {
+    const r = byRegion[m.slug];
+    if (!r) throw new Error('[syllabus] World Literature hub "' + m.slug + '" is not a region of _data/worldLiterature.js');
+    return {
+      slug: m.slug, name: r.name,
+      dailyTotal: 0, mcqSlug: m.slug, mcqTotal: m.total,
+      liveSets: m.liveSets || [],
+      total: m.total
+    };
+  });
+  const out = {
+    journey: 'world',
+    name: 'World Literature',
+    unit: 'region',                                    // the dashboard's wording: "region" / "regions"
+    unitPlural: 'regions',
+    coverGate: 0.6,
+    accGate: 0.6,
+    ladder: ['Beginner', 'Reader', 'Scholar', 'Critic', 'Master'],
+    ages: ages
+  };
+  fs.writeFileSync(path.join(root, 'assets', 'syllabus-world.json'), JSON.stringify(out, null, 2) + '\n');
+  return {
+    regions: ages.length,
+    mcq: ages.reduce(function (n, a) { return n + a.mcqTotal; }, 0),
+    open: ages.filter(function (a) { return a.mcqTotal > 0; }).map(function (a) { return a.slug + ' (' + a.mcqTotal + ')'; })
+  };
+}
+
 module.exports = function buildSyllabus(root) {
   const dir = path.join(root, 'assets', 'instant');
-  const mcq = mcqPools(root);
+  const mcq = mcqPools(root, 'british');
   if (mcq.length !== ORDER.length) {
     throw new Error('[syllabus] the MCQ registry has ' + mcq.length + ' ages but the Daily list has ' + ORDER.length +
       ' — the two lists must stay in step (CLAUDE.md, section 3)');
@@ -138,7 +201,9 @@ module.exports = function buildSyllabus(root) {
     ages: ages
   };
   fs.writeFileSync(path.join(root, 'assets', 'syllabus-british.json'), JSON.stringify(out, null, 2) + '\n');
+  const world = buildWorld(root);
   return {
+    world: world,
     ages: ages.length,
     questions: ages.reduce(function (n, a) { return n + a.dailyTotal; }, 0),
     mcq: ages.reduce(function (n, a) { return n + a.mcqTotal; }, 0),
