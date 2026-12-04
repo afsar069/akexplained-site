@@ -4,7 +4,22 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Homepage literature previews prepared; trial countdown and upgrade banner, PR #355)_
+_Last updated: 2026-12-04 (Homepage Literary Criticism and World Literature hub cards prepared)_
+
+## Homepage Literary Criticism and World Literature — 2026-12-04 (feature branch)
+
+- The owner asked to replace the History of Literary Criticism period preview with **Literary Criticism**,
+  showing one image-and-name card for each hub. It has five cards, including the existing Key Terms & Concepts
+  hub. The following **World Literature** section has all 14 regions. Each card opens its matching hub or
+  section on the complete page. Both sections use five cards per row on wide screens and fill the final row.
+- `_data/homeCriticismHubs.js` reuses existing criticism artwork; World Literature reads the region registry
+  directly. `_includes/home-literature-hubs.njk` renders both sections. The cards contain a picture and title.
+  All 38 responsive picture sources exist and are below 200 KB.
+- Validation: clean Eleventy build; nine viewport widths from 320 to 1833px; all 19 card clicks reach their
+  destinations; images load and the cards work without JavaScript. No horizontal overflow or page errors.
+  All 150,339 internal references across 1,637 HTML pages resolve. Built output changes only the homepage
+  and `assets/home.css`, ignoring cache stamps.
+- Branch: `codex/home-literature-hub-cards`. Awaiting merge approval.
 
 ## Homepage literature previews — 2026-12-04 (feature branch)
 
