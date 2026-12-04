@@ -133,7 +133,7 @@ Deliberate groupings, each of which the owner may split: China, Japan and Korea 
 card; Arabic, Persian, Hebrew and Turkish share the **West Asian** card; Spain and Latin America share one
 card, because they share a language.
 
-## Tagging: the structure, and the ten nodes that need the owner's approval
+## Tagging: the structure, and the ten nodes (approved and applied, 2026-12-04)
 
 Today the area `world-literature` in `supabase/data/taxonomy-master-reference.csv` has **no sub-structure at
 all**: nine writer nodes sit directly under it (`anton-chekhov`, `desiderius-erasmus`, `francesco-petrarch`,
@@ -146,7 +146,7 @@ Canadian and Caribbean literature are written in English, so they are `kind = 'p
 `new-literatures-in-english`, each with writers and works beneath it — 77 rows in all. Those four cards tag
 to the nodes that already exist. Nothing about them is touched or duplicated.
 
-**So only ten nodes are needed**, one per translated tradition, `kind = 'period'`, parent `world-literature`,
+**So only ten nodes were needed**, one per translated tradition, `kind = 'period'`, parent `world-literature`,
 the id being the region card's own slug. That is the same pattern as the six Indian English nodes of
 2026-11-24.
 
@@ -163,44 +163,70 @@ the id being the region card's own slug. That is the same pattern as the six Ind
 | 9 | `east-asian-literature` | East Asian Literature | period | `world-literature` |
 | 10 | `west-asian-literature` | West Asian Literature | period | `world-literature` |
 
-**Ten nodes. Nothing is moved, renamed or removed.** The nine writers stay exactly where they are, so every
-question already tagged with one of them keeps its tag. No writer or work node is added: those come batch by
-batch, each name approved by the owner, as the articles and the question sets are made (rule 11).
+**Ten nodes, and nothing renamed or removed.** No id changed anywhere, so every question already tagged
+keeps its tag. Seven of the nine writers were then moved under their own region, with the owner's word, in a
+second migration recorded below. No writer or work node is added: those come batch by batch, each name
+approved by the owner, as the articles and the question sets are made (rule 11).
 
-### Status: written and tested, NOT applied
+### Status: APPLIED to the live database, 2026-12-04
 
-The migration is `supabase/migrations/20261204120000_add_world_literature_region_nodes.sql`. It was tested on
-a scratch local Postgres 16 in this session, with every earlier topic migration run first in order: **1738
-rows before, 1748 after, the second run changed nothing (idempotent), 0 orphans, and all fourteen region
-card nodes resolve as `kind = 'period'`**, which is what the database's own `mcq_papers_check_body` trigger
-requires of a `periodId`. The four existing region nodes and the nine writers were read back unchanged.
+The owner approved the ten names on 2026-12-04 and they are live. Migration
+`supabase/migrations/20261204120000_add_world_literature_region_nodes.sql`, tested first on a scratch
+local Postgres 16 with every earlier topic migration run in order, then applied through the Supabase
+connector and read back: **1738 rows before, 1748 after, 0 orphans, and all fourteen region card nodes
+resolve as `kind = 'period'`**, which is what the database's own `mcq_papers_check_body` trigger
+requires of a `periodId`. The four existing region nodes and the children of
+`new-literatures-in-english` were read back unchanged. The security advisors show no new finding (the
+two standing `SECURITY DEFINER` WARNs on `leaderboard()` and `admin_clear_photo` are unchanged; a third
+WARN, leaked-password protection being off in Auth, is an account setting unrelated to this work).
 
-**It has not been applied to the live database, and must not be until the owner approves the ten names
-above** (rule 11: invent no topics). When they do, the session that applies it must, in the same commit:
+The three taxonomy CSVs (`taxonomy-world-literature.csv`, `taxonomy-master-reference.csv` and the tagger
+skill's copy at `tools/mcq-tagger-skill/references/`) carry the change, and
+`python3 tools/build_skill_zip.py` was run, so `--check` is clean again (it had been out of date since
+the 2026-12-03 `validate_mcq.py` fix; the rebuild carries both). The build gate now reads **1748 valid
+topic ids** and all 111 question files still pass.
 
-1. apply it through the Supabase connector (`apply_migration`), read the row count and the ten rows back,
-   and run the security advisors (rule 9);
-2. add the ten rows to `supabase/data/taxonomy-world-literature.csv` and
-   `supabase/data/taxonomy-master-reference.csv`, and to the tagger skill's copy at
-   `tools/mcq-tagger-skill/references/taxonomy-master-reference.csv`;
-3. run `python3 tools/build_skill_zip.py` and commit the new zip.
+### The nine writers: seven moved, two stayed
 
-**The CSVs were deliberately left alone for now.** `taxonomy-master-reference.csv` is the list of *valid*
-topic ids — the build gate `tools/check-topics.js` and `make_gated_sql.py` both read it — so a node written
-there before it exists in the live database would let a question be tagged with something that is not there.
-(Note for that session: `python3 tools/build_skill_zip.py --check` already reported the zip out of date
-before this branch, over the `validate_mcq.py` fix of 2026-12-03. Rebuilding it will carry both changes.)
+Approved in the same breath and applied as
+`supabase/migrations/20261204130000_reparent_world_literature_writers.sql` (tested on the same scratch
+Postgres, then applied and read back; row count unchanged at 1748, 0 orphans, idempotent):
 
-### Still to ask the owner: the nine writers
+| writer | now under |
+| --- | --- |
+| `anton-chekhov` | `russian-literature` |
+| `moliere`, `jean-bodel`, `jean-froissart` | `french-literature` |
+| `francesco-petrarch`, `giovanni-pico-della-mirandola` | `italian-literature` |
+| `henrik-ibsen` | `scandinavian-literature` |
 
-`anton-chekhov` would sit naturally under `russian-literature`, `moliere`, `jean-bodel` and `jean-froissart`
-under `french-literature`, `francesco-petrarch` and `giovanni-pico-della-mirandola` under
-`italian-literature`, and `henrik-ibsen` under `scandinavian-literature`. (`desiderius-erasmus` and
-`hugh-of-saint-victor` wrote in Latin and belong to no one region, so they would stay where they are.)
+**`desiderius-erasmus` and `hugh-of-saint-victor` were deliberately left under the area.** Both wrote in
+Latin and belong to no one region's literature, so moving either would say something untrue.
 
-**Nothing was moved, because moving a node changes live data.** Either way no id changes and no tagged
-question is affected — only the shape of the tree. Ask the owner; the Indian English change of 2026-11-24
-left its five genre nodes alone in exactly this way, and CLAUDE.md records that as the safe default.
+**No id changed** — only `parent_id` — so every `attempts` row, every question's `topicId` and every
+`exam_topics` row keeps working exactly as before. All of them point at the id, not at the parent.
+
+### A pre-existing drift found while checking this (NOT caused by this work)
+
+Comparing the master reference against the live database row by row turned up an older disagreement,
+worth recording so somebody fixes it deliberately rather than by accident:
+
+- **`name`: matches exactly**, all 1748 rows (fingerprints equal on both sides).
+- **Every id matches**: the id sets are identical, and the 58 `period` ids are identical — which is the
+  pair that actually matters, because `tools/check-topics.js` only asks whether a `topicId` exists and
+  whether a `periodId` is `kind = 'period'`.
+- **`kind`: 23 rows disagree.** The live database calls them `movement`; the CSV calls them `concept`.
+  All 23 are literary movements: aestheticism, cavalier-poets, decadence, georgian-poetry, imagism,
+  kitchen-sink-drama, metaphysical-poetry, modernism, neoclassicism, pre-raphaelite-brotherhood,
+  romanticism, scottish-chaucerians, the-angry-young-men, the-bloomsbury-group, the-gothic-novel,
+  the-graveyard-poets, the-irish-literary-revival, the-lake-poets, the-movement, the-thirties-poets,
+  the-war-poets, theatre-of-the-absurd, university-wits.
+- **`parent_id`: some rows disagree too**, across thirteen first-letter buckets. Not enumerated here,
+  because fixing it means first deciding which side is right.
+
+**Nothing is broken by it** — the build gate and the upload trigger both behave identically either way —
+and **none of it comes from this work**: the seventeen rows this session changed were checked one by one
+against the live database and match exactly. It is a documentation drift, and cleaning it up is its own
+small job: read both sides, decide which is right for each row, and write one migration or one CSV fix.
 
 ## What was considered and left out
 

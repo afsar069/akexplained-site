@@ -1728,12 +1728,22 @@ quarto-and-folio,Quarto and Folio,concept,editing-and-textual,Research Methods a
 copy-text,Copy-text,concept,editing-and-textual,Research Methods and Materials
 digital-humanities,Digital Humanities,concept,editing-and-textual,Research Methods and Materials
 world-literature,World Literature,area,,World Literature
-anton-chekhov,Anton Chekhov,writer,world-literature,World Literature
+anton-chekhov,Anton Chekhov,writer,russian-literature,World Literature
 desiderius-erasmus,Desiderius Erasmus,writer,world-literature,World Literature
-francesco-petrarch,Francesco Petrarch,writer,world-literature,World Literature
-giovanni-pico-della-mirandola,Giovanni Pico della Mirandola,writer,world-literature,World Literature
-henrik-ibsen,Henrik Ibsen,writer,world-literature,World Literature
+francesco-petrarch,Francesco Petrarch,writer,italian-literature,World Literature
+giovanni-pico-della-mirandola,Giovanni Pico della Mirandola,writer,italian-literature,World Literature
+henrik-ibsen,Henrik Ibsen,writer,scandinavian-literature,World Literature
 hugh-of-saint-victor,Hugh of Saint Victor,writer,world-literature,World Literature
-jean-bodel,Jean Bodel,writer,world-literature,World Literature
-jean-froissart,Jean Froissart,writer,world-literature,World Literature
-moliere,Molière,writer,world-literature,World Literature
+jean-bodel,Jean Bodel,writer,french-literature,World Literature
+jean-froissart,Jean Froissart,writer,french-literature,World Literature
+moliere,Molière,writer,french-literature,World Literature
+greek-literature,Greek Literature,period,world-literature,World Literature
+roman-literature,Roman Literature,period,world-literature,World Literature
+french-literature,French Literature,period,world-literature,World Literature
+russian-literature,Russian Literature,period,world-literature,World Literature
+german-literature,German Literature,period,world-literature,World Literature
+italian-literature,Italian Literature,period,world-literature,World Literature
+spanish-literature,Spanish and Latin American Literature,period,world-literature,World Literature
+scandinavian-literature,Scandinavian Literature,period,world-literature,World Literature
+east-asian-literature,East Asian Literature,period,world-literature,World Literature
+west-asian-literature,West Asian Literature,period,world-literature,World Literature

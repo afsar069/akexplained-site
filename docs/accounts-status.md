@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (World Literature section built; its ten taxonomy nodes await the owner's approval)_
+_Last updated: 2026-12-04 (World Literature section live on main; its taxonomy nodes approved and applied)_
 
-## World Literature — a new section, 2026-12-04 (on branch `claude/world-literature-build`, **NOT merged**)
+## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
 
 - **What the owner asked for (Hinglish):** "ek alag section banega word literature ka ek pura page jo literary theory ki trah
   menu me list hoga .. ye ek hub page hoga jisme greek roman african australiaan or jo bhi list m aata hai unke cards honge jab
@@ -33,22 +33,39 @@ _Last updated: 2026-12-04 (World Literature section built; its ten taxonomy node
   our own free 2012 English papers carry **sixteen** questions on world writers (Goethe and Herder on the concept of "World
   Literature", Judith Wright, Patrick White, Tolstoy, Dante, Brecht, Kafka, Homer, Aristophanes, Dostoevsky, Borges, Aristotle,
   Rilke and more), each one listed with its question number in the scope doc.
-- **Tagging — WAITING ON THE OWNER.** Four of the fourteen regions already have nodes: African, Australian, Canadian and
-  Caribbean are `kind = 'period'` under `new-literatures-in-english` (they are written in English), with writers and works under
-  them. Nothing about them is touched. The other ten need **one `period` node each under `world-literature`** (the area had no
-  sub-structure at all — just nine writers sitting directly under it). The migration
-  `supabase/migrations/20261204120000_add_world_literature_region_nodes.sql` is written and **tested on a scratch local Postgres
-  16** with every earlier topic migration run first: **1738 rows before, 1748 after, a second run changed nothing, 0 orphans, and
-  all 14 region card nodes resolve as `kind = 'period'`** (what `mcq_papers_check_body` needs of a `periodId`). **It has NOT been
-  applied to the live database** (rule 11: the owner approves the names first). The CSVs
-  (`taxonomy-world-literature.csv`, `taxonomy-master-reference.csv`, the tagger skill's copy) and the skill zip were **deliberately
-  left alone** — the master reference is the list of *valid* ids, and the build gate reads it. When the owner says yes: apply,
-  read back, run the advisors, update the three CSVs and run `python3 tools/build_skill_zip.py` in the same commit. (That zip was
-  already reported out of date before this branch, over the 2026-12-03 `validate_mcq.py` fix; rebuilding it carries both.)
-- **Also still to ask:** whether to re-parent the nine existing writers under their regions (Chekhov → Russian, Moliere / Bodel /
-  Froissart → French, Petrarch / Pico → Italian, Ibsen → Scandinavian; Erasmus and Hugh of Saint Victor wrote in Latin and would
-  stay). Nothing was moved, because moving a node changes live data; the Indian English change of 2026-11-24 left its own five
-  nodes alone in the same way. No id changes either way, so no tagged question is affected.
+- **Tagging — APPROVED AND APPLIED (owner said yes, 2026-12-04).** Four of the fourteen regions already had
+  nodes: African, Australian, Canadian and Caribbean are `kind = 'period'` under `new-literatures-in-english`
+  (they are written in English), with writers and works under them. Nothing about them was touched. The other
+  ten got **one `period` node each under `world-literature`** (the area had no sub-structure at all — just nine
+  writers sitting directly under it): `20261204120000_add_world_literature_region_nodes.sql`. Tested first on a
+  scratch local Postgres 16 with every earlier topic migration run in order, then applied through the connector
+  and **read back: 1738 rows before, 1748 after, 0 orphans, all 14 region card nodes `kind = 'period'`** (what
+  `mcq_papers_check_body` needs of a `periodId`), children of `new-literatures-in-english` still 4.
+- **The nine writers: seven moved, two stayed.** `20261204130000_reparent_world_literature_writers.sql`, same
+  test-then-apply-then-read-back: Chekhov → `russian-literature`; Molière, Jean Bodel, Jean Froissart →
+  `french-literature`; Petrarch, Pico della Mirandola → `italian-literature`; Ibsen → `scandinavian-literature`.
+  **Erasmus and Hugh of Saint Victor were deliberately left under the area** — both wrote in Latin and belong to
+  no one region's literature. Row count unchanged at 1748, 0 orphans, idempotent. **No id changed, only
+  `parent_id`**, so every `attempts` row, every `topicId` and every `exam_topics` row works exactly as before.
+- **Advisors: no new finding.** The two standing `SECURITY DEFINER` WARNs (`leaderboard()`, `admin_clear_photo`)
+  are unchanged. A third WARN — leaked-password protection off in Auth — is an account setting unrelated to this
+  work; the owner can switch it on in Supabase → Authentication if they want it.
+- **Repo files updated in the same commit:** `taxonomy-world-literature.csv`, `taxonomy-master-reference.csv`,
+  the tagger skill's copy at `tools/mcq-tagger-skill/references/`, and `python3 tools/build_skill_zip.py` was run
+  so `--check` is clean again (it had been out of date since the 2026-12-03 `validate_mcq.py` fix; the rebuild
+  carries both). The build gate now reads **1748 valid topic ids** and all 111 question files still pass.
+- **FOUND WHILE CHECKING, NOT CAUSED BY THIS WORK: `taxonomy-master-reference.csv` has drifted from the live
+  database.** Row by row: every id matches, the 58 `period` ids match exactly, and `name` matches exactly on all
+  1748 rows — but **23 rows the database calls `movement` the CSV calls `concept`** (aestheticism, cavalier-poets,
+  decadence, georgian-poetry, imagism, kitchen-sink-drama, metaphysical-poetry, modernism, neoclassicism,
+  pre-raphaelite-brotherhood, romanticism, scottish-chaucerians, the-angry-young-men, the-bloomsbury-group,
+  the-gothic-novel, the-graveyard-poets, the-irish-literary-revival, the-lake-poets, the-movement,
+  the-thirties-poets, the-war-poets, theatre-of-the-absurd, university-wits), and some `parent_id` rows disagree
+  too, across thirteen first-letter buckets. **Nothing is broken by it** — `tools/check-topics.js` only asks
+  whether a `topicId` exists and whether a `periodId` is `kind = 'period'`, and both of those match — and the
+  seventeen rows this session changed were each checked against the live database and are correct. It is a
+  documentation drift and its own small job: decide which side is right per row, then one migration or one CSV
+  fix. Recorded in `docs/world-literature-scope.md`.
 - **Not built, by design:** no MCQ sets, no `_data/mcqSpec.json` entries, no upload slots (the owner said topics and sets come
   later), no artwork (cards show their number on a plain tinted panel, which is a finished look), no writer pages.
 - **Checked:** `npx @11ty/eleventy` clean (1506 files, 15 new); **no new broken internal links** (the five "broken" targets are the
