@@ -1,0 +1,33 @@
+{% macro hubCards(cards) %}
+  <div class="home-hub-grid">
+    {%- for card in cards %}
+    <a class="agecard home-hub-card" href="{{ card.href }}">
+      <span class="thumb"><img src="{{ card.picture.src }}"
+        srcset="{{ card.picture.small }} 240w, {{ card.picture.src }} 480w"
+        sizes="(max-width: 559px) calc(42vw - 29px), (max-width: 999px) 30vw, 240px"
+        alt="{{ card.picture.alt }}" width="480" height="300" loading="lazy"></span>
+      <h3>{{ card.name }}</h3>
+    </a>
+    {%- endfor %}
+  </div>
+{% endmacro %}
+
+<section class="home-hubs" id="criticism-history">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Literary Criticism</h2>
+      <a class="more" href="/literary-criticism/">View all criticism notes &rarr;</a>
+    </div>
+    {{ hubCards(homeCriticismHubs) }}
+  </div>
+</section>
+
+<section class="home-hubs" id="world-literature">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>World Literature</h2>
+      <a class="more" href="/world-literature/">View all world literature &rarr;</a>
+    </div>
+    {{ hubCards(worldLiterature) }}
+  </div>
+</section>
