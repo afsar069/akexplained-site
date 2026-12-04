@@ -56,7 +56,7 @@ morality-plays,Morality Plays,concept,middle-english,British Literature
 medieval-romance,Medieval Romance,concept,middle-english,British Literature
 popular-ballads,Popular Ballads,concept,middle-english,British Literature
 middle-english-lyrics,Middle English Lyrics,concept,middle-english,British Literature
-scottish-chaucerians,The Scottish Chaucerians,concept,middle-english,British Literature
+scottish-chaucerians,The Scottish Chaucerians,movement,middle-english,British Literature
 anglo-norman,Anglo-Norman Period (1066-1340),period,middle-english,British Literature
 age-of-chaucer,Age of Chaucer (1340-1400),period,middle-english,British Literature
 fifteenth-century,Fifteenth Century (1400-1500),period,middle-english,British Literature
@@ -78,7 +78,7 @@ astrophil-and-stella,Astrophil and Stella,work,philip-sidney,British Literature
 an-apology-for-poetry,An Apology for Poetry,work,philip-sidney,British Literature
 arcadia,Arcadia,work,philip-sidney,British Literature
 walter-raleigh,Sir Walter Raleigh,writer,renaissance,British Literature
-university-wits,The University Wits,concept,renaissance,British Literature
+university-wits,The University Wits,movement,renaissance,British Literature
 john-lyly,John Lyly,writer,renaissance,British Literature
 euphuism,Euphuism,concept,john-lyly,British Literature
 robert-greene,Robert Greene,writer,renaissance,British Literature
@@ -151,7 +151,7 @@ the-canonization,The Canonization,work,john-donne,British Literature
 a-valediction-forbidding-mourning,A Valediction Forbidding Mourning,work,john-donne,British Literature
 the-sun-rising,The Sun Rising,work,john-donne,British Literature
 holy-sonnets,Holy Sonnets,work,john-donne,British Literature
-metaphysical-poetry,Metaphysical Poetry,concept,jacobean,British Literature
+metaphysical-poetry,Metaphysical Poetry,movement,jacobean,British Literature
 metaphysical-conceit,The Metaphysical Conceit,concept,metaphysical-poetry,British Literature
 george-herbert,George Herbert,writer,jacobean,British Literature
 the-temple,The Temple,work,george-herbert,British Literature
@@ -160,11 +160,11 @@ richard-crashaw,Richard Crashaw,writer,jacobean,British Literature
 andrew-marvell,Andrew Marvell,writer,jacobean,British Literature
 to-his-coy-mistress,To His Coy Mistress,work,andrew-marvell,British Literature
 abraham-cowley,Abraham Cowley,writer,jacobean,British Literature
-cavalier-poets,The Cavalier Poets,concept,jacobean,British Literature
-robert-herrick,Robert Herrick,writer,cavalier-poets,British Literature
-richard-lovelace,Richard Lovelace,writer,cavalier-poets,British Literature
-john-suckling,Sir John Suckling,writer,cavalier-poets,British Literature
-thomas-carew,Thomas Carew,writer,cavalier-poets,British Literature
+cavalier-poets,The Cavalier Poets,movement,jacobean,British Literature
+robert-herrick,Robert Herrick,writer,jacobean,British Literature
+richard-lovelace,Richard Lovelace,writer,jacobean,British Literature
+john-suckling,Sir John Suckling,writer,jacobean,British Literature
+thomas-carew,Thomas Carew,writer,jacobean,British Literature
 john-milton,John Milton,writer,jacobean,British Literature
 paradise-lost,Paradise Lost,work,john-milton,British Literature
 paradise-regained,Paradise Regained,work,john-milton,British Literature
@@ -219,7 +219,7 @@ john-locke,John Locke,writer,restoration,British Literature
 restoration-prose-style,Restoration Prose Style,concept,restoration,British Literature
 restoration-era,Restoration Age (1660-1700),period,restoration,British Literature
 augustan-age,The Augustan Age (1700-1798),period,british-literature,British Literature
-neoclassicism,Neoclassicism,concept,augustan-age,British Literature
+neoclassicism,Neoclassicism,movement,augustan-age,British Literature
 augustan-satire,Augustan Satire,concept,augustan-age,British Literature
 alexander-pope,Alexander Pope,writer,augustan-age,British Literature
 the-rape-of-the-lock,The Rape of the Lock,work,alexander-pope,British Literature
@@ -272,22 +272,22 @@ richard-brinsley-sheridan,Richard Brinsley Sheridan,writer,augustan-age,British 
 the-rivals,The Rivals,work,richard-brinsley-sheridan,British Literature
 the-school-for-scandal,The School for Scandal,work,richard-brinsley-sheridan,British Literature
 sentimental-comedy,Sentimental Comedy,concept,augustan-age,British Literature
-the-graveyard-poets,The Graveyard Poets,concept,augustan-age,British Literature
-thomas-gray,Thomas Gray,writer,the-graveyard-poets,British Literature
+the-graveyard-poets,The Graveyard Poets,movement,augustan-age,British Literature
+thomas-gray,Thomas Gray,writer,augustan-age,British Literature
 elegy-written-in-a-country-churchyard,Elegy Written in a Country Churchyard,work,thomas-gray,British Literature
-william-collins,William Collins,writer,the-graveyard-poets,British Literature
-edward-young,Edward Young,writer,the-graveyard-poets,British Literature
+william-collins,William Collins,writer,augustan-age,British Literature
+edward-young,Edward Young,writer,augustan-age,British Literature
 robert-burns,Robert Burns,writer,augustan-age,British Literature
 william-cowper,William Cowper,writer,augustan-age,British Literature
 george-crabbe,George Crabbe,writer,augustan-age,British Literature
 thomas-chatterton,Thomas Chatterton,writer,augustan-age,British Literature
 james-macpherson,James Macpherson,writer,augustan-age,British Literature
-the-gothic-novel,The Gothic Novel,concept,augustan-age,British Literature
-horace-walpole,Horace Walpole,writer,the-gothic-novel,British Literature
+the-gothic-novel,The Gothic Novel,movement,augustan-age,British Literature
+horace-walpole,Horace Walpole,writer,augustan-age,British Literature
 the-castle-of-otranto,The Castle of Otranto,work,horace-walpole,British Literature
-ann-radcliffe,Ann Radcliffe,writer,the-gothic-novel,British Literature
+ann-radcliffe,Ann Radcliffe,writer,augustan-age,British Literature
 the-mysteries-of-udolpho,The Mysteries of Udolpho,work,ann-radcliffe,British Literature
-matthew-lewis,Matthew Lewis,writer,the-gothic-novel,British Literature
+matthew-lewis,Matthew Lewis,writer,augustan-age,British Literature
 the-monk,The Monk,work,matthew-lewis,British Literature
 edmund-burke,Edmund Burke,writer,augustan-age,British Literature
 mary-wollstonecraft,Mary Wollstonecraft,writer,augustan-age,British Literature
@@ -295,9 +295,9 @@ a-vindication-of-the-rights-of-woman,A Vindication of the Rights of Woman,work,m
 augustan,Augustan Age (1700-1745),period,augustan-age,British Literature
 age-of-sensibility,Age of Sensibility (1745-1785),period,augustan-age,British Literature
 romantic-age,The Romantic Age (1798-1837),period,british-literature,British Literature
-romanticism,Romanticism,concept,romantic-age,British Literature
+romanticism,Romanticism,movement,romantic-age,British Literature
 the-romantic-imagination,The Romantic Imagination,concept,romantic-age,British Literature
-the-lake-poets,The Lake Poets,concept,romantic-age,British Literature
+the-lake-poets,The Lake Poets,movement,romantic-age,British Literature
 william-blake,William Blake,writer,romantic-age,British Literature
 songs-of-innocence-and-of-experience,Songs of Innocence and of Experience,work,william-blake,British Literature
 the-marriage-of-heaven-and-hell,The Marriage of Heaven and Hell,work,william-blake,British Literature
@@ -384,11 +384,11 @@ gerard-manley-hopkins,Gerard Manley Hopkins,writer,victorian-age,British Literat
 the-windhover,The Windhover,work,gerard-manley-hopkins,British Literature
 sprung-rhythm,Sprung Rhythm,concept,gerard-manley-hopkins,British Literature
 inscape-and-instress,Inscape and Instress,concept,gerard-manley-hopkins,British Literature
-pre-raphaelite-brotherhood,The Pre-Raphaelite Brotherhood,concept,victorian-age,British Literature
-dante-gabriel-rossetti,Dante Gabriel Rossetti,writer,pre-raphaelite-brotherhood,British Literature
-christina-rossetti,Christina Rossetti,writer,pre-raphaelite-brotherhood,British Literature
+pre-raphaelite-brotherhood,The Pre-Raphaelite Brotherhood,movement,victorian-age,British Literature
+dante-gabriel-rossetti,Dante Gabriel Rossetti,writer,victorian-age,British Literature
+christina-rossetti,Christina Rossetti,writer,victorian-age,British Literature
 goblin-market,Goblin Market,work,christina-rossetti,British Literature
-william-morris,William Morris,writer,pre-raphaelite-brotherhood,British Literature
+william-morris,William Morris,writer,victorian-age,British Literature
 algernon-swinburne,Algernon Charles Swinburne,writer,victorian-age,British Literature
 edward-fitzgerald,Edward FitzGerald,writer,victorian-age,British Literature
 charles-dickens,Charles Dickens,writer,victorian-age,British Literature
@@ -433,8 +433,8 @@ lewis-carroll,Lewis Carroll,writer,victorian-age,British Literature
 oscar-wilde,Oscar Wilde,writer,victorian-age,British Literature
 the-importance-of-being-earnest,The Importance of Being Earnest,work,oscar-wilde,British Literature
 the-picture-of-dorian-gray,The Picture of Dorian Gray,work,oscar-wilde,British Literature
-aestheticism,Aestheticism,concept,victorian-age,British Literature
-decadence,The Decadent Movement,concept,victorian-age,British Literature
+aestheticism,Aestheticism,movement,victorian-age,British Literature
+decadence,The Decadent Movement,movement,victorian-age,British Literature
 walter-pater,Walter Pater,writer,victorian-age,British Literature
 thomas-carlyle,Thomas Carlyle,writer,victorian-age,British Literature
 sartor-resartus,Sartor Resartus,work,thomas-carlyle,British Literature
@@ -444,11 +444,11 @@ john-stuart-mill,John Stuart Mill,writer,victorian-age,British Literature
 john-henry-newman,John Henry Newman,writer,victorian-age,British Literature
 victorian,Victorian Period (1832-1901),period,victorian-age,British Literature
 modern,The Modern Period (1901-1945),period,british-literature,British Literature
-modernism,Modernism,concept,modern,British Literature
+modernism,Modernism,movement,modern,British Literature
 stream-of-consciousness,Stream of Consciousness,concept,modern,British Literature
-the-irish-literary-revival,The Irish Literary Revival,concept,modern,British Literature
+the-irish-literary-revival,The Irish Literary Revival,movement,modern,British Literature
 the-abbey-theatre,The Abbey Theatre,concept,the-irish-literary-revival,British Literature
-the-bloomsbury-group,The Bloomsbury Group,concept,modern,British Literature
+the-bloomsbury-group,The Bloomsbury Group,movement,modern,British Literature
 wb-yeats,W. B. Yeats,writer,modern,British Literature
 the-second-coming,The Second Coming,work,wb-yeats,British Literature
 sailing-to-byzantium,Sailing to Byzantium,work,wb-yeats,British Literature
@@ -463,20 +463,20 @@ murder-in-the-cathedral,Murder in the Cathedral,work,ts-eliot,British Literature
 objective-correlative,The Objective Correlative,concept,ts-eliot,British Literature
 dissociation-of-sensibility,Dissociation of Sensibility,concept,ts-eliot,British Literature
 ezra-pound,Ezra Pound,writer,modern,British Literature
-imagism,Imagism,concept,ezra-pound,British Literature
+imagism,Imagism,movement,ezra-pound,British Literature
 the-cantos,The Cantos,work,ezra-pound,British Literature
 wh-auden,W. H. Auden,writer,modern,British Literature
 stephen-spender,Stephen Spender,writer,modern,British Literature
 louis-macneice,Louis MacNeice,writer,modern,British Literature
 cecil-day-lewis,Cecil Day-Lewis,writer,modern,British Literature
-the-thirties-poets,The Thirties Poets,concept,modern,British Literature
+the-thirties-poets,The Thirties Poets,movement,modern,British Literature
 dylan-thomas,Dylan Thomas,writer,modern,British Literature
-the-war-poets,The War Poets,concept,modern,British Literature
-wilfred-owen,Wilfred Owen,writer,the-war-poets,British Literature
-siegfried-sassoon,Siegfried Sassoon,writer,the-war-poets,British Literature
-rupert-brooke,Rupert Brooke,writer,the-war-poets,British Literature
-isaac-rosenberg,Isaac Rosenberg,writer,the-war-poets,British Literature
-georgian-poetry,Georgian Poetry,concept,modern,British Literature
+the-war-poets,The War Poets,movement,modern,British Literature
+wilfred-owen,Wilfred Owen,writer,modern,British Literature
+siegfried-sassoon,Siegfried Sassoon,writer,modern,British Literature
+rupert-brooke,Rupert Brooke,writer,modern,British Literature
+isaac-rosenberg,Isaac Rosenberg,writer,modern,British Literature
+georgian-poetry,Georgian Poetry,movement,modern,British Literature
 james-joyce,James Joyce,writer,modern,British Literature
 ulysses-joyce,Ulysses,work,james-joyce,British Literature
 a-portrait-of-the-artist-as-a-young-man,A Portrait of the Artist as a Young Man,work,james-joyce,British Literature
@@ -528,8 +528,8 @@ edwardian,Edwardian Period (1901-1914),period,modern,British Literature
 georgian,Georgian Period (1910-1936),period,modern,British Literature
 modern-era,Modern Period (1914-1945),period,modern,British Literature
 contemporary,The Contemporary Period (1945-),period,british-literature,British Literature
-the-movement,The Movement,concept,contemporary,British Literature
-philip-larkin,Philip Larkin,writer,the-movement,British Literature
+the-movement,The Movement,movement,contemporary,British Literature
+philip-larkin,Philip Larkin,writer,contemporary,British Literature
 church-going,Church Going,work,philip-larkin,British Literature
 the-whitsun-weddings,The Whitsun Weddings,work,philip-larkin,British Literature
 ted-hughes,Ted Hughes,writer,contemporary,British Literature
@@ -543,8 +543,8 @@ geoffrey-hill,Geoffrey Hill,writer,contemporary,British Literature
 tony-harrison,Tony Harrison,writer,contemporary,British Literature
 carol-ann-duffy,Carol Ann Duffy,writer,contemporary,British Literature
 simon-armitage,Simon Armitage,writer,contemporary,British Literature
-theatre-of-the-absurd,Theatre of the Absurd,concept,contemporary,British Literature
-samuel-beckett,Samuel Beckett,writer,theatre-of-the-absurd,British Literature
+theatre-of-the-absurd,Theatre of the Absurd,movement,contemporary,British Literature
+samuel-beckett,Samuel Beckett,writer,contemporary,British Literature
 waiting-for-godot,Waiting for Godot,work,samuel-beckett,British Literature
 endgame,Endgame,work,samuel-beckett,British Literature
 krapps-last-tape,Krapp's Last Tape,work,samuel-beckett,British Literature
@@ -552,10 +552,10 @@ harold-pinter,Harold Pinter,writer,contemporary,British Literature
 the-birthday-party,The Birthday Party,work,harold-pinter,British Literature
 the-caretaker,The Caretaker,work,harold-pinter,British Literature
 comedy-of-menace,Comedy of Menace,concept,harold-pinter,British Literature
-the-angry-young-men,The Angry Young Men,concept,contemporary,British Literature
-john-osborne,John Osborne,writer,the-angry-young-men,British Literature
+the-angry-young-men,The Angry Young Men,movement,contemporary,British Literature
+john-osborne,John Osborne,writer,contemporary,British Literature
 look-back-in-anger,Look Back in Anger,work,john-osborne,British Literature
-kitchen-sink-drama,Kitchen Sink Drama,concept,contemporary,British Literature
+kitchen-sink-drama,Kitchen Sink Drama,movement,contemporary,British Literature
 arnold-wesker,Arnold Wesker,writer,contemporary,British Literature
 john-arden,John Arden,writer,contemporary,British Literature
 tom-stoppard,Tom Stoppard,writer,contemporary,British Literature
@@ -1169,17 +1169,17 @@ james-baldwin,James Baldwin,writer,american-contemporary,American Literature
 go-tell-it-on-the-mountain,Go Tell It on the Mountain,work,james-baldwin,American Literature
 vladimir-nabokov,Vladimir Nabokov,writer,american-contemporary,American Literature
 lolita,Lolita,work,vladimir-nabokov,American Literature
-jack-kerouac,Jack Kerouac,writer,the-beat-generation,American Literature
+jack-kerouac,Jack Kerouac,writer,american-contemporary,American Literature
 on-the-road,On the Road,work,jack-kerouac,American Literature
-allen-ginsberg,Allen Ginsberg,writer,the-beat-generation,American Literature
+allen-ginsberg,Allen Ginsberg,writer,american-contemporary,American Literature
 howl,Howl,work,allen-ginsberg,American Literature
-robert-lowell,Robert Lowell,writer,confessional-poetry,American Literature
-sylvia-plath,Sylvia Plath,writer,confessional-poetry,American Literature
+robert-lowell,Robert Lowell,writer,american-contemporary,American Literature
+sylvia-plath,Sylvia Plath,writer,american-contemporary,American Literature
 ariel,Ariel,work,sylvia-plath,American Literature
 the-bell-jar,The Bell Jar,work,sylvia-plath,American Literature
-anne-sexton,Anne Sexton,writer,confessional-poetry,American Literature
+anne-sexton,Anne Sexton,writer,american-contemporary,American Literature
 elizabeth-bishop,Elizabeth Bishop,writer,american-contemporary,American Literature
-john-berryman,John Berryman,writer,confessional-poetry,American Literature
+john-berryman,John Berryman,writer,american-contemporary,American Literature
 flannery-oconnor,Flannery O'Connor,writer,american-contemporary,American Literature
 a-good-man-is-hard-to-find,A Good Man Is Hard to Find,work,flannery-oconnor,American Literature
 arthur-miller,Arthur Miller,writer,american-contemporary,American Literature

@@ -205,28 +205,42 @@ Latin and belong to no one region's literature, so moving either would say somet
 **No id changed** — only `parent_id` — so every `attempts` row, every question's `topicId` and every
 `exam_topics` row keeps working exactly as before. All of them point at the id, not at the parent.
 
-### A pre-existing drift found while checking this (NOT caused by this work)
+### A pre-existing drift found while checking this, and FIXED (2026-12-04)
 
-Comparing the master reference against the live database row by row turned up an older disagreement,
-worth recording so somebody fixes it deliberately rather than by accident:
+Comparing the master reference against the live database row by row turned up an older disagreement. The
+owner asked for it to be cleaned up the same day, so it was.
 
-- **`name`: matches exactly**, all 1748 rows (fingerprints equal on both sides).
-- **Every id matches**: the id sets are identical, and the 58 `period` ids are identical — which is the
-  pair that actually matters, because `tools/check-topics.js` only asks whether a `topicId` exists and
-  whether a `periodId` is `kind = 'period'`.
-- **`kind`: 23 rows disagree.** The live database calls them `movement`; the CSV calls them `concept`.
-  All 23 are literary movements: aestheticism, cavalier-poets, decadence, georgian-poetry, imagism,
+**What was wrong.** `supabase/data/taxonomy-master-reference.csv` (and the tagger skill's copy) disagreed
+with the live database on 49 rows:
+
+- **23 rows' `kind`.** The database called them `movement`; the CSV called them `concept`. All 23 are
+  literary movements and schools: aestheticism, cavalier-poets, decadence, georgian-poetry, imagism,
   kitchen-sink-drama, metaphysical-poetry, modernism, neoclassicism, pre-raphaelite-brotherhood,
   romanticism, scottish-chaucerians, the-angry-young-men, the-bloomsbury-group, the-gothic-novel,
   the-graveyard-poets, the-irish-literary-revival, the-lake-poets, the-movement, the-thirties-poets,
   the-war-poets, theatre-of-the-absurd, university-wits.
-- **`parent_id`: some rows disagree too**, across thirteen first-letter buckets. Not enumerated here,
-  because fixing it means first deciding which side is right.
+- **26 writers' `parent_id`.** The CSV filed them under their school; the database files them under their
+  period — the four Cavalier poets under `cavalier-poets` rather than `jacobean`, the war poets under
+  `the-war-poets` rather than `modern`, the Beats and confessionals under their schools rather than
+  `american-contemporary`, the Graveyard and Gothic writers rather than `augustan-age`, the
+  Pre-Raphaelites rather than `victorian-age`, and Larkin, Beckett and Osborne rather than `contemporary`.
 
-**Nothing is broken by it** — the build gate and the upload trigger both behave identically either way —
-and **none of it comes from this work**: the seventeen rows this session changed were checked one by one
-against the live database and match exactly. It is a documentation drift, and cleaning it up is its own
-small job: read both sides, decide which is right for each row, and write one migration or one CSV fix.
+**Which side was right: the database, on both counts.** CLAUDE.md rule 11 states the convention in so many
+words — *"a writer sits directly under its period; named schools are `movement` siblings (grouping lives in
+`exam_topics`, not the tree)"*. The live rows follow it and the master reference had drifted from it. The
+**per-area CSVs were right all along** (`taxonomy-british-v2.csv`, `taxonomy-american.csv` and the rest
+needed no change at all, which is itself the confirmation): only the master reference, which is built from
+them, had gone stale.
+
+**So nothing in the database was touched and there is no migration for this** — it was a repo-side
+correction. The two master copies were fixed, the tagger skill zip was rebuilt, and the whole file was then
+compared with the live database: **all 1748 rows, every id, name, kind and parent, now give the same
+fingerprint on both sides** (`6c59ffb32c70686f9c2b5c8f0e6018db`). The build gate still reads 1748 valid
+topic ids and all 111 question files pass.
+
+**Nothing had been broken by the drift** — `tools/check-topics.js` only asks whether a `topicId` exists and
+whether a `periodId` is `kind = 'period'`, and both of those always matched — but a reference file that
+disagrees with the live data is a trap for whoever reads it next, which is why it was worth an hour.
 
 ## What was considered and left out
 
