@@ -95,9 +95,14 @@ address broke; only the card numbers moved):
   as a `notes` address. A World Literature set leaves `topicRead` empty, because no region article is written
   yet. Proved the same day: a 50-question Greek file with `periodId: greek-literature` and `topicId: homer`
   passes `validate_mcq.py` with **no errors**.
-- **Still open** (ask, do not decide): whether World Literature joins a **dashboard level** &mdash; the owner
-  answered only the skill-zip half of that question, so it is still out, as American and Indian English are;
-  and whether to approve concept nodes for the 75 topic cards later and re-tag their questions.
+- **It has its own dashboard level.** "dashboard level me bhi World Literature add kar do". Two level cards
+  now: *Your level in English literature* (20 ages) and *Your level in world literature* (14 regions), the same
+  two gates and the same ladder, from a second file `assets/syllabus-world.json`. A region has no Daily bank, so
+  its pool is only its live MCQ sets. **The World card is hidden until that pool is real** and appears the moment
+  the first set is marked Live, with no rebuild.
+- **Still open** (ask, do not decide): a "progress by region" card beside the level, and a `/dashboard/regions/`
+  full list &mdash; neither is built; and whether to approve concept nodes for the 75 topic cards later and re-tag
+  their questions.
 
 ## The plan
 

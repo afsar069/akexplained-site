@@ -1,0 +1,143 @@
+{
+  "journey": "world",
+  "name": "World Literature",
+  "unit": "region",
+  "unitPlural": "regions",
+  "coverGate": 0.6,
+  "accGate": 0.6,
+  "ladder": [
+    "Beginner",
+    "Reader",
+    "Scholar",
+    "Critic",
+    "Master"
+  ],
+  "ages": [
+    {
+      "slug": "greek-literature",
+      "name": "Greek Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "greek-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "roman-literature",
+      "name": "Roman Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "roman-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "french-literature",
+      "name": "French Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "french-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "russian-literature",
+      "name": "Russian Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "russian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "german-literature",
+      "name": "German Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "german-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "italian-literature",
+      "name": "Italian Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "italian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "spanish-literature",
+      "name": "Spanish and Latin American Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "spanish-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "scandinavian-literature",
+      "name": "Scandinavian Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "scandinavian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "east-asian-literature",
+      "name": "East Asian Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "east-asian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "west-asian-literature",
+      "name": "West Asian Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "west-asian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "african-literature",
+      "name": "African Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "african-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "australian-literature",
+      "name": "Australian and New Zealand Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "australian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "canadian-literature",
+      "name": "Canadian Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "canadian-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    },
+    {
+      "slug": "caribbean-literature",
+      "name": "Caribbean Literature",
+      "dailyTotal": 0,
+      "mcqSlug": "caribbean-literature",
+      "mcqTotal": 0,
+      "liveSets": [],
+      "total": 0
+    }
+  ]
+}

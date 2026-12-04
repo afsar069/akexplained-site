@@ -175,12 +175,14 @@
             function () { return null; });
   }
 
-  // The British-literature syllabus (per-age question counts + id prefixes),
-  // generated at build time. null if it cannot be fetched — then the level
-  // card shows a "could not load" line instead of a wrong number.
-  function loadSyllabus() {
+  // A journey's syllabus (per-age question counts + id prefixes), generated at
+  // build time. null if it cannot be fetched — then that level card shows a
+  // "could not load" line instead of a wrong number.
+  // 'british' = the 20 ages; 'world' = the 14 World Literature regions
+  // (owner, 2026-12-04). Each journey has its own file and its own ladder.
+  function loadSyllabus(journey) {
     try {
-      return fetch('/assets/syllabus-british.json', { cache: 'no-cache' })
+      return fetch('/assets/syllabus-' + (journey || 'british') + '.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
@@ -393,7 +395,9 @@
       var o = { slug: a.slug, name: a.name, prefix: a.prefix, total: a.total,
         dailyTotal: a.dailyTotal != null ? a.dailyTotal : a.total, mcqTotal: a.mcqTotal || 0,
         answered: 0, correct: 0, dAnswered: 0, mAnswered: 0 };
-      byDaily[a.prefix] = o;
+      // A World Literature region has no Daily bank, so it has no prefix and no Daily key
+      // (owner, 2026-12-04). Its pool is only its live MCQ sets.
+      if (a.prefix) byDaily[a.prefix] = o;
       if (a.mcqSlug) byMcq[a.mcqSlug] = o;
       return o;
     });
@@ -753,19 +757,21 @@
     }
   });
 
-  // Row 5 — your level in English literature (five stages).
-  addSection({
-    id: 'level', order: 40, title: 'Your level in English literature', needs: 'attempts',
-    render: function (ctx) {
-      var B = ctx.british;
-      if (!B) {
-        return '<p class="small">We could not load the syllabus for your level. Please refresh the page to try again.</p>';
-      }
+  /* One level card, used by both journeys (owner, 2026-12-04: "dashboard level me bhi World
+     Literature add kar do"). `words` carries only the nouns, so the British card reads exactly
+     as it always did and the World card says "region" / "regions" and "World literature". */
+  function levelCard(ctx, B, syl, words) {
+    var unit = (words && words.unit) || 'age';
+    var units = (words && words.units) || 'ages';
+    var covered = (words && words.covered) || 'British literature covered';
+    var cleared = (words && words.cleared) || 'Ages cleared';
+    {
       var at = B.levelIdx, next = B.ladder[at + 1];
       var toNext = (at + 1) * B.perBand;                 // ages cleared needed for the next stage
+      var left = Math.max(0, Math.ceil(toNext - B.cleared));
       var need = next
-        ? 'Clear ' + (toNext - B.cleared) + ' more age' + ((toNext - B.cleared) === 1 ? '' : 's') + ' to reach ' + next
-        : 'You have mastered every age.';
+        ? 'Clear ' + left + ' more ' + (left === 1 ? unit : units) + ' to reach ' + next
+        : 'You have mastered every ' + unit + '.';
 
       // Overall bar with the four stage boundaries at 20/40/60/80.
       var marks = [20, 40, 60, 80].map(function (m) {
@@ -778,15 +784,15 @@
           '<span class="dashlevel-next">' + esc(need) + '</span>' +
         '</div>' +
         '<div class="dashkpis dashkpis-2">' +
-          kpi('is-gold', art('progress', icon(IC_TARGET)), B.pct + '%', 'British literature covered',
-            B.cleared + ' of ' + B.total + ' ages cleared') +
-          kpi('is-ink', art('questions', icon(IC_LIST)), B.cleared + ' / ' + B.total, 'Ages cleared',
-            'Each age is 60% answered at 60% correct') +
+          kpi('is-gold', art('progress', icon(IC_TARGET)), B.pct + '%', covered,
+            B.cleared + ' of ' + B.total + ' ' + units + ' cleared') +
+          kpi('is-ink', art('questions', icon(IC_LIST)), B.cleared + ' / ' + B.total, cleared,
+            'Each ' + unit + ' is 60% answered at 60% correct') +
         '</div>' +
         '<div class="dashbigbar" aria-hidden="true"><span style="width:' + B.pct + '%"></span>' + marks + '</div>' +
-        '<p class="small dashnote">Daily quiz answers and MCQ answers both count. ' +
-          'Each question is counted once, by your latest answer.' +
-          (ctx.syllabus && ctx.syllabus.paidLocked
+        '<p class="small dashnote">' +
+          ((words && words.note) || 'Daily quiz answers and MCQ answers both count. Each question is counted once, by your latest answer.') +
+          (syl && syl.paidLocked
             ? ' Tests that need the <a href="/pass/">All Access pass</a> are counted once you have a pass.' : '') +
           '</p>' +
         '<ol class="dashladder">' +
@@ -797,6 +803,40 @@
           }).join('') +
         '</ol>' +
       '</div>';
+    }
+  }
+
+  // Row 5 — your level in English literature (five stages).
+  addSection({
+    id: 'level', order: 40, title: 'Your level in English literature', needs: 'attempts',
+    render: function (ctx) {
+      if (!ctx.british) {
+        return '<p class="small">We could not load the syllabus for your level. Please refresh the page to try again.</p>';
+      }
+      return levelCard(ctx, ctx.british, ctx.syllabus, null);
+    }
+  });
+
+  /* Row 5b — your level in world literature (owner, 2026-12-04). The same model and the same two
+     gates, over the 14 regions of /world-literature/ instead of the 20 British ages; a region's pool
+     is its live MCQ sets (there are no Daily world banks).
+
+     It shows ONLY once the pool is real. With no World set live every region's total is 0, so a card
+     here would measure nothing and say "answer 1 more" where there is nothing to answer — so the
+     section renders '' and addSection drops it. Because the pool is re-added from the LIVE catalog
+     (rule 17), the card appears the moment the owner marks the first World set Live, with no rebuild. */
+  addSection({
+    id: 'level-world', order: 41, title: 'Your level in world literature', needs: 'attempts',
+    render: function (ctx) {
+      var W = ctx.world, syl = ctx.syllabusWorld;
+      if (!W || !syl || !syl.ages) return '';
+      var pool = syl.ages.reduce(function (n, a) { return n + (a.total | 0); }, 0);
+      if (!pool) return '';                            // nothing is open yet: say nothing
+      return levelCard(ctx, W, syl, {
+        unit: syl.unit || 'region', units: syl.unitPlural || 'regions',
+        covered: 'World literature covered', cleared: 'Regions cleared',
+        note: 'MCQ answers from the World Literature sets count. Each question is counted once, by your latest answer.'
+      });
     }
   });
 
@@ -1360,6 +1400,7 @@
       names: {}, namesError: false, exams: [], attemptsError: false,
       name: (auth && user && auth.nameFrom(user, '')) || '',  // quick name; refined by the profile below
       board: null, syllabus: null, british: null, currentAge: '', runs: null,
+      syllabusWorld: null, world: null,          // the World Literature journey (owner, 2026-12-04)
       avatar: '',  // chosen avatar id; empty = default (graduation cap)
       photo: ''    // uploaded photo path; empty = no photo (avatar/cap shows)
     };
@@ -1377,9 +1418,11 @@
     var pBoard = loadBoard(client).then(function (b) { ctx.board = b; }, function () { ctx.board = null; });
     /* The syllabus file gives the pool as it was at the last build; the live catalog corrects the
        MCQ part of it, so a set published or hidden since then is counted right (rule 17). */
-    var pSyl = Promise.all([loadSyllabus(), loadMcqCatalog(client), loadPaidAccess(client)]).then(function (got) {
-      ctx.syllabus = applyLiveCatalog(got[0], got[1], got[2]);
-    }, function () { ctx.syllabus = null; });
+    var pSyl = Promise.all([loadSyllabus('british'), loadSyllabus('world'), loadMcqCatalog(client), loadPaidAccess(client)])
+      .then(function (got) {
+        ctx.syllabus = applyLiveCatalog(got[0], got[2], got[3]);
+        ctx.syllabusWorld = applyLiveCatalog(got[1], got[2], got[3]);
+      }, function () { ctx.syllabus = null; ctx.syllabusWorld = null; });
     var pRuns = loadRuns(client, uid).then(function (n) { ctx.runs = n; }, function () { ctx.runs = null; });
 
     var pAttempts = loadAttempts(client, uid).then(function (r) {
@@ -1400,6 +1443,7 @@
 
     Promise.all([pAttempts, pExams, pName, pBoard, pSyl, pRuns]).then(function () {
       try { ctx.british = computeBritish(ctx.rows, ctx.syllabus); } catch (e) { ctx.british = null; }
+      try { ctx.world = computeBritish(ctx.rows, ctx.syllabusWorld); } catch (e) { ctx.world = null; }
       try { ctx.currentAge = currentAge(ctx.rows, ctx.british); } catch (e) { ctx.currentAge = ''; }
       root.innerHTML = renderAll(ctx, view);
       if (view === 'main') enhanceDashboard(root);
