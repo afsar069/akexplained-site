@@ -13,6 +13,8 @@
 (function () {
   'use strict';
 
+  var DAY_MS = 24 * 60 * 60 * 1000;
+
   function whenAuth() {
     return new Promise(function (resolve) {
       var n = 0;
@@ -29,7 +31,6 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function daysLeft(end) { return Math.max(1, Math.ceil((end - Date.now()) / 86400000)); }
   function safePath(u) { return typeof u === 'string' && /^\/(?![\/\\])/.test(u) && u.indexOf('javascript:') === -1; }
 
   function insertBar(inner, extraClass) {
@@ -41,13 +42,41 @@
     var header = document.querySelector('header.site-header');
     if (header && header.parentNode) header.parentNode.insertBefore(bar, header);
     else document.body.insertBefore(bar, document.body.firstChild);
+    return bar;
   }
 
+  function daysInner(n) {
+    return '<b>' + n + '</b> ' + (n === 1 ? 'day' : 'days') + ' left';
+  }
   function trialInner(n) {
     return '<span class="site-ann-badge">Free trial</span>' +
-      '<span class="site-ann-days"><b>' + n + '</b> ' + (n === 1 ? 'day' : 'days') + ' left</span>' +
+      '<span class="site-ann-days">' + daysInner(n) + '</span>' +
       '<span class="site-ann-msg">Every paid test is open to you.</span>' +
       '<a class="site-ann-link" href="/quizzes/mock-tests/">Browse tests</a>';
+  }
+  function watchTrial(end, onEnd) {
+    var bar, timer, displayedDays;
+    function tick() {
+      clearTimeout(timer);
+      var remaining = end - Date.now();
+      if (remaining <= 0) {
+        document.removeEventListener('visibilitychange', onVisible);
+        window.removeEventListener('pageshow', tick);
+        if (bar) bar.remove();
+        onEnd();
+        return;
+      }
+      var days = Math.ceil(remaining / DAY_MS);
+      if (!bar) bar = insertBar(trialInner(days));
+      else if (days !== displayedDays) bar.querySelector('.site-ann-days').innerHTML = daysInner(days);
+      displayedDays = days;
+      // Wake when the displayed day changes, including at the exact expiry.
+      timer = setTimeout(tick, remaining - (days - 1) * DAY_MS);
+    }
+    function onVisible() { if (!document.hidden) tick(); }
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', tick);
+    tick();
   }
   function annInner(a) {
     var link = (a.link_url && a.link_label && safePath(a.link_url))
@@ -65,34 +94,27 @@
       ];
       var loggedIn = !!(s && s.user);
       if (loggedIn) {
-        jobs.push(client.from('passes').select('starts_at, ends_at, source').gt('ends_at', new Date().toISOString()).limit(50));
+        // Admins can read every pass. Always scope the countdown to the viewer's own trial.
+        var nowIso = new Date().toISOString();
+        jobs.push(client.from('passes').select('ends_at').eq('user_id', s.user.id).eq('source', 'trial')
+          .lte('starts_at', nowIso).gt('ends_at', nowIso).order('ends_at', { ascending: false }).limit(1).maybeSingle());
         jobs.push(client.from('site_access').select('free_trial_until').limit(1).maybeSingle());
       }
       Promise.all(jobs).then(function (r) {
-        var now = Date.now(), trialEnd = 0;
-        if (loggedIn) {
-          var pr = r[1], sa = r[2];
-          if (pr && !pr.error && Array.isArray(pr.data)) {
-            pr.data.forEach(function (p) {
-              if (p.source !== 'trial') return;
-              var e = stamp(p.ends_at);
-              if (stamp(p.starts_at) <= now && e > now && e > trialEnd) trialEnd = e;
-            });
-          }
-          if (sa && !sa.error && sa.data && sa.data.free_trial_until) {
-            var g = stamp(sa.data.free_trial_until);
-            if (g > now && g > trialEnd) trialEnd = g;
-          }
+        function showAnnouncement() {
+          var audience = loggedIn ? 'students' : 'guests';
+          var list = (r[0] && !r[0].error && Array.isArray(r[0].data)) ? r[0].data : [];
+          var announcement = list.find(function (row) {
+            return row && row.message && (!row.audience || row.audience === 'all' || row.audience === audience);
+          });
+          if (announcement) insertBar(annInner(announcement), 'site-ann-offer');
         }
-        if (trialEnd) { insertBar(trialInner(daysLeft(trialEnd))); return; }   // trial student: their countdown
-        // everyone else: the newest active announcement meant for them.
-        // a guest sees 'all' or 'guests'; a logged-in student (no trial) sees 'all' or 'students'.
-        var want = loggedIn ? { all: 1, students: 1 } : { all: 1, guests: 1 };
-        var list = (r[0] && !r[0].error && Array.isArray(r[0].data)) ? r[0].data : [];
-        for (var i = 0; i < list.length; i++) {
-          var a0 = list[i];
-          if (a0 && a0.message && want[a0.audience || 'all']) { insertBar(annInner(a0), 'site-ann-offer'); return; }
-        }
+        var pr = r[1], sa = r[2];
+        var ownEnd = pr && !pr.error && pr.data ? stamp(pr.data.ends_at) || 0 : 0;
+        var globalEnd = sa && !sa.error && sa.data ? stamp(sa.data.free_trial_until) || 0 : 0;
+        var trialEnd = Math.max(ownEnd, globalEnd);
+        if (trialEnd > Date.now()) watchTrial(trialEnd, showAnnouncement);
+        else showAnnouncement();
       }, function () {});
     }, function () {});
   });

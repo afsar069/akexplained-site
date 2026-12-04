@@ -4,7 +4,17 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Homepage statistics strip, PR #353; World Literature width fix, PR #352)_
+_Last updated: 2026-12-04 (Trial countdown fix prepared; Homepage statistics strip, PR #353)_
+
+## Green trial countdown — 2026-12-04
+
+- The top bar and dashboard welcome now filter trial passes by the signed-in account. Admin accounts can
+  read every pass, so the missing filter let a new student's trial appear as five days left on an admin's page.
+- The top bar counts down from the saved expiry in 24-hour steps on an open page. It updates when a tab is
+  revisited and shows the matching announcement, if present, once the trial ends. The site-wide trial can
+  still extend access. The guest message describes the duration offered at sign-up.
+- The database check showed the site-wide trial ended on 2 Dec and the personal trial is set to five days.
+  This fix only changes the display. No trial settings, pass records or database policies were changed.
 
 ## Homepage statistics strip — 2026-12-04 (PR #353)
 
