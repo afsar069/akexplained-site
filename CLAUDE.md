@@ -1353,7 +1353,7 @@ offered, a good file's payload and wrapper, no tag / unreal tag / three options 
 
 ## 28. The installable app (PWA) — step 1 of the Android app (owner, 2026-12-02)
 The owner asked to start the Android app ("Android app ki building start karo"). **The website itself becomes the app; nothing is
-rewritten.** Three steps: (1) the installable app, **done and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03); (2) app mode (how it looks running as an app), **built and browser-tested on branch `claude/awesome-knuth-il65ri`, NOT yet merged to `main`** (2026-12-03);
+rewritten.** Three steps: (1) the installable app, **done and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03); (2) app mode (how it looks running as an app), **done and live on `main`** (PR #324 and #326, merge commit `8dae1b9`, 2026-12-03);
 (3) the Android package for the Play Store, a Trusted Web Activity, **not started**. Flutter, React Native or Kotlin would mean writing
 the CBT engine, the dashboard, the pass gate and the admin tools a second time and keeping two copies correct for ever: not advised.
 **Full plan, what was tested, the test recipe and the open decisions: `docs/android-app.md`.** Read it before touching any of this.
