@@ -86,8 +86,8 @@
   }
   function showUpgrade() {
     insertBar('<a class="site-ann-upgrade-link" href="' + UPGRADE_PATH + '">' +
-      '<span class="site-ann-upgrade-track"><span>' + UPGRADE_MESSAGE + '</span>' +
-      '<span aria-hidden="true">' + UPGRADE_MESSAGE + '</span></span></a>', 'site-ann-upgrade');
+      '<span class="site-ann-upgrade-window"><span class="site-ann-upgrade-track"><span>' + UPGRADE_MESSAGE + '</span>' +
+      '<span aria-hidden="true">' + UPGRADE_MESSAGE + '</span></span></span></a>', 'site-ann-upgrade');
   }
 
   function showAfterTrial(client, userId, showAnnouncement) {

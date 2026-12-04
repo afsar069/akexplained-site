@@ -33,6 +33,9 @@ _Last updated: 2026-12-04 (Homepage literature previews prepared; trial countdow
   The site-wide trial can still extend access. The guest message describes the duration offered at sign-up.
 - The database check showed the site-wide trial ended on 2 Dec and the personal trial is set to five days.
   This fix only changes the display. No trial settings, pass records or database policies were changed.
+- Upgrade banner layout, owner follow-up on 2026-12-04: reduced the height from about 45px to 25px. The moving
+  message is clipped at the account bar's left and right edges. On the dashboard it aligns with `.dashtop`.
+  Verified both layouts at seven widths from 320 to 1920px. The whole green strip links to the pass page.
 
 ## Homepage statistics strip — 2026-12-04 (PR #353)
 
