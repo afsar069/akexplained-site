@@ -389,7 +389,13 @@ For new writer cards, use the owner's Tagore portrait as the style reference: a 
 soft teal and ochre wash. Use known likenesses where available and describe the artwork as a modern painted
 interpretation. Give shared topics a subject-specific scene or symbol. Keep separate 480 × 300 and 240 × 150 WebP
 files for each card so smaller screens can load the smaller image. Set the card's `image` and `alt` in the registry.
-The next batch starts with German Literature.
+
+### Writer portraits and topic illustrations, second batch (2026-12-04)
+
+The remaining ten regions gained 188 writer portraits and 50 topic illustrations. All 359 chapter cards across
+the 14 regions now have artwork. The new portraits use clearer directional light and distinct features to make
+faces readable in the small card crop. Topics use scenes drawn from their literary subject. Each new card has
+a lazy-loaded 480 × 300 WebP and a 240 × 150 WebP for smaller screens.
 
 ### A pre-existing drift found while checking this, and FIXED (2026-12-04)
 
