@@ -1,0 +1,174 @@
+{
+  "/notes/old-english/": {
+    "story": "Beowulf",
+    "focus": "Beowulf",
+    "roles": [
+      ["Hrothgar", "Beowulf sails to Denmark to help the king, whose hall is under attack."],
+      ["Grendel", "Beowulf defeats the monster who attacks Hrothgar's hall, Heorot."],
+      ["Grendel's mother", "Beowulf fights her in her underwater lair."],
+      ["The dragon", "Beowulf dies after killing the dragon in his final fight."]
+    ]
+  },
+  "/notes/ages/age-of-chaucer/": {
+    "story": "The Canterbury Tales",
+    "focus": "The pilgrims",
+    "roles": [
+      ["Harry Bailly", "Their host proposes a storytelling contest on the road to Canterbury."],
+      ["The Knight and the Miller", "The General Prologue introduces both travellers, whose tales offer very different styles."],
+      ["The Wife of Bath and the Pardoner", "Two more pilgrims whose voices help make up the variety of the frame story."]
+    ]
+  },
+  "/notes/ages/fifteenth-century/": {
+    "story": "Le Morte d'Arthur",
+    "focus": "Arthur and the Round Table",
+    "roles": [
+      ["Arthur", "His rise and the fall of his Round Table frame Malory's collection."],
+      ["The knights", "Their adventures include the quest for the Holy Grail."],
+      ["Lancelot and Guinevere", "Their love is one of the central stories gathered by Malory."]
+    ]
+  },
+  "/notes/middle-english/": {
+    "story": "Le Morte d'Arthur",
+    "focus": "Arthur and the Round Table",
+    "roles": [
+      ["Arthur", "His rise and the fall of his Round Table frame Malory's collection."],
+      ["The knights", "Their adventures include the quest for the Holy Grail."],
+      ["Lancelot and Guinevere", "Their love is one of the central stories gathered by Malory."]
+    ]
+  },
+  "/notes/ages/american-renaissance/": {
+    "story": "Moby-Dick",
+    "focus": "The voyage and the hunt",
+    "roles": [
+      ["Captain Ahab", "Pursues the white whale with a certainty that becomes destructive."],
+      ["Ishmael", "Narrates most of the voyage. His curiosity contrasts with Ahab's certainty."],
+      ["The white whale", "The object of Ahab's pursuit. Different readers give it different meanings."]
+    ]
+  },
+  "/notes/ages/american-realism/": {
+    "story": "Adventures of Huckleberry Finn",
+    "focus": "Huck and Jim on the Mississippi",
+    "roles": [
+      ["Huck", "Tells the story and has to choose between the rules he has been taught and his growing concern for Jim."],
+      ["Jim", "Travels with Huck while escaping enslavement. He has fears, hopes and family ties of his own."]
+    ]
+  },
+  "/notes/indian-english-late-twentieth/": {
+    "story": "A Fine Balance",
+    "focus": "Four lives during the Emergency",
+    "roles": [
+      ["Dina Dalal", "Struggles to maintain her independence."],
+      ["Ishvar and Omprakash Darji", "Two tailors who have faced serious hardship."],
+      ["Maneck Kohlah", "Tries to find his place in a changing society."]
+    ]
+  },
+  "/notes/bakhtin-dialogism/": {
+    "story": "The tea stall conversation",
+    "focus": "What does education mean?",
+    "roles": [
+      ["The teacher", "Says education gives young people freedom."],
+      ["The first student", "Questions the value of a degree when it does not lead to work."],
+      ["The tea seller", "Asks whether earning a living counts as education."],
+      ["The second student", "Repeats the teacher's words in a tone that makes them sound like a question."]
+    ]
+  },
+  "/notes/literary-theory-introduction/": {
+    "story": "The student and her exam result",
+    "focus": "The student",
+    "roles": [
+      ["Her brother", "She packs his lunch before he leaves for coaching classes."],
+      ["The student at home", "She does the housework and finds time to study late at night."],
+      ["The student at school", "She comes first in the district exam results."]
+    ]
+  },
+  "/notes/literary-theory-marxist/": {
+    "story": "Nisha's factory",
+    "focus": "Nisha",
+    "roles": [
+      ["Her father and family", "Her father once worked on a farm. The household now depends on Nisha's factory wages."],
+      ["The factory owner", "The owner's decisions affect Nisha's ability to pay her college fees."],
+      ["The readers", "They debate whether her better job solves a social problem or helps Nisha alone."]
+    ]
+  },
+  "/notes/literary-theory-myth-archetypal/": {
+    "story": "Tara's search for water",
+    "focus": "Tara",
+    "roles": [
+      ["The villagers", "Their well has dried up. They need the knowledge Tara brings home."],
+      ["The old woman", "Offers Tara advice on her journey."],
+      ["The student reader", "Finds parallels between Tara's departure, trials and return and patterns in older stories."]
+    ]
+  },
+  "/notes/literary-theory-new-historicism/": {
+    "story": "Farah and the school play",
+    "focus": "Farah",
+    "roles": [
+      ["The king in the play", "Surrenders his crown in the scene Farah discovers in an old photograph."],
+      ["The newspaper", "Praises the performance for teaching respect for authority."],
+      ["The former pupil", "Remembers it as a warning about absolute power."]
+    ]
+  },
+  "/notes/literary-theory-post-structuralism/": {
+    "story": "Kavita's prize",
+    "focus": "Kavita",
+    "roles": [
+      ["The writer", "Leaves Kavita's reason for walking out unexplained."],
+      ["The principal", "Reads the story as a lesson in discipline."],
+      ["The student readers", "Some see freedom in the ending. Others see a refusal of responsibility."]
+    ]
+  },
+  "/notes/literary-theory-psychoanalytic/": {
+    "story": "Ravi's recurring dream",
+    "focus": "Ravi",
+    "roles": [
+      ["Ravi's father", "A teacher who wrote poetry. His empty chair appears in Ravi's dream."],
+      ["The traveller", "A figure in Ravi's poem who searches for a lost key."],
+      ["The reader", "May connect the dream with Ravi's wish for approval or with his effort to find a voice of his own."]
+    ]
+  },
+  "/notes/literary-theory-saussure/": {
+    "story": "The vegetable market",
+    "focus": "Two words for the same vegetable",
+    "roles": [
+      ["The boy", "Uses the word aloo to ask for a kilo."],
+      ["His friend", "Uses the English word potato for the same vegetable."],
+      ["The seller", "Understands both words and reaches for a different basket when the boy asks for onions."]
+    ]
+  },
+  "/notes/narratology/": {
+    "story": "Meera's missed train",
+    "focus": "Meera",
+    "roles": [
+      ["Meera as narrator", "Begins her telling when she notices that her phone is missing."],
+      ["Her brother", "Begins his version with her return home that evening."],
+      ["The newspaper", "Begins with the delay at the station."]
+    ]
+  },
+  "/notes/phenomenology-hermeneutics/": {
+    "story": "Meera and the letter",
+    "focus": "A letter about a train journey",
+    "roles": [
+      ["Meera", "Finds the letter and reads the journey as an adventure."],
+      ["Her grandmother as a young woman", "Writes about leaving home and fearing an uncertain future."],
+      ["Her grandmother today", "Remembers the journey as a painful separation."]
+    ]
+  },
+  "/notes/reader-response-reception-theory/": {
+    "story": "Asha's envelope",
+    "focus": "Asha",
+    "roles": [
+      ["Her father", "Leaves an envelope beside her at the railway station and walks away."],
+      ["Asha at the station", "Opens the envelope after the train leaves. The story does not reveal what it contains."],
+      ["The student readers", "Imagine different meanings for the envelope and for Asha's departure."]
+    ]
+  },
+  "/notes/structuralism/": {
+    "story": "Two stories, one pattern",
+    "focus": "A problem, a helper and a solution",
+    "roles": [
+      ["The village", "A young woman seeks water when its well dries up."],
+      ["The farmer and the merchant", "The farmer shows the young woman a safe path. The merchant tries to stop her."],
+      ["The town", "A young engineer and a friend restore the electricity controlled by a powerful man."]
+    ]
+  }
+}

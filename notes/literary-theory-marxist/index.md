@@ -26,6 +26,11 @@ Suppose a novelist writes this story. One reader praises Nisha's courage, while 
 
 **Marxist literary theory** studies the relationship between literature and the material conditions of social life. It investigates class relations, labour, ideology and the historical forms through which people understand their world. This article in the series on literary theory and cultural studies begins with Marx and Engels. It then follows seven thinkers who developed different ways of reading literature through these questions.
 
+<figure class="article-illustration">
+  <img src="/assets/articles/literary-theory-marxist/body-illustration.webp" alt="Two readers in different styles of dress reach for a book at a counter." width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Painted interpretation of class and access to books.</figcaption>
+</figure>
+
 ## Where Marxist literary theory came from
 
 ### A changing world of work

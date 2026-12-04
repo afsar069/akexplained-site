@@ -26,6 +26,11 @@ How could the same performance carry such different meanings? Farah begins to lo
 
 **New Historicism** studies literature as an active part of the historical culture that produces it. **Cultural Materialism** studies cultural production in relation to material conditions, social power and political struggles. This article in the series on literary theory and cultural studies follows four major critics. Their work helps explain why Farah needs to read both the play and the world around it.
 
+<figure class="article-illustration">
+  <img src="/assets/articles/literary-theory-new-historicism/body-illustration.webp" alt="An actor and a stagehand stand in the wings as an audience watches." width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Imagined scene in an early modern theatre. An actor, a stagehand and an audience share the same performance.</figcaption>
+</figure>
+
 ## Where New Historicism and Cultural Materialism came from
 
 ### History returns to literary studies
