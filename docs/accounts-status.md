@@ -10,9 +10,11 @@ _Last updated: 2026-12-04 (Trial countdown fix prepared; Homepage statistics str
 
 - The top bar and dashboard welcome now filter trial passes by the signed-in account. Admin accounts can
   read every pass, so the missing filter let a new student's trial appear as five days left on an admin's page.
-- The top bar counts down from the saved expiry in 24-hour steps on an open page. It updates when a tab is
-  revisited and shows the matching announcement, if present, once the trial ends. The site-wide trial can
-  still extend access. The guest message describes the duration offered at sign-up.
+- The top bar counts down from the saved expiry in 24-hour steps on an open page and updates when a tab is
+  revisited. At expiry, it checks access again. A student whose personal or site-wide trial has ended sees
+  **Upgrade your plan to get full access** if they have no active pass. The message slides across the green
+  bar, and the whole bar links to the pass page with the owner's 2013 UGC NET paper as the return address.
+  The site-wide trial can still extend access. The guest message describes the duration offered at sign-up.
 - The database check showed the site-wide trial ended on 2 Dec and the personal trial is set to five days.
   This fix only changes the display. No trial settings, pass records or database policies were changed.
 
