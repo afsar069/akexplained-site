@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-psychoanalytic/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Imagined scene of an empty chair and a cracked mirror, inspired by the article’s opening dream."
 title: Psychoanalytic Criticism
 description: A guide to psychoanalytic criticism, the unconscious, desire and poetic influence, for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory
@@ -22,6 +25,11 @@ Imagine a story about Ravi, a college student in a small Indian town. His father
 Why does Ravi keep returning to the classroom, even when his waking thoughts concern other things? Why is the father absent from the poem, although his chair appears in the dream? A reader might notice a longing for approval, while another might see a familiar story about a journey. A third might ask whether Ravi is trying to escape the literary influence of his father. Each question takes the reader beyond the meaning that the poem states openly.
 
 **Psychoanalytic criticism** studies literature through theories of unconscious mental life, desire and conflict. It examines how these forces might find expression in characters, words, images and the act of writing. This article in the literary theory and cultural studies series follows five different answers to these questions. It begins with Sigmund Freud and moves through Carl Jung, Melanie Klein, Jacques Lacan and Harold Bloom. Ravi's imaginary story will accompany the discussion, but it is an illustration, not a clinical case.
+
+<figure class="article-illustration">
+  <img src="/assets/articles/literary-theory-psychoanalytic/body-illustration.webp" alt="Ink blots on an open notebook suggest two different shapes under lamplight." width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Painted interpretation of how an ambiguous image can prompt different associations.</figcaption>
+</figure>
 
 ## Where psychoanalytic criticism came from
 

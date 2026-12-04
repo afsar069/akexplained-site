@@ -1,0 +1,52 @@
+<section class="study-map" aria-labelledby="article-study-map-title">
+  <div class="study-map-hub">
+    <h2 id="article-study-map-title">Mind map</h2>
+    <p>{{ (crumb_label or title) | escape }}</p>
+  </div>
+  <ul class="study-map-branches">
+    {% for branch in studyMap.branches %}
+    <li class="study-map-branch">
+      <a class="study-map-branch-title" href="#{{ branch.id | escape }}">{{ branch.text | escape }}</a>
+      {% if branch.children.length %}
+      <ul class="study-map-leaves">
+        {% for leaf in branch.children %}
+        <li><a href="#{{ leaf.id | escape }}">{{ leaf.text | escape }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+
+  {% if studyMap.characters %}
+  <details class="study-map-details study-map-characters">
+    <summary><span>Character map</span><span class="study-map-context">{{ studyMap.characters.story | escape }}</span></summary>
+    <p class="study-map-focus">{{ studyMap.characters.focus | escape }}</p>
+    <dl class="study-map-people">
+      {% for role in studyMap.characters.roles %}
+      <div>
+        <dt>{{ role[0] | escape }}</dt>
+        <dd>{{ role[1] | escape }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </details>
+  {% endif %}
+
+  {% if studyMap.people %}
+  <details class="study-map-details">
+    <summary><span>{{ studyMap.people.title | escape }} map</span></summary>
+    <dl class="study-map-people">
+      {% for person in studyMap.people.entries %}
+      <div>
+        <dt>{{ person.name | escape }}</dt>
+        <dd><span class="study-map-work">{{ person.work | escape }}</span>{% if person.detail %}<span>{{ person.detail | escape }}</span>{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% if studyMap.people.tableHeading %}
+    <a class="study-map-more" href="#{{ studyMap.people.tableHeading.id | escape }}">See the full reference table</a>
+    {% endif %}
+  </details>
+  {% endif %}
+</section>

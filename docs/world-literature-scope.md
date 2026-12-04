@@ -349,6 +349,38 @@ now gives the same fingerprint as the live database over all 1967 rows and every
 verse form or a shared idea, and several of them are already nodes in another area (the literary terms are in
 Key Terms, the schools in Criticism). Nothing was guessed for them; the owner decides each, as rule 11 says.
 
+### The artwork of the first plan, after the re-plan (2026-12-04)
+
+While this branch was being finished, `main` gained painted artwork for World Literature (PR #340): **72
+pictures** in `assets/world-literature/`, each a 480 x 300 WebP with a 240 x 150 copy &mdash; the 14 region
+cards and the 58 chapter cards of the **first** plan. The re-plan replaced those 58 grouped chapter cards with
+359 single-subject ones, so the pictures had to be matched again by hand. Nothing was deleted and nothing was
+guessed:
+
+- **All 14 region pictures carry over** &mdash; the region cards, their slugs and their subjects never changed.
+- **16 chapter pictures carry over**, where the new card is the same card under a new slug: the fourteen
+  introductions (`<region>-literature-introduction` &rarr; `<region>-introduction`), *Negritude*
+  (`african-negritude`, which kept its slug) and *The Latin American Boom* (`latin-american-boom` &rarr;
+  `spanish-the-latin-american-boom`).
+- **42 pictures are now unused, and were kept on purpose.** Each was painted for a grouped card that no longer
+  exists &mdash; *Greek Tragedy*, *The Great Russian Novel*, *French Classical Drama*, *Japanese Literature* and
+  so on. A picture of a group does not honestly stand for one writer, so none was attached to a writer card.
+  They stay in `assets/world-literature/`, ready for the owner to point at any new card they do suit: add
+  `image` and `alt` to that entry in the registry, nothing else. The files are:
+  `african-drama-and-poetry`, `african-east-and-south`, `african-west-african-novel`, `arabic-literature`,
+  `australian-novel`, `australian-poetry`, `canadian-novel`, `canadian-poetry-and-criticism`, `caribbean-novel`,
+  `caribbean-poetry`, `chinese-literature`, `french-classical-drama`, `french-enlightenment-and-realism`,
+  `french-medieval-and-renaissance`, `french-symbolism-and-modern`, `german-goethe-and-schiller`,
+  `german-romanticism`, `german-twentieth-century`, `greek-comedy`, `greek-epic-homer-and-hesiod`,
+  `greek-lyric-and-prose`, `greek-tragedy`, `hebrew-and-turkish-literature`, `ibsen-and-modern-drama`,
+  `italian-modern`, `italian-renaissance`, `italian-three-crowns`, `japanese-literature`, `korean-literature`,
+  `new-zealand-literature`, `old-norse-literature`, `persian-literature`, `roman-drama`, `roman-epic-and-lyric`,
+  `roman-satire-and-prose`, `russian-chekhov-and-drama`, `russian-great-novel`, `russian-pushkin-and-gogol`,
+  `russian-soviet-century`, `spanish-golden-age`, `spanish-modern`, `strindberg-and-nordic-prose`.
+
+So **30 of the 359 cards have artwork** and the other 329 show their number on a plain tinted panel, which is a
+finished look, not a placeholder gap. Cards with and without a picture sit side by side correctly.
+
 ### A pre-existing drift found while checking this, and FIXED (2026-12-04)
 
 Comparing the master reference against the live database row by row turned up an older disagreement. The
@@ -396,10 +428,6 @@ disagrees with the live data is a trap for whoever reads it next, which is why i
   prose. If the owner wants a standalone introduction article it is one line in the registry.
 - **No writer pages.** The same problem the Literary Theory series has: a writer appears in several chapters,
   so a writer page must be one shared page, not a page under a chapter. Not built for any series yet.
-- **No artwork.** Each card shows its number on a plain tinted panel (`.ltx-thumb-plain`), which is a
-  finished look and not a gap. To add a picture: two WebP files in `assets/world-literature/`
-  (`<slug>.webp` 480 x 300 under 200 KB and `<slug>-240.webp` 240 x 150), then `image` and `alt` on that
-  entry — the registry's `pic()` helper does the rest, for a region card and a chapter card alike.
 - **Regions with no card:** Dutch, Polish, Czech, Hungarian, Portuguese and Brazilian, modern Greek, central
   Asian, Pacific and South East Asian writing. Each has real literature, but none of it turns up in the
   English papers or reading lists this site serves, and the owner named none. Add one only on their word.

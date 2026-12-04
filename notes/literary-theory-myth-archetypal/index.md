@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-myth-archetypal/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Painted interpretation of a voyage, a winding maze and a young oak."
 title: Myth and Archetypal Criticism
 description: A guide to myth and archetypal criticism, Frazer, Jung, Frye and the hero's journey, for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory
@@ -22,6 +25,11 @@ Imagine a story about Tara, a young girl living in a village in Uttar Pradesh. T
 Now imagine a student reading this story beside an ancient epic or a medieval romance. The student notices familiar elements: a departure, a dangerous journey and a return. Even the dry fields seem familiar, like the barren kingdom in certain legends of the Holy Grail. Yet Tara's village belongs to a very different world from those older stories. Why do these similarities appear, and what do they help a reader understand?
 
 **Myth and archetypal criticism** studies the recurring stories, images and patterns that connect literary works with wider traditions. It asks how these patterns acquire meaning and why they can move readers. This chapter in the literary theory and cultural studies series follows several different answers. It begins with James George Frazer's anthropology, moves through Carl Jung and Maud Bodkin, and reaches Joseph Campbell and Northrop Frye. The journey will bring us back to Tara and her village.
+
+<figure class="article-illustration">
+  <img src="/assets/articles/literary-theory-myth-archetypal/body-illustration.webp" alt="A mosaic shows a traveller leaving, facing a trial and returning home." width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Painted interpretation of a recurring journey pattern.</figcaption>
+</figure>
 
 ## Where myth and archetypal criticism came from
 

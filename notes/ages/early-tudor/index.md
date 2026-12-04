@@ -172,6 +172,9 @@ That is the connection to carry into the Elizabethan chapter. Innovation can dep
 
 | Writer | Works | What to remember |
 |---|---|---|
+| Sir Thomas Wyatt | Lyrics later collected in *Tottel's Miscellany* | Adapted Italian sonnet models to English |
+| Earl of Surrey | Verse translations from the *Aeneid* | Used blank verse and shaped the English sonnet form |
+| Thomas More | *Utopia* | Used an imagined island to question familiar social customs |
 | Richard Tottel (printer) | Songes and Sonettes (1557) | Printed collection of courtly lyric |
 
 ## Important points to remember

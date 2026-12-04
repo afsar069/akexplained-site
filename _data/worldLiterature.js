@@ -52,6 +52,8 @@ const { resolveChapter } = require("../tools/article-live.js");
 const regions = [
   {
     slug: "greek-literature",
+    image: "greek-literature",
+    alt: "Painted interpretation of a Greek theatre overlooking the Aegean Sea.",
     name: "Greek Literature",
     node: "greek-literature",
     reading: "Read in English translation",
@@ -63,6 +65,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "greek-introduction",
+        image: "greek-literature-introduction",
+        alt: "Painted interpretation of a reader beside a painted Greek vase.",
         sub: [
           "What Greek literature is, and when it was written",
           "The archaic, classical and Hellenistic periods",
@@ -324,6 +328,8 @@ const regions = [
   },
   {
     slug: "roman-literature",
+    image: "roman-literature",
+    alt: "Painted interpretation of a reader with a scroll in a Roman portico.",
     name: "Roman Literature",
     node: "roman-literature",
     reading: "Read in English translation",
@@ -335,6 +341,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "roman-introduction",
+        image: "roman-literature-introduction",
+        alt: "Painted interpretation of wax tablets and a stylus on the steps of a Roman forum.",
         sub: [
           "Latin literature and its Greek models",
           "From the Republic to the Empire",
@@ -610,6 +618,8 @@ const regions = [
   },
   {
     slug: "french-literature",
+    image: "french-literature",
+    alt: "Painted interpretation of a bookseller beside the Seine.",
     name: "French Literature",
     node: "french-literature",
     reading: "Read in English translation",
@@ -621,6 +631,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "french-introduction",
+        image: "french-literature-introduction",
+        alt: "Painted interpretation of books and a quill beside a rainy window.",
         sub: [
           "French literature and English literature, side by side",
           "The periods, from the medieval to the modern",
@@ -1109,6 +1121,8 @@ const regions = [
   },
   {
     slug: "russian-literature",
+    image: "russian-literature",
+    alt: "Painted interpretation of a writer at a frosted window.",
     name: "Russian Literature",
     node: "russian-literature",
     reading: "Read in English translation",
@@ -1120,6 +1134,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "russian-introduction",
+        image: "russian-literature-introduction",
+        alt: "Painted interpretation of a notebook on the bank of a broad Russian river.",
         sub: [
           "Russian literature and its English readers",
           "The nineteenth century: the golden age of the Russian novel",
@@ -1417,6 +1433,8 @@ const regions = [
   },
   {
     slug: "german-literature",
+    image: "german-literature",
+    alt: "Painted interpretation of a printer arranging type at a press.",
     name: "German Literature",
     node: "german-literature",
     reading: "Read in English translation",
@@ -1428,6 +1446,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "german-introduction",
+        image: "german-literature-introduction",
+        alt: "Painted interpretation of a reader under a tree in a German town.",
         sub: [
           "German literature and the idea of world literature",
           "Sturm und Drang, Weimar classicism, Romanticism, modernism",
@@ -1748,6 +1768,8 @@ const regions = [
   },
   {
     slug: "italian-literature",
+    image: "italian-literature",
+    alt: "Painted interpretation of an illuminated manuscript overlooking Florence.",
     name: "Italian Literature",
     node: "italian-literature",
     reading: "Read in English translation",
@@ -1759,6 +1781,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "italian-introduction",
+        image: "italian-literature-introduction",
+        alt: "Painted interpretation of a bookbinder working in an Italian arcade.",
         sub: [
           "Italian literature and English literature",
           "From Latin to the Italian of Tuscany",
@@ -2024,6 +2048,8 @@ const regions = [
   },
   {
     slug: "spanish-literature",
+    image: "spanish-literature",
+    alt: "Painted interpretation of two books in front of an Atlantic map.",
     name: "Spanish and Latin American Literature",
     node: "spanish-literature",
     reading: "Read in English translation",
@@ -2035,6 +2061,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-introduction",
+        image: "spanish-literature-introduction",
+        alt: "Painted interpretation of a bookseller under a stone arch in a Spanish square.",
         sub: [
           "One language, two histories",
           "The Golden Age, the Generation of 1898, and the Boom",
@@ -2355,6 +2383,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "spanish-the-latin-american-boom",
+        image: "latin-american-boom",
+        alt: "Painted interpretation of golden butterflies rising above a town square at dusk.",
         sub: [
           "What the Boom was, and when",
           "The four names most often given",
@@ -2403,6 +2433,8 @@ const regions = [
   },
   {
     slug: "scandinavian-literature",
+    image: "scandinavian-literature",
+    alt: "Painted interpretation of a storyteller by a timber hall beside a fjord.",
     name: "Scandinavian Literature",
     node: "scandinavian-literature",
     reading: "Read in English translation",
@@ -2414,6 +2446,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "scandinavian-introduction",
+        image: "scandinavian-literature-introduction",
+        alt: "Painted interpretation of a reader on the shore opposite a Scandinavian town.",
         sub: [
           "The Nordic languages and their literatures",
           "Old Norse beside Old English",
@@ -2623,6 +2657,8 @@ const regions = [
   },
   {
     slug: "east-asian-literature",
+    image: "east-asian-literature",
+    alt: "Painted interpretation of ink brushes beside a misty landscape.",
     name: "East Asian Literature",
     node: "east-asian-literature",
     reading: "Read in English translation",
@@ -2634,6 +2670,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "east-asian-introduction",
+        image: "east-asian-literature-introduction",
+        alt: "Painted interpretation of three books bound with different papers and cloth.",
         sub: [
           "China, Japan and Korea: three traditions",
           "The classical and the modern",
@@ -3046,6 +3084,8 @@ const regions = [
   },
   {
     slug: "west-asian-literature",
+    image: "west-asian-literature",
+    alt: "Painted interpretation of a brass lamp and manuscripts in a tiled courtyard.",
     name: "West Asian Literature",
     node: "west-asian-literature",
     reading: "Read in English translation",
@@ -3057,6 +3097,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "west-asian-introduction",
+        image: "west-asian-literature-introduction",
+        alt: "Painted interpretation of decorated books on a travelling reader’s table.",
         sub: [
           "Arabic, Persian, Hebrew and Turkish: four traditions",
           "The classical and the modern",
@@ -3397,6 +3439,8 @@ const regions = [
   },
   {
     slug: "african-literature",
+    image: "african-literature",
+    alt: "Painted interpretation of a storyteller speaking with readers in a bookshop.",
     name: "African Literature",
     node: "african-literature",
     reading: "Mostly written in English, with French and African-language traditions beside it",
@@ -3408,6 +3452,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "african-introduction",
+        image: "african-literature-introduction",
+        alt: "Painted interpretation of two readers in conversation in an African library.",
         sub: [
           "Africa's many literatures: oral, colonial and modern",
           "Writing in English, in French and in African languages",
@@ -3444,6 +3490,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "african-negritude",
+        image: "african-negritude",
+        alt: "Painted interpretation of a poet reading aloud beside a microphone and a red curtain.",
         sub: [
           "The idea, and the three who began it",
           "Paris in the 1930s",
@@ -3778,6 +3826,8 @@ const regions = [
   },
   {
     slug: "australian-literature",
+    image: "australian-literature",
+    alt: "Painted interpretation of two books overlooking a coastline.",
     name: "Australian and New Zealand Literature",
     node: "australian-literature",
     reading: "Written in English",
@@ -3789,6 +3839,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "australian-introduction",
+        image: "australian-literature-introduction",
+        alt: "Painted interpretation of a traveller unwrapping a book beside a ship’s window.",
         sub: [
           "Two settler literatures written in English",
           "The bush, the city and the land",
@@ -4121,6 +4173,8 @@ const regions = [
   },
   {
     slug: "canadian-literature",
+    image: "canadian-literature",
+    alt: "Painted interpretation of a reading desk beside a snowy city street.",
     name: "Canadian Literature",
     node: "canadian-literature",
     reading: "Written in English, with a French-language tradition beside it",
@@ -4132,6 +4186,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "canadian-introduction",
+        image: "canadian-literature-introduction",
+        alt: "Painted interpretation of books on a desk looking out at a Canadian city.",
         sub: [
           "Canadian literature in English and in French",
           "The land, the winter and the frontier",
@@ -4343,6 +4399,8 @@ const regions = [
   },
   {
     slug: "caribbean-literature",
+    image: "caribbean-literature",
+    alt: "Painted interpretation of a poet overlooking a Caribbean harbour.",
     name: "Caribbean Literature",
     node: "caribbean-literature",
     reading: "Written in English, in Creole and in nation language",
@@ -4354,6 +4412,8 @@ const regions = [
         kind: "topic",
         people: "",
         slug: "caribbean-introduction",
+        image: "caribbean-literature-introduction",
+        alt: "Painted interpretation of a librarian carrying books on a Caribbean veranda.",
         sub: [
           "The Caribbean: many islands, many languages",
           "Writing in English, French and Spanish",

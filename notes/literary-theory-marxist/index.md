@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+hero_image: /assets/articles/literary-theory-marxist/hero.webp
+hero_class: hero-age hero-article-full
+hero_caption: "Painted interpretation of printing and labour in an industrial workshop."
 title: Marxist Literary Theory
 description: A simple guide to Marxist literary theory, class, ideology and literary form, for BA, MA and UGC-NET students.
 eyebrow: Notes · Literary Theory
@@ -22,6 +25,11 @@ Imagine a young woman named Nisha who works in a garment factory in Uttar Prades
 Suppose a novelist writes this story. One reader praises Nisha's courage, while another asks why her education depends upon the factory owner's decisions. A third wonders why the slogan above the gate seems so convincing. Another notices that the novel ends with Nisha finding a better job, although the factory never reopens. Does this ending solve a social problem or offer an individual escape from it?
 
 **Marxist literary theory** studies the relationship between literature and the material conditions of social life. It investigates class relations, labour, ideology and the historical forms through which people understand their world. This article in the series on literary theory and cultural studies begins with Marx and Engels. It then follows seven thinkers who developed different ways of reading literature through these questions.
+
+<figure class="article-illustration">
+  <img src="/assets/articles/literary-theory-marxist/body-illustration.webp" alt="Two readers in different styles of dress reach for a book at a counter." width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Painted interpretation of class and access to books.</figcaption>
+</figure>
 
 ## Where Marxist literary theory came from
 

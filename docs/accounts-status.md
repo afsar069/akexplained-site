@@ -6,6 +6,19 @@ Keep it updated when the state changes.
 
 _Last updated: 2026-12-04 (World Literature: 359 cards, one per writer; all 219 writer taxonomy nodes applied)_
 
+## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
+
+- Audited all **55 notes articles** on current main (`2030b76`): **19 had no navigation at the end** — all 5 American
+  Literature articles, all 6 Indian English Literature articles and all 8 History of Literary Criticism articles.
+- Extended the existing `_data/eleventyComputed.js` fallback to these three series. Their existing registries supply the order,
+  `notesIndex.js` supplies the article titles, and only written articles are linked. Each series stays separate; the first and
+  last articles have only the available neighbour. Explicit `prev:` / `next:` links still win.
+- **Validation:** clean Eleventy build (1506 pages); all 55 articles now have end navigation; exactly the 19 affected HTML pages
+  changed, with the other built files byte-identical. All **104,732 internal link occurrences** resolved, including redirects.
+  Playwright with mocked Supabase passed **38 article/viewport checks** (375px and 1280px) and **64 forward/back link clicks**;
+  labels, titles, end placement, series boundaries and touch targets passed. All **56 existing front-matter links** were preserved.
+- No database or access changes. The owner approved merging PR #338 to `main` on 2026-12-04; Cloudflare Pages rebuilds from `main`.
+
 ## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
 
 - **What the owner asked for (Hinglish):** "ek alag section banega word literature ka ek pura page jo literary theory ki trah
@@ -22,11 +35,20 @@ _Last updated: 2026-12-04 (World Literature: 359 cards, one per writer; all 219 
   English (African, Australian and New Zealand, Canadian, Caribbean). Menu item added in all three places, right after Literary
   Criticism. One registry `_data/worldLiterature.js` drives everything; the sitemap lines are a loop, not typed. Full behaviour:
   CLAUDE.md rule 3. Full plan and evidence: `docs/world-literature-scope.md`.
+- **The artwork of the first plan, re-matched (2026-12-04).** While this branch was being finished, `main` gained 72 painted
+  pictures for World Literature (PR #340): the 14 region cards and the 58 grouped chapter cards of the **first** plan. The
+  re-plan had replaced those 58 cards, so the pictures were matched again by hand: **all 14 region pictures carry over**, and
+  **16 chapter pictures** where the new card is the same card under a new slug (the fourteen introductions, `african-negritude`
+  which kept its slug, and `latin-american-boom` &rarr; `spanish-the-latin-american-boom`). The other **42 files are kept unused
+  on purpose** &mdash; a picture painted for a group (*Greek Tragedy*, *The Great Russian Novel*, *Japanese Literature*) does not
+  honestly stand for one writer, so none was attached to a writer card; the owner can point any of them at a card with two lines
+  in the registry. So 30 of the 359 cards have artwork and the rest show their number on a plain tinted panel, which is a
+  finished look. The list of the 42 is in `docs/world-literature-scope.md`.
 - **No new page pattern.** It is the fourth copy of the Literary Theory / Cultural Studies / Indian Poetics shape, through the same
   shared include `_includes/ltx-part.njk`, which learned two optional words (`series.unit`, `series.unitPlural`) so a "Part" can
   read as a "Region". Left out, the include prints its old text exactly: the built site was diffed against `main` and, apart from
   the new folder, **every existing page differs only by the new menu `<li>`** — 1490 pages checked, and only three changed for a
-  real reason (`sitemap.xml`, and the two `/admin/` article pages, which now know the 58 new planned chapters).
+  real reason (`sitemap.xml`, and the two `/admin/` article pages, which now know the new planned chapters: 58 at first, 359 after the re-plan).
 - **NET, checked from the source, not from memory (rule 14):** the official UGC NET Bureau syllabus for English (code 30) was
   downloaded and read in this session (`https://ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/30/English_English.pdf`; the
   `www.` host is blocked by the environment's network policy, the bare host is allowed). **It gives only the ten unit titles, with

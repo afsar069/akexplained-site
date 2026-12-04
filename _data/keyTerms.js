@@ -127,6 +127,8 @@ const parts = [
         title: "Sound Devices",
         people: "",
         slug: "key-terms-sound-devices",
+        image: "key-terms-sound-devices",
+        alt: "Painted interpretation of a quill making ripples in dark ink.",
         sub: [
           "Alliteration",
           "Assonance",
@@ -141,6 +143,8 @@ const parts = [
         title: "Repetition and Balance",
         people: "",
         slug: "key-terms-repetition",
+        image: "key-terms-repetition",
+        alt: "Painted interpretation of two rows of bells repeating across the pages of a book.",
         sub: [
           "Anaphora",
           "Epistrophe",
@@ -152,6 +156,8 @@ const parts = [
         title: "Metre and the Foot",
         people: "",
         slug: "key-terms-metre-and-feet",
+        image: "key-terms-metre-and-feet",
+        alt: "Painted interpretation of footprints beside a brass metronome.",
         sub: [
           "Metre",
           "Foot",
@@ -168,6 +174,8 @@ const parts = [
         title: "Lines and Verse Types",
         people: "",
         slug: "key-terms-lines-and-verse",
+        image: "key-terms-lines-and-verse",
+        alt: "Painted interpretation of long and short ribbons arranged like lines of verse.",
         sub: [
           "Iambic Pentameter",
           "Blank Verse",
@@ -185,6 +193,8 @@ const parts = [
         title: "Rhyme",
         people: "",
         slug: "key-terms-rhyme",
+        image: "key-terms-rhyme",
+        alt: "Painted interpretation of two tuning forks sending matching sound waves across a valley.",
         sub: [
           "Rhyme",
           "Rhyme Scheme",
@@ -199,6 +209,8 @@ const parts = [
         title: "Stanzas",
         people: "",
         slug: "key-terms-stanzas",
+        image: "key-terms-stanzas",
+        alt: "Painted interpretation of four sets of verse lines on separate folded sheets.",
         sub: [
           "Stanza",
           "Couplet",
@@ -224,6 +236,8 @@ const parts = [
         title: "The Sonnet and Its Kinds",
         people: "",
         slug: "key-terms-sonnet",
+        image: "key-terms-sonnet",
+        alt: "Painted interpretation of a page with two groups of verse lines and a red ribbon.",
         sub: [
           "Sonnet",
           "Petrarchan Sonnet",
@@ -235,6 +249,8 @@ const parts = [
         title: "Songs and Laments: Lyric, Ode, Elegy and Ballad",
         people: "",
         slug: "key-terms-lyric-ode-elegy",
+        image: "key-terms-lyric-ode-elegy",
+        alt: "Painted interpretation of a singer with a lute beside a wilting flower.",
         sub: [
           "Lyric",
           "Ode",
@@ -248,6 +264,8 @@ const parts = [
         title: "Epic and Pastoral",
         people: "",
         slug: "key-terms-epic-pastoral",
+        image: "key-terms-epic-pastoral",
+        alt: "Painted interpretation of a traveller looking down on shepherds in a valley.",
         sub: [
           "Epic",
           "Mock-epic",
@@ -260,6 +278,8 @@ const parts = [
         title: "Fixed and Short Forms",
         people: "",
         slug: "key-terms-fixed-forms",
+        image: "key-terms-fixed-forms",
+        alt: "Painted interpretation of folded poetry cards beside a Japanese ink painting.",
         sub: [
           "Villanelle",
           "Sestina",
@@ -273,6 +293,8 @@ const parts = [
         title: "Other Poetic Forms",
         people: "",
         slug: "key-terms-other-forms",
+        image: "key-terms-other-forms",
+        alt: "Painted interpretation of a notebook with patterns drawn in coloured ink.",
         sub: [
           "Acrostic",
           "Concrete Poetry",
@@ -294,6 +316,8 @@ const parts = [
         title: "Drama: Tragedy, Comedy and Their Kinds",
         people: "",
         slug: "key-terms-drama-kinds",
+        image: "key-terms-drama-kinds",
+        alt: "Painted interpretation of a tragic mask and a comic mask against a theatre curtain.",
         sub: [
           "Tragedy",
           "Comedy",
@@ -308,6 +332,8 @@ const parts = [
         title: "Fiction: The Novel and Its Kinds",
         people: "",
         slug: "key-terms-fiction-kinds",
+        image: "key-terms-fiction-kinds",
+        alt: "Painted interpretation of several novels beside a book that opens into a small landscape.",
         sub: [
           "Novel",
           "Novella",
@@ -323,6 +349,8 @@ const parts = [
         title: "Satire, Myth and Imaginative Modes",
         people: "",
         slug: "key-terms-imaginative-modes",
+        image: "key-terms-imaginative-modes",
+        alt: "Painted interpretation of a jester beside a winged creature in a painted miniature.",
         sub: [
           "Satire",
           "Fable",
@@ -341,6 +369,8 @@ const parts = [
         title: "Life Writing and Prose",
         people: "",
         slug: "key-terms-life-writing",
+        image: "key-terms-life-writing",
+        alt: "Painted interpretation of an open diary and sealed letters on a writer’s desk.",
         sub: [
           "Autobiography",
           "Biography",
@@ -363,6 +393,8 @@ const parts = [
         title: "The Shape of a Play",
         people: "",
         slug: "key-terms-shape-of-a-play",
+        image: "key-terms-shape-of-a-play",
+        alt: "Painted interpretation of a theatre stage with performers arranged along a rising path.",
         sub: [
           "Exposition",
           "Climax",
@@ -377,6 +409,8 @@ const parts = [
         title: "Characters in Drama",
         people: "",
         slug: "key-terms-drama-characters",
+        image: "key-terms-drama-characters",
+        alt: "Painted interpretation of a lead actor in a spotlight with supporting actors around him.",
         sub: [
           "Protagonist",
           "Antagonist",
@@ -391,6 +425,8 @@ const parts = [
         title: "Stage Conventions",
         people: "",
         slug: "key-terms-stage-conventions",
+        image: "key-terms-stage-conventions",
+        alt: "Painted interpretation of a stagehand adjusting a painted scenery flat under a lantern.",
         sub: [
           "Soliloquy",
           "Aside",
@@ -406,6 +442,8 @@ const parts = [
         title: "Plot, Character and Theme in Fiction",
         people: "",
         slug: "key-terms-plot-character-theme",
+        image: "key-terms-plot-character-theme",
+        alt: "Painted interpretation of a traveller facing several paths through a valley.",
         sub: [
           "Plot",
           "Subplot",
@@ -422,6 +460,8 @@ const parts = [
         title: "Narrator and Point of View",
         people: "",
         slug: "key-terms-narrator-point-of-view",
+        image: "key-terms-narrator-point-of-view",
+        alt: "Painted interpretation of two people looking at a bridge from different windows.",
         sub: [
           "Point of View",
           "First-person Narration",
@@ -435,6 +475,8 @@ const parts = [
         title: "Narrative Techniques",
         people: "",
         slug: "key-terms-narrative-techniques",
+        image: "key-terms-narrative-techniques",
+        alt: "Painted interpretation of the same winding road in different seasons across three pages.",
         sub: [
           "Free Indirect Discourse",
           "Interior Monologue",
@@ -459,6 +501,8 @@ const parts = [
         title: "Rhetoric, Wit and Attack",
         people: "",
         slug: "key-terms-rhetoric-wit",
+        image: "key-terms-rhetoric-wit",
+        alt: "Painted interpretation of a speaker gesturing from a lectern before a crowd.",
         sub: [
           "Rhetoric",
           "Ethos, Pathos and Logos",
@@ -471,6 +515,8 @@ const parts = [
         title: "Parody and Imitation",
         people: "",
         slug: "key-terms-parody-imitation",
+        image: "key-terms-parody-imitation",
+        alt: "Painted interpretation of an artist mimicking the pose of a formal portrait.",
         sub: [
           "Bathos",
           "Burlesque",
@@ -482,6 +528,8 @@ const parts = [
         title: "Aesthetic Categories and Attitudes",
         people: "",
         slug: "key-terms-aesthetic-categories",
+        image: "key-terms-aesthetic-categories",
+        alt: "Painted interpretation of a rose and a cracked theatre mask beside a waterfall.",
         sub: [
           "The Grotesque",
           "The Picturesque",
@@ -493,6 +541,8 @@ const parts = [
         title: "Basic Ideas of Criticism",
         people: "",
         slug: "key-terms-basic-ideas",
+        image: "key-terms-basic-ideas",
+        alt: "Painted interpretation of two readers marking a book under a lamp.",
         sub: [
           "The Literary Canon",
           "Genre",
@@ -514,6 +564,8 @@ const parts = [
         title: "Classical Criticism: Aristotle, Horace and Longinus",
         people: "Aristotle · Horace · Longinus",
         slug: "key-terms-classical",
+        image: "key-terms-classical",
+        alt: "Painted interpretation of three scrolls beside a classical column and bust.",
         sub: [
           "Mimesis",
           "Catharsis",
@@ -531,6 +583,8 @@ const parts = [
         title: "Terms of Indian Poetics",
         people: "Bharata Muni · Vamana · Anandavardhana · Abhinavagupta · Kuntaka · Kshemendra · Bhartrhari",
         slug: "key-terms-indian-poetics",
+        image: "key-terms-indian-poetics",
+        alt: "Painted interpretation of palm-leaf manuscripts beside a lamp and an Indian stage scene.",
         sub: [
           "Rasa",
           "The Nine Rasas (Navarasa)",
@@ -549,6 +603,8 @@ const parts = [
         title: "Formalism and New Criticism",
         people: "Shklovsky · Jakobson · Cleanth Brooks · Wimsatt and Beardsley",
         slug: "key-terms-formalism-new-criticism",
+        image: "key-terms-formalism-new-criticism",
+        alt: "Painted interpretation of a magnifying glass over an ornate page.",
         sub: [
           "Defamiliarization (Ostranenie)",
           "The Poetic Function of Language",
@@ -574,6 +630,8 @@ const parts = [
         title: "Structuralism and Narratology",
         people: "Saussure · Lévi-Strauss · Genette · Greimas",
         slug: "key-terms-structuralism",
+        image: "key-terms-structuralism",
+        alt: "Painted interpretation of a brass network of story motifs above a sequence of pages.",
         sub: [
           "Sign, Signifier and Signified",
           "Langue and Parole",
@@ -588,6 +646,8 @@ const parts = [
         title: "Post-structuralism and Deconstruction",
         people: "Derrida · Kristeva",
         slug: "key-terms-post-structuralism",
+        image: "key-terms-post-structuralism",
+        alt: "Painted interpretation of a paper maze threaded with red string.",
         sub: [
           "Deconstruction",
           "Differance",
@@ -602,6 +662,8 @@ const parts = [
         title: "Psychoanalysis and Myth",
         people: "Freud · Jung · Lacan · Joseph Campbell",
         slug: "key-terms-psychoanalysis-myth",
+        image: "key-terms-psychoanalysis-myth",
+        alt: "Painted interpretation of a mirror, a key and a maze rising from a book.",
         sub: [
           "The Unconscious",
           "The Oedipus Complex",
@@ -617,6 +679,8 @@ const parts = [
         title: "Marxism, Culture and Ideology",
         people: "Marx · Gramsci · Althusser · Benjamin · Williams · Hall",
         slug: "key-terms-marxism-culture",
+        image: "key-terms-marxism-culture",
+        alt: "Painted interpretation of a printing press and uneven stacks of books in a workshop.",
         sub: [
           "Base and Superstructure",
           "Hegemony",
@@ -631,6 +695,8 @@ const parts = [
         title: "Gender Theory",
         people: "Showalter · Cixous · Butler",
         slug: "key-terms-gender",
+        image: "key-terms-gender",
+        alt: "Painted interpretation of two outfits and a mirror in a dressing room.",
         sub: [
           "Gynocriticism",
           "Ecriture Feminine",
@@ -642,6 +708,8 @@ const parts = [
         title: "Readers, History and Discourse",
         people: "Iser · Jauss · Fish · Greenblatt · Foucault",
         slug: "key-terms-readers-history",
+        image: "key-terms-readers-history",
+        alt: "Painted interpretation of readers of different ages annotating an open book.",
         sub: [
           "The Implied Reader",
           "Horizon of Expectations",
@@ -656,6 +724,8 @@ const parts = [
         title: "Postcolonial and Postmodern Terms",
         people: "Spivak · Bhabha · Lyotard · Baudrillard · Hutcheon",
         slug: "key-terms-postcolonial-postmodern",
+        image: "key-terms-postcolonial-postmodern",
+        alt: "Painted interpretation of a torn map and pages between two differently bound books.",
         sub: [
           "The Other",
           "The Subaltern",
