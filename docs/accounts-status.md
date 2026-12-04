@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Key Terms: all 271 term thumbnails complete on the feature branch; World Literature: 359 cards)_
+_Last updated: 2026-12-04 (Key Terms: all 271 term thumbnails complete, PR #348; World Literature: 359 cards)_
 
-## Key Terms term-strip thumbnails — 2026-12-04 (feature branch, not merged)
+## Key Terms term-strip thumbnails — 2026-12-04 (PR #348)
 
 - The owner asked for the remaining small thumbnails in the same style as the existing ones.
 - Added **238 distinct painted thumbnails** to the seven remaining parts. All **271 terms** now have their own
@@ -18,8 +18,7 @@ _Last updated: 2026-12-04 (Key Terms: all 271 term thumbnails complete on the fe
   have distinct file hashes; original files match `main` byte for byte. Browser checks passed for all eight
   parts at 320px, 375px and 1280px (24 page/viewport checks): images loaded, 56px thumbnails, no sideways
   scroll or clipped term labels. All **151,539 internal references** across **1,651 HTML pages** resolve.
-- Branch: `codex/key-terms-term-thumbnails`. Not deployed: merging to `main` requires the owner's instruction
-  under `CLAUDE.md` rule 5.
+- The owner approved merging PR #348 to `main` on 2026-12-04. Cloudflare Pages publishes from `main`.
 
 ## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
 
