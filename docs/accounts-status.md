@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (article navigation ready on its branch; World Literature live; master-reference drift fixed)_
+_Last updated: 2026-12-04 (article navigation merged to main; World Literature live; master-reference drift fixed)_
 
-## Article Previous / Next links — 2026-12-04 (ready on `codex/article-navigation`, not merged)
+## Article Previous / Next links — 2026-12-04 (merged to main, PR #338)
 
 - Audited all **55 notes articles** on current main (`2030b76`): **19 had no navigation at the end** — all 5 American
   Literature articles, all 6 Indian English Literature articles and all 8 History of Literary Criticism articles.
@@ -17,7 +17,7 @@ _Last updated: 2026-12-04 (article navigation ready on its branch; World Literat
   changed, with the other built files byte-identical. All **104,732 internal link occurrences** resolved, including redirects.
   Playwright with mocked Supabase passed **38 article/viewport checks** (375px and 1280px) and **64 forward/back link clicks**;
   labels, titles, end placement, series boundaries and touch targets passed. All **56 existing front-matter links** were preserved.
-- No database or access changes. Publication awaits a merge to `main` under rule 5.
+- No database or access changes. The owner approved merging PR #338 to `main` on 2026-12-04; Cloudflare Pages rebuilds from `main`.
 
 ## World Literature — a new section, 2026-12-04 (**merged to main**, PR #335, merge commit `4b3716d`; taxonomy applied)
 
