@@ -1,0 +1,126 @@
+/* Approved Android home (2026-12-05). EVERY rule is scoped to the exact
+   package referrer set by android-mode.js; display-mode alone never opts in.
+   The website and independently installed PWA retain their existing styles. */
+@font-face{font-family:'AK Android Serif';src:url('/assets/fonts/net/literata-latin-normal.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:'AK Android Sans';src:url('/assets/fonts/net/source-sans-3-latin-normal.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+html.ak-android{--serif:'AK Android Serif',Georgia,serif;--sans:'AK Android Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+html.ak-android .android-home[hidden]{display:none}
+html.ak-android .android-guest-icon{display:none}
+
+@media(max-width:1023px){
+  html.ak-android body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  html.ak-android .site-footer{display:none}
+  html.ak-android .app-tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;
+    padding-bottom:env(safe-area-inset-bottom,0px);background:var(--cream);
+    border-top:2px solid var(--teal);box-shadow:none;
+  }
+  html.ak-android .app-tabs a{
+    position:relative;flex:1 1 0;min-width:0;min-height:58px;padding:7px 2px 6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.1;color:var(--body);
+  }
+  html.ak-android .app-tabs svg{width:24px;height:24px;color:var(--body)}
+  html.ak-android .app-tabs a[aria-current="page"]{color:var(--teal-dark)}
+  html.ak-android .app-tabs a[aria-current="page"] svg{color:var(--teal)}
+  html.ak-android .app-tabs a[aria-current="page"] span{padding:2px 12px;border-radius:20px;background:var(--teal-soft)}
+  html.ak-android .app-tabs a[aria-current="page"]::before{display:none}
+  html.ak-android .app-tabs a:active{background:var(--teal-soft)}
+  html.ak-android body:has([data-cbt]) .app-tabs,
+  html.ak-android .login-page .app-tabs,
+  html.ak-android body:has(input:not([type="radio"]):not([type="checkbox"]):not([type="button"]):not([type="submit"]):not([type="range"]):focus,textarea:focus,select:focus) .app-tabs{display:none}
+  html.ak-android body:has([data-cbt]),html.ak-android .login-page{padding-bottom:0}
+  html.ak-android .navfoot .app-legal{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 10px}
+  html.ak-android .side-nav .app-legal a{display:inline;width:auto;padding:8px 0;border-radius:0;background:none;box-shadow:none;font-size:.84rem;font-weight:600;color:var(--teal-dark);transform:none}
+
+  /* Home only. Keep the shared drawer, account menu and notification panel. */
+  html.ak-android body.home.android-home-ready #main > :not(.android-home){display:none}
+  html.ak-android body.home.android-home-ready .site-ann,
+  html.ak-android body.home.android-home-ready .site-ann-upgrade-window{display:none}
+  html.ak-android body.home .site-header{
+    display:flex;align-items:center;gap:5px;height:54px;padding:4px 12px;
+    background:var(--cream);border-bottom:1px solid var(--border);
+  }
+  html.ak-android body.home .topbar{position:static;display:flex;flex:1 1 auto;min-width:0;gap:10px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+  html.ak-android body.home .burger{flex:none;width:32px;height:40px;min-width:32px;padding:5px;background:none;border:0;border-radius:6px;box-shadow:none}
+  html.ak-android body.home .burger span{width:22px;height:2px;background:var(--ink)}
+  html.ak-android body.home .topbar .brand{gap:9px;min-width:0;color:var(--ink)}
+  html.ak-android body.home .topbar .brand img{width:35px;height:35px;border:2px solid white;border-radius:50%;box-shadow:none}
+  html.ak-android body.home .topbar .brand .nm{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:nowrap;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.1;color:var(--ink)}
+  html.ak-android body.home .brand .nm i{font-style:normal;color:var(--ink)}
+  html.ak-android body.home .topbar .tagline,
+  html.ak-android body.home .homebar-brand,
+  html.ak-android body.home .topauth,
+  html.ak-android body.home .homebar-guest > :not(.android-guest-icon),
+  html.ak-android body.home .homebar-name,
+  html.ak-android body.home .homebar-caret{display:none}
+  html.ak-android body.home .homebar{flex:0 0 auto;width:auto;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+  html.ak-android body.home .homebar-tools,
+  html.ak-android body.home .homebar-guest,
+  html.ak-android body.home .homebar-acct{gap:2px}
+  html.ak-android body.home .android-guest-icon,
+  html.ak-android body.home .homebar-bell,
+  html.ak-android body.home .homebar-user{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;min-width:34px;height:42px;min-height:42px;margin:0;padding:4px;background:none;border:0;border-radius:8px;color:var(--ink);box-shadow:none;transform:none}
+  html.ak-android body.home .homebar-bell svg{width:24px;height:24px}
+  html.ak-android body.home .android-guest-icon img{width:24px;height:24px}
+  html.ak-android body.home .homebar-menu{z-index:140}
+  html.ak-android body.home .homebar-bellpanel{z-index:140}
+
+  html.ak-android .android-home{padding:0 14px 22px;max-width:540px;margin:0 auto;background:var(--bg);color:var(--ink)}
+  html.ak-android .android-search{padding:11px 0 12px;position:relative;z-index:10}
+  html.ak-android .android-search .searchbox{margin:0;max-width:none}
+  html.ak-android .android-search .field{gap:11px;height:42px;margin:0;padding:5px 15px;border:1px solid var(--border);box-shadow:none;background:white}
+  html.ak-android .android-search .field > svg{width:21px;height:21px;flex:none}
+  html.ak-android .android-search input{padding:4px 0;font-size:15px;line-height:1.3}
+  html.ak-android .android-search .btn{display:none}
+  html.ak-android .android-search #searchPanel{max-height:340px;z-index:20}
+  html.ak-android .android-search #searchPanel .nm{font-size:14px}
+  html.ak-android .android-search #searchPanel .tag{font-size:10px;letter-spacing:0}
+
+  html.ak-android .android-hero{position:relative;isolation:isolate;min-height:162px;margin:0 -14px;padding:27px 14px 20px;display:flex;align-items:center;overflow:hidden}
+  html.ak-android .android-hero-art{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover}
+  html.ak-android .android-hero-copy{position:relative;width:100%}
+  html.ak-android .android-hero h1{max-width:none;margin:0;color:var(--ink);font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.6px;white-space:nowrap}
+  html.ak-android .android-hero h1 .sub{display:block;color:var(--teal-dark);font-size:17px;font-weight:600;letter-spacing:0;line-height:1.5}
+  html.ak-android .android-quiz-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;min-height:35px;padding:5px 13px;border-radius:10px;background:var(--teal);color:white;font:600 16px/1.4 var(--sans)}
+  html.ak-android .android-quiz-cta img{width:20px;height:20px}
+  html.ak-android .android-quiz-cta:hover{background:var(--teal-dark)}
+
+  html.ak-android .android-section{padding:0;margin:12px 0 0;background:none;border:0}
+  html.ak-android .android-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  html.ak-android .android-section h2{padding:0;margin:0;background:none;border:0;box-shadow:none;font:700 21px/1.3 var(--serif);letter-spacing:-.4px;color:var(--ink)}
+  html.ak-android .android-section-head > a{display:inline-flex;align-items:center;gap:5px;min-height:30px;font:600 14px/1.3 var(--sans);white-space:nowrap;color:var(--teal)}
+  html.ak-android .android-exams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  html.ak-android .android-practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  html.ak-android .android-tone-blue{--tile:#E5EEF5;background:var(--tile)}
+  html.ak-android .android-tone-peach{--tile:#F8ECE0;background:var(--tile)}
+  html.ak-android .android-tone-sage{--tile:#ECF0E3;background:var(--tile)}
+  html.ak-android .android-tone-lilac{--tile:#EEE6F3;background:var(--tile)}
+  html.ak-android .android-tone-teal{--tile:#E7F2EC;background:var(--tile)}
+  html.ak-android .android-tone-gold{--tile:#FBF3E0;background:var(--tile)}
+  html.ak-android .android-shortcut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:79px;padding:9px 3px;border-radius:13px;color:var(--ink)}
+  html.ak-android .android-shortcut img{width:35px;height:35px}
+  html.ak-android .android-shortcut span{font:700 14px/1.25 var(--serif);white-space:nowrap}
+  html.ak-android .android-practice .android-shortcut{min-height:72px}
+  html.ak-android .android-shortcut:hover,html.ak-android .android-subject:hover{outline:1px solid var(--teal)}
+  html.ak-android .android-shortcut:active,html.ak-android .android-subject:active{filter:brightness(.96)}
+  html.ak-android .android-literature{margin-top:14px}
+  html.ak-android .android-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  html.ak-android .android-subject{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:9px 12px;border-radius:12px;color:var(--ink);font:600 15px/1.15 var(--sans)}
+  html.ak-android .android-subject-icon{flex:none;display:flex;align-items:center;justify-content:center;padding-right:10px;border-right:1px solid var(--border)}
+  html.ak-android .android-subject-icon img{width:29px;height:29px}
+  html.ak-android .android-subject > span:last-child{max-width:96px}
+}
+@media(max-width:359px){
+  html.ak-android body.home .site-header{padding-left:8px;padding-right:8px;gap:2px}
+  html.ak-android body.home .topbar{gap:5px}
+  html.ak-android body.home .topbar .brand{gap:5px}
+  html.ak-android body.home .topbar .brand img{width:29px;height:29px}
+  html.ak-android body.home .topbar .brand .nm{font-size:18px}
+  html.ak-android body.home .android-guest-icon,html.ak-android body.home .homebar-bell,html.ak-android body.home .homebar-user{width:32px;min-width:32px}
+  html.ak-android .android-hero h1{font-size:23px}
+  html.ak-android .android-subject{gap:7px;padding:9px;font-size:14px}
+  html.ak-android .android-subject-icon{padding-right:7px}
+  html.ak-android .android-subject-icon img{width:25px;height:25px}
+  html.ak-android .android-shortcut span{font-size:12px}
+}

@@ -1,0 +1,124 @@
+{
+  "result": "passed",
+  "baseline_main_sha": "37d4e291fda3353c1745c6c4be99a2afb8ecb0b3",
+  "tested_code_commit": "086acf9ecbeab755dada6d01bc203771c34b1ee5",
+  "build": "passed",
+  "internal_references": 148339,
+  "html_files": 1637,
+  "current_subject_cards": [
+    {
+      "label": "British Literature",
+      "href": "/english-literature/",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "American Literature",
+      "href": "/english-literature/#american-literature",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "Indian English Literature",
+      "href": "/english-literature/#indian-english-literature",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "Literary Criticism",
+      "href": "/literary-criticism/",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "Cultural Studies",
+      "href": "/literary-criticism/#cultural-studies",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "World Literature",
+      "href": "/world-literature/",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    }
+  ],
+  "browser_and_pwa_isolation": [
+    {
+      "surface": "browser",
+      "width": 390,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 71,
+        "total_pixels": 3508830,
+        "ratio": 2.0234665116292327e-05,
+        "bounds": [
+          41,
+          4064,
+          88,
+          4072
+        ],
+        "changed_outside_existing_blur_badges": 0
+      }
+    },
+    {
+      "surface": "browser",
+      "width": 1280,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 0,
+        "total_pixels": 7884800,
+        "ratio": 0,
+        "bounds": null,
+        "changed_outside_existing_blur_badges": 0
+      }
+    },
+    {
+      "surface": "pwa",
+      "width": 390,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 634,
+        "total_pixels": 3289260,
+        "ratio": 0.0001927485209439205,
+        "bounds": [
+          41,
+          2571,
+          89,
+          4339
+        ],
+        "changed_outside_existing_blur_badges": 0
+      }
+    },
+    {
+      "surface": "pwa",
+      "width": 1280,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 0,
+        "total_pixels": 7884800,
+        "ratio": 0,
+        "bounds": null,
+        "changed_outside_existing_blur_badges": 0
+      }
+    }
+  ],
+  "shared_files_unchanged_sha256": {
+    "assets/site.css": "e6fc958844a5334841fcc56f015b0b17e23db4d74b9caffd8858cc186546fc42",
+    "assets/home.css": "a3a4fd5704f1931391a18e62754548c337e1f974eed0686aa4075949e3b08bf9",
+    "assets/home.js": "dbc589b1a54cd93db45d1750889445cec917b6b60478b582602ccf56de691f1f",
+    "assets/nav.js": "426ba7c656bbd080377f69fe87a75cc489df9c373167bea9c74888417fb8fc6d",
+    "assets/auth.js": "eb1539e4a7cc982b30e1a42873a1f36babe051b52690e7962df24513feaa52c5",
+    "assets/account-menu.js": "9ee09d88405d6ae15110f44104a7a24fc9376d97deb5f503f1c86a594c249058",
+    "manifest.webmanifest": "4400c1a8f5dfe0f5f42f1fcaf3c9387b22035baf5f992489f8de7936b5a297f2",
+    "sw.js": "b84ffb6263f0e361ab18e0a3e951c69cf9987399b58ad15b50c4b46072bef331"
+  },
+  "normalization": "Typing quote removed and held at equal height; all lazy images decoded before full-page capture; reduced motion. Layout/styles/text are identical. Existing blur badges excluded from raster-only checks; <=0.01% remaining raster variation is allowed for image antialiasing.",
+  "native_phone_launch": "not verified in this cloud environment"
+}

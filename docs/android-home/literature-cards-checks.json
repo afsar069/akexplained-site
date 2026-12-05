@@ -1,0 +1,289 @@
+{
+  "result": "passed",
+  "subjects": [
+    {
+      "label": "British Literature",
+      "href": "/english-literature/",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "American Literature",
+      "href": "/english-literature/#american-literature",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "Indian English Literature",
+      "href": "/english-literature/#indian-english-literature",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "Literary Criticism",
+      "href": "/literary-criticism/",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "Cultural Studies",
+      "href": "/literary-criticism/#cultural-studies",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    },
+    {
+      "label": "World Literature",
+      "href": "/world-literature/",
+      "status": "passed",
+      "clicked": true,
+      "home_return": true
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false,
+      "images": true,
+      "labels": [
+        {
+          "text": "British Literature",
+          "overflow": false,
+          "height": 32.1875
+        },
+        {
+          "text": "American Literature",
+          "overflow": false,
+          "height": 32.1875
+        },
+        {
+          "text": "Indian English Literature",
+          "overflow": false,
+          "height": 48.28125
+        },
+        {
+          "text": "Literary Criticism",
+          "overflow": false,
+          "height": 32.1875
+        },
+        {
+          "text": "Cultural Studies",
+          "overflow": false,
+          "height": 32.1875
+        },
+        {
+          "text": "World Literature",
+          "overflow": false,
+          "height": 32.1875
+        }
+      ],
+      "last": 781.875,
+      "bar": 783.703125,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "overflow": false,
+      "images": true,
+      "labels": [
+        {
+          "text": "British Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "American Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Indian English Literature",
+          "overflow": false,
+          "height": 51.75
+        },
+        {
+          "text": "Literary Criticism",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Cultural Studies",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "World Literature",
+          "overflow": false,
+          "height": 34.5
+        }
+      ],
+      "last": 787.84375,
+      "bar": 783.703125,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "images": true,
+      "labels": [
+        {
+          "text": "British Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "American Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Indian English Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Literary Criticism",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Cultural Studies",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "World Literature",
+          "overflow": false,
+          "height": 34.5
+        }
+      ],
+      "last": 774.09375,
+      "bar": 783.703125,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "images": true,
+      "labels": [
+        {
+          "text": "British Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "American Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Indian English Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Literary Criticism",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Cultural Studies",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "World Literature",
+          "overflow": false,
+          "height": 34.5
+        }
+      ],
+      "last": 774.09375,
+      "bar": 783.703125,
+      "errors": []
+    },
+    {
+      "width": 412,
+      "overflow": false,
+      "images": true,
+      "labels": [
+        {
+          "text": "British Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "American Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Indian English Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Literary Criticism",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Cultural Studies",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "World Literature",
+          "overflow": false,
+          "height": 34.5
+        }
+      ],
+      "last": 774.09375,
+      "bar": 783.703125,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "images": true,
+      "labels": [
+        {
+          "text": "British Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "American Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Indian English Literature",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Literary Criticism",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "Cultural Studies",
+          "overflow": false,
+          "height": 34.5
+        },
+        {
+          "text": "World Literature",
+          "overflow": false,
+          "height": 34.5
+        }
+      ],
+      "last": 774.09375,
+      "bar": 783.703125,
+      "errors": []
+    }
+  ]
+}

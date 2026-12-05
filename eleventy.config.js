@@ -224,6 +224,13 @@ module.exports = function (eleventyConfig) {
     if (!/rel=["']manifest["']/i.test(content)) add.push('<link rel="manifest" href="/manifest.webmanifest">');
     if (!/name=["']theme-color["']/i.test(content)) add.push('<meta name="theme-color" content="' + THEME_COLOR + '">');
     if (!/rel=["']apple-touch-icon["']/i.test(content)) add.push('<link rel="apple-touch-icon" href="/assets/icon-192-v2.png">');
+    // Play Store-only presentation is selected by the exact launching package,
+    // not standalone mode (which would also redesign the owner's separate PWA).
+    // Run in the head before rendering; every new rule is scoped to ak-android.
+    if (!content.includes('/assets/android-mode.js')) {
+      add.push('<script src="/assets/android-mode.js"></script>');
+      add.push('<link rel="stylesheet" href="/assets/android-home.css">');
+    }
     let out = add.length ? content.replace("</head>", add.join("\n") + "\n</head>") : content;
     if (!out.includes("/assets/pwa.js") && out.includes("</body>")) {
       out = out.replace("</body>", '<script src="/assets/pwa.js" defer></script>\n</body>');

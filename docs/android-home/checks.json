@@ -1,0 +1,121 @@
+{
+  "result": "passed",
+  "count": 46,
+  "checks": [
+    "Exact Android package selects approved home",
+    "All six approved subject categories in reading order",
+    "Clicked Take a Daily Quiz \u2192 /quizzes/daily/",
+    "Clicked View all \u2192 /exams/",
+    "Clicked NET / JRF \u2192 /exams/net/",
+    "Clicked UP PGT \u2192 /exams/pgt/up-pgt/",
+    "Clicked State PSC \u2192 /exams/state-psc/",
+    "Clicked MA / BA \u2192 /exams/ma-ba/",
+    "Clicked MCQs \u2192 /quizzes/mcq/",
+    "Clicked PYQs \u2192 /quizzes/pyq/",
+    "Clicked Mock Tests \u2192 /quizzes/mock-tests/",
+    "Clicked British Literature \u2192 /english-literature/",
+    "Clicked American Literature \u2192 /english-literature/#american-literature",
+    "Clicked Indian Literature \u2192 /english-literature/#indian-english-literature",
+    "Clicked Literary Criticism \u2192 /literary-criticism/",
+    "Clicked Cultural Studies \u2192 /literary-criticism/#cultural-studies",
+    "Clicked Literary Theory \u2192 /literary-criticism/#literary-theory",
+    "Bottom tab Notes opens its destination",
+    "Bottom tab Quizzes opens its destination",
+    "Bottom tab Dashboard opens its destination",
+    "Home tab returns to Android home and is selected",
+    "Existing search finds Victorian and opens a real result; typing hides tabs",
+    "Search empty state, Escape and tab restoration work",
+    "Menu opens; scrim covers bottom navigation and closes without navigating",
+    "Drawer legal link Privacy Policy works",
+    "Drawer legal link Terms works",
+    "Drawer legal link Refund Policy works",
+    "Guest notifications icon opens login with return address",
+    "Guest account icon opens login with return address",
+    "Bottom tabs stay hidden in real CBT test",
+    "Responsive 320px: images, labels, no sideways overflow or JS errors",
+    "Responsive 360px: images, labels, no sideways overflow or JS errors",
+    "Responsive 375px: images, labels, no sideways overflow or JS errors",
+    "Responsive 390px: images, labels, no sideways overflow or JS errors",
+    "Wide/narrow resize restores original h1/search and Android composition",
+    "Responsive 412px: images, labels, no sideways overflow or JS errors",
+    "Responsive 768px: images, labels, no sideways overflow or JS errors",
+    "Other/misleading referrer does not select Android: android-app://com.another.app/",
+    "Other/misleading referrer does not select Android: android-app://com.akexplained.app.evil/",
+    "Other/misleading referrer does not select Android: https://akexplained.com/?android-app://com.akexplained.app",
+    "Other/misleading referrer does not select Android: android-app://someone@com.akexplained.app/",
+    "Actual auth/account-menu scripts with mocked Supabase: profile menu, Escape and notification bell work",
+    "Unchanged browser home vs untouched build at 390px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)",
+    "Unchanged browser home vs untouched build at 1280px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)",
+    "Unchanged PWA home vs untouched build at 390px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)",
+    "Unchanged PWA home vs untouched build at 1280px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)"
+  ],
+  "isolation_comparisons": [
+    {
+      "surface": "browser",
+      "width": 390,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 71,
+        "total_pixels": 3508830,
+        "ratio": 2.0234665116292327e-05,
+        "bounds": [
+          41,
+          4064,
+          88,
+          4072
+        ],
+        "changed_outside_existing_blur_badges": 0
+      }
+    },
+    {
+      "surface": "browser",
+      "width": 1280,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 0,
+        "total_pixels": 7884800,
+        "ratio": 0,
+        "bounds": null,
+        "changed_outside_existing_blur_badges": 0
+      }
+    },
+    {
+      "surface": "pwa",
+      "width": 390,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 634,
+        "total_pixels": 3289260,
+        "ratio": 0.0001927485209439205,
+        "bounds": [
+          41,
+          2571,
+          89,
+          4339
+        ],
+        "changed_outside_existing_blur_badges": 0
+      }
+    },
+    {
+      "surface": "pwa",
+      "width": 1280,
+      "layout_and_styles": "identical",
+      "pixel_comparison": {
+        "changed_pixels": 0,
+        "total_pixels": 7884800,
+        "ratio": 0,
+        "bounds": null,
+        "changed_outside_existing_blur_badges": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Android package launch simulated with exact referrer; actual Play-installed phone not available.",
+    "PWA standalone CSS emulated because desktop Chromium cannot emulate display-mode.",
+    "Supabase mocked; existing real accounts/payments unchanged.",
+    "Unrelated typing quote hidden and fixed to the same height on both sides for deterministic full-page pixel comparisons."
+  ],
+  "baseline_main_sha": "37d4e291fda3353c1745c6c4be99a2afb8ecb0b3",
+  "latest_subject_validation": "literature-cards-checks.json",
+  "release_validation": "release-validation.json"
+}

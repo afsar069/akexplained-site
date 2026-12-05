@@ -1,5 +1,24 @@
 # The Android app — plan and handover
 
+## Android-only home — 2026-12-05 (publication approved)
+
+The owner approved publishing the new home **only for the Play Store Android package**; the browser
+website and separately installed PWA must keep their existing design. Built on
+`codex/android-home-design`: compact search, illustrated Daily Quiz action, exam/practice
+shortcuts, six subject cards (British Literature, American Literature, Indian English
+Literature, Literary Criticism, Cultural Studies, World Literature), no Today in literature
+bar, and the existing four bottom tabs. World Literature replaces Literary Theory on
+the owner's follow-up; its card opens the existing `/world-literature/` hub.
+The exact package referrer `android-app://com.akexplained.app` selects the presentation;
+only tab-scoped sessionStorage carries it between pages. Do not use standalone mode,
+shared localStorage, user-agent detection or query flags for this boundary.
+46 browser checks and 148,339 internal reference checks passed. Browser/PWA layout and
+styles were compared to the untouched build. **The actual Play-installed phone launch
+still needs verification after deployment.** No native package or Play Console change
+was made. See `docs/android-home/README.md`, screenshots and `checks.json` for details.
+
+---
+
 **For the next session: read this file and CLAUDE.md rule 28 before touching anything.**
 Step 1 is **live**. Step 2 (app mode) is **merged and live on `main`**. Step 3 (the Play
 Store package) is **built, uploaded to Internal testing, and verified working on a real
