@@ -73,7 +73,7 @@ region navigation is included in `docs/android-home/literature-cards-checks.json
   PWA standalone CSS is emulated using the documented media-condition substitution only.
 - The original shared site/home styles, home/nav/auth/account scripts, service worker and
   manifest are byte-identical to the untouched checkout. New rules require `html.ak-android`.
-- `internal-links.json`: **148,333 references across 1,637 HTML files**, no missing destination.
+- `internal-links.json`: **148,339 references across 1,637 HTML files**, no missing destination.
 
 ## Follow-up polish and limits
 

@@ -57,13 +57,19 @@ list supersedes its older labels. `literature-cards-checks.json` records the fol
 
 ## Validation and evidence
 
+Release verification against latest main `37d4e29` is recorded in
+`release-validation.json`. It preserves the newer Chrome golden cards and promotions.
+The browser/PWA recheck compares identical measured layout, styles and text; full-page
+captures wait for lazy images and suppress only the changing quote. Tiny raster-only
+image/compositor variation outside existing blur badges stays below 0.01%.
+
 - Follow-up: `literature-cards-checks.json` verifies the current six names and destinations
   by clicking each card and returning Home, checking the American/Indian/Cultural Studies
   section anchors, and opening a region from World Literature. New captures at all six
   widths confirm the full Indian English Literature label fits without truncation; it
   wraps to three lines on the narrowest phones. No page JavaScript errors were found.
 
-- Clean Eleventy build (3.1.6). `internal-links.json`: **148,333 internal references**
+- Clean Eleventy build (3.1.6). `internal-links.json`: **148,339 internal references**
   across **1,637 HTML files**, all resolving, including Android's deferred artwork/icons.
 - Initial `checks.json`: **46 browser checks passed** with mocked Supabase before this
   category follow-up. The current labels/links are covered by the follow-up above. Every card/CTA and

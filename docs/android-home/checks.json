@@ -44,10 +44,10 @@
     "Other/misleading referrer does not select Android: https://akexplained.com/?android-app://com.akexplained.app",
     "Other/misleading referrer does not select Android: android-app://someone@com.akexplained.app/",
     "Actual auth/account-menu scripts with mocked Supabase: profile menu, Escape and notification bell work",
-    "Unchanged browser home vs untouched build at 390px: identical layout/styles and pixels outside existing blur badges (shared login cache has no effect)",
-    "Unchanged browser home vs untouched build at 1280px: identical layout/styles and pixels outside existing blur badges (shared login cache has no effect)",
-    "Unchanged PWA home vs untouched build at 390px: identical layout/styles and pixels outside existing blur badges (shared login cache has no effect)",
-    "Unchanged PWA home vs untouched build at 1280px: identical layout/styles and pixels outside existing blur badges (shared login cache has no effect)"
+    "Unchanged browser home vs untouched build at 390px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)",
+    "Unchanged browser home vs untouched build at 1280px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)",
+    "Unchanged PWA home vs untouched build at 390px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)",
+    "Unchanged PWA home vs untouched build at 1280px: identical layout/styles/text and matching raster within 0.01% outside existing blur badges (shared login cache has no effect)"
   ],
   "isolation_comparisons": [
     {
@@ -55,14 +55,14 @@
       "width": 390,
       "layout_and_styles": "identical",
       "pixel_comparison": {
-        "changed_pixels": 648,
-        "total_pixels": 3197610,
-        "ratio": 0.0002026513552309381,
+        "changed_pixels": 71,
+        "total_pixels": 3508830,
+        "ratio": 2.0234665116292327e-05,
         "bounds": [
           41,
-          1967,
-          95,
-          3504
+          4064,
+          88,
+          4072
         ],
         "changed_outside_existing_blur_badges": 0
       }
@@ -73,7 +73,7 @@
       "layout_and_styles": "identical",
       "pixel_comparison": {
         "changed_pixels": 0,
-        "total_pixels": 7819520,
+        "total_pixels": 7884800,
         "ratio": 0,
         "bounds": null,
         "changed_outside_existing_blur_badges": 0
@@ -84,14 +84,14 @@
       "width": 390,
       "layout_and_styles": "identical",
       "pixel_comparison": {
-        "changed_pixels": 141,
-        "total_pixels": 2977650,
-        "ratio": 4.735277819757191e-05,
+        "changed_pixels": 634,
+        "total_pixels": 3289260,
+        "ratio": 0.0001927485209439205,
         "bounds": [
           41,
-          2004,
+          2571,
           89,
-          2730
+          4339
         ],
         "changed_outside_existing_blur_badges": 0
       }
@@ -102,7 +102,7 @@
       "layout_and_styles": "identical",
       "pixel_comparison": {
         "changed_pixels": 0,
-        "total_pixels": 7819520,
+        "total_pixels": 7884800,
         "ratio": 0,
         "bounds": null,
         "changed_outside_existing_blur_badges": 0
@@ -115,6 +115,7 @@
     "Supabase mocked; existing real accounts/payments unchanged.",
     "Unrelated typing quote hidden and fixed to the same height on both sides for deterministic full-page pixel comparisons."
   ],
+  "baseline_main_sha": "37d4e291fda3353c1745c6c4be99a2afb8ecb0b3",
   "latest_subject_validation": "literature-cards-checks.json",
-  "note": "The initial 46-check suite predates the owner\u2019s category rename/replacement; latest labels, six clicked destinations and responsive screenshots are verified separately."
+  "release_validation": "release-validation.json"
 }

@@ -12,7 +12,7 @@ the owner's follow-up; its card opens the existing `/world-literature/` hub.
 The exact package referrer `android-app://com.akexplained.app` selects the presentation;
 only tab-scoped sessionStorage carries it between pages. Do not use standalone mode,
 shared localStorage, user-agent detection or query flags for this boundary.
-46 browser checks and 148,333 internal reference checks passed. Browser/PWA layout and
+46 browser checks and 148,339 internal reference checks passed. Browser/PWA layout and
 styles were compared to the untouched build. **The actual Play-installed phone launch
 still needs verification after deployment.** No native package or Play Console change
 was made. See `docs/android-home/README.md`, screenshots and `checks.json` for details.

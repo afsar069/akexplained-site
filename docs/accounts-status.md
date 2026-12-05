@@ -16,7 +16,7 @@ _Last updated: 2026-12-05 (Android-only home publication approved)_
   referrer, remembered in tab-scoped sessionStorage. Ordinary browser and installed PWA views
   keep the existing home. Shared auth/menu/search, paid access, service worker and manifest
   are unchanged. Every card uses an existing route or verified section anchor.
-- Clean Eleventy build; 46 browser checks passed; all 148,333 internal references across 1,637
+- Clean Eleventy build; 46 browser checks passed; all 148,339 internal references across 1,637
   HTML files resolve. Responsive and signed-in/guest flows pass; browser/PWA before-after
   layout/styles match. Evidence and the remaining real-phone launch check are in
   `docs/android-home/README.md`. The owner explicitly approved publishing only the Android
