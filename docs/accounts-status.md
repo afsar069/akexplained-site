@@ -4,7 +4,16 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Homepage Literary Criticism and World Literature hub cards prepared)_
+_Last updated: 2026-12-05 (Homepage All Access pass banner prepared)_
+
+## Homepage All Access pass banner — 2026-12-05
+
+- The approved navy and green **English Literature Exam Prep / Start Free** banner sits directly below
+  **Pick Your Exam** and opens `/pass/`. It keeps the wide 1920:400 proportions on desktop and stacks the
+  message and offer on narrow screens. Its text is HTML over the small WebP background.
+- `assets/home-pass-ad.js` reads the active All Access plan's public price and duration from `pass_plans`.
+  The current plan is ₹299 for 30 days. If the price cannot be loaded, the link stays usable without a price.
+  Branch: `codex/home-all-access-ad`.
 
 ## Homepage Literary Criticism and World Literature — 2026-12-04 (feature branch)
 
