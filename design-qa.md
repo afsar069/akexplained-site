@@ -5,11 +5,13 @@ final result: passed
 - Reference: the owner's attached image with the green circular WhatsApp button at a corner.
   Result: `docs/desktop-whatsapp/desktop.webp` (1280 × 900 browser viewport, density 1)
   and the 200 × 200 corner detail in `corner.webp`. Both were captured in Chromium.
-- The owner's follow-up supersedes the reference's outer decoration: only the green WhatsApp
-  mark is visible, with no surrounding background, border or shadow. The existing site mark
-  is reused at 56px inside a transparent click target. The button stays fixed while scrolling,
+- The owner's follow-ups supersede the reference's outer decoration: the actual WhatsApp
+  speech bubble is filled green with a white outline and handset, without an extra enclosing
+  background, border or shadow. The mark is 56px inside a transparent click target.
+  The button stays fixed while scrolling,
   its visible click target is unobstructed, and keyboard focus is visible.
-- 24 browser checks passed, covering transparent normal/hover appearance, six page types, responsive visibility, click-to-new-tab,
+- 25 browser checks passed, covering green/white SVG fills, no extra normal/hover decoration,
+  six page types, responsive visibility, click-to-new-tab,
   mobile/tablet exclusion, Android mode, installed-PWA media emulation and print. No page
   JavaScript errors were found. The existing redirect matches the Contact page; external
   WhatsApp navigation is fulfilled locally during testing, without sending a message.
