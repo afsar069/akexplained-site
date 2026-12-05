@@ -84,7 +84,8 @@ region navigation is included in `docs/android-home/literature-cards-checks.json
   expected launch referrer after deployment. Desktop evidence does not verify native launch,
   Play distribution or real account/payment backends. With no app identity the original site
   remains the fallback. No native build, signing, payment, manifest or service-worker change
-  is included. The feature branch is not published.
+  is included. The owner approved publishing the Android-only design on 2026-12-05;
+  deployment follows the merge to main.
 
 Implementation checklist: completed visual comparison, spacing correction and recapture,
 responsive states, live navigation controls with mocked Supabase, website/PWA isolation,

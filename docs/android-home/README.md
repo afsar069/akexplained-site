@@ -1,6 +1,8 @@
 # Play Store home — approved design, 5 December 2026
 
-Branch: `codex/android-home-design`. Implemented and checked locally; **not merged or published**.
+Release branch: `codex/android-home-design`. The owner **approved publication on 5 December 2026**,
+only for the Android app. Merging to `main` triggers Cloudflare Pages; check the commit deployment
+status for rollout. No Play Console or native-package upload is part of this release.
 
 The owner approved `reference.webp`: cream/teal branding, a compact search, illustrated
 Daily Quiz hero, four exam shortcuts, three practice shortcuts, six subject cards in two

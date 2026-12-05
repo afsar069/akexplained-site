@@ -202,7 +202,7 @@ templateEngineOverride: njk
       <h2>Pick Your Exam</h2>
       <div class="quiz-actions">
         <button class="quiz-motion-toggle" type="button" aria-label="Pause exam animations" aria-pressed="false" hidden>Pause animations</button>
-        <a class="more" href="/exams/net/">Not sure? Start with NET &rarr;</a>
+        <a class="more" href="/exams/">Explore All Exams &rarr;</a>
       </div>
     </div>
     <p class="seclede">Notes, syllabus maps and quizzes arranged for the paper you are actually sitting.</p>
@@ -244,17 +244,11 @@ templateEngineOverride: njk
         <span class="exam-cta"><span class="cta-text">Explore MA / BA</span> <span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
 
-      <a class="examcard" href="/exams/" style="--img:url(/assets/exams/others.webp);--c1:#F7F2E3;--c2:#EFE7CF;--exam-accent:#755015">
-        <span class="ic" data-exam-animation="others" aria-hidden="true">
-          <img src="/assets/animations/exam-others.svg" alt="" width="64" height="64">
-        </span>
-        <h3>Others</h3>
-        <p>Explore all exams</p>
-        <span class="exam-cta"><span class="cta-text">Explore all exams</span> <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
     </div>
   </div>
 </section>
+
+{% include "home-promotions.njk" %}
 
 <!-- ====== QUIZZES ====== -->
 <section class="quizzone" id="quizzes">
@@ -557,6 +551,8 @@ templateEngineOverride: njk
 <script src="/assets/android-home.js" defer></script>
 <script src="/assets/home.js" defer></script>
 <script src="/assets/home-stats.js" defer></script>
+<script src="/assets/home-pass-ad.js" defer></script>
+<script src="/assets/home-promotions.js" defer></script>
 <script src="/assets/quiz-motion.js" defer></script>
 </body>
 </html>

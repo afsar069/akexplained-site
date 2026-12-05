@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-05 (Android-only home implemented on feature branch)_
+_Last updated: 2026-12-05 (Android-only home publication approved)_
 
-## Android-only home — 2026-12-05 (feature branch, not published)
+## Android-only home — 2026-12-05 (publication approved)
 
 - The owner approved the revised mockup: no Today in literature bar; compact exam and practice
   shortcuts; British Literature, American Literature, Indian English Literature, Literary Criticism,
@@ -19,7 +19,47 @@ _Last updated: 2026-12-05 (Android-only home implemented on feature branch)_
 - Clean Eleventy build; 46 browser checks passed; all 148,333 internal references across 1,637
   HTML files resolve. Responsive and signed-in/guest flows pass; browser/PWA before-after
   layout/styles match. Evidence and the remaining real-phone launch check are in
-  `docs/android-home/README.md`. Not merged, deployed, or uploaded to Play Console.
+  `docs/android-home/README.md`. The owner explicitly approved publishing only the Android
+  design, with no change to Chrome browsing. Deployment follows merge to main; no Play Console
+  or native-package upload is included.
+
+## Compact homepage practice cards — 2026-12-05
+
+- **Quizzes & Practice Zone** now matches the compact exam cards with 46px icons, larger golden titles and
+  captions, and golden text on navy buttons. The four existing destinations stay on their corresponding cards.
+  Desktop cards are about 185–210px high, with four columns from 900px of content width. Phone rows are 50px.
+- Validation passed at ten widths from 320 to 1920px with no overflow. All practice destinations open, the
+  Eleventy build passes, and all 146,649 internal references resolve. Included with the exam cards in PR #361,
+  branch `codex/compact-gold-exam-cards`.
+
+## Compact homepage exam cards — 2026-12-05
+
+- **Pick Your Exam** shows four main cards in one row when the content width reaches 900px. The Others
+  destination is now the heading's **Explore All Exams** link, visible on phones too. Tablets use two columns.
+- Smaller icons and padding reduce desktop card height from about 237px to 185px. Titles and captions are
+  larger in dark gold, with light golden text on navy Explore buttons. Phone rows are 50px high.
+- Validation passed at ten widths from 320 to 1920px, with no horizontal overflow. All exam destinations
+  open, the Eleventy build passes, and all 146,649 internal references resolve.
+  Branch: `codex/compact-gold-exam-cards`.
+
+## Homepage promotions carousel — 2026-12-05
+
+- The slot below **Pick Your Exam** now holds the existing All Access pass banner and the approved navy
+  **Study Resources** banner. The new banner links to Notes, Daily Quiz, MCQs, Previous-Year Questions and
+  Mock Tests. Its main link jumps to **Quizzes & Practice Zone**.
+- The two banners alternate every five seconds. Hovering or focusing a banner pauses the timer. The owner
+  asked to remove the Pause, All Access and Study Resources controls. Both banners display as static blocks
+  with reduced motion or without JavaScript. The All Access price still comes from the current plan.
+  Branch: `codex/home-promo-carousel`.
+
+## Homepage All Access pass banner — 2026-12-05
+
+- The approved navy and green **English Literature Exam Prep / Start Free** banner sits directly below
+  **Pick Your Exam** and opens `/pass/`. It keeps the wide 1920:400 proportions on desktop and stacks the
+  message and offer on narrow screens. Its text is HTML over the small WebP background.
+- `assets/home-pass-ad.js` reads the active All Access plan's public price and duration from `pass_plans`.
+  The current plan is ₹299 for 30 days. If the price cannot be loaded, the link stays usable without a price.
+  Branch: `codex/home-all-access-ad`.
 
 ## Homepage Literary Criticism and World Literature — 2026-12-04 (feature branch)
 

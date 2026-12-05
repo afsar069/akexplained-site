@@ -1,8 +1,8 @@
 # The Android app — plan and handover
 
-## Android-only home — 2026-12-05 (feature branch, not published)
+## Android-only home — 2026-12-05 (publication approved)
 
-The owner approved a new home **only for the Play Store Android package**; the browser
+The owner approved publishing the new home **only for the Play Store Android package**; the browser
 website and separately installed PWA must keep their existing design. Built on
 `codex/android-home-design`: compact search, illustrated Daily Quiz action, exam/practice
 shortcuts, six subject cards (British Literature, American Literature, Indian English
