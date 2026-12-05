@@ -4,18 +4,20 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-05 (Desktop-only WhatsApp shortcut)_
+_Last updated: 2026-12-05 (WhatsApp logo-only refinement)_
 
 ## Desktop-only WhatsApp shortcut — 2026-12-05
 
 - Owner requested a floating green WhatsApp icon in a corner on the web, hidden on mobile.
+  Follow-up: remove the surrounding round background, white border and shadow; show only
+  the green WhatsApp logo, including on hover.
   The shared header and copied 404 have one link to the existing `/go/whatsapp` shortcut;
   its destination matches the existing Contact page. No message is sent automatically.
-- The 64px circle is fixed 24px from the bottom-right on desktop browser screens from
+- The 56px logo has a transparent 64px click target fixed 24px from the bottom-right on desktop browser screens from
   1024px with a fine pointer and hover. Phones, touch-only tablets, Android package mode,
   installed PWAs and print do not show it. No script or external widget was added.
-- Clean build, 22 browser checks, and 149,975 resolving internal references. Evidence is
-  in `docs/desktop-whatsapp/`. Branch: `codex/desktop-whatsapp-button`.
+- Clean build, 24 browser checks, and 149,975 resolving internal references. Evidence is
+  in `docs/desktop-whatsapp/`. Refinement branch: `codex/whatsapp-logo-only`.
 
 ## Android-only home — 2026-12-05 (publication approved)
 

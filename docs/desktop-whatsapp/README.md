@@ -1,11 +1,12 @@
 # Desktop-only WhatsApp shortcut — 2026-12-05
 
-Release branch: `codex/desktop-whatsapp-button`. The owner requested a floating corner
+Release branch: `codex/whatsapp-logo-only`. The owner requested a floating corner
 WhatsApp icon on the web, without showing it on mobile, as a follow-up to the live changes.
 
-- A 64px green circle with a white 32px WhatsApp mark, 3px white border and subtle shadow,
-  fixed 24px from the bottom/right edges. `corner.webp` shows the result against the supplied
-  reference style; `desktop.webp` shows the real homepage in Chromium.
+- On the owner's follow-up, only a 56px green WhatsApp mark is visible, without the added
+  round background, white border or shadow. Its transparent 64px click target stays fixed
+  24px from the bottom/right edges. Hover keeps the background transparent; keyboard focus
+  remains visible. `corner.webp` and `desktop.webp` show the actual Chromium result.
 - Uses the existing `/go/whatsapp` redirect, which matches the Contact page's existing
   WhatsApp number. It opens in a separate tab with `noopener noreferrer`. No external widget,
   new script, message automation or number copied into a second configuration.
@@ -14,7 +15,8 @@ WhatsApp icon on the web, without showing it on mobile, as a follow-up to the li
 - `assets/site.css` hides it by default. Only desktop browser mode at 1024px and wider,
   with a fine pointer and hover support, shows it. Android package mode is explicitly excluded.
   It remains hidden on phones, touch-only tablets, installed PWAs and print.
-- `checks.json`: 22 browser checks passed, including six page types, fixed position after
+- `checks.json`: 24 browser checks passed, including transparent normal/hover appearance,
+  six page types, fixed position after
   scrolling, keyboard focus, clicking the shortcut in a new tab, four desktop widths,
   five narrower widths, two Android widths, wide touch-only tablet, installed-PWA mode
   and print. External WhatsApp is not contacted during tests: the popup route is fulfilled
