@@ -5,22 +5,11 @@
 
   const track = carousel.querySelector('.home-ads__track');
   const slides = [...track.children];
-  const controls = carousel.querySelector('.home-ads__controls');
-  const buttons = [...controls.querySelectorAll('[data-home-ads-show]')];
-  const toggle = controls.querySelector('[data-home-ads-toggle]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let pausedByUser;
   let hovering = matchMedia('(any-hover: hover)').matches && carousel.matches(':hover');
-  let focused = pausesOnFocus(document.activeElement);
+  let focused = carousel.contains(document.activeElement);
   let active = 0;
   let timer;
-
-  function isPaused() { return pausedByUser ?? motion.matches; }
-
-  function pausesOnFocus(target) {
-    // A click or tap on a stationary control should not block auto-advance after leaving it.
-    return carousel.contains(target) && (track.contains(target) || target.matches(':focus-visible'));
-  }
 
   function show(index) {
     active = index;
@@ -30,38 +19,32 @@
       if (slide.inert) slide.setAttribute('aria-hidden', 'true');
       else slide.removeAttribute('aria-hidden');
     });
-    buttons.forEach((button, i) => {
-      if (i === index) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
-    });
   }
 
   function schedule() {
     clearTimeout(timer);
-    if (isPaused() || hovering || focused || document.hidden) return;
+    if (motion.matches || hovering || focused || document.hidden) return;
     timer = setTimeout(() => {
       show((active + 1) % slides.length);
       schedule();
     }, 5000);
   }
 
-  function updatePlayback() {
-    const action = isPaused() ? 'Play' : 'Pause';
-    toggle.textContent = action;
-    toggle.setAttribute('aria-label', `${action} banner rotation`);
+  function updateMotion() {
+    if (motion.matches) {
+      // Both banners remain available when automatic rotation is disabled.
+      delete track.dataset.activeSlide;
+      slides.forEach(slide => {
+        slide.inert = false;
+        slide.removeAttribute('aria-hidden');
+      });
+    } else {
+      const focusedSlide = slides.findIndex(slide => slide.contains(document.activeElement));
+      show(focusedSlide < 0 ? active : focusedSlide);
+    }
     schedule();
   }
 
-  buttons.forEach((button, index) => button.addEventListener('click', () => {
-    // A pointer click may not focus the button in some browsers.
-    if (slides[active].contains(document.activeElement)) button.focus({ preventScroll: true });
-    show(index);
-    schedule();
-  }));
-  toggle.addEventListener('click', () => {
-    pausedByUser = !isPaused();
-    updatePlayback();
-  });
   carousel.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
     hovering = true;
@@ -72,20 +55,18 @@
     hovering = false;
     schedule();
   });
-  carousel.addEventListener('focusin', event => {
-    focused = pausesOnFocus(event.target);
+  carousel.addEventListener('focusin', () => {
+    focused = true;
     schedule();
   });
   carousel.addEventListener('focusout', event => {
-    focused = pausesOnFocus(event.relatedTarget);
+    focused = carousel.contains(event.relatedTarget);
     schedule();
   });
   document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', updatePlayback);
+  motion.addEventListener('change', updateMotion);
 
-  show(0);
   carousel.setAttribute('aria-roledescription', 'carousel');
   slides.forEach(slide => slide.setAttribute('aria-roledescription', 'slide'));
-  controls.hidden = false;
-  updatePlayback();
+  updateMotion();
 })();

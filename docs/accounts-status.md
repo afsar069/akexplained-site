@@ -11,9 +11,9 @@ _Last updated: 2026-12-05 (Homepage promotions carousel prepared)_
 - The slot below **Pick Your Exam** now holds the existing All Access pass banner and the approved navy
   **Study Resources** banner. The new banner links to Notes, Daily Quiz, MCQs, Previous-Year Questions and
   Mock Tests. Its main link jumps to **Quizzes & Practice Zone**.
-- The two banners alternate every five seconds. Hovering or focusing a banner pauses the timer. The controls
-  switch banners and pause or resume autoplay. Reduced motion starts without autoplay, and both banners are
-  available without JavaScript. The All Access price still comes from the current plan.
+- The two banners alternate every five seconds. Hovering or focusing a banner pauses the timer. The owner
+  asked to remove the Pause, All Access and Study Resources controls. Both banners display as static blocks
+  with reduced motion or without JavaScript. The All Access price still comes from the current plan.
   Branch: `codex/home-promo-carousel`.
 
 ## Homepage All Access pass banner — 2026-12-05
