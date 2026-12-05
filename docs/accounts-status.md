@@ -4,7 +4,17 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-05 (Homepage promotions carousel prepared)_
+_Last updated: 2026-12-05 (Compact golden exam cards prepared)_
+
+## Compact homepage exam cards — 2026-12-05
+
+- **Pick Your Exam** shows four main cards in one row when the content width reaches 900px. The Others
+  destination is now the heading's **Explore All Exams** link, visible on phones too. Tablets use two columns.
+- Smaller icons and padding reduce desktop card height from about 237px to 185px. Titles and captions are
+  larger in dark gold, with light golden text on navy Explore buttons. Phone rows are 50px high.
+- Validation passed at ten widths from 320 to 1920px, with no horizontal overflow. All exam destinations
+  open, the Eleventy build passes, and all 146,649 internal references resolve.
+  Branch: `codex/compact-gold-exam-cards`.
 
 ## Homepage promotions carousel — 2026-12-05
 
