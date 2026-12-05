@@ -254,25 +254,7 @@ templateEngineOverride: njk
   </div>
 </section>
 
-<aside class="wrap home-pass-ad" id="all-access-offer" aria-label="All Access pass promotion">
-  <a class="home-pass-ad__banner" href="/pass/" aria-labelledby="homePassAdCta">
-    <div class="home-pass-ad__copy">
-      <p class="home-pass-ad__brand">AK Explained</p>
-      <h2>English Literature Exam Prep <span>Start Free.</span></h2>
-      <p class="home-pass-ad__exams">UGC NET <span>&middot;</span> UP PGT <span>&middot;</span> UP Assistant Professor</p>
-      <p class="home-pass-ad__free">Free notes, quizzes and selected previous-year papers</p>
-    </div>
-    <div class="home-pass-ad__offer">
-      <p class="home-pass-ad__label">Upgrade to All Access</p>
-      <p class="home-pass-ad__price" hidden><strong></strong><span></span></p>
-      <p class="home-pass-ad__details">Unlock all mock tests, MCQs and PYQs</p>
-      <div class="home-pass-ad__actions">
-        <span class="home-pass-ad__cta" id="homePassAdCta"><span>Explore the Pass</span> <span aria-hidden="true">&rarr;</span></span>
-        <span>No auto-renewal</span>
-      </div>
-    </div>
-  </a>
-</aside>
+{% include "home-promotions.njk" %}
 
 <!-- ====== QUIZZES ====== -->
 <section class="quizzone" id="quizzes">
@@ -575,6 +557,7 @@ templateEngineOverride: njk
 <script src="/assets/home.js" defer></script>
 <script src="/assets/home-stats.js" defer></script>
 <script src="/assets/home-pass-ad.js" defer></script>
+<script src="/assets/home-promotions.js" defer></script>
 <script src="/assets/quiz-motion.js" defer></script>
 </body>
 </html>

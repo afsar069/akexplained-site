@@ -187,13 +187,32 @@
   .examcard .cta-text{display:none}
 }
 
-/* ---------- All Access promotion ---------- */
-.home-pass-ad {
-  container: home-pass-ad / inline-size;
+/* ---------- Homepage promotions ---------- */
+.home-ads {
+  container: home-ads / inline-size;
   margin-bottom: clamp(22px, 3vw, 40px);
 }
+.home-ads__window { overflow: clip; }
+.home-ads__track { display: grid; gap: 14px; }
+.home-ads__track[data-active-slide] {
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 0;
+  transition: transform .42s ease-in-out;
+}
+.home-ads__track[data-active-slide="1"] { transform: translateX(-100%); }
+.home-ads__slide { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-width: 0; }
+.home-ads__window a:focus-visible {
+  outline-color: #fff;
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-ads__track[data-active-slide] { transition: none; }
+}
+
 .home-pass-ad__banner {
   display: grid;
+  width: 100%;
   gap: 18px;
   padding: clamp(17px, 3.8cqw, 44px);
   color: #fffefa;
@@ -298,7 +317,7 @@
 .home-pass-ad__banner:hover .home-pass-ad__cta,
 .home-pass-ad__banner:focus-visible .home-pass-ad__cta { background: #244539; }
 
-@container home-pass-ad (min-width: 760px) {
+@container home-ads (min-width: 760px) {
   .home-pass-ad__banner {
     grid-template-columns: minmax(0, 1fr) minmax(275px, 31%);
     padding: 1.82cqw 3.33cqw 1.82cqw 3.85cqw;
@@ -306,8 +325,105 @@
   }
   .home-pass-ad__offer { min-height: 0; }
 }
-@container home-pass-ad (min-width: 1050px) {
+@container home-ads (min-width: 1050px) {
   .home-pass-ad__banner { aspect-ratio: 1920 / 400; }
+}
+
+.home-study-ad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  align-content: space-between;
+  gap: clamp(12px, 2.2cqw, 26px);
+  padding: clamp(17px, 3.75cqw, 44px);
+  background: #0d182c url('/assets/exams/home-study-ad-bg.webp') right center / cover no-repeat;
+  color: #fafcfb;
+}
+.home-study-ad__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px 16px;
+  justify-content: space-between;
+}
+.home-study-ad__head h2 {
+  margin: .2em 0;
+  color: inherit;
+  font: 700 clamp(1.75rem, 4.22cqw, 3.2rem) / 1.04 var(--sans);
+  letter-spacing: -.035em;
+}
+.home-study-ad__head h2 span { color: #bdf39e; }
+.home-study-ad__exams {
+  margin: 0;
+  color: #d4e2eb;
+  font-size: clamp(.9rem, 1.41cqw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.home-study-ad__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  min-height: 44px;
+  padding: 0 .9em;
+  border: 1px solid #e1ffd0;
+  border-radius: 6px;
+  background: #bdf39e;
+  color: #0c2826;
+  font-size: clamp(.9rem, 1.31cqw, 1rem);
+  font-weight: 700;
+}
+.home-study-ad__cta:hover { color: #0c2826; background: #dbffca; }
+.home-ads__window .home-study-ad__cta:focus-visible { outline-color: #0c2826; }
+.home-study-ad__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-study-ad__features li { margin: 0; }
+.home-study-ad__features li:last-child { grid-column: 1 / -1; }
+.home-study-ad__features a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: clamp(8px, 1cqw, 12px);
+  border: 1px solid #496176;
+  border-radius: 6px;
+  background: #172942;
+  color: #fafcfb;
+  line-height: 1.2;
+}
+.home-study-ad__features li:first-child a {
+  border-color: #729b79;
+  background: #1c3c3a;
+  color: #bdf39e;
+}
+.home-study-ad__features a:hover { border-color: #bdf39e; }
+.home-study-ad__features strong {
+  color: inherit;
+  font-size: clamp(.92rem, 1.51cqw, 1.1rem);
+}
+.home-study-ad__features span {
+  color: #c4d7e2;
+  font-size: clamp(.8rem, 1.15cqw, .95rem);
+}
+@container home-ads (min-width: 760px) {
+  .home-study-ad {
+    gap: 1.65cqw;
+    padding: 2.1cqw 3.75cqw 2cqw;
+    background-size: 100% 100%;
+  }
+  .home-study-ad__features { grid-template-columns: 1.06fr 1.03fr .97fr 1.17fr .94fr; }
+  .home-study-ad__features li:last-child { grid-column: auto; }
+}
+@container home-ads (min-width: 1050px) {
+  .home-study-ad { aspect-ratio: 1920 / 400; }
 }
 
 /* ---------- Quizzes ---------- */

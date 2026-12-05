@@ -4,7 +4,17 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-05 (Homepage All Access pass banner prepared)_
+_Last updated: 2026-12-05 (Homepage promotions carousel prepared)_
+
+## Homepage promotions carousel — 2026-12-05
+
+- The slot below **Pick Your Exam** now holds the existing All Access pass banner and the approved navy
+  **Study Resources** banner. The new banner links to Notes, Daily Quiz, MCQs, Previous-Year Questions and
+  Mock Tests. Its main link jumps to **Quizzes & Practice Zone**.
+- The two banners alternate every five seconds. Hovering or focusing a banner pauses the timer. The owner
+  asked to remove the Pause, All Access and Study Resources controls. Both banners display as static blocks
+  with reduced motion or without JavaScript. The All Access price still comes from the current plan.
+  Branch: `codex/home-promo-carousel`.
 
 ## Homepage All Access pass banner — 2026-12-05
 
