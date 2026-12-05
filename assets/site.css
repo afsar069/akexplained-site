@@ -38,6 +38,24 @@ svg{display:block}
 img{display:block;max-width:100%}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
 
+/* Desktop browser contact shortcut (owner, 2026-12-05). Reuses /go/whatsapp
+   from the contact/footer links. No script, number copy or third-party widget.
+   Phones, touch-only tablets, installed PWAs, Android app and print keep it hidden. */
+.desktop-whatsapp{display:none}
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine) and (display-mode:browser){
+  html:not(.ak-android) .desktop-whatsapp{
+    position:fixed;right:24px;bottom:24px;z-index:120;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:64px;height:64px;border:3px solid #fff;border-radius:50%;
+    background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16);
+    text-decoration:none;transition:background-color .16s;
+  }
+  html:not(.ak-android) .desktop-whatsapp:hover{background:#1DAF53;color:#fff}
+  html:not(.ak-android) .desktop-whatsapp:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:50%}
+  .desktop-whatsapp svg{width:32px;height:32px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.desktop-whatsapp{transition:none!important}}
+
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;z-index:400}
 .skip:focus{left:12px}

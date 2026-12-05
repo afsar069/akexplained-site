@@ -1,3 +1,22 @@
+# Desktop-only WhatsApp shortcut QA — 2026-12-05
+
+final result: passed
+
+- Reference: the owner's attached image with the green circular WhatsApp button at a corner.
+  Result: `docs/desktop-whatsapp/desktop.webp` (1280 × 900 browser viewport, density 1)
+  and the 200 × 200 corner detail in `corner.webp`. Both were captured in Chromium.
+- A white WhatsApp mark, green fill, white rim, round shape and subtle shadow match the
+  supplied treatment. The existing site mark is reused. The button stays fixed while scrolling,
+  its visible click target is unobstructed, and keyboard focus is visible.
+- 22 browser checks passed, covering six page types, responsive visibility, click-to-new-tab,
+  mobile/tablet exclusion, Android mode, installed-PWA media emulation and print. No page
+  JavaScript errors were found. The existing redirect matches the Contact page; external
+  WhatsApp navigation is fulfilled locally during testing, without sending a message.
+- All 149,975 internal references resolve. No actionable layout or interaction findings remain.
+  Details and test limitations: `docs/desktop-whatsapp/README.md` and `checks.json`.
+
+---
+
 # Android-only home design QA — 2026-12-05
 
 final result: passed
