@@ -46,13 +46,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   html:not(.ak-android) .desktop-whatsapp{
     position:fixed;right:24px;bottom:24px;z-index:120;
     display:inline-flex;align-items:center;justify-content:center;
-    width:64px;height:64px;border:3px solid #fff;border-radius:50%;
-    background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16);
-    text-decoration:none;transition:background-color .16s;
+    width:64px;height:64px;border:0;border-radius:0;
+    background:transparent;color:#25D366;box-shadow:none;
+    text-decoration:none;transition:color .16s;
   }
-  html:not(.ak-android) .desktop-whatsapp:hover{background:#1DAF53;color:#fff}
-  html:not(.ak-android) .desktop-whatsapp:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:50%}
-  .desktop-whatsapp svg{width:32px;height:32px;flex:none}
+  html:not(.ak-android) .desktop-whatsapp:hover{background:transparent;color:#1DAF53}
+  html:not(.ak-android) .desktop-whatsapp:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+  .desktop-whatsapp svg{width:56px;height:56px;flex:none}
 }
 @media(prefers-reduced-motion:reduce){.desktop-whatsapp{transition:none!important}}
 
