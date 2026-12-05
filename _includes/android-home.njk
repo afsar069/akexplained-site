@@ -1,0 +1,52 @@
+{# Android-only alternate home. The original h1 and working search form are
+   moved here by android-home.js, so neither is duplicated in the document. #}
+<div class="android-home" hidden>
+  <div class="android-search" data-android-search></div>
+
+  <section class="android-hero" aria-label="English literature for all your exams">
+    <img class="android-hero-art" data-android-src="/assets/android-home-literary-hero.webp" width="780" height="340" alt="" fetchpriority="high">
+    <div class="android-hero-copy">
+      <div data-android-heading></div>
+      <a class="android-quiz-cta" href="/quizzes/daily/">Take a Daily Quiz<img data-android-src="/assets/icons/android/arrow-right.svg" width="22" height="22" alt=""></a>
+    </div>
+  </section>
+
+  <section class="android-section" aria-labelledby="android-exams-title">
+    <div class="android-section-head">
+      <h2 id="android-exams-title">Pick your exam</h2>
+      <a href="/exams/">View all<img data-android-src="/assets/icons/android/arrow-right-teal.svg" width="19" height="19" alt=""></a>
+    </div>
+    <div class="android-exams">
+      {% for item in androidHome.exams %}
+      <a class="android-shortcut android-tone-{{ item.tone }}" href="{{ item.href }}">
+        <img data-android-src="/assets/icons/android/{{ item.icon }}.svg" width="38" height="38" alt="">
+        <span>{{ item.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="android-section" aria-labelledby="android-practice-title">
+    <div class="android-section-head"><h2 id="android-practice-title">Practice</h2></div>
+    <div class="android-practice">
+      {% for item in androidHome.practice %}
+      <a class="android-shortcut android-tone-{{ item.tone }}" href="{{ item.href }}">
+        <img data-android-src="/assets/icons/android/{{ item.icon }}.svg" width="38" height="38" alt="">
+        <span>{{ item.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="android-section android-literature" aria-labelledby="android-literature-title">
+    <div class="android-section-head"><h2 id="android-literature-title">Explore literature</h2></div>
+    <div class="android-subjects">
+      {% for item in androidHome.literature %}
+      <a class="android-subject android-tone-{{ item.tone }}" href="{{ item.href }}">
+        <span class="android-subject-icon"><img data-android-src="/assets/icons/android/{{ item.icon }}.svg" width="32" height="32" alt=""></span>
+        <span>{{ item.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>

@@ -1,3 +1,97 @@
+# Android-only home design QA — 2026-12-05
+
+final result: passed
+
+Category follow-up, 2026-12-05: the owner's latest text supersedes the original mock's
+Indian Literature / Literary Theory labels. The current six are British Literature,
+American Literature, Indian English Literature, Literary Criticism, Cultural Studies and
+World Literature. World Literature links to the existing `/world-literature/` hub; its
+region navigation is included in `docs/android-home/literature-cards-checks.json`.
+
+## Target and evidence
+
+- Approved visual truth: `docs/android-home/reference.webp`, from
+  `/workspace/generated_images/exec-a1979b1b-e1e8-4323-bcf5-087f2d2f53ff.png`.
+  Original pixels: 852 × 1846; scaled proportionally to 390 × 845 and cropped by
+  one bottom pixel to match the 390 × 844 CSS viewport. No device chrome is in either image.
+- Rendered implementation: `docs/android-home/390.webp`, Chromium, 390 × 844 CSS/pixel
+  dimensions, deviceScaleFactor 1, guest home, the exact Android-package launch referrer
+  simulated. The actual browser-rendered implementation was opened and inspected.
+- Full-view comparison: `docs/android-home/comparison.webp`, approved image left, rendered
+  implementation right. Focused, readable six-card comparison: `subjects-comparison.webp`.
+  Additional evidence: 320, 360, 375, 412 and 768px, drawer and signed-in captures in that folder.
+
+## Findings and iteration history
+
+- **Resolved P2 — last subject row initially overlapped bottom navigation.**
+  `comparison-before.webp` records the first comparison: the last row ended at about 802px
+  while the bottom bar started at 784px. The original shared form-field bottom margin was
+  inherited by the moved search field. Reset it only in the Android composition and tighten
+  section gaps; the latest capture has the last row ending at about 774px, above the bar.
+- Adjusted the hero title's optical size to 24px with the actual local Literata face and the
+  primary button to 16px, keeping the title clear of portrait detail and the primary action readable.
+- Drawer checks initially sampled the existing visibility transition too early; waiting for
+  the menu's visible state confirmed its contents and three legal links. No production menu
+  code change was necessary. The final drawer capture shows the working menu.
+- No actionable P0/P1/P2 visual or interaction findings remain in the checked frontend.
+
+## Required fidelity surfaces
+
+- **Fonts/typography:** actual local Literata and Source Sans 3, using separate Android font
+  aliases so browser/PWA fonts remain unchanged. Strong serif brand/title/section hierarchy;
+  clear sans-serif search, CTA, subjects and tab labels. Subject names wrap on two lines
+  (the full Indian English Literature name uses three on the narrowest screens);
+  no overflowing labels at the tested widths. The existing single h1 is reused.
+- **Spacing/layout:** 54px shared-header treatment; compact search and watercolor hero;
+  four exam and three practice shortcuts; all six subject cards in two columns and three rows;
+  persistent bottom tabs. At the reference viewport every subject clears the bar. Narrow
+  screens remain scrollable and free of sideways overflow; wide/narrow resizing restores
+  the original heading/search when the Android composition is outside its supported width.
+- **Colors/tokens:** the existing ivory, cream, navy and teal palette, with restrained sage,
+  blue, peach, lilac and gold category surfaces. Dark text remains legible on pale surfaces;
+  the primary quiz action and active Home tab retain teal emphasis.
+- **Imagery/assets:** real supplied portrait logo; a separate 780 × 340 watercolor hero,
+  43,832-byte WebP; standard MIT-licensed Tabler SVG icon assets. No UI is rasterized into
+  a page screenshot. The hero is decorative modern artwork; copy and controls remain HTML.
+- **Copy/content:** approved English labels and six categories retained in order; no Today
+  in literature bar, invented counts, progress, prices or notification badges. All cards
+  use existing destinations, including real American/Indian/Theory/Cultural Studies anchors.
+
+## Functional and isolation evidence
+
+- `docs/android-home/checks.json`: **46 checks passed**, including clicks on all 15 home
+  card/CTA destinations, four tabs, search result and empty state/Escape, typing-related tab
+  hiding, drawer/scrim/three legal links, guest login return addresses, mocked signed-in
+  profile menu and notifications, CBT/login tab hiding, six responsive widths, four misleading
+  package referrers, and restoration across wide/narrow viewports. Page JavaScript errors
+  were checked in the captured responsive and signed-in states; none were found.
+- Browser and PWA captures at 390 and 1280px have identical measured layout/styles. Desktop
+  screenshots are pixel-identical. Mobile screenshot differences are confined to tiny existing
+  backdrop-filter year-badge rasterization; positions, blur values and text styles match,
+  and every pixel outside those badges matches. The typing quote is hidden and fixed to
+  the same height on both sides for determinism; reduced motion stabilizes the statistics.
+  PWA standalone CSS is emulated using the documented media-condition substitution only.
+- The original shared site/home styles, home/nav/auth/account scripts, service worker and
+  manifest are byte-identical to the untouched checkout. New rules require `html.ak-android`.
+- `internal-links.json`: **148,333 references across 1,637 HTML files**, no missing destination.
+
+## Follow-up polish and limits
+
+- P3: standard Tabler icon shapes and a newly composed watercolor interpretation differ in
+  small illustrative details from the generated mock, while retaining its subjects, palette
+  and hierarchy. These are intentional production assets, not missing placeholders.
+- A real Play-installed phone must still confirm that this existing package supplies the
+  expected launch referrer after deployment. Desktop evidence does not verify native launch,
+  Play distribution or real account/payment backends. With no app identity the original site
+  remains the fallback. No native build, signing, payment, manifest or service-worker change
+  is included. The feature branch is not published.
+
+Implementation checklist: completed visual comparison, spacing correction and recapture,
+responsive states, live navigation controls with mocked Supabase, website/PWA isolation,
+clean build, internal links, optimized artwork, and handover notes.
+
+---
+
 # Exam page design QA
 
 final result: passed

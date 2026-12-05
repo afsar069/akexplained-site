@@ -4,7 +4,22 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-04 (Homepage Literary Criticism and World Literature hub cards prepared)_
+_Last updated: 2026-12-05 (Android-only home implemented on feature branch)_
+
+## Android-only home — 2026-12-05 (feature branch, not published)
+
+- The owner approved the revised mockup: no Today in literature bar; compact exam and practice
+  shortcuts; British Literature, American Literature, Indian English Literature, Literary Criticism,
+  Cultural Studies and World Literature cards in two columns; the existing four bottom tabs.
+  The owner's follow-up replaces Literary Theory with the working World Literature hub link.
+- `codex/android-home-design` implements this only for the exact `com.akexplained.app` launch
+  referrer, remembered in tab-scoped sessionStorage. Ordinary browser and installed PWA views
+  keep the existing home. Shared auth/menu/search, paid access, service worker and manifest
+  are unchanged. Every card uses an existing route or verified section anchor.
+- Clean Eleventy build; 46 browser checks passed; all 148,333 internal references across 1,637
+  HTML files resolve. Responsive and signed-in/guest flows pass; browser/PWA before-after
+  layout/styles match. Evidence and the remaining real-phone launch check are in
+  `docs/android-home/README.md`. Not merged, deployed, or uploaded to Play Console.
 
 ## Homepage Literary Criticism and World Literature — 2026-12-04 (feature branch)
 
