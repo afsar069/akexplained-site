@@ -1,0 +1,32 @@
+{
+  "result": "passed",
+  "checks": [
+    "One fixed, clickable desktop icon on /",
+    "One fixed, clickable desktop icon on /notes/old-english/",
+    "One fixed, clickable desktop icon on /world-literature/",
+    "One fixed, clickable desktop icon on /contact/",
+    "One fixed, clickable desktop icon on /404.html",
+    "One fixed, clickable desktop icon on /quizzes/mcq/old-english/set-1/",
+    "Keyboard focus and desktop screenshot",
+    "Click opens contact shortcut in a separate tab; configured destination matches Contact page",
+    "Visible in desktop browser at 1024px",
+    "Visible in desktop browser at 1280px",
+    "Visible in desktop browser at 1440px",
+    "Visible in desktop browser at 1920px",
+    "Hidden at phone/tablet width 320px",
+    "Hidden at phone/tablet width 375px",
+    "Hidden at phone/tablet width 390px",
+    "Hidden at phone/tablet width 768px",
+    "Hidden at phone/tablet width 1023px",
+    "Hidden in print",
+    "Hidden in Android package at 390px",
+    "Hidden in Android package at 1280px",
+    "Hidden on wide touch-only tablet",
+    "Hidden in installed desktop PWA (media conditions emulated)"
+  ],
+  "whatsapp_destination": "https://api.whatsapp.com/send?phone=919760001569",
+  "limitations": [
+    "The popup shortcut is fulfilled locally; external WhatsApp is not contacted. Redirect configuration is checked against the Contact page; no message sent.",
+    "Installed-PWA media conditions and Android package launch are simulated."
+  ]
+}
