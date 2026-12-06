@@ -6,6 +6,12 @@ Keep it updated when the state changes.
 
 _Last updated: 2026-12-06 (current Figma Android home)_
 
+## Telegram channel correction — 2026-12-06
+
+- The owner supplied `https://t.me/literarytalks` as their correct channel. The
+  shared `/go/telegram` redirect now uses it for the app, website and footer;
+  the previous `t.me/akexplained` destination belonged to someone else.
+
 ## Current Figma Android home — 2026-12-06 (publication approved)
 
 - The owner requested the current Figma home in the app and explicitly authorized
