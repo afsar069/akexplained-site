@@ -1,5 +1,16 @@
 # The Android app — plan and handover
 
+## Current Figma home — 2026-12-06 (publication approved)
+
+The owner requested replacing the app home with the current Figma design and
+merging to main. This supersedes the six-subject layout below: the home now has
+all nine literature subjects, four practice shortcuts, Study & Support, social
+links, swipeable video lessons and a live review carousel. Existing auth, search,
+menu, bottom tabs and exact-package detection are reused. Browser/PWA layouts
+remain unchanged. All 115 browser checks and 154,038 internal references pass.
+Evidence, assets and the remaining real-phone/external-link limits are recorded
+in `docs/android-home-figma/README.md`.
+
 ## Android-only home — 2026-12-05 (publication approved)
 
 The owner approved publishing the new home **only for the Play Store Android package**; the browser

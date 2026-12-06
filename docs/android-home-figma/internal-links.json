@@ -1,0 +1,147 @@
+{
+  "html_files": 1637,
+  "internal_references": 154038,
+  "failures": [],
+  "assets": [
+    {
+      "path": "assets/icons/android-home/videos.svg",
+      "bytes": 1243
+    },
+    {
+      "path": "assets/icons/android-home/downloads.svg",
+      "bytes": 689
+    },
+    {
+      "path": "assets/icons/android-home/arrow.svg",
+      "bytes": 270
+    },
+    {
+      "path": "assets/icons/android-home/practice-mock.svg",
+      "bytes": 519
+    },
+    {
+      "path": "assets/icons/android-home/whatsapp.svg",
+      "bytes": 2213
+    },
+    {
+      "path": "assets/icons/android-home/practice-pyq.svg",
+      "bytes": 1088
+    },
+    {
+      "path": "assets/icons/android-home/research.svg",
+      "bytes": 995
+    },
+    {
+      "path": "assets/icons/android-home/publisher.svg",
+      "bytes": 1151
+    },
+    {
+      "path": "assets/icons/android-home/review.svg",
+      "bytes": 1154
+    },
+    {
+      "path": "assets/icons/android-home/community.svg",
+      "bytes": 1483
+    },
+    {
+      "path": "assets/icons/android-home/exam-net.svg",
+      "bytes": 1185
+    },
+    {
+      "path": "assets/icons/android-home/instagram.svg",
+      "bytes": 3909
+    },
+    {
+      "path": "assets/icons/android-home/play.svg",
+      "bytes": 903
+    },
+    {
+      "path": "assets/icons/android-home/youtube.svg",
+      "bytes": 1015
+    },
+    {
+      "path": "assets/icons/android-home/exam-pgt.svg",
+      "bytes": 972
+    },
+    {
+      "path": "assets/icons/android-home/practice-mcq.svg",
+      "bytes": 830
+    },
+    {
+      "path": "assets/icons/android-home/exam-university.svg",
+      "bytes": 612
+    },
+    {
+      "path": "assets/icons/android-home/telegram.svg",
+      "bytes": 1510
+    },
+    {
+      "path": "assets/icons/android-home/exam-state.svg",
+      "bytes": 1224
+    },
+    {
+      "path": "assets/icons/android-home/practice-daily.svg",
+      "bytes": 730
+    },
+    {
+      "path": "assets/icons/android-home/study.svg",
+      "bytes": 1116
+    },
+    {
+      "path": "assets/android-home/daffodils.webp",
+      "bytes": 21412
+    },
+    {
+      "path": "assets/android-home/mariner.webp",
+      "bytes": 30464
+    },
+    {
+      "path": "assets/android-home/solitary-reaper.webp",
+      "bytes": 18892
+    },
+    {
+      "path": "assets/android-home/paul-de-man.webp",
+      "bytes": 20292
+    },
+    {
+      "path": "assets/android-home/franz-kafka.webp",
+      "bytes": 21846
+    },
+    {
+      "path": "assets/fonts/android-home/inriaserif-OFL.txt",
+      "bytes": 4398
+    },
+    {
+      "path": "assets/fonts/android-home/inria-serif-bold.woff2",
+      "bytes": 23816
+    },
+    {
+      "path": "assets/fonts/android-home/instrument-sans.woff2",
+      "bytes": 60224
+    },
+    {
+      "path": "assets/fonts/android-home/inria-serif-regular.woff2",
+      "bytes": 25664
+    },
+    {
+      "path": "assets/fonts/android-home/inter.woff2",
+      "bytes": 119348
+    },
+    {
+      "path": "assets/fonts/android-home/inter-OFL.txt",
+      "bytes": 4377
+    },
+    {
+      "path": "assets/fonts/android-home/instrumentsans-OFL.txt",
+      "bytes": 4403
+    },
+    {
+      "path": "assets/fonts/android-home/inika-bold.woff2",
+      "bytes": 12444
+    },
+    {
+      "path": "assets/fonts/android-home/inika-OFL.txt",
+      "bytes": 4412
+    }
+  ]
+}
