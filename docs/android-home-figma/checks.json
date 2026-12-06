@@ -1,0 +1,476 @@
+{
+  "viewportWidths": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    768
+  ],
+  "checks": [
+    {
+      "name": "browser-390: existing layout and computed styles preserved",
+      "pass": true
+    },
+    {
+      "name": "browser-390: alternate home hidden",
+      "pass": true
+    },
+    {
+      "name": "browser-390: no new icon, image or font downloads",
+      "pass": true
+    },
+    {
+      "name": "browser-1280: existing layout and computed styles preserved",
+      "pass": true
+    },
+    {
+      "name": "browser-1280: alternate home hidden",
+      "pass": true
+    },
+    {
+      "name": "browser-1280: no new icon, image or font downloads",
+      "pass": true
+    },
+    {
+      "name": "pwa-390: existing layout and computed styles preserved",
+      "pass": true
+    },
+    {
+      "name": "pwa-390: alternate home hidden",
+      "pass": true
+    },
+    {
+      "name": "pwa-390: no new icon, image or font downloads",
+      "pass": true
+    },
+    {
+      "name": "pwa-1280: existing layout and computed styles preserved",
+      "pass": true
+    },
+    {
+      "name": "pwa-1280: alternate home hidden",
+      "pass": true
+    },
+    {
+      "name": "pwa-1280: no new icon, image or font downloads",
+      "pass": true
+    },
+    {
+      "name": "320: no sideways page scroll",
+      "pass": true
+    },
+    {
+      "name": "320: one real heading",
+      "pass": true
+    },
+    {
+      "name": "320: every static asset local and loaded",
+      "pass": true
+    },
+    {
+      "name": "320: all SVGs preserve design dimensions",
+      "pass": true
+    },
+    {
+      "name": "320: all nine literature subjects",
+      "pass": true
+    },
+    {
+      "name": "320: all four practice shortcuts",
+      "pass": true
+    },
+    {
+      "name": "320: login fits header",
+      "pass": true
+    },
+    {
+      "name": "320: four-tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "360: no sideways page scroll",
+      "pass": true
+    },
+    {
+      "name": "360: one real heading",
+      "pass": true
+    },
+    {
+      "name": "360: every static asset local and loaded",
+      "pass": true
+    },
+    {
+      "name": "360: all SVGs preserve design dimensions",
+      "pass": true
+    },
+    {
+      "name": "360: all nine literature subjects",
+      "pass": true
+    },
+    {
+      "name": "360: all four practice shortcuts",
+      "pass": true
+    },
+    {
+      "name": "360: login fits header",
+      "pass": true
+    },
+    {
+      "name": "360: four-tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "375: no sideways page scroll",
+      "pass": true
+    },
+    {
+      "name": "375: one real heading",
+      "pass": true
+    },
+    {
+      "name": "375: every static asset local and loaded",
+      "pass": true
+    },
+    {
+      "name": "375: all SVGs preserve design dimensions",
+      "pass": true
+    },
+    {
+      "name": "375: all nine literature subjects",
+      "pass": true
+    },
+    {
+      "name": "375: all four practice shortcuts",
+      "pass": true
+    },
+    {
+      "name": "375: login fits header",
+      "pass": true
+    },
+    {
+      "name": "375: four-tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "390: no sideways page scroll",
+      "pass": true
+    },
+    {
+      "name": "390: one real heading",
+      "pass": true
+    },
+    {
+      "name": "390: every static asset local and loaded",
+      "pass": true
+    },
+    {
+      "name": "390: all SVGs preserve design dimensions",
+      "pass": true
+    },
+    {
+      "name": "390: all nine literature subjects",
+      "pass": true
+    },
+    {
+      "name": "390: all four practice shortcuts",
+      "pass": true
+    },
+    {
+      "name": "390: login fits header",
+      "pass": true
+    },
+    {
+      "name": "390: four-tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "All 39 approved controls have the intended real destinations",
+      "pass": true
+    },
+    {
+      "name": "Video track swipes horizontally",
+      "pass": true
+    },
+    {
+      "name": "Review dot selects the corresponding live review",
+      "pass": true
+    },
+    {
+      "name": "Reduced-motion setting prevents automatic review rotation",
+      "pass": true
+    },
+    {
+      "name": "412: no sideways page scroll",
+      "pass": true
+    },
+    {
+      "name": "412: one real heading",
+      "pass": true
+    },
+    {
+      "name": "412: every static asset local and loaded",
+      "pass": true
+    },
+    {
+      "name": "412: all SVGs preserve design dimensions",
+      "pass": true
+    },
+    {
+      "name": "412: all nine literature subjects",
+      "pass": true
+    },
+    {
+      "name": "412: all four practice shortcuts",
+      "pass": true
+    },
+    {
+      "name": "412: login fits header",
+      "pass": true
+    },
+    {
+      "name": "412: four-tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "768: no sideways page scroll",
+      "pass": true
+    },
+    {
+      "name": "768: one real heading",
+      "pass": true
+    },
+    {
+      "name": "768: every static asset local and loaded",
+      "pass": true
+    },
+    {
+      "name": "768: all SVGs preserve design dimensions",
+      "pass": true
+    },
+    {
+      "name": "768: all nine literature subjects",
+      "pass": true
+    },
+    {
+      "name": "768: all four practice shortcuts",
+      "pass": true
+    },
+    {
+      "name": "768: login fits header",
+      "pass": true
+    },
+    {
+      "name": "768: four-tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "Tap: Take a Daily Quiz →",
+      "pass": true
+    },
+    {
+      "name": "Tap: Explore notes",
+      "pass": true
+    },
+    {
+      "name": "Tap: View all →",
+      "pass": true
+    },
+    {
+      "name": "Tap: NET / JRF",
+      "pass": true
+    },
+    {
+      "name": "Tap: UP PGT",
+      "pass": true
+    },
+    {
+      "name": "Tap: State PSC",
+      "pass": true
+    },
+    {
+      "name": "Tap: MA / BA",
+      "pass": true
+    },
+    {
+      "name": "Tap: Daily Quiz",
+      "pass": true
+    },
+    {
+      "name": "Tap: MCQs",
+      "pass": true
+    },
+    {
+      "name": "Tap: PYQs",
+      "pass": true
+    },
+    {
+      "name": "Tap: Mock Tests",
+      "pass": true
+    },
+    {
+      "name": "Tap: All topics →",
+      "pass": true
+    },
+    {
+      "name": "Tap: British Literature",
+      "pass": true
+    },
+    {
+      "name": "Tap: American Literature",
+      "pass": true
+    },
+    {
+      "name": "Section anchor exists: #american-literature",
+      "pass": true
+    },
+    {
+      "name": "Tap: Indian English Literature",
+      "pass": true
+    },
+    {
+      "name": "Section anchor exists: #indian-english-literature",
+      "pass": true
+    },
+    {
+      "name": "Tap: World Literature",
+      "pass": true
+    },
+    {
+      "name": "Tap: Literary Theory",
+      "pass": true
+    },
+    {
+      "name": "Section anchor exists: #literary-theory",
+      "pass": true
+    },
+    {
+      "name": "Tap: Literary Criticism",
+      "pass": true
+    },
+    {
+      "name": "Tap: Cultural Studies",
+      "pass": true
+    },
+    {
+      "name": "Section anchor exists: #cultural-studies",
+      "pass": true
+    },
+    {
+      "name": "Tap: Indian Poetics",
+      "pass": true
+    },
+    {
+      "name": "Section anchor exists: #indian-poetics",
+      "pass": true
+    },
+    {
+      "name": "Tap: Key Terms",
+      "pass": true
+    },
+    {
+      "name": "Section anchor exists: #key-terms",
+      "pass": true
+    },
+    {
+      "name": "Tap: Research Support",
+      "pass": true
+    },
+    {
+      "name": "Tap: My Publisher",
+      "pass": true
+    },
+    {
+      "name": "Tap: Downloads",
+      "pass": true
+    },
+    {
+      "name": "Tap: Write a Review",
+      "pass": true
+    },
+    {
+      "name": "Header Log in opens the existing login page",
+      "pass": true
+    },
+    {
+      "name": "Bottom tab opens /",
+      "pass": true
+    },
+    {
+      "name": "Bottom tab opens /notes/",
+      "pass": true
+    },
+    {
+      "name": "Bottom tab opens /quizzes/",
+      "pass": true
+    },
+    {
+      "name": "Bottom tab opens /dashboard/",
+      "pass": true
+    },
+    {
+      "name": "Moved search input opens a real result",
+      "pass": true
+    },
+    {
+      "name": "Menu remains available from the redesigned header",
+      "pass": true
+    },
+    {
+      "name": "App legal link remains reachable: /privacy/",
+      "pass": true
+    },
+    {
+      "name": "App legal link remains reachable: /terms/",
+      "pass": true
+    },
+    {
+      "name": "App legal link remains reachable: /refund-policy/",
+      "pass": true
+    },
+    {
+      "name": "Live review carousel advances automatically",
+      "pass": true
+    },
+    {
+      "name": "Empty feed shows an honest invitation, no sample review",
+      "pass": true
+    },
+    {
+      "name": "Long review can be expanded",
+      "pass": true
+    },
+    {
+      "name": "Untrusted review text stays escaped in the mirrored card",
+      "pass": true
+    },
+    {
+      "name": "Signed-in account menu still opens",
+      "pass": true
+    },
+    {
+      "name": "Signed-in My account link retained",
+      "pass": true
+    },
+    {
+      "name": "Wide resize restores the original heading and search",
+      "pass": true
+    },
+    {
+      "name": "Narrow resize restores the new home without duplicates",
+      "pass": true
+    },
+    {
+      "name": "Other Android packages do not select the new presentation",
+      "pass": true
+    },
+    {
+      "name": "No page JavaScript errors",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "limits": "Local Chromium with mocked Supabase; package referrer simulated. External video/social destinations and a physical Play-installed launch are not verified.",
+  "comparisonMethod": "Browser/PWA before and after use identical frozen clock and no-preference motion. Drawer tests wait for its opening transition and click each legal link."
+}

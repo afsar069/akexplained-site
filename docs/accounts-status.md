@@ -4,7 +4,23 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-05 (WhatsApp green-filled logo refinement)_
+_Last updated: 2026-12-06 (current Figma Android home)_
+
+## Current Figma Android home — 2026-12-06 (publication approved)
+
+- The owner requested the current Figma home in the app and explicitly authorized
+  merging to main. Nine literature subjects, four practice shortcuts, support,
+  social links, five video lessons and live rotating reviews are implemented.
+- All 39 approved controls link to existing destinations. The existing search,
+  auth/account, notifications, menu and four bottom tabs remain in use. Reviews
+  reuse the existing escaped public feed; the design sample is not hard-coded.
+- Exact Android package detection is unchanged. Browser/PWA before-after layout
+  and style checks pass. The database, payments, service worker and native package
+  are unchanged.
+- Clean build; 115 browser checks pass; 154,038 internal references across 1,637
+  HTML files resolve. Responsive captures and limitations are in
+  `docs/android-home-figma/`. A real Play-installed launch and external
+  video/social availability are not proven by the local mocked checks.
 
 ## Desktop-only WhatsApp shortcut — 2026-12-05
 

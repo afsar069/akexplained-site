@@ -1,0 +1,557 @@
+{
+  "source": "Original Android CSS/JS from commit 722482e versus the update; identical clock, motion, network mocks and built page. Alternate home is hidden in both browser/PWA cases.",
+  "comparison": {
+    "browser-390": {
+      "before": [
+        {
+          "sel": ".site-header",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 135.21875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 0,
+          "y": 137.21875,
+          "width": 390,
+          "height": 367.46875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 22,
+          "y": 349.421875,
+          "width": 346,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 0,
+          "y": 1407.46875,
+          "width": 390,
+          "height": 322.203125,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 0,
+          "y": 7693.34375,
+          "width": 390,
+          "height": 561.34375,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ],
+      "after": [
+        {
+          "sel": ".site-header",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 135.21875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 0,
+          "y": 137.21875,
+          "width": 390,
+          "height": 367.46875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 22,
+          "y": 349.421875,
+          "width": 346,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 0,
+          "y": 1407.46875,
+          "width": 390,
+          "height": 322.203125,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 0,
+          "y": 7693.34375,
+          "width": 390,
+          "height": 561.34375,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ]
+    },
+    "browser-1280": {
+      "before": [
+        {
+          "sel": ".site-header",
+          "x": 272,
+          "y": 14,
+          "width": 1008,
+          "height": 59.21875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 272,
+          "y": 75.21875,
+          "width": 1008,
+          "height": 416.546875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 517.953125,
+          "y": 322.5,
+          "width": 516.109375,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 272,
+          "y": 1162.609375,
+          "width": 1008,
+          "height": 354.90625,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 272,
+          "y": 5431.734375,
+          "width": 1008,
+          "height": 310.71875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ],
+      "after": [
+        {
+          "sel": ".site-header",
+          "x": 272,
+          "y": 14,
+          "width": 1008,
+          "height": 59.21875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 272,
+          "y": 75.21875,
+          "width": 1008,
+          "height": 416.546875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 517.953125,
+          "y": 322.5,
+          "width": 516.109375,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 272,
+          "y": 1162.609375,
+          "width": 1008,
+          "height": 354.90625,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 272,
+          "y": 5431.734375,
+          "width": 1008,
+          "height": 310.71875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ]
+    },
+    "pwa-390": {
+      "before": [
+        {
+          "sel": ".site-header",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(250, 245, 233, 0.97)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 367.46875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 22,
+          "y": 270.203125,
+          "width": 346,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 0,
+          "y": 1328.25,
+          "width": 390,
+          "height": 322.203125,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 784,
+          "width": 390,
+          "height": 60,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(250, 245, 233, 0.98)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ],
+      "after": [
+        {
+          "sel": ".site-header",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(250, 245, 233, 0.97)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 367.46875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 22,
+          "y": 270.203125,
+          "width": 346,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 0,
+          "y": 1328.25,
+          "width": 390,
+          "height": 322.203125,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 784,
+          "width": 390,
+          "height": 60,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(250, 245, 233, 0.98)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ]
+    },
+    "pwa-1280": {
+      "before": [
+        {
+          "sel": ".site-header",
+          "x": 272,
+          "y": 14,
+          "width": 1008,
+          "height": 59.21875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 272,
+          "y": 75.21875,
+          "width": 1008,
+          "height": 416.546875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 517.953125,
+          "y": 322.5,
+          "width": 516.109375,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 272,
+          "y": 1162.609375,
+          "width": 1008,
+          "height": 354.90625,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 272,
+          "y": 5431.734375,
+          "width": 1008,
+          "height": 310.71875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ],
+      "after": [
+        {
+          "sel": ".site-header",
+          "x": 272,
+          "y": 14,
+          "width": 1008,
+          "height": 59.21875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".hero",
+          "x": 272,
+          "y": 75.21875,
+          "width": 1008,
+          "height": 416.546875,
+          "display": "flex",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(250, 245, 233)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".searchbox",
+          "x": 517.953125,
+          "y": 322.5,
+          "width": 516.109375,
+          "height": 62.171875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": "#quizzes",
+          "x": 272,
+          "y": 1162.609375,
+          "width": 1008,
+          "height": 354.90625,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".site-footer",
+          "x": 272,
+          "y": 5431.734375,
+          "width": 1008,
+          "height": 310.71875,
+          "display": "block",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgb(244, 241, 230)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        },
+        {
+          "sel": ".app-tabs",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "color": "rgb(74, 90, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "font": "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+        }
+      ]
+    }
+  }
+}
