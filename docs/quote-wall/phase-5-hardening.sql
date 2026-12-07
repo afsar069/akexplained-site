@@ -26,6 +26,18 @@ do $$ declare t text; begin
  end loop;
 end $$;
 
+-- Auth hard deletes cascade through qw_posts under supabase_auth_admin, not
+-- service_role. Allow that internal role to enqueue cleanup paths only.
+-- No access to content tables and no permissions for browser roles.
+grant select(object_path,eligible_at),insert(object_path,eligible_at),update(eligible_at)
+ on public.qw_storage_cleanup to supabase_auth_admin;
+create policy qw_auth_cascade_queue_select on public.qw_storage_cleanup
+ for select to supabase_auth_admin using (true);
+create policy qw_auth_cascade_queue_insert on public.qw_storage_cleanup
+ for insert to supabase_auth_admin with check (true);
+create policy qw_auth_cascade_queue_update on public.qw_storage_cleanup
+ for update to supabase_auth_admin using (true) with check (true);
+
 create function public.qw_take_request(p_user uuid)
 returns boolean language plpgsql security invoker set search_path='' as $$
 declare n integer;

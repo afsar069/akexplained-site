@@ -83,6 +83,17 @@ assert.equal(deletedObjects.length,0,'Deleted user object remains');
 const dq=good(await req('/rest/v1/qw_storage_cleanup?select=object_path',{key:service,token:service}));
 assert.ok(dq.some(x=>x.object_path===doomed.id+'/'+dp+'.json'),'Deletion cleanup queue lost');
 console.log('Real account deletion, cascade, private object cleanup and durable queue passed.');
+// Dashboard-style Auth deletion without the application deletion guard also preserves cleanup.
+const direct=await user('direct-deletion');
+const directStatus=good(await call(direct,'status'));
+good(await call(direct,'join',{handle:'direct_delete_fixture',displayName:'Direct deletion fixture',bio:'',accepted:true,termsVersion:directStatus.termsVersion}));
+const directPost=randomUUID();
+good(await call(direct,'submit',{id:directPost,category:'quote',theme:0,text:'Direct account deletion fixture.'}));
+good(await req('/auth/v1/admin/users/'+direct.id,{method:'DELETE',key:service,token:service}));
+bad(await call(b,'get_post',{id:directPost}),404);
+const directQueue=good(await req('/rest/v1/qw_storage_cleanup?select=object_path',{key:service,token:service}));
+assert.ok(directQueue.some(x=>x.object_path===direct.id+'/'+directPost+'.json'),'Direct Auth deletion must queue file');
+console.log('Direct Auth hard deletion and cleanup queue assertions passed.');
 if(process.env.QW_BROWSER_FIXTURE){
  const shortId=randomUUID(),longId=randomUUID();
  good(await call(a,'submit',{id:shortId,category:'quote',theme:2,text:'Books make distant worlds feel near.'}));

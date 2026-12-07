@@ -11,6 +11,8 @@ begin
  for f in select p.oid,p.proname,p.prosecdef from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname like 'qw\_%' escape '\' loop
    if f.prosecdef or has_function_privilege('anon',f.oid,'EXECUTE') or has_function_privilege('authenticated',f.oid,'EXECUTE') then raise exception 'Unsafe RPC: %',f.proname;end if;
  end loop;
+ if not has_column_privilege('supabase_auth_admin','public.qw_storage_cleanup','object_path','INSERT') or not has_column_privilege('supabase_auth_admin','public.qw_storage_cleanup','eligible_at','UPDATE') then raise exception 'Auth cleanup permission missing';end if;
+ if has_table_privilege('supabase_auth_admin','public.qw_storage_cleanup','DELETE') or has_column_privilege('supabase_auth_admin','public.qw_storage_cleanup','attempts','UPDATE') then raise exception 'Excess Auth queue permissions';end if;
  if public.qw_word_count(' one  two three ')<>3 then raise exception 'Word-count regression';end if;
  if not exists(select 1 from storage.buckets where id='quote-wall' and not public and file_size_limit=16384 and 'application/json'=any(allowed_mime_types)) then raise exception 'Private JSON bucket not configured';end if;
 end $$;

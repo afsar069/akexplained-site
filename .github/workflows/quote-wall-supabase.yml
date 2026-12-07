@@ -68,6 +68,13 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 15); do if curl -fsS http://localhost:8080/quote-wall/ >/dev/null; then break; fi; sleep 1; done
           node tools/quote-wall/test-mobile.mjs
+      - name: Capture database diagnostics on failure
+        if: failure()
+        run: |
+          for name in $(docker ps --format '{{.Names}}' | grep -E '^supabase_(db|auth)_' || true); do
+            echo "Diagnostic errors from $name (synthetic local stack only)"
+            docker logs "$name" 2>&1 | grep -Ei 'permission denied|sqlstate|violates|error:|database error deleting user' | tail -n 40 || true
+          done
       - name: Destroy disposable local stack
         if: always()
         run: |

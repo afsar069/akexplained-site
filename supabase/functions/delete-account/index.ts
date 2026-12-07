@@ -91,7 +91,11 @@ Deno.serve(async (req: Request) => {
 
   // Hard delete (shouldSoftDelete = false): row hat jaati hai, cascade baaki sab saaf karta hai.
   const del = await admin.auth.admin.deleteUser(data.user.id, false);
-  if (del.error) return json({ error: "Could not delete the account. Please try again." }, 500, origin);
+  if (del.error) {
+    // Log only the diagnostic error code/status, never a token or user data.
+    console.error("delete-account Auth delete failed", del.error.code ?? "unknown", del.error.status ?? 0);
+    return json({ error: "Could not delete the account. Please try again." }, 500, origin);
+  }
 
   return json({ ok: true }, 200, origin);
 });

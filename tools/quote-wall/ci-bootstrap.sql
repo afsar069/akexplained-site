@@ -3,6 +3,7 @@
 create role anon nologin;
 create role authenticated nologin;
 create role service_role nologin bypassrls;
+create role supabase_auth_admin nologin;
 create schema auth;
 create table auth.users(id uuid primary key);
 create schema storage;
@@ -11,3 +12,5 @@ insert into storage.buckets values('quote-wall',false,16384,array['application/j
 grant usage on schema public to anon,authenticated,service_role;
 grant usage on schema auth to service_role;
 grant select on auth.users to service_role;
+grant usage on schema public,auth to supabase_auth_admin;
+grant select,delete on auth.users to supabase_auth_admin;

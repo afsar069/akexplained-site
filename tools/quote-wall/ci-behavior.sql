@@ -61,9 +61,28 @@ begin
  raise notice 'Quote Wall behavioral SQL assertions passed';
 end $$;
 reset role;
+-- Reproduce the real Auth service execution role instead of testing only as superuser.
+set local role supabase_auth_admin;
 delete from auth.users where id='00000000-0000-4000-8000-000000000001';
+reset role;
 do $$ begin
  if exists(select 1 from public.qw_posts where author_id='00000000-0000-4000-8000-000000000001') then raise exception 'Cascade failed';end if;
  if not exists(select 1 from public.qw_storage_cleanup) then raise exception 'Cleanup queue lost on cascade';end if;
+end $$;
+-- Direct Auth deletion without a prior service-role guard must also queue the file.
+insert into auth.users(id) values ('00000000-0000-4000-8000-000000000003');
+set local role service_role;
+insert into public.qw_profiles(user_id,handle,display_name,terms_version)
+ values('00000000-0000-4000-8000-000000000003','direct_delete','Direct deletion','quote-wall-v1');
+select public.qw_reserve_post('00000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000003','quote',0::smallint,1);
+select public.qw_publish_post('00000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000003');
+reset role;
+set local role supabase_auth_admin;
+delete from auth.users where id='00000000-0000-4000-8000-000000000003';
+reset role;
+do $$ begin
+ if exists(select 1 from public.qw_posts where author_id='00000000-0000-4000-8000-000000000003') then raise exception 'Direct Auth cascade failed';end if;
+ if not exists(select 1 from public.qw_storage_cleanup where object_path='00000000-0000-4000-8000-000000000003/10000000-0000-4000-8000-000000000003.json') then raise exception 'Direct Auth cleanup queue missing';end if;
+ raise notice 'Restricted Auth-role cascade and direct deletion assertions passed';
 end $$;
 rollback;
