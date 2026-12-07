@@ -258,6 +258,10 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  eleventyConfig.on('eleventy.after', ({ dir }) => {
+    require('./tools/build-offline-shell')(__dirname, dir.output, NEW_HEADER);
+  });
+
   return {
     dir: { input: ".", output: "_site", includes: "_includes", data: "_data" },
     htmlTemplateEngine: false,

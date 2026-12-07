@@ -43,16 +43,6 @@
     layout();
     phone.addEventListener('change', layout);
 
-    // Keep the existing four destinations and their current-tab marking.
-    var symbols = ['●', '▤', '◈', '▥'];
-    document.querySelectorAll('.app-tabs a').forEach(function (tab, i) {
-      var symbol = document.createElement('span');
-      symbol.className = 'android-tab-symbol';
-      symbol.setAttribute('aria-hidden', 'true');
-      symbol.textContent = symbols[i] || '';
-      tab.prepend(symbol);
-    });
-
     // home.js is the only reader of public.reviews. Use its real, escaped
     // cards instead of publishing the sample review from the design.
     var source = document.getElementById('reviewTrack');
