@@ -36,6 +36,21 @@
   window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
   show(location.hash.slice(1), false);
 
+  // A prominent shortcut near the UP PGT heading opens the existing General Paper notes,
+  // including Unit 1, without duplicating the eleven PDF links.
+  var pgtShortcut = document.getElementById('dlxPgtNotesShortcut');
+  var pgtNotes = document.getElementById('dlxPgtGeneralNotes');
+  if (pgtShortcut && pgtNotes) {
+    pgtShortcut.addEventListener('click', function (event) {
+      event.preventDefault();
+      show('dl-up-pgt', false);
+      pgtNotes.open = true;
+      var unitOne = pgtNotes.querySelector('.dlx-notes-unit');
+      if (unitOne) unitOne.open = true;
+      pgtNotes.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  }
+
   var status = document.getElementById('dlxStatus');
   Array.prototype.forEach.call(root.querySelectorAll('.dlx-btn[download]'), function (btn) {
     btn.addEventListener('click', function () {
