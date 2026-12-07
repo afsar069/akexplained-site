@@ -1,0 +1,55 @@
+name: Quote Wall Supabase integration
+on:
+  push:
+    branches: [feature/quote-wall-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: '2.118.0'
+      - name: Prepare disposable local stack
+        run: |
+          mkdir -p "$RUNNER_TEMP/qw-local"
+          cd "$RUNNER_TEMP/qw-local"
+          supabase init
+          mkdir -p supabase/functions/quote-wall supabase/functions/_shared
+          cp "$GITHUB_WORKSPACE/supabase/functions/quote-wall/index.ts" supabase/functions/quote-wall/
+          cp "$GITHUB_WORKSPACE/supabase/functions/_shared/quote-wall-rules.mjs" supabase/functions/_shared/
+          printf '\n[functions.quote-wall]\nverify_jwt = false\n' >> supabase/config.toml
+          printf 'QUOTE_WALL_ENABLED=true\nQUOTE_WALL_ORIGIN=http://localhost:8080\n' > supabase/functions/.env
+          supabase start
+      - name: Apply draft schema to local database only
+        run: |
+          cd "$RUNNER_TEMP/qw-local"
+          supabase status -o env > "$RUNNER_TEMP/qw-env"
+          set -a
+          source "$RUNNER_TEMP/qw-env"
+          set +a
+          case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1 ;; esac
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c 'create table public.paper_admins(user_id uuid primary key references auth.users(id) on delete cascade); alter table public.paper_admins enable row level security; revoke all on public.paper_admins from public,anon,authenticated; grant select,insert,delete on public.paper_admins to service_role;'
+          for f in database-foundation phase-2-backend phase-3-social phase-4-profile phase-5-hardening; do
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/docs/quote-wall/$f.sql"
+          done
+      - name: Exercise real Auth, private Storage and Edge Function
+        run: |
+          cd "$RUNNER_TEMP/qw-local"
+          set -a
+          source "$RUNNER_TEMP/qw-env"
+          set +a
+          node "$GITHUB_WORKSPACE/tools/quote-wall/test-local-api.mjs"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/tools/quote-wall/staging-security.sql"
+      - name: Destroy disposable local stack
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/qw-local" || exit 0
+          supabase stop --no-backup

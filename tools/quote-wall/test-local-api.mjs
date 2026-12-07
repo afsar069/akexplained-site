@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+const url=process.env.API_URL;
+const anon=process.env.ANON_KEY;
+const service=process.env.SERVICE_ROLE_KEY;
+assert.ok(url&&['127.0.0.1','localhost'].includes(new URL(url).hostname),'Local stack only');
+assert.ok(anon&&service,'Local keys required');
+const password='Synthetic-fixture-'+randomUUID();
+async function req(path,{method='GET',token=anon,key=anon,body,headers={}}={}){
+ const response=await fetch(url+path,{method,headers:{apikey:key,Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'}),...headers},body:body===undefined?undefined:JSON.stringify(body)});
+ let data;const raw=await response.text();try{data=JSON.parse(raw)}catch{data=raw}
+ return {status:response.status,data};
+}
+const good=r=>{assert.ok(r.status>=200&&r.status<300,'Unexpected HTTP '+r.status+' '+JSON.stringify(r.data));return r.data};
+const bad=(r,status)=>assert.equal(r.status,status,JSON.stringify(r.data));
+const denied=r=>assert.ok(r.status>=400,'Unexpectedly allowed '+r.status);
+async function user(name){
+ const email=name+'-'+randomUUID()+'@example.test';
+ const u=good(await req('/auth/v1/admin/users',{method:'POST',key:service,token:service,body:{email,password,email_confirm:true}}));
+ const auth=good(await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}}));
+ return {id:u.id,token:auth.access_token};
+}
+async function call(u,action,args={}){return req('/functions/v1/quote-wall',{method:'POST',token:u?.token||anon,body:{action,...args}})}
+const a=await user('writer'),b=await user('reader'),admin=await user('moderator');
+good(await req('/rest/v1/paper_admins',{method:'POST',token:service,key:service,body:{user_id:admin.id}}));
+good(await req('/storage/v1/bucket',{method:'POST',token:service,key:service,body:{id:'quote-wall',name:'quote-wall',public:false,file_size_limit:16384,allowed_mime_types:['application/json']}}));
+bad(await req('/functions/v1/quote-wall',{method:'POST',token:'invalid',body:{action:'status'}}),401);
+bad(await req('/functions/v1/quote-wall',{method:'POST',token:a.token,body:{action:'status'},headers:{Origin:'https://untrusted.example'}}),403);
+for(const [u,handle] of [[a,'writer_a'],[b,'reader_b']]){
+ const s=good(await call(u,'status'));assert.equal(s.profile,null);
+ good(await call(u,'join',{handle,displayName:handle,bio:'Synthetic test',accepted:true,termsVersion:s.termsVersion}));
+}
+assert.equal(good(await call(admin,'status')).admin,true);
+bad(await call(b,'admin_content',{kind:'post'}),403);
+const post=randomUUID(),text='A synthetic original literary quote.';
+assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:0,text})).status,'approved');
+assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:0,text})).status,'approved');
+let feed=good(await call(b,'feed'));assert.equal(feed.items.find(p=>p.id===post)?.text,text);
+denied(await req('/rest/v1/qw_posts?select=id',{token:b.token}));
+denied(await req('/storage/v1/object/authenticated/quote-wall/'+a.id+'/'+post+'.json',{token:b.token}));
+assert.equal(good(await call(b,'star',{id:post,enabled:true})).social.stars,1);
+assert.equal(good(await call(b,'star',{id:post,enabled:true})).social.stars,1);
+assert.equal(good(await call(b,'view',{id:post})).views,1);
+assert.equal(good(await call(b,'view',{id:post})).views,2);
+const comment=randomUUID(),reply=randomUUID();
+assert.equal(good(await call(b,'add_critique',{id:comment,postId:post,text:'word '.repeat(100)})).status,'approved');
+bad(await call(b,'add_critique',{id:randomUUID(),postId:post,text:'word '.repeat(101)}),400);
+assert.equal(good(await call(a,'add_critique',{id:reply,postId:post,parentId:comment,text:'A reply'})).status,'approved');
+bad(await call(a,'add_critique',{id:randomUUID(),postId:post,parentId:reply,text:'Nested'}),404);
+assert.equal(good(await call(b,'get_post',{id:post})).post.social.critiques,2);
+assert.equal(good(await call(b,'get_post',{id:post})).post.social.latest_comment.id,comment);
+assert.equal(good(await call(b,'repost',{id:post,enabled:true,text:''})).social.reposts,1);
+assert.equal(good(await call(b,'follow',{userId:a.id,enabled:true})).following,true);
+good(await call(b,'report',{targetType:'post',id:post,reason:'other'}));
+good(await call(b,'report',{targetType:'post',id:post,reason:'other'}));
+assert.equal(good(await call(admin,'reports_queue')).items.length,1);
+bad(await call(b,'admin_remove',{id:post,targetType:'post'}),403);
+good(await call(admin,'admin_remove',{id:reply,targetType:'critique'}));
+assert.equal(good(await call(b,'get_post',{id:post})).post.social.critiques,1);
+good(await call(a,'block',{userId:b.id,enabled:true}));
+bad(await call(b,'get_post',{id:post}),404);
+bad(await call(b,'view',{id:post}),404);
+good(await call(a,'block',{userId:b.id,enabled:false}));
+good(await call(admin,'admin_remove',{id:post,targetType:'post'}));
+bad(await call(b,'get_post',{id:post}),404);
+const queue=good(await req('/rest/v1/qw_storage_cleanup?select=object_path',{key:service,token:service}));
+assert.ok(queue.some(x=>x.object_path===a.id+'/'+post+'.json'),'Removed file queued');
+console.log('Real local Supabase Auth, Storage and Edge API integration assertions passed.');

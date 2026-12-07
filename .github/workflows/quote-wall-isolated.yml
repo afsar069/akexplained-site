@@ -56,3 +56,4 @@ jobs:
           test -f _site/quote-wall/index.html
           test -f _site/dashboard/index.html
           test -f _site/assets/quote-wall-client.mjs
+          node tools/quote-wall/test-built.mjs
