@@ -48,20 +48,21 @@ Deno.serve(async(req:Request)=>{
     if(verified.error||!verified.data.user)fail(401,"Please sign in again.");
     const uid=verified.data.user!.id, b=await readBody(req), action=b.action;
     if(!ok(await db.rpc("qw_take_request",{p_user:uid})))fail(429,"Please try again later.");
-    const profile=ok(await db.from("qw_profiles").select("user_id,handle,display_name,bio,terms_version,is_suspended").eq("user_id",uid).maybeSingle());
+    const profile=ok(await db.from("qw_profile_details").select("user_id,handle,display_name,bio,terms_version,is_suspended").eq("user_id",uid).maybeSingle());
     const isAdmin=!!ok(await db.from("paper_admins").select("user_id").eq("user_id",uid).maybeSingle());
-    if(action==="status")return reply({profile,admin:isAdmin,termsVersion:TERMS});
-    if(action==="join"){
+    if(action==="status")return reply({profile:profile?.handle?profile:null,suspended:profile?.is_suspended??false,admin:isAdmin,termsVersion:TERMS});
+    if(action==="join"||action==="update_profile"){
+      const joining=action==="join";
       if(profile?.is_suspended)fail(403,"Your Quote Wall account is suspended.");
-      if(b.accepted!==true||b.termsVersion!==TERMS)fail(400,"Accept the community rules first.");
+      if(joining&&(b.accepted!==true||b.termsVersion!==TERMS))fail(400,"Accept the community rules first.");
       if(typeof b.handle!=="string"||!/^[a-z0-9_]{3,30}$/.test(b.handle))fail(400,"Choose a handle of 3–30 lowercase letters, numbers or underscores.");
       if(typeof b.displayName!=="string"||!b.displayName.trim()||Array.from(b.displayName.trim()).length>80)fail(400,"Enter a display name of up to 80 characters.");
-      const bio=validateText("bio",b.bio??"");if(!bio.ok)fail(400,bio.error||"Invalid bio.");
-      // Do not allow repeated profile updates through join. Profile moderation/editing is a later phase.
-      if(profile)fail(409,"Your literary profile already exists.");
-      const result=await db.from("qw_profiles").insert({user_id:uid,handle:b.handle,display_name:b.displayName.trim(),bio:bio.text,terms_version:TERMS});
+      const bio=validateText("bio",b.bio??"");if(joining&&!bio.ok)fail(400,bio.error||"Invalid bio.");
+      const result=await db.rpc("qw_save_writer",{p_user:uid,p_handle:b.handle,p_name:b.displayName.trim(),p_bio:joining?bio.text:null,p_join:joining});
       if(result.error?.code==="23505")fail(409,"This handle is already taken.");
-      ok(result);return reply({ok:true},201);
+      if(result.error?.code==="P0001")fail(409,"Your literary profile already exists.");
+      if(result.error?.code==="42501")fail(403,"Your literary profile is unavailable.");
+      ok(result);return reply({ok:true},joining?201:200);
     }
     if(action==="admin_content"||action==="admin_remove"){
       if(!isAdmin)fail(403,"Admin access required.");
@@ -77,10 +78,10 @@ Deno.serve(async(req:Request)=>{
       const kind=b.kind??"post";let items;
       if(kind==="post"){
         const rows=ok(await db.from("qw_posts").select("id,author_id,category,theme,object_path,word_count,status,created_at,view_count").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20)) as Post[];
-        items=await Promise.all(rows.map(async row=>{const writer=ok(await db.from("qw_profiles").select("display_name,handle").eq("user_id",row.author_id).maybeSingle());let text="";try{text=await loadContent(row);}catch{text="[Stored text unavailable]";}return {...row,...writer,text};}));
+        items=await Promise.all(rows.map(async row=>{const writer=ok(await db.from("qw_profile_details").select("display_name,handle").eq("user_id",row.author_id).maybeSingle());let text="";try{text=await loadContent(row);}catch{text="[Stored text unavailable]";}return {...row,...writer,text};}));
       }else if(kind==="critique"){
         items=ok(await db.from("qw_critiques").select("id,post_id,author_id,parent_id,body,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20));
-        items=await Promise.all(items.map(async (row:any)=>({...row,...ok(await db.from("qw_profiles").select("display_name,handle").eq("user_id",row.author_id).maybeSingle())})));
+        items=await Promise.all(items.map(async (row:any)=>({...row,...ok(await db.from("qw_profile_details").select("display_name,handle").eq("user_id",row.author_id).maybeSingle())})));
       }else if(kind==="repost"){
         items=ok(await db.from("qw_reposts").select("post_id,user_id,thoughts,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("post_id").order("user_id").range(offset,offset+20));
       }else fail(400,"Invalid content type.");
@@ -114,7 +115,7 @@ Deno.serve(async(req:Request)=>{
       if(b.decision!=="approved"&&b.decision!=="rejected")fail(400,"Invalid review.");
       const p=ok(await db.from("qw_posts").select("*").eq("id",id).eq("status","pending").maybeSingle()) as Post|null;
       if(!p)fail(409,"This post is no longer pending.");
-      const author=ok(await db.from("qw_profiles").select("is_suspended,terms_version").eq("user_id",p!.author_id).maybeSingle());
+      const author=ok(await db.from("qw_profile_details").select("is_suspended,terms_version").eq("user_id",p!.author_id).maybeSingle());
       if(b.decision==="approved"){if(!author||author.is_suspended||author.terms_version!==TERMS)fail(403,"This author cannot publish.");await loadContent(p!);}
       const now=new Date().toISOString();
       const reviewed=ok(await db.from("qw_posts").update({status:b.decision,reviewed_at:now,reviewed_by:uid,approved_at:b.decision==="approved"?now:null}).eq("id",id).eq("status","pending").select("id").maybeSingle());
@@ -154,8 +155,13 @@ Deno.serve(async(req:Request)=>{
         ok(await db.from("qw_reposts").update({status:decision}).eq("post_id",id).eq("user_id",who).eq("status","pending"));
       }else fail(400,"Invalid target.");return reply({ok:true});
     }
-    if(!profile||profile.is_suspended||profile.terms_version!==TERMS)fail(403,"Join Quote Wall and accept the community rules first.");
-    // Phase 3: all actions below require the verified, opted-in, unsuspended viewer.
+    if(profile?.is_suspended||(profile?.handle&&profile.terms_version!==TERMS))fail(403,"Your Quote Wall account is unavailable.");
+    // Interactions need an account, but only publishing needs a public literary profile.
+    if(!profile&&typeof action==="string"&&["star","follow","add_critique","critique_star","repost","mark_activity","block","report"].includes(action)){
+      const result=await db.rpc("qw_ensure_reader",{p_user:uid});
+      if(result.error?.code==="42501")fail(403,"Your Quote Wall account is unavailable.");
+      ok(result);
+    }
     const visiblePost=async(id:string)=>{
       if(!ok(await db.rpc("qw_post_visible",{p_viewer:uid,p_post:id})))fail(404,"Post not available.");
       const p=ok(await db.from("qw_posts").select("*").eq("id",id).eq("status","approved").maybeSingle()) as Post|null;
@@ -236,8 +242,9 @@ Deno.serve(async(req:Request)=>{
         if(b.kind!=="followers"&&b.kind!=="following")fail(400,"Invalid list.");
         rows=ok(await db.rpc("qw_network",{p_viewer:uid,p_target:target,p_kind:b.kind,p_offset:offset}));
       }else{
-        const query=b.query;if(typeof query!=="string"||query.trim().length<2||query.trim().length>80)fail(400,"Enter 2–80 characters.");
-        rows=ok(await db.rpc("qw_find_writers",{p_viewer:uid,p_query:query.trim(),p_offset:offset}));
+        const query=typeof b.query==="string"?b.query.trim().replace(/^@/, ""):"";
+        if(query.length<2||query.length>80)fail(400,"Enter 2–80 characters.");
+        rows=ok(await db.rpc("qw_find_writers",{p_viewer:uid,p_query:query,p_offset:offset}));
       }
       return reply({items:rows.slice(0,30),next:rows.length>30?offset+30:null});
     }
@@ -251,7 +258,7 @@ Deno.serve(async(req:Request)=>{
     }
     if(action==="get_post"){
       const id=validId(b.id),p=await visiblePost(id);
-      const writer=ok(await db.from("qw_profiles").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
+      const writer=ok(await db.from("qw_profile_details").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
       return reply({post:{...publicPost({...p,...writer},await loadContent(p)),social:await counts(id)}});
     }
     if(action==="dashboard_summary"){
@@ -260,8 +267,15 @@ Deno.serve(async(req:Request)=>{
       return reply({stats,unread:activity.filter((item:{is_unread:boolean})=>item.is_unread).length});
     }
     if(action==="profile"){
-      const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
-      const writer=ok(await db.from("qw_profiles").select("user_id,handle,display_name,bio").eq("user_id",target).maybeSingle());
+      let query=db.from("qw_profile_details").select("user_id,handle,display_name,bio").not("handle","is",null);
+      if(b.handle!==undefined){
+        const handle=typeof b.handle==="string"?b.handle.trim().replace(/^@/, "").toLowerCase():"";
+        if(!/^[a-z0-9_]{3,30}$/.test(handle))fail(404,"Writer not available.");
+        query=query.eq("handle",handle);
+      }else query=query.eq("user_id",b.userId==null?uid:validId(b.userId));
+      const writer=ok(await query.maybeSingle());
+      if(!writer)fail(404,"Writer not available.");
+      const target=writer.user_id;await visibleUser(target);
       const stats=ok(await db.rpc("qw_profile_counts",{p_viewer:uid,p_target:target}));
       const following=!!ok(await db.from("qw_follows").select("followed_id").eq("follower_id",uid).eq("followed_id",target).maybeSingle());return reply({writer,stats,following});
     }
@@ -272,7 +286,7 @@ Deno.serve(async(req:Request)=>{
       for(const r of rows){
         if(!ok(await db.rpc("qw_post_visible",{p_viewer:uid,p_post:r.post_id})))continue;
         const p=await visiblePost(r.post_id);
-        const writer=ok(await db.from("qw_profiles").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
+        const writer=ok(await db.from("qw_profile_details").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
         items.push({post:publicPost({...p,...writer},await loadContent(p)),thoughts:r.thoughts,status:r.status});
       }return reply({items});
     }
@@ -304,6 +318,7 @@ Deno.serve(async(req:Request)=>{
       ok(result);return reply({ok:true},201);
     }
     if(action==="submit"){
+      if(!profile?.handle||profile.terms_version!==TERMS)fail(403,"Create a literary profile before publishing a quote.");
       if(b.category!=="quote"&&b.category!=="poem")fail(400,"Choose a category.");
       const content=validateText(b.category,b.text);if(!content.ok)fail(400,content.error||"Invalid writing.");
       if(typeof b.theme!=="number"||!Number.isInteger(b.theme)||b.theme<0||b.theme>5)fail(400,"Invalid theme.");
