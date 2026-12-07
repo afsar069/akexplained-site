@@ -4,7 +4,7 @@
 - Auth token is verified server-side with Supabase Auth getUser. Service key only from Edge Function environment. Existing login unchanged.
 - Private quote-wall bucket, per-user object path, immutable JSON (no image/video). 16 KiB object cap, JSON-only MIME. Provision via Storage API or dashboard. Never insert into storage.objects.
 - Opt-in literary identity and consent; no emails or academic information exposed.
-- SQL reservation RPC uses per-user transaction lock, three submissions in rolling 24 hours, ID-based retry protection; feed RPC excludes suspended users and both directions of blocks, orders newest approved posts and returns 11 rows for 10-item cursor paging.
+- SQL reservation RPC uses per-user transaction lock, five submissions in rolling 24 hours, ID-based retry protection; feed RPC excludes suspended users and both directions of blocks, orders newest approved posts and returns 11 rows for 10-item cursor paging.
 - Server revalidates word limits and total request/object size. Pending content never appears in feed. Review endpoint checks existing paper_admins allowlist. Owner can remove a post; status is removed before object deletion.
 - UI uses existing akAuth, composer, submission status, personal submissions, moderation queue, vertical scroll snap and Read full. No fake posts/counts. Existing main branch unaffected.
 - Critiques, stars, follows, reposts, reports/block UI, dashboard and notifications are NOT implemented in this phase. The following feed RPC is prepared, but no following UI yet.

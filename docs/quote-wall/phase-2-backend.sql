@@ -17,7 +17,7 @@ begin
     return r;
   end if;
   select count(*) into n from public.qw_posts where author_id=p_user and created_at>=now()-interval '24 hours';
-  if n>=3 then raise exception 'Daily submission limit' using errcode='P0001'; end if;
+  if n>=5 then raise exception 'Daily submission limit' using errcode='P0001'; end if;
   insert into public.qw_posts(id,author_id,category,theme,word_count)
     values(p_id,p_user,p_category,p_theme,p_words) returning * into r;
   return r;
