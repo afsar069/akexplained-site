@@ -16,7 +16,9 @@ returns jsonb language sql stable security invoker set search_path='' as $$
  select case when public.qw_post_visible(p_viewer,p_post) then jsonb_build_object(
  'stars',(select count(*) from public.qw_stars s where s.post_id=p_post and public.qw_user_visible(p_viewer,s.user_id)),
  'starred',exists(select 1 from public.qw_stars s where s.post_id=p_post and s.user_id=p_viewer),
- 'critiques',(select count(*) from public.qw_critiques c where c.post_id=p_post and c.status='approved' and c.parent_id is null and public.qw_user_visible(p_viewer,c.author_id)),
+ 'critiques',(select count(*) from public.qw_critiques c where c.post_id=p_post and c.status='approved' and public.qw_user_visible(p_viewer,c.author_id) and (c.parent_id is null or exists(select 1 from public.qw_critiques parent where parent.id=c.parent_id and parent.status='approved' and public.qw_user_visible(p_viewer,parent.author_id)))),
+ 'views',(select view_count from public.qw_posts where id=p_post),
+ 'latest_comment',(select jsonb_build_object('id',c.id,'author_id',c.author_id,'display_name',a.display_name,'handle',a.handle,'body',c.body) from public.qw_critiques c join public.qw_profiles a on a.user_id=c.author_id where c.post_id=p_post and c.status='approved' and c.parent_id is null and public.qw_user_visible(p_viewer,c.author_id) order by c.created_at desc,c.id desc limit 1),
  'reposts',(select count(*) from public.qw_reposts r where r.post_id=p_post and r.status='approved' and public.qw_user_visible(p_viewer,r.user_id)),
  'repost_status',(select r.status from public.qw_reposts r where r.post_id=p_post and r.user_id=p_viewer),
  'following',exists(select 1 from public.qw_follows f join public.qw_posts p on p.author_id=f.followed_id where p.id=p_post and f.follower_id=p_viewer)
@@ -60,7 +62,7 @@ begin
    return prior.id;
  end if;
  if (select count(*) from public.qw_critiques where author_id=p_user and created_at>=now()-interval '24 hours')>=30 then raise exception 'Daily critique limit' using errcode='P0001';end if;
- insert into public.qw_critiques(id,post_id,author_id,parent_id,body) values(p_id,p_post,p_user,p_parent,p_body);
+ insert into public.qw_critiques(id,post_id,author_id,parent_id,body,status) values(p_id,p_post,p_user,p_parent,p_body,'approved');
  return p_id;
 end $$;
 create function public.qw_set_block(p_user uuid,p_target uuid,p_enabled boolean)

@@ -63,6 +63,29 @@ Deno.serve(async(req:Request)=>{
       if(result.error?.code==="23505")fail(409,"This handle is already taken.");
       ok(result);return reply({ok:true},201);
     }
+    if(action==="admin_content"||action==="admin_remove"){
+      if(!isAdmin)fail(403,"Admin access required.");
+      if(action==="admin_remove"){
+        const id=validId(b.id);
+        if(b.targetType==="post")ok(await db.from("qw_posts").update({status:"removed",approved_at:null,reviewed_at:new Date().toISOString(),reviewed_by:uid}).eq("id",id).in("status",["pending","approved"]));
+        else if(b.targetType==="critique")ok(await db.from("qw_critiques").update({status:"removed"}).eq("id",id).in("status",["pending","approved"]));
+        else if(b.targetType==="repost")ok(await db.from("qw_reposts").update({status:"removed"}).eq("post_id",id).eq("user_id",validId(b.userId)));
+        else fail(400,"Invalid content type.");
+        return reply({ok:true});
+      }
+      const offset=b.offset??0;if(typeof offset!=="number"||!Number.isInteger(offset)||offset<0||offset>100000)fail(400,"Invalid page.");
+      const kind=b.kind??"post";let items;
+      if(kind==="post"){
+        const rows=ok(await db.from("qw_posts").select("id,author_id,category,theme,object_path,word_count,status,created_at,view_count").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20)) as Post[];
+        items=await Promise.all(rows.map(async row=>{const writer=ok(await db.from("qw_profiles").select("display_name,handle").eq("user_id",row.author_id).maybeSingle());let text="";try{text=await loadContent(row);}catch{text="[Stored text unavailable]";}return {...row,...writer,text};}));
+      }else if(kind==="critique"){
+        items=ok(await db.from("qw_critiques").select("id,post_id,author_id,parent_id,body,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20));
+        items=await Promise.all(items.map(async (row:any)=>({...row,...ok(await db.from("qw_profiles").select("display_name,handle").eq("user_id",row.author_id).maybeSingle())})));
+      }else if(kind==="repost"){
+        items=ok(await db.from("qw_reposts").select("post_id,user_id,thoughts,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("post_id").order("user_id").range(offset,offset+20));
+      }else fail(400,"Invalid content type.");
+      return reply({items:items.slice(0,20),next:items.length>20?offset+20:null});
+    }
     if(action==="storage_cleanup"){
       if(!isAdmin)fail(403,"Admin access required.");
       const rows=ok(await db.rpc("qw_prepare_cleanup")) as {object_path:string;attempts:number}[];
@@ -143,6 +166,11 @@ Deno.serve(async(req:Request)=>{
     };
     const enabled=()=>{if(typeof b.enabled!=="boolean")fail(400,"Invalid action.");return b.enabled as boolean;};
     const counts=async(id:string)=>ok(await db.rpc("qw_social_counts",{p_viewer:uid,p_post:id}));
+    if(action==="view"){
+      const id=validId(b.id);const r=await db.rpc("qw_record_view",{p_viewer:uid,p_post:id});
+      if(r.error?.code==="42501")fail(404,"Post unavailable.");
+      return reply({views:ok(r)});
+    }
     if(action==="star"){
       const id=validId(b.id),p=await visiblePost(id),on=enabled();
       if(p.author_id===uid)fail(400,"You cannot star your own post.");
@@ -170,7 +198,7 @@ Deno.serve(async(req:Request)=>{
       if(r.error?.code==="P0001")fail(429,"Daily critique and reply limit reached.");
       if(r.error?.code==="23505")fail(409,"Submission ID already used.");
       if(r.error?.code==="42501")fail(404,"Discussion is unavailable.");
-      ok(r);return reply({id,status:"pending"},201);
+      ok(r);const saved=ok(await db.from("qw_critiques").select("status").eq("id",id).eq("author_id",uid).single());return reply({id,status:saved.status,social:await counts(post)},201);
     }
     if(action==="critique_star"){
       const id=validId(b.id),on=enabled();
@@ -295,9 +323,9 @@ Deno.serve(async(req:Request)=>{
       const uploaded=await store().upload(path,new Blob([json],{type:"application/json"}),{contentType:"application/json",upsert:false,cacheControl:"0"});
       // A retry may encounter the immutable object from a previous attempt; compare before reusing.
       if(uploaded.error){const prior=await store().download(path);if(prior.error||!prior.data)fail(503,"Upload interrupted. Retry this submission.");if(await prior.data.text()!==json)fail(409,"Submission content has changed.");}
-      const updated=ok(await db.from("qw_posts").update({status:"pending"}).eq("id",id).eq("author_id",uid).eq("status","uploading").select("status").maybeSingle());
-      if(!updated){const current=ok(await db.from("qw_posts").select("status").eq("id",id).eq("author_id",uid).maybeSingle());if(!current||!["pending","approved"].includes(current.status)){await store().remove([path]);fail(409,"Submission status changed.");}return reply({id,status:current.status});}
-      return reply({id,status:"pending"},201);
+      const published=await db.rpc("qw_publish_post",{p_user:uid,p_id:id});
+      if(published.error?.code==="42501"){await store().remove([path]);fail(409,"Submission status changed.");}
+      return reply({id,status:ok(published)},201);
     }
     if(action==="feed"){
       const mode=b.mode==="following"?"following":"all";

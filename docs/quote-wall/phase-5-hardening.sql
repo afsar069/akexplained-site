@@ -106,4 +106,30 @@ begin
 end $$;
 revoke all on function public.qw_take_request(uuid),public.qw_guard_join(),public.qw_enqueue_removed_object(),public.qw_begin_account_deletion(uuid),public.qw_add_report(uuid,text,text,uuid,uuid,uuid,uuid,uuid),public.qw_prepare_cleanup() from public,anon,authenticated;
 grant execute on function public.qw_take_request(uuid),public.qw_guard_join(),public.qw_enqueue_removed_object(),public.qw_begin_account_deletion(uuid),public.qw_add_report(uuid,text,text,uuid,uuid,uuid,uuid,uuid),public.qw_prepare_cleanup() to service_role;
+-- Called only after immutable object upload succeeds. Publication and account deletion
+-- serialize on the same user lock; retrying an already published post is harmless.
+create function public.qw_publish_post(p_user uuid,p_id uuid)
+returns text language plpgsql security invoker set search_path='' as $
+declare s text;
+begin
+ perform pg_advisory_xact_lock(hashtextextended(p_user::text,0));
+ if not public.qw_user_visible(p_user,p_user) or exists(select 1 from public.qw_deletion_guard where user_id=p_user) then raise exception 'Profile unavailable' using errcode='42501';end if;
+ update public.qw_posts set status='approved',approved_at=now() where id=p_id and author_id=p_user and status='uploading' returning status into s;
+ if found then return s;end if;
+ select status into s from public.qw_posts where id=p_id and author_id=p_user;
+ if s='approved' then return s;end if;
+ raise exception 'Submission unavailable' using errcode='42501';
+end $;
+-- A repeat impression is valid; never create per-view history. One atomic increment.
+create function public.qw_record_view(p_viewer uuid,p_post uuid)
+returns bigint language plpgsql security invoker set search_path='' as $
+declare n bigint;
+begin
+ if not public.qw_user_visible(p_viewer,p_viewer) then raise exception 'Profile unavailable' using errcode='42501';end if;
+ update public.qw_posts set view_count=view_count+1 where id=p_post and public.qw_post_visible(p_viewer,p_post) returning view_count into n;
+ if not found then raise exception 'Post unavailable' using errcode='42501';end if;
+ return n;
+end $;
+revoke all on function public.qw_publish_post(uuid,uuid),public.qw_record_view(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.qw_publish_post(uuid,uuid),public.qw_record_view(uuid,uuid) to service_role;
 commit;

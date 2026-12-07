@@ -22,7 +22,8 @@ begin
  begin perform public.qw_reserve_post(a,gen_random_uuid(),'quote',0::smallint,1); exception when sqlstate 'P0001' then rejected:=true;end;
  if not rejected then raise exception 'Sixth post was accepted';end if;
  if exists(select 1 from public.qw_feed(b)) then raise exception 'Unapproved post leaked';end if;
- update public.qw_posts set status='approved',approved_at=now() where id=p;
+ if public.qw_publish_post(a,p)<>'approved' then raise exception 'Instant post publication failed';end if;
+ if public.qw_record_view(b,p)<>1 or public.qw_record_view(b,p)<>2 then raise exception 'Repeat view counting failed';end if;
  if (select count(*) from public.qw_feed(b))<>1 then raise exception 'Approved feed failed';end if;
  insert into public.qw_follows(follower_id,followed_id) values(b,a);
  if (select count(*) from public.qw_feed(b,null,null,'following'))<>1 then raise exception 'Following feed failed';end if;
@@ -30,10 +31,11 @@ begin
  if (public.qw_social_counts(b,p)->>'stars')::int<>1 then raise exception 'Star count failed';end if;
  if (public.qw_profile_counts(a,a)->>'followers')::int<>1 then raise exception 'Follower count failed';end if;
  perform public.qw_add_critique(b,p,c,null,'Thoughtful critique');
- if exists(select 1 from public.qw_list_critiques(a,p)) then raise exception 'Unapproved critique leaked';end if;
- update public.qw_critiques set status='approved' where id=c;
+ if not exists(select 1 from public.qw_list_critiques(a,p) where id=c) then raise exception 'Instant comment missing';end if;
+ if public.qw_social_counts(a,p)->'latest_comment'->>'id'<>c::text then raise exception 'Latest comment missing';end if;
+ rejected:=false;begin perform public.qw_add_critique(b,p,gen_random_uuid(),null,repeat('word ',101));exception when check_violation then rejected:=true;end;if not rejected then raise exception '101-word comment accepted';end if;
  perform public.qw_add_critique(a,p,rep,c,'A thoughtful reply');
- update public.qw_critiques set status='approved' where id=rep;
+ if (public.qw_social_counts(a,p)->>'critiques')::int<>2 then raise exception 'Comment and reply count failed';end if;
  if (select count(*) from public.qw_list_critiques(a,p))<>2 then raise exception 'Reply visibility failed';end if;
  rejected:=false;
  begin perform public.qw_add_critique(b,p,gen_random_uuid(),rep,'Nested reply'); exception when insufficient_privilege then rejected:=true;end;

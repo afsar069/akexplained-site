@@ -20,3 +20,6 @@ Run node tools/quote-wall/test-rules.mjs, staging SQL/role/storage tests, Supaba
 
 ## Phase 5 release hardening
 See PHASE-5.md and phase-5-hardening.sql. The feature is default-off. No production changes; SQL drafts and local/staging test fixtures require verification.
+
+## Approved V5 redesign
+Instant original posts/comments/replies, 100-word comment/reply maximum (12 KiB technical safety ceiling); quote 300, poem 350, five originals/day. Display 60 words per post, 35 per comment, single-line latest comment; real site chrome with Feed after Home, My Quote toolbar, right rail with actual stars/comments/reposts and share/download, eye counter at bottom. Views are aggregate repeat impressions after ~900ms at >=65% visibility, not unique readers; no viewer-history rows. Plain repost immediate, repost with thoughts retains previous moderation pending owner review. Admin can browse/remove posts/comments/reposts. All changes staged in draft; no production activation. Old phase documents describe historical behavior, superseded by this section.
