@@ -17,49 +17,82 @@ async function newMobileContext(){
  });
  return context;
 }
-try {
- const joinContext=await newMobileContext();
- const joinPage=await joinContext.newPage(),joinErrors=[];
- joinPage.on('pageerror',error=>joinErrors.push(error.message));
- await joinPage.goto('http://localhost:8080/quote-wall/');
- await joinPage.waitForFunction(()=>window.akAuth?.configured);
- const loginError=await joinPage.evaluate(async ({newcomerEmail,password})=>{
-  const {error}=await window.akAuth.client.auth.signInWithPassword({email:newcomerEmail,password});
+async function openJoin(email){
+ const context=await newMobileContext();
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('http://localhost:8080/quote-wall/');
+ await page.waitForFunction(()=>window.akAuth?.configured);
+ const loginError=await page.evaluate(async ({email,password})=>{
+  const {error}=await window.akAuth.client.auth.signInWithPassword({email,password});
   return error?.message??null;
- },fixture);
+ },{email,password:fixture.password});
  assert.equal(loginError,null);
- await joinPage.reload();
- const joinForm=joinPage.locator('#qw-join-form');
- await joinForm.waitFor();
- const handle=joinForm.locator('#qw-handle');
- const submit=joinForm.getByRole('button',{name:'Create literary profile'});
- const feedback=joinForm.getByRole('alert');
- await handle.fill('two words');
- await joinForm.locator('#qw-name').fill('New Test Writer');
- await submit.click();
+ await page.reload();
+ const form=page.locator('#qw-join-form');
+ await form.waitFor();
+ return {context,page,form,errors};
+}
+function quoteWallResponse(page,action){
+ return page.waitForResponse(response=>response.url().includes('/functions/v1/quote-wall')
+  &&response.request().method()==='POST'&&response.request().postDataJSON().action===action);
+}
+try {
+ const saved=await openJoin(fixture.newcomerEmail);
+ const savedHandle=saved.form.locator('#qw-handle'),savedName=saved.form.locator('#qw-name');
+ const consent=saved.form.locator('#qw-consent'),feedback=saved.form.getByRole('alert');
+ const assignedHandle=await savedHandle.inputValue();
+ assert.match(assignedHandle,/^writer_[a-f0-9]{20}$/);
+ assert.equal(await savedName.inputValue(),'Saved Account Name');
+ await saved.page.reload();
+ await saved.form.waitFor();
+ assert.equal(await savedHandle.inputValue(),assignedHandle,'The handle should be stable before joining');
+ await savedHandle.fill('two words');
+ await consent.click();
  assert.match(await feedback.textContent(),/Use 3–30 letters/);
- assert.equal(await handle.getAttribute('aria-invalid'),'true');
- await handle.fill('@WRITER_A');
- await submit.click();
- assert.match(await feedback.textContent(),/Accept the community rules/);
- await joinForm.locator('#qw-consent').check();
- assert.ok(await joinForm.isVisible());
- await submit.click();
- await joinForm.getByText('This handle is already taken.').waitFor();
- await handle.fill('@New_Test_Writer');
- const joined=joinPage.waitForResponse(response=>response.url().includes('/functions/v1/quote-wall')&&response.request().method()==='POST'&&response.request().postDataJSON().action==='join');
- await handle.press('Enter');
+ assert.equal(await savedHandle.getAttribute('aria-invalid'),'true');
+ assert.equal(await consent.isChecked(),false);
+ await savedHandle.fill('@WRITER_A');
+ await consent.click();
+ await saved.form.getByText('This handle is already taken.').waitFor();
+ assert.equal(await consent.isChecked(),false);
+ await savedHandle.fill('@New_Test_Writer');
+ await savedName.fill('Chosen Literary Name');
+ await saved.form.locator('#qw-bio').fill('I read and write poetry.');
+ const joined=quoteWallResponse(saved.page,'join');
+ await consent.click();
  assert.equal((await joined).status(),201);
- await joinPage.getByText('Your literary profile is ready.').waitFor();
- const profileStatus=joinPage.waitForResponse(response=>response.url().includes('/functions/v1/quote-wall')&&response.request().method()==='POST'&&response.request().postDataJSON().action==='status');
- await joinPage.reload();
- const {profile}=await (await profileStatus).json();
+ await saved.page.getByText('Your literary profile is ready.').waitFor();
+ const savedStatus=quoteWallResponse(saved.page,'status');
+ await saved.page.reload();
+ const {profile}=await (await savedStatus).json();
  assert.equal(profile.handle,'new_test_writer');
- assert.equal(profile.bio,'');
- await joinPage.locator('#qw-feed-panel').waitFor();
- assert.equal(await joinForm.isVisible(),false);
- assert.deepEqual(joinErrors,[],'Unexpected JavaScript errors during profile creation');
- await joinContext.close();
+ assert.equal(profile.display_name,'Chosen Literary Name');
+ assert.equal(profile.bio,'I read and write poetry.');
+ await saved.page.locator('#qw-feed-panel').waitFor();
+ assert.equal(await saved.form.isVisible(),false);
+ assert.deepEqual(saved.errors,[],'Unexpected JavaScript errors during profile creation');
+ await saved.context.close();
+
+ const emailOnly=await openJoin(fixture.emailOnly);
+ const emailHandle=await emailOnly.form.locator('#qw-handle').inputValue();
+ const emailName=fixture.emailOnly.split('@')[0];
+ assert.match(emailHandle,/^writer_[a-f0-9]{20}$/);
+ assert.notEqual(emailHandle,assignedHandle);
+ assert.equal(await emailOnly.form.locator('#qw-name').inputValue(),emailName);
+ assert.equal(await emailOnly.form.locator('#qw-bio').inputValue(),'');
+ const emailJoined=quoteWallResponse(emailOnly.page,'join');
+ await emailOnly.form.locator('#qw-consent').click();
+ assert.equal((await emailJoined).status(),201);
+ await emailOnly.page.getByText('Your literary profile is ready.').waitFor();
+ const emailStatus=quoteWallResponse(emailOnly.page,'status');
+ await emailOnly.page.reload();
+ const emailProfile=(await (await emailStatus).json()).profile;
+ assert.equal(emailProfile.handle,emailHandle);
+ assert.equal(emailProfile.display_name,emailName);
+ assert.equal(emailProfile.bio,'');
+ assert.deepEqual(emailOnly.errors,[],'Unexpected JavaScript errors during one-step profile creation');
+ await emailOnly.context.close();
 
  const context=await newMobileContext();
  const page=await context.newPage(),errors=[];
