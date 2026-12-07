@@ -13,7 +13,7 @@
 // verify_jwt = false isliye hai ki token ki jaanch upar step 2 me function khud karta hai
 // (gateway wali jaanch naye signing keys ke saath bharosemand nahi hoti).
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
 const ALLOWED_ORIGINS = ["https://akexplained.com"];
 

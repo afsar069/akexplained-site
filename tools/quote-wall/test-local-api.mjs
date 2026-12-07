@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
 const url=process.env.API_URL;
 const anon=process.env.ANON_KEY;
 const service=process.env.SERVICE_ROLE_KEY;
@@ -18,7 +19,7 @@ async function user(name){
  const email=name+'-'+randomUUID()+'@example.test';
  const u=good(await req('/auth/v1/admin/users',{method:'POST',key:service,token:service,body:{email,password,email_confirm:true}}));
  const auth=good(await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}}));
- return {id:u.id,token:auth.access_token};
+ return {id:u.id,token:auth.access_token,email};
 }
 async function call(u,action,args={}){return req('/functions/v1/quote-wall',{method:'POST',token:u?.token||anon,body:{action,...args}})}
 const a=await user('writer'),b=await user('reader'),admin=await user('moderator');
@@ -66,3 +67,26 @@ bad(await call(b,'get_post',{id:post}),404);
 const queue=good(await req('/rest/v1/qw_storage_cleanup?select=object_path',{key:service,token:service}));
 assert.ok(queue.some(x=>x.object_path===a.id+'/'+post+'.json'),'Removed file queued');
 console.log('Real local Supabase Auth, Storage and Edge API integration assertions passed.');
+
+const doomed=await user('deletion');
+const ds=good(await call(doomed,'status'));
+good(await call(doomed,'join',{handle:'delete_fixture',displayName:'Deletion fixture',bio:'',accepted:true,termsVersion:ds.termsVersion}));
+const dp=randomUUID();
+good(await call(doomed,'submit',{id:dp,category:'quote',theme:0,text:'Disposable deletion fixture.'}));
+good(await req('/functions/v1/delete-account',{method:'POST',token:doomed.token,body:{confirm:'DELETE'}}));
+denied(await req('/auth/v1/user',{token:doomed.token}));
+bad(await call(b,'get_post',{id:dp}),404);
+const deletedRows=good(await req('/rest/v1/qw_profiles?user_id=eq.'+doomed.id+'&select=user_id',{key:service,token:service}));
+assert.equal(deletedRows.length,0,'Deleted user profile remains');
+const deletedObjects=good(await req('/storage/v1/object/list/quote-wall',{method:'POST',key:service,token:service,body:{prefix:doomed.id,limit:100,offset:0}}));
+assert.equal(deletedObjects.length,0,'Deleted user object remains');
+const dq=good(await req('/rest/v1/qw_storage_cleanup?select=object_path',{key:service,token:service}));
+assert.ok(dq.some(x=>x.object_path===doomed.id+'/'+dp+'.json'),'Deletion cleanup queue lost');
+console.log('Real account deletion, cascade, private object cleanup and durable queue passed.');
+if(process.env.QW_BROWSER_FIXTURE){
+ const shortId=randomUUID(),longId=randomUUID();
+ good(await call(a,'submit',{id:shortId,category:'quote',theme:2,text:'Books make distant worlds feel near.'}));
+ good(await call(a,'submit',{id:longId,category:'quote',theme:0,text:Array.from({length:70},(_,i)=>'word'+(i+1)).join(' ')}));
+ good(await call(a,'add_critique',{id:randomUUID(),postId:longId,text:'A concise original comment for mobile testing.'}));
+ writeFileSync(process.env.QW_BROWSER_FIXTURE,JSON.stringify({email:b.email,password,longId,shortId}),{mode:0o600});
+}

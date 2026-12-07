@@ -5,3 +5,6 @@ Release prerequisites: both workflows green; real account deletion/cleanup tests
 
 ## Phase 8 regression repair
 Isolated run #3 and full Supabase run #1 both stopped at phase-5-hardening.sql:113, where four SQL dollar-quote delimiters were malformed. The shared-header JavaScript contract passed and the full local stack started successfully. Corrected all four delimiters, added source guard against regression, strengthened the visible-post update predicate, and separated the two repeat-view assertions. Both suites must rerun; no production deployment until current runs are verified. No production resources changed.
+
+
+See PHASE-9.md for verified baseline and new release checks.
