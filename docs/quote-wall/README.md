@@ -17,3 +17,6 @@ SQL schema draft, shared word validator, executable Node tests, isolated noindex
 
 ## Release gate
 Run node tools/quote-wall/test-rules.mjs, staging SQL/role/storage tests, Supabase security advisors, Eleventy build and internal link checks, browser mobile/accessibility tests. Connector environment cannot clone repo or run local Supabase CLI. No production migration, bucket creation, endpoint deployment or merge in this phase.
+
+## Phase 5 release hardening
+See PHASE-5.md and phase-5-hardening.sql. The feature is default-off. No production changes; SQL drafts and local/staging test fixtures require verification.

@@ -31,9 +31,9 @@ function socialBar(p){
   row.append(actionButton(reposted?'Remove repost':'Repost',async b=>{
     const text=reposted?'':window.prompt('Add your thoughts (optional, 300 words maximum)','');if(text===null)return;
     const v=validateText('repost',text);if(!v.ok)throw Error(v.error);
-    const d=await call('repost',{id:p.id,enabled:!reposted,text:v.text});reposted=['pending','approved'].includes(d.social.repost_status);b.textContent=reposted?'Remove repost':'Repost';say(d.social.repost_status==='pending'?'Repost submitted for review.':'Repost updated.');await loadProfile();
+    const d=await call('repost',{id:p.id,enabled:!reposted,text:v.text});reposted=['pending','approved'].includes(d.social?.repost_status);b.textContent=reposted?'Remove repost':'Repost';say(d.social?.repost_status==='pending'?'Repost submitted for review.':'Repost updated.');await loadProfile();
   }));
-  row.append(actionButton('Block',async()=>{if(!window.confirm('Block this writer?'))return;await call('block',{userId:p.author_id,enabled:true});await loadFeed(true);await loadProfile();}));
+  row.append(actionButton('Block',async()=>{if(!window.confirm('Block this writer?'))return;await call('block',{userId:p.author_id,enabled:true});closeWriter();show('qw-single-post',false);show('qw-discussion',false);discussionPost=null;await Promise.all([loadFeed(true),loadProfile(),loadActivity()]);}));
  }
  else row.append(element('span',(s.stars??0)+' stars'));
  row.append(actionButton('Critiques '+(s.critiques??0),async()=>{discussionPost=p.id;parentId=null;critiqueRetry=null;el('qw-critique-text').value='';paintDiscussion();show('qw-discussion',true);await loadCritiques(true);el('qw-discussion').scrollIntoView({block:'start'});}));
@@ -193,4 +193,15 @@ el('qw-submit').onclick=()=>run(el('qw-submit'),async()=>{
  const d=await call('submit',{category,text:v.text,theme,id:requestId});say(d.status==='approved'?'Post approved.':'Submitted for editorial review.');requestId=null;requestSignature=null;el('qw-text').value='';el('qw-text').dispatchEvent(new Event('input'));await loadMine();
 });
 el('qw-more').onclick=()=>run(el('qw-more'),()=>loadFeed(false));el('qw-refresh').onclick=()=>run(el('qw-refresh'),loadMine);el('qw-review-refresh').onclick=()=>run(el('qw-review-refresh'),async()=>{await loadQueue();await loadSocialQueue();});
-window.addEventListener('DOMContentLoaded',()=>start().catch(e=>say(e.message||'Quote Wall is not available yet.')),{once:true});
+el('qw-clean-storage').onclick=()=>run(el('qw-clean-storage'),async()=>{
+ if(!window.confirm('Run cleanup of queued deleted or abandoned posts?'))return;
+ const d=await call('storage_cleanup');el('qw-clean-result').textContent=d.removed+' removed · '+d.failed+' retry needed · '+d.checked+' checked';
+});
+function boot(){
+ start().catch(e=>say(e.message||'Quote Wall is not available yet.'));
+ // Do not retain a previous account's private activity or draft after a sign-out/account switch.
+ if(window.akAuth?.configured)window.akAuth.client.auth.onAuthStateChange((event,next)=>{
+   if(event==='SIGNED_OUT'||(event==='SIGNED_IN'&&session?.user?.id&&next?.user?.id!==session.user.id))location.reload();
+ });
+}
+if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',boot,{once:true});else boot();

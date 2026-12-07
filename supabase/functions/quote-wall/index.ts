@@ -1,10 +1,11 @@
-// Quote Wall Phase 2 staging candidate. Deploy only after schema, bucket and security tests.
+// Quote Wall release candidate. Default off; enable only after staging tests.
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import { validateText, byteLength } from "../_shared/quote-wall-rules.mjs";
 
 const TERMS = "quote-wall-v1";
 const BUCKET = "quote-wall";
-const ORIGIN = "https://akexplained.com";
+const ORIGIN = Deno.env.get("QUOTE_WALL_ORIGIN") || "https://akexplained.com";
+const ENABLED = Deno.env.get("QUOTE_WALL_ENABLED") === "true";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HEADERS = {"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin"};
 class HttpError extends Error { constructor(public status:number,message:string){super(message);} }
@@ -39,13 +40,14 @@ Deno.serve(async(req:Request)=>{
   if(req.headers.get("origin")&&req.headers.get("origin")!==ORIGIN)return reply({error:"Origin not allowed."},403);
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:HEADERS});
   if(req.method!=="POST")return reply({error:"Method not allowed."},405);
-  if(!db)return reply({error:"Quote Wall is not configured."},503);
+  if(!db||!ENABLED)return reply({error:"Quote Wall is not available yet."},503);
   try{
     const token=req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
     if(!token)fail(401,"Please sign in.");
     const verified=await db.auth.getUser(token!);
     if(verified.error||!verified.data.user)fail(401,"Please sign in again.");
     const uid=verified.data.user!.id, b=await readBody(req), action=b.action;
+    if(!ok(await db.rpc("qw_take_request",{p_user:uid})))fail(429,"Please try again later.");
     const profile=ok(await db.from("qw_profiles").select("user_id,handle,display_name,bio,terms_version,is_suspended").eq("user_id",uid).maybeSingle());
     const isAdmin=!!ok(await db.from("paper_admins").select("user_id").eq("user_id",uid).maybeSingle());
     if(action==="status")return reply({profile,admin:isAdmin,termsVersion:TERMS});
@@ -60,6 +62,23 @@ Deno.serve(async(req:Request)=>{
       const result=await db.from("qw_profiles").insert({user_id:uid,handle:b.handle,display_name:b.displayName.trim(),bio:bio.text,terms_version:TERMS});
       if(result.error?.code==="23505")fail(409,"This handle is already taken.");
       ok(result);return reply({ok:true},201);
+    }
+    if(action==="storage_cleanup"){
+      if(!isAdmin)fail(403,"Admin access required.");
+      const rows=ok(await db.rpc("qw_prepare_cleanup")) as {object_path:string;attempts:number}[];
+      let removed=0,failed=0;
+      for(const row of rows){
+        // Delete using Storage API only. Keep retry state until deletion succeeds.
+        const stillActive=ok(await db.from("qw_posts").select("id").eq("object_path",row.object_path).in("status",["uploading","pending","approved"]).maybeSingle());
+        if(stillActive)continue;
+        const result=await store().remove([row.object_path]);
+        if(result.error){
+          failed++;ok(await db.from("qw_storage_cleanup").update({attempts:row.attempts+1,eligible_at:new Date(Date.now()+3600000).toISOString()}).eq("object_path",row.object_path));
+        }else{
+          removed++;ok(await db.from("qw_storage_cleanup").delete().eq("object_path",row.object_path));
+        }
+      }
+      return reply({removed,failed,checked:rows.length});
     }
     if(action==="moderation_queue"||action==="review"){
       if(!isAdmin)fail(403,"Admin access required.");
@@ -164,7 +183,7 @@ Deno.serve(async(req:Request)=>{
       return reply({starred:on});
     }
     if(action==="repost"){
-      const id=validId(b.id),on=enabled();const p=await visiblePost(id);if(p.author_id===uid)fail(400,"You cannot repost your own post.");
+      const id=validId(b.id),on=enabled();if(!on){ok(await db.from("qw_reposts").update({status:"removed"}).eq("post_id",id).eq("user_id",uid));return reply({social:await counts(id)});}const p=await visiblePost(id);if(p.author_id===uid)fail(400,"You cannot repost your own post.");
       if(on){
         const v=validateText("repost",b.text??"");if(!v.ok)fail(400,v.error||"Invalid text.");
         const prior=ok(await db.from("qw_reposts").select("status,thoughts").eq("post_id",id).eq("user_id",uid).maybeSingle());
@@ -230,7 +249,7 @@ Deno.serve(async(req:Request)=>{
       }return reply({items});
     }
     if(action==="block"){
-      const target=validId(b.userId),on=enabled();if(target===uid)fail(400,"You cannot block yourself.");
+      const target=validId(b.userId),on=enabled();if(target===uid)fail(400,"You cannot block yourself.");if(on)await visibleUser(target);
       ok(await db.rpc("qw_set_block",{p_user:uid,p_target:target,p_enabled:on}));return reply({blocked:on});
     }
     if(action==="blocked_users"){
@@ -238,7 +257,7 @@ Deno.serve(async(req:Request)=>{
     }
     if(action==="report"){
       const type=b.targetType,id=validId(b.id),reason=b.reason;
-      if(!["abuse","spam","copyright","privacy","other"].includes(String(reason)))fail(400,"Choose a reason.");
+      if(typeof reason!=="string"||!["abuse","spam","copyright","privacy","other"].includes(reason))fail(400,"Choose a reason.");
       const details=b.details??"";if(typeof details!=="string"||Array.from(details).length>500)fail(400,"Report details too long.");
       const target:Record<string,string>={};
       if(type==="post"){await visiblePost(id);target.post_id=id;}
@@ -252,7 +271,9 @@ Deno.serve(async(req:Request)=>{
         if(!ok(await db.from("qw_reposts").select("post_id").eq("post_id",id).eq("user_id",who).eq("status","approved").maybeSingle()))fail(404,"Repost unavailable.");
         target.repost_post_id=id;target.repost_user_id=who;
       }else fail(400,"Invalid report.");
-      ok(await db.from("qw_reports").insert({reporter_id:uid,reason,details,...target}));return reply({ok:true},201);
+      const result=await db.rpc("qw_add_report",{p_user:uid,p_reason:reason,p_details:details,p_post:target.post_id??null,p_critique:target.critique_id??null,p_reported_user:target.reported_user_id??null,p_repost_post:target.repost_post_id??null,p_repost_user:target.repost_user_id??null});
+      if(result.error?.code==="P0001")fail(429,"Daily report limit reached.");
+      ok(result);return reply({ok:true},201);
     }
     if(action==="submit"){
       if(b.category!=="quote"&&b.category!=="poem")fail(400,"Choose a category.");
@@ -275,7 +296,7 @@ Deno.serve(async(req:Request)=>{
       // A retry may encounter the immutable object from a previous attempt; compare before reusing.
       if(uploaded.error){const prior=await store().download(path);if(prior.error||!prior.data)fail(503,"Upload interrupted. Retry this submission.");if(await prior.data.text()!==json)fail(409,"Submission content has changed.");}
       const updated=ok(await db.from("qw_posts").update({status:"pending"}).eq("id",id).eq("author_id",uid).eq("status","uploading").select("status").maybeSingle());
-      if(!updated){const current=ok(await db.from("qw_posts").select("status").eq("id",id).eq("author_id",uid).maybeSingle());if(!current||!["pending","approved"].includes(current.status))fail(409,"Submission status changed.");return reply({id,status:current.status});}
+      if(!updated){const current=ok(await db.from("qw_posts").select("status").eq("id",id).eq("author_id",uid).maybeSingle());if(!current||!["pending","approved"].includes(current.status)){await store().remove([path]);fail(409,"Submission status changed.");}return reply({id,status:current.status});}
       return reply({id,status:"pending"},201);
     }
     if(action==="feed"){
