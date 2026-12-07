@@ -38,6 +38,8 @@ jobs:
           source "$RUNNER_TEMP/qw-env"
           set +a
           case "$DB_URL" in *127.0.0.1*|*localhost*) ;; *) exit 1 ;; esac
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261024120000_create_user_accounts.sql"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c 'alter table public.profiles add column avatar_id text, add column photo_path text;'
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c 'create table public.paper_admins(user_id uuid primary key references auth.users(id) on delete cascade); alter table public.paper_admins enable row level security; revoke all on public.paper_admins from public,anon,authenticated; grant select,insert,delete on public.paper_admins to service_role;'
           for f in database-foundation phase-2-backend phase-3-social phase-4-profile phase-5-hardening; do
             psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/docs/quote-wall/$f.sql"
