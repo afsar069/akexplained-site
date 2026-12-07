@@ -10,6 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Two Current Affairs PDF buttons per row, including on small phones. */
+.dlx-part-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px 14px 14px}
+.dlx-part-grid .dlx-part-btn{display:flex;flex-direction:column;gap:4px;min-width:0;width:100%;min-height:66px;padding:10px 8px;box-sizing:border-box;text-align:center;line-height:1.2}
+.dlx-part-btn strong{font-size:.95rem}
+.dlx-part-btn .dlx-label{font-size:.84rem;font-weight:600}
+.dlx-part-grid .dlx-part-btn:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 5px);justify-self:center}
+@media(max-width:360px){.dlx-part-grid{gap:8px;padding-left:10px;padding-right:10px}.dlx-part-grid .dlx-part-btn{padding:8px 5px}}
+</style>
 </head>
 <body class="mcq-sec-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -235,7 +244,19 @@
                 <div class="dlx-notes-units">
                   <details class="dlx-notes-unit">
                     <summary>Unit 1: Current Affairs</summary>
-                    <div class="dlx-notes-download"><button class="dlx-btn" type="button" disabled>Download PDF</button><span class="dlx-file-status">File coming soon</span></div>
+                    <div class="dlx-part-grid" role="group" aria-label="Unit 1 Current Affairs PDF notes">
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-1.pdf" download aria-label="Download Current Affairs notes part 1 as PDF"><strong>Part 01</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-2.pdf" download aria-label="Download Current Affairs notes part 2 as PDF"><strong>Part 02</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-3.pdf" download aria-label="Download Current Affairs notes part 3 as PDF"><strong>Part 03</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-4.pdf" download aria-label="Download Current Affairs notes part 4 as PDF"><strong>Part 04</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-5.pdf" download aria-label="Download Current Affairs notes part 5 as PDF"><strong>Part 05</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-6.pdf" download aria-label="Download Current Affairs notes part 6 as PDF"><strong>Part 06</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-7.pdf" download aria-label="Download Current Affairs notes part 7 as PDF"><strong>Part 07</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-8.pdf" download aria-label="Download Current Affairs notes part 8 as PDF"><strong>Part 08</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-9.pdf" download aria-label="Download Current Affairs notes part 9 as PDF"><strong>Part 09</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-10.pdf" download aria-label="Download Current Affairs notes part 10 as PDF"><strong>Part 10</strong><span class="dlx-label">Download PDF</span></a>
+                       <a class="dlx-btn dlx-btn-line dlx-part-btn" href="/assets/downloads/up-pgt-general-paper-unit-01-current-affairs-notes-11.pdf" download aria-label="Download Current Affairs notes part 11 as PDF"><strong>Part 11</strong><span class="dlx-label">Download PDF</span></a>
+                    </div>
                   </details>
                   <details class="dlx-notes-unit">
                     <summary>Unit 2: Indian History, Indian Polity, Indian Economy and Indian Geography</summary>
