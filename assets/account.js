@@ -71,6 +71,7 @@
           if (data.profile?.handle && !data.profile.is_suspended) {
             handleInput.value = data.profile.handle;
             handleField.hidden = false;
+            document.getElementById('account-quote-profile').hidden = false;
             button.textContent = 'Save profile';
           }
         }).catch(function () { /* The account name can still be edited if Quote Wall is offline. */ });

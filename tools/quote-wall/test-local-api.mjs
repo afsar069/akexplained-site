@@ -31,18 +31,27 @@ for(const [u,handle] of [[a,'writer_a'],[b,'reader_b']]){
  const s=good(await call(u,'status'));assert.equal(s.profile,null);
  good(await call(u,'join',{handle,displayName:handle,bio:'Synthetic test',accepted:true,termsVersion:s.termsVersion}));
 }
+const writerPhoto=a.id+'/1796662000000.webp';
+good(await req('/rest/v1/profiles?id=eq.'+a.id,{method:'PATCH',token:a.token,body:{avatar_id:'a3',photo_path:writerPhoto}}));
+good(await req('/rest/v1/profiles?id=eq.'+b.id,{method:'PATCH',token:b.token,body:{avatar_id:'a2'}}));
 assert.equal(good(await call(admin,'status')).admin,true);
 bad(await call(b,'admin_content',{kind:'post'}),403);
 const post=randomUUID(),text='A synthetic original literary quote.';
 assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:0,text})).status,'approved');
 assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:0,text})).status,'approved');
 let feed=good(await call(b,'feed'));assert.equal(feed.items.find(p=>p.id===post)?.text,text);
+assert.equal(feed.items.find(p=>p.id===post)?.photo_path,writerPhoto);
+assert.equal(feed.items.find(p=>p.id===post)?.avatar_id,'a3');
 denied(await req('/rest/v1/qw_posts?select=id',{token:b.token}));
 denied(await req('/storage/v1/object/authenticated/quote-wall/'+a.id+'/'+post+'.json',{token:b.token}));
 assert.equal(good(await call(b,'star',{id:post,enabled:true})).social.stars,1);
 assert.equal(good(await call(b,'star',{id:post,enabled:true})).social.stars,1);
 assert.equal(good(await call(b,'view',{id:post})).views,1);
 assert.equal(good(await call(b,'view',{id:post})).views,1);
+const revisit=randomUUID();
+await Promise.all([1,2,3].map(async()=>assert.equal(good(await call(b,'view',{id:post,impressionId:revisit})).views,2)));
+assert.equal(good(await call(b,'view',{id:post,impressionId:randomUUID()})).views,3);
+assert.equal(good(await call(a,'view',{id:post,impressionId:randomUUID()})).views,3,'An author never adds to their own count');
 const comment=randomUUID(),reply=randomUUID();
 assert.equal(good(await call(b,'add_critique',{id:comment,postId:post,text:'word '.repeat(100)})).status,'approved');
 bad(await call(b,'add_critique',{id:randomUUID(),postId:post,text:'word '.repeat(101)}),400);
@@ -50,6 +59,10 @@ assert.equal(good(await call(a,'add_critique',{id:reply,postId:post,parentId:com
 bad(await call(a,'add_critique',{id:randomUUID(),postId:post,parentId:reply,text:'Nested'}),404);
 assert.equal(good(await call(b,'get_post',{id:post})).post.social.critiques,2);
 assert.equal(good(await call(b,'get_post',{id:post})).post.social.latest_comment.id,comment);
+assert.equal(good(await call(b,'get_post',{id:post})).post.social.latest_comment.avatar_id,'a2');
+assert.equal(good(await call(b,'critiques',{id:post})).items.find(c=>c.id===reply)?.photo_path,writerPhoto);
+assert.equal(good(await call(b,'profile',{handle:'writer_a'})).writer.photo_path,writerPhoto);
+assert.ok(good(await call(a,'activity_summary')).unread>0);
 assert.equal(good(await call(b,'repost',{id:post,enabled:true,text:''})).social.reposts,1);
 assert.equal(good(await call(b,'follow',{userId:a.id,enabled:true})).following,true);
 good(await call(b,'report',{targetType:'post',id:post,reason:'other'}));

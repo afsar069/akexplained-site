@@ -4,7 +4,7 @@ begin;
 do $$
 declare t text; f record;
 begin
- foreach t in array array['qw_profiles','qw_posts','qw_stars','qw_follows','qw_blocks','qw_critiques','qw_critique_stars','qw_reposts','qw_reports','qw_notification_state','qw_request_limits','qw_deletion_guard','qw_storage_cleanup','qw_post_views'] loop
+ foreach t in array array['qw_profiles','qw_posts','qw_stars','qw_follows','qw_blocks','qw_critiques','qw_critique_stars','qw_reposts','qw_reports','qw_notification_state','qw_request_limits','qw_deletion_guard','qw_storage_cleanup','qw_post_views','qw_view_revisits'] loop
    if not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=t and c.relrowsecurity) then raise exception 'RLS disabled: %',t;end if;
    if has_table_privilege('anon','public.'||t,'SELECT,INSERT,UPDATE,DELETE') or has_table_privilege('authenticated','public.'||t,'SELECT,INSERT,UPDATE,DELETE') then raise exception 'Unexpected client grant: %',t;end if;
  end loop;
