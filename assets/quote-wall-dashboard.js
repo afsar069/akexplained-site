@@ -16,7 +16,7 @@
    if(!window.akAuth?.configured)return;
    const session=await window.akAuth.session();if(!session?.access_token||seq!==generation)return;
    const data=await request(session,'status');if(seq!==generation)return;
-   if(!data.profile){el('qw-dashboard-name').textContent='Join the literary community to write, critique and connect.';el('qw-dashboard-open').textContent='Join Quote Wall';el('qw-dashboard-open').href='/quote-wall/';el('qw-dashboard').hidden=false;return;}
+   if(!data.profile){el('qw-dashboard-name').textContent='Read and discuss quotes. Create a literary profile when you want to publish.';el('qw-dashboard-open').textContent='Open Quote Wall';el('qw-dashboard-open').href='/quote-wall/';el('qw-dashboard').hidden=false;return;}
    if(data.profile.is_suspended||data.profile.terms_version!==data.termsVersion)return;
    const d=await request(session,'dashboard_summary');if(seq!==generation||!d.stats)return;
    el('qw-dashboard-name').textContent=data.profile.display_name+' · @'+data.profile.handle;

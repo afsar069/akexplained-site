@@ -42,6 +42,11 @@
           <span>Display name</span>
           <input id="nameInput" name="name" type="text" autocomplete="name" required>
         </label>
+        <label id="account-quote-handle-field" class="field" hidden>
+          <span>Quote Wall handle</span>
+          <input id="account-quote-handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="account-quote-handle-hint">
+          <small id="account-quote-handle-hint">Use 3–30 letters, numbers or underscores.</small>
+        </label>
         <button class="btn alt" type="submit">Save name</button>
         <span id="nameSaved" class="savedmsg" hidden>Saved ✓</span>
       </form>

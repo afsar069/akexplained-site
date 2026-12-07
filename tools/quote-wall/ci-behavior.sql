@@ -24,7 +24,7 @@ begin
  if exists(select 1 from public.qw_feed(b)) then raise exception 'Unapproved post leaked';end if;
  if public.qw_publish_post(a,p)<>'approved' then raise exception 'Instant post publication failed';end if;
  if public.qw_record_view(b,p)<>1 then raise exception 'First view counting failed';end if;
- if public.qw_record_view(b,p)<>2 then raise exception 'Repeat view counting failed';end if;
+ if public.qw_record_view(b,p)<>1 then raise exception 'Repeated view was counted twice';end if;
  if (select count(*) from public.qw_feed(b))<>1 then raise exception 'Approved feed failed';end if;
  insert into public.qw_follows(follower_id,followed_id) values(b,a);
  if (select count(*) from public.qw_feed(b,null,null,'following'))<>1 then raise exception 'Following feed failed';end if;

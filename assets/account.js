@@ -46,37 +46,66 @@
 
     function loadName(client, auth, user) {
       var input = document.getElementById('nameInput');
-      var form  = document.getElementById('nameForm');
+      var form = document.getElementById('nameForm');
       var saved = document.getElementById('nameSaved');
-      var box   = form.querySelector('.formerror');
+      var box = form.querySelector('.formerror');
+      var button = form.querySelector('button[type=submit]');
+      var handleField = document.getElementById('account-quote-handle-field');
+      var handleInput = document.getElementById('account-quote-handle');
+
+      async function quoteProfile(action, fields) {
+        var session = await auth.session(), config = window.AK_SUPABASE;
+        if (!session?.access_token || !config?.url || !config?.publishableKey) throw Error('Please sign in again.');
+        var response = await fetch(config.url.replace(/\/+$/, '') + '/functions/v1/quote-wall', {
+          method: 'POST', cache: 'no-store',
+          headers: { Authorization: 'Bearer ' + session.access_token, apikey: config.publishableKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: action, ...fields })
+        });
+        var data = await response.json();
+        if (!response.ok) throw Error(data.error || 'Could not save your literary profile.');
+        return data;
+      }
+
+      if (handleField && document.querySelector('meta[name="ak-quote-wall-beta"][content="enabled"]')) {
+        quoteProfile('status').then(function (data) {
+          if (data.profile?.handle && !data.profile.is_suspended) {
+            handleInput.value = data.profile.handle;
+            handleField.hidden = false;
+            button.textContent = 'Save profile';
+          }
+        }).catch(function () { /* The account name can still be edited if Quote Wall is offline. */ });
+      }
 
       client.from('profiles').select('display_name').eq('id', user.id).maybeSingle()
         .then(function (res) {
-          var name = (res.data && res.data.display_name) || auth.nameFrom(user, '');
-          input.value = name;
+          if (!input.value) input.value = (res.data && res.data.display_name) || auth.nameFrom(user, '');
         });
 
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
         box.hidden = true; saved.hidden = true;
         var name = input.value.trim();
         if (!name) { box.textContent = 'Please enter a name.'; box.hidden = false; return; }
-        var btn = form.querySelector('button[type=submit]');
-        btn.disabled = true;
-        client.from('profiles').update({ display_name: name }).eq('id', user.id)
-          .then(function (res) {
-            btn.disabled = false;
-            if (res.error) { box.textContent = res.error.message; box.hidden = false; return; }
-            auth.cacheName(name);
-            if (auth.refreshHeader) auth.session().then(auth.refreshHeader);
-            saved.hidden = false;
-            setTimeout(function () { saved.hidden = true; }, 2500);
-          })
-          .catch(function (err) {
-            btn.disabled = false;
-            box.textContent = (err && err.message) || 'Could not save.';
-            box.hidden = false;
-          });
+        button.disabled = true;
+        try {
+          if (handleField && !handleField.hidden) {
+            var handle = handleInput.value.trim().replace(/^@/, '').toLowerCase();
+            await quoteProfile('update_profile', { handle: handle, displayName: name });
+            handleInput.value = handle;
+          } else {
+            var result = await client.from('profiles').update({ display_name: name }).eq('id', user.id);
+            if (result.error) throw result.error;
+          }
+          auth.cacheName(name);
+          if (auth.refreshHeader) auth.session().then(auth.refreshHeader);
+          saved.hidden = false;
+          setTimeout(function () { saved.hidden = true; }, 2500);
+        } catch (err) {
+          box.textContent = (err && err.message) || 'Could not save.';
+          box.hidden = false;
+        } finally {
+          button.disabled = false;
+        }
       });
     }
 

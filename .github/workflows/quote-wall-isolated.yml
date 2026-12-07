@@ -47,6 +47,7 @@ jobs:
           for f in database-foundation phase-2-backend phase-3-social phase-4-profile phase-5-hardening; do
             psql -v ON_ERROR_STOP=1 -f "docs/quote-wall/${f}.sql"
           done
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261207171937_quote_wall_participation.sql
           psql -v ON_ERROR_STOP=1 -f tools/quote-wall/staging-security.sql
           psql -v ON_ERROR_STOP=1 -f tools/quote-wall/ci-behavior.sql
       - name: Build website
