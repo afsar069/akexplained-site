@@ -6,7 +6,7 @@ const fixture=JSON.parse(readFileSync(process.env.QW_BROWSER_FIXTURE,'utf8'));
 const api=process.env.API_URL,anon=process.env.ANON_KEY;
 assert.ok(['127.0.0.1','localhost'].includes(new URL(api).hostname),'Only local Supabase permitted');
 const browser=await chromium.launch({headless:true});
-try {
+async function newMobileContext(){
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,serviceWorkers:'block'});
  await context.addInitScript(()=>sessionStorage.setItem('ak:android-package','com.akexplained.app'));
  await context.route('**/*',route=>{
@@ -15,6 +15,53 @@ try {
    if(u.pathname==='/assets/supabase-config.js')return route.fulfill({contentType:'application/javascript',body:'window.AK_SUPABASE='+JSON.stringify({url:api,publishableKey:anon})+';'});
    return route.continue();
  });
+ return context;
+}
+try {
+ const joinContext=await newMobileContext();
+ const joinPage=await joinContext.newPage(),joinErrors=[];
+ joinPage.on('pageerror',error=>joinErrors.push(error.message));
+ await joinPage.goto('http://localhost:8080/quote-wall/');
+ await joinPage.waitForFunction(()=>window.akAuth?.configured);
+ const loginError=await joinPage.evaluate(async ({newcomerEmail,password})=>{
+  const {error}=await window.akAuth.client.auth.signInWithPassword({email:newcomerEmail,password});
+  return error?.message??null;
+ },fixture);
+ assert.equal(loginError,null);
+ await joinPage.reload();
+ const joinForm=joinPage.locator('#qw-join-form');
+ await joinForm.waitFor();
+ const handle=joinForm.locator('#qw-handle');
+ const submit=joinForm.getByRole('button',{name:'Create literary profile'});
+ const feedback=joinForm.getByRole('alert');
+ await handle.fill('two words');
+ await joinForm.locator('#qw-name').fill('New Test Writer');
+ await submit.click();
+ assert.match(await feedback.textContent(),/Use 3–30 letters/);
+ assert.equal(await handle.getAttribute('aria-invalid'),'true');
+ await handle.fill('@WRITER_A');
+ await submit.click();
+ assert.match(await feedback.textContent(),/Accept the community rules/);
+ await joinForm.locator('#qw-consent').check();
+ assert.ok(await joinForm.isVisible());
+ await submit.click();
+ await joinForm.getByText('This handle is already taken.').waitFor();
+ await handle.fill('@New_Test_Writer');
+ const joined=joinPage.waitForResponse(response=>response.url().includes('/functions/v1/quote-wall')&&response.request().method()==='POST'&&response.request().postDataJSON().action==='join');
+ await handle.press('Enter');
+ assert.equal((await joined).status(),201);
+ await joinPage.getByText('Your literary profile is ready.').waitFor();
+ const profileStatus=joinPage.waitForResponse(response=>response.url().includes('/functions/v1/quote-wall')&&response.request().method()==='POST'&&response.request().postDataJSON().action==='status');
+ await joinPage.reload();
+ const {profile}=await (await profileStatus).json();
+ assert.equal(profile.handle,'new_test_writer');
+ assert.equal(profile.bio,'');
+ await joinPage.locator('#qw-feed-panel').waitFor();
+ assert.equal(await joinForm.isVisible(),false);
+ assert.deepEqual(joinErrors,[],'Unexpected JavaScript errors during profile creation');
+ await joinContext.close();
+
+ const context=await newMobileContext();
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error')console.log('Browser console:',m.text().slice(0,300));});
@@ -85,5 +132,5 @@ try {
  await page.locator('#qw-activity-refresh').click();
  assert.equal(await markRead.isDisabled(),true,'Refreshing read notifications must keep the action disabled');
  assert.deepEqual(errors,[],'Unexpected browser JS errors');
- console.log('Built mobile frontend, real local login, navigation, rail, reading, comment, star, repost, publishing and notifications assertions passed.');
+ console.log('Built mobile frontend, real local login, profile creation, navigation, rail, reading, comment, star, repost, publishing and notifications assertions passed.');
 } finally {await browser.close();}

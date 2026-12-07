@@ -202,12 +202,63 @@ async function loadMine(){
 async function loadQueue(){
  const d=await call('moderation_queue');const q=el('qw-queue');q.replaceChildren();for(const p of d.items){const row=element('article',undefined,'qw-review');row.append(element('p',p.category+' · '+p.word_count+' words'),element('p',p.text,'qw-review-text'));for(const decision of ['approved','rejected']){const b=element('button',decision==='approved'?'Approve':'Reject');b.type='button';b.onclick=()=>run(b,async()=>{await call('review',{id:p.id,decision});await loadQueue();if(joined)await loadFeed(true);});row.append(b);}q.append(row);}if(!d.items.length)q.append(element('p','No pending posts.'));
 }
+const joinForm=el('qw-join-form'),joinButton=el('qw-join-btn'),joinError=el('qw-join-error');
+function clearJoinError(){
+ joinForm.querySelector('[aria-invalid="true"]')?.removeAttribute('aria-invalid');
+ joinError.textContent='';
+}
+function showJoinError(message,field){
+ if(field){
+  field.setAttribute('aria-invalid','true');
+  field.closest('.qw-join-field').append(joinError);
+ }else joinButton.before(joinError);
+ joinError.textContent=message;
+ field?.focus();
+}
+joinForm.addEventListener('input',clearJoinError);
+async function submitJoin(event,termsVersion){
+ event.preventDefault();
+ if(joinButton.disabled)return;
+ clearJoinError();
+ const handleField=el('qw-handle'),nameField=el('qw-name'),bioField=el('qw-bio'),consent=el('qw-consent');
+ const handle=handleField.value.trim().replace(/^@/,'').toLowerCase();
+ const displayName=nameField.value.trim(),bio=validateText('bio',bioField.value);
+ if(!/^[a-z0-9_]{3,30}$/.test(handle))return showJoinError('Use 3–30 letters, numbers or underscores for your handle.',handleField);
+ if(!displayName||Array.from(displayName).length>80)return showJoinError('Enter a display name of up to 80 characters.',nameField);
+ if(!bio.ok)return showJoinError(bio.error,bioField);
+ if(!consent.checked)return showJoinError('Accept the community rules to create your profile.',consent);
+ handleField.value=handle;
+ joinButton.disabled=true;
+ joinButton.textContent='Creating profile…';
+ let created=false;
+ try{
+  await call('join',{handle,displayName,bio:bio.text,accepted:consent.checked,termsVersion});
+  created=true;
+  show('qw-join',false);
+  await start();
+  if(joined){
+   say('Your literary profile is ready.');
+   el('qw-new').focus();
+  }
+ }catch(e){
+  if(created)say('Profile created. Reload the page to open Quote Wall.');
+  else showJoinError(e.message||'Could not create your profile. Try again.');
+ }finally{
+  joinButton.disabled=false;
+  joinButton.textContent='Create literary profile';
+ }
+}
 async function start(){
  if(!window.akAuth?.configured){say('Quote Wall preview: account service unavailable.');return;}
  session=await window.akAuth.session();if(!session){show('qw-login',true);say('Sign in to join the community.');return;}
  const d=await call('status');joined=!!d.profile&&!d.profile.is_suspended&&d.profile.terms_version===d.termsVersion;
  show('qw-admin-open',d.admin);
- if(!d.profile){show('qw-join',true);el('qw-join-btn').onclick=()=>run(el('qw-join-btn'),async()=>{await call('join',{handle:el('qw-handle').value.trim(),displayName:el('qw-name').value,bio:el('qw-bio').value,accepted:el('qw-consent').checked,termsVersion:d.termsVersion});await start();});say('Create your literary profile to continue.');return;}
+ if(!d.profile){
+  joinForm.onsubmit=event=>submitJoin(event,d.termsVersion);
+  show('qw-join',true);
+  say('');
+  return;
+ }
  show('qw-join',false);if(!joined){say('This literary profile is unavailable.');return;}
  el('qw-submit').disabled=false;el('qw-new').disabled=false;el('qw-menu').disabled=false;show('qw-feed-panel',true);say('');document.body.classList.add('qw-ready');await loadFeed(true);const params=new URLSearchParams(location.search);if(params.has('writer'))await openWriter(params.get('writer'));else if(params.has('post'))await openSingle(params.get('post'));else if(params.get('view')==='notifications'){show('qw-activity',true);await loadActivity();}else if(params.get('view')==='wall')await openWriter(session.user.id);else if(params.get('view')==='admin'&&d.admin){show('qw-admin',true);await Promise.all([loadAdmin(true),loadQueue(),loadSocialQueue()]);}
 }
