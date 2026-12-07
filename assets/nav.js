@@ -11,7 +11,8 @@
        itself; the other tabs cover everything under their folder. */
     (function () {
       const bar = document.querySelector('.app-tabs');
-      if(bar && !bar.querySelector('[data-tab="feed"]')){const home=bar.querySelector('[data-tab="home"]');if(home){const feed=document.createElement('a');feed.href='/quote-wall/';feed.dataset.tab='feed';feed.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Feed</span>';home.after(feed);}}
+      const quoteWallEnabled = location.pathname.indexOf('/quote-wall/') === 0 || !!document.querySelector('meta[name="ak-quote-wall-beta"][content="enabled"]');
+      if(quoteWallEnabled && bar && !bar.querySelector('[data-tab="feed"]')){const home=bar.querySelector('[data-tab="home"]');if(home){const feed=document.createElement('a');feed.href='/quote-wall/';feed.dataset.tab='feed';feed.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Feed</span>';home.after(feed);}}
       const tabs = document.querySelectorAll('.app-tabs a[data-tab]');
       if (!tabs.length) return;
       const android = document.documentElement.classList.contains('ak-android');

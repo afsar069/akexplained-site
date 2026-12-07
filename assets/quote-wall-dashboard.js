@@ -29,6 +29,8 @@
   }catch{if(seq===generation)clear();}
  }
  function init(){
+  // Until the explicit beta build flag is enabled, do not send Quote Wall requests from the academic dashboard.
+  if(!document.querySelector('meta[name="ak-quote-wall-beta"][content="enabled"]'))return;
   if(!window.akAuth?.configured)return;
   refresh();window.akAuth.client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){generation++;clear();}else if(event==='SIGNED_IN')setTimeout(refresh,0);});
  }

@@ -17,6 +17,14 @@ try {
  });
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
+ // Existing academic routes must retain their original four tabs when the beta flag is off.
+ for(const [path,active] of [['/','home'],['/english-literature/','notes'],['/quizzes/mcq/','quizzes'],['/dashboard/','dashboard']]){
+   await page.goto('http://localhost:8080'+path);
+   await page.waitForFunction(()=>document.querySelector('.app-tabs a .android-tab-symbol'));
+   assert.deepEqual(await page.locator('.app-tabs a').evaluateAll(a=>a.map(n=>n.dataset.tab)),['home','notes','quizzes','dashboard'],'Existing tabs changed at '+path);
+   assert.equal(await page.locator('.app-tabs a[data-tab="'+active+'"]').getAttribute('aria-current'),'page','Wrong active tab at '+path);
+ }
+ errors.length=0;
  await page.goto('http://localhost:8080/quote-wall/');
  await page.waitForFunction(()=>window.akAuth?.configured===true||!!window.akAuth?.configured);
  const result=await page.evaluate(async ({email,password})=>{const r=await window.akAuth.client.auth.signInWithPassword({email,password});return r.error?.message||null;},fixture);
