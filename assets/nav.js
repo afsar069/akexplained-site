@@ -16,6 +16,7 @@
       if (android) {
         tabs.forEach(function (tab) {
           if (tab.getAttribute('data-tab') === 'notes') tab.setAttribute('href', '/english-literature/');
+          if (tab.getAttribute('data-tab') === 'quizzes') tab.setAttribute('href', '/quizzes/mcq/');
         });
       }
       const p = location.pathname.replace(/\/+$/, '/') || '/';

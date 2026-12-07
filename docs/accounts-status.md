@@ -4,7 +4,15 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-07 (Android Notes tab destination)_
+_Last updated: 2026-12-07 (Android bottom tab destinations)_
+
+## Android Quizzes tab destination — 2026-12-07
+
+- The owner requested that the bottom Quizzes button open
+  `https://akexplained.com/quizzes/mcq/` directly.
+- Shared navigation applies this destination in the existing Android package
+  mode, including the copied 404 page. The earlier Notes fix is retained;
+  browser/PWA Quizzes destinations stay as before.
 
 ## Android Notes tab destination — 2026-12-07
 
