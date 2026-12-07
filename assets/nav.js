@@ -14,6 +14,13 @@
       if (!tabs.length) return;
       const android = document.documentElement.classList.contains('ak-android');
       if (android) {
+        const header = document.querySelector('.site-header');
+        if (header && !document.querySelector('.android-header-backdrop')) {
+          const backdrop = document.createElement('div');
+          backdrop.className = 'android-header-backdrop';
+          backdrop.setAttribute('aria-hidden', 'true');
+          header.before(backdrop);
+        }
         const symbols = ['●', '▤', '◈', '▥'];
         tabs.forEach(function (tab, index) {
           if (tab.getAttribute('data-tab') === 'notes') tab.setAttribute('href', '/english-literature/');

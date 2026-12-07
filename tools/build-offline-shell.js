@@ -9,7 +9,7 @@ module.exports = function buildOfflineShell(root, output, header) {
   const end = site.indexOf('\nmain{display:block}');
   if (end < 0) throw new Error('Offline shell: shared header CSS boundary missing');
   const css = site.slice(0, end) + '\n' + read('assets/android-home.css') +
-    '\nhtml.ak-android body{display:block;padding:0 0 calc(70px + env(safe-area-inset-bottom,0px))}' +
+    '\nhtml.ak-android body{display:block;padding:calc(82px + env(safe-area-inset-top,0px)) 0 calc(70px + env(safe-area-inset-bottom,0px))}' +
     '\nhtml.ak-android .box{margin:30px auto;padding:20px}' +
     '\nhtml.ak-android .site-header img{margin:0}';
   const head = '<style>.android-offline-shell{display:none}html.ak-android .android-offline-shell{display:contents}</style>' +

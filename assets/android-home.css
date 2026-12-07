@@ -15,7 +15,11 @@ html.ak-android .android-guest-icon{display:none}
 .android-tab-symbol{display:none}
 
 @media(max-width:1023px){
-  html.ak-android body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  html.ak-android{scroll-padding-top:calc(102px + env(safe-area-inset-top,0px))}
+  html.ak-android body{padding-top:calc(82px + env(safe-area-inset-top,0px));padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  html.ak-android .android-header-backdrop{position:fixed;inset:0 0 auto;height:calc(82px + env(safe-area-inset-top,0px));background:#f7f7f0;z-index:139;pointer-events:none}
+  html.ak-android .cbt-bar{top:calc(82px + env(safe-area-inset-top,0px))}
+  html.ak-android .cbt-side{top:calc(158px + env(safe-area-inset-top,0px))}
   html.ak-android .site-footer{display:none}
   html.ak-android .app-tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex!important;
@@ -45,7 +49,7 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.home.android-home-ready #main > :not(.android-home){display:none}
   html.ak-android body.home.android-home-ready .site-ann,html.ak-android body.home.android-home-ready .site-ann-upgrade-window{display:none}
   html.ak-android body.home #main{width:100%;max-width:none;margin:0;padding:0}
-  html.ak-android body .site-header{position:relative;top:auto;display:flex;align-items:center;gap:8px;width:calc(100% - 40px);max-width:600px;height:62px;margin:20px auto 0;padding:6px 10px;background:transparent;border:1px solid #bfd6ce;border-radius:16px;box-shadow:none;z-index:140}
+  html.ak-android body .site-header{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));left:20px;right:20px;display:flex;align-items:center;gap:8px;width:calc(100% - 40px);max-width:600px;height:62px;margin:0 auto;padding:6px 10px;background:#f7f7f0;border:1px solid #bfd6ce;border-radius:16px;box-shadow:none;z-index:140}
   html.ak-android body .topbar{position:static;display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:space-between;gap:4px;margin:0;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
   html.ak-android body .topbar .brand{order:0;gap:12px;min-width:0;color:#182f43}
   html.ak-android body .topbar .brand img{width:48px;height:48px;border:0;border-radius:50%;box-shadow:none;flex:none}
