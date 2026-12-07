@@ -68,6 +68,22 @@ try {
  await page.locator('#qw-text').fill('A new quote published through the real mobile interface.');
  await page.locator('#qw-submit').click();
  await page.waitForFunction(()=>document.querySelector('#qw-feed')?.textContent.includes('A new quote published through the real mobile interface.'));
+ const menu=page.locator('#qw-menu');
+ await menu.click();
+ await page.locator('[data-qw-open="qw-explore"]').click();
+ await page.locator('#qw-search').fill('writer_a');
+ await page.locator('#qw-search-form button[type="submit"]').click();
+ await page.locator('#qw-search-results').getByText('writer_a · @writer_a').waitFor();
+ await menu.click();
+ await page.locator('[data-qw-open="qw-activity"]').click();
+ assert.equal(await page.locator('#qw-explore').isVisible(),false,'Writer Search must close when opening Notifications');
+ const markRead=page.locator('#qw-mark-read');
+ await page.waitForFunction(()=>document.querySelector('#qw-unread')?.textContent==='(1 unread)');
+ await markRead.click();
+ await page.waitForFunction(()=>document.querySelector('#qw-unread')?.textContent==='');
+ assert.equal(await markRead.isDisabled(),true,'Mark all shown as read must stay disabled after the final notification is read');
+ await page.locator('#qw-activity-refresh').click();
+ assert.equal(await markRead.isDisabled(),true,'Refreshing read notifications must keep the action disabled');
  assert.deepEqual(errors,[],'Unexpected browser JS errors');
- console.log('Built mobile frontend, real local login, navigation, rail, reading, comment, star, repost and publishing assertions passed.');
+ console.log('Built mobile frontend, real local login, navigation, rail, reading, comment, star, repost, publishing and notifications assertions passed.');
 } finally {await browser.close();}
