@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html=fs.readFileSync('_site/quote-wall/index.html','utf8');
+const dashboard=fs.readFileSync('_site/dashboard/index.html','utf8');
+assert.match(html,/<header class="site-header">[\s\S]*?<nav[^>]+class="app-tabs"/);
+for(const asset of ['site.css','auth.js','nav.js','quote-wall-client.mjs','quote-wall-preview.css'])assert.ok(html.includes('/assets/'+asset),asset);
+assert.equal((html.match(/src="\/assets\/auth\.js(?:\?[^"]*)?"/g)||[]).length,1,'exactly one auth script');
+assert.ok(html.includes('id="qw-new"')&&html.includes('id="qw-admin-content"'));
+assert.ok(!html.includes('id="qw-all"')&&!html.includes('id="qw-following"'));
+assert.ok(dashboard.includes('id="qw-dashboard"')&&dashboard.includes('quote-wall-dashboard.js'));
+const script=fs.readFileSync('_site/assets/nav.js','utf8');assert.ok(script.includes('home.after(feed)'));
+assert.ok(!html.includes('name="ak-quote-wall-beta"')&&!dashboard.includes('name="ak-quote-wall-beta"'),'Default build must leave public beta disabled');
+assert.ok(script.includes('if(quoteWallEnabled && bar'),'Existing navigation must be gated');
+assert.ok(fs.readFileSync('_site/assets/quote-wall-dashboard.js','utf8').includes('meta[name="ak-quote-wall-beta"]'),'Dashboard requests must be gated');
+console.log('Generated Quote Wall and dashboard chrome checks passed; beta is off by default');

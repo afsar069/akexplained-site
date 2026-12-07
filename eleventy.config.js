@@ -221,6 +221,9 @@ module.exports = function (eleventyConfig) {
     if (!(this.page && this.page.outputPath && this.page.outputPath.endsWith(".html"))) return content;
     if (!content.includes("</head>")) return content;
     const add = [];
+    // Explicit opt-in: absent by default. Existing navigation/dashboard retain their normal behaviour.
+    // This presentation flag is NOT an authorization check; the Edge API has its own default-off gate.
+    if (process.env.QUOTE_WALL_BETA === "true") add.push('<meta name="ak-quote-wall-beta" content="enabled">');
     if (!/rel=["']manifest["']/i.test(content)) add.push('<link rel="manifest" href="/manifest.webmanifest">');
     if (!/name=["']theme-color["']/i.test(content)) add.push('<meta name="theme-color" content="' + THEME_COLOR + '">');
     if (!/rel=["']apple-touch-icon["']/i.test(content)) add.push('<link rel="apple-touch-icon" href="/assets/icon-192-v2.png">');

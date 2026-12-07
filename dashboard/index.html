@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Literata:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/dashboard.css">
+<link rel="stylesheet" href="/assets/quote-wall-dashboard.css">
 </head>
 <body class="student-dashboard">
 <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +69,13 @@
   <!-- Logged in: assets/dashboard.js fills this with one card per section. -->
   <div id="dashBody" hidden>
     <div id="dashSections" aria-live="polite"></div>
+    <section id="qw-dashboard" class="acctcard" hidden aria-labelledby="qw-dashboard-title">
+      <h2 id="qw-dashboard-title">Quote Wall · Literary Profile</h2>
+      <p id="qw-dashboard-name"></p>
+      <div id="qw-dashboard-stats" class="qw-dash-grid"></div>
+      <div class="dashactions"><a class="btn" href="/quote-wall/?view=wall" id="qw-dashboard-open">My Wall</a> <a class="btn" href="/quote-wall/?view=notifications" id="qw-dashboard-notifications" hidden>Notifications</a> <a class="btn" href="/quote-wall/">Explore Quote Wall</a></div>
+    </section>
+
   </div>
 
 </div>
@@ -78,5 +86,6 @@
 
 <script src="/assets/trial-status.js" defer></script>
 <script src="/assets/dashboard.js" defer></script>
+<script src="/assets/quote-wall-dashboard.js" defer></script>
 </body>
 </html>

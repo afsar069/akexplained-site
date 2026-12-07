@@ -1,0 +1,6 @@
+import {LIMITS,countWords,validateText} from './quote-wall-rules.mjs';
+const byId=id=>document.getElementById(id);
+const category=byId('qw-category'),text=byId('qw-text'),preview=byId('qw-preview'),card=byId('qw-post'),expand=byId('qw-expand');
+let isExpanded=false;
+function paint(){const kind=category.value,result=validateText(kind,text.value);byId('qw-count').textContent=countWords(text.value)+' / '+LIMITS[kind]+' words';byId('qw-error').textContent=text.value.trim()&&!result.ok?result.error:'';byId('qw-type').textContent=kind==='quote'?'QUOTE':'SHORT POEM';preview.textContent=text.value||'Your words will appear here.';card.classList.toggle('expanded',isExpanded);expand.setAttribute('aria-expanded',String(isExpanded));expand.textContent=isExpanded?'Show less':'Read full';expand.hidden=!isExpanded&&countWords(text.value)<=60;}
+category.addEventListener('change',()=>{isExpanded=false;paint();});text.addEventListener('input',()=>{isExpanded=false;paint();});document.querySelectorAll('input[name="theme"]').forEach(el=>el.addEventListener('change',()=>{card.dataset.theme=el.value;}));expand.addEventListener('click',()=>{isExpanded=!isExpanded;paint();});window.addEventListener('resize',paint);paint();

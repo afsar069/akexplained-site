@@ -13,7 +13,7 @@
 // verify_jwt = false isliye hai ki token ki jaanch upar step 2 me function khud karta hai
 // (gateway wali jaanch naye signing keys ke saath bharosemand nahi hoti).
 
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
 const ALLOWED_ORIGINS = ["https://akexplained.com"];
 
@@ -59,6 +59,27 @@ Deno.serve(async (req: Request) => {
   const { data, error } = await admin.auth.getUser(token);
   if (error || !data?.user) return json({ error: "Please log in again." }, 401, origin);
 
+  // Quote Wall cleanup must remain active even if the public feature is disabled.
+  // Deployment order: apply tested schema, enable cleanup env flag, deploy this function,
+  // then enable Quote Wall. Never turn the cleanup flag off after users have joined.
+  if (Deno.env.get("QUOTE_WALL_CLEANUP_ENABLED") === "true") {
+    const guard = await admin.rpc("qw_begin_account_deletion", { p_user: data.user.id });
+    if (guard.error) return json({ error: "Could not prepare account deletion. Please try again." }, 503, origin);
+    // All reserved paths are queued durably by SQL. Remove currently listed objects
+    // using the Storage API; delayed queue retries cover in-flight uploads and failures.
+    try {
+      const bucket = admin.storage.from("quote-wall");
+      for (let page = 0; page < 100; page++) {
+        const listed = await bucket.list(data.user.id, { limit: 100, offset: 0 });
+        if (listed.error) break;
+        const files = (listed.data || []).filter(f => /^[0-9a-f-]{36}\.json$/.test(f.name)).map(f => data.user.id + "/" + f.name);
+        if (!files.length) break;
+        const result = await bucket.remove(files);
+        if (result.error) break;
+      }
+    } catch { /* Durable queue retains reserved paths for a retry. */ }
+  }
+
   // Uploaded photo(s) Storage me hain, database cascade unhe nahi hataata — isliye pehle
   // student ke apne folder ki saari files hata do. Best-effort: isme fail ho to bhi
   // account delete rukna nahi chahiye.
@@ -70,7 +91,11 @@ Deno.serve(async (req: Request) => {
 
   // Hard delete (shouldSoftDelete = false): row hat jaati hai, cascade baaki sab saaf karta hai.
   const del = await admin.auth.admin.deleteUser(data.user.id, false);
-  if (del.error) return json({ error: "Could not delete the account. Please try again." }, 500, origin);
+  if (del.error) {
+    // Log only the diagnostic error code/status, never a token or user data.
+    console.error("delete-account Auth delete failed", del.error.code ?? "unknown", del.error.status ?? 0);
+    return json({ error: "Could not delete the account. Please try again." }, 500, origin);
+  }
 
   return json({ ok: true }, 200, origin);
 });

@@ -10,6 +10,9 @@
        Done first, so it works even on a page with no sidebar. Home is only the home page
        itself; the other tabs cover everything under their folder. */
     (function () {
+      const bar = document.querySelector('.app-tabs');
+      const quoteWallEnabled = location.pathname.indexOf('/quote-wall/') === 0 || !!document.querySelector('meta[name="ak-quote-wall-beta"][content="enabled"]');
+      if(quoteWallEnabled && bar && !bar.querySelector('[data-tab="feed"]')){const home=bar.querySelector('[data-tab="home"]');if(home){const feed=document.createElement('a');feed.href='/quote-wall/';feed.dataset.tab='feed';feed.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Feed</span>';home.after(feed);}}
       const tabs = document.querySelectorAll('.app-tabs a[data-tab]');
       if (!tabs.length) return;
       const android = document.documentElement.classList.contains('ak-android');
@@ -21,14 +24,14 @@
           backdrop.setAttribute('aria-hidden', 'true');
           header.before(backdrop);
         }
-        const symbols = ['●', '▤', '◈', '▥'];
+        const symbols = {home:'●',feed:'▣',notes:'▤',quizzes:'◈',dashboard:'▥'};
         tabs.forEach(function (tab, index) {
           if (tab.getAttribute('data-tab') === 'notes') tab.setAttribute('href', '/english-literature/');
           if (tab.getAttribute('data-tab') === 'quizzes') tab.setAttribute('href', '/quizzes/mcq/');
           const symbol = document.createElement('span');
           symbol.className = 'android-tab-symbol';
           symbol.setAttribute('aria-hidden', 'true');
-          symbol.textContent = symbols[index] || '';
+          symbol.textContent = symbols[tab.getAttribute('data-tab')] || '';
           tab.prepend(symbol);
         });
         const tagline = document.querySelector('.topbar .tagline');
@@ -36,6 +39,7 @@
       }
       const p = location.pathname.replace(/\/+$/, '/') || '/';
       const on = p === '/' ? 'home'
+        : p.indexOf('/quote-wall/') === 0 ? 'feed'
         : p.indexOf('/notes/') === 0 || (android && p.indexOf('/english-literature/') === 0) ? 'notes'
         : p.indexOf('/quizzes/') === 0 ? 'quizzes'
         : p.indexOf('/dashboard/') === 0 ? 'dashboard' : '';

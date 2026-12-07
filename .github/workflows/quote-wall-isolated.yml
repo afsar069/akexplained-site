@@ -1,0 +1,59 @@
+name: Quote Wall isolated tests
+on:
+  push:
+    branches: [feature/quote-wall-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_only_synthetic
+          POSTGRES_DB: quote_wall_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: ci_only_synthetic
+      PGDATABASE: quote_wall_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript validation and contract checks
+        run: |
+          node tools/quote-wall/test-rules.mjs
+          for n in 2 3 4 5; do node "tools/quote-wall/test-phase-${n}.mjs"; done
+          node --check assets/quote-wall-client.mjs
+          node --check assets/quote-wall-preview.mjs
+          node --check assets/quote-wall-dashboard.js
+      - name: Isolated PostgreSQL schema and behavior
+        run: |
+          psql -v ON_ERROR_STOP=1 -f tools/quote-wall/ci-bootstrap.sql
+          for f in database-foundation phase-2-backend phase-3-social phase-4-profile phase-5-hardening; do
+            psql -v ON_ERROR_STOP=1 -f "docs/quote-wall/${f}.sql"
+          done
+          psql -v ON_ERROR_STOP=1 -f tools/quote-wall/staging-security.sql
+          psql -v ON_ERROR_STOP=1 -f tools/quote-wall/ci-behavior.sql
+      - name: Build website
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run build
+          test -f _site/quote-wall/index.html
+          test -f _site/dashboard/index.html
+          test -f _site/assets/quote-wall-client.mjs
+          node tools/quote-wall/test-built.mjs
