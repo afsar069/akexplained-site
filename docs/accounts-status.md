@@ -4,7 +4,17 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-07 (Android bottom tab destinations)_
+_Last updated: 2026-12-07 (shared Android header and bottom tabs)_
+
+## Shared Android bars — 2026-12-07
+
+- The owner requested the same home header and bottom tabs on every app page.
+  Shared styling now covers all pages, including login, tests, dashboard, 404
+  and the offline fallback; earlier tab-hiding exceptions are superseded.
+- Notes/Quizzes destinations are retained. Login actions clear the tab bar,
+  and the dashboard keeps the shared account controls.
+- Clean build; 1,637 pages each have one header and tab bar; 165 browser checks
+  pass. Details and captures: `docs/android-shared-bars/`.
 
 ## Android Quizzes tab destination — 2026-12-07
 

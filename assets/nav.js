@@ -14,10 +14,18 @@
       if (!tabs.length) return;
       const android = document.documentElement.classList.contains('ak-android');
       if (android) {
-        tabs.forEach(function (tab) {
+        const symbols = ['●', '▤', '◈', '▥'];
+        tabs.forEach(function (tab, index) {
           if (tab.getAttribute('data-tab') === 'notes') tab.setAttribute('href', '/english-literature/');
           if (tab.getAttribute('data-tab') === 'quizzes') tab.setAttribute('href', '/quizzes/mcq/');
+          const symbol = document.createElement('span');
+          symbol.className = 'android-tab-symbol';
+          symbol.setAttribute('aria-hidden', 'true');
+          symbol.textContent = symbols[index] || '';
+          tab.prepend(symbol);
         });
+        const tagline = document.querySelector('.topbar .tagline');
+        if (tagline) tagline.textContent = 'The Students’ Library';
       }
       const p = location.pathname.replace(/\/+$/, '/') || '/';
       const on = p === '/' ? 'home'
