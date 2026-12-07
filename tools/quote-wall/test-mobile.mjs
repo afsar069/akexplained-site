@@ -94,6 +94,9 @@ try {
  await saved.page.getByRole('button',{name:'Save profile'}).click();
  assert.equal((await updated).status(),200);
  await saved.page.locator('#nameSaved').waitFor();
+ await saved.page.getByRole('link',{name:'Open my writer profile'}).click();
+ await saved.page.locator('#qw-profile-panel').waitFor();
+ await saved.page.locator('#qw-stats').getByText('Edited Account Name · @edited_test_writer').waitFor();
  await saved.page.goto('http://localhost:8080/quote-wall/?handle=edited_test_writer');
  await saved.page.locator('#qw-writer-details').getByRole('heading',{name:'Edited Account Name'}).waitFor();
  assert.deepEqual(saved.errors,[],'Unexpected JavaScript errors during profile creation');
@@ -140,10 +143,32 @@ try {
    assert.equal(await page.locator('.app-tabs a[data-tab="'+active+'"]').getAttribute('aria-current'),'page','Wrong active tab at '+path);
  }
  errors.length=0;
+ // Enable the production bell integration only on this page. The earlier routes
+ // still verify the default build, and academic notification fixtures stay local.
+ await page.route(/\/quote-wall\/(?:\?.*)?$/,async route=>{
+  const response=await route.fetch();
+  const body=(await response.text()).replace('</head>','<meta name="ak-quote-wall-beta" content="enabled"></head>');
+  await route.fulfill({response,body});
+ });
+ await page.route('**/storage/v1/object/public/avatars/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="green"/></svg>'}));
+ await page.route('**/rest/v1/notifications?*',route=>route.fulfill({json:[{id:'fixture-notice',title:'Academic notice',created_at:'2026-12-07T16:00:00Z'}]}));
+ await page.route('**/rest/v1/notification_reads*',route=>route.request().method()==='POST'?route.fulfill({status:201,body:''}):route.fulfill({json:[]}));
  await page.goto('http://localhost:8080/quote-wall/');
  await page.waitForFunction(()=>window.akAuth?.configured===true||!!window.akAuth?.configured);
  const result=await page.evaluate(async ({email,password})=>{const r=await window.akAuth.client.auth.signInWithPassword({email,password});return r.error?.message||null;},fixture);
  assert.equal(result,null);
+ const viewFor=(revisit)=>page.waitForResponse(response=>{
+  if(!response.url().includes('/functions/v1/quote-wall')||response.request().method()!=='POST')return false;
+  const body=response.request().postDataJSON();
+  return body.action==='view'&&body.id===fixture.longId&&Boolean(body.impressionId)===revisit;
+ });
+ const firstView=viewFor(false);
+ let countedViewRequests=0;
+ page.on('request',request=>{
+  if(!request.url().includes('/functions/v1/quote-wall')||request.method()!=='POST')return;
+  const body=request.postDataJSON();
+  if(body.action==='view'&&body.id===fixture.longId)countedViewRequests++;
+ });
  await page.reload();
  try{await page.locator('#qw-feed-panel').waitFor({state:'visible',timeout:15000});}catch(e){console.log('Feed boot status:',await page.locator('#qw-service-status').textContent());console.log('Browser errors:',JSON.stringify(errors));console.log('Auth state:',await page.evaluate(async()=>({configured:!!window.akAuth?.configured,signedIn:!!(await window.akAuth?.session?.())})));throw e;}
  await page.waitForFunction(()=>document.querySelectorAll('#qw-feed .qw-feed-card').length>=2);
@@ -153,6 +178,21 @@ try {
  assert.ok(await page.locator('#qw-new').isVisible());
  const card=page.locator('#qw-feed .qw-feed-card[data-id="'+fixture.longId+'"]');
  await card.scrollIntoViewIfNeeded();
+ const firstCount=(await (await firstView).json()).views;
+ await page.waitForFunction(({id,firstCount})=>Number(document.querySelector('[data-id="'+id+'"] .qw-view-count')?.textContent)===firstCount,{id:fixture.longId,firstCount});
+ await page.waitForTimeout(1150);
+ assert.equal(countedViewRequests,1,'An idle visible quote must not send another view');
+ const nextCard=page.locator('#qw-feed .qw-feed-card[data-id="'+fixture.shortId+'"]');
+ await nextCard.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+ await page.waitForFunction(id=>{
+  const box=document.querySelector('[data-id="'+id+'"]').getBoundingClientRect();
+  const feed=document.querySelector('#qw-feed').getBoundingClientRect();
+  return box.bottom<=feed.top+5||box.top>=feed.bottom-5;
+ },fixture.longId);
+ const revisit=viewFor(true);
+ await card.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+ assert.equal((await (await revisit).json()).views,firstCount+1);
+ assert.equal(countedViewRequests,2,'A genuine revisit adds one view');
  await card.getByRole('button',{name:'Read Full',exact:true}).click();
  await page.locator('#qw-read-dialog').waitFor({state:'visible'});
  assert.ok((await page.locator('#qw-read-text').textContent()).includes('word70'));
@@ -166,6 +206,7 @@ try {
  assert.ok(Math.abs(eye.y-(share.y+share.height)-railGap)<=1,'Views and the share button must use the same gap as the other actions');
  assert.ok(Math.abs(eye.y+eye.height/2-(bottom.y+bottom.height/2))<=3,'Views must sit beside the comment strip');
  assert.equal(await card.locator('.qw-writer-name').textContent(),'writer_a','Only the display name should appear on quote cards');
+ assert.match(await card.locator('img.qw-avatar').getAttribute('src'),/\/storage\/v1\/object\/public\/avatars\//);
  assert.ok(header.y+header.height<=bottom.y&&bottom.y+bottom.height<=nav.y+3,'Post must fit between fixed chrome');
  assert.ok(await card.locator('.qw-latest').textContent());
  await card.locator('[data-action=star]').click();
@@ -176,6 +217,7 @@ try {
  await page.locator('#qw-critique-text').fill('A real comment from the mobile browser.');
  await page.locator('#qw-send-critique').click();
  await page.waitForFunction(()=>document.querySelector('#qw-discussion-list')?.textContent.includes('A real comment from the mobile browser.'));
+ assert.ok(await page.locator('#qw-discussion-list img.qw-mini-avatar[src$="/assets/avatars/a2.svg"]').count());
  await page.locator('#qw-close-discussion').click();
  await page.waitForFunction(id=>document.querySelector('[data-id="'+id+'"] .qw-latest')?.textContent.includes('A real comment from the mobile browser.'),fixture.longId);
  await card.locator('[data-action=repost]').click();
@@ -193,8 +235,10 @@ try {
  await page.locator('#qw-search').fill('writer_a');
  await page.locator('#qw-search-form button[type="submit"]').click();
  await page.locator('#qw-search-results').getByText('writer_a · @writer_a').waitFor();
- await menu.click();
- await page.locator('[data-qw-open="qw-activity"]').click();
+ assert.equal(await page.locator('[data-qw-open="qw-activity"],[data-qw-open="qw-profile-panel"]').count(),0);
+ await page.locator('.homebar-bell').click();
+ await page.getByText('Academic notice',{exact:true}).waitFor();
+ await page.getByRole('link',{name:'Quote Wall activity (1 new)'}).click();
  assert.equal(await page.locator('#qw-explore').isVisible(),false,'Writer Search must close when opening Notifications');
  const markRead=page.locator('#qw-mark-read');
  await page.waitForFunction(()=>document.querySelector('#qw-unread')?.textContent==='(1 unread)');
@@ -204,5 +248,5 @@ try {
  await page.locator('#qw-activity-refresh').click();
  assert.equal(await markRead.isDisabled(),true,'Refreshing read notifications must keep the action disabled');
  assert.deepEqual(errors,[],'Unexpected browser JS errors');
- console.log('Built mobile frontend, real local login, profile creation, navigation, rail, reading, comment, star, repost, publishing and notifications assertions passed.');
+ console.log('Built mobile frontend, real local login, profile creation, navigation, rail, reading, comment, star, repost, publishing, revisit views, account pictures and shared bell assertions passed.');
 } finally {await browser.close();}

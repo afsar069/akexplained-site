@@ -3,7 +3,7 @@
  'use strict';
  const el=id=>document.getElementById(id);
  let generation=0;
- function clear(){el('qw-dashboard').hidden=true;el('qw-dashboard-stats').replaceChildren();el('qw-dashboard-name').textContent='';el('qw-dashboard-notifications').hidden=true;}
+ function clear(){el('qw-dashboard').hidden=true;el('qw-dashboard-stats').replaceChildren();el('qw-dashboard-name').textContent='';}
  async function request(session,action){
   const cfg=window.AK_SUPABASE;
   if(!cfg?.url||!cfg?.publishableKey)throw Error('Unavailable');
@@ -25,7 +25,7 @@
     const item=document.createElement('div'),n=document.createElement('strong'),t=document.createElement('span');n.textContent=String(d.stats[key]??0);t.textContent=label;item.append(n,t);grid.append(item);
    }
    el('qw-dashboard-open').textContent='My Wall';el('qw-dashboard-open').href='/quote-wall/?view=wall';
-   el('qw-dashboard-notifications').textContent=d.unread?'Notifications ('+d.unread+')':'Notifications';el('qw-dashboard-notifications').hidden=false;el('qw-dashboard').hidden=false;
+   el('qw-dashboard').hidden=false;
   }catch{if(seq===generation)clear();}
  }
  function init(){

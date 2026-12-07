@@ -36,6 +36,31 @@ async function loadContent(p:Post):Promise<string>{
   return val.text!;
 }
 function publicPost(p:Post,text:string){return {id:p.id,author_id:p.author_id,handle:p.handle,display_name:p.display_name,category:p.category,theme:p.theme,approved_at:p.approved_at,text};}
+// Resolve account pictures only for people already visible in the response.
+async function pictureReply(body:Record<string,unknown>,status=200){
+  const people=new Map<string,Record<string,unknown>[]>();
+  function collect(value:unknown){
+    if(!value||typeof value!=="object")return;
+    const item=value as Record<string,unknown>;
+    const id=item.author_id??item.user_id??item.actor_id;
+    if(typeof id==="string"&&typeof item.display_name==="string"){
+      const matches=people.get(id)??[];
+      matches.push(item);people.set(id,matches);
+    }
+    Object.values(item).forEach(collect);
+  }
+  collect(body);
+  if(people.size){
+    const {data}=await db!.rpc("qw_profile_pictures",{p_users:[...people.keys()]});
+    for(const picture of data??[]){
+      for(const item of people.get(picture.user_id)??[]){
+        item.avatar_id=picture.avatar_id;
+        item.photo_path=picture.photo_path;
+      }
+    }
+  }
+  return reply(body,status);
+}
 Deno.serve(async(req:Request)=>{
   if(req.headers.get("origin")&&req.headers.get("origin")!==ORIGIN)return reply({error:"Origin not allowed."},403);
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:HEADERS});
@@ -173,7 +198,9 @@ Deno.serve(async(req:Request)=>{
     const enabled=()=>{if(typeof b.enabled!=="boolean")fail(400,"Invalid action.");return b.enabled as boolean;};
     const counts=async(id:string)=>ok(await db.rpc("qw_social_counts",{p_viewer:uid,p_post:id}));
     if(action==="view"){
-      const id=validId(b.id);const r=await db.rpc("qw_record_view",{p_viewer:uid,p_post:id});
+      const id=validId(b.id);
+      const args={p_viewer:uid,p_post:id};
+      const r=await db.rpc("qw_record_view",b.impressionId===undefined?args:{...args,p_impression:validId(b.impressionId)});
       if(r.error?.code==="42501")fail(404,"Post unavailable.");
       return reply({views:ok(r)});
     }
@@ -182,7 +209,7 @@ Deno.serve(async(req:Request)=>{
       if(p.author_id===uid)fail(400,"You cannot star your own post.");
       if(on)ok(await db.from("qw_stars").upsert({post_id:id,user_id:uid},{onConflict:"post_id,user_id",ignoreDuplicates:true}));
       else ok(await db.from("qw_stars").delete().eq("post_id",id).eq("user_id",uid));
-      return reply({social:await counts(id)});
+      return pictureReply({social:await counts(id)});
     }
     if(action==="follow"){
       const target=validId(b.userId),on=enabled();if(target===uid)fail(400,"You cannot follow yourself.");
@@ -194,7 +221,7 @@ Deno.serve(async(req:Request)=>{
       const id=validId(b.id);await visiblePost(id);
       const offset=b.offset??0;if(typeof offset!=="number"||!Number.isInteger(offset)||offset<0||offset>3000)fail(400,"Invalid page.");
       const rows=ok(await db.rpc("qw_list_critiques",{p_viewer:uid,p_post:id,p_offset:offset}));
-      return reply({items:rows.slice(0,30),next:rows.length>30?offset+30:null});
+      return pictureReply({items:rows.slice(0,30),next:rows.length>30?offset+30:null});
     }
     if(action==="add_critique"){
       const id=validId(b.id),post=validId(b.postId),parent=b.parentId==null?null:validId(b.parentId);
@@ -204,7 +231,7 @@ Deno.serve(async(req:Request)=>{
       if(r.error?.code==="P0001")fail(429,"Daily critique and reply limit reached.");
       if(r.error?.code==="23505")fail(409,"Submission ID already used.");
       if(r.error?.code==="42501")fail(404,"Discussion is unavailable.");
-      ok(r);const saved=ok(await db.from("qw_critiques").select("status").eq("id",id).eq("author_id",uid).single());return reply({id,status:saved.status,social:await counts(post)},201);
+      ok(r);const saved=ok(await db.from("qw_critiques").select("status").eq("id",id).eq("author_id",uid).single());return pictureReply({id,status:saved.status,social:await counts(post)},201);
     }
     if(action==="critique_star"){
       const id=validId(b.id),on=enabled();
@@ -217,14 +244,14 @@ Deno.serve(async(req:Request)=>{
       return reply({starred:on});
     }
     if(action==="repost"){
-      const id=validId(b.id),on=enabled();if(!on){ok(await db.from("qw_reposts").update({status:"removed"}).eq("post_id",id).eq("user_id",uid));return reply({social:await counts(id)});}const p=await visiblePost(id);if(p.author_id===uid)fail(400,"You cannot repost your own post.");
+      const id=validId(b.id),on=enabled();if(!on){ok(await db.from("qw_reposts").update({status:"removed"}).eq("post_id",id).eq("user_id",uid));return pictureReply({social:await counts(id)});}const p=await visiblePost(id);if(p.author_id===uid)fail(400,"You cannot repost your own post.");
       if(on){
         const v=validateText("repost",b.text??"");if(!v.ok)fail(400,v.error||"Invalid text.");
         const prior=ok(await db.from("qw_reposts").select("status,thoughts").eq("post_id",id).eq("user_id",uid).maybeSingle());
         if(prior&&["pending","approved"].includes(prior.status)){if(prior.thoughts!==v.text)fail(409,"Remove the existing repost first.");}
         else ok(await db.from("qw_reposts").upsert({post_id:id,user_id:uid,thoughts:v.text,status:v.text?"pending":"approved"},{onConflict:"post_id,user_id"}));
       } else ok(await db.from("qw_reposts").update({status:"removed"}).eq("post_id",id).eq("user_id",uid));
-      return reply({social:await counts(id)});
+      return pictureReply({social:await counts(id)});
     }
     if(action==="writer_posts"){
       const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
@@ -232,7 +259,7 @@ Deno.serve(async(req:Request)=>{
       if(b.cursor!=null){const c=b.cursor as Record<string,unknown>;if(!c||typeof c!=="object"||typeof c.at!=="string"||!Number.isFinite(Date.parse(c.at)))fail(400,"Invalid cursor.");before=c.at as string;beforeId=validId(c.id);}
       const rows=ok(await db.rpc("qw_writer_posts",{p_viewer:uid,p_target:target,p_before:before,p_before_id:beforeId})) as Post[];
       const page=rows.slice(0,10),last=page.at(-1);
-      return reply({items:await Promise.all(page.map(async p=>({...publicPost(p,await loadContent(p)),social:await counts(p.id)}))),next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
+      return pictureReply({items:await Promise.all(page.map(async p=>({...publicPost(p,await loadContent(p)),social:await counts(p.id)}))),next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
     }
     if(action==="network"||action==="find_writers"){
       const offset=b.offset??0;if(typeof offset!=="number"||!Number.isInteger(offset)||offset<0||offset>3000)fail(400,"Invalid page.");
@@ -246,20 +273,22 @@ Deno.serve(async(req:Request)=>{
         if(query.length<2||query.length>80)fail(400,"Enter 2–80 characters.");
         rows=ok(await db.rpc("qw_find_writers",{p_viewer:uid,p_query:query,p_offset:offset}));
       }
-      return reply({items:rows.slice(0,30),next:rows.length>30?offset+30:null});
+      return pictureReply({items:rows.slice(0,30),next:rows.length>30?offset+30:null});
     }
-    if(action==="activity"||action==="mark_activity"){
+    if(action==="activity"||action==="activity_summary"||action==="mark_activity"){
       if(action==="mark_activity"){
         if(typeof b.through!=="string"||!Number.isFinite(Date.parse(b.through)))fail(400,"Invalid activity timestamp.");
         ok(await db.rpc("qw_mark_activity",{p_viewer:uid,p_through:b.through}));return reply({ok:true});
       }
       const items=ok(await db.rpc("qw_activity",{p_viewer:uid}));
-      return reply({items,unread:items.filter((item:{is_unread:boolean})=>item.is_unread).length,through:items[0]?.happened_at??null});
+      const unread=items.filter((item:{is_unread:boolean})=>item.is_unread).length;
+      if(action==="activity_summary")return reply({unread,hasActivity:items.length>0});
+      return pictureReply({items,unread,through:items[0]?.happened_at??null});
     }
     if(action==="get_post"){
       const id=validId(b.id),p=await visiblePost(id);
       const writer=ok(await db.from("qw_profile_details").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
-      return reply({post:{...publicPost({...p,...writer},await loadContent(p)),social:await counts(id)}});
+      return pictureReply({post:{...publicPost({...p,...writer},await loadContent(p)),social:await counts(id)}});
     }
     if(action==="dashboard_summary"){
       const stats=ok(await db.rpc("qw_profile_counts",{p_viewer:uid,p_target:uid}));
@@ -277,7 +306,7 @@ Deno.serve(async(req:Request)=>{
       if(!writer)fail(404,"Writer not available.");
       const target=writer.user_id;await visibleUser(target);
       const stats=ok(await db.rpc("qw_profile_counts",{p_viewer:uid,p_target:target}));
-      const following=!!ok(await db.from("qw_follows").select("followed_id").eq("follower_id",uid).eq("followed_id",target).maybeSingle());return reply({writer,stats,following});
+      const following=!!ok(await db.from("qw_follows").select("followed_id").eq("follower_id",uid).eq("followed_id",target).maybeSingle());return pictureReply({writer,stats,following});
     }
     if(action==="wall_reposts"){
       const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
@@ -288,7 +317,7 @@ Deno.serve(async(req:Request)=>{
         const p=await visiblePost(r.post_id);
         const writer=ok(await db.from("qw_profile_details").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
         items.push({post:publicPost({...p,...writer},await loadContent(p)),thoughts:r.thoughts,status:r.status});
-      }return reply({items});
+      }return pictureReply({items});
     }
     if(action==="block"){
       const target=validId(b.userId),on=enabled();if(target===uid)fail(400,"You cannot block yourself.");if(on)await visibleUser(target);
@@ -353,7 +382,7 @@ Deno.serve(async(req:Request)=>{
       const rows=ok(await db.rpc("qw_feed",{p_user:uid,p_before:before,p_before_id:beforeId,p_mode:mode})) as Post[];
       const page=rows.slice(0,10), last=page.at(-1);
       const items=await Promise.all(page.map(async p=>({...publicPost(p,await loadContent(p)),social:await counts(p.id)})));
-      return reply({items,next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
+      return pictureReply({items,next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
     }
     if(action==="my_posts"){
       const rows=ok(await db.from("qw_posts").select("id,category,status,created_at,word_count").eq("author_id",uid).order("created_at",{ascending:false}).limit(50));

@@ -45,6 +45,7 @@ jobs:
             psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/docs/quote-wall/$f.sql"
           done
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261207171937_quote_wall_participation.sql"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261207185252_quote_wall_revisits_and_pictures.sql"
       - name: Exercise real Auth, private Storage and Edge Function
         run: |
           cd "$RUNNER_TEMP/qw-local"

@@ -1,5 +1,5 @@
 /* ==========================================================
-   AK Explained — home page account bar (landing page only)
+   AK Explained — shared account bar and notification bell
    ----------------------------------------------------------
    The thin strip above the hero on the home page. For a
    logged-in student it shows their avatar, their name and a
@@ -20,10 +20,10 @@
   'use strict';
 
   var bar = document.querySelector('.homebar');
-  if (!bar) return;
-  // The dashboard has its own top bar (.dashtop) with the same bell and profile.
-  // Never run a second one there (CSS also hides .homebar on that page).
-  if (document.querySelector('.dashtop') && !document.documentElement.classList.contains('ak-android')) { bar.style.display = 'none'; return; }
+  var desktopDashboard = !document.documentElement.classList.contains('ak-android') && document.querySelector('.dashtop');
+  if (!bar && !desktopDashboard) return;
+  if (desktopDashboard && bar) bar.style.display = 'none';
+  var quoteWallEnabled = !!document.querySelector('meta[name="ak-quote-wall-beta"][content="enabled"]');
 
   function waitForAuth(cb) {
     var n = 0;
@@ -62,12 +62,15 @@
 
   // The name and avatar for the menu's header line. The button label itself is
   // painted by auth.js; this just mirrors it inside the open menu.
-  function fillMenuHead(auth, name, avatar) {
+  function fillMenuHead(auth, name, avatar, photo) {
     var head = bar.querySelector('.homebar-menu-head');
     if (!head) return;
-    var ava = (auth && auth.avatarUrl) ? auth.avatarUrl(avatar) : '/assets/avatars/default.svg';
-    head.innerHTML = '<img src="' + esc(ava) + '" alt="" width="40" height="40">' +
-      '<span><b>' + esc(name || 'Student') + '</b><i>You are logged in</i></span>';
+    var image = document.createElement('img');
+    image.width = 40; image.height = 40; image.alt = '';
+    image.addEventListener('error', function () { image.src = auth.avatarUrl(avatar); }, { once: true });
+    image.src = auth.pictureUrl(photo, avatar);
+    head.innerHTML = '<span><b>' + esc(name || 'Student') + '</b><i>You are logged in</i></span>';
+    head.prepend(image);
   }
 
   function wireLogout(auth) {
@@ -87,12 +90,9 @@
     });
   }
 
-  /* ---------- the bell (same source as the dashboard) ----------
-     Messages come from public.notifications, sent by an admin at
-     /admin/notify/. The bell stays disabled while the student has NO
-     notification at all — never a dot "for looks" (CLAUDE.md rule 10).
-     Opening the panel marks the unread ones read (notification_reads),
-     so the dot clears here and on the dashboard and on every device. */
+  /* ---------- the shared notification bell ----------
+     Academic notices retain their existing read receipts. Quote Wall activity
+     has its own link and read state in the same bell. */
   var NMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function notifDate(v) {
     var d = new Date(v); if (isNaN(d.getTime())) return '';
@@ -102,51 +102,90 @@
     return (typeof p === 'string' && /^\/[^/]/.test(p)) ? p : '';
   }
 
-  function wireBell(client, uid) {
-    var bell = bar.querySelector('.homebar-bell');
+  async function quoteWallActivity(session) {
+    var config = window.AK_SUPABASE;
+    if (!quoteWallEnabled || !config?.url || !config?.publishableKey) return null;
+    try {
+      var response = await fetch(config.url.replace(/\/+$/, '') + '/functions/v1/quote-wall', {
+        method: 'POST', cache: 'no-store',
+        headers: { Authorization: 'Bearer ' + session.access_token, apikey: config.publishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'activity_summary' })
+      });
+      return response.ok ? await response.json() : null;
+    } catch (error) { return null; }
+  }
+
+  function wireBell(client, session) {
+    var bell = desktopDashboard ? desktopDashboard.querySelector('.dashtop-bell') : bar.querySelector('.homebar-bell');
     if (!bell) return;
-    Promise.all([
+    var literaryActivity = quoteWallActivity(session);
+    Promise.allSettled([
       client.from('notifications').select('id, title, body, link, created_at')
         .order('created_at', { ascending: false }).limit(50),
       client.from('notification_reads').select('notification_id')
-    ]).then(function (r) {
-      if (r[0].error) return;                    // on any error, leave the bell disabled
-      var notifs = r[0].data || [];
-      if (!notifs.length) return;                // nothing behind it — stays disabled (rule 10)
-      var read = {};
-      ((r[1] && r[1].data) || []).forEach(function (x) { read[x.notification_id] = 1; });
-      var unread = notifs.filter(function (n) { return !read[n.id]; });
-      enableBell(bell, notifs, unread, client, uid);
-    }, function () { /* leave the bell as it is */ });
+    ]).then(function (results) {
+      var notifs = results[0].value?.data || [];
+      var read = new Set((results[1].value?.data || []).map(function (row) { return row.notification_id; }));
+      var unread = notifs.filter(function (notice) { return !read.has(notice.id); });
+      enableBell(bell, notifs, unread, literaryActivity, client, session.user.id);
+    });
   }
 
-  function enableBell(bell, notifs, unread, client, uid) {
-    bell.disabled = false;
-    bell.title = 'Notifications';
-    bell.setAttribute('aria-label', 'Notifications' + (unread.length ? ' (' + unread.length + ' new)' : ''));
-    if (unread.length) {
-      var dot = document.createElement('span');
-      dot.className = 'dashbell-dot';
-      dot.textContent = unread.length > 9 ? '9+' : String(unread.length);
-      bell.appendChild(dot);
-    }
-
-    function isUnread(n) { return unread.some(function (u) { return u.id === n.id; }); }
+  function enableBell(bell, notifs, unread, literaryActivity, client, uid) {
     var panel = document.createElement('div');
-    panel.className = 'dashbell-panel homebar-bellpanel';
+    panel.className = desktopDashboard ? 'dashbell-panel' : 'dashbell-panel homebar-bellpanel';
     panel.hidden = true;
+    var unreadIds = new Set(unread.map(function (notice) { return notice.id; }));
     panel.innerHTML = '<div class="dashbell-head">Notifications</div>' +
       '<ul class="dashbell-list">' + notifs.map(function (n) {
         var link = safePath(n.link);
         var inner = '<b>' + esc(n.title) + '</b>' +
           (n.body ? '<span>' + esc(n.body) + '</span>' : '') +
           '<i>' + notifDate(n.created_at) + '</i>';
-        return '<li class="dashbell-item' + (isUnread(n) ? ' is-unread' : '') + '">' +
+        return '<li class="dashbell-item' + (unreadIds.has(n.id) ? ' is-unread' : '') + '">' +
           (link ? '<a href="' + esc(link) + '">' + inner + '</a>' : '<div>' + inner + '</div>') +
           '</li>';
       }).join('') + '</ul>';
     bell.parentNode.appendChild(panel);
+    var literaryItem = document.createElement('li');
+    literaryItem.className = 'dashbell-item';
+    var literaryLink = document.createElement('a');
+    literaryLink.href = '/quote-wall/?view=notifications';
+    literaryItem.appendChild(literaryLink);
+    panel.querySelector('.dashbell-list').prepend(literaryItem);
+    var literary = null;
+    var locallyUpdated = false;
 
+    function updateIndicator() {
+      var literaryUnread = literary?.unread || 0;
+      var total = unread.length + literaryUnread;
+      bell.disabled = !notifs.length && !literary?.hasActivity;
+      bell.title = bell.disabled ? 'No notifications yet' : 'Notifications';
+      bell.setAttribute('aria-label', bell.title + (total ? ' (' + total + ' new)' : ''));
+      var dot = bell.querySelector('.dashbell-dot');
+      if (dot) dot.remove();
+      if (total) {
+        dot = document.createElement('span');
+        dot.className = 'dashbell-dot';
+        dot.textContent = total > 9 ? '9+' : String(total);
+        bell.appendChild(dot);
+      }
+      literaryItem.hidden = !literary?.hasActivity;
+      literaryItem.classList.toggle('is-unread', literaryUnread > 0);
+      literaryLink.textContent = 'Quote Wall activity' + (literaryUnread ? ' (' + literaryUnread + ' new)' : '');
+    }
+    updateIndicator();
+    literaryActivity.then(function (activity) {
+      if (locallyUpdated) return;
+      literary = activity;
+      updateIndicator();
+    });
+    document.addEventListener('ak:quote-wall-activity', function (event) {
+      if (!quoteWallEnabled) return;
+      locallyUpdated = true;
+      literary = event.detail;
+      updateIndicator();
+    });
     function close() { panel.hidden = true; bell.setAttribute('aria-expanded', 'false'); }
     bell.setAttribute('aria-expanded', 'false');
     bell.addEventListener('click', function (ev) {
@@ -155,12 +194,11 @@
       panel.hidden = !open;
       bell.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && unread.length) {
-        var rows = unread.map(function (u) { return { user_id: uid, notification_id: u.id }; });
+        var rows = unread.map(function (notice) { return { user_id: uid, notification_id: notice.id }; });
         client.from('notification_reads').insert(rows).then(function () {}, function () {});
         unread = [];
-        var d = bell.querySelector('.dashbell-dot'); if (d) d.remove();
-        var items = panel.querySelectorAll('.dashbell-item.is-unread');
-        for (var i = 0; i < items.length; i++) items[i].classList.remove('is-unread');
+        panel.querySelectorAll('.dashbell-item.is-unread').forEach(function (item) { item.classList.remove('is-unread'); });
+        updateIndicator();
       }
     });
     document.addEventListener('click', function (ev) {
@@ -172,18 +210,20 @@
   }
 
   /* ---------- go ---------- */
-  wireMenu();                                    // menu toggle works even before the network answers
+  if (!desktopDashboard) wireMenu();              // menu toggle works even before the network answers
 
   waitForAuth(function (auth) {
     if (!auth || !auth.configured) return;       // accounts off: the guest buttons simply stay
-    wireLogout(auth);
+    if (!desktopDashboard) wireLogout(auth);
     auth.session().then(function (session) {
       if (!session || !session.user) return;     // a guest: nothing to wire, bell stays hidden
-      var uid = session.user.id, name = '', avatar = '';
+      wireBell(auth.client, session);
+      if (desktopDashboard) return;
+      var name = '', avatar = '', photo = '';
       try { name = localStorage.getItem('ak:name') || ''; } catch (e) { /* ignore */ }
       try { avatar = localStorage.getItem('ak:avatar') || ''; } catch (e) { /* ignore */ }
-      fillMenuHead(auth, name, avatar);
-      wireBell(auth.client, uid);
+      try { photo = localStorage.getItem('ak:photo') || ''; } catch (e) { /* ignore */ }
+      fillMenuHead(auth, name, avatar, photo);
     }, function () { /* could not read the session: leave the guest buttons */ });
   });
 })();
