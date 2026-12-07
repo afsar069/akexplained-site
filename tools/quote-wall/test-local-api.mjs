@@ -95,6 +95,7 @@ const directQueue=good(await req('/rest/v1/qw_storage_cleanup?select=object_path
 assert.ok(directQueue.some(x=>x.object_path===direct.id+'/'+directPost+'.json'),'Direct Auth deletion must queue file');
 console.log('Direct Auth hard deletion and cleanup queue assertions passed.');
 if(process.env.QW_BROWSER_FIXTURE){
+ good(await call(a,'follow',{userId:b.id,enabled:true}));
  const shortId=randomUUID(),longId=randomUUID();
  good(await call(a,'submit',{id:shortId,category:'quote',theme:2,text:'Books make distant worlds feel near.'}));
  good(await call(a,'submit',{id:longId,category:'quote',theme:0,text:Array.from({length:70},(_,i)=>'word'+(i+1)).join(' ')}));
