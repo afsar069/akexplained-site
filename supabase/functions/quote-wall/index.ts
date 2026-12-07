@@ -173,11 +173,50 @@ Deno.serve(async(req:Request)=>{
       } else ok(await db.from("qw_reposts").update({status:"removed"}).eq("post_id",id).eq("user_id",uid));
       return reply({social:await counts(id)});
     }
+    if(action==="writer_posts"){
+      const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
+      let before:string|null=null,beforeId:string|null=null;
+      if(b.cursor!=null){const c=b.cursor as Record<string,unknown>;if(!c||typeof c!=="object"||typeof c.at!=="string"||!Number.isFinite(Date.parse(c.at)))fail(400,"Invalid cursor.");before=c.at as string;beforeId=validId(c.id);}
+      const rows=ok(await db.rpc("qw_writer_posts",{p_viewer:uid,p_target:target,p_before:before,p_before_id:beforeId})) as Post[];
+      const page=rows.slice(0,10),last=page.at(-1);
+      return reply({items:await Promise.all(page.map(async p=>({...publicPost(p,await loadContent(p)),social:await counts(p.id)}))),next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
+    }
+    if(action==="network"||action==="find_writers"){
+      const offset=b.offset??0;if(typeof offset!=="number"||!Number.isInteger(offset)||offset<0||offset>3000)fail(400,"Invalid page.");
+      let rows;
+      if(action==="network"){
+        const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
+        if(b.kind!=="followers"&&b.kind!=="following")fail(400,"Invalid list.");
+        rows=ok(await db.rpc("qw_network",{p_viewer:uid,p_target:target,p_kind:b.kind,p_offset:offset}));
+      }else{
+        const query=b.query;if(typeof query!=="string"||query.trim().length<2||query.trim().length>80)fail(400,"Enter 2–80 characters.");
+        rows=ok(await db.rpc("qw_find_writers",{p_viewer:uid,p_query:query.trim(),p_offset:offset}));
+      }
+      return reply({items:rows.slice(0,30),next:rows.length>30?offset+30:null});
+    }
+    if(action==="activity"||action==="mark_activity"){
+      if(action==="mark_activity"){
+        if(typeof b.through!=="string"||!Number.isFinite(Date.parse(b.through)))fail(400,"Invalid activity timestamp.");
+        ok(await db.rpc("qw_mark_activity",{p_viewer:uid,p_through:b.through}));return reply({ok:true});
+      }
+      const items=ok(await db.rpc("qw_activity",{p_viewer:uid}));
+      return reply({items,unread:items.filter((item:{is_unread:boolean})=>item.is_unread).length,through:items[0]?.happened_at??null});
+    }
+    if(action==="get_post"){
+      const id=validId(b.id),p=await visiblePost(id);
+      const writer=ok(await db.from("qw_profiles").select("handle,display_name").eq("user_id",p.author_id).maybeSingle());
+      return reply({post:{...publicPost({...p,...writer},await loadContent(p)),social:await counts(id)}});
+    }
+    if(action==="dashboard_summary"){
+      const stats=ok(await db.rpc("qw_profile_counts",{p_viewer:uid,p_target:uid}));
+      const activity=ok(await db.rpc("qw_activity",{p_viewer:uid}));
+      return reply({stats,unread:activity.filter((item:{is_unread:boolean})=>item.is_unread).length});
+    }
     if(action==="profile"){
       const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
       const writer=ok(await db.from("qw_profiles").select("user_id,handle,display_name,bio").eq("user_id",target).maybeSingle());
       const stats=ok(await db.rpc("qw_profile_counts",{p_viewer:uid,p_target:target}));
-      return reply({writer,stats});
+      const following=!!ok(await db.from("qw_follows").select("followed_id").eq("follower_id",uid).eq("followed_id",target).maybeSingle());return reply({writer,stats,following});
     }
     if(action==="wall_reposts"){
       const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
