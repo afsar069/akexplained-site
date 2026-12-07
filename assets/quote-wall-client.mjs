@@ -224,4 +224,4 @@ function boot(){
    if(event==='SIGNED_OUT'||(event==='SIGNED_IN'&&session?.user?.id&&next?.user?.id!==session.user.id))location.reload();
  });
 }
-if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+if(document.readyState==='complete'||window.akAuth)boot();else window.addEventListener('DOMContentLoaded',boot,{once:true});

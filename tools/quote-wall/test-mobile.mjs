@@ -17,6 +17,8 @@ try {
  });
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error')console.log('Browser console:',m.text().slice(0,300));});
+ page.on('response',r=>{const u=new URL(r.url());if(u.pathname.includes('/functions/v1/quote-wall'))console.log('Quote Wall HTTP',r.status());});
  // Existing academic routes must retain their original four tabs when the beta flag is off.
  for(const [path,active] of [['/','home'],['/english-literature/','notes'],['/quizzes/mcq/','quizzes'],['/dashboard/','dashboard']]){
    await page.goto('http://localhost:8080'+path);
@@ -30,7 +32,7 @@ try {
  const result=await page.evaluate(async ({email,password})=>{const r=await window.akAuth.client.auth.signInWithPassword({email,password});return r.error?.message||null;},fixture);
  assert.equal(result,null);
  await page.reload();
- await page.locator('#qw-feed-panel').waitFor({state:'visible'});
+ try{await page.locator('#qw-feed-panel').waitFor({state:'visible',timeout:15000});}catch(e){console.log('Feed boot status:',await page.locator('#qw-service-status').textContent());console.log('Browser errors:',JSON.stringify(errors));console.log('Auth state:',await page.evaluate(async()=>({configured:!!window.akAuth?.configured,signedIn:!!(await window.akAuth?.session?.())})));throw e;}
  await page.waitForFunction(()=>document.querySelectorAll('#qw-feed .qw-feed-card').length>=2);
  assert.deepEqual(await page.locator('.app-tabs a').evaluateAll(a=>a.map(n=>n.dataset.tab)),['home','feed','notes','quizzes','dashboard']);
  assert.equal(await page.locator('.app-tabs a[data-tab=feed]').getAttribute('aria-current'),'page');
