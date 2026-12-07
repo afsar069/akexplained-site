@@ -18,6 +18,9 @@
 .dlx-part-btn .dlx-label{font-size:.84rem;font-weight:600}
 .dlx-part-grid .dlx-part-btn:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 5px);justify-self:center}
 @media(max-width:360px){.dlx-part-grid{gap:8px;padding-left:10px;padding-right:10px}.dlx-part-grid .dlx-part-btn{padding:8px 5px}}
+.dlx-pgt-shortcut{margin:4px 0 18px}
+.dlx-pgt-shortcut .dlx-btn{max-width:100%;white-space:normal;line-height:1.35;padding-top:10px;padding-bottom:10px;text-align:center}
+.dlx-pgt-shortcut .dlx-btn img{filter:none}
 </style>
 </head>
 <body class="mcq-sec-page">
@@ -183,6 +186,7 @@
       <section class="dlx-panel" id="dl-up-pgt" aria-labelledby="dl-up-pgt-h">
         <h3 id="dl-up-pgt-h">UP PGT — English</h3>
         <p class="dlx-intro">Syllabus, books and notes for UP PGT English.</p>
+        <p class="dlx-pgt-shortcut"><a id="dlxPgtNotesShortcut" class="dlx-btn dlx-btn-line" href="#dlxPgtGeneralNotes"><img src="/assets/icons/feather/layers.svg" alt="" width="20" height="20"><span>UP PGT General Paper Notes</span></a></p>
         <div class="dlx-group">
           <h4><img src="/assets/icons/feather/file-text.svg" alt="" width="20" height="20">Syllabus</h4>
           <ul class="dlx-items">
@@ -235,7 +239,7 @@
               <div class="dlx-act"><a class="dlx-btn dlx-btn-line" href="/notes/">Read</a></div>
             </li>
             <li class="dlx-item dlx-notes-item">
-              <details class="dlx-notes">
+              <details class="dlx-notes" id="dlxPgtGeneralNotes">
                 <summary class="dlx-notes-summary">
                   <span class="dlx-ic" aria-hidden="true"><img src="/assets/icons/feather/layers.svg" alt="" width="22" height="22"></span>
                   <strong>PGT/TGT General Paper Notes</strong>
