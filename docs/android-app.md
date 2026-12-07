@@ -1,5 +1,13 @@
 # The Android app — plan and handover
 
+## Shared bars on every app page — 2026-12-07
+
+The owner now requests the home header and bottom tabs everywhere in the Android
+app, including login, tests, focused forms and offline fallback. This supersedes
+the old exceptions below. Shared styling/navigation and a self-contained offline
+shell implement it; browser/PWA presentation stays unchanged.
+See `docs/android-shared-bars/README.md` for 165 passing browser checks.
+
 ## Current Figma home — 2026-12-06 (publication approved)
 
 The owner requested replacing the app home with the current Figma design and

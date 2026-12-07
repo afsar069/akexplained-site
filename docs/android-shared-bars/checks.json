@@ -1,0 +1,662 @@
+[
+  {
+    "pass": true,
+    "label": "320 / both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 / same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 / corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 / matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 / no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /english-literature/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /english-literature/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /english-literature/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /english-literature/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /english-literature/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /notes/romantic-age/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /notes/romantic-age/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /notes/romantic-age/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /notes/romantic-age/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /notes/romantic-age/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/elizabethan/set-1/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/elizabethan/set-1/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/elizabethan/set-1/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/elizabethan/set-1/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /quizzes/mcq/elizabethan/set-1/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /login/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /login/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /login/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /login/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /login/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /login/ tabs remain while typing"
+  },
+  {
+    "pass": true,
+    "label": "320 /account/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /account/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /account/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /account/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /account/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /dashboard/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /dashboard/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /dashboard/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /dashboard/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /dashboard/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /dashboard/ shared account button visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /404.html both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /404.html same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /404.html corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /404.html matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /404.html no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 /offline.html both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "320 /offline.html same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "320 /offline.html corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "320 /offline.html matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "320 /offline.html no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "320 no script errors"
+  },
+  {
+    "pass": true,
+    "label": "390 / both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 / same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 / corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 / matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 / no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /english-literature/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /english-literature/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /english-literature/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /english-literature/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /english-literature/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /notes/romantic-age/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /notes/romantic-age/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /notes/romantic-age/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /notes/romantic-age/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /notes/romantic-age/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/elizabethan/set-1/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/elizabethan/set-1/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/elizabethan/set-1/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/elizabethan/set-1/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /quizzes/mcq/elizabethan/set-1/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /login/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /login/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /login/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /login/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /login/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /login/ tabs remain while typing"
+  },
+  {
+    "pass": true,
+    "label": "390 /account/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /account/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /account/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /account/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /account/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /dashboard/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /dashboard/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /dashboard/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /dashboard/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /dashboard/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /dashboard/ shared account button visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /404.html both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /404.html same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /404.html corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /404.html matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /404.html no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 /offline.html both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "390 /offline.html same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "390 /offline.html corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "390 /offline.html matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "390 /offline.html no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "390 no script errors"
+  },
+  {
+    "pass": true,
+    "label": "768 / both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 / same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 / corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 / matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 / no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /english-literature/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /english-literature/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /english-literature/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /english-literature/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /english-literature/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /notes/romantic-age/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /notes/romantic-age/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /notes/romantic-age/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /notes/romantic-age/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /notes/romantic-age/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/elizabethan/set-1/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/elizabethan/set-1/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/elizabethan/set-1/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/elizabethan/set-1/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /quizzes/mcq/elizabethan/set-1/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /login/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /login/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /login/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /login/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /login/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /login/ tabs remain while typing"
+  },
+  {
+    "pass": true,
+    "label": "768 /account/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /account/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /account/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /account/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /account/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /dashboard/ both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /dashboard/ same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /dashboard/ corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /dashboard/ matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /dashboard/ no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /dashboard/ shared account button visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /404.html both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /404.html same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /404.html corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /404.html matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /404.html no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 /offline.html both bars visible"
+  },
+  {
+    "pass": true,
+    "label": "768 /offline.html same four symbols"
+  },
+  {
+    "pass": true,
+    "label": "768 /offline.html corrected destinations"
+  },
+  {
+    "pass": true,
+    "label": "768 /offline.html matches home bars"
+  },
+  {
+    "pass": true,
+    "label": "768 /offline.html no horizontal overflow; tabs at bottom"
+  },
+  {
+    "pass": true,
+    "label": "768 no script errors"
+  },
+  {
+    "pass": true,
+    "label": "Browser / tabs stay hidden"
+  },
+  {
+    "pass": true,
+    "label": "Browser / link unchanged"
+  },
+  {
+    "pass": true,
+    "label": "Browser /login/ tabs stay hidden"
+  },
+  {
+    "pass": true,
+    "label": "Browser /login/ link unchanged"
+  },
+  {
+    "pass": true,
+    "label": "Browser /offline.html tabs stay hidden"
+  },
+  {
+    "pass": true,
+    "label": "Browser /offline.html link unchanged"
+  }
+]
