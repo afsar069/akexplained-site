@@ -31,3 +31,23 @@ Verification:
   do not establish physical-device keyboard behavior.
 
 The WebP captures show the article, login and offline views.
+
+## Fixed header follow-up — 7 December 2026
+
+The Android header now stays fixed at its existing top position while page
+content scrolls underneath, matching the fixed bottom tabs. An opaque backing
+keeps scrolling text out of the header; safe-area spacing reserves its initial
+space and anchor targets clear it. Test controls sit below it.
+
+The inline offline shell uses the same spacing. On an Android online visit,
+changed shell assets refresh only the cached offline fallback; previously saved
+articles stay available and the worker's origin/admin policies are unchanged.
+
+130 browser checks passed across 320, 390 and 768px, covering eight routes,
+scrolling, header/bottom tab positions, menu opening after scrolling, overflow,
+script errors and unchanged browser/PWA behavior. The Android referrer was
+simulated and Supabase was mocked.
+
+A real service-worker check also replaced an older cached fallback, verified
+that a previously saved article remained, and opened an uncached route with
+the network disabled: both fixed bars remained visible.

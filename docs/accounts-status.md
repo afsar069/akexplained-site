@@ -4,7 +4,15 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-07 (shared Android header and bottom tabs)_
+_Last updated: 2026-12-07 (fixed Android header)_
+
+## Fixed Android header — 2026-12-07
+
+- Header stays at its existing top position while content scrolls underneath,
+  with opaque backing, safe-area space and matching offline shell spacing.
+- Android online visits refresh only the cached offline fallback when shared
+  assets change; saved articles and service-worker cache policies are retained.
+- Clean build and 130 browser checks pass; see `docs/android-shared-bars/`.
 
 ## Shared Android bars — 2026-12-07
 

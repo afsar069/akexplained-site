@@ -1378,7 +1378,9 @@ offered, a good file's payload and wrapper, no tag / unreal tag / three options 
 **Owner follow-up, 2026-12-07:** the Play Store app now uses the home header and
 bottom tabs on every page, including login, tests, focused forms and offline
 fallback. This supersedes the older tab-hiding exceptions below for the Android
-package only. See `docs/android-shared-bars/README.md`.
+package only. The header is fixed at its existing top position while content
+scrolls underneath, with solid backing and reserved safe-area spacing (same-day
+owner follow-up). See `docs/android-shared-bars/README.md`.
 
 The owner asked to start the Android app ("Android app ki building start karo"). **The website itself becomes the app; nothing is
 rewritten.** Three steps: (1) the installable app, **done and live on `main`** (PR #321, merge commit `97258ce`, 2026-12-03); (2) app mode (how it looks running as an app), **built and browser-tested on branch `claude/awesome-knuth-il65ri`, NOT yet merged to `main`** (2026-12-03);
