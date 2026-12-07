@@ -120,7 +120,12 @@ async function openWriter(target,handle){
  if(target!==session?.user?.id){
   let following=d.following;detail.append(actionButton(following?'Following':'Follow',async b=>{const r=await call('follow',{userId:target,enabled:!following});following=r.following;b.textContent=following?'Following':'Follow';if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}),actionButton('Report writer',()=>report('user',target)),actionButton('Block writer',async()=>{if(!window.confirm('Block this writer?'))return;await call('block',{userId:target,enabled:true});closeWriter();await loadFeed(true);if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}));
  }
- const share=actionButton('Copy wall link',async()=>{const u=new URL('/quote-wall/',location.origin);u.searchParams.set('handle',d.writer.handle);await navigator.clipboard.writeText(u.href);say('Wall link copied.');});detail.append(share);
+ const share=actionButton('Copy wall link',async()=>{
+  const u=new URL('/quote-wall/',location.origin);
+  u.searchParams.set('handle',d.writer.handle);
+  u.searchParams.set('writer',target);
+  await navigator.clipboard.writeText(u.href);say('Wall link copied.');
+ });detail.append(share);
  show('qw-writer',true);await loadWriterTab(true);el('qw-writer').scrollIntoView({block:'start'});
 }
 function closeWriter(){writerGeneration++;writerTarget=null;show('qw-writer',false);}
@@ -303,8 +308,8 @@ async function start(){
  el('qw-submit').disabled=!joined;el('qw-new').disabled=false;el('qw-menu').disabled=false;
  show('qw-feed-panel',true);say('');document.body.classList.add('qw-ready');await loadFeed(true);
  const params=new URLSearchParams(location.search);
- if(params.has('handle'))await openWriter(null,params.get('handle'));
- else if(params.has('writer'))await openWriter(params.get('writer'));
+ if(params.has('writer'))await openWriter(params.get('writer'));
+ else if(params.has('handle'))await openWriter(null,params.get('handle'));
  else if(params.has('post'))await openSingle(params.get('post'));
  else if(params.get('view')==='notifications'){show('qw-activity',true);await loadActivity();}
  else if(params.get('view')==='wall'&&joined)await openWriter(session.user.id);

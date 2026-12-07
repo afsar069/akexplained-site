@@ -161,7 +161,10 @@ try {
  const share=await card.getByRole('button',{name:'Share or download'}).boundingBox();
  const eye=await card.locator('.qw-eye').boundingBox();
  assert.ok(rail&&bottom&&header&&nav);
- assert.ok(rail.x>250&&share&&eye&&share.y+share.height<eye.y&&Math.abs(rail.y+rail.height-(bottom.y+bottom.height))<=3,'Action rail must start just above views beside the comment strip');
+ assert.ok(rail.x>250&&share&&eye);
+ const railGap=await card.locator('.qw-rail').evaluate(node=>parseFloat(getComputedStyle(node).rowGap));
+ assert.ok(Math.abs(eye.y-(share.y+share.height)-railGap)<=1,'Views and the share button must use the same gap as the other actions');
+ assert.ok(Math.abs(eye.y+eye.height/2-(bottom.y+bottom.height/2))<=3,'Views must sit beside the comment strip');
  assert.equal(await card.locator('.qw-writer-name').textContent(),'writer_a','Only the display name should appear on quote cards');
  assert.ok(header.y+header.height<=bottom.y&&bottom.y+bottom.height<=nav.y+3,'Post must fit between fixed chrome');
  assert.ok(await card.locator('.qw-latest').textContent());
