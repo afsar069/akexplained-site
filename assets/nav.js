@@ -12,9 +12,15 @@
     (function () {
       const tabs = document.querySelectorAll('.app-tabs a[data-tab]');
       if (!tabs.length) return;
+      const android = document.documentElement.classList.contains('ak-android');
+      if (android) {
+        tabs.forEach(function (tab) {
+          if (tab.getAttribute('data-tab') === 'notes') tab.setAttribute('href', '/english-literature/');
+        });
+      }
       const p = location.pathname.replace(/\/+$/, '/') || '/';
       const on = p === '/' ? 'home'
-        : p.indexOf('/notes/') === 0 ? 'notes'
+        : p.indexOf('/notes/') === 0 || (android && p.indexOf('/english-literature/') === 0) ? 'notes'
         : p.indexOf('/quizzes/') === 0 ? 'quizzes'
         : p.indexOf('/dashboard/') === 0 ? 'dashboard' : '';
       tabs.forEach(function (a) {

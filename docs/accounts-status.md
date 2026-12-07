@@ -4,7 +4,15 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-06 (current Figma Android home)_
+_Last updated: 2026-12-07 (Android Notes tab destination)_
+
+## Android Notes tab destination — 2026-12-07
+
+- The owner requested that the bottom Notes button open
+  `https://akexplained.com/english-literature/` instead of the Notes index.
+- Shared navigation applies this destination only in the existing exact Android
+  package mode, including copied 404 pages. Notes is marked current on the
+  English Literature hub and on note articles. Browser/PWA destinations stay as before.
 
 ## Telegram channel correction — 2026-12-06
 
