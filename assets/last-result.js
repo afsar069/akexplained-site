@@ -1,4 +1,4 @@
-/* The latest account-owned CBT summary; no question data or local attempts are read. */
+/* Open the original full result; summaries remain for tests predating full saves. */
 (function () {
   'use strict';
 
@@ -55,6 +55,12 @@
       reset(userId ? 'Loading your last result…' : '');
       if (!userId) { signin.hidden = false; return; }
       try {
+        var full = await window.akSavedResult.latest();
+        if (request !== generation) return;
+        if (full) {
+          location.replace(window.akSavedResult.link(full.test_url, full.state));
+          return;
+        }
         var response = await client.from('quiz_runs')
           .select('id,bank_id,level,total_questions,answered,correct,completed_at')
           .eq('user_id', userId).eq('source', 'cbt')

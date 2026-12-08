@@ -125,6 +125,10 @@
   var key = '';
   var st = { pick: {}, marked: {}, seen: {}, at: 0, endsAt: 0, done: false };
   var tick = null;
+  var restored = null;         /* account's latest finished test; never overwrites a running local test */
+  var freshlyFinished = false;
+  var savingResult = null;
+  var savedToken = new URLSearchParams(location.search).get('saved');
 
   /* ---------------------------------------------------------
      File uthao
@@ -336,6 +340,7 @@
     if (!other || papers[other]) return Promise.resolve();
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (restored) saved = restored.state;
     if (saved && saved.more === other) return fetchPaper(other);
     var n = parseInt(new URLSearchParams(location.search).get('n'), 10);
     if (n > paper.questions.length) return fetchPaper(other).catch(function () {});
@@ -369,6 +374,7 @@
     if (!LEVELS.length) return '';
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (restored) saved = restored.state;
     if (saved && LEVELS.indexOf(saved.level) > -1) return saved.level;
     var asked = new URLSearchParams(location.search).get('level');
     if (asked && LEVELS.indexOf(asked) > -1) return asked;
@@ -387,6 +393,7 @@
         return wantMore();
       })
       .then(function () {
+        if (restored) { showSaved(); return; }
         if (root.getAttribute('data-mode') === 'review') { showReview(); return; }
         begin();
       })
@@ -502,6 +509,13 @@
   }
 
   function begin() {
+    if (restored) { showSaved(); return; }
+    var address = new URL(location.href);
+    if (address.searchParams.get('fresh') === '1') {
+      try { localStorage.removeItem(key); } catch (e) {}
+      address.searchParams.delete('fresh');
+      window.history.replaceState(null, '', address.pathname + address.search);
+    }
     if (new URLSearchParams(location.search).get('only') === 'wrong') { beginWrongOnly(); return; }
 
     var p = plan();
@@ -577,6 +591,7 @@
     key = 'akq:' + AGE + '-custom:v1';
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (restored) saved = restored.state;
     if (!saved || !saved.custom || !Array.isArray(saved.custom.sets)) saved = null;
 
     var fromUrl = cfgFromUrl();
@@ -592,6 +607,7 @@
     Promise.all(jobs).then(function () {
       makeCustomPaper();
       level = cfg.level;
+      if (restored) { showSaved(); return; }
       if (root.getAttribute('data-mode') === 'review') { showReview(); return; }
       beginCustom(fromUrl);
     }).catch(function (e) { broke(e); });
@@ -675,6 +691,8 @@
   /* Page band tha aur waqt khatam ho gaya: jo jawab diye, wahi jama. */
   function closeExpired() {
     st.done = true; st.ranOut = true; st.endedAt = st.endsAt;
+    st.questionIds = Q.map(function (q) { return q.id; });
+    freshlyFinished = true;
     st.wrongCount = Q.reduce(function (n, q, i) {
       return n + (st.pick[i] !== undefined && st.pick[i] !== q.correct_option_id ? 1 : 0);
     }, 0);
@@ -1298,6 +1316,9 @@
     st.done = true;
     st.ranOut = ranOut;
     st.endedAt = Date.now();
+    st.questionIds = Q.map(function (q) { return q.id; });
+    if (more && papers[more]) st.moreRev = papers[more].rev;
+    freshlyFinished = true;
     st.wrongCount = Q.reduce(function (n, q, i) {
       return n + (st.pick[i] !== undefined && st.pick[i] !== q.correct_option_id ? 1 : 0);
     }, 0);
@@ -1368,6 +1389,73 @@
     wireResult(t);
     paintAuthBits(root);
     animateResultArt();
+    if (freshlyFinished && !restored) persistFullResult();
+  }
+
+  function persistFullResult() {
+    if (!window.akSavedResult) return;
+    var box = document.createElement('div');
+    box.className = 'authnotice';
+    box.innerHTML = '<span role="status">Saving your full result…</span> <button type="button" class="cbt-btn" hidden>Try saving again</button>';
+    root.appendChild(box);
+    var message = $('span', box), retry = $('button', box);
+    // This is answer state and question ids only, never question text or explanations.
+    var record = JSON.parse(JSON.stringify(st));
+    function send() {
+      retry.hidden = true;
+      message.textContent = 'Saving your full result…';
+      savingResult = window.akSavedResult.save(location.pathname + location.search, reviewBase(), record)
+        .then(function (signedIn) {
+          box.hidden = !signedIn;
+          if (signedIn) message.textContent = 'Full result saved. Open Last Result on your dashboard to review it again.';
+          return true;
+        }, function () {
+          message.textContent = 'Your result is still here, but we could not save it to your account. Please try saving again.';
+          retry.hidden = false;
+          return false;
+        });
+    }
+    retry.addEventListener('click', send);
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (!a || !savingResult || !root.contains(a)) return;
+      var url = new URL(a.href, location.origin);
+      if (url.origin !== location.origin || a.target) return;
+      e.preventDefault();
+      savingResult.then(function (saved) {
+        if (saved || url.pathname !== '/dashboard/') location.href = url.href;
+      });
+    });
+    send();
+  }
+
+  function savedUnavailable(message) {
+    root.innerHTML = '<div class="cbt-start"><h1>Full result unavailable</h1><p class="lede">' +
+      esc(message) + '</p><p><a class="btn" href="/dashboard/">Back to My Dashboard</a></p></div>';
+    var band = document.querySelector('.pagehead');
+    if (band) band.style.display = 'none';
+  }
+
+  function savedQuestions(record) {
+    if (!validFor(record)) return [];
+    if (record.moreRev != null && (!papers[record.more] || papers[record.more].rev !== record.moreRev)) return [];
+    var pool = CUSTOM ? paper.questions.concat(paper.extra) : questionsFor(10000, record.more || '');
+    var ids = Object.create(null);
+    pool.forEach(function (q) { ids[q.id] = q; });
+    var result = record.questionIds.map(function (id) { return ids[id]; }).filter(Boolean);
+    return result.length === record.count ? result : [];
+  }
+
+  function showSaved() {
+    st = JSON.parse(JSON.stringify(restored.state));
+    more = st.more || '';
+    Q = savedQuestions(st);
+    if (!Q.length) {
+      savedUnavailable('This paper has changed since you took the test. Its saved answers cannot be matched to the current questions.');
+      return;
+    }
+    if (root.getAttribute('data-mode') === 'review') showReview();
+    else showResult();
   }
 
   /* Decorative art plays once. The matching still is present before loading and after playback. */
@@ -1902,6 +1990,7 @@
      ek hi page sabke liye) wo data-review-href deta hai, jaise /exams/net/paper-1-pyqs/paper/review/?id=<set>. Attribute na ho to
      bilkul purana tarika. `extra` (jaise only=wrong) ?/& dekh kar judta hai. */
   function reviewBase() {
+    if (restored) return window.akSavedResult.link(restored.review_url, restored.state);
     return root.getAttribute('data-review-href') || (location.pathname.replace(/\/+$/, '') + '/review/');
   }
   function reviewUrl(extra) {
@@ -2147,6 +2236,7 @@
      koi asar na pade. Sirf is browser me, aakhri dus attempt.
      --------------------------------------------------------- */
   function history(right) {
+    if (restored) return { banner: '', chart: '' };
     /* Sirf-galat wali dobara-koshish set ki history me nahi jati: uska
        total alag hota hai (4 me se 4), aur wo poore paper ke 38 me se 50
        ke saath ek hi chart me rakhna galat tasveer deta hai. */
@@ -2484,8 +2574,9 @@
       grid.addEventListener('click', function (e) {
         var cell = e.target.closest('[data-go]');
         if (!cell) return;
-        location.href = reviewBase() + '#q' +
-          (+cell.getAttribute('data-go') + 1);
+        var target = reviewBase() + '#q' + (+cell.getAttribute('data-go') + 1);
+        if (savingResult) savingResult.then(function () { location.href = target; });
+        else location.href = target;
       });
     }
 
@@ -2494,8 +2585,16 @@
 
     var again = $('#cbtAgain');
     if (again) {
-      again.addEventListener('click', function () {
-        try { localStorage.removeItem(key); } catch (e) {}
+      again.addEventListener('click', async function () {
+        if (savingResult && !await savingResult) return;
+        if (restored && !CUSTOM) {
+          var url = new URL(restored.test_url, location.origin);
+          url.searchParams.delete('saved'); url.searchParams.delete('only');
+          url.searchParams.set('fresh', '1');
+          location.href = url.pathname + url.search;
+          return;
+        }
+        if (!restored) { try { localStorage.removeItem(key); } catch (e) {} }
         location.href = CUSTOM ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/')
                                : location.pathname;
       });
@@ -2526,7 +2625,8 @@
 
     st = done;
     more = st.more || '';
-    Q = CUSTOM ? questionsOfRecord(st) : questionsFor(st.count || paper.questions.length, more);
+    Q = restored ? savedQuestions(st) : CUSTOM ? questionsOfRecord(st) : questionsFor(st.count || paper.questions.length, more);
+    if (restored && !Q.length) { savedUnavailable('This paper has changed since you took the test. Its saved answers cannot be matched to the current questions.'); return; }
 
     var right = 0, wrong = 0, skipped = 0;
     Q.forEach(function (q, i) {
@@ -2548,7 +2648,7 @@
           '<span>' + right + ' right · ' + wrong + ' wrong · ' + skipped + ' unanswered</span></p>' +
         '<div class="cbt-revacts">' +
           (wrong ? '<button type="button" class="cbt-btn is-lead" id="cbtCards">Take them one at a time</button>' : '') +
-          '<a class="cbt-btn" href="' + esc(root.getAttribute('data-back') || '/quizzes/mcq/') +
+          '<a class="cbt-btn" href="' + esc(restored ? window.akSavedResult.link(restored.test_url, restored.state) : root.getAttribute('data-back') || '/quizzes/mcq/') +
             '">Back to the score board</a>' +
         '</div>' +
       '</div>' +
@@ -2706,6 +2806,7 @@
 
   /* --------------------------------------------------------- */
   function save() {
+    if (restored) return;
     st.setId = paper.setId;
     st.count = Q.length;
     st.level = paper.level;
@@ -2724,6 +2825,7 @@
   }
 
   function read() {
+    if (restored) return validFor(restored.state) ? JSON.parse(JSON.stringify(restored.state)) : null;
     try {
       var raw = localStorage.getItem(key);
       var d = raw ? JSON.parse(raw) : null;
@@ -2746,9 +2848,33 @@
     }).catch(function () { load(); });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
+  async function startEngine() {
+    if (savedToken) {
+      root.innerHTML = '<p role="status">Loading your full result…</p>';
+      try {
+        restored = await window.akSavedResult.latest();
+        if (!restored || String(restored.ended_at) !== savedToken) {
+          savedUnavailable('Only your latest saved test is available. Open Last Result on your dashboard.'); return;
+        }
+        var expected = root.getAttribute('data-mode') === 'review' ? restored.review_url : restored.test_url;
+        if (new URL(expected, location.origin).pathname !== location.pathname || restored.state.setId !== (CUSTOM ? AGE + '-custom' : SET_ID)) {
+          savedUnavailable('This is not the page for your latest test. Open Last Result on your dashboard.'); return;
+        }
+        window.akAuth.client.auth.onAuthStateChange(function (event, session) {
+          if (!session || session.user.id !== restored.user_id) {
+            root.innerHTML = '';
+            location.replace('/dashboard/last-result/');
+          }
+        });
+      } catch (e) {
+        savedUnavailable('We could not load your saved test. Check your login and connection, then try again.'); return;
+      }
+    }
     boot();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startEngine);
+  } else {
+    startEngine();
   }
 })();

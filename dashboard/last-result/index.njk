@@ -44,7 +44,8 @@
         <div><dt>Unanswered</dt><dd id="resultUnanswered"></dd></div>
         <div><dt>Correct percentage</dt><dd id="resultPercent"></dd></div>
       </dl>
-      <p class="last-result-note">The percentage is based on all questions. Negative marking is not included. Question-by-question review is available from the test page in the browser where you took it.</p>
+      <p class="last-result-note">This older test has only a saved summary. Its selected answers were not saved to your account. For a full review, open the test in the browser where you took it. Your next submitted test will save its full result here.</p>
+      <p class="last-result-note">The percentage above is based on all questions and excludes negative marking.</p>
     </section>
     <div class="dashactions">
       <button id="resultRetry" type="button" class="btn" hidden>Try again</button>
@@ -55,6 +56,7 @@
 </main>
 <footer class="site-footer"></footer>
 <script type="application/json" id="resultNames">{{ lastResultNames.json | safe }}</script>
+<script src="/assets/saved-result.js" defer></script>
 <script src="/assets/last-result.js" defer></script>
 </body>
 </html>
