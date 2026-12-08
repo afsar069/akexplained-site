@@ -1,0 +1,1694 @@
+{
+  "setId": "up-tgt-mock-test-6",
+  "rev": 1,
+  "ageName": "UP TGT English",
+  "setNumber": 6,
+  "setName": "Mock Test 6",
+  "level": "medium",
+  "levelName": "Full paper",
+  "questions": [
+    {
+      "id": "up-tgt-mock-6-001",
+      "question": "Which historical rebellion provides the background to The White Doe of Rylstone?",
+      "options": [
+        "The Monmouth Rebellion in 1685",
+        "The Jacobite Rising of 1745",
+        "The Rising of the North in 1569",
+        "The Pilgrimage of Grace in 1536"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The poem concerns the Norton family and the northern rebellion against Elizabeth I in 1569.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-002",
+      "question": "In the First Player's speech about the fall of Troy, which warrior kills Priam?",
+      "options": [
+        "Aeneas",
+        "Ulysses",
+        "Pyrrhus",
+        "Hector"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The speech recounts Pyrrhus's slaughter of the aged Priam.",
+      "topicId": "hamlet",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-003",
+      "question": "Choose the correct past participle of 'freeze'.",
+      "options": [
+        "freezen",
+        "frozen",
+        "froze",
+        "freezed"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Freeze has the forms freeze, froze, frozen.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-004",
+      "question": "Who holds the sword upon which Brutus runs at Philippi?",
+      "options": [
+        "Dardanius",
+        "Volumnius",
+        "Strato",
+        "Clitus"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Strato finally agrees to hold Brutus's sword.",
+      "topicId": "julius-caesar",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-005",
+      "question": "What is the name of Orlando's elder brother who initially mistreats him?",
+      "options": [
+        "Silvius",
+        "Le Beau",
+        "Oliver",
+        "Corin"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Oliver deprives Orlando of the upbringing appropriate to his rank.",
+      "topicId": "as-you-like-it",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-006",
+      "question": "Which city is ruled by Theseus in the play?",
+      "options": [
+        "Corinth",
+        "Sparta",
+        "Athens",
+        "Thebes"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The play opens at the court of Theseus in Athens.",
+      "topicId": "a-midsummer-nights-dream",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-007",
+      "question": "Choose the appropriate verb form after 'cannot help': When I hear that story, I cannot help ___.",
+      "options": [
+        "laughs",
+        "laughing",
+        "to laugh",
+        "laughed"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Cannot help in the sense of being unable to refrain takes an -ing complement.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-008",
+      "question": "Which human character is formed before Eve in Milton's epic?",
+      "options": [
+        "Abel",
+        "Adam",
+        "Cain",
+        "Noah"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Adam is created before Eve in the narrative.",
+      "topicId": "paradise-lost",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-009",
+      "question": "Choose the standard question tag: Nobody called, ___?",
+      "options": [
+        "did they",
+        "didn't they",
+        "does nobody",
+        "did he not"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Nobody gives the clause negative force, so the tag is positive; singular they is natural.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-010",
+      "question": "Choose the correct preposition: The new regulations exempt small firms ___ this requirement.",
+      "options": [
+        "from",
+        "of",
+        "at",
+        "with"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Exempt someone from a requirement is the standard construction.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-011",
+      "question": "Choose the synonym of 'recondite'.",
+      "options": [
+        "Familiar",
+        "Trivial",
+        "Obvious",
+        "Obscure"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Recondite describes knowledge difficult to understand or little known.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-012",
+      "question": "Which child sets out to fetch a doctor in The Idiot Boy?",
+      "options": [
+        "Peter Bell",
+        "Johnny",
+        "Harry Gill",
+        "Luke"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Betty Foy sends her son Johnny to obtain medical help.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-013",
+      "question": "What is a line or group of lines repeated at intervals in a poem called?",
+      "options": [
+        "Epigraph",
+        "Dedication",
+        "Refrain",
+        "Prologue"
+      ],
+      "correct_option_id": 2,
+      "explanation": "A refrain recurs at intervals, often at stanza endings.",
+      "topicId": "refrain"
+    },
+    {
+      "id": "up-tgt-mock-6-014",
+      "question": "Who is the counsel for the Crown in Justice?",
+      "options": [
+        "Walter How",
+        "Harold Cleaver",
+        "Robert Cokeson",
+        "Hector Frome"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Cleaver conducts the prosecution, while Frome defends Falder.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-015",
+      "question": "Which description best fits free verse?",
+      "options": [
+        "Verse composed entirely of quatrains",
+        "Verse without a regular prescribed metre or rhyme scheme",
+        "Verse restricted to ten syllables per line",
+        "Verse written only in rhyming couplets"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Free verse need not follow a regular metrical or rhyme pattern.",
+      "topicId": "free-verse"
+    },
+    {
+      "id": "up-tgt-mock-6-016",
+      "question": "Which word describes a statement that appears self-evident and adds little information?",
+      "options": [
+        "Truism",
+        "Solecism",
+        "Aphorism",
+        "Euphemism"
+      ],
+      "correct_option_id": 0,
+      "explanation": "A truism is an obvious statement often not worth stating.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-017",
+      "question": "What was the name of the witch's former home before she was banished to the island?",
+      "options": [
+        "Naples",
+        "Tunis",
+        "Argier (Algiers)",
+        "Alexandria"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Prospero identifies Argier as the place from which Sycorax was banished.",
+      "topicId": "the-tempest",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-018",
+      "question": "What is an introductory section preceding the main action of a drama called?",
+      "options": [
+        "Climax",
+        "Prologue",
+        "Denouement",
+        "Epilogue"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A prologue introduces the action or provides background before it begins.",
+      "topicId": "prologue"
+    },
+    {
+      "id": "up-tgt-mock-6-019",
+      "question": "In Michael, what unfinished structure becomes a symbol of the covenant between father and son?",
+      "options": [
+        "A sheepfold",
+        "A chapel",
+        "A mill",
+        "A bridge"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The unfinished sheepfold marks Michael's broken hopes for Luke.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-020",
+      "question": "What is the repetition of the same word or phrase at the ends of successive clauses called?",
+      "options": [
+        "Assonance",
+        "Epistrophe",
+        "Polysyndeton",
+        "Anaphora"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Epistrophe repeats language in clause-final position.",
+      "topicId": "epistrophe"
+    },
+    {
+      "id": "up-tgt-mock-6-021",
+      "question": "Which book of the twelve-book epic opens with Satan already in Hell after the defeat in Heaven?",
+      "options": [
+        "Book I",
+        "Book III",
+        "Book VIII",
+        "Book V"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Book I begins with the fallen angels lying in Hell.",
+      "topicId": "paradise-lost",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-022",
+      "question": "Choose the correct passive with a causative perception verb: The witnesses saw the suspect leave the building.",
+      "options": [
+        "The suspect was seen leave the building.",
+        "The suspect was seeing to leave the building.",
+        "The suspect was seen to leave the building.",
+        "The suspect was seen to left the building."
+      ],
+      "correct_option_id": 2,
+      "explanation": "The passive of see plus object and bare infinitive normally restores to before the infinitive.",
+      "topicId": "grammar-and-syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-023",
+      "question": "In 'The more you practise, the more confident you become', which construction links two comparative clauses?",
+      "options": [
+        "Existential construction",
+        "Cleft construction",
+        "Free indirect speech",
+        "Comparative correlative"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The comparative correlative expresses proportional change between two variables.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-024",
+      "question": "Which noun derived from 'permit' means authorisation to do something?",
+      "options": [
+        "Permitment",
+        "Permission",
+        "Permissiveness",
+        "Permissal"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Permission is the conventional abstract noun denoting consent.",
+      "topicId": "morphology-linguistics"
+    },
+    {
+      "id": "up-tgt-mock-6-025",
+      "question": "Who encourages Sir Andrew Aguecheek to challenge Cesario?",
+      "options": [
+        "Antonio",
+        "Malvolio",
+        "Sebastian",
+        "Sir Toby Belch"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sir Toby manipulates Sir Andrew into the proposed duel.",
+      "topicId": "twelfth-night",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-026",
+      "question": "Which son of Gloucester is legitimate?",
+      "options": [
+        "Edgar",
+        "Curan",
+        "Edmund",
+        "Oswald"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Edgar is Gloucester's legitimate son and heir.",
+      "topicId": "king-lear",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-027",
+      "question": "Identify the structural device in this invented example: We shape our tools; our tools shape us.",
+      "options": [
+        "Anaphora",
+        "Euphemism",
+        "Chiasmus",
+        "Apostrophe"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Chiasmus reverses the order of corresponding elements in the second clause.",
+      "topicId": "chiasmus"
+    },
+    {
+      "id": "up-tgt-mock-6-028",
+      "question": "Which sentence contains an existential construction with there as a dummy subject?",
+      "options": [
+        "There, she found the missing file.",
+        "We arrived there at noon.",
+        "There appear to be several errors in the report.",
+        "The keys are there."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Existential there introduces the existence of several errors rather than indicating place.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-029",
+      "question": "What bird's song triggers Susan's visions of the countryside in The Reverie of Poor Susan?",
+      "options": [
+        "A thrush",
+        "A skylark",
+        "A cuckoo",
+        "A nightingale"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The thrush's song in the city evokes a rural landscape for Susan.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-030",
+      "question": "Where is Christ placed for the final temptation in Book IV?",
+      "options": [
+        "The banks of the Jordan",
+        "The pinnacle of the Temple",
+        "The summit of Mount Sinai",
+        "The gates of Jerusalem"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Satan places Christ on the Temple pinnacle; Christ refuses to test God.",
+      "topicId": "paradise-regained",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-031",
+      "question": "Choose the antonym of 'equanimity'.",
+      "options": [
+        "Composure",
+        "Serenity",
+        "Agitation",
+        "Self-possession"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Equanimity is calmness under pressure; agitation is its opposite.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-032",
+      "question": "Which companion of Ithuriel helps discover Satan crouching near Eve?",
+      "options": [
+        "Uriel",
+        "Raphael",
+        "Abdiel",
+        "Zephon"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Gabriel assigns Ithuriel and Zephon to search the garden.",
+      "topicId": "paradise-lost",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-033",
+      "question": "Choose the word meaning a person who dislikes humankind.",
+      "options": [
+        "Misanthrope",
+        "Misologist",
+        "Philanthropist",
+        "Misogynist"
+      ],
+      "correct_option_id": 0,
+      "explanation": "A misanthrope dislikes or distrusts humanity generally.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-034",
+      "question": "Which of Wordsworth's collections, published in 1807, contains many of his best-known shorter lyrics?",
+      "options": [
+        "Descriptive Sketches",
+        "The Borderers",
+        "Poems, in Two Volumes",
+        "The Excursion"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Poems, in Two Volumes appeared in 1807.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-035",
+      "question": "Which sentence contains a verbless subordinate clause with concessive force?",
+      "options": [
+        "She was exhausted after climbing.",
+        "The exhausted climber stopped.",
+        "Though exhausted, she continued the climb.",
+        "She climbed until she felt exhausted."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Though exhausted has no overt verb and expresses concession.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-036",
+      "question": "Which wrestler is defeated by Orlando at court?",
+      "options": [
+        "Silvius",
+        "Corin",
+        "Charles",
+        "William"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Charles wrestles Orlando before the Duke and the ladies.",
+      "topicId": "as-you-like-it",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-037",
+      "question": "Which Romantic poet wrote the narrative poem Lamia?",
+      "options": [
+        "Robert Southey",
+        "William Blake",
+        "John Keats",
+        "Lord Byron"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Lamia is a narrative poem by Keats published in 1820.",
+      "topicId": "john-keats",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-038",
+      "question": "What is the name of Duncan's younger son?",
+      "options": [
+        "Lennox",
+        "Fleance",
+        "Angus",
+        "Donalbain"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Donalbain is Malcolm's younger brother.",
+      "topicId": "macbeth",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-039",
+      "question": "Which watchman is relieved by Barnardo in the opening scene?",
+      "options": [
+        "Marcellus",
+        "Reynaldo",
+        "Horatio",
+        "Francisco"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Francisco leaves his post when Barnardo arrives.",
+      "topicId": "hamlet",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-040",
+      "question": "Which word is an adverb in 'The patient recovered slowly'?",
+      "options": [
+        "recovered",
+        "the",
+        "patient",
+        "slowly"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Slowly modifies the verb recovered.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-041",
+      "question": "A stanza consisting of four lines is termed a what?",
+      "options": [
+        "Quatrain",
+        "Sestet",
+        "Tercet",
+        "Octave"
+      ],
+      "correct_option_id": 0,
+      "explanation": "A quatrain is a four-line stanza.",
+      "topicId": "quatrain"
+    },
+    {
+      "id": "up-tgt-mock-6-042",
+      "question": "Choose the correct form: This is the first time I ___ this museum.",
+      "options": [
+        "have visited",
+        "am visit",
+        "will visited",
+        "had visit"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The present perfect naturally follows this is the first time for an experience up to now.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-043",
+      "question": "Who is the reigning king of Denmark when Hamlet returns from Wittenberg?",
+      "options": [
+        "Fortinbras",
+        "Claudius",
+        "Laertes",
+        "Polonius"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Claudius has succeeded his brother and married Gertrude.",
+      "topicId": "hamlet",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-044",
+      "question": "Which metrical foot consists of two stressed syllables?",
+      "options": [
+        "Anapaest",
+        "Spondee",
+        "Trochee",
+        "Pyrrhic"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A spondee is conventionally represented by two stresses.",
+      "topicId": "spondee"
+    },
+    {
+      "id": "up-tgt-mock-6-045",
+      "question": "Which Galsworthy title is the second novel in A Modern Comedy?",
+      "options": [
+        "In Chancery",
+        "The Silver Spoon",
+        "Swan Song",
+        "To Let"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Silver Spoon follows The White Monkey and precedes Swan Song.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-046",
+      "question": "Complete: The audience burst ___ laughter when the curtain fell.",
+      "options": [
+        "over",
+        "into",
+        "with",
+        "on"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Burst into laughter is an established expression for sudden laughter.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-047",
+      "question": "In 'She seems to understand the problem', what is the role of she in the construction?",
+      "options": [
+        "Direct object of seems",
+        "Subject complement of understand",
+        "Raised subject of seems",
+        "Indirect object of understand"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The subject of seems is understood as the subject of the embedded infinitival clause to understand the problem.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-048",
+      "question": "Which Oxford college did John Galsworthy attend?",
+      "options": [
+        "Merton College",
+        "Magdalen College",
+        "Balliol College",
+        "New College"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Galsworthy studied law at New College, Oxford.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-049",
+      "question": "Which name does Iago use for the imaginary person he claims Cassio addressed in his sleep?",
+      "options": [
+        "Desdemona",
+        "Bianca",
+        "Emilia",
+        "Brabantio"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iago fabricates a dream in which Cassio supposedly speaks to Desdemona.",
+      "topicId": "othello",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-050",
+      "question": "Identify the subordinate clause in 'The book that you lent me is fascinating'.",
+      "options": [
+        "is fascinating",
+        "The book is fascinating",
+        "The book",
+        "that you lent me"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The relative clause modifies book.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-051",
+      "question": "What does 'to miss the boat' mean idiomatically?",
+      "options": [
+        "To lose an opportunity",
+        "To travel abroad",
+        "To make an unexpected profit",
+        "To change one's opinion"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Missing the boat figuratively means missing a chance.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-052",
+      "question": "Choose the correct preposition: The key belongs ___ my neighbour.",
+      "options": [
+        "for",
+        "to",
+        "with",
+        "at"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The verb belong in this sense takes to.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-053",
+      "question": "Choose the indirect report: Arun asked me, 'Have you seen my umbrella?'",
+      "options": [
+        "Arun asked me whether had I seen his umbrella.",
+        "Arun asked me that I had seen his umbrella.",
+        "Arun asked me whether I had seen his umbrella.",
+        "Arun asked me have I seen his umbrella."
+      ],
+      "correct_option_id": 2,
+      "explanation": "A reported yes-no question uses a whether clause with statement word order and normal backshift.",
+      "topicId": "grammar-and-syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-054",
+      "question": "Choose the correct form for a past counterfactual after 'wish': I wish I ___ the warning yesterday.",
+      "options": [
+        "would heed yesterday",
+        "have heeded tomorrow",
+        "heeded tomorrow",
+        "had heeded"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Past perfect expresses regret about an unreal past event.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-055",
+      "question": "Choose the correct conjunction: She checked the address twice ___ she would not get lost.",
+      "options": [
+        "unless",
+        "even though",
+        "whereas",
+        "so that"
+      ],
+      "correct_option_id": 3,
+      "explanation": "So that introduces the intended purpose of checking the address.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-056",
+      "question": "Choose the correctly spelled word for a person receiving a letter.",
+      "options": [
+        "Recipient",
+        "Recepient",
+        "Recippient",
+        "Recipiant"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Recipient is the standard spelling.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-057",
+      "question": "Which Roman emperor's world is shown to Christ in the fourth book as part of the temptation?",
+      "options": [
+        "Caligula",
+        "Augustus",
+        "Nero",
+        "Tiberius"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The imperial Rome displayed to Christ is ruled by Tiberius.",
+      "topicId": "paradise-regained",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-058",
+      "question": "Which Italian city was the home of Galileo whom Milton visited during his continental tour?",
+      "options": [
+        "Florence",
+        "Genoa",
+        "Turin",
+        "Venice"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Milton visited Galileo near Florence during his travels in Italy.",
+      "topicId": "john-milton",
+      "periodId": "caroline"
+    },
+    {
+      "id": "up-tgt-mock-6-059",
+      "question": "Who serves as Juliet's trusted domestic attendant and confidante?",
+      "options": [
+        "Rosaline",
+        "Lady Montague",
+        "The Nurse",
+        "The Apothecary"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Nurse assists Juliet in her relationship with Romeo.",
+      "topicId": "romeo-and-juliet",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-060",
+      "question": "Choose the standard plural of 'thesis'.",
+      "options": [
+        "theses",
+        "thesis's",
+        "thesises",
+        "thesies"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Thesis has the Greek-derived plural theses.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-061",
+      "question": "Which animal does Sir Walter hunt in Hart-Leap Well?",
+      "options": [
+        "A stag",
+        "A fox",
+        "A hare",
+        "A wild boar"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The hart, an adult male deer, is pursued by Sir Walter.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-062",
+      "question": "Which mechanical is assigned the role of Moonshine?",
+      "options": [
+        "Snout",
+        "Starveling",
+        "Snug",
+        "Flute"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Robin Starveling represents Moonshine in the entertainment.",
+      "topicId": "a-midsummer-nights-dream",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-063",
+      "question": "Which character in Justice serves as prison chaplain?",
+      "options": [
+        "Hugh Miller",
+        "Wister",
+        "Wooder",
+        "Captain Danson"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Hugh Miller is identified as the prison chaplain in the cast list.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-064",
+      "question": "Choose the synonym of 'resilient'.",
+      "options": [
+        "Indifferent to change",
+        "Able to recover",
+        "Easily offended",
+        "Permanently weakened"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Resilience is the capacity to recover from difficulty.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-065",
+      "question": "What is the name of Shylock's servant who leaves to serve Bassanio?",
+      "options": [
+        "Leonardo",
+        "Launcelot Gobbo",
+        "Tubal",
+        "Salerio"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Launcelot transfers his service from Shylock to Bassanio.",
+      "topicId": "the-merchant-of-venice",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-066",
+      "question": "Choose the correct completion: She has difficulty ___ unfamiliar handwriting.",
+      "options": [
+        "reading",
+        "to reading",
+        "to be read",
+        "read"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The construction have difficulty is followed by an -ing form.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-067",
+      "question": "Choose the correct spelling of the word meaning a temporary pause in activity.",
+      "options": [
+        "Hiattus",
+        "Hiyatus",
+        "Haitus",
+        "Hiatus"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Hiatus is the accepted spelling.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-068",
+      "question": "In We Are Seven, how many of the little girl's brothers and sisters have died?",
+      "options": [
+        "Four",
+        "Two",
+        "One",
+        "Three"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The girl describes two deceased siblings whose graves lie in the churchyard.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-069",
+      "question": "On the second day of the war in Heaven, what do the loyal angels use to overwhelm the rebels' artillery?",
+      "options": [
+        "Chains",
+        "Wings of fire",
+        "Floodwaters",
+        "Mountains"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Book VI describes the loyal angels uprooting mountains and hurling them at the rebels.",
+      "topicId": "paradise-lost",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-070",
+      "question": "What does the third apparition carry in Act IV, scene i?",
+      "options": [
+        "A tree",
+        "A severed head",
+        "A dagger",
+        "A torch"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The crowned child holds a tree, anticipating the prophecy about Birnam Wood.",
+      "topicId": "macbeth",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-071",
+      "question": "Which sentence contains a restrictive appositive rather than a supplementary one?",
+      "options": [
+        "The poet John Milton wrote Paradise Lost.",
+        "John Milton, a poet, wrote Paradise Lost.",
+        "John Milton wrote an epic.",
+        "The poem, an epic, was published in 1667."
+      ],
+      "correct_option_id": 0,
+      "explanation": "John Milton identifies which poet is meant without a comma-delimited supplement.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-072",
+      "question": "Choose the determiner: Both bicycles are mine; ___ belongs to my brother.",
+      "options": [
+        "both",
+        "every",
+        "neither",
+        "all"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Neither refers to not one of two alternatives.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-073",
+      "question": "Choose the correct verb form: The manager made the assistants ___ the inventory again.",
+      "options": [
+        "to check",
+        "checked",
+        "checking",
+        "check"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Active causative make takes an object followed by a bare infinitive.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-074",
+      "question": "Which novel concludes the A Modern Comedy trilogy?",
+      "options": [
+        "Swan Song",
+        "The Silver Spoon",
+        "In Chancery",
+        "The White Monkey"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Swan Song is the third novel after The White Monkey and The Silver Spoon.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-075",
+      "question": "What is Wooder's position in the prison scenes of Justice?",
+      "options": [
+        "Chief warder",
+        "Visiting magistrate",
+        "Prison doctor",
+        "Prison governor"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The cast list identifies Wooder as a chief warder.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-076",
+      "question": "Which minor character tells Edmund about the expected conflict between Albany and Cornwall in Act II, scene i?",
+      "options": [
+        "Oswald",
+        "The Fool",
+        "Curan",
+        "A Gentleman"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Curan mentions rumours of war between the two dukes.",
+      "topicId": "king-lear",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-077",
+      "question": "Complete: I prefer tea ___ coffee.",
+      "options": [
+        "than",
+        "to",
+        "over than",
+        "from"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Prefer X to Y is the standard comparative construction.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-078",
+      "question": "A narrative explicitly reflecting on its own construction as fiction is best described as what?",
+      "options": [
+        "Naturalism",
+        "Regionalism",
+        "Pastoral",
+        "Metafiction"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Metafiction draws attention to its own status as an invented narrative.",
+      "topicId": "metafiction"
+    },
+    {
+      "id": "up-tgt-mock-6-079",
+      "question": "Which nobleman arrives in Act IV to tell Macduff about the murder of his family?",
+      "options": [
+        "Caithness",
+        "Angus",
+        "Ross",
+        "Menteith"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Ross reports the slaughter of Macduff's household in England.",
+      "topicId": "macbeth",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-080",
+      "question": "Choose the antonym of 'candid' in the sense of frank.",
+      "options": [
+        "Evasive",
+        "Forthright",
+        "Sincere",
+        "Open"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Evasive speech avoids direct disclosure.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-081",
+      "question": "Choose the correct adjective: This task is ___ than the previous one.",
+      "options": [
+        "difficulter",
+        "most difficult",
+        "difficultest",
+        "more difficult"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The comparative of difficult is formed with more.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-082",
+      "question": "What is meant by 'to beard the lion in his den'?",
+      "options": [
+        "To confront a powerful opponent on their own ground",
+        "To flatter a superior for advantage",
+        "To conceal a dangerous secret",
+        "To avoid a dispute by retreating"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The idiom means daringly confronting someone in their own territory.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-083",
+      "question": "Which literary model does Milton explicitly discuss in his prefatory note on tragedy?",
+      "options": [
+        "Roman satire",
+        "Medieval romance",
+        "Elizabethan chronicle drama",
+        "Ancient Greek tragedy"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The preface discusses Greek tragedy, including Aeschylus, Sophocles and Euripides.",
+      "topicId": "samson-agonistes",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-084",
+      "question": "Which prefix in 'submarine' indicates a position below?",
+      "options": [
+        "ine-",
+        "sur-",
+        "mar-",
+        "sub-"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sub- means under or below.",
+      "topicId": "morphology-linguistics"
+    },
+    {
+      "id": "up-tgt-mock-6-085",
+      "question": "Which city is the setting for Caesar's assassination in the play?",
+      "options": [
+        "Athens",
+        "Rome",
+        "Sardis",
+        "Alexandria"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The conspirators assassinate Caesar in Rome.",
+      "topicId": "julius-caesar",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-086",
+      "question": "What is the function of 'Having completed the survey' in 'Having completed the survey, Mira analysed the results'?",
+      "options": [
+        "Direct object",
+        "Subject complement",
+        "Supplementary participial clause expressing prior action",
+        "Finite relative clause"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The perfect participial clause indicates completion before the main-clause action.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-087",
+      "question": "Choose the correct transformation using 'too': The box is so heavy that I cannot lift it.",
+      "options": [
+        "The box is too heavy for I lift.",
+        "The box is heavy too to lift me.",
+        "The box is too heavy that I lift it.",
+        "The box is too heavy for me to lift."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Too + adjective + for + object pronoun + infinitive expresses excessive degree.",
+      "topicId": "grammar-and-syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-088",
+      "question": "Which of these languages did Milton use for a substantial body of his early poetry as well as English?",
+      "options": [
+        "Latin",
+        "Arabic",
+        "Swedish",
+        "Russian"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Milton composed numerous Latin poems alongside his English writing.",
+      "topicId": "john-milton",
+      "periodId": "caroline"
+    },
+    {
+      "id": "up-tgt-mock-6-089",
+      "question": "Choose the correct completion using inversion after a fronted negative adverbial: Under no circumstances ___ the password.",
+      "options": [
+        "you should reveal",
+        "you reveals",
+        "should you reveal",
+        "should you reveals"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Under no circumstances requires subject-auxiliary inversion in this fronted construction.",
+      "topicId": "grammar-and-syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-090",
+      "question": "In the 1850 version of The Prelude, how many books are there?",
+      "options": [
+        "Twelve",
+        "Thirteen",
+        "Ten",
+        "Fourteen"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The posthumously published 1850 version contains fourteen books.",
+      "topicId": "the-prelude",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-091",
+      "question": "Choose the correct form in a formal concessive construction: Be that as it ___, we must proceed.",
+      "options": [
+        "is may",
+        "can be",
+        "may",
+        "might be"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Be that as it may is a fixed concessive expression meaning nevertheless.",
+      "topicId": "grammar-and-syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-092",
+      "question": "What does Ferdinand carry as a task imposed by Prospero?",
+      "options": [
+        "Fishing nets",
+        "Barrels of wine",
+        "Books of magic",
+        "Logs"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Prospero requires Ferdinand to carry and pile logs.",
+      "topicId": "the-tempest",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-093",
+      "question": "Which metrical foot contains two unstressed syllables followed by a stressed syllable?",
+      "options": [
+        "Dactyl",
+        "Anapaest",
+        "Iamb",
+        "Amphibrach"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The anapaestic pattern is unstressed, unstressed, stressed.",
+      "topicId": "anapest"
+    },
+    {
+      "id": "up-tgt-mock-6-094",
+      "question": "Which relative of Desdemona arrives in Cyprus with letters from Venice?",
+      "options": [
+        "Roderigo",
+        "Cassio",
+        "Montano",
+        "Lodovico"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Lodovico brings instructions from Venice and witnesses Othello's conduct.",
+      "topicId": "othello",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-095",
+      "question": "Choose the passive equivalent of 'They must submit the form before noon.'",
+      "options": [
+        "The form must have been submitted tomorrow.",
+        "The form must be submitted before noon.",
+        "The form must submit before noon.",
+        "The form must being submitted before noon."
+      ],
+      "correct_option_id": 1,
+      "explanation": "A modal passive uses must + be + past participle.",
+      "topicId": "grammar-and-syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-096",
+      "question": "Which dramatic term denotes a concluding address after the main action has ended?",
+      "options": [
+        "Exposition",
+        "Epilogue",
+        "Prologue",
+        "Complication"
+      ],
+      "correct_option_id": 1,
+      "explanation": "An epilogue follows the main dramatic action and can address the audience directly.",
+      "topicId": "epilogue"
+    },
+    {
+      "id": "up-tgt-mock-6-097",
+      "question": "Which office did Prospero hold before his exile?",
+      "options": [
+        "Duke of Milan",
+        "Governor of Cyprus",
+        "King of Naples",
+        "Duke of Venice"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Prospero was the rightful Duke of Milan before Antonio usurped him.",
+      "topicId": "the-tempest",
+      "periodId": "jacobean-era"
+    },
+    {
+      "id": "up-tgt-mock-6-098",
+      "question": "What form does Satan assume while he observes Adam and Eve from the Tree of Life in Book IV?",
+      "options": [
+        "A peacock",
+        "A cormorant",
+        "A dove",
+        "A raven"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In Book IV Satan perches on the Tree of Life in the form of a cormorant.",
+      "topicId": "paradise-lost",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-099",
+      "question": "In 'She found the instructions difficult to follow', what is the function of 'to follow' within the adjective phrase?",
+      "options": [
+        "Direct object of found",
+        "Finite adverbial clause",
+        "Infinitival complement of difficult",
+        "Subject of the sentence"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The infinitival clause complements the adjective difficult.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-100",
+      "question": "Choose the correct possessive pronoun: This umbrella is ___.",
+      "options": [
+        "she",
+        "hers",
+        "herself",
+        "her"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Hers can stand independently as a possessive pronoun.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-101",
+      "question": "Who is the secretary of the company in Strife?",
+      "options": [
+        "Henry Tench",
+        "David Roberts",
+        "Simon Harness",
+        "Oliver Wanklin"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Henry Tench is the company's secretary.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-102",
+      "question": "Which device is used in the repeated opening words of these clauses: We seek truth; we seek justice; we seek peace?",
+      "options": [
+        "Anaphora",
+        "Chiasmus",
+        "Anadiplosis",
+        "Epistrophe"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Anaphora repeats wording at the beginnings of successive clauses.",
+      "topicId": "anaphora"
+    },
+    {
+      "id": "up-tgt-mock-6-103",
+      "question": "Which river associated with Cambridge is personified as a mourning figure in Lycidas?",
+      "options": [
+        "Avon",
+        "Severn",
+        "Thames",
+        "Cam"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Camus personifies the River Cam and the Cambridge setting of the lament.",
+      "topicId": "lycidas",
+      "periodId": "caroline"
+    },
+    {
+      "id": "up-tgt-mock-6-104",
+      "question": "What does 'to read between the lines' mean?",
+      "options": [
+        "To infer an unstated meaning",
+        "To read every word aloud",
+        "To correct punctuation",
+        "To memorise a passage"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The expression refers to inferring what is implied rather than explicitly stated.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-105",
+      "question": "In Romeo and Juliet, what does Friar Laurence examine while reflecting that both healing and poison can reside within the same natural object?",
+      "options": [
+        "An olive tree",
+        "A small flower",
+        "A laurel branch",
+        "A thorn bush"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In Act II, scene iii, the Friar reflects on the opposing powers within a small flower.",
+      "topicId": "romeo-and-juliet",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-106",
+      "question": "What is the name of Michael's wife in the pastoral poem Michael?",
+      "options": [
+        "Martha",
+        "Susan",
+        "Isabel",
+        "Betty"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Isabel is Michael's wife and Luke's mother.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-107",
+      "question": "Which English political leader's government did Milton serve during the Protectorate?",
+      "options": [
+        "Oliver Cromwell",
+        "Charles II",
+        "James II",
+        "William III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Milton continued his Latin secretaryship under Cromwell's Protectorate.",
+      "topicId": "john-milton",
+      "periodId": "commonwealth"
+    },
+    {
+      "id": "up-tgt-mock-6-108",
+      "question": "Choose the word meaning excessively flattering or servile.",
+      "options": [
+        "Obsequious",
+        "Taciturn",
+        "Fastidious",
+        "Pugnacious"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Obsequious behaviour displays excessive eagerness to please or obey.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-109",
+      "question": "What kind of adverbial clause appears in 'Although the road was narrow, the bus passed safely'?",
+      "options": [
+        "Place",
+        "Result",
+        "Concession",
+        "Purpose"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Although introduces a concession that does not prevent the main action.",
+      "topicId": "syntax"
+    },
+    {
+      "id": "up-tgt-mock-6-110",
+      "question": "Choose the correct noun in standard usage: She gave me two pieces of ___.",
+      "options": [
+        "advices",
+        "advises",
+        "advise",
+        "advice"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Advice is normally an uncountable noun; pieces of advice makes it countable.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-111",
+      "question": "In which year did Galsworthy die?",
+      "options": [
+        "1920",
+        "1945",
+        "1918",
+        "1933"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Galsworthy died in January 1933.",
+      "topicId": "john-galsworthy",
+      "periodId": "modern-era"
+    },
+    {
+      "id": "up-tgt-mock-6-112",
+      "question": "In which English county is Cockermouth, Wordsworth's birthplace, historically situated?",
+      "options": [
+        "Norfolk",
+        "Kent",
+        "Surrey",
+        "Cumberland"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Cockermouth was historically in Cumberland, now part of Cumbria.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-113",
+      "question": "In the poem The French Revolution as It Appeared to Enthusiasts at Its Commencement, which emotional attitude is recalled?",
+      "options": [
+        "Indifference to political reform",
+        "Fear of all social change from the outset",
+        "Nostalgia for feudal privilege",
+        "Euphoric hope among the young"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The retrospective poem recalls the exhilarating promise of the Revolution to its early supporters.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-114",
+      "question": "Choose the synonym of 'timid'.",
+      "options": [
+        "Greedy",
+        "Shy",
+        "Harsh",
+        "Bold"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Timid means lacking courage or confidence.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-115",
+      "question": "Choose the antonym of 'optimistic'.",
+      "options": [
+        "Confident",
+        "Hopeful",
+        "Cheerful",
+        "Pessimistic"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Pessimistic expresses an expectation of unfavourable outcomes.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-116",
+      "question": "Which natural phenomenon prompts the reflection in My Heart Leaps Up?",
+      "options": [
+        "A thunderstorm",
+        "A sunset",
+        "A snowfall",
+        "A rainbow"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The poem begins with the speaker's response to a rainbow.",
+      "topicId": "william-wordsworth",
+      "periodId": "romantic"
+    },
+    {
+      "id": "up-tgt-mock-6-117",
+      "question": "Choose the word for a person who studies birds.",
+      "options": [
+        "Entomologist",
+        "Ornithologist",
+        "Geologist",
+        "Botanist"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ornithology is the study of birds.",
+      "topicId": "semantics"
+    },
+    {
+      "id": "up-tgt-mock-6-118",
+      "question": "What is Antonio's occupation?",
+      "options": [
+        "Physician",
+        "Soldier",
+        "Merchant",
+        "Magistrate"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Antonio is a Venetian merchant whose ventures are at sea.",
+      "topicId": "the-merchant-of-venice",
+      "periodId": "elizabethan"
+    },
+    {
+      "id": "up-tgt-mock-6-119",
+      "question": "Which people hold Samson prisoner in the dramatic poem?",
+      "options": [
+        "Philistines",
+        "Babylonians",
+        "Egyptians",
+        "Romans"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Samson is captive among the Philistines at Gaza.",
+      "topicId": "samson-agonistes",
+      "periodId": "restoration-era"
+    },
+    {
+      "id": "up-tgt-mock-6-120",
+      "question": "Select the correct verb: Mathematics ___ my favourite subject.",
+      "options": [
+        "have",
+        "are",
+        "were",
+        "is"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The name of the academic subject mathematics is singular in this use.",
+      "topicId": "traditional-grammar"
+    },
+    {
+      "id": "up-tgt-mock-6-121",
+      "question": "Read the passage:\n\nA village school began keeping a record of the temperature in its courtyard at different hours. At first, the pupils assumed that the highest reading would always occur at noon because the sun was then near its highest point. Their observations showed something more complicated: on several clear days, the courtyard continued to grow warmer well into the afternoon. Instead of discarding the readings, the teacher asked them to compare the shaded corner with the exposed paving and to note changes in cloud cover. The pupils discovered that measurements become more useful when the conditions under which they are taken are recorded. They did not claim that their small investigation established a universal rule. Rather, it taught them to distinguish a plausible explanation from evidence that actually supports it. At the end of the term, another class was able to repeat the investigation using the original records.\n\nWhat did the pupils initially expect to observe?",
+      "options": [
+        "The lowest temperature at noon",
+        "The same temperature all day",
+        "The highest temperature at noon",
+        "The highest temperature before sunrise"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The opening sentences state their original expectation explicitly.",
+      "topicId": "lsrw-skills"
+    },
+    {
+      "id": "up-tgt-mock-6-122",
+      "question": "Read the passage:\n\nA village school began keeping a record of the temperature in its courtyard at different hours. At first, the pupils assumed that the highest reading would always occur at noon because the sun was then near its highest point. Their observations showed something more complicated: on several clear days, the courtyard continued to grow warmer well into the afternoon. Instead of discarding the readings, the teacher asked them to compare the shaded corner with the exposed paving and to note changes in cloud cover. The pupils discovered that measurements become more useful when the conditions under which they are taken are recorded. They did not claim that their small investigation established a universal rule. Rather, it taught them to distinguish a plausible explanation from evidence that actually supports it. At the end of the term, another class was able to repeat the investigation using the original records.\n\nWhat additional condition did the teacher ask the pupils to record?",
+      "options": [
+        "The number of pupils present",
+        "Changes in cloud cover",
+        "The colour of their notebooks",
+        "The time of their lunch break"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The teacher asked for cloud-cover observations as well as comparison of shaded and exposed areas.",
+      "topicId": "lsrw-skills"
+    },
+    {
+      "id": "up-tgt-mock-6-123",
+      "question": "Read the passage:\n\nA village school began keeping a record of the temperature in its courtyard at different hours. At first, the pupils assumed that the highest reading would always occur at noon because the sun was then near its highest point. Their observations showed something more complicated: on several clear days, the courtyard continued to grow warmer well into the afternoon. Instead of discarding the readings, the teacher asked them to compare the shaded corner with the exposed paving and to note changes in cloud cover. The pupils discovered that measurements become more useful when the conditions under which they are taken are recorded. They did not claim that their small investigation established a universal rule. Rather, it taught them to distinguish a plausible explanation from evidence that actually supports it. At the end of the term, another class was able to repeat the investigation using the original records.\n\nWhy was the comparison between shaded and exposed surfaces useful?",
+      "options": [
+        "It guaranteed identical readings everywhere.",
+        "It made a thermometer unnecessary.",
+        "It helped identify conditions that could affect the readings.",
+        "It proved that the initial assumption was universally true."
+      ],
+      "correct_option_id": 2,
+      "explanation": "The comparison enabled the class to investigate how local conditions might influence measurements.",
+      "topicId": "lsrw-skills"
+    },
+    {
+      "id": "up-tgt-mock-6-124",
+      "question": "Read the passage:\n\nA village school began keeping a record of the temperature in its courtyard at different hours. At first, the pupils assumed that the highest reading would always occur at noon because the sun was then near its highest point. Their observations showed something more complicated: on several clear days, the courtyard continued to grow warmer well into the afternoon. Instead of discarding the readings, the teacher asked them to compare the shaded corner with the exposed paving and to note changes in cloud cover. The pupils discovered that measurements become more useful when the conditions under which they are taken are recorded. They did not claim that their small investigation established a universal rule. Rather, it taught them to distinguish a plausible explanation from evidence that actually supports it. At the end of the term, another class was able to repeat the investigation using the original records.\n\nWhich feature of the records made the investigation useful to the next class?",
+      "options": [
+        "A list of the pupils' personal opinions",
+        "Details enabling the procedure to be repeated",
+        "A single reading taken at noon",
+        "A claim that no further inquiry was needed"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The records preserved observations and conditions so another class could repeat the investigation.",
+      "topicId": "lsrw-skills"
+    },
+    {
+      "id": "up-tgt-mock-6-125",
+      "question": "Read the passage:\n\nA village school began keeping a record of the temperature in its courtyard at different hours. At first, the pupils assumed that the highest reading would always occur at noon because the sun was then near its highest point. Their observations showed something more complicated: on several clear days, the courtyard continued to grow warmer well into the afternoon. Instead of discarding the readings, the teacher asked them to compare the shaded corner with the exposed paving and to note changes in cloud cover. The pupils discovered that measurements become more useful when the conditions under which they are taken are recorded. They did not claim that their small investigation established a universal rule. Rather, it taught them to distinguish a plausible explanation from evidence that actually supports it. At the end of the term, another class was able to repeat the investigation using the original records.\n\nWhich distinction best captures the intellectual lesson of the investigation?",
+      "options": [
+        "A scientific explanation cannot be revised once proposed.",
+        "A repeatable procedure proves that its conclusion is universally valid.",
+        "A reasonable hypothesis is not equivalent to sufficient empirical support.",
+        "An unusual observation is necessarily a measurement error."
+      ],
+      "correct_option_id": 2,
+      "explanation": "The passage distinguishes plausible expectations from evidence and warns against overgeneralising from a small investigation.",
+      "topicId": "lsrw-skills"
+    }
+  ]
+}
