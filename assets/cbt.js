@@ -812,7 +812,7 @@
     /* Doosre level ke sawal pool me tabhi, jab link ke ?n= ne is level se bada maanga ho (p.more). */
     var pool = all + (p.more && papers[p.more] ? papers[p.more].questions.length : 0);
     /* PYQ = ek asli exam paper: poora paper chunna ho sakta hai, chahe 100 se bada ho (UP PGT 2006 me 122 sawal hain). */
-    var qmax = Math.min(PYQ ? Math.max(CHOICE_Q_MAX, pool) : CHOICE_Q_MAX, pool);
+    var qmax = Math.min((PYQ || root.hasAttribute('data-full-paper')) ? Math.max(CHOICE_Q_MAX, pool) : CHOICE_Q_MAX, pool);
     var qmin = Math.min(CHOICE_Q_MIN, qmax);
     var n = clamp(p.n, qmin, qmax);
     /* Link me ?t= ho to wahi waqt aur uski raftaar; warna default raftaar. */
