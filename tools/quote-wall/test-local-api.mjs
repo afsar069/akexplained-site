@@ -37,9 +37,11 @@ good(await req('/rest/v1/profiles?id=eq.'+b.id,{method:'PATCH',token:b.token,bod
 assert.equal(good(await call(admin,'status')).admin,true);
 bad(await call(b,'admin_content',{kind:'post'}),403);
 const post=randomUUID(),text='A synthetic original literary quote.';
-assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:0,text})).status,'approved');
-assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:0,text})).status,'approved');
+bad(await call(a,'submit',{id:post,category:'quote',theme:12,text}),400);
+assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:11,text})).status,'approved');
+assert.equal(good(await call(a,'submit',{id:post,category:'quote',theme:11,text})).status,'approved');
 let feed=good(await call(b,'feed'));assert.equal(feed.items.find(p=>p.id===post)?.text,text);
+assert.equal(feed.items.find(p=>p.id===post)?.theme,11);
 assert.equal(feed.items.find(p=>p.id===post)?.photo_path,writerPhoto);
 assert.equal(feed.items.find(p=>p.id===post)?.avatar_id,'a3');
 denied(await req('/rest/v1/qw_posts?select=id',{token:b.token}));
