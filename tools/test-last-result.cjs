@@ -182,6 +182,9 @@ async function fixture(page, options = {}) {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      // The shared navigation animates its sidebar width on resize. Measure
+      // the settled page rather than a frame in the desktop-to-phone transition.
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no overflow at ' + width);
     }
     await page.screenshot({ path: '/tmp/ak-last-result-desktop.png', fullPage: true });
