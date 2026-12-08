@@ -8,31 +8,38 @@ _Last updated: 2026-12-08 (dashboard Last Result)_
 
 ## Dashboard Last Result — 2026-12-08
 
-- The dashboard welcome card now has a **Last Result** button opening
-  `/dashboard/last-result/`. Branch: `codex/dashboard-last-result`. The owner
-  approved publication on 2026-12-08; merging this release to `main` publishes it.
-- Owner follow-up: removed the illustrated header band above the result. A
-  compact plain heading remains; no header image is rendered on this page.
-- The page reads just the signed-in student's latest saved `quiz_runs` row with
-  `source = 'cbt'`, newest completion first, with id as a tie-breaker. MCQs, mock
-  tests and CBT previous-year papers use that source. Daily quizzes remain in
-  dashboard progress. No schema, permissions or tracking changes were needed.
-- Shows completion date, level, correct / total, answered, incorrect, unanswered
-  and correct percentage. It is a summary available on any device with the same
-  login. Negative marking and question-by-question answers are not in the saved
-  row, so they are not reconstructed. Detailed review still depends on the test
-  saved in the original browser. Logged-out tests, all-unanswered submissions
-  and failed tracking writes have no account result; the page says *latest saved*.
-- Names come from public file/registry metadata only; a live `paper_catalog`
-  title takes precedence for self-serve papers. Missing title metadata never
-  hides a saved score. No questions are embedded in the new noindex page.
-- Has sign-in, no-result and retry states; account changes cancel stale reads,
-  and signing out hides the result. `npx eleventy` builds clean; mocked browser
-  checks pass with `node tools/test-last-result.cjs` (system Chromium), including
-  the dashboard button, latest own CBT, counts, titles, login/empty/error/retry,
-  account switches, stale reads after logout, text escaping and 320–1440px layouts.
-  All internal links/assets resolve to files or configured redirects; the new
-  noindex page stays out of the sitemap. Live production was not exercised.
+- First shipped as a summary in PR #383. The owner clarified that **Last Result
+  must reopen the existing full CBT scoreboard**, including question review,
+  explanations, time, marking settings and PDF. Branch: `codex/full-last-result`;
+  publication follows the owner's existing instruction to make this feature live.
+- `/dashboard/last-result/` now redirects to the original test with its latest
+  account-owned saved state. Scoreboard, all/incorrect review, question-number
+  links and PDF use the same CBT engine. Only the most recent detailed test is
+  retained; a new completed test replaces it. The illustrated header stays hidden.
+- `latest_cbt_results` + invoker RPC `save_latest_cbt_result` (migration
+  `20261208063427_latest_cbt_results.sql`) are applied in Supabase. One row per
+  user, RLS own rows only, no anonymous read/write/execute, account delete cascades.
+  Only ids/options/settings/timing are stored. Late older saves cannot replace a
+  newer end time. Existing quiz counts and answer tracking are unchanged.
+- Questions still load through their normal access rules. A saved paid result
+  cannot bypass an expired pass. Revision mismatches show an unavailable message;
+  they never attach old answers to changed questions. Remote restores stay in
+  memory and do not overwrite a local running test or add another quiz run.
+- Submission shows saving/saved/retry feedback. Result navigation waits for the
+  save; a failed save can be retried without adding another quiz. Guests keep
+  local results. Tests completed before this feature have only a server summary:
+  their selected answers cannot be recreated. The fallback explains this clearly.
+- `/privacy/` and `/terms/` describe the latest detailed record and revision limit.
+  `docs/db-notes.md` describes the table. Security advisors add no new findings;
+  pre-existing Quote Wall info and accepted project warnings are unchanged.
+- Checks: `npx eleventy`; `node tools/test-last-result.cjs` (summary fallback,
+  login/empty/errors/account races/mobile); `node tools/last-result/test-full-result.cjs`
+  (real CBT submit → account save → new browser → dashboard → same full score,
+  timing/negative marking, review/filter/explanations/PDF/question links, no extra
+  runs or local writes, account isolation, latest replacement/retry, free MCQ,
+  PYQ, custom/random order, mixed difficulty and paid access); scratch PostgreSQL
+  tests via `tools/last-result/test-db.cjs`. Production user attempts are not used
+  for tests. Deployment is verified through Cloudflare's GitHub check.
 
 ## Fixed Android header — 2026-12-07
 

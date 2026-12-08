@@ -85,6 +85,30 @@ row per question, so it cannot say how many quizzes were taken; this table can. 
 `total_questions - answered` is how many were left unanswered. Rules: a student can read and add only their own
 rows; nobody can change or delete a row from the browser; logged-out visitors get nothing.
 
+### `latest_cbt_results` (added 2026-12-08)
+
+One detailed completed CBT state per account, replaced by the next test. `user_id`
+is the primary key and references `auth.users` with delete cascade. `set_id`,
+`test_url`, `review_url` and `ended_at` identify the submitted test. `state` holds
+selected options, exact question ids/order, difficulty/revisions, custom-test
+references, marking settings and timing. No question or explanation text is stored.
+
+Own-row SELECT/INSERT/UPDATE policies and explicit grants protect the data; anonymous
+clients have no access. The invoker RPC `save_latest_cbt_result` uses `auth.uid()` and
+replaces a row only if the submitted end time is at least as new, preventing late
+requests from restoring an older test. Inputs are bounded and test addresses must
+stay under `/exams/` or `/quizzes/mcq/`. No account id is accepted by the RPC.
+
+The dashboard opens the original test with a `saved=<ended_at>` parameter. The CBT
+engine reads this state in memory, fetches current questions through the ordinary
+free/login/pass gate, validates revisions and renders its existing scoreboard and
+review pages. Reopening never writes new attempts or quiz runs and never overwrites
+a running local test. Old tokens are unavailable after another test replaces them.
+Tests predating this feature retain only their earlier `quiz_runs` summary.
+Migration: `20261208063427_latest_cbt_results.sql`, applied and read back; scratch
+PostgreSQL tests cover RLS, validation, idempotency, replacement and account deletion.
+Security advisors have no findings for this table/function; existing notices remain.
+
 ### `mcq_papers` (added 2026-11-07)
 
 The MCQ sets that are **not public files**. A free set is a plain file on the site, and anyone who knows its
