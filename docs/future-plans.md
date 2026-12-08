@@ -194,3 +194,45 @@ Owed by the owner before step 2 and step 3 can move:
    fact until it has been read (rules 2 and 14).
 3. Is there a Google Play developer account?
 4. A logo bigger than 120 x 120, whenever convenient — the app icons are stretched from it today.
+
+## 9. Smart Adaptive Tracking Engine + Mistake Notebook (owner-approved plan, 2026-12-08)
+
+**Status: APPROVED FOR PLANNING; implementation not started. Production activation is prohibited until the complete system works, has passed all acceptance checks, and the owner authorises rollout.** This is shared infrastructure, not a reopening of the completed UP PGT content build.
+
+### 9.1 Problem and objectives
+- A student reported that 29 completed mock tests now open fresh and their wrong questions are unavailable. The report is not yet independently reconciled to the student's account. Do not claim recovery until verified.
+- Current source inspection: `assets/cbt.js` uses browser localStorage for normal per-set state and wrong-only practice; changed revisions, lost local state or a different device can invalidate access. Supabase retains question-level correctness in `attempts`, completion summaries in `quiz_runs`, and only the latest detailed result in `latest_cbt_results`.
+- Read-only measurement on 2026-12-08: database 22,214,323 bytes; `attempts` 2,228,224 bytes (12,720 rows); `quiz_runs` 122,880 bytes; mean saved detailed state 1,298 bytes (7 results). These are a snapshot, not a future capacity guarantee.
+- Preserve all existing tracking, access rules, rankings, historical scores and student progress; add permanent cross-device per-test history, adaptive revision, a personal Mistake Notebook, and richer analytics.
+- Target **at least 80% reduction in additional test-history storage** against an equivalent conventional full-detail baseline. This is a benchmark target, not an achieved saving or a claim about the whole database. Measure the notebook, indexes, timing data, archive metadata and tracking overhead too; report both incremental and total-system costs. Never discard required history merely to meet a byte target.
+
+### 9.2 Architecture and behaviour
+- Database-first compact attempt records: immutable attempt ID, owner ID, stable set ID, question-bank version, mode, ordered question references or a deterministic versioned selection, selected answers (0 = unanswered; 1–4 = A–D for four-option questions), timestamps, original score and required timing/marking metadata. Support other question types explicitly or keep the existing compatible representation. Never duplicate full question text, options, explanations or taxonomy per user.
+- Versioned shared question bank: retain the exact original question and option identity/order needed to reconstruct old results after edits, reordering or corrections. Never reinterpret historical answers against changed keys; keep original score and correction history distinct. Paid content remains gated.
+- Reuse existing `attempts`, `quiz_runs`, and taxonomy where possible. Benchmark derived queries versus compact summaries before adding redundant rows. Make submission idempotent and ranking/score validation server-authoritative; student-writable state must not award leaderboard credit.
+- Cloud is the source of truth for signed-in progress; local cache enables responsive/offline work. Synchronise safely on resume, submit, sign-in, and reconnect; isolate accounts and resolve concurrent-device conflicts without replacing completed attempts. Keep guest behaviour and existing features intact.
+- Completed set offers View Previous Result, Practise Wrong Questions, Practise Unanswered Questions, and Attempt Full Test Again. A fresh attempt must never erase earlier attempts. Resume unfinished tests with correct timer semantics.
+- Mistake Notebook: automatically collect unique wrong questions across MCQs, PYQs, mock tests, custom tests and Daily Quiz where stable tracking exists. Group using existing exam, age, writer and topic tags (untagged content remains accessible; do not invent taxonomy). Offer individual/category/all revision, repeat-mistake counts, keep, remove, restore and mastered filters. Derive default membership and counts from history where practical; persist sparse manual overrides and any necessary compact mastery state. A new mistake can reopen a mastered item; define and test manual keep/remove precedence. Removing an item from the notebook never deletes source attempts.
+- Adaptive revision: retry wrong and optionally unanswered questions, prioritise unresolved/repeated mistakes, track improvement and mastery separately from original exam scores; revision must not inflate exam ranking. Define mastery criteria before claiming mastery; one lucky correct answer is not proof of durable learning.
+- Analytics: preserve existing age/topic progress, attempts and rankings; add attempt-to-attempt improvement, repeated mistakes, skipped questions, writer/topic weakness, question timing, revision history and aggregate question difficulty when data supports them. Avoid misleading causal claims or conflating exam accuracy, mastery and growth.
+- Private compressed bucket archive is optional, only if benchmarked beneficial. Keep searchable metadata in the database; use user-ID scoped access and tested restoration. Never publish private records or gated question-bank snapshots in GitHub/public buckets.
+
+### 9.3 Build checklist (mark done only after verification)
+- [ ] P1 — Audit current engines, schema, tracking paths, ranking logic, RLS and storage; identify the reported student's account securely and establish what can be recovered. Back up recoverable data and document gaps.
+- [ ] P2 — Design and benchmark compact encoding, immutable versioned bank references, schema/indexes, legacy compatibility and a rollback plan on representative data.
+- [ ] P3 — Build additive database migrations and secure persistence; implement idempotent writes, account ownership checks, conflict resolution, and historical attempt/review storage in a non-production environment.
+- [ ] P4 — Implement safe legacy recovery/backfill using reliably attributable question IDs, existing runs, latest full results and available local attempts. Mark partial recovery honestly; never invent selected options, skipped answers, test associations or timings.
+- [ ] P5 — Implement cross-device resume, completed-set restoration, all-attempt history and fresh-attempt isolation for standard and custom tests.
+- [ ] P6 — Implement Mistake Notebook with category filters, deduplication, individual/bulk retry, keep/remove/restore, repeated mistakes and mastery states.
+- [ ] P7 — Implement adaptive wrong/unanswered revision and separate exam, mastery and improvement metrics; cover daily practice and other engines as applicable.
+- [ ] P8 — Integrate student dashboard and admin aggregate analytics; preserve existing desktop/mobile/TWA UI, paid/free gates and all tracking behaviour.
+- [ ] P9 — Benchmark actual bytes including indexes and notebook/revision metadata, read/write performance, network usage and representative growth; compare equivalent data against baseline; optimise and report actual saving.
+- [ ] P10 — Pass migration/recovery, RLS and cross-account isolation, ranking integrity, duplicate submission, cross-device/offline, timer, question revision/reordering, guest, paid/free, browser/mobile and regression tests; run build and link checks.
+- [ ] P11 — Complete staging/preview end-to-end verification, rollback rehearsal and owner review of the full working system; obtain explicit owner approval for activation.
+- [ ] P12 — Deploy only after P1–P11 are verified and approved; confirm live behaviour and storage/security metrics. Keep the old path available until cutover is verified.
+
+### 9.4 Release and progress rules
+- Build on a separate branch/staging environment with the new behaviour disabled in production. No partial rollout, live migration that changes existing behaviour, or enabling the new system before the complete acceptance gate. If production preparation becomes necessary, obtain separate owner approval and use only safe additive changes.
+- Do not delete, reset or destructively migrate any existing user data. Preserve backups and make rollback possible without losing new attempts.
+- After each verified milestone, update this checklist in GitHub with completion date, PR/commit, evidence and any remaining limitations. Leave partially completed or unverified items unchecked. Document failures/blockers rather than marking them done.
+- This section records the approved design only. No code, database schema, production configuration or existing user data was changed by adding this plan.
