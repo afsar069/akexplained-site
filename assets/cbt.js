@@ -103,6 +103,13 @@
   var root = $('[data-cbt]');
   if (!root) return;
 
+  /* Optional exam-specific pace. UP TGT: 125 questions in 120 minutes. */
+  var examPace = Number(root.getAttribute('data-seconds-per-question'));
+  if (Number.isFinite(examPace) && examPace > 0 && examPace <= 60) {
+    SEC_PER_Q = examPace;
+    MINUTES_CAP = CHOICE_T_MAX;
+  }
+
   var arrived = 0;             /* is sawal par kab pahunche */
   var paper = null;            /* file se aaya hua set (custom me: milaya hua) */
   var CUSTOM = root.hasAttribute('data-custom');
