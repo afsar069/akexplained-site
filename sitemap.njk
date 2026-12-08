@@ -130,7 +130,7 @@ eleventyExcludeFromCollections: true
   <url><loc>https://akexplained.com/quizzes/daily/postmodern/</loc><priority>0.7</priority></url>
   <url><loc>https://akexplained.com/quizzes/mock-tests/</loc><priority>0.7</priority></url>
 {%- if tgtMockTests.liveTests.length %}
-  <url><loc>https://akexplained.com/exams/tgt/up-tgt/mock-tests/</loc><priority>0.7</priority></url>
+  <url><loc>https://akexplained.com/exams/up-tgt/mock-tests/</loc><priority>0.7</priority></url>
 {%- for mock in tgtMockTests.liveTests %}
   <url><loc>https://akexplained.com{{ mock.url }}</loc><priority>0.6</priority></url>
 {%- endfor %}{% endif %}
