@@ -1,4 +1,4 @@
-import {validateText,countWords,DISPLAY_LIMITS,excerpt} from './quote-wall-rules.mjs';
+import {validateText,countWords,DISPLAY_LIMITS,excerpt} from './quote-wall-rules.mjs?v=2';
 const el=id=>document.getElementById(id),status=el('qw-service-status');
 let session=null,cursor=null,requestId=null,requestSignature=null,loading=false,joined=false,joinTerms=null,mode='all',discussionPost=null,parentId=null,critiqueOffset=null,critiqueRetry=null;
 const say=s=>{status.textContent=s;};
@@ -82,7 +82,7 @@ async function loadProfile(){
  const d=await call('profile');const stats=el('qw-stats');stats.replaceChildren(writerName(d.writer,'strong',true),element('p',d.writer.bio||''));
  const grid=element('div',undefined,'qw-stats-grid');
  for(const [key,label] of Object.entries({posts:'Posts',stars:'Stars received',followers:'Followers',following:'Following',critiques:'Critiques',reposts:'Reposts'})){const cell=element('div');cell.append(element('strong',String(d.stats[key])),element('span',label));grid.append(cell);}stats.append(grid);
- const r=await call('wall_reposts');const wall=el('qw-reposts');wall.replaceChildren();for(const entry of r.items){const item=element('article',undefined,'qw-review');item.append(element('p','Reposted from '+entry.post.display_name+' · '+entry.status),element('p',entry.thoughts,'qw-review-text'),element('p',entry.post.text,'qw-review-text'),actionButton('Remove repost',async()=>{await call('repost',{id:entry.post.id,enabled:false});await loadProfile();}));wall.append(item);}if(!r.items.length)wall.append(element('p','No reposts yet.'));
+ const r=await call('wall_reposts');const wall=el('qw-reposts');wall.replaceChildren();for(const entry of r.items){const item=element('article',undefined,'qw-review');item.append(element('p','Reposted from '+entry.post.display_name+' · '+entry.status),element('p',entry.thoughts,'qw-review-text'),element('p',entry.post.text,'qw-review-text'),byline(entry.post.display_name),actionButton('Remove repost',async()=>{await call('repost',{id:entry.post.id,enabled:false});await loadProfile();}));wall.append(item);}if(!r.items.length)wall.append(element('p','No reposts yet.'));
  const blocks=await call('blocked_users');const list=el('qw-blocked');list.replaceChildren();for(const a of blocks.items){const item=element('p','Blocked account');item.append(' ',actionButton('Unblock',async()=>{await call('block',{userId:a.blocked_id,enabled:false});await loadProfile();await loadFeed(true);}));list.append(item);}if(!blocks.items.length)list.append(element('p','No blocked accounts.'));
 }
 async function loadSocialQueue(){
@@ -156,7 +156,7 @@ async function loadWriterTab(reset){
  if(generation!==writerGeneration||target!==writerTarget||tab!==writerTab)return;
  for(const item of d.items){
   if(tab==='posts')content.append(postCard(item));
-  else if(tab==='reposts'){const row=element('article',undefined,'qw-review');row.append(element('p','Reposted from '+item.post.display_name+(item.status==='pending'?' · Pending':'')),element('p',item.thoughts,'qw-review-text'),element('p',item.post.text,'qw-review-text'),actionButton('Open original',async()=>openSingle(item.post.id)));if(item.status==='approved'&&target!==session?.user?.id)row.append(actionButton('Report repost',()=>report('repost',item.post.id,target)));content.append(row);}
+  else if(tab==='reposts'){const row=element('article',undefined,'qw-review');row.append(element('p','Reposted from '+item.post.display_name+(item.status==='pending'?' · Pending':'')),element('p',item.thoughts,'qw-review-text'),element('p',item.post.text,'qw-review-text'),byline(item.post.display_name),actionButton('Open original',async()=>openSingle(item.post.id)));if(item.status==='approved'&&target!==session?.user?.id)row.append(actionButton('Report repost',()=>report('repost',item.post.id,target)));content.append(row);}
   else content.append(writerRow(item));
  }
  if(!content.childElementCount)content.append(element('p','Nothing here yet.'));
@@ -248,11 +248,19 @@ const viewer=new IntersectionObserver(entries=>{
   viewTimers.set(card,timer);
  }
 },{threshold:[.15,.65]});
+function byline(name){return element('p','— '+name,'qw-byline');}
 function postCard(p){
  const card=element('article',undefined,'qw-post qw-feed-card');card.dataset.theme=String(p.theme);card.dataset.id=p.id;
  const content=element('div',undefined,'qw-reading');content.append(element('span',p.category==='poem'?'SHORT POEM':'QUOTE','qw-type'),element('div','“','qw-mark'));
- const body=element('div',excerpt(p.text,DISPLAY_LIMITS.post),'qw-post-text');content.append(body);
- if(countWords(p.text)>DISPLAY_LIMITS.post)content.append(actionButton('Read Full',async()=>{el('qw-read-author').textContent=p.display_name;el('qw-read-text').textContent=p.text;el('qw-read-dialog').showModal();}));
+ const body=element(p.category==='poem'?'div':'blockquote',excerpt(p.text,DISPLAY_LIMITS.post),'qw-post-text');
+ content.append(body,byline(p.display_name));
+ if(countWords(p.text)>DISPLAY_LIMITS.post)content.append(actionButton('Read Full',async()=>{
+  const dialog=el('qw-read-dialog');
+  dialog.dataset.theme=String(p.theme);
+  el('qw-read-author').textContent='— '+p.display_name;
+  el('qw-read-text').textContent=p.text;
+  dialog.showModal();
+ }));
  const bottom=element('div',undefined,'qw-bottom'),latest=actionButton('',()=>openDiscussion(p));latest.className='qw-latest';latest.setAttribute('aria-label','Open latest comment');paintLatest(latest,p.social?.latest_comment);const eye=element('span',undefined,'qw-eye');eye.setAttribute('aria-label','Views');eye.append(iconNode('eye'),element('span',fmt(p.social?.views),'qw-view-count'));bottom.append(latest);
  const rail=socialBar(p);rail.append(eye);
  card.append(authorBar(p),content,rail,bottom);
@@ -344,6 +352,9 @@ async function start(){
   show('qw-login',true);say('Sign in to open Quote Wall.');return;
  }
  const d=await call('status');joined=!!d.profile&&!d.profile.is_suspended&&d.profile.terms_version===d.termsVersion;
+ const previewAuthor=el('qw-preview-author');
+ previewAuthor.hidden=!joined;
+ previewAuthor.textContent=joined?'— '+d.profile.display_name:'';
  show('qw-admin-open',d.admin);
  joinTerms=d.termsVersion;
  show('qw-join',false);

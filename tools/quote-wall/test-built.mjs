@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {MAX_THEME} from '../../assets/quote-wall-rules.mjs';
 const html=fs.readFileSync('_site/quote-wall/index.html','utf8');
 const dashboard=fs.readFileSync('_site/dashboard/index.html','utf8');
 assert.match(html,/<header class="site-header">[\s\S]*?<nav[^>]+class="app-tabs"/);
 for(const asset of ['site.css','auth.js','nav.js','quote-wall-client.mjs','quote-wall-preview.css'])assert.ok(html.includes('/assets/'+asset),asset);
 assert.equal((html.match(/src="\/assets\/auth\.js(?:\?[^"]*)?"/g)||[]).length,1,'exactly one auth script');
 assert.ok(html.includes('id="qw-new"')&&html.includes('id="qw-admin-content"'));
+assert.deepEqual([...html.matchAll(/name="theme" value="(\d+)"/g)].map(m=>Number(m[1])),Array.from({length:MAX_THEME+1},(_,i)=>i));
+assert.match(html,/id="qw-live-preview"[\s\S]*?<legend>Choose a theme<\/legend>/);
+assert.equal((html.match(/class="qw-close-panel"/g)||[]).length,12);
+assert.equal((html.match(/aria-label="Close [^"]+"><span aria-hidden="true">×<\/span>/g)||[]).length,12);
 assert.ok(!html.includes('id="qw-all"')&&!html.includes('id="qw-following"'));
 assert.ok(dashboard.includes('id="qw-dashboard"')&&dashboard.includes('quote-wall-dashboard.js'));
 const script=fs.readFileSync('_site/assets/nav.js','utf8');assert.ok(script.includes('home.after(feed)'));

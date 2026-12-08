@@ -1,6 +1,6 @@
 // Quote Wall release candidate. Default off; enable only after staging tests.
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
-import { validateText, byteLength } from "../_shared/quote-wall-rules.mjs";
+import { validateText, byteLength, MAX_THEME } from "../_shared/quote-wall-rules.mjs";
 
 const TERMS = "quote-wall-v1";
 const BUCKET = "quote-wall";
@@ -350,7 +350,7 @@ Deno.serve(async(req:Request)=>{
       if(!profile?.handle||profile.terms_version!==TERMS)fail(403,"Create a literary profile before publishing a quote.");
       if(b.category!=="quote"&&b.category!=="poem")fail(400,"Choose a category.");
       const content=validateText(b.category,b.text);if(!content.ok)fail(400,content.error||"Invalid writing.");
-      if(typeof b.theme!=="number"||!Number.isInteger(b.theme)||b.theme<0||b.theme>5)fail(400,"Invalid theme.");
+      if(typeof b.theme!=="number"||!Number.isInteger(b.theme)||b.theme<0||b.theme>MAX_THEME)fail(400,"Invalid theme.");
       const id=validId(b.id);
       const json=JSON.stringify({id,category:b.category,text:content.text});
       if(byteLength(json)>16384)fail(413,"Post is too large.");
