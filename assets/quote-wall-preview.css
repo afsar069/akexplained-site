@@ -39,6 +39,7 @@ img.qw-avatar,img.qw-mini-avatar{object-fit:cover}
 [data-theme="10"]{--qw-theme-background:linear-gradient(140deg,#fff5e7,#f7dec2);--qw-theme-text:#552f1d;--qw-theme-accent:#9a4d2c}
 [data-theme="11"]{--qw-theme-background:linear-gradient(140deg,#f4f1fb,#e2e2fa);--qw-theme-text:#382757;--qw-theme-accent:#6e489d}
 
+#qw-author-hint{display:block;margin-top:4px;font-size:.875rem}
 #qw-compose #qw-count{margin:4px 0 8px}
 #qw-compose #qw-error{min-height:0;margin:0}
 .qw-live-preview{

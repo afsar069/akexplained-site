@@ -115,6 +115,7 @@ try {
  await readerCard.getByRole('button',{name:'Share or download'}).click();
  const [file]=await Promise.all([emailOnly.page.waitForEvent('download'),emailOnly.page.locator('#qw-download').click()]);
  assert.equal(file.suggestedFilename(),'quote-'+fixture.longId+'.txt');
+ assert.match(readFileSync(await file.path(),'utf8'),/\n— Fixture Author\n/);
  await emailOnly.page.locator('#qw-new').click();
  const emailJoined=quoteWallResponse(emailOnly.page,'join');
  await emailOnly.form.locator('#qw-consent').check();
@@ -196,7 +197,7 @@ try {
  await card.getByRole('button',{name:'Read Full',exact:true}).click();
  await page.locator('#qw-read-dialog').waitFor({state:'visible'});
  assert.ok((await page.locator('#qw-read-text').textContent()).includes('word70'));
- assert.equal(await page.locator('#qw-read-author').textContent(),'— writer_a');
+ assert.equal(await page.locator('#qw-read-author').textContent(),'— Fixture Author');
  const readClose=page.getByRole('button',{name:'Close reading view'});
  assert.equal(await readClose.textContent(),'×');
  await readClose.press('Enter');
@@ -210,7 +211,7 @@ try {
  assert.ok(Math.abs(eye.y-(share.y+share.height)-railGap)<=1,'Views and the share button must use the same gap as the other actions');
  assert.ok(Math.abs(eye.y+eye.height/2-(bottom.y+bottom.height/2))<=3,'Views must sit beside the comment strip');
  assert.equal(await card.locator('.qw-writer-name').textContent(),'writer_a','Only the display name should appear on quote cards');
- assert.equal(await card.locator('.qw-reading .qw-byline').textContent(),'— writer_a');
+ assert.equal(await card.locator('.qw-reading .qw-byline').textContent(),'— Fixture Author');
  assert.match(await card.locator('img.qw-avatar').getAttribute('src'),/\/storage\/v1\/object\/public\/avatars\//);
  assert.ok(header.y+header.height<=bottom.y&&bottom.y+bottom.height<=nav.y+3,'Post must fit between fixed chrome');
  assert.ok(await card.locator('.qw-latest').textContent());
@@ -229,6 +230,7 @@ try {
  await page.waitForFunction(id=>document.querySelector('[data-id="'+id+'"] [data-action=repost] .qw-number')?.textContent==='1',fixture.longId);
  await page.locator('#qw-new').click();
  const composer=page.locator('#qw-compose');
+ const authorCredit=composer.getByRole('textbox',{name:'Author name (optional)'});
  assert.equal(await composer.getByRole('button',{name:'Close composer'}).textContent(),'×');
  await page.locator('#qw-text').fill('A live preview\nfrom two lines.');
  assert.equal(await page.locator('#qw-live-preview-text').textContent(),'A live preview from two lines.');
@@ -245,6 +247,20 @@ try {
  const published=page.locator('#qw-feed .qw-feed-card').filter({hasText:'A new quote published through the real mobile interface.'});
  assert.equal(await published.getAttribute('data-theme'),'11');
  assert.equal(await published.locator('.qw-byline').textContent(),'— reader_b');
+ await page.locator('#qw-new').click();
+ await composer.getByText('Preview your full post',{exact:true}).click();
+ assert.equal(await composer.locator('#qw-preview-author').textContent(),'— reader_b');
+ await authorCredit.fill('  Another   Writer  ');
+ assert.equal(await composer.locator('#qw-preview-author').textContent(),'— Another Writer');
+ await page.locator('#qw-text').fill('A mobile quote published with an author credit.');
+ await page.locator('#qw-submit').click();
+ const credited=page.locator('#qw-feed .qw-feed-card').filter({hasText:'A mobile quote published with an author credit.'});
+ await credited.waitFor();
+ assert.equal(await credited.locator('.qw-byline').textContent(),'— Another Writer');
+ assert.equal(await credited.locator('.qw-writer-name').textContent(),'reader_b');
+ await page.locator('#qw-new').click();
+ assert.equal(await authorCredit.inputValue(),'');
+ await composer.getByRole('button',{name:'Close composer'}).click();
  const menu=page.locator('#qw-menu');
  await menu.click();
  await page.locator('[data-qw-open="qw-explore"]').click();
