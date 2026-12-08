@@ -4,7 +4,35 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-07 (fixed Android header)_
+_Last updated: 2026-12-08 (dashboard Last Result)_
+
+## Dashboard Last Result — 2026-12-08
+
+- The dashboard welcome card now has a **Last Result** button opening
+  `/dashboard/last-result/`. Branch: `codex/dashboard-last-result`. The owner
+  approved publication on 2026-12-08; merging this release to `main` publishes it.
+- Owner follow-up: removed the illustrated header band above the result. A
+  compact plain heading remains; no header image is rendered on this page.
+- The page reads just the signed-in student's latest saved `quiz_runs` row with
+  `source = 'cbt'`, newest completion first, with id as a tie-breaker. MCQs, mock
+  tests and CBT previous-year papers use that source. Daily quizzes remain in
+  dashboard progress. No schema, permissions or tracking changes were needed.
+- Shows completion date, level, correct / total, answered, incorrect, unanswered
+  and correct percentage. It is a summary available on any device with the same
+  login. Negative marking and question-by-question answers are not in the saved
+  row, so they are not reconstructed. Detailed review still depends on the test
+  saved in the original browser. Logged-out tests, all-unanswered submissions
+  and failed tracking writes have no account result; the page says *latest saved*.
+- Names come from public file/registry metadata only; a live `paper_catalog`
+  title takes precedence for self-serve papers. Missing title metadata never
+  hides a saved score. No questions are embedded in the new noindex page.
+- Has sign-in, no-result and retry states; account changes cancel stale reads,
+  and signing out hides the result. `npx eleventy` builds clean; mocked browser
+  checks pass with `node tools/test-last-result.cjs` (system Chromium), including
+  the dashboard button, latest own CBT, counts, titles, login/empty/error/retry,
+  account switches, stale reads after logout, text escaping and 320–1440px layouts.
+  All internal links/assets resolve to files or configured redirects; the new
+  noindex page stays out of the sitemap. Live production was not exercised.
 
 ## Fixed Android header — 2026-12-07
 
