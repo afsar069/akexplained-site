@@ -1,7 +1,7 @@
 // Public UP TGT mock papers: a slot opens only when its question file exists.
 const fs = require("fs");
 const path = require("path");
-const base = "/exams/tgt/up-tgt/mock-tests/";
+const base = "/exams/up-tgt/mock-tests/";
 const tests = Array.from({length: 10}, (_, i) => {
   const number = i + 1;
   const setId = "up-tgt-mock-test-" + number;

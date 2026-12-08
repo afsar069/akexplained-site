@@ -18,6 +18,10 @@
 # Pages removed or renamed in the 2026 redesign — keep old links working
 /exams/university/*  /exams/ma-ba/   301
 /exams/university    /exams/ma-ba/   301
+# UP TGT mock tests now have their own hub. Preserve previously shared addresses.
+/exams/tgt/up-tgt/mock-tests    /exams/up-tgt/mock-tests/   301
+/exams/tgt/up-tgt/mock-tests/   /exams/up-tgt/mock-tests/   301
+/exams/tgt/up-tgt/mock-tests/*  /exams/up-tgt/mock-tests/:splat   301
 /exams/tgt/*         /exams/pgt/     301
 /exams/tgt           /exams/pgt/     301
 /guides/*            /english-literature/   301

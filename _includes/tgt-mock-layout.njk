@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | AK Explained</title>
+<meta name="description" content="{{ description }}">
+{% if coming_soon %}<meta name="robots" content="noindex,follow">{% endif %}
+<link rel="canonical" href="https://akexplained.com{{ page.url }}">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pgt.css">
+</head>
+<body class="pgt-page{% if pgt_hub %} pgt-hub-page{% endif %}{% if pgt_up_home %} pgt-up-page{% endif %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"></header>
+<div class="wrap pgt-breadcrumb"><p class="crumb"><a href="/">Home</a><span>/</span><a href="/quizzes/">Quizzes</a><span>/</span><a href="/quizzes/mock-tests/">Mock Tests</a><span>/</span>UP TGT English</p></div>
+<main id="main"{% if not pgt_hub %} class="pgt-detail{% if pgt_resources %} pgt-detail-resources{% endif %}"{% endif %}>
+{% if not pgt_hub %}
+  <div class="wrap pgt-detail-nav">
+    <a class="pgt-back" href="/quizzes/mock-tests/"><img src="/assets/icons/feather/arrow-left.svg" alt="" width="18" height="18">Back to Mock Tests</a>
+  </div>
+  <section class="pagehead pagehead-practice" aria-labelledby="pgt-detail-title">
+    <div class="wrap">
+      <div>
+        {% if pgt_practice_index %}<h1 id="pgt-detail-title" class="pgt-practice-title"><span>UP TGT</span><span>{{ pgt_practice_hero_title }}</span></h1>{% else %}<p class="eyebrow">Uttar Pradesh · UPESSC</p><h1 id="pgt-detail-title">{{ title }}</h1>{% endif %}
+        <p class="lede">{{ description }}</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap pgt-detail-body">
+{% endif %}
+{{ content | safe }}
+{% if not pgt_hub %}</div>{% endif %}
+</main>
+<footer class="site-footer"></footer>
+</body>
+</html>

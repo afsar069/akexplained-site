@@ -1,43 +1,39 @@
 ---
+layout: tgt-mock-layout.njk
+title: UP TGT English Mock Tests
+description: Take full-length UP TGT English mock tests for free, without logging in.
+permalink: /exams/up-tgt/mock-tests/index.html
+pgt_practice_index: true
+pgt_practice_hero_title: English Mock Tests
+pgt_resources: true
 ---
-{% extends "mcq-page.njk" %}
-{% set pageTitle = "UP TGT English Mock Tests | AK Explained" %}
-{% set pageDescription = "Take UP TGT English mock tests for free, without logging in. Practise with a timer and review every answer." %}
-{% set canonical = "https://akexplained.com/exams/tgt/up-tgt/mock-tests/" %}
-{% if not tgtMockTests.liveTests.length %}{% set robots = "noindex,follow" %}{% endif %}
-{% set crumbs = [{t:'Home',h:'/'},{t:'Quizzes',h:'/quizzes/'},{t:'Mock Tests',h:'/quizzes/mock-tests/'},{t:'UP TGT English'}] %}
-{% set bodyClass = "mcq-sec-page" %}
-{% set scripts = ["/assets/nav.js"] %}
-{% block main %}
-<section class="pagehead pagehead-practice pagehead-daily-art">
-  <span class="mark" aria-hidden="true">T</span>
-  <div class="wrap">
-    <p class="eyebrow">Practice &middot; Full Length</p>
-    <h1>UP TGT English Mock Tests</h1>
-    <p class="lede">Free for everyone. No login required.</p>
-  </div>
-</section>
-<section class="exam-pick" aria-labelledby="tgtMockTitle">
-  <div class="wrap">
-    <div class="sechead"><h2 id="tgtMockTitle">Choose a mock test</h2></div>
-    <p class="seclede">Take a timed test and review your answers with explanations. More free tests will appear as they are published.</p>
-    <div class="exam-cats">
-      {% for test in tgtMockTests.tests %}
-      {% if test.live %}
-      <a class="exam-cat" href="{{ test.url }}">
-        <span class="exam-cat-ic" aria-hidden="true"><img src="/assets/icons/feather/file-text.svg" alt="" width="24" height="24"></span>
-        <span class="exam-cat-txt"><strong>Mock Test {{ test.number }}</strong><span>{{ test.questionCount }} questions &middot; Free &middot; No login</span></span>
-        <span class="exam-cat-go">Start</span>
-      </a>
-      {% else %}
-      <div class="exam-cat is-soon" aria-disabled="true">
-        <span class="exam-cat-ic" aria-hidden="true"><img src="/assets/icons/feather/file-text.svg" alt="" width="24" height="24"></span>
-        <span class="exam-cat-txt"><strong>Mock Test {{ test.number }}</strong><span>Free</span></span>
-        <span class="exam-cat-go">Coming soon</span>
-      </div>
-      {% endif %}
-      {% endfor %}
+<section class="pgt-practice-index" aria-labelledby="tgtMockTitle">
+  <header class="pgt-practice-intro">
+    <div>
+      <h2 id="tgtMockTitle">Choose a mock test</h2>
+      <p>All UP TGT English mock tests are free for everyone. No login required. More tests will open as they are published.</p>
     </div>
+    <span>{{ tgtMockTests.tests.length }} tests</span>
+  </header>
+  <div class="pgt-practice-groups">
+    <details class="pgt-practice-group" open>
+      <summary>
+        <img class="pgt-practice-group-icon" src="/assets/icons/tabler/stopwatch.svg" alt="" width="28" height="28">
+        <span>Tests 01–10</span>
+        <small>{{ tgtMockTests.tests.length }} tests</small>
+        <img class="pgt-practice-chevron" src="/assets/icons/feather/chevron-down.svg" alt="" width="22" height="22">
+      </summary>
+      <div class="pgt-practice-card-grid">
+        {% for test in tgtMockTests.tests %}
+        <div class="pgt-practice-card"{% if not test.live %} aria-disabled="true"{% endif %}>
+          <span class="pgt-practice-card-copy">
+            <strong>Mock Test {% if test.number < 10 %}0{% endif %}{{ test.number }}</strong>
+            {% if test.live %}<span>{{ test.questionCount }} questions &middot; Free &middot; No login</span>{% else %}<span>Free &middot; Coming soon</span>{% endif %}
+          </span>
+          {% if test.live %}<a class="agehub-go is-solid" href="{{ test.url }}" aria-label="Start Mock Test {{ test.number }}">Start</a>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </details>
   </div>
 </section>
-{% endblock %}
