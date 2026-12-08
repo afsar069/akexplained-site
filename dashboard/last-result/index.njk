@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Result | AK Explained</title>
+<meta name="description" content="See the result of your latest MCQ test completed while logged in, with correct, incorrect and unanswered questions.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/last-result.css">
+</head>
+<body class="mcq-sec-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a><span>/</span><a href="/dashboard/">My Dashboard</a><span>/</span>Last Result</p></div>
+<main id="main">
+  <div class="wrap last-result-heading">
+    <h1>Last Result</h1>
+    <p>Your most recent MCQ, mock test or previous-year paper completed while logged in.</p>
+  </div>
+  <div class="wrap authwrap last-result-wrap">
+    <div id="resultNotice" class="authnotice" role="status">Loading your last result…</div>
+    <section id="resultSignin" class="acctcard" hidden>
+      <h2>Log in to see your last result</h2>
+      <p>Your saved result stays with your account, even when you use another device.</p>
+      <div class="dashactions"><a class="btn" href="/login/?next=%2Fdashboard%2Flast-result%2F">Log in</a></div>
+    </section>
+    <section id="resultEmpty" class="acctcard" hidden>
+      <h2>No saved test result yet</h2>
+      <p>Complete an MCQ test while logged in and answer at least one question. Your latest saved result will appear here. Daily Quizzes are shown in your dashboard progress.</p>
+      <div class="dashactions"><a class="btn" href="/quizzes/mcq/">Explore MCQs</a></div>
+    </section>
+    <section id="lastResult" class="acctcard last-result-card" hidden aria-labelledby="resultTest">
+      <p class="eyebrow">Latest saved result</p>
+      <h2 id="resultTest"></h2>
+      <p><time id="resultDate"></time><span id="resultLevel"></span></p>
+      <p class="last-result-score"><strong id="resultScore"></strong><span>Correct answers</span></p>
+      <dl class="last-result-stats">
+        <div><dt>Total questions</dt><dd id="resultTotal"></dd></div>
+        <div><dt>Answered</dt><dd id="resultAnswered"></dd></div>
+        <div><dt>Correct</dt><dd id="resultCorrect"></dd></div>
+        <div><dt>Incorrect</dt><dd id="resultIncorrect"></dd></div>
+        <div><dt>Unanswered</dt><dd id="resultUnanswered"></dd></div>
+        <div><dt>Correct percentage</dt><dd id="resultPercent"></dd></div>
+      </dl>
+      <p class="last-result-note">The percentage is based on all questions. Negative marking is not included. Question-by-question review is available from the test page in the browser where you took it.</p>
+    </section>
+    <div class="dashactions">
+      <button id="resultRetry" type="button" class="btn" hidden>Try again</button>
+      <a class="btn alt" href="/dashboard/">Back to My Dashboard</a>
+    </div>
+    <noscript><p>Please enable JavaScript to load your saved result.</p></noscript>
+  </div>
+</main>
+<footer class="site-footer"></footer>
+<script type="application/json" id="resultNames">{{ lastResultNames.json | safe }}</script>
+<script src="/assets/last-result.js" defer></script>
+</body>
+</html>

@@ -1138,6 +1138,7 @@
         '<p class="dashhero-line">' + esc(line) + '</p>' +
         (primary ? '<p class="dashhero-path">' + icon(IC_BOOKS) + ' Your main path <b>' + esc(primary.name) + '</b></p>' : '') +
         '<div class="dashwelcome-actions"><a class="btn" href="' + esc(href) + '">' + esc(action) + '<span aria-hidden="true">&rarr;</span></a>' +
+          '<a class="btn alt" href="/dashboard/last-result/">Last Result <span aria-hidden="true">&rarr;</span></a>' +
           '<a class="dashwelcome-secondary" href="/quizzes/mcq/">Explore MCQs <span aria-hidden="true">&rarr;</span></a></div>' +
        '</div>' +
        '<div class="dashwelcome-trophy" aria-hidden="true">' +
