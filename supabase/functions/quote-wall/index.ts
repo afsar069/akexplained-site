@@ -1,6 +1,6 @@
 // Quote Wall release candidate. Default off; enable only after staging tests.
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
-import { validateText, byteLength, MAX_THEME } from "../_shared/quote-wall-rules.mjs";
+import { validateText, validateAuthorCredit, byteLength, MAX_THEME } from "../_shared/quote-wall-rules.mjs";
 
 const TERMS = "quote-wall-v1";
 const BUCKET = "quote-wall";
@@ -26,16 +26,18 @@ const db=url&&key?createClient(url,key,{auth:{persistSession:false,autoRefreshTo
 const store=()=>db!.storage.from(BUCKET);
 function ok<T>(r:{data:T;error:unknown}):T {if(r.error)fail(503,"Quote Wall is temporarily unavailable.");return r.data;}
 type Post={id:string;author_id:string;category:"quote"|"poem";theme:number;object_path:string;word_count?:number;status?:string;approved_at?:string;handle?:string;display_name?:string};
-async function loadContent(p:Post):Promise<string>{
+type PostContent={text:string;author_credit:string|null};
+async function loadContent(p:Post):Promise<PostContent>{
   const path=p.author_id+"/"+p.id+".json";
   if(p.object_path!==path)fail(503,"Post unavailable.");
   const file=ok(await store().download(path));if(!file||file.size>16384)fail(503,"Post unavailable.");
   let obj;try{obj=JSON.parse(await file.text());}catch{fail(503,"Post unavailable.");}
   const val=validateText(p.category,obj?.text);
   if(!val.ok||typeof val.text!=="string"||obj?.id!==p.id||obj?.category!==p.category||(p.word_count!==undefined&&p.word_count!==val.words))fail(503,"Post unavailable.");
-  return val.text!;
+  const credit=validateAuthorCredit(obj.author_credit);
+  return {text:val.text!,author_credit:credit.name??null};
 }
-function publicPost(p:Post,text:string){return {id:p.id,author_id:p.author_id,handle:p.handle,display_name:p.display_name,category:p.category,theme:p.theme,approved_at:p.approved_at,text};}
+function publicPost(p:Post,content:PostContent){return {id:p.id,author_id:p.author_id,handle:p.handle,display_name:p.display_name,category:p.category,theme:p.theme,approved_at:p.approved_at,...content};}
 // Resolve account pictures only for people already visible in the response.
 async function pictureReply(body:Record<string,unknown>,status=200){
   const people=new Map<string,Record<string,unknown>[]>();
@@ -103,7 +105,11 @@ Deno.serve(async(req:Request)=>{
       const kind=b.kind??"post";let items;
       if(kind==="post"){
         const rows=ok(await db.from("qw_posts").select("id,author_id,category,theme,object_path,word_count,status,created_at,view_count").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20)) as Post[];
-        items=await Promise.all(rows.map(async row=>{const writer=ok(await db.from("qw_profile_details").select("display_name,handle").eq("user_id",row.author_id).maybeSingle());let text="";try{text=await loadContent(row);}catch{text="[Stored text unavailable]";}return {...row,...writer,text};}));
+        items=await Promise.all(rows.map(async row=>{
+          const writer=ok(await db.from("qw_profile_details").select("display_name,handle").eq("user_id",row.author_id).maybeSingle());
+          const content=await loadContent(row).catch(()=>({text:"[Stored text unavailable]",author_credit:null}));
+          return {...row,...writer,...content};
+        }));
       }else if(kind==="critique"){
         items=ok(await db.from("qw_critiques").select("id,post_id,author_id,parent_id,body,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20));
         items=await Promise.all(items.map(async (row:any)=>({...row,...ok(await db.from("qw_profile_details").select("display_name,handle").eq("user_id",row.author_id).maybeSingle())})));
@@ -133,7 +139,7 @@ Deno.serve(async(req:Request)=>{
       if(!isAdmin)fail(403,"Admin access required.");
       if(action==="moderation_queue"){
         const rows=ok(await db.from("qw_posts").select("id,author_id,category,theme,word_count,object_path,created_at").eq("status","pending").order("created_at",{ascending:true}).limit(20)) as Post[];
-        const items=await Promise.all(rows.map(async p=>({...p,text:await loadContent(p)})));
+        const items=await Promise.all(rows.map(async p=>({...p,...await loadContent(p)})));
         return reply({items});
       }
       const id=validId(b.id);
@@ -350,9 +356,10 @@ Deno.serve(async(req:Request)=>{
       if(!profile?.handle||profile.terms_version!==TERMS)fail(403,"Create a literary profile before publishing a quote.");
       if(b.category!=="quote"&&b.category!=="poem")fail(400,"Choose a category.");
       const content=validateText(b.category,b.text);if(!content.ok)fail(400,content.error||"Invalid writing.");
+      const credit=validateAuthorCredit(b.authorCredit);if(!credit.ok)fail(400,credit.error!);
       if(typeof b.theme!=="number"||!Number.isInteger(b.theme)||b.theme<0||b.theme>MAX_THEME)fail(400,"Invalid theme.");
       const id=validId(b.id);
-      const json=JSON.stringify({id,category:b.category,text:content.text});
+      const json=JSON.stringify({id,category:b.category,text:content.text,...(credit.name?{author_credit:credit.name}:{})});
       if(byteLength(json)>16384)fail(413,"Post is too large.");
       const reservation=await db.rpc("qw_reserve_post",{p_user:uid,p_id:id,p_category:b.category,p_theme:b.theme,p_words:content.words});
       if(reservation.error?.code==="P0001")fail(429,"You may submit up to five posts in 24 hours.");
@@ -361,7 +368,11 @@ Deno.serve(async(req:Request)=>{
       if(!p||p.author_id!==uid||p.id!==id)fail(503,"Submission unavailable.");
       const path=uid+"/"+id+".json";
       if(p.status!=="uploading"){
-        if(p.status==="pending"||p.status==="approved"){if(await loadContent(p)!==content.text)fail(409,"Submission content has changed.");return reply({id,status:p.status});}
+        if(p.status==="pending"||p.status==="approved"){
+          const prior=await loadContent(p);
+          if(prior.text!==content.text||prior.author_credit!==credit.name)fail(409,"Submission content has changed.");
+          return reply({id,status:p.status});
+        }
         fail(409,"Start a new submission.");
       }
       const uploaded=await store().upload(path,new Blob([json],{type:"application/json"}),{contentType:"application/json",upsert:false,cacheControl:"0"});

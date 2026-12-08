@@ -1,4 +1,4 @@
-import {validateText,countWords,DISPLAY_LIMITS,excerpt} from './quote-wall-rules.mjs?v=2';
+import {validateText,validateAuthorCredit,countWords,DISPLAY_LIMITS,excerpt} from './quote-wall-rules.mjs?v=3';
 const el=id=>document.getElementById(id),status=el('qw-service-status');
 let session=null,cursor=null,requestId=null,requestSignature=null,loading=false,joined=false,joinTerms=null,mode='all',discussionPost=null,parentId=null,critiqueOffset=null,critiqueRetry=null;
 const say=s=>{status.textContent=s;};
@@ -43,10 +43,11 @@ function picture(person,small=false){
 function paintLatest(row,c){row.replaceChildren();if(!c){row.append(element('span','Be the first to comment.','qw-comment-line'));return;}row.append(picture(c,true),element('span',c.display_name+': '+c.body.replace(/\s+/g,' '),'qw-comment-line'));}
 async function openDiscussion(p){discussionPost=p.id;parentId=null;critiqueRetry=null;el('qw-critique-text').value='';paintDiscussion();show('qw-discussion',true);await loadCritiques(true);}
 let sharePost=null;
+function creditName(post){return post.author_credit||post.display_name;}
 function openShare(p){sharePost=p;el('qw-share-dialog').showModal();}
 el('qw-share-close').onclick=()=>el('qw-share-dialog').close();
-el('qw-share-link').onclick=()=>run(el('qw-share-link'),async()=>{if(!sharePost)return;const url=new URL('/quote-wall/',location.origin);url.searchParams.set('post',sharePost.id);if(navigator.share)await navigator.share({title:'Quote Wall',text:sharePost.display_name,url:url.href});else await navigator.clipboard.writeText(url.href);el('qw-share-dialog').close();});
-el('qw-download').onclick=()=>{if(!sharePost)return;const blob=new Blob([sharePost.text+'\n\n— '+sharePost.display_name+'\nAK Explained · Quote Wall'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download='quote-'+sharePost.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('qw-share-dialog').close();};
+el('qw-share-link').onclick=()=>run(el('qw-share-link'),async()=>{if(!sharePost)return;const url=new URL('/quote-wall/',location.origin);url.searchParams.set('post',sharePost.id);if(navigator.share)await navigator.share({title:'Quote Wall',text:creditName(sharePost),url:url.href});else await navigator.clipboard.writeText(url.href);el('qw-share-dialog').close();});
+el('qw-download').onclick=()=>{if(!sharePost)return;const blob=new Blob([sharePost.text+'\n\n— '+creditName(sharePost)+'\nAK Explained · Quote Wall'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download='quote-'+sharePost.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('qw-share-dialog').close();};
 el('qw-read-close').onclick=()=>el('qw-read-dialog').close();
 function socialBar(p){
  const row=element('div',undefined,'qw-rail'),s=p.social||{},own=p.author_id===session?.user?.id;
@@ -82,7 +83,7 @@ async function loadProfile(){
  const d=await call('profile');const stats=el('qw-stats');stats.replaceChildren(writerName(d.writer,'strong',true),element('p',d.writer.bio||''));
  const grid=element('div',undefined,'qw-stats-grid');
  for(const [key,label] of Object.entries({posts:'Posts',stars:'Stars received',followers:'Followers',following:'Following',critiques:'Critiques',reposts:'Reposts'})){const cell=element('div');cell.append(element('strong',String(d.stats[key])),element('span',label));grid.append(cell);}stats.append(grid);
- const r=await call('wall_reposts');const wall=el('qw-reposts');wall.replaceChildren();for(const entry of r.items){const item=element('article',undefined,'qw-review');item.append(element('p','Reposted from '+entry.post.display_name+' · '+entry.status),element('p',entry.thoughts,'qw-review-text'),element('p',entry.post.text,'qw-review-text'),byline(entry.post.display_name),actionButton('Remove repost',async()=>{await call('repost',{id:entry.post.id,enabled:false});await loadProfile();}));wall.append(item);}if(!r.items.length)wall.append(element('p','No reposts yet.'));
+ const r=await call('wall_reposts');const wall=el('qw-reposts');wall.replaceChildren();for(const entry of r.items){const item=element('article',undefined,'qw-review');item.append(element('p','Reposted from '+entry.post.display_name+' · '+entry.status),element('p',entry.thoughts,'qw-review-text'),element('p',entry.post.text,'qw-review-text'),byline(creditName(entry.post)),actionButton('Remove repost',async()=>{await call('repost',{id:entry.post.id,enabled:false});await loadProfile();}));wall.append(item);}if(!r.items.length)wall.append(element('p','No reposts yet.'));
  const blocks=await call('blocked_users');const list=el('qw-blocked');list.replaceChildren();for(const a of blocks.items){const item=element('p','Blocked account');item.append(' ',actionButton('Unblock',async()=>{await call('block',{userId:a.blocked_id,enabled:false});await loadProfile();await loadFeed(true);}));list.append(item);}if(!blocks.items.length)list.append(element('p','No blocked accounts.'));
 }
 async function loadSocialQueue(){
@@ -156,7 +157,7 @@ async function loadWriterTab(reset){
  if(generation!==writerGeneration||target!==writerTarget||tab!==writerTab)return;
  for(const item of d.items){
   if(tab==='posts')content.append(postCard(item));
-  else if(tab==='reposts'){const row=element('article',undefined,'qw-review');row.append(element('p','Reposted from '+item.post.display_name+(item.status==='pending'?' · Pending':'')),element('p',item.thoughts,'qw-review-text'),element('p',item.post.text,'qw-review-text'),byline(item.post.display_name),actionButton('Open original',async()=>openSingle(item.post.id)));if(item.status==='approved'&&target!==session?.user?.id)row.append(actionButton('Report repost',()=>report('repost',item.post.id,target)));content.append(row);}
+  else if(tab==='reposts'){const row=element('article',undefined,'qw-review');row.append(element('p','Reposted from '+item.post.display_name+(item.status==='pending'?' · Pending':'')),element('p',item.thoughts,'qw-review-text'),element('p',item.post.text,'qw-review-text'),byline(creditName(item.post)),actionButton('Open original',async()=>openSingle(item.post.id)));if(item.status==='approved'&&target!==session?.user?.id)row.append(actionButton('Report repost',()=>report('repost',item.post.id,target)));content.append(row);}
   else content.append(writerRow(item));
  }
  if(!content.childElementCount)content.append(element('p','Nothing here yet.'));
@@ -253,11 +254,11 @@ function postCard(p){
  const card=element('article',undefined,'qw-post qw-feed-card');card.dataset.theme=String(p.theme);card.dataset.id=p.id;
  const content=element('div',undefined,'qw-reading');content.append(element('span',p.category==='poem'?'SHORT POEM':'QUOTE','qw-type'),element('div','“','qw-mark'));
  const body=element(p.category==='poem'?'div':'blockquote',excerpt(p.text,DISPLAY_LIMITS.post),'qw-post-text');
- content.append(body,byline(p.display_name));
+ content.append(body,byline(creditName(p)));
  if(countWords(p.text)>DISPLAY_LIMITS.post)content.append(actionButton('Read Full',async()=>{
   const dialog=el('qw-read-dialog');
   dialog.dataset.theme=String(p.theme);
-  el('qw-read-author').textContent='— '+p.display_name;
+  el('qw-read-author').textContent='— '+creditName(p);
   el('qw-read-text').textContent=p.text;
   dialog.showModal();
  }));
@@ -281,7 +282,7 @@ async function loadMine(){
  if(!d.items.length)list.append(element('li','No submissions yet.'));
 }
 async function loadQueue(){
- const d=await call('moderation_queue');const q=el('qw-queue');q.replaceChildren();for(const p of d.items){const row=element('article',undefined,'qw-review');row.append(element('p',p.category+' · '+p.word_count+' words'),element('p',p.text,'qw-review-text'));for(const decision of ['approved','rejected']){const b=element('button',decision==='approved'?'Approve':'Reject');b.type='button';b.onclick=()=>run(b,async()=>{await call('review',{id:p.id,decision});await loadQueue();if(joined)await loadFeed(true);});row.append(b);}q.append(row);}if(!d.items.length)q.append(element('p','No pending posts.'));
+ const d=await call('moderation_queue');const q=el('qw-queue');q.replaceChildren();for(const p of d.items){const row=element('article',undefined,'qw-review');row.append(element('p',p.category+' · '+p.word_count+' words'),element('p',p.text,'qw-review-text'));if(p.author_credit)row.append(byline(p.author_credit));for(const decision of ['approved','rejected']){const b=element('button',decision==='approved'?'Approve':'Reject');b.type='button';b.onclick=()=>run(b,async()=>{await call('review',{id:p.id,decision});await loadQueue();if(joined)await loadFeed(true);});row.append(b);}q.append(row);}if(!d.items.length)q.append(element('p','No pending posts.'));
 }
 const joinForm=el('qw-join-form'),joinFields=el('qw-join-fields'),joinConsent=el('qw-consent');
 const joinError=el('qw-join-error'),joinProgress=el('qw-join-progress'),joinButton=el('qw-join-btn');
@@ -344,6 +345,17 @@ async function submitJoin(termsVersion){
   joinProgress.textContent='';
  }
 }
+const creditField=el('qw-author-credit'), previewAuthor=el('qw-preview-author');
+let composerName='';
+function paintComposerByline(){
+ const name=validateAuthorCredit(creditField.value).name||composerName;
+ previewAuthor.hidden=!name;
+ previewAuthor.textContent=name?'— '+name:'';
+}
+creditField.addEventListener('input',()=>{
+ creditField.setCustomValidity('');
+ paintComposerByline();
+});
 async function start(){
  if(!window.akAuth?.configured){say('Quote Wall preview: account service unavailable.');return;}
  session=await window.akAuth.session();
@@ -352,9 +364,8 @@ async function start(){
   show('qw-login',true);say('Sign in to open Quote Wall.');return;
  }
  const d=await call('status');joined=!!d.profile&&!d.profile.is_suspended&&d.profile.terms_version===d.termsVersion;
- const previewAuthor=el('qw-preview-author');
- previewAuthor.hidden=!joined;
- previewAuthor.textContent=joined?'— '+d.profile.display_name:'';
+ composerName=joined?d.profile.display_name:'';
+ paintComposerByline();
  show('qw-admin-open',d.admin);
  joinTerms=d.termsVersion;
  show('qw-join',false);
@@ -373,8 +384,13 @@ async function start(){
 el('qw-submit').onclick=()=>run(el('qw-submit'),async()=>{
  const category=el('qw-category').value, text=el('qw-text').value,theme=Number(document.querySelector('input[name="theme"]:checked').value);
  const v=validateText(category,text);if(!v.ok)throw Error(v.error);
- const sig=JSON.stringify([category,v.text,theme]);if(sig!==requestSignature){requestSignature=sig;requestId=crypto.randomUUID();}
- const d=await call('submit',{category,text:v.text,theme,id:requestId});say(d.status==='approved'?'Published.':'Post unavailable.');requestId=null;requestSignature=null;el('qw-text').value='';el('qw-text').dispatchEvent(new Event('input'));show('qw-compose',false);await loadFeed(true);
+ const credit=validateAuthorCredit(creditField.value);
+ if(!credit.ok){creditField.setCustomValidity(credit.error);creditField.reportValidity();return;}
+ const sig=JSON.stringify([category,v.text,theme,credit.name]);if(sig!==requestSignature){requestSignature=sig;requestId=crypto.randomUUID();}
+ const d=await call('submit',{category,text:v.text,theme,authorCredit:credit.name,id:requestId});
+ say(d.status==='approved'?'Published.':'Post unavailable.');
+ requestId=null;requestSignature=null;creditField.value='';paintComposerByline();
+ el('qw-text').value='';el('qw-text').dispatchEvent(new Event('input'));show('qw-compose',false);await loadFeed(true);
 });
 el('qw-more').onclick=()=>run(el('qw-more'),()=>loadFeed(false));el('qw-refresh').onclick=()=>run(el('qw-refresh'),loadMine);el('qw-review-refresh').onclick=()=>run(el('qw-review-refresh'),async()=>{await Promise.all([loadAdmin(true),loadQueue(),loadSocialQueue()]);});
 el('qw-clean-storage').onclick=()=>run(el('qw-clean-storage'),async()=>{
@@ -382,7 +398,7 @@ el('qw-clean-storage').onclick=()=>run(el('qw-clean-storage'),async()=>{
  const d=await call('storage_cleanup');el('qw-clean-result').textContent=d.removed+' removed · '+d.failed+' retry needed · '+d.checked+' checked';
 });
 let adminOffset=0;
-async function loadAdmin(reset){if(reset){adminOffset=0;el('qw-admin-content').replaceChildren();}const kind=el('qw-admin-kind').value,d=await call('admin_content',{kind,offset:adminOffset});for(const x of d.items){const row=element('article',undefined,'qw-review');row.append(element('strong',(x.display_name||x.user_id||'Writer')+' · '+(x.category||kind)),element('p',x.text??x.body??x.thoughts??'','qw-review-text'),actionButton('Remove',async()=>{if(!window.confirm('Remove this content?'))return;await call('admin_remove',{targetType:kind,id:x.id??x.post_id,userId:x.user_id});await loadAdmin(true);await loadFeed(true);}));el('qw-admin-content').append(row);}if(!el('qw-admin-content').childElementCount)el('qw-admin-content').append(element('p','No content.'));adminOffset=d.next;show('qw-admin-more',adminOffset!==null);}
+async function loadAdmin(reset){if(reset){adminOffset=0;el('qw-admin-content').replaceChildren();}const kind=el('qw-admin-kind').value,d=await call('admin_content',{kind,offset:adminOffset});for(const x of d.items){const row=element('article',undefined,'qw-review');row.append(element('strong',(x.display_name||x.user_id||'Writer')+' · '+(x.category||kind)),element('p',x.text??x.body??x.thoughts??'','qw-review-text'));if(x.author_credit)row.append(byline(x.author_credit));row.append(actionButton('Remove',async()=>{if(!window.confirm('Remove this content?'))return;await call('admin_remove',{targetType:kind,id:x.id??x.post_id,userId:x.user_id});await loadAdmin(true);await loadFeed(true);}));el('qw-admin-content').append(row);}if(!el('qw-admin-content').childElementCount)el('qw-admin-content').append(element('p','No content.'));adminOffset=d.next;show('qw-admin-more',adminOffset!==null);}
 el('qw-admin-kind').onchange=()=>loadAdmin(true).catch(e=>say(e.message));
 el('qw-admin-more').onclick=()=>run(el('qw-admin-more'),()=>loadAdmin(false));
 function openToolSheet(id){
