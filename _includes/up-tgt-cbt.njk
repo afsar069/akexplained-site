@@ -1,0 +1,33 @@
+{% extends "mcq-page.njk" %}
+{% set n = mock.number %}
+{% set base = tgtMockTests.base %}
+{% set pageTitle %}UP TGT English Mock Test {{ n }}{% if examReview %} — Review your answers{% endif %} | AK Explained{% endset %}
+{% set pageDescription %}Take UP TGT English Mock Test {{ n }} with {{ mock.questionCount }} questions, free without login.{% endset %}
+{% set canonical %}https://akexplained.com{{ mock.url }}{% if examReview %}review/{% endif %}{% endset %}
+{% if examReview %}{% set robots = "noindex,follow" %}{% endif %}
+{% set crumbs = [{t:'Home',h:'/'},{t:'Quizzes',h:'/quizzes/'},{t:'Mock Tests',h:'/quizzes/mock-tests/'},{t:'UP TGT English',h:base},{t:'Mock Test ' ~ n,h:mock.url}] %}
+{% set mainClass = "cbt" %}
+{% set bodyClass = "pgt-cbt-page" %}
+{% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% block main %}
+<section class="pagehead pagehead-practice">
+  <span class="mark" aria-hidden="true">{{ n }}</span>
+  <div class="wrap">
+    <p class="eyebrow" id="cbtEyebrow">Practice &middot; UP TGT English</p>
+    <h1 id="cbtTitle">{% if examReview %}Review your answers{% else %}Mock Test {{ n }}{% endif %}</h1>
+    <p class="lede" id="cbtLede">{% if examReview %}Your answer, the right one, and the explanation for each question.{% else %}{{ mock.questionCount }} questions. Free for everyone, with no login required.{% endif %}</p>
+  </div>
+</section>
+<div class="cbt-printhead" aria-hidden="true">
+  <img src="/assets/logo.png" alt="" width="34" height="34">
+  <span><b>AK Explained</b> &middot; The Student's Library<br>akexplained.com</span>
+</div>
+<div class="wrap cbt-body" data-cbt data-exam-mock data-full-paper data-seconds-per-question="57.6"{% if examReview %} data-mode="review"{% endif %}
+     data-set="{{ mock.setId }}" data-src="/assets/questions/{{ mock.setId }}.json"
+     data-exam-home="{{ base }}" data-exam-home-label="UP TGT English mock tests"
+     data-exam-index-label="UP TGT English mock tests"
+     data-back="{{ base }}{% if examReview %}test-{{ n }}/{% endif %}"
+     data-back-label="{% if examReview %}Mock Test {{ n }}{% else %}Mock Tests{% endif %}">
+  <noscript><div class="cbt-start"><h2>This page needs JavaScript</h2><p>Turn on JavaScript and reload to use the test and review screens.</p></div></noscript>
+</div>
+{% endblock %}

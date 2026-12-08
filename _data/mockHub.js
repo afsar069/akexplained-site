@@ -97,10 +97,13 @@ module.exports = function () {
     },
     {
       slug: "tgt",
-      title: "TGT English",
+      title: "UP TGT English",
       icon: "file-text",
-      blurb: "Mock tests for TGT English will be added here.",
-      live: false
+      blurb: "Full-length UP TGT English mock tests, with a clock and a full review.",
+      meta: require("./tgtMockTests.js").liveTests.length + " free test" +
+        (require("./tgtMockTests.js").liveTests.length === 1 ? "" : "s") + " · No login",
+      href: require("./tgtMockTests.js").base,
+      live: require("./tgtMockTests.js").liveTests.length > 0
     }
   ];
 };
