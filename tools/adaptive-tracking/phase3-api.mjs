@@ -1,0 +1,86 @@
+// Staging-only API adapter. No production route loads this module.
+// Credentials are supplied exclusively by the server runtime.
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
+const MAX_BODY=120000;
+const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"]};
+class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
+function invalid(){throw new ApiError(400,"invalid request");}
+function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
+function expected(v){if(!Number.isInteger(v)||v<0||v>2147483645)invalid();return v;}
+function payload(b){
+ const a=b.answers,n=typeof a==="string"?a.length:0;
+ if(n<1||n>10000||!/^[0-4]+$/.test(a)||typeof b.timingHex!=="string"||b.timingHex.length!==8*n||!/^[a-fA-F0-9]+$/.test(b.timingHex)||typeof b.marked!=="string"||typeof b.seen!=="string"||b.marked.length!==n||b.seen.length!==n||!/^[01]+$/.test(b.marked)||!/^[01]+$/.test(b.seen))invalid();
+ return {p_answers:a,p_timing:"\\x"+b.timingHex,p_marked:b.marked,p_seen:b.seen};
+}
+export function prepare(b,user){
+ requireId(user);
+ if(!b||typeof b!=="object"||Array.isArray(b)||!Object.hasOwn(fields,b.action)||Object.keys(b).length!==fields[b.action].length||Object.keys(b).some(k=>!fields[b.action].includes(k)))invalid();
+ const p={p_user:user};
+ if(b.action==="start"){
+   if(typeof b.setId!=="string"||!key.test(b.setId)||typeof b.level!=="string"||b.level.length>50||!key.test(b.level)||!["exam","revision","daily"].includes(b.mode))invalid();
+   return ["adaptive_start_registered",{...p,p_request:requireId(b.requestId),p_set:b.setId,p_level:b.level,p_mode:b.mode}];
+ }
+ p.p_id=requireId(b.attemptId);
+ if(b.action==="review")return ["adaptive_review",p];
+ p.p_expected=expected(b.expected);
+ if(b.action==="finish")return ["adaptive_finish",p];
+ return ["adaptive_"+b.action,{...p,...payload(b)}];
+}
+async function body(req){
+ const declared=req.headers.get("content-length");
+ if(declared!==null&&(!/^\d+$/.test(declared)||Number(declared)>MAX_BODY))throw new ApiError(413,"payload too large");
+ if(!req.body)invalid();
+ const reader=req.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let bytes=0,s="";
+ try{while(true){const r=await reader.read();if(r.done)break;bytes+=r.value.byteLength;if(bytes>MAX_BODY){await reader.cancel();throw new ApiError(413,"payload too large");}s+=decoder.decode(r.value,{stream:true});}s+=decoder.decode();return JSON.parse(s);}catch(e){if(e instanceof ApiError)throw e;invalid();}
+}
+export function createHandler({enabled=false,origin,authenticate,rpc}){
+ if(typeof authenticate!=="function"||typeof rpc!=="function")throw Error("missing server dependencies");
+ return async req=>{
+  const requestOrigin=req.headers.get("origin");
+  const headers={"content-type":"application/json","cache-control":"no-store","vary":"Origin","x-content-type-options":"nosniff"};
+  if(requestOrigin&&requestOrigin===origin){headers["access-control-allow-origin"]=origin;headers["access-control-allow-headers"]="authorization,content-type";headers["access-control-allow-methods"]="POST,OPTIONS";}
+  const res=(status,v)=>new Response(JSON.stringify(v),{status,headers});
+  try{
+    if(!enabled)return res(503,{error:"disabled"});
+    if(requestOrigin&&requestOrigin!==origin)return res(403,{error:"not allowed"});
+    if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+    if(req.method!=="POST")return res(405,{error:"method not allowed"});
+    const auth=req.headers.get("authorization")||"";
+    if(!/^Bearer [A-Za-z0-9._-]{16,8192}$/.test(auth))return res(401,{error:"authentication required"});
+    const user=await authenticate(auth.slice(7));
+    if(typeof user!=="string"||!uuid.test(user))return res(401,{error:"authentication required"});
+    if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
+    const [fn,params]=prepare(await body(req),user);
+    const result=await rpc(fn,params);
+    if(result.error){
+      const code=result.error.code;
+      const status=code==="42501"?403:code==="40001"||code==="55000"||code==="23505"?409:["22023","23514","22P02","22003"].includes(code)?400:500;
+      return res(status,{error:status===403?"not allowed":status===409?"state conflict":status===400?"invalid request":"server error"});
+    }
+    return res(200,{data:result.data});
+  }catch(e){return res(e instanceof ApiError?e.status:500,{error:e instanceof ApiError?e.message:"server error"});}
+ };
+}
+// Supabase Auth server verifies the access token; no decoding-only trust.
+// Service key is sent only to the configured server endpoint. Never log keys or token.
+export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
+ const base=new URL(url);
+ if(base.protocol!=="https:"&&!(base.protocol==="http:"&&["localhost","127.0.0.1"].includes(base.hostname)))throw Error("invalid API URL");
+ if(base.username||base.password||base.search||base.hash||base.pathname!=="/"||!anonKey||!serviceKey||anonKey===serviceKey)throw Error("invalid server configuration");
+ const root=base.origin;
+ return {
+  authenticate:async token=>{
+    const r=await fetcher(root+"/auth/v1/user",{headers:{apikey:anonKey,authorization:"Bearer "+token},redirect:"error"});
+    if(r.status===401||r.status===403)return null;
+    if(!r.ok)throw Error("auth service unavailable");
+    const u=await r.json();
+    return u.is_anonymous===true?null:u.id;
+  },
+  rpc:async (fn,p)=>{
+    if(!["adaptive_start_registered","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review"].includes(fn))throw Error("unapproved RPC");
+    const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
+    const data=await r.json();return r.ok?{data}:{error:data};
+  }
+ };
+}
