@@ -1311,6 +1311,26 @@
 
   function start(client, uid, root, user, auth) {
     var view = root.getAttribute('data-view') || 'main';
+    // Explicit isolated host opt-in only; production pages keep the original dashboard.
+    var staged = view === 'main' && root.hasAttribute('data-adaptive-dashboard-staging') &&
+      window.akDashboardStaging && window.akDashboardStaging.enabled === true;
+    var changed = false, analytics = null;
+    if (staged) {
+      if (!auth.client.auth || typeof auth.client.auth.onAuthStateChange !== 'function') {
+        root.textContent = 'Could not verify your account. Reload to try again.'; return;
+      }
+      auth.client.auth.onAuthStateChange(function (event, next) {
+        if (next && next.user && next.user.id === uid) return;
+        if (changed) return;
+        changed = true;
+        if (analytics) analytics.invalidate();
+        root.textContent = 'Your account changed. Log in again.';
+        var quote = document.getElementById('qw-dashboard');
+        if (quote) { quote.hidden = true; quote.replaceChildren(); }
+        var profile = document.getElementById('dashUser');
+        if (profile) { profile.textContent = 'Log in'; profile.href = '/login/'; profile.removeAttribute('aria-label'); }
+      });
+    }
     root.innerHTML = '<p class="dashloading">Loading your progress…</p>';
     var ctx = {
       now: new Date(), rows: [], truncated: false, stats: null,
@@ -1324,7 +1344,7 @@
 
     fillUserButton(ctx.name, ctx.avatar, ctx.photo);        // the quick name, right away
     var pName = loadProfile(client, uid).then(function (p) {
-      if (auth && user) {
+      if (!changed && auth && user) {
         if (p.name) ctx.name = auth.nameFrom(user, p.name);
         ctx.avatar = p.avatar || '';
         ctx.photo = p.photo || '';
@@ -1359,11 +1379,27 @@
     );
 
     Promise.all([pAttempts, pExams, pName, pBoard, pSyl, pRuns]).then(function () {
+      if (changed) return;
       try { ctx.british = computeBritish(ctx.rows, ctx.syllabus); } catch (e) { ctx.british = null; }
       try { ctx.world = computeBritish(ctx.rows, ctx.syllabusWorld); } catch (e) { ctx.world = null; }
       try { ctx.currentAge = currentAge(ctx.rows, ctx.british); } catch (e) { ctx.currentAge = ''; }
       root.innerHTML = renderAll(ctx, view);
       if (view === 'main') enhanceDashboard(root);
+      if (staged) {
+        (async function () {
+          try {
+            var current = await auth.session();
+            if (changed || !current || !current.user || current.user.id !== uid) return;
+            var module = await import('/phase8-dashboard-ui.mjs');
+            if (changed) return;
+            analytics = module.mountStudentAnalytics({root:root,gate:window.akDashboardStaging,isCurrent:function(){return !changed;},loadNames:function(ids){
+              var map=Object.create(null);ids.forEach(function(id){map[id]=1;});return loadTopicNames(client,map);
+            }});
+          } catch (error) {
+            if (!changed) { var note=document.createElement('p');note.className='small';note.textContent='Learning analytics could not be opened. Your existing progress is unchanged.';root.appendChild(note); }
+          }
+        })();
+      }
     });
   }
 
