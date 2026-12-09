@@ -48,18 +48,18 @@ BEGIN
   'untagged',(SELECT to_jsonb(s)-'dimension' FROM stats s WHERE s.dimension=d.dimension AND s.group_id IS NULL)))
  INTO groups FROM (VALUES ('topic'),('writer'),('period')) d(dimension);
  -- 28 UTC calendar days including today; zero activity is not zero accuracy.
- WITH days AS (SELECT today_utc-i day FROM generate_series(0,27) i),
+ WITH days AS (SELECT today_utc-i AS day_key FROM generate_series(0,27) i),
  agg AS (
- SELECT (completed_at AT TIME ZONE 'UTC')::date day,count(*) completed_attempts,
+ SELECT (completed_at AT TIME ZONE 'UTC')::date AS day_key,count(*) completed_attempts,
  sum(question_count) opportunities,sum(answered) answered,sum(correct) correct
  FROM public.adaptive_attempts WHERE user_id=p_user AND mode=p_mode AND completed_at IS NOT NULL
  AND completed_at>=(today_utc-27)::timestamp AT TIME ZONE 'UTC'
  AND completed_at<(today_utc+1)::timestamp AT TIME ZONE 'UTC' GROUP BY 1
  )
- SELECT jsonb_agg(jsonb_build_object('day',d.day,'completed_attempts',coalesce(a.completed_attempts,0),
+ SELECT jsonb_agg(jsonb_build_object('day',d.day_key,'completed_attempts',coalesce(a.completed_attempts,0),
  'opportunities',coalesce(a.opportunities,0),'answered',coalesce(a.answered,0),'correct',coalesce(a.correct,0),
- 'accuracy_pct',CASE WHEN a.opportunities>0 THEN round(100.0*a.correct/a.opportunities,2) END) ORDER BY d.day)
- INTO trend FROM days d LEFT JOIN agg a USING(day);
+ 'accuracy_pct',CASE WHEN a.opportunities>0 THEN round(100.0*a.correct/a.opportunities,2) END) ORDER BY d.day_key)
+ INTO trend FROM days d LEFT JOIN agg a USING(day_key);
  -- Four-byte unsigned big-endian milliseconds; ffffffff is unknown, not zero.
  -- Only answered slots, client-reported, not a verified measure of attention.
  WITH slots AS (
