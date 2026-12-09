@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
+const u="81000000-0000-0000-0000-000000000001",v="81000000-0000-0000-0000-000000000002",origin="https://staging.example.test",token="synthetic.valid.token";
+let who=u,calls=[],error=null;
+const flags={enabled:true,origin,analyticsEnabled:true,historyEnabled:true,revisionEnabled:true,notebookEnabled:true,authenticate:async t=>t===token?who:null,rpc:async(fn,p)=>{calls.push({fn,p});return error?{error}:{data:{schema_version:1,legacy_claims:{answer_claims:p.p_user===u?1:0,server_scored:false}}};}};
+const h=createHandler(flags),req=(body,t=token,o=origin)=>new Request(origin+"/api",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json",origin:o},body:JSON.stringify(body)});
+for(const b of [{action:"studentOverview",userId:v},{action:"studentOverview",p_user:v},{action:"studentOverview",limit:100},{action:"studentOverview",mode:"exam"}])assert.equal((await h(req(b))).status,400);
+assert.equal((await h(req({action:"studentOverview"},"synthetic.invalid.token"))).status,401);
+assert.equal((await h(req({action:"studentOverview"},token,"https://foreign.test"))).status,403);
+for(const flag of ["analyticsEnabled","historyEnabled","revisionEnabled","notebookEnabled"])assert.equal((await createHandler({...flags,[flag]:false})(req({action:"studentOverview"}))).status,503);
+assert.equal(calls.length,0);
+let r=await h(req({action:"studentOverview"}));assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.equal((await r.json()).data.legacy_claims.answer_claims,1);assert.deepEqual(calls.at(-1),{fn:"adaptive_student_overview",p:{p_user:u}});
+who=v;r=await h(req({action:"studentOverview"}));assert.equal((await r.json()).data.legacy_claims.answer_claims,0);assert.equal(calls.at(-1).p.p_user,v);
+error={code:"42501",message:"private detail"};r=await h(req({action:"studentOverview"}));assert.equal(r.status,403);assert.ok(!(await r.text()).includes("private detail"));
+const requests=[];const transport=supabaseDependencies({url:"https://synthetic.supabase.example",anonKey:"anon-test",serviceKey:"service-test",fetcher:async(url,o)=>{requests.push({url,o});return Response.json({schema_version:1});}});
+await transport.rpc("adaptive_student_overview",{p_user:u});assert.equal(requests[0].url,"https://synthetic.supabase.example/rest/v1/rpc/adaptive_student_overview");assert.deepEqual(JSON.parse(requests[0].o.body),{p_user:u});
+console.log("PHASE8_STUDENT_OVERVIEW_API_OK");
