@@ -69,8 +69,9 @@ try{
  await p.locator("#cbtPlanN").fill("10");await p.locator("#cbtPlanN").blur();
  await p.getByRole("button",{name:"Begin the test"}).click();await p.locator("#cbtQ").waitFor();
  await p.getByText("Saved to your account.",{exact:true}).waitFor();
- await p.locator('input[name="opt"][value="0"]').check();
+ await p.locator('#cbtOpts label.cbt-opt').first().click();
  await p.getByText("Saved to your account.",{exact:true}).waitFor();
+ assert.ok(await p.locator('input[name="opt"][value="0"]').isChecked());
  const aid=trace.filter(t=>t.action==="resume"&&t.status===200).at(-1).attemptId;
  assert.ok(aid);
  const q=await page(second,1280);await q.goto(base+route+"?attempt="+aid);
