@@ -122,7 +122,7 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
         if(!Array.isArray(loc.data)||!loc.data.length)return res(403,{error:"not allowed"});
         // Fail closed when no trusted public resolver is configured.
         if(typeof preparePublicBank!=="function")throw Error("missing trusted public resolver");
-        params.p_public_current=await proof(loc.data,100);
+        params={...params,p_public_current:await proof(loc.data,100)};
       }
     }
     if(fn==="adaptive_source_metadata"){
