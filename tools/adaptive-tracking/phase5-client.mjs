@@ -66,6 +66,13 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
+   async startPriority(requestId,count=20,includeUnanswered=true){return exclusive(async()=>{
+     if(!uuid.test(requestId)||!Number.isInteger(count)||count<1||count>50||typeof includeUnanswered!=="boolean")throw new AttemptError(400,"invalid priority request");
+     if(pending)throw new AttemptError(409,"resolve pending save first");
+     const a=await call({action:"startPriority",requestId,count,includeUnanswered});
+     if(a?.mode!=="revision"||a.set_id!=="priority-revision"||a.request_id!==requestId||!Number.isInteger(a.question_count)||a.question_count<1||a.question_count>count)throw new AttemptError(0,"invalid priority acknowledgement");
+     return accept(a);
+   });},
    async revisionImprovement(attemptId){
      if(!uuid.test(attemptId))throw new AttemptError(400,"invalid attempt ID");
      const r=await call({action:"revisionImprovement",attemptId});
