@@ -2864,9 +2864,29 @@
       });
       if (!data.items.length) list.textContent = 'No saved attempts yet.';
       if (data.next_cursor) { var moreButton = document.createElement('button'); moreButton.textContent = 'Older attempts'; moreButton.className = 'cbt-btn'; moreButton.onclick = function () { adaptiveHistory(data.next_cursor); }; list.appendChild(moreButton); }
-      var fresh = document.createElement('a'); fresh.className = 'cbt-btn'; fresh.textContent = 'Start a new test'; var url = new URL(location.href); url.searchParams.delete('attempt'); url.searchParams.delete('saved'); url.searchParams.delete('only'); fresh.href = url.pathname + url.search; list.appendChild(fresh);
+      var oldButton=document.createElement('button'); oldButton.type='button'; oldButton.className='cbt-btn'; oldButton.textContent='Older saved test summaries'; oldButton.onclick=function(){adaptiveLegacyHistory();}; list.appendChild(oldButton);
+      var fresh = document.createElement('a'); fresh.className = 'cbt-btn'; fresh.textContent = 'Start a new test'; var url = new URL(location.href); url.searchParams.delete('attempt'); url.searchParams.delete('saved'); url.searchParams.delete('only'); fresh.href = CUSTOM && !cfgFromUrl() ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/') : (root.getAttribute('data-mode')==='review' ? (root.getAttribute('data-back') || url.pathname.replace(/review\/$/,'')) : url.pathname) + url.search; list.appendChild(fresh);
     } catch (e) { adaptiveMessage('Could not load history. Your saved attempts have not been deleted.'); adaptiveHistoryButton(); }
     finally { adaptiveBusy = false; }
+  }
+  async function adaptiveLegacyHistory(cursor) {
+    if(adaptiveBusy||adaptive.snapshot().pending)return;
+    adaptiveBusy=true;stopClock();document.removeEventListener('keydown',keys);
+    try{
+      var data=await adaptive.legacyHistory({limit:20,beforeId:cursor||null,setId:adaptiveGroup()||null});
+      root.innerHTML='<div class="cbt-start"><h1>Older saved test summaries</h1><p>These are earlier reported results, not newly verified scores. Missing answers and timing cannot be reconstructed.</p><div id="cbtLegacyList"></div></div>';
+      var list=$('#cbtLegacyList',root);
+      if(!data.items.length)list.textContent='No earlier test summaries available.';
+      data.items.forEach(function(item){
+        var row=document.createElement('p');
+        row.textContent=(item.completed_at?new Date(item.completed_at).toLocaleString():'Date unavailable')+' · '+(item.correct==null?'Unknown':item.correct)+' correct · '+(item.answered==null?'Unknown':item.answered)+' answered';
+        list.appendChild(row);
+      });
+      var count=document.createElement('p');count.textContent=data.saved_result_evidence_count+' preserved detailed result record(s). Full historical review is not guaranteed.';list.appendChild(count);
+      if(data.next_cursor){var b=document.createElement('button');b.className='cbt-btn';b.textContent='Older summaries';b.onclick=function(){adaptiveLegacyHistory(data.next_cursor);};list.appendChild(b);}
+      adaptiveHistoryButton();
+    }catch(e){adaptiveMessage('Earlier summaries are unavailable. Your saved records have not been deleted.');adaptiveHistoryButton();}
+    finally{adaptiveBusy=false;}
   }
   function adaptiveSlots() {
     return Q.map(function (_, i) { return {answer:st.pick[i] === undefined ? 0 : st.pick[i]+1, elapsedMs:st.spent[i] === undefined ? null : Math.min(0xfffffffe,Math.round(st.spent[i]*1000)), marked:!!st.marked[i], seen:!!st.seen[i]}; });
