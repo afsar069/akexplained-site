@@ -1,7 +1,5 @@
 -- Disposable local Supabase only. Synthetic publishing fixtures.
 \set ON_ERROR_STOP on
-ALTER TABLE public.mcq_papers ADD COLUMN rev integer NOT NULL DEFAULT 1, ADD COLUMN body jsonb NOT NULL DEFAULT '{}'::jsonb;
-\ir phase3-publishing.sql
 INSERT INTO adaptive_private.gated_publishing_config VALUES ('fixture-gated','medium',600,1000,250);
 INSERT INTO public.mcq_papers(set_id,level,access,status,rev,body) VALUES
 ('fixture-gated','medium','paid','live',1,'{"setId":"fixture-gated","level":"medium","rev":1,"questions":[{"id":"fixture-gated-m-1","question":"Synthetic one","options":["A","B","C","D"],"correct_option_id":0},{"id":"fixture-gated-m-2","question":"Synthetic two","options":["A","B","C","D"],"correct_option_id":1}]}'),
@@ -57,3 +55,20 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 SELECT 'PHASE3_TRUSTED_PUBLISHING_OK' AS result;
+-- Exercise the actual service role (not postgres) with restricted legacy ACLs.
+SET ROLE service_role;
+DO $
+DECLARE u uuid; a public.adaptive_attempts;
+BEGIN
+ SELECT user_id INTO STRICT u FROM public.adaptive_attempts WHERE set_id='fixture-default';
+ IF has_column_privilege(current_user,'public.mcq_papers','body','UPDATE')
+ OR has_column_privilege(current_user,'auth.users','email','SELECT')
+ THEN RAISE EXCEPTION 'legacy privilege boundary too broad'; END IF;
+ a:=public.adaptive_start_registered(u,gen_random_uuid(),'fixture-default','medium','exam');
+ IF a.deadline-a.started_at<>interval '5 minutes' THEN RAISE EXCEPTION 'service default duration'; END IF;
+ a:=public.adaptive_submit(u,a.id,0,'1',decode('00000001','hex'),B'0',B'1');
+ IF a.score_milli<>1000 OR public.adaptive_review(u,a.id)->0->>'correct_slot'<>'1'
+ THEN RAISE EXCEPTION 'service role scoring mismatch'; END IF;
+END $;
+RESET ROLE;
+SELECT 'PHASE3_PUBLISHING_SERVICE_ROLE_OK' AS result;
