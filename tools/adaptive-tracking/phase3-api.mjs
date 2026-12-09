@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
+const fields={notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -17,6 +17,24 @@ export function prepare(b,user){
  requireId(user);
  if(!b||typeof b!=="object"||Array.isArray(b)||!Object.hasOwn(fields,b.action)||Object.keys(b).length!==fields[b.action].length||Object.keys(b).some(k=>!fields[b.action].includes(k)))invalid();
  const p={p_user:user};
+ const nullableText=(v,n)=>v===null||(typeof v==="string"&&v.length>=1&&v.length<=n&&!/[\u0000-\u001f\u007f]/.test(v));
+ const stable=v=>v!==null&&nullableText(v,300);
+ if(b.action==="notebook"){
+   if(!nullableText(b.source,200)||!nullableText(b.after,300)||![b.topic,b.period,b.writer,b.exam].every(v=>nullableText(v,200))||!["active","removed","all","keep","mastered","repeated"].includes(b.state)||!Number.isInteger(b.limit)||b.limit<1||b.limit>50||typeof b.untagged!=="boolean"||(b.untagged&&b.topic!==null))invalid();
+   return ["adaptive_notebook_filtered",{...p,p_source:b.source,p_state:b.state,p_after:b.after,p_limit:b.limit,p_topic:b.topic,p_period:b.period,p_writer:b.writer,p_untagged:b.untagged,p_exam:b.exam}];
+ }
+ if(b.action==="notebookSet"){
+   if(!stable(b.stableId)||!["keep","remove","restore"].includes(b.operation))invalid();
+   return ["adaptive_notebook_set",{...p,p_stable:b.stableId,p_action:b.operation}];
+ }
+ if(b.action==="notebookRetry"){
+   if(!Array.isArray(b.items)||b.items.length<1||b.items.length>50||!b.items.every(stable)||new Set(b.items).size!==b.items.length)invalid();
+   return ["adaptive_notebook_retry",{...p,p_request:requireId(b.requestId),p_items:b.items}];
+ }
+ if(b.action==="notebookLegacy"){
+   if(!nullableText(b.after,300)||!Number.isInteger(b.limit)||b.limit<1||b.limit>50)invalid();
+   return ["adaptive_notebook_legacy",{...p,p_after:b.after,p_limit:b.limit}];
+ }
  if(b.action==="startSelection"){
    const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
    const valid=(x,n)=>typeof x==="string"&&x.length<=n&&slug.test(x);
@@ -54,7 +72,7 @@ async function body(req){
  const reader=req.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let bytes=0,s="";
  try{while(true){const r=await reader.read();if(r.done)break;bytes+=r.value.byteLength;if(bytes>MAX_BODY){await reader.cancel();throw new ApiError(413,"payload too large");}s+=decoder.decode(r.value,{stream:true});}s+=decoder.decode();return JSON.parse(s);}catch(e){if(e instanceof ApiError)throw e;invalid();}
 }
-export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank,historyEnabled=false,selectionEnabled=false}){
+export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank,historyEnabled=false,selectionEnabled=false,notebookEnabled=false,publicExamMap}){
  if(typeof authenticate!=="function"||typeof rpc!=="function")throw Error("missing server dependencies");
  return async req=>{
   const requestOrigin=req.headers.get("origin");
@@ -73,8 +91,8 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
     let [fn,params]=prepare(await body(req),user);
     if(["adaptive_history","adaptive_resume","adaptive_legacy_history"].includes(fn)&&!historyEnabled)return res(503,{error:"history disabled"});
-    const proof=async sources=>{
-      if(!Array.isArray(sources)||sources.length<1||sources.length>24)throw Error("invalid trusted source list");
+    const proof=async (sources,max=24)=>{
+      if(!Array.isArray(sources)||sources.length<1||sources.length>max)throw Error("invalid trusted source list");
       const banks=[];
       for(const source of sources){
         if(typeof source?.setId!=="string"||!key.test(source.setId)||typeof source.level!=="string"||!key.test(source.level))throw Error("invalid trusted source");
@@ -84,6 +102,29 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
       }
       return [...new Set(banks)];
     };
+    if(fn.startsWith("adaptive_notebook_")){
+      // Require the existing checked-action path, never issue notebook attempts
+      // from a handler with unchecked save/review or disabled history.
+      if(!notebookEnabled||!selectionEnabled||!historyEnabled)return res(503,{error:"notebook disabled"});
+      if(fn==="adaptive_notebook_filtered"){
+        if(typeof publicExamMap!=="function")throw Error("missing trusted exam catalogue");
+        const map=await publicExamMap();
+        if(!map||typeof map!=="object"||Array.isArray(map)||Object.keys(map).length>10000)throw Error("invalid trusted exam catalogue");
+        params.p_public_exams=map;
+      }
+      if(fn==="adaptive_notebook_retry"){
+        const loc=await rpc("adaptive_notebook_sources",params);
+        if(loc.error){
+          const code=loc.error.code;
+          const status=code==="42501"?403:code==="PT409"?409:code==="22023"?400:500;
+          return res(status,{error:status===403?"not allowed":status===409?"state conflict":status===400?"invalid request":"server error"});
+        }
+        if(!Array.isArray(loc.data)||!loc.data.length)return res(403,{error:"not allowed"});
+        // Fail closed when no trusted public resolver is configured.
+        if(typeof preparePublicBank!=="function")throw Error("missing trusted public resolver");
+        params.p_public_current=await proof(loc.data,100);
+      }
+    }
     if(fn==="adaptive_source_metadata"){
       if(!historyEnabled||!selectionEnabled)return res(503,{error:"selection disabled"});
       params={...params,p_public_current:await proof([{setId:params.p_set,level:params.p_level}])};
@@ -141,7 +182,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
