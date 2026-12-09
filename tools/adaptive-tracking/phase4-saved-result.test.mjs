@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import {classifySavedResult,classifyLegacyBrowserCache} from "./phase4-saved-result.mjs";
+const u="00000000-0000-0000-0000-000000000001",v="00000000-0000-0000-0000-000000000002";
+const q=(id,questionVersionId)=>({id,questionVersionId,options:["a","b","c","d"]});
+const main={setId:"free-set",level:"medium",sourceRev:7,bankVersionId:51,immutable:true,allowed:true,questions:[q("q1",10),q("q2",11),q("q3",12)]};
+const extra={...main,level:"easy",sourceRev:3,bankVersionId:52,questions:[q("q4",13)]};
+const base={done:true,setId:"free-set",level:"medium",rev:7,endedAt:12345,count:2,questionIds:["q2","q1"],pick:{"0":0},spent:{"0":5}};
+const row={user_id:u,set_id:"free-set",ended_at:12345,state:base};
+const args={ownerId:u,row,provenance:"account_owned_database",lookupBank:(set,l,r)=>[main,extra].find(x=>x.setId===set&&x.level===l&&x.sourceRev===r)};
+let passed=0;
+function check(name,fn){fn();passed++;console.log("PASS",name);}
+const call=(s={},a={})=>classifySavedResult({...args,row:{...row,state:{...base,...s}},...a});
+check("exact source revision and preserved reordered subset",()=>{const r=call();assert.equal(r.status,"recoverable_reported_result");assert.deepEqual(r.slots,[{questionId:"q2",questionVersionId:11,bankVersionId:51,selectedOption:0,reportedSkipped:false,elapsedSeconds:5},{questionId:"q1",questionVersionId:10,bankVersionId:51,selectedOption:null,reportedSkipped:true,elapsedSeconds:null}]);assert.equal(r.serverScored,false);assert.equal(r.legacyRunId,null);assert.ok(!JSON.stringify(r).includes("options"));});
+check("all unanswered is valid reported state",()=>{const r=call({pick:{},spent:undefined});assert.equal(r.status,"recoverable_reported_result");assert.ok(r.slots.every(s=>s.reportedSkipped&&s.elapsedSeconds===null));});
+check("mixed levels use separate original source revisions",()=>{const r=call({more:"easy",moreRev:3,questionIds:["q4","q1"],pick:{"1":3}});assert.equal(r.status,"recoverable_reported_result");assert.equal(r.slots[0].bankVersionId,52);assert.equal(r.slots[1].selectedOption,3);});
+check("additional revision missing or wrong",()=>{for(const s of [{more:"easy"},{more:"easy",moreRev:4},{more:"medium",moreRev:7}])assert.equal(call(s).status,"partial");});
+check("old source revision not inferred from internal bank version",()=>{assert.equal(call({rev:51}).reason,"source_revision_unavailable");assert.equal(call({}, {lookupBank:()=>({...main,sourceRev:8})}).reason,"source_revision_unavailable");});
+check("custom and unsupported legacy result retained as partial",()=>{assert.equal(call({custom:{refs:[]}}).reason,"custom_manifest_required");assert.equal(call({rev:"7"}).reason,"missing_source_revision");});
+check("wrong account or untrusted provenance denied",()=>{assert.equal(call({}, {ownerId:v}).status,"denied");assert.equal(call({}, {provenance:"localStorage"}).status,"denied");assert.equal(classifyLegacyBrowserCache().status,"denied");});
+check("gated source requires present access",()=>{assert.equal(call({}, {lookupBank:()=>({...main,allowed:false})}).reason,"source_access_denied");assert.equal(call({more:"easy",moreRev:3},{lookupBank:(set,l)=>l==="easy"?{...extra,allowed:false}:main}).status,"denied");});
+check("missing or duplicate IDs are never guessed",()=>{for(const questionIds of [["q1","missing"],["q1","q1"],["q1"],["q1",7]])assert.equal(call({questionIds}).status,"partial");});
+check("sparse object actual format rejects malformed keys and values",()=>{for(const pick of [[0,1],{"0":4},{"0":-1},{"2":0},{"01":0},{"0":null},{"0":"1"}])assert.equal(call({pick}).reason,"invalid_answer_or_timing");for(const spent of [{"0":-1},{"0":"5"},{"2":0}])assert.equal(call({spent}).reason,"invalid_answer_or_timing");});
+check("malformed row/state and mismatched identity",()=>{for(const s of [{done:false},{setId:"other"},{endedAt:12346},{count:0},{level:""}])assert.equal(call(s).status,"partial");});
+check("duplicate source IDs, unsupported options, mutable manifest rejected",()=>{for(const b of [{...main,questions:[q("q1",10),q("q1",11)]},{...main,questions:[{...q("q1",10),options:["a","b"]}]},{...main,immutable:false}])assert.equal(call({}, {lookupBank:()=>b}).status,"partial");});
+console.log("PHASE4_SAVED_RESULT_CLASSIFIER_OK",passed,"test groups");
