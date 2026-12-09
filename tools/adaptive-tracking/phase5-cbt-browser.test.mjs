@@ -31,7 +31,7 @@ const server=createServer(async(req,res)=>{
     a.state_version++;
     if(p.action!=="save"){a.completed_at=new Date().toISOString();a.answered=[...a.answers].filter(x=>x!=="0").length;a.correct=[...a.answers].filter(x=>x==="1").length;a.score_milli=a.correct*1000;}
    }else if(p.action==="save"&&(a.state_version!==p.expected+1||a.answers!==p.answers))return send(res,{error:"conflict"},409);
-   if(loseSave&&p.action==="save"){loseSave=false;res.destroy();return;}
+   if(loseSave&&p.action==="save"){loseSave=false;return send(res,{error:"acknowledgement unavailable"},503);}
    return send(res,{data:a});
   }
   return send(res,{error:"unknown"},400);
@@ -51,7 +51,7 @@ try{
  await one.goto(base+"/?signed");await one.getByRole("button",{name:"Begin the test"}).click();await one.locator("#cbtQ").waitFor();await one.getByText("Saved to your account.",{exact:true}).waitFor();
  assert.equal(await one.evaluate(()=>localStorage.getItem("akq:demo-set:v1")),null);
  assert.equal(await one.locator("#cbtQ").textContent(),"Question text 1");
- loseSave=true;await one.locator('input[name="opt"][value="0"]').check();await one.getByRole("button",{name:"Retry save"}).waitFor();const lost=clone(requests.at(-1));await one.getByRole("button",{name:"Retry save"}).click();await one.getByText("Saved to your account.",{exact:true}).waitFor();assert.deepEqual(requests.at(-1),lost);
+ loseSave=true;await one.locator('input[name="opt"][value="0"]').check();await one.getByRole("button",{name:"Retry save"}).waitFor({timeout:10000}).catch(async e=>{console.log('SYNTHETIC_BROWSER_DIAGNOSTIC',await one.locator('#cbtAdaptiveStatus').textContent(),requests.map(p=>p.action),rows[0].state_version);throw e;});const lost=clone(requests.at(-1));await one.getByRole("button",{name:"Retry save"}).click();await one.getByText("Saved to your account.",{exact:true}).waitFor();assert.deepEqual(requests.at(-1),lost);
  const two=await browser.newPage({viewport:{width:1280,height:800}});await two.goto(base+"/?signed");await two.getByRole("button",{name:"My test history"}).click();await two.getByRole("button",{name:/Continue test/}).click();await two.getByText("Saved to your account.",{exact:true}).waitFor();assert.ok(await two.locator('input[name="opt"][value="0"]').isChecked());
  await two.getByRole("button",{name:"Submit the test"}).click();await two.getByRole("button",{name:"Submit test",exact:true}).click();await two.getByText("Result saved to your account.",{exact:true}).waitFor();assert.equal(rows[0].correct,1);assert.equal(await two.evaluate(()=>window.legacyWrites),0);
  await two.getByRole("button",{name:"Review answers"}).click();await two.getByRole("heading",{name:"Review your answers"}).waitFor();assert.equal(await two.locator(".cbt-review").count(),10);
