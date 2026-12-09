@@ -66,6 +66,7 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
    async sourceMetadata(setId,level){return call({action:"sourceMetadata",setId,level});},
+   async legacyHistory({limit=20,beforeId=null,setId=null}={}){return call({action:"legacyHistory",limit,beforeId,setId});},
    async history({limit=20,beforeTime=null,beforeId=null,setId=null}={}){return call({action:"history",limit,beforeTime,beforeId,setId});},
    async save(slots,{submit=false}={}){return exclusive(async()=>{
      if(pending)throw new AttemptError(409,"retry pending save first");
