@@ -9,6 +9,7 @@ on:
       - 'tools/adaptive-tracking/phase3-api.mjs'
       - 'tools/adaptive-tracking/phase4-**'
       - 'tools/adaptive-tracking/phase5-**'
+      - 'assets/cbt.js'
       - 'tools/adaptive-tracking/public-bank-resolver.mjs'
       - 'supabase/migrations/*_adaptive_*_candidate.sql'
       - '.github/workflows/adaptive-tracking-local.yml'
@@ -19,8 +20,8 @@ permissions:
   contents: read
 jobs:
   local:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install local CLI
@@ -127,24 +128,34 @@ jobs:
           sleep 3
           node tools/adaptive-tracking/local-supabase-recovery.test.mjs
           node tools/adaptive-tracking/local-supabase-coverage.test.mjs
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase5-history.sql
+          # Package and replay P5 after the previous phase's historical tests.
+          cat tools/adaptive-tracking/phase5-history.sql tools/adaptive-tracking/phase5-selection.sql tools/adaptive-tracking/phase5-secure-actions.sql tools/adaptive-tracking/phase5-passages.sql tools/adaptive-tracking/phase5-metadata.sql > "$RUNNER_TEMP/phase5-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          candidates=("$repo"/supabase/migrations/*_adaptive_history_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_history_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_history_candidate.sql')"
+            cp "$RUNNER_TEMP/phase5-candidate.sql" "$candidate"
+            echo "PHASE5_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase5-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE5_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple history candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE5_LOCAL_MIGRATION_REPLAY_OK"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/local-supabase-history.test.mjs
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase5-selection.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
-          sleep 3
           node tools/adaptive-tracking/local-supabase-selection.test.mjs
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase5-secure-actions.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
-          sleep 3
           node tools/adaptive-tracking/local-supabase-secure-actions.test.mjs
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase5-passages.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-passages.test.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE item record; synced integer:=0; blocked integer:=0;
@@ -162,6 +173,15 @@ jobs:
           SELECT 'PHASE4_GATED_COVERAGE_OK' AS result;
           SQL
 
+      - name: Real built CBT browser test (isolated Auth and REST)
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          npm install --no-save --package-lock=false playwright@1.52.0
+          npx playwright install --with-deps chromium
+          npm run build
+          node tools/adaptive-tracking/local-supabase-cbt-browser.test.mjs
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
