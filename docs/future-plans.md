@@ -256,3 +256,36 @@ Scope: main-branch source and live database metadata/aggregate SELECT queries on
 - [ ] Confirm the specific reset cause from the student's browser/app state and relevant revisions if available; document unresolvable gaps. Run remaining security checks in a suitable test environment.
 
 P1 remains unchecked; no production rollout permitted. Phase 2 design/benchmark may be prepared independently but does not waive P1 recovery or the final release gate.
+
+### 9.6 Phase 1 recovery follow-up — 2026-12-09
+
+**Recovery inventory verified; independent backup and ownership confirmation outstanding. P1 remains unchecked.** All queries were read-only; no student data, identifiers, emails, answer lists or private bank content are included in this public document.
+
+- [x] Resolve the name-search blocker: a broader spelling/identity lookup found one strong candidate whose current leaderboard rank is 1 and whose 29 CBT runs cover 29 distinct mock banks, matching the owner's report. The account's display name differs from the reported name. Confirm ownership privately before an account-specific restoration; no data has been transferred between accounts.
+- [x] Verify the candidate's stored inventory: 29 CBT runs (2,524 offered, 2,523 answered, 2,057 correct) and one Daily run (10 offered, 10 answered, seven correct). Across both, 2,533 answered-question rows and 469 distinct historical wrong IDs, all 469 still wrong by latest recorded answer. The one full latest CBT result has selected answers, ordered IDs and a matching current gated paper revision.
+- [x] Cross-reference all 469 wrong IDs by exact identity: 438 uniquely matched current live gated sets in `mcq_papers`; the other 31 matched the current public banks (28 across the five free UP PGT mock files, three in the Chaucer easy Daily bank). No unmatched IDs in this inventory and no multiple-set matches in the respective checks. This verifies recovery of question references, not every original selected option, timing, question revision or per-attempt detailed scoreboard. No notebook backfill or UI change has been executed. Keep paid questions gated.
+- [x] Run live security advisor: 14 informational RLS-with-no-policy findings on `qw_*` tables outside this engine; WARN for authenticated callable SECURITY DEFINER functions `leaderboard()` and `admin_clear_photo(uuid)`; WARN for leaked-password protection disabled. Review the privilege boundary in staging; do not change unrelated production policies. Source: Supabase security advisor readback on 2026-12-09. See https://supabase.com/docs/guides/database/database-linter and https://supabase.com/docs/guides/auth/password-security.
+- [ ] Confirm the strong candidate is the reported student via the owner/account identity; establish whether the original browser still holds old per-set state. The exact reset trigger remains unknown and must not be invented.
+- [ ] Create and verify an independent private backup of recoverable account records. The available database connector has no backup/export-to-private-file operation; no backup has been created or verified. Do not put actual exports, identifiers or answer data in this repo or a public bucket. Use an owner-controlled encrypted backup destination. The following is a read-only export recipe, not an executed backup:
+ 
+  In the Supabase SQL editor, replace the placeholder with the privately verified account UUID; run the single statement and export the JSON result to a private encrypted file. It captures the three tracking sources in a single statement snapshot, excluding auth secrets and question text. Restrict access and verify record counts and restore-readability against the original. For full project backup use the platform's backup or authorised database-dump procedure separately.
+ 
+  ```sql
+  WITH target AS (
+    SELECT id AS user_id FROM public.profiles
+    WHERE id = '<verified-account-uuid>'::uuid
+  )
+  SELECT jsonb_build_object(
+    'captured_at', statement_timestamp(),
+    'user_id', t.user_id,
+    'attempts', COALESCE((SELECT jsonb_agg(to_jsonb(a) ORDER BY a.id)
+      FROM public.attempts a WHERE a.user_id = t.user_id), '[]'::jsonb),
+    'quiz_runs', COALESCE((SELECT jsonb_agg(to_jsonb(r) ORDER BY r.id)
+      FROM public.quiz_runs r WHERE r.user_id = t.user_id), '[]'::jsonb),
+    'latest_cbt_results', COALESCE((SELECT jsonb_agg(to_jsonb(l))
+      FROM public.latest_cbt_results l WHERE l.user_id = t.user_id), '[]'::jsonb)
+  ) AS private_recovery_snapshot
+  FROM target t;
+  ```
+
+Security/recovery acceptance tests in staging remain part of P10. Production activation is still prohibited under section 9.4; do not mark P1 complete until its remaining recovery and backup checks are resolved or the owner explicitly accepts a documented historical gap. No runtime code, schema, policy, score or ranking changes were made in this follow-up.
