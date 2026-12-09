@@ -6,4 +6,5 @@ ALTER TABLE public.passes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.site_access ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.mcq_papers ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.passes,public.site_access,public.mcq_papers FROM PUBLIC,anon,authenticated;
-GRANT SELECT,INSERT,UPDATE ON public.passes,public.site_access,public.mcq_papers TO service_role;
+REVOKE ALL ON public.passes,public.site_access,public.mcq_papers FROM service_role;
+REVOKE SELECT ON auth.users FROM service_role;
