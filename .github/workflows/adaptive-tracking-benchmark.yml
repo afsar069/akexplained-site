@@ -4,6 +4,7 @@ on:
     branches: [feature/adaptive-tracking-engine]
     paths:
       - 'tools/adaptive-tracking/**'
+      - 'assets/cbt.js'
       - '.github/workflows/adaptive-tracking-benchmark.yml'
 permissions:
   contents: read
