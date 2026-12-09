@@ -13,7 +13,7 @@ DECLARE u uuid:='81000000-0000-0000-0000-000000000001'; v uuid:='81000000-0000-0
  body jsonb:='{"setId":"p8-student","level":"medium","rev":1,"questions":[{"id":"p8-q1","question":"Synthetic first","options":["A","B","C","D"],"correct_option_id":0},{"id":"p8-q2","question":"Synthetic second","options":["A","B","C","D"],"correct_option_id":1},{"id":"p8-q3","question":"Synthetic third","options":["A","B","C","D"],"correct_option_id":2}]}';
 BEGIN
  j:=public.adaptive_student_overview(v);
- IF j->'historical_unique'->>'unique_presented'<>'0' OR j->'recent_30d'->'last_completed_at'<>'null'::jsonb
+ IF j->'historical_unique'->>'unique_assigned'<>'0' OR j->'recent_30d'->'last_completed_at'<>'null'::jsonb
  OR j->'mode_totals'->'exam'->'accuracy_pct'<>'null'::jsonb OR j->'recent_linked_revision'->'selected_subset_accuracy_pct'<>'null'::jsonb
  THEN RAISE EXCEPTION 'empty overview inaccurate: %',j; END IF;
  BEGIN PERFORM public.adaptive_student_overview(gen_random_uuid()); RAISE EXCEPTION 'unknown owner allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
@@ -25,7 +25,7 @@ BEGIN
  -- A pending attempt must not affect completed evidence.
  PERFORM public.adaptive_start(u,gen_random_uuid(),f,'exam');
  j:=public.adaptive_student_overview(u);
- IF j->'historical_unique'->>'unique_presented'<>'3' OR j->'historical_unique'->>'unique_answered'<>'2'
+ IF j->'historical_unique'->>'unique_assigned'<>'3' OR j->'historical_unique'->>'unique_answered'<>'2'
  OR j->'historical_unique'->>'latest_answer_correct'<>'1' OR j->'notebook'->>'repeated_unresolved'<>'1'
  OR j->'mode_totals'->'exam'->>'completed_attempts'<>'2' OR j->'recent_30d'->>'question_opportunities'<>'6'
  OR j->'legacy_claims'->>'answer_claims'<>'1' OR j->'legacy_claims'->>'run_claims'<>'1' OR j->'legacy_claims'->>'server_scored'<>'false'
