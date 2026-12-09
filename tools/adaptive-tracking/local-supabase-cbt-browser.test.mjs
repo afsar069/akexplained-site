@@ -92,7 +92,49 @@ try{
  await q.getByRole("button",{name:"Older saved test summaries"}).click();
  await q.getByRole("heading",{name:"Older saved test summaries"}).waitFor();
  assert.ok(trace.some(t=>t.action==="legacyHistory"&&t.status===200));
+ await q.getByText("5 correct · 8 answered",{exact:false}).waitFor();
+ await q.getByText("4 correct · 7 answered",{exact:false}).waitFor();
+ assert.equal(await q.getByText("10 correct · 10 answered",{exact:false}).count(),0);
+ await q.getByText("1 preserved detailed result record(s).",{exact:false}).waitFor();
  await q.getByRole("button",{name:"My test history"}).click();
+
+ // Expired attempt closes with last acknowledged answers, no extra time.
+ await q.getByRole("button",{name:/Close expired test/}).first().click();
+ await q.getByText("Result saved to your account.",{exact:true}).waitFor();
+ await q.getByText("1 answered",{exact:false}).waitFor();
+ // A genuine custom mixed-level route and immutable order across browser contexts.
+ const customRoute="/quizzes/mcq/old-english/custom/";
+ const custom=await page(second,375);
+ await custom.goto(base+customRoute+"?sets=old-english-set-1&lv=easy&more=medium&n=55&t=40");
+ await custom.getByRole("button",{name:"Begin the test"}).click();
+ await custom.getByText("Saved to your account.",{exact:true}).waitFor();
+ assert.match(await custom.locator("#cbtQNum").textContent(),/Question 1 of 55/);
+ const originalQuestion=await custom.locator("#cbtQ").textContent();
+ await custom.locator("#cbtOpts label.cbt-opt").first().click();
+ await custom.getByText("Saved to your account.",{exact:true}).waitFor();
+ const cid=trace.filter(t=>t.action==="resume"&&t.status===200).at(-1).attemptId;
+ const customDesktop=await page(second,1280);await customDesktop.goto(base+customRoute+"?attempt="+cid);
+ await customDesktop.getByText("Saved to your account.",{exact:true}).waitFor();
+ assert.equal(await customDesktop.locator("#cbtQ").textContent(),originalQuestion);
+ assert.ok(await customDesktop.locator('input[name="opt"][value="0"]').isChecked());
+ // The same actual gated page accepts authorized metadata and denies unpaid accounts.
+ const paidRoute="/exams/pgt/up-pgt/mock-tests/test-6/";
+ const unpaid=await page(second,375);await unpaid.goto(base+paidRoute);
+ await unpaid.getByRole("heading",{name:"The questions did not load"}).waitFor();
+ assert.equal(await unpaid.locator("#cbtQ").count(),0);
+ assert.ok(trace.some(t=>t.action==="sourceMetadata"&&t.status===403));
+ const paid=await page(foreign,375);await paid.goto(base+paidRoute);
+ await paid.getByRole("button",{name:"Begin the test"}).click();
+ await paid.getByText("Saved to your account.",{exact:true}).waitFor();
+ assert.match(await paid.locator("#cbtQNum").textContent(),/Question 1 of 10/);
+ await paid.locator("#cbtOpts label.cbt-opt").first().click();
+ await paid.getByText("Saved to your account.",{exact:true}).waitFor();
+ await paid.getByRole("button",{name:"Submit the test"}).click();await paid.getByRole("button",{name:"Submit test",exact:true}).click();
+ await paid.getByText("Result saved to your account.",{exact:true}).waitFor();
+ await paid.getByRole("button",{name:"Review answers"}).click();
+ await paid.getByRole("heading",{name:"Review your answers"}).waitFor();
+ assert.equal(await paid.locator(".cbt-review").count(),10);
+ console.log("PHASE5_REAL_BROWSER_EDGE_CASES_OK");
  assert.equal(legacyLoads.length,0,"signed-in flow fetched legacy question file");
  // Revoke the actual local session and trigger the site auth event.
  const logout=await fetch(root+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+first.accessToken}});
