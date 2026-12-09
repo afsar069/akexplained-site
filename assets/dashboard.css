@@ -385,3 +385,30 @@
   .student-dashboard .dashstrip-items {gap:8px}
   .student-dashboard .dashstrip-pill {font-size:.75rem}
 }
+
+/* Explicit staging analytics panel only. Existing dashboard CSS is unchanged. */
+.student-dashboard .p8-analytics {min-width:0;overflow-wrap:anywhere;color:var(--dash-ink);margin-top:20px}
+.student-dashboard .p8-analytics h2 {margin:0 0 6px}
+.student-dashboard .p8-analytics .p8-heading {font-family:var(--sans);font-size:1rem;margin:20px 0 10px}
+.student-dashboard .p8-analytics .p8-note {color:var(--dash-muted);margin:5px 0 8px;font-family:var(--sans);line-height:1.5}
+.student-dashboard .p8-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.student-dashboard .p8-metric {display:flex;flex-direction:column;gap:6px;min-width:0;background:#f5f4ec;border:1px solid var(--dash-line);border-radius:12px;padding:14px;font-family:var(--sans)}
+.student-dashboard .p8-metric strong {font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.student-dashboard .p8-metric small {color:var(--dash-muted);line-height:1.35}
+.student-dashboard .p8-row {display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:.94rem;padding:6px 0}
+.student-dashboard .p8-row span {min-width:0}
+.student-dashboard .p8-row strong {text-align:right;flex-shrink:0;max-width:60%;font-variant-numeric:tabular-nums}
+.student-dashboard .p8-mode,.student-dashboard .p8-topic {padding:8px 0;border-bottom:1px solid var(--dash-line)}
+.student-dashboard .p8-block {margin:14px 0;padding:10px 0;border-top:1px solid var(--dash-line)}
+.student-dashboard .p8-block summary,.student-dashboard .p8-days summary {cursor:pointer;font-family:var(--sans);font-weight:600;padding:8px 0}
+.student-dashboard .p8-days {margin-top:12px}
+.student-dashboard .p8-controls {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.student-dashboard .p8-select {display:flex;flex:1 1 150px;min-width:0;flex-direction:column;gap:5px;font:600 .85rem var(--sans)}
+.student-dashboard .p8-select select {max-width:100%;min-height:44px;border:1px solid var(--dash-line);background:#fffdf8;color:var(--dash-ink);border-radius:8px;padding:6px 10px;font:inherit}
+.student-dashboard .p8-bar {height:7px;border-radius:5px;background:#e5e7de;overflow:hidden;margin:8px 0}
+.student-dashboard .p8-bar span {display:block;height:100%;border-radius:5px}
+.student-dashboard .p8-strong {background:#24725d}
+.student-dashboard .p8-needs {background:#ae6c24}
+.student-dashboard .p8-neutral {background:#89968e}
+@media(max-width:740px){.student-dashboard .p8-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.student-dashboard .p8-metric{padding:10px}.student-dashboard .p8-metric strong{font-size:1.45rem}.student-dashboard .p8-row{gap:8px;font-size:.88rem}}
+@media(max-width:340px){.student-dashboard .p8-controls{flex-direction:column}.student-dashboard .p8-select{flex-basis:auto}}
