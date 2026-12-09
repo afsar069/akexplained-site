@@ -81,3 +81,47 @@ SET ROLE anon;
 DO $$ BEGIN BEGIN PERFORM count(*) FROM public.adaptive_attempts; RAISE EXCEPTION 'anonymous leak'; EXCEPTION WHEN insufficient_privilege THEN NULL; END; END $$;
 RESET ROLE;
 SELECT 'PHASE3_SQL_FOUNDATION_OK' AS result;
+
+-- Registration, registered starts and atomic submit tests.
+SET ROLE service_role;
+DO $$
+DECLARE
+ u uuid:='00000000-0000-0000-0000-000000000001';
+ v uuid:='00000000-0000-0000-0000-000000000002';
+ req uuid:=gen_random_uuid();
+ q_old jsonb:='[{"stable_id":"q1","source_set":"free-set","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}},{"stable_id":"q2","source_set":"free-set","version":1,"correct_slot":2,"body":{"options":["A","B","C","D"]}}]';
+ q_new jsonb:='[{"stable_id":"q1","source_set":"free-set","version":2,"correct_slot":4,"body":{"options":["D","C","B","A"]}},{"stable_id":"q2","source_set":"free-set","version":1,"correct_slot":2,"body":{"options":["A","B","C","D"]}}]';
+ old_id bigint; new_id bigint; a public.adaptive_attempts; b public.adaptive_attempts; c public.adaptive_attempts;
+BEGIN
+ old_id:=public.adaptive_register_bank('free-set','medium',1,'standard',60,1000,250,q_old);
+ IF old_id<>1 OR public.adaptive_register_bank('free-set','medium',1,'standard',60,1000,250,q_old)<>old_id THEN RAISE EXCEPTION 'registration replay mismatch'; END IF;
+ a:=public.adaptive_start_registered(u,req,'free-set','medium','exam');
+ new_id:=public.adaptive_register_bank('free-set','medium',2,'standard',60,1000,250,q_new);
+ IF new_id<>3 OR a.bank_version_id<>old_id THEN RAISE EXCEPTION 'version identity mismatch'; END IF;
+ PERFORM public.adaptive_register_bank('free-set','medium',1,'standard',60,1000,250,q_old);
+ b:=public.adaptive_start_registered(u,gen_random_uuid(),'free-set','medium','exam');
+ IF b.bank_version_id<>new_id THEN RAISE EXCEPTION 'current bank regressed'; END IF;
+ c:=public.adaptive_start_registered(u,req,'free-set','medium','exam');
+ IF c.id<>a.id OR c.bank_version_id<>old_id THEN RAISE EXCEPTION 'existing start version lost'; END IF;
+ BEGIN PERFORM public.adaptive_register_bank('free-set','medium',1,'standard',61,1000,250,q_old); RAISE EXCEPTION 'bank conflict accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM public.adaptive_register_bank('free-set','medium',3,'standard',60,1000,250,jsonb_set(q_old,'{0,correct_slot}','2')); RAISE EXCEPTION 'question conflict accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM public.adaptive_register_bank('free-set','medium',3,'standard',60,1000,250,q_old||jsonb_build_array(q_old->0)); RAISE EXCEPTION 'duplicate question accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM public.adaptive_register_bank('free-set','medium',3,'standard',60,1000,250,jsonb_set(q_old,'{0,source_set}','"paid-set"')); RAISE EXCEPTION 'incorrect source accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM public.adaptive_submit(v,a.id,0,'12',decode('0000000100000002','hex'),B'00',B'11'); RAISE EXCEPTION 'foreign submit accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM public.adaptive_submit(u,a.id,0,'15',decode('0000000100000002','hex'),B'00',B'11'); RAISE EXCEPTION 'bad submit accepted'; EXCEPTION WHEN check_violation THEN NULL; END;
+ IF (SELECT state_version FROM public.adaptive_attempts WHERE id=a.id)<>0 THEN RAISE EXCEPTION 'invalid atomic submit changed state'; END IF;
+ a:=public.adaptive_submit(u,a.id,0,'12',decode('0000000100000002','hex'),B'00',B'11');
+ c:=public.adaptive_submit(u,a.id,0,'12',decode('0000000100000002','hex'),B'00',B'11');
+ IF a.id<>c.id OR a.correct<>2 OR a.score_milli<>2000 OR c.state_version<>2 THEN RAISE EXCEPTION 'atomic submit/replay incorrect'; END IF;
+ BEGIN PERFORM public.adaptive_submit(u,a.id,0,'42',decode('0000000100000002','hex'),B'00',B'11'); RAISE EXCEPTION 'changed completed submit accepted'; EXCEPTION WHEN object_not_in_prerequisite_state THEN NULL; END;
+ b:=public.adaptive_submit(u,b.id,0,'42',decode('0000000100000002','hex'),B'00',B'11');
+ IF b.correct<>2 OR public.adaptive_review(u,a.id)->0->>'correct_slot'<>'1' OR public.adaptive_review(u,b.id)->0->>'correct_slot'<>'4' THEN RAISE EXCEPTION 'version scoring mismatch'; END IF;
+END $$;
+RESET ROLE;
+SET ROLE authenticated;
+DO $$ BEGIN
+ BEGIN PERFORM public.adaptive_register_bank('free-set','medium',3,'standard',60,1000,250,'[]'::jsonb); RAISE EXCEPTION 'client registration allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM public.adaptive_start_registered('00000000-0000-0000-0000-000000000001',gen_random_uuid(),'free-set','medium','exam'); RAISE EXCEPTION 'direct start allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+RESET ROLE;
+SELECT 'PHASE3_REGISTRATION_ATOMIC_SUBMIT_OK' AS result;
