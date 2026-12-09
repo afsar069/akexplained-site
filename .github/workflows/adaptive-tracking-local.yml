@@ -108,6 +108,28 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/local-supabase-recovery.test.mjs
+          node tools/adaptive-tracking/local-supabase-coverage.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE item record; synced integer:=0; blocked integer:=0;
+          BEGIN
+            FOR item IN SELECT set_id,level FROM public.mcq_papers WHERE status='live' AND access IN ('paid','login') ORDER BY set_id,level LOOP
+              BEGIN
+                PERFORM public.adaptive_sync_gated_bank(item.set_id,item.level);
+                synced:=synced+1;
+              EXCEPTION WHEN invalid_parameter_value OR insufficient_privilege OR SQLSTATE 'PT409' THEN blocked:=blocked+1;
+              END;
+            END LOOP;
+            IF synced=0 OR blocked=0 THEN RAISE EXCEPTION 'expected both supported and blocked synthetic gated sources'; END IF;
+            RAISE NOTICE 'PHASE4_GATED_COVERAGE synced=% blocked=%',synced,blocked;
+          END $$;
+          SELECT 'PHASE4_GATED_COVERAGE_OK' AS result;
+          SQL
+          # Generate the final candidate name with the pinned CLI. No hosted link.
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          supabase migration new adaptive_legacy_candidate
+          echo "PHASE4_GENERATED_MIGRATION $(basename "$(find supabase/migrations -name '*_adaptive_legacy_candidate.sql')")"
+          cd "$repo"
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
