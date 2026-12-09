@@ -26,3 +26,16 @@ These are logical datum sizes, not physical relation sizes; JSONB TOAST compress
 - Run lean-payload-benchmark.sql; connector was unavailable twice, script committed but unexecuted.
 - Build isolated Postgres fixtures with representative random and repetitive answer/timing patterns, standard/custom/shuffled modes, version changes, sparse keep/remove, repeat mistakes, legacy imports and all common metadata. Compare equivalent logical information in lean current-style JSONB and proposed binary/typed layout. Measure pg_total_relation_size including indexes/TOAST, shared versions and notebook; report both incremental and overall system growth and latency. Never compare missing fields against complete records. Include synthetic tests for exact decode, invalid ranges, revision/key changes, ordering and rollback. No live schema test.
 - Confirm existing ranking transition, mastery rules and recovery semantics. P1 backup and exact reset cause remain outstanding. P2 stays unchecked until reproducible physical benchmark and compatibility tests are complete. P9 repeats benchmark on finished system.
+
+## Follow-up — 2026-12-09
+Lean baseline SELECT now executed successfully:
+| N | Fixed lean JSONB | Fixed compact | Fixed saving | Custom lean JSONB | Custom compact | Custom saving |
+|---|---:|---:|---:|---:|---:|---:|
+|50|2680|288|89.25%|4084|492|87.95%|
+|90|4768|498|89.56%|7292|862|88.18%|
+|100|5280|550|89.58%|8084|954|88.20%|
+|150|7976|812|89.82%|12180|1416|88.37%|
+
+Codec prototype and tests: tools/adaptive-tracking/codec.cjs and codec.test.cjs; 80 assertions passed in JS execution before committing the same function bodies. Tests cover fixed and custom order, count/length, unknown timing, maximum timing, invalid answers/refs/padding, original option order, changed version IDs. These are prototype tests, not production integration or security tests. Option shuffling per attempt requires its own explicit immutable displayed-order manifest; caller must bind and validate manifest identity on server. Legacy unknown answers cannot be represented by answer 0; imports need separate recoverability flags/format. No multi-answer support in v1.
+
+Physical benchmark remains unexecuted: no isolated PostgreSQL runtime available in this session; no temporary or permanent tables created in live database. Actual relation/index/TOAST, notebook, legacy and version-bank overhead still unknown. P2 remains partial. Do not treat payload savings as final storage savings.
