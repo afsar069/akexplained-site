@@ -39,7 +39,6 @@ DECLARE
 BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended('gated:'||p_set,0));
  SELECT * INTO cfg FROM adaptive_private.gated_publishing_config WHERE set_id=p_set AND level=p_level;
- IF NOT FOUND THEN RAISE EXCEPTION 'publishing configuration missing' USING ERRCODE='22023'; END IF;
  SELECT * INTO m FROM public.mcq_papers WHERE set_id=p_set AND level=p_level FOR SHARE;
  IF NOT FOUND OR m.status IS DISTINCT FROM 'live' OR m.access NOT IN ('login','paid')
  THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
@@ -48,6 +47,14 @@ BEGIN
  OR jsonb_typeof(m.body->'questions') IS DISTINCT FROM 'array'
  OR jsonb_array_length(m.body->'questions') NOT BETWEEN 1 AND 10000
  THEN RAISE EXCEPTION 'invalid source paper' USING ERRCODE='22023'; END IF;
+ -- Existing CBT default: 40 seconds per question, rounded to minutes and clamped
+ -- to 5–120 minutes, one mark per correct, no negative marking by default.
+ -- Full-bank only here; user-selected count/time/negative marking is a later
+ -- per-attempt manifest feature and must not silently change existing CBT.
+ IF cfg.set_id IS NULL THEN
+   cfg.duration_seconds:=60*greatest(5,least(120,round(jsonb_array_length(m.body->'questions')*40.0/60)::integer));
+   cfg.correct_milli:=1000; cfg.wrong_milli:=0;
+ END IF;
  -- Set-level source registry cannot safely represent conflicting access by level.
  IF EXISTS(SELECT 1 FROM public.mcq_papers x WHERE x.set_id=p_set AND x.access<>m.access)
  THEN RAISE EXCEPTION 'inconsistent source access' USING ERRCODE='22023'; END IF;
