@@ -90,8 +90,8 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
       if(checked){params.p_action=fn.slice("adaptive_".length);fn="adaptive_checked_action";}
     }
     // Optional trusted server resolver, never a browser-supplied source.
-    if(fn==="adaptive_start_registered"&&preparePublicBank){
-      const bank=await preparePublicBank(params.p_set,params.p_level);
+    if(fn==="adaptive_start_registered"&&(preparePublicBank||selectionEnabled)){
+      const bank=preparePublicBank?await preparePublicBank(params.p_set,params.p_level):null;
       if(bank!==null&&(!Number.isSafeInteger(bank)||bank<1))throw Error("invalid trusted bank id");
       fn="adaptive_start_catalogued";
       params={...params,p_public_bank:bank};
