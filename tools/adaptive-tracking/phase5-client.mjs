@@ -66,6 +66,8 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
+   async notebookReference(){return call({action:"notebookReference"});},
+   async notebookPreview(stableId){return call({action:"notebookPreview",stableId});},
    async notebook({source=null,state="active",after=null,limit=20,topic=null,period=null,writer=null,untagged=false,exam=null}={}){return call({action:"notebook",source,state,after,limit,topic,period,writer,untagged,exam});},
    async notebookSet(stableId,operation){return call({action:"notebookSet",stableId,operation});},
    async notebookLegacy({after=null,limit=20}={}){return call({action:"notebookLegacy",after,limit});},
