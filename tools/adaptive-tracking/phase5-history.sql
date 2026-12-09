@@ -54,7 +54,7 @@ BEGIN
  RETURN jsonb_build_object('attempt',to_jsonb(a),'questions',questions,'level',b.level,'duration_seconds',b.duration_seconds,
  'correct_milli',b.correct_milli,'wrong_milli',b.wrong_milli,'server_now',t,
  'status',CASE WHEN a.completed_at IS NOT NULL THEN 'completed' WHEN a.deadline<=t THEN 'expired' ELSE 'in_progress' END,
- 'remaining_seconds',greatest(0,ceil(extract(epoch FROM a.deadline-t)))::integer);
+ 'remaining_seconds',CASE WHEN a.completed_at IS NOT NULL THEN 0 ELSE greatest(0,ceil(extract(epoch FROM a.deadline-t)))::integer END);
 END $$;
 REVOKE ALL ON FUNCTION public.adaptive_history(uuid,timestamptz,uuid,integer,text),public.adaptive_attempt_locator(uuid,uuid),public.adaptive_resume(uuid,uuid,bigint[]) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.adaptive_history(uuid,timestamptz,uuid,integer,text),public.adaptive_attempt_locator(uuid,uuid),public.adaptive_resume(uuid,uuid,bigint[]) TO service_role;
