@@ -4,5 +4,5 @@
 <script type="module">
 import {mountNotebook} from "/phase6-notebook-ui.mjs";
 const config=window.akNotebookStaging;
-await mountNotebook({root:document.querySelector("[data-notebook]"),gate:config?.gate,taxonomy:config?.taxonomy,exams:config?.exams,revisionPath:"/notebook-test/"});
+await mountNotebook({root:document.querySelector("[data-notebook]"),gate:config?.gate,taxonomy:config?.taxonomy,exams:config?.exams,revisionPath:"/notebook-test/",priorityPath:config?.priorityEnabled===true?"/priority-test/":null});
 </script></body></html>
