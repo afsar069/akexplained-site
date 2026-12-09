@@ -217,4 +217,16 @@ END $$;
 REVOKE ALL ON FUNCTION public.adaptive_publish_free_bank(jsonb,text,integer,integer,integer) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.adaptive_publish_free_bank(jsonb,text,integer,integer,integer) TO service_role;
 
+
+-- Strict session validity for an already Auth-verified identity/token.
+-- Only these columns are readable by the service role; no auth token/credential data.
+GRANT SELECT (id,user_id,not_after) ON auth.sessions TO service_role;
+CREATE FUNCTION public.adaptive_session_active(p_user uuid,p_session uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$
+ SELECT EXISTS(SELECT 1 FROM auth.sessions s WHERE s.id=p_session AND s.user_id=p_user
+ AND (s.not_after IS NULL OR s.not_after>now()));
+$$;
+REVOKE ALL ON FUNCTION public.adaptive_session_active(uuid,uuid) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.adaptive_session_active(uuid,uuid) TO service_role;
+
 COMMIT;
