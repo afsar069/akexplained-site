@@ -1,7 +1,7 @@
 // Staging-only trusted public source resolver. Never load this in a browser.
 // Build allowlist from the same checked-out repository data used by Eleventy.
 // No user-supplied file paths, URLs, answer keys or marking values.
-import {readFileSync,existsSync} from "node:fs";
+import {readFileSync,existsSync,readdirSync} from "node:fs";
 import {join} from "node:path";
 import {createRequire} from "node:module";
 import {fileURLToPath} from "node:url";
@@ -11,13 +11,15 @@ const data=name=>require(join(root,"_data",name));
 const valid=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const key=(id,level)=>id+"|"+level;
 function fail(message){throw new Error(message);}
-export function publicCatalogue(){
- const map=new Map();
+export function publicCatalogue(report=null){
+ const map=new Map(), considered=new Set();
  const gated=new Set(data("paperCatalog.json").papers.map(p=>p.setId));
  const add=(id,level,file,pace=40)=>{
-   if(!valid.test(id)||!valid.test(file)||gated.has(id))return;
+   if(!valid.test(id)||!valid.test(file))throw Error("invalid trusted catalogue identifier");
+   considered.add(file+".json");
+   if(gated.has(id)){report?.push({id,level,file,status:"gated_collision"});return;}
    const path=join(root,"assets","questions",file+".json");
-   if(!existsSync(path))return;
+   if(!existsSync(path)){report?.push({id,level,file,status:"missing_file"});return;}
    const body=JSON.parse(readFileSync(path,"utf8"));
    if(body.setId!==id||!valid.test(body.level||"")||!Number.isInteger(body.rev)||body.rev<1||!Array.isArray(body.questions)||!body.questions.length)
      fail("invalid public bank metadata: "+id);
@@ -34,12 +36,15 @@ export function publicCatalogue(){
      for(const lv of set.levels||[])add(id,lv,id+"-"+lv);
    }
  }
+ for(const p of data("pgtMcqLiveDays.js"))if(p.access==="free"&&typeof p.questionFile==="string"&&p.questionFile.endsWith(".json"))add(p.setId,null,p.questionFile.slice(0,-5));
+ for(const p of data("netPaper1MockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId);
  for(const p of data("pgtMockTests.js"))if(p.access==="free"&&p.live)add(p.setId,null,p.setId);
  for(const p of data("tgtMockTests.js").liveTests)add(p.setId,null,p.setId,57.6);
  for(const p of data("netMockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId);
  for(const p of [...data("netPyqPapers.js")(),...data("pgtPyqPapers.js")(),...data("netPaper1PyqPapers.js")(),...data("netPaper1Mcq.js")().freeSets]){
    if(p.access==="free"&&p.live)add(p.setId,null,p.setId);
  }
+ if(report)for(const file of readdirSync(join(root,"assets","questions")).filter(f=>f.endsWith(".json")).sort())if(!considered.has(file))report.push({file,status:"not_in_trusted_cbt_catalogue"});
  return map;
 }
 export function resolvePublicBank(catalogue,setId,level){
