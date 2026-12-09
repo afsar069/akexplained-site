@@ -55,7 +55,7 @@ export function createHandler({enabled=false,origin,authenticate,rpc}){
     const result=await rpc(fn,params);
     if(result.error){
       const code=result.error.code;
-      const status=code==="42501"?403:code==="40001"||code==="55000"||code==="23505"?409:["22023","23514","22P02","22003"].includes(code)?400:500;
+      const status=code==="42501"?403:code==="PT409"||code==="40001"||code==="55000"||code==="23505"?409:["22023","23514","22P02","22003"].includes(code)?400:500;
       return res(status,{error:status===403?"not allowed":status===409?"state conflict":status===400?"invalid request":"server error"});
     }
     return res(200,{data:result.data});
