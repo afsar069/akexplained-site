@@ -81,4 +81,42 @@ SELECT 'ROUNDTRIP_OK' AS check_result, count(*) AS attempts, sum(question_count)
 SELECT relname, pg_relation_size(oid) AS heap_bytes,pg_indexes_size(oid) AS index_bytes,pg_total_relation_size(oid) AS total_bytes FROM pg_class WHERE oid IN ('lean'::regclass,'compact'::regclass,'shared_versions'::regclass,'notebook_override'::regclass,'legacy_import'::regclass) ORDER BY relname;
 WITH s AS (SELECT pg_total_relation_size('lean') l,pg_total_relation_size('compact') c,pg_total_relation_size('shared_versions')+pg_total_relation_size('notebook_override')+pg_total_relation_size('legacy_import') shared)
 SELECT l AS lean_bytes,c AS compact_bytes,shared AS shared_overhead_bytes,round(100*(1-c::numeric/l),2) AS attempt_saving_pct,round(100*(1-(c+shared)::numeric/(l+shared)),2) AS combined_saving_pct FROM s;
+-- Additional design-level compatibility and rollback assertions; run after size measurement.
+-- Legacy unknown fields are kept in a separate recovery record, never coerced to zero.
+CREATE TEMP TABLE recovery_event (
+ owner_id uuid NOT NULL, source_id bigint NOT NULL, question_version_id integer NOT NULL,
+ was_correct boolean NOT NULL, selected_option integer, elapsed_ms bigint, attempt_id uuid,
+ PRIMARY KEY(owner_id,source_id),
+ CHECK(selected_option IS NULL OR selected_option BETWEEN 1 AND 4),
+ CHECK(elapsed_ms IS NULL OR elapsed_ms >= 0)
+);
+INSERT INTO recovery_event VALUES (md5('legacy-user')::uuid,1,1001,false,NULL,NULL,NULL);
+INSERT INTO recovery_event VALUES (md5('legacy-user')::uuid,1,1001,false,NULL,NULL,NULL) ON CONFLICT DO NOTHING;
+DO $$
+BEGIN
+ IF (SELECT count(*) FROM recovery_event)<>1 OR NOT EXISTS (
+  SELECT 1 FROM recovery_event WHERE NOT was_correct AND selected_option IS NULL AND elapsed_ms IS NULL AND attempt_id IS NULL
+ ) THEN RAISE EXCEPTION 'legacy replay or unknown field mismatch'; END IF;
+END $$;
+-- Test version coexistence: correction has new identity, old answer and key remain resolvable.
+INSERT INTO shared_versions VALUES (9001,9,'{"id":"qv-1001","stem":"Synthetic corrected","options":["D","C","B","A"],"key":4,"revision":2}');
+DO $$
+BEGIN
+ IF (SELECT content->>'key' FROM shared_versions WHERE version_id=1001)<>'1'
+ OR (SELECT content->>'key' FROM shared_versions WHERE version_id=9001)<>'4'
+ OR (SELECT content->'options'->>0 FROM shared_versions WHERE version_id=1001)<>'A'
+ OR (SELECT content->'options'->>0 FROM shared_versions WHERE version_id=9001)<>'D'
+ THEN RAISE EXCEPTION 'historical option/key mismatch'; END IF;
+END $$;
+-- Simulate a failed new-system write inside a savepoint; legacy source remains intact.
+SAVEPOINT failed_cutover;
+INSERT INTO compact SELECT md5('rollback-test')::uuid,owner_id,md5('rollback-submission')::uuid,bank_version,question_count,custom,revision,completed_at,answered,correct,encoding_version,answers,timing,marked,seen,refs FROM compact LIMIT 1;
+ROLLBACK TO SAVEPOINT failed_cutover;
+DO $$
+BEGIN
+ IF (SELECT count(*) FROM compact)<>4000 OR (SELECT count(*) FROM lean)<>4000
+ OR (SELECT count(*) FROM recovery_event)<>1
+ THEN RAISE EXCEPTION 'rollback failed'; END IF;
+END $$;
+SELECT 'LEGACY_VERSION_ROLLBACK_OK' AS check_result;
 ROLLBACK;
