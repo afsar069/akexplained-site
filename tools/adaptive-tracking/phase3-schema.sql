@@ -130,7 +130,7 @@ BEGIN
  IF a.completed_at IS NOT NULL THEN RAISE EXCEPTION 'already completed' USING ERRCODE='55000'; END IF;
  IF p_expected IS NULL OR p_expected<0 OR p_answers IS NULL OR p_timing IS NULL OR p_marked IS NULL OR p_seen IS NULL THEN RAISE EXCEPTION 'invalid payload' USING ERRCODE='22023'; END IF;
  IF a.state_version=p_expected+1 AND a.answers=p_answers AND a.timing=p_timing AND a.marked=p_marked AND a.seen=p_seen THEN RETURN a; END IF;
- IF a.state_version<>p_expected THEN RAISE EXCEPTION 'stale state' USING ERRCODE='40001'; END IF;
+ IF a.state_version<>p_expected THEN RAISE EXCEPTION 'stale state' USING ERRCODE='PT409'; END IF;
  IF clock_timestamp()>a.deadline THEN RAISE EXCEPTION 'deadline passed' USING ERRCODE='55000'; END IF;
  UPDATE public.adaptive_attempts SET answers=p_answers,timing=p_timing,marked=p_marked,seen=p_seen,state_version=state_version+1 WHERE id=p_id RETURNING * INTO a;
  RETURN a;
@@ -143,7 +143,7 @@ BEGIN
  SELECT * INTO a FROM public.adaptive_attempts WHERE id=p_id AND user_id=p_user FOR UPDATE;
  IF NOT FOUND OR NOT adaptive_private.allowed(p_user,a.bank_version_id) THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
  IF a.completed_at IS NOT NULL THEN RETURN a; END IF;
- IF p_expected IS NULL OR a.state_version<>p_expected THEN RAISE EXCEPTION 'stale state' USING ERRCODE='40001'; END IF;
+ IF p_expected IS NULL OR a.state_version<>p_expected THEN RAISE EXCEPTION 'stale state' USING ERRCODE='PT409'; END IF;
  SELECT * INTO STRICT b FROM adaptive_private.bank_versions WHERE id=a.bank_version_id;
  SELECT count(*) FILTER(WHERE substring(a.answers,i::int,1)<>'0'),
  count(*) FILTER(WHERE substring(a.answers,i::int,1)::int=q.correct_slot)
