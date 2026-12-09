@@ -2,10 +2,12 @@
 \ir phase7-priority.sql
 BEGIN;
 INSERT INTO auth.users(id) VALUES ('74000000-0000-0000-0000-000000000001'),('74000000-0000-0000-0000-000000000002');
+INSERT INTO public.passes VALUES ('74000000-0000-0000-0000-000000000001',now()-interval '1 hour',now()+interval '1 hour');
+INSERT INTO public.mcq_papers(set_id,level,access,status,rev,body) VALUES ('p7-priority-paid','medium','paid','live',1,'{"setId":"p7-priority-paid","level":"medium","rev":1,"questions":[{"id":"p7-priority-paid-q","question":"Synthetic paid","options":["A","B","C","D"],"correct_option_id":0}]}');
 SET LOCAL ROLE service_role;
-DO $$
+DO $
 DECLARE u uuid:='74000000-0000-0000-0000-000000000001'; v uuid:='74000000-0000-0000-0000-000000000002';
- f bigint; f2 bigint; a public.adaptive_attempts; b public.adaptive_attempts; j jsonb; req uuid:=gen_random_uuid();
+ f bigint; f2 bigint; g bigint; a public.adaptive_attempts; b public.adaptive_attempts; j jsonb; req uuid:=gen_random_uuid();
  body jsonb:='{"setId":"p7-priority","level":"medium","rev":1,"questions":[{"id":"p7-priority-repeat","question":"Synthetic repeated","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-single","question":"Synthetic single","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-skip","question":"Synthetic skipped","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-removed","question":"Synthetic removed","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-right","question":"Synthetic right","options":["A","B","C","D"],"correct_option_id":0}]}';
 BEGIN
  f:=public.adaptive_publish_free_bank(body,'standard',600,1000,250);
@@ -36,7 +38,27 @@ BEGIN
  j:=public.adaptive_resume(u,b.id,ARRAY[f2]);
  IF b.question_count<>2 OR j->'questions'->0->>'id'<>'p7-priority-single' OR j->'questions'->1->>'id'<>'p7-priority-skip' THEN RAISE EXCEPTION 'stale version or removal filter failed'; END IF;
  IF (SELECT count(*) FROM public.adaptive_attempts WHERE user_id=u AND mode='exam')<>2 THEN RAISE EXCEPTION 'exam totals changed'; END IF;
+ -- Two certified same-version corrections remove the mastered item from auto priority.
+ FOR i IN 1..2 LOOP
+ b:=public.adaptive_notebook_retry(u,gen_random_uuid(),ARRAY['p7-priority-single'],ARRAY[f2]);
+ b:=public.adaptive_submit(u,b.id,0,'1',decode('ffffffff','hex'),B'0',B'1');
+ END LOOP;
+ IF EXISTS(SELECT 1 FROM adaptive_private.priority_candidates(u,true) WHERE stable_id='p7-priority-single') THEN RAISE EXCEPTION 'mastered item still eligible'; END IF;
+ b:=public.adaptive_priority_start(u,gen_random_uuid(),20,true,ARRAY[f2]);
+ b:=public.adaptive_submit(u,b.id,0,'1',decode('ffffffff','hex'),B'0',B'1');
+ IF EXISTS(SELECT 1 FROM adaptive_private.priority_candidates(u,true) WHERE stable_id='p7-priority-skip') THEN RAISE EXCEPTION 'resolved skip still eligible'; END IF;
+ g:=public.adaptive_sync_gated_bank('p7-priority-paid','medium');
+ b:=public.adaptive_start(u,gen_random_uuid(),g,'exam');
+ b:=public.adaptive_submit(u,b.id,0,'2',decode('ffffffff','hex'),B'0',B'1');
+ b:=public.adaptive_priority_start(u,gen_random_uuid(),20,true,ARRAY[f2]);
+ IF b.question_count<>1 OR public.adaptive_resume(u,b.id,ARRAY[f2])->'questions'->0->>'id'<>'p7-priority-paid-q' THEN RAISE EXCEPTION 'paid priority failed'; END IF;
 END $$;
+RESET ROLE;
+UPDATE public.passes SET ends_at=now()-interval '1 second' WHERE user_id='74000000-0000-0000-0000-000000000001';
+SET LOCAL ROLE service_role;
+DO $ DECLARE u uuid:='74000000-0000-0000-0000-000000000001'; BEGIN
+ BEGIN PERFORM public.adaptive_priority_start(u,gen_random_uuid(),20,true,ARRAY[]::bigint[]); RAISE EXCEPTION 'expired priority allowed'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+END $;
 RESET ROLE;
 SET LOCAL ROLE authenticated;
 DO $$ BEGIN
