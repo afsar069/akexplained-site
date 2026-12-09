@@ -219,7 +219,7 @@ Owed by the owner before step 2 and step 3 can move:
 
 ### 9.3 Build checklist (mark done only after verification)
 - [ ] P1 — Audit current engines, schema, tracking paths, ranking logic, RLS and storage; identify the reported student's account securely and establish what can be recovered. Back up recoverable data and document gaps.
-- [ ] P2 — Design and benchmark compact encoding, immutable versioned bank references, schema/indexes, legacy compatibility and a rollback plan on representative data.
+- [x] P2 — Design and benchmark compact encoding, immutable versioned bank references, schema/indexes, legacy compatibility and a rollback plan on representative data.
 - [ ] P3 — Build additive database migrations and secure persistence; implement idempotent writes, account ownership checks, conflict resolution, and historical attempt/review storage in a non-production environment.
 - [ ] P4 — Implement safe legacy recovery/backfill using reliably attributable question IDs, existing runs, latest full results and available local attempts. Mark partial recovery honestly; never invent selected options, skipped answers, test associations or timings.
 - [ ] P5 — Implement cross-device resume, completed-set restoration, all-attempt history and fresh-attempt isolation for standard and custom tests.
@@ -306,3 +306,12 @@ Development branch: `feature/adaptive-tracking-engine`. Production remains uncha
 - [x] Added synthetic physical benchmark (`225e04905452cbf8e55676a9d65bcaf132da7a87`) and branch-only CI workflow (`e2f1489ed69660159b2c22a1ad1237516a7a8e1b`). The workflow uses a disposable PostgreSQL 17 service, 4,000 synthetic attempts, equivalent lean/compact records, indexes, shared version, sparse notebook and legacy metadata, and exact slot roundtrip assertions. No production credentials or student data.
 - [ ] Inspect CI run 48233433484 and verify results, fix any failures, review actual disk saving and limitations. At last check the workflow was in progress, no physical result yet. Local Postgres unavailable and package registry unreachable.
 - [ ] Remaining compatibility/rollback validation; P2 remains unchecked. No production runtime/schema changes. P1 recovery backup/confirmation remains open.
+
+### 9.9 Phase 2 — completed 2026-12-09 (design and benchmark)
+
+- [x] Final isolated PostgreSQL 17 CI run [48234188543](https://github.com/afsar069/akexplained-site/actions/runs/48234188543), job 148065099675, commit `2d016c1d6a29dd95d4682da89de3d7ad3d1339ef`, successful. Verified logs: 80 codec assertions, ROUNDTRIP_OK for 4,000 synthetic attempts / 390,000 question slots, LEGACY_VERSION_ROLLBACK_OK, transaction ROLLBACK.
+- [x] Legacy duplicate import rejected by uniqueness; unknown option/timing preserved; old and corrected question versions coexist; savepoint rollback preserves fixture records.
+- [x] Reproducible physical measurement including indexes and TOAST: lean 7,815,168 bytes, compact 3,661,824 bytes, common shared metadata 606,208 bytes. Savings: 53.14% attempt-only and 49.32% with shared metadata. **80% physical saving target not met**; do not claim otherwise. Optimisation and full-system benchmarking remain P9, with owner acceptance required before release.
+- [x] [Phase 2 technical report](https://github.com/afsar069/akexplained-site/blob/feature/adaptive-tracking-engine/docs/adaptive-tracking-phase2.md) records design and verification, commit `47d33d14f3437d2dcbffdd05ea621804231c8c8e`.
+
+P2 is DONE for design and representative benchmarking, not production implementation. P1 remains open for backup and identity/reset confirmation; P3 may proceed in staging. P9–P12 remain required. No production schema, data, runtime or ranking change; rollout prohibited until full acceptance and owner approval.
