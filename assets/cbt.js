@@ -521,7 +521,7 @@
   }
 
   function begin() {
-    if (adaptive) { if (new URLSearchParams(location.search).get('only') === 'wrong') { adaptiveMessage('Wrong-only practice will be available through the new revision engine.'); return; } showStart(plan()); return; }
+    if (adaptive) { if (new URLSearchParams(location.search).get('only') === 'wrong') { adaptiveMessage('Wrong-only practice will be available through the new revision engine.'); return; } var ap=plan(); more=ap.more; showStart(ap); return; }
     if (restored) { showSaved(); return; }
     var address = new URL(location.href);
     if (address.searchParams.get('fresh') === '1') {
@@ -679,7 +679,7 @@
   }
 
   function beginCustom(fromUrl) {
-    if (adaptive) { if (!fromUrl) { adaptiveMessage('Build a new test or open your account history.'); adaptiveHistoryButton(); return; } showStart(plan()); return; }
+    if (adaptive) { if (!fromUrl) { adaptiveMessage('Build a new test or open your account history.'); adaptiveHistoryButton(); return; } var ap=plan(); more=ap.more; showStart(ap); return; }
     if (!fromUrl && new URLSearchParams(location.search).get('only') === 'wrong') { beginWrongOnly(); return; }
 
     var rec = read();                                   /* rev aur level mile to hi */
@@ -856,7 +856,7 @@
           '<li>Use <b>Mark for review</b> on anything you want to come back to.</li>' +
           '<li>The grid on the side shows every question and how it stands. Tap a number to jump.</li>' +
           '<li>Nothing is marked until you press <b>Submit</b>. When the clock runs out it submits itself.</li>' +
-          '<li>' + (EXAM_MOCK && GATED.length ? 'A free account is needed to take this test. This browser saves your current attempt.' : EXAM_MOCK ? 'No sign-in is needed. This browser saves your current attempt.' :
+          '<li>' + (adaptive ? 'Your account saves this attempt on the server.' : EXAM_MOCK && GATED.length ? 'A free account is needed to take this test. This browser saves your current attempt.' : EXAM_MOCK ? 'No sign-in is needed. This browser saves your current attempt.' :
             'Your answers stay in this browser. Nothing is sent anywhere, and no sign-in is needed.') + '</li>' +
         '</ul>' +
 
@@ -2856,7 +2856,7 @@
       if (!data.items.length) list.textContent = 'No saved attempts yet.';
       if (data.next_cursor) { var moreButton = document.createElement('button'); moreButton.textContent = 'Older attempts'; moreButton.className = 'cbt-btn'; moreButton.onclick = function () { adaptiveHistory(data.next_cursor); }; list.appendChild(moreButton); }
       var fresh = document.createElement('a'); fresh.className = 'cbt-btn'; fresh.textContent = 'Start a new test'; var url = new URL(location.href); url.searchParams.delete('attempt'); url.searchParams.delete('saved'); url.searchParams.delete('only'); fresh.href = url.pathname + url.search; list.appendChild(fresh);
-    } catch (e) { adaptiveMessage('Could not load history. Your saved attempts have not been deleted.'); }
+    } catch (e) { adaptiveMessage('Could not load history. Your saved attempts have not been deleted.'); adaptiveHistoryButton(); }
     finally { adaptiveBusy = false; }
   }
   function adaptiveSlots() {
