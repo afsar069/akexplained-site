@@ -95,9 +95,9 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           # Separate pinned advisor CLI: keep the proven stack CLI unchanged.
-          npx --yes supabase@3.0.0 --version
-          npx --yes supabase@3.0.0 db advisors --help
-          npx --yes supabase@3.0.0 db advisors --level info --fail-on error
+          npx --yes supabase@2.109.0 --version
+          npx --yes supabase@2.109.0 db advisors --help
+          npx --yes supabase@2.109.0 db advisors --local --level info --fail-on error
           echo "PHASE3_PROVIDER_ADVISORS_OK"
       - name: Stop disposable project
         if: always()
