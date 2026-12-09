@@ -14,7 +14,7 @@ function fail(message){throw new Error(message);}
 export function publicCatalogue(report=null){
  const map=new Map(), considered=new Set();
  const gated=new Set(data("paperCatalog.json").papers.map(p=>p.setId));
- const add=(id,level,file,pace=40)=>{
+ const add=(id,level,file,pace=40,examId=null)=>{
    if(!valid.test(id)||!valid.test(file))throw Error("invalid trusted catalogue identifier");
    considered.add(file+".json");
    if(gated.has(id)){report?.push({id,level,file,status:"gated_collision"});return;}
@@ -25,7 +25,7 @@ export function publicCatalogue(report=null){
      fail("invalid public bank metadata: "+id);
    if(level!==null&&body.level!==level)fail("public bank level mismatch: "+id);
    const lv=body.level;
-   const item={file,id,level:lv,body,pace};
+   const item={file,id,level:lv,body,pace,examId};
    if(map.has(key(id,lv))&&map.get(key(id,lv)).file!==file)fail("ambiguous public source");
    map.set(key(id,lv),item);
  };
@@ -40,13 +40,13 @@ export function publicCatalogue(report=null){
      for(const lv of levels)add(id,lv,id+"-"+lv);
    }
  }
- for(const p of data("pgtMcqLiveDays.js"))if(p.access==="free"&&typeof p.questionFile==="string"&&p.questionFile.endsWith(".json"))add(p.setId,null,p.questionFile.slice(0,-5));
- for(const p of data("netPaper1MockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId);
- for(const p of data("pgtMockTests.js"))if(p.access==="free"&&p.live)add(p.setId,null,p.setId);
- for(const p of data("tgtMockTests.js").liveTests)add(p.setId,null,p.setId,57.6);
- for(const p of data("netMockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId);
- for(const p of [...data("netPyqPapers.js")(),...data("pgtPyqPapers.js")(),...data("netPaper1PyqPapers.js")(),...data("netPaper1Mcq.js")().freeSets]){
-   if(p.access==="free"&&p.live)add(p.setId,null,p.setId);
+ for(const p of data("pgtMcqLiveDays.js"))if(p.access==="free"&&typeof p.questionFile==="string"&&p.questionFile.endsWith(".json"))add(p.setId,null,p.questionFile.slice(0,-5),40,"pgt");
+ for(const p of data("netPaper1MockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId,40,"ugc-net");
+ for(const p of data("pgtMockTests.js"))if(p.access==="free"&&p.live)add(p.setId,null,p.setId,40,"pgt");
+ for(const p of data("tgtMockTests.js").liveTests)add(p.setId,null,p.setId,57.6,"tgt");
+ for(const p of data("netMockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId,40,"ugc-net");
+ for(const [papers,exam] of [[data("netPyqPapers.js")(),"ugc-net"],[data("pgtPyqPapers.js")(),"pgt"],[data("netPaper1PyqPapers.js")(),"ugc-net"],[data("netPaper1Mcq.js")().freeSets,"ugc-net"]]){
+   for(const p of papers)if(p.access==="free"&&p.live)add(p.setId,null,p.setId,40,exam);
  }
  if(report)for(const file of readdirSync(join(root,"assets","questions")).filter(f=>f.endsWith(".json")).sort())if(!considered.has(file))report.push({file,status:"not_in_trusted_cbt_catalogue"});
  return map;
@@ -71,4 +71,14 @@ export function localPublicPublisher({url,serviceKey,fetcher=fetch}){
    if(!response.ok)fail("public bank registration failed ("+response.status+")");
    return response.json();
  };
+}
+
+// Only the trusted checked-out catalogue supplies this metadata, not requests.
+export function notebookPublicExamMap(catalogue=publicCatalogue()){
+ const map=Object.create(null);
+ for(const x of catalogue.values()){
+   if(Object.hasOwn(map,x.id)&&map[x.id]!==x.examId)fail("ambiguous exam catalogue");
+   map[x.id]=x.examId;
+ }
+ return map;
 }
