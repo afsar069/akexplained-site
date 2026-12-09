@@ -1,0 +1,53 @@
+// Real local Supabase Auth/PostgREST smoke test. No hosted endpoints or live data.
+import assert from "node:assert/strict";
+import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
+const {API_URL,ANON_KEY,SERVICE_ROLE_KEY}=process.env;
+const url=new URL(API_URL);
+assert.ok(["127.0.0.1","localhost"].includes(url.hostname),"local endpoints only");
+const root=url.origin;
+const serviceHeaders={apikey:SERVICE_ROLE_KEY,authorization:"Bearer "+SERVICE_ROLE_KEY,"content-type":"application/json"};
+async function json(path,headers,body,method="POST"){
+ const r=await fetch(root+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
+ return {status:r.status,ok:r.ok,data:await r.json()};
+}
+const publicHeaders={apikey:ANON_KEY,"content-type":"application/json"};
+async function user(n){
+ const email="synthetic-"+n+"@example.test",password="SyntheticTest-2026-Only!";
+ const created=await json("/auth/v1/admin/users",serviceHeaders,{email,password,email_confirm:true});
+ assert.ok(created.ok,"local admin create failed "+created.status);
+ const login=await json("/auth/v1/token?grant_type=password",publicHeaders,{email,password});
+ assert.ok(login.ok,"local login failed "+login.status);
+ return {id:created.data.id,token:login.data.access_token};
+}
+const a=await user(1),b=await user(2);
+const deps=supabaseDependencies({url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY});
+const handler=createHandler({enabled:true,origin:"https://staging.example.test",...deps});
+async function invoke(token,body,status=200){
+ const r=await handler(new Request(root+"/adaptive",{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify(body)}));
+ assert.equal(r.status,status,"API status mismatch: "+await r.clone().text());
+ return (await r.json()).data;
+}
+const start={action:"start",requestId:crypto.randomUUID(),setId:"local-free",level:"medium",mode:"exam"};
+const attempt=await invoke(a.token,start);
+assert.equal(attempt.user_id,a.id);
+assert.equal((await invoke(a.token,start)).id,attempt.id);
+await invoke(b.token,{action:"review",attemptId:attempt.id},403);
+await invoke(a.token,{...start,userId:b.id},400);
+await invoke("invalid.synthetic.token",start,401);
+const payload={action:"submit",attemptId:attempt.id,expected:0,answers:"12",timingHex:"0000000100000002",marked:"00",seen:"11"};
+await invoke(b.token,payload,403);
+const result=await invoke(a.token,payload);
+assert.equal(result.correct,2);assert.equal(result.score_milli,2000);
+assert.equal((await invoke(a.token,payload)).id,result.id);
+await invoke(a.token,{...payload,answers:"42"},409);
+const review=await invoke(a.token,{action:"review",attemptId:attempt.id});
+assert.equal(review[0].correct_slot,1);
+await invoke(b.token,{action:"review",attemptId:attempt.id},403);
+const userHeaders={apikey:ANON_KEY,authorization:"Bearer "+b.token};
+const hidden=await json("/rest/v1/adaptive_attempts?select=id",userHeaders,undefined,"GET");
+assert.ok(hidden.ok);assert.equal(hidden.data.length,0);
+const forbidden=await json("/rest/v1/rpc/adaptive_start_registered",{...userHeaders,"content-type":"application/json"},{p_user:a.id,p_request:crypto.randomUUID(),p_set:"local-free",p_level:"medium",p_mode:"exam"});
+assert.ok(!forbidden.ok);
+const paid={...start,requestId:crypto.randomUUID(),setId:"local-paid"};
+await invoke(a.token,paid,403);
+console.log("PHASE3_REAL_LOCAL_AUTH_REST_OK");
