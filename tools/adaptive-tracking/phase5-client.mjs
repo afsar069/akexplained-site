@@ -36,6 +36,7 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
    let response;
    try{response=await fetcher(endpoint,{method:"POST",redirect:"error",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(body)});}catch{await auth();throw new AttemptError(0,"connection unavailable");}
    await auth(); // discard responses received after account switch
+   if(response.status===401){invalidated=true;current=null;pending=null;}
    if(!response.ok)throw new AttemptError(response.status,response.status===409?"saved state changed":"request failed");
    let result;try{result=await response.json();}catch{throw new AttemptError(0,"response unavailable");}
    await auth();return result.data;
@@ -65,6 +66,17 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
+   async notebook({source=null,state="active",after=null,limit=20,topic=null,period=null,writer=null,untagged=false,exam=null}={}){return call({action:"notebook",source,state,after,limit,topic,period,writer,untagged,exam});},
+   async notebookSet(stableId,operation){return call({action:"notebookSet",stableId,operation});},
+   async notebookLegacy({after=null,limit=20}={}){return call({action:"notebookLegacy",after,limit});},
+   async notebookRetry(requestId,items){return exclusive(async()=>{
+     if(!uuid.test(requestId)||!Array.isArray(items)||!items.length||items.length>50||new Set(items).size!==items.length||items.some(x=>typeof x!=="string"||!x.length||x.length>300))throw new AttemptError(400,"invalid retry");
+     if(pending)throw new AttemptError(409,"resolve pending save first");
+     const a=await call({action:"notebookRetry",requestId,items});
+     if(a?.mode!=="revision"||a.set_id!=="notebook-revision"||a.question_count!==items.length||a.request_id!==requestId)throw new AttemptError(0,"invalid notebook acknowledgement");
+     return accept(a);
+   });},
+   invalidate(){invalidated=true;current=null;pending=null;},
    async sourceMetadata(setId,level){return call({action:"sourceMetadata",setId,level});},
    async legacyHistory({limit=20,beforeId=null,setId=null}={}){return call({action:"legacyHistory",limit,beforeId,setId});},
    async history({limit=20,beforeTime=null,beforeId=null,setId=null}={}){return call({action:"history",limit,beforeTime,beforeId,setId});},
