@@ -1,12 +1,14 @@
 // Staging-only notebook UI. No production template imports it.
 // Uses metadata and optional current-access stem preview; full questions via checked CBT resume.
-export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath="/notebook-test/",navigate=url=>location.assign(url)}){
+export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath="/notebook-test/",priorityPath=null,navigate=url=>location.assign(url)}){
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
  const button=(text,fn)=>{const b=el("button",text,"cbt-btn");b.type="button";b.addEventListener("click",fn);return b;};
  const message=text=>{root.replaceChildren(el("p",text,"cbt-start"));};
  if(!gate||gate.enabled!==true){message("Mistake Notebook is unavailable.");return;}
  const target=new URL(revisionPath,location.origin);
  if(target.origin!==location.origin||target.username||target.password||target.search||target.hash)throw Error("invalid revision route");
+ const priorityTarget=priorityPath?new URL(priorityPath,location.origin):null;
+ if(priorityTarget&&(priorityTarget.origin!==location.origin||priorityTarget.username||priorityTarget.password||priorityTarget.search||priorityTarget.hash))throw Error("invalid priority route");
  let client;try{client=await gate.createClient();}catch{message("Could not verify your login.");return;}
  if(!client){message("Log in to open your Mistake Notebook.");return;}
  let invalid=false,busy=false,rows=[],selected=new Set(),cursor=null,legacy=false,pending=null;
@@ -42,13 +44,17 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  const selectPage=button("Select this page",()=>{for(const x of rows)if(x.disposition!=="removed"&&selected.size<50)selected.add(x.stable_id);render();});
  const clear=button("Clear selection",()=>{selected.clear();render();});
  const retry=button("Retry selected (0)",()=>start([...selected]));
- const retryPending=button("Retry same request",()=>start(pending?.items||[]));
+ const retryPending=button("Retry same request",()=>pending?.priority?startPriority():start(pending?.items||[]));
+ const smart=button("Start personalised practice",()=>startPriority());
+ const skips=el("input");skips.type="checkbox";skips.checked=true;
+ const skipsLabel=el("label",null,"nb-check");skipsLabel.append(skips,el("span","Include unanswered questions"));
+ if(priorityTarget){panel.insertBefore(el("p","Practise up to 20 of your most important unresolved questions."),controls);panel.insertBefore(skipsLabel,controls);panel.insertBefore(smart,controls);}
  const next=button("Load more",()=>load(true));
  actions.append(toggle,selectPage,clear,retry,retryPending);navigation.append(next);
  function sync(){
    const locked=busy||!!pending;
    for(const s of selects)s.disabled=locked||legacy;
-   untag.disabled=locked||legacy;toggle.disabled=locked;
+   untag.disabled=locked||legacy;toggle.disabled=locked;smart.disabled=locked||legacy;skips.disabled=locked||legacy;
    toggle.textContent=legacy?"Back to verified mistakes":"Older mistake evidence";
    selectPage.hidden=clear.hidden=retry.hidden=legacy;
    selectPage.disabled=locked;clear.disabled=locked||!selected.size;retry.disabled=locked||!selected.size;
@@ -98,6 +104,14 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    if(invalid||busy||pending)return;busy=true;sync();status.textContent="Saving…";
    try{await client.notebookSet(id,op);if(invalid)return;reset();busy=false;await load(false);}
    catch(e){if(!invalid)fail(e);}finally{busy=false;if(!invalid)render();}
+ }
+ async function startPriority(){
+   if(!priorityTarget||invalid||busy||legacy||(pending&&!pending.priority))return;
+   if(!pending)pending={priority:true,requestId:crypto.randomUUID(),count:20,includeUnanswered:skips.checked};
+   busy=true;sync();status.textContent="Starting personalised practice…";
+   try{const a=await client.startPriority(pending.requestId,pending.count,pending.includeUnanswered);if(invalid)return;pending=null;priorityTarget.searchParams.set("attempt",a.id);navigate(priorityTarget.pathname+priorityTarget.search);}
+   catch(e){if([400,401,403,409].includes(e?.status))pending=null;if(!invalid){if(e?.status===401)invalidate();else if(e?.status===400)status.textContent="No eligible practice questions are available right now.";else{fail(e);if(pending)status.textContent="Start not confirmed. Retry the same request to avoid duplicate attempts.";}}}
+   finally{busy=false;if(!invalid)render();}
  }
  async function start(ids){
    if(invalid||busy||!ids.length||legacy)return;
