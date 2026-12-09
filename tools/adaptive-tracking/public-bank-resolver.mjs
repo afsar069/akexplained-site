@@ -1,0 +1,65 @@
+// Staging-only trusted public source resolver. Never load this in a browser.
+// Build allowlist from the same checked-out repository data used by Eleventy.
+// No user-supplied file paths, URLs, answer keys or marking values.
+import {readFileSync,existsSync} from "node:fs";
+import {join} from "node:path";
+import {createRequire} from "node:module";
+import {fileURLToPath} from "node:url";
+const require=createRequire(import.meta.url);
+const root=fileURLToPath(new URL("../../",import.meta.url));
+const data=name=>require(join(root,"_data",name));
+const valid=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const key=(id,level)=>id+"|"+level;
+function fail(message){throw new Error(message);}
+export function publicCatalogue(){
+ const map=new Map();
+ const gated=new Set(data("paperCatalog.json").papers.map(p=>p.setId));
+ const add=(id,level,file,pace=40)=>{
+   if(!valid.test(id)||!valid.test(file)||gated.has(id))return;
+   const path=join(root,"assets","questions",file+".json");
+   if(!existsSync(path))return;
+   const body=JSON.parse(readFileSync(path,"utf8"));
+   if(body.setId!==id||!valid.test(body.level||"")||!Number.isInteger(body.rev)||body.rev<1||!Array.isArray(body.questions)||!body.questions.length)
+     fail("invalid public bank metadata: "+id);
+   if(level!==null&&body.level!==level)fail("public bank level mismatch: "+id);
+   const lv=body.level;
+   const item={file,id,level:lv,body,pace};
+   if(map.has(key(id,lv))&&map.get(key(id,lv)).file!==file)fail("ambiguous public source");
+   map.set(key(id,lv),item);
+ };
+ for(const age of data("mcqSpec.json").ages){
+   for(const set of age.sets||[]){
+     if(set.live!==true||(set.access&&set.access!=="free"))continue;
+     const id=age.slug+"-set-"+set.n;
+     for(const lv of set.levels||[])add(id,lv,id+"-"+lv);
+   }
+ }
+ for(const p of data("pgtMockTests.js"))if(p.access==="free"&&p.live)add(p.setId,null,p.setId);
+ for(const p of data("tgtMockTests.js").liveTests)add(p.setId,null,p.setId,57.6);
+ for(const p of data("netMockTests.js").freeTests)if(p.live)add(p.setId,null,p.setId);
+ for(const p of [...data("netPyqPapers.js")(),...data("pgtPyqPapers.js")(),...data("netPaper1PyqPapers.js")(),...data("netPaper1Mcq.js")().freeSets]){
+   if(p.access==="free"&&p.live)add(p.setId,null,p.setId);
+ }
+ return map;
+}
+export function resolvePublicBank(catalogue,setId,level){
+ const item=catalogue.get(key(setId,level));
+ if(!item)return null;
+ const n=item.body.questions.length;
+ const duration=60*Math.max(5,Math.min(120,Math.round(n*item.pace/60)));
+ return {p_body:item.body,p_kind:"standard",p_duration:duration,p_correct:1000,p_wrong:0};
+}
+export function localPublicPublisher({url,serviceKey,fetcher=fetch}){
+ const base=new URL(url);
+ if(base.protocol!=="http:"||!["localhost","127.0.0.1"].includes(base.hostname)||base.pathname!=="/"||base.username||base.password||base.search||base.hash||!serviceKey)
+   fail("staging publisher accepts local endpoints only");
+ const catalogue=publicCatalogue();
+ return async (setId,level)=>{
+   const params=resolvePublicBank(catalogue,setId,level);
+   if(!params)return null;
+   const response=await fetcher(base.origin+"/rest/v1/rpc/adaptive_publish_free_bank",{
+     method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(params)});
+   if(!response.ok)fail("public bank registration failed ("+response.status+")");
+   return response.json();
+ };
+}
