@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"]};
+const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -17,12 +17,17 @@ export function prepare(b,user){
  requireId(user);
  if(!b||typeof b!=="object"||Array.isArray(b)||!Object.hasOwn(fields,b.action)||Object.keys(b).length!==fields[b.action].length||Object.keys(b).some(k=>!fields[b.action].includes(k)))invalid();
  const p={p_user:user};
+ if(b.action==="history"){
+   if(!Number.isInteger(b.limit)||b.limit<1||b.limit>50||(b.beforeTime===null)!==(b.beforeId===null)|| (b.beforeTime!==null&&(typeof b.beforeTime!=="string"||b.beforeTime.length>40||!/^\d{4}-\d{2}-\d{2}T/.test(b.beforeTime)||!Number.isFinite(Date.parse(b.beforeTime))))|| (b.setId!==null&&(typeof b.setId!=="string"||!key.test(b.setId))))invalid();
+   return ["adaptive_history",{...p,p_before_time:b.beforeTime,p_before_id:b.beforeId===null?null:requireId(b.beforeId),p_limit:b.limit,p_set:b.setId}];
+ }
  if(b.action==="start"){
    if(typeof b.setId!=="string"||!key.test(b.setId)||typeof b.level!=="string"||b.level.length>50||!key.test(b.level)||!["exam","revision","daily"].includes(b.mode))invalid();
    return ["adaptive_start_registered",{...p,p_request:requireId(b.requestId),p_set:b.setId,p_level:b.level,p_mode:b.mode}];
  }
  p.p_id=requireId(b.attemptId);
  if(b.action==="review")return ["adaptive_review",p];
+ if(b.action==="resume")return ["adaptive_resume",p];
  p.p_expected=expected(b.expected);
  if(b.action==="finish")return ["adaptive_finish",p];
  return ["adaptive_"+b.action,{...p,...payload(b)}];
@@ -34,7 +39,7 @@ async function body(req){
  const reader=req.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let bytes=0,s="";
  try{while(true){const r=await reader.read();if(r.done)break;bytes+=r.value.byteLength;if(bytes>MAX_BODY){await reader.cancel();throw new ApiError(413,"payload too large");}s+=decoder.decode(r.value,{stream:true});}s+=decoder.decode();return JSON.parse(s);}catch(e){if(e instanceof ApiError)throw e;invalid();}
 }
-export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank}){
+export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank,historyEnabled=false}){
  if(typeof authenticate!=="function"||typeof rpc!=="function")throw Error("missing server dependencies");
  return async req=>{
   const requestOrigin=req.headers.get("origin");
@@ -52,6 +57,15 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
     if(typeof user!=="string"||!uuid.test(user))return res(401,{error:"authentication required"});
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
     let [fn,params]=prepare(await body(req),user);
+    if(["adaptive_history","adaptive_resume"].includes(fn)&&!historyEnabled)return res(503,{error:"history disabled"});
+    if(fn==="adaptive_resume"){
+      const loc=await rpc("adaptive_attempt_locator",params);
+      if(loc.error)return res(500,{error:"server error"});
+      if(!loc.data)return res(403,{error:"not allowed"});
+      const bank=preparePublicBank?await preparePublicBank(loc.data.setId,loc.data.level):null;
+      if(bank!==null&&(!Number.isSafeInteger(bank)||bank<1))throw Error("invalid trusted bank id");
+      params={...params,p_public_current:bank===null?[]:[bank]};
+    }
     // Optional trusted server resolver, never a browser-supplied source.
     if(fn==="adaptive_start_registered"&&preparePublicBank){
       const bank=await preparePublicBank(params.p_set,params.p_level);
@@ -92,7 +106,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
