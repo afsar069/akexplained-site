@@ -41,6 +41,7 @@
   var root = document.querySelector('[data-iq]');
   if (!root) return;
 
+  function legacyBoot(){
   var BANK = root.getAttribute('data-bank');
   var SRC = root.getAttribute('data-src');
   var BACK = root.getAttribute('data-back') || '/quizzes/daily/';
@@ -491,4 +492,20 @@
   window.scrollTo(0, 0);
   offerResume();
   loadBanks().then(paintInfo).catch(function () { /* the Start button reports it when pressed */ });
+  }
+  // Only isolated staging pages opt in. The existing guest engine is unchanged.
+  var gate=window.akInstantStaging;
+  if(!root.hasAttribute('data-adaptive-instant-staging')||!gate||gate.enabled!==true){legacyBoot();return;}
+  var changed=false;
+  root.addEventListener('instant-account-change',function(){changed=true;root.textContent='Your account changed. Log in again.';});
+  (async function(){
+    try{
+      var client=await gate.createClient();
+      if(changed){if(client)client.invalidate();return;}
+      if(!client){legacyBoot();return;}
+      var module=await import('/phase7-instant-ui.mjs');
+      if(changed){client.invalidate();return;}
+      await module.mountInstant({root:root,client:client});
+    }catch(e){if(!changed)root.textContent='Could not open account quiz. Reload to try again.';}
+  })();
 })();
