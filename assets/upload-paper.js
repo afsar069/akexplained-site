@@ -386,6 +386,51 @@
       return 'UGC NET Paper 1 \u2014 ' + MONTHS[extra.month - 1] + ' ' + year + (extra.labelText ? ' (' + extra.labelText + ')' : '');
     }
 
+    // For literature sets, use a planned identity from the file before allowing metadata rewrites.
+    function literatureIdentity() {
+      var ids = {};
+      papers.forEach(function (p) {
+        var b = p.body;
+        var m = /^(.+)-set-([1-9]\d*)$/.exec(String(b.setId || ''));
+        if (m) ids[m[0]] = true;
+        if (b.age && Number.isInteger(Number(b.setNumber)) && Number(b.setNumber) > 0) {
+          ids[b.age + '-set-' + Number(b.setNumber)] = true;
+        }
+        (b.questions || []).forEach(function (q) {
+          var qid = /^(.+-set-[1-9]\d*)-(?:e|m|h|easy|medium|hard)-\d+$/.exec(String(q.id || ''));
+          if (qid && plan[qid[1]]) ids[qid[1]] = true;
+        });
+      });
+      var keys = Object.keys(ids);
+      return { id: keys.length === 1 ? keys[0] : '', conflict: keys.length > 1 };
+    }
+
+    function literatureError(dest, slug) {
+      var identity = literatureIdentity();
+      if (identity.conflict && dest.registryPlan) return 'The file contains conflicting literature set IDs. Correct the JSON before uploading.';
+      if (identity.id && plan[identity.id] && identity.id !== slug) return 'This file belongs to ' + identity.id + ', not ' + slug + '. Choose the correct destination.';
+      if (!dest.registryPlan) return '';
+      var p = plan[slug];
+      if (!p) return 'No planned literature set exists for ' + slug + '.';
+      if (p.state === 'free') return 'This set is already free. Use the free MCQ upload page instead.';
+      if (identity.id && identity.id !== slug) return 'The file belongs to ' + identity.id + ', not ' + slug + '.';
+      if (papers.some(function (f) { return p.levels.indexOf(f.body.level || chosenLevel()) === -1; })) return 'The uploaded difficulty is not planned for this set.';
+      return '';
+    }
+
+    function selectLiteratureIdentity() {
+      var identity = literatureIdentity();
+      if (!identity.id || !plan[identity.id]) return;
+      var m = /^(.+)-set-([1-9]\d*)$/.exec(identity.id);
+      var choices = ageOptions.filter(function (a) { return a.value === m[1]; });
+      if (choices.length !== 1) return;
+      destSelect.value = choices[0].dest;
+      fillAges(choices[0].dest);
+      ageSelect.value = m[1];
+      numberInput.value = m[2];
+      numberAuto = true;
+    }
+
     // Live preview: show the id that will be used, and fill the title unless the owner typed one.
     function refreshPreview() {
       var dest = currentDest();
@@ -416,7 +461,10 @@
       if (dest && dest.needsPaper) { show(paperWrap); hide(numberWrap); } else { hide(paperWrap); show(numberWrap); }
 
       var slug = slugFor(dest, number, age, picked && picked.id, extra);
-      if (!dest) {
+      var destinationError = dest && slug ? literatureError(dest, slug) : '';
+      if (destinationError) {
+        slugPreview.textContent = destinationError;
+      } else if (!dest) {
         slugPreview.textContent = '';
       } else if (dest.needsPaper && !picked) {
         slugPreview.textContent = 'Now choose the paper.';
@@ -691,6 +739,7 @@
             fail(fileError, 'This file cannot be uploaded yet. Fix what is marked above, or ask for a corrected file.');
             return;
           }
+          selectLiteratureIdentity();
           show(details);
           show(goCard);
           refreshPreview();
@@ -931,6 +980,8 @@
       }
 
       var setId = slugFor(dest, number, age, picked && picked.id, p1);
+      var destinationError = literatureError(dest, setId);
+      if (destinationError) { fail(goError, destinationError); return; }
       if (dest.paper1 && dest.freeIds.indexOf(setId) > -1) {
         fail(goError, 'This paper is already on the website as a FREE paper (' + setId + '). A free paper is public, so it cannot also be a login paper.');
         return;
