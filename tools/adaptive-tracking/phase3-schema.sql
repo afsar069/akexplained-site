@@ -171,4 +171,96 @@ REVOKE ALL ON FUNCTION public.adaptive_start(uuid,uuid,bigint,text),public.adapt
 GRANT EXECUTE ON FUNCTION public.adaptive_start(uuid,uuid,bigint,text),public.adaptive_save(uuid,uuid,integer,text,bytea,varbit,varbit),public.adaptive_finish(uuid,uuid,integer),public.adaptive_review(uuid,uuid) TO service_role;
 -- auth.users read for existence check must be validated in real Supabase staging;
 -- service role has existing privileges on passes/site_access/mcq_papers.
+-- Registration: service-only, immutable normalized input from a trusted publisher.
+-- No browser route accepts these inputs. Revision identity is checked by full equality.
+CREATE TABLE adaptive_private.current_banks (
+ set_id text NOT NULL, level text NOT NULL, bank_id bigint NOT NULL REFERENCES adaptive_private.bank_versions,
+ PRIMARY KEY(set_id,level)
+);
+ALTER TABLE adaptive_private.current_banks ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON adaptive_private.current_banks FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT,UPDATE ON adaptive_private.current_banks TO service_role;
+CREATE FUNCTION public.adaptive_register_bank(p_set text,p_level text,p_revision integer,p_kind text,
+ p_duration integer,p_correct integer,p_wrong integer,p_questions jsonb)
+RETURNS bigint LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+DECLARE q jsonb; s text; v integer; k integer; qid bigint; refs bigint[]:=ARRAY[]::bigint[];
+ oldq adaptive_private.question_versions; b adaptive_private.bank_versions; current_rev integer;
+BEGIN
+ IF p_set IS NULL OR length(p_set) NOT BETWEEN 1 AND 200 OR p_level IS NULL OR length(p_level) NOT BETWEEN 1 AND 50
+ OR p_revision IS NULL OR p_revision<1 OR p_kind IS NULL OR p_kind NOT IN ('standard','daily','custom')
+ OR p_duration IS NULL OR p_correct IS NULL OR p_wrong IS NULL
+ OR p_questions IS NULL OR jsonb_typeof(p_questions)<>'array' OR jsonb_array_length(p_questions) NOT BETWEEN 1 AND 10000
+ THEN RAISE EXCEPTION 'invalid registration' USING ERRCODE='22023'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended(p_set||':'||p_level,0));
+ FOR q IN SELECT value FROM jsonb_array_elements(p_questions) LOOP
+   s:=q->>'source_set'; v:=(q->>'version')::integer; k:=(q->>'correct_slot')::integer;
+   IF q->>'stable_id' IS NULL OR length(q->>'stable_id') NOT BETWEEN 1 AND 300 OR s IS NULL OR v IS NULL OR v<1
+      OR k IS NULL OR k NOT BETWEEN 1 AND 4 OR (p_kind<>'custom' AND s<>p_set)
+      OR NOT EXISTS(SELECT 1 FROM adaptive_private.source_registry sr WHERE sr.set_id=s AND sr.live)
+      OR q->'body' IS NULL OR jsonb_typeof(q->'body')<>'object'
+      OR jsonb_typeof(q->'body'->'options') IS DISTINCT FROM 'array'
+      OR jsonb_array_length(q->'body'->'options')<>4
+      OR (SELECT count(DISTINCT x) FROM jsonb_array_elements(q->'body'->'options') x)<>4
+   THEN RAISE EXCEPTION 'invalid question version' USING ERRCODE='22023'; END IF;
+   INSERT INTO adaptive_private.question_versions(stable_id,source_set,version,body,correct_slot)
+   VALUES(q->>'stable_id',s,v,q->'body',k) ON CONFLICT(stable_id,version) DO NOTHING RETURNING id INTO qid;
+   IF qid IS NULL THEN
+     SELECT * INTO STRICT oldq FROM adaptive_private.question_versions WHERE stable_id=q->>'stable_id' AND version=v;
+     IF oldq.source_set<>s OR oldq.body IS DISTINCT FROM q->'body' OR oldq.correct_slot<>k
+     THEN RAISE EXCEPTION 'question version conflict' USING ERRCODE='22023'; END IF;
+     qid:=oldq.id;
+   END IF;
+   IF qid=ANY(refs) OR EXISTS(SELECT 1 FROM adaptive_private.question_versions x WHERE x.id=ANY(refs) AND x.stable_id=q->>'stable_id')
+   THEN RAISE EXCEPTION 'duplicate question identity' USING ERRCODE='22023'; END IF;
+   refs:=array_append(refs,qid);
+ END LOOP;
+ INSERT INTO adaptive_private.bank_versions(set_id,level,revision,question_refs,duration_seconds,correct_milli,wrong_milli,kind)
+ VALUES(p_set,p_level,p_revision,refs,p_duration,p_correct,p_wrong,p_kind) ON CONFLICT(set_id,level,revision) DO NOTHING RETURNING * INTO b;
+ IF b.id IS NULL THEN
+   SELECT * INTO STRICT b FROM adaptive_private.bank_versions WHERE set_id=p_set AND level=p_level AND revision=p_revision;
+   IF b.question_refs<>refs OR b.duration_seconds<>p_duration OR b.correct_milli<>p_correct OR b.wrong_milli<>p_wrong OR b.kind<>p_kind
+   THEN RAISE EXCEPTION 'bank version conflict' USING ERRCODE='22023'; END IF;
+ END IF;
+ SELECT bv.revision INTO current_rev FROM adaptive_private.current_banks cb JOIN adaptive_private.bank_versions bv ON bv.id=cb.bank_id WHERE cb.set_id=p_set AND cb.level=p_level;
+ IF current_rev IS NULL OR p_revision>current_rev THEN
+   INSERT INTO adaptive_private.current_banks VALUES(p_set,p_level,b.id)
+   ON CONFLICT(set_id,level) DO UPDATE SET bank_id=EXCLUDED.bank_id;
+ END IF;
+ RETURN b.id;
+END $$;
+-- Select latest trusted registered version only, except already-created idempotent starts.
+CREATE FUNCTION public.adaptive_start_registered(p_user uuid,p_request uuid,p_set text,p_level text,p_mode text)
+RETURNS public.adaptive_attempts LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+DECLARE bid bigint; a public.adaptive_attempts;
+BEGIN
+ IF p_user IS NULL OR p_request IS NULL THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
+ SELECT * INTO a FROM public.adaptive_attempts WHERE user_id=p_user AND request_id=p_request;
+ IF FOUND THEN
+   IF a.set_id IS DISTINCT FROM p_set OR a.mode IS DISTINCT FROM p_mode OR NOT EXISTS(SELECT 1 FROM adaptive_private.bank_versions b WHERE b.id=a.bank_version_id AND b.level=p_level)
+   THEN RAISE EXCEPTION 'request conflict' USING ERRCODE='22023'; END IF;
+   RETURN public.adaptive_start(p_user,p_request,a.bank_version_id,p_mode);
+ END IF;
+ SELECT bank_id INTO bid FROM adaptive_private.current_banks WHERE set_id=p_set AND level=p_level;
+ IF bid IS NULL THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
+ RETURN public.adaptive_start(p_user,p_request,bid,p_mode);
+END $$;
+-- A final payload is saved and scored in one transaction. Identical retry returns
+-- the completed row; a different final payload cannot alter it.
+CREATE FUNCTION public.adaptive_submit(p_user uuid,p_id uuid,p_expected integer,p_answers text,p_timing bytea,p_marked varbit,p_seen varbit)
+RETURNS public.adaptive_attempts LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+DECLARE a public.adaptive_attempts;
+BEGIN
+ SELECT * INTO a FROM public.adaptive_attempts WHERE id=p_id AND user_id=p_user FOR UPDATE;
+ IF NOT FOUND OR NOT adaptive_private.allowed(p_user,a.bank_version_id) THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
+ IF a.completed_at IS NOT NULL THEN
+   IF a.answers IS DISTINCT FROM p_answers OR a.timing IS DISTINCT FROM p_timing OR a.marked IS DISTINCT FROM p_marked OR a.seen IS DISTINCT FROM p_seen
+   THEN RAISE EXCEPTION 'completed submission conflict' USING ERRCODE='55000'; END IF;
+   RETURN a;
+ END IF;
+ a:=public.adaptive_save(p_user,p_id,p_expected,p_answers,p_timing,p_marked,p_seen);
+ RETURN public.adaptive_finish(p_user,p_id,a.state_version);
+END $$;
+REVOKE ALL ON FUNCTION public.adaptive_register_bank(text,text,integer,text,integer,integer,integer,jsonb),public.adaptive_start_registered(uuid,uuid,text,text,text),public.adaptive_submit(uuid,uuid,integer,text,bytea,varbit,varbit) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.adaptive_register_bank(text,text,integer,text,integer,integer,integer,jsonb),public.adaptive_start_registered(uuid,uuid,text,text,text),public.adaptive_submit(uuid,uuid,integer,text,bytea,varbit,varbit) TO service_role;
+
 COMMIT;
