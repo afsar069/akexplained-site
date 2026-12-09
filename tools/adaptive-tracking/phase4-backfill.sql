@@ -28,7 +28,7 @@ GRANT SELECT ON adaptive_private.legacy_answer_evidence,adaptive_private.legacy_
 -- Each owner's source snapshot is one statement snapshot; conflict means stop, not overwrite.
 CREATE FUNCTION adaptive_private.backfill_legacy(p_user uuid) RETURNS jsonb
 LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
-DECLARE a_count bigint; r_count bigint; l_count bigint;
+DECLARE a_count bigint; r_count bigint; l_count bigint; conflict_found boolean;
 BEGIN
  IF p_user IS NULL OR NOT EXISTS(SELECT 1 FROM auth.users WHERE id=p_user) THEN
    RAISE EXCEPTION 'unknown account' USING ERRCODE='42501';
@@ -41,15 +41,17 @@ BEGIN
  ia AS (INSERT INTO adaptive_private.legacy_answer_evidence SELECT * FROM a ON CONFLICT(legacy_id) DO NOTHING RETURNING legacy_id),
  ir AS (INSERT INTO adaptive_private.legacy_run_evidence SELECT * FROM r ON CONFLICT(legacy_id) DO NOTHING RETURNING legacy_id),
  il AS (INSERT INTO adaptive_private.legacy_result_evidence SELECT * FROM l ON CONFLICT(user_id,ended_at) DO NOTHING RETURNING ended_at)
- SELECT (SELECT count(*) FROM ia),(SELECT count(*) FROM ir),(SELECT count(*) FROM il) INTO a_count,r_count,l_count;
- -- Compare preserved evidence with current source. Any disagreement is an explicit conflict.
- IF EXISTS(SELECT 1 FROM public.attempts a JOIN adaptive_private.legacy_answer_evidence e ON e.legacy_id=a.id
- WHERE a.user_id=p_user AND ROW(a.user_id,a.question_id,a.topic_id,a.period_id,a.is_correct,a.source,a.answered_at) IS DISTINCT FROM ROW(e.user_id,e.question_id,e.topic_id,e.period_id,e.is_correct,e.source,e.answered_at))
- OR EXISTS(SELECT 1 FROM public.quiz_runs r JOIN adaptive_private.legacy_run_evidence e ON e.legacy_id=r.id
- WHERE r.user_id=p_user AND ROW(r.user_id,r.source,r.bank_id,r.level,r.total_questions,r.answered,r.correct,r.completed_at) IS DISTINCT FROM ROW(e.user_id,e.source,e.bank_id,e.level,e.total_questions,e.answered,e.correct,e.completed_at))
- OR EXISTS(SELECT 1 FROM public.latest_cbt_results l JOIN adaptive_private.legacy_result_evidence e ON e.user_id=l.user_id AND e.ended_at=l.ended_at
- WHERE l.user_id=p_user AND ROW(l.set_id,l.test_url,l.review_url,l.state) IS DISTINCT FROM ROW(e.set_id,e.test_url,e.review_url,e.state))
- THEN RAISE EXCEPTION 'legacy evidence conflict; manual reconciliation required' USING ERRCODE='PT409'; END IF;
+ SELECT (SELECT count(*) FROM ia),(SELECT count(*) FROM ir),(SELECT count(*) FROM il),
+ -- Compare within the SAME source snapshot. A separate SELECT at READ COMMITTED
+ -- could see a newly edited source and falsely flag (or miss) a conflict.
+ EXISTS(SELECT 1 FROM a JOIN adaptive_private.legacy_answer_evidence e USING(legacy_id)
+ WHERE ROW(a.user_id,a.question_id,a.topic_id,a.period_id,a.is_correct,a.source,a.answered_at) IS DISTINCT FROM ROW(e.user_id,e.question_id,e.topic_id,e.period_id,e.is_correct,e.source,e.answered_at))
+ OR EXISTS(SELECT 1 FROM r JOIN adaptive_private.legacy_run_evidence e USING(legacy_id)
+ WHERE ROW(r.user_id,r.source,r.bank_id,r.level,r.total_questions,r.answered,r.correct,r.completed_at) IS DISTINCT FROM ROW(e.user_id,e.source,e.bank_id,e.level,e.total_questions,e.answered,e.correct,e.completed_at))
+ OR EXISTS(SELECT 1 FROM l JOIN adaptive_private.legacy_result_evidence e USING(user_id,ended_at)
+ WHERE ROW(l.set_id,l.test_url,l.review_url,l.state) IS DISTINCT FROM ROW(e.set_id,e.test_url,e.review_url,e.state))
+ INTO a_count,r_count,l_count,conflict_found;
+ IF conflict_found THEN RAISE EXCEPTION 'legacy evidence conflict; manual reconciliation required' USING ERRCODE='PT409'; END IF;
  RETURN jsonb_build_object('answers_added',a_count,'runs_added',r_count,'results_added',l_count);
 END $$;
 REVOKE ALL ON FUNCTION adaptive_private.backfill_legacy(uuid) FROM PUBLIC,anon,authenticated,service_role;
