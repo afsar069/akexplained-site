@@ -141,11 +141,10 @@ jobs:
         run: node tools/adaptive-tracking/phase8-student-detail.test.mjs
       - name: Build actual Eleventy dashboard for staged browser acceptance
         run: |
-          npm ci
+          npm install --no-save --package-lock=false playwright@1.52.0
           npm run build
       - name: Phase 6 real Chromium notebook UI (synthetic Auth and RPC)
         run: |
-          npm install --no-save --package-lock=false playwright@1.52.0
           npx playwright install --with-deps chromium
           node tools/adaptive-tracking/phase6-notebook-browser.test.mjs
 
