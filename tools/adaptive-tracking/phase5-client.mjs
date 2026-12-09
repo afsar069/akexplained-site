@@ -66,6 +66,34 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
+   async instantStart(requestId,setId,level,count){return exclusive(async()=>{
+     if(!uuid.test(requestId)||typeof setId!=="string"||!/^iq-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(setId)||!["easy","hard","paper"].includes(level)||!Number.isInteger(count)||count<1||count>(level==="paper"?90:50))throw new AttemptError(400,"invalid quiz settings");
+     if(pending)throw new AttemptError(409,"resolve pending save first");
+     const a=await call({action:"instantStart",requestId,setId,level,count});
+     if(a?.mode!=="daily"||a.set_id!==setId||a.request_id!==requestId||a.question_count>count)throw new AttemptError(0,"invalid quiz acknowledgement");
+     return accept(a);
+   });},
+   async instantResume(attemptId){return exclusive(async()=>{
+     if(!uuid.test(attemptId))throw new AttemptError(400,"invalid attempt");
+     const r=await call({action:"instantResume",attemptId}),a=r?.attempt;
+     if(a?.mode!=="daily"||!a.set_id?.startsWith("iq-")||!Array.isArray(r.questions)||r.questions.length!==a.question_count||!Array.isArray(r.feedback))throw new AttemptError(0,"invalid quiz response");
+     const slots=decodeSlots(a),indexes=new Set();
+     for(const f of r.feedback){if(!Number.isInteger(f.index)||f.index<1||f.index>slots.length||indexes.has(f.index)||f.selected_slot!==slots[f.index-1].answer||f.selected_slot<1||!Number.isInteger(f.correct_slot)||f.correct_slot<1||f.correct_slot>4)throw new AttemptError(0,"invalid feedback");indexes.add(f.index);}
+     if(indexes.size!==slots.filter(s=>s.answer>0).length)throw new AttemptError(0,"incomplete feedback");
+     accept(a,attemptId);return {...r,slots};
+   });},
+   async instantAnswer(attemptId,expected,index,slot){return exclusive(async()=>{
+     if(!uuid.test(attemptId)||!Number.isInteger(expected)||expected<0||!Number.isInteger(index)||index<1||index>90||!Number.isInteger(slot)||slot<1||slot>4)throw new AttemptError(400,"invalid answer");
+     const r=await call({action:"instantAnswer",attemptId,expected,index,slot});
+     if(r?.attempt?.mode!=="daily"||r.index!==index||r.selected_slot!==slot||!Number.isInteger(r.correct_slot)||r.correct_slot<1||r.correct_slot>4||r.attempt.answers?.[index-1]!==String(slot))throw new AttemptError(0,"invalid answer acknowledgement");
+     return {...r,attempt:accept(r.attempt,attemptId)};
+   });},
+   async instantFinish(attemptId,expected){return exclusive(async()=>{
+     if(!uuid.test(attemptId)||!Number.isInteger(expected)||expected<0)throw new AttemptError(400,"invalid quiz finish");
+     const a=await call({action:"instantFinish",attemptId,expected});
+     if(a?.mode!=="daily"||!a.completed_at)throw new AttemptError(0,"invalid finish acknowledgement");
+     return accept(a,attemptId);
+   });},
    async startPriority(requestId,count=20,includeUnanswered=true){return exclusive(async()=>{
      if(!uuid.test(requestId)||!Number.isInteger(count)||count<1||count>50||typeof includeUnanswered!=="boolean")throw new AttemptError(400,"invalid priority request");
      if(pending)throw new AttemptError(409,"resolve pending save first");
