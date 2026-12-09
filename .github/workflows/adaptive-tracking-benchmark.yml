@@ -129,6 +129,13 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-student-overview.test.sql
       - name: Phase 8 authenticated student analytics
         run: node tools/adaptive-tracking/phase8-student-overview.test.mjs
+      - name: Phase 8 detailed learning analytics
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-student-detail.test.sql
+      - name: Phase 8 analytics client validation
+        run: node tools/adaptive-tracking/phase8-student-detail.test.mjs
       - name: Phase 6 real Chromium notebook UI (synthetic Auth and RPC)
         run: |
           npm install --no-save --package-lock=false playwright@1.52.0
