@@ -5,7 +5,7 @@ INSERT INTO auth.users(id) VALUES ('74000000-0000-0000-0000-000000000001'),('740
 INSERT INTO public.passes VALUES ('74000000-0000-0000-0000-000000000001',now()-interval '1 hour',now()+interval '1 hour');
 INSERT INTO public.mcq_papers(set_id,level,access,status,rev,body) VALUES ('p7-priority-paid','medium','paid','live',1,'{"setId":"p7-priority-paid","level":"medium","rev":1,"questions":[{"id":"p7-priority-paid-q","question":"Synthetic paid","options":["A","B","C","D"],"correct_option_id":0}]}');
 SET LOCAL ROLE service_role;
-DO $
+DO $$
 DECLARE u uuid:='74000000-0000-0000-0000-000000000001'; v uuid:='74000000-0000-0000-0000-000000000002';
  f bigint; f2 bigint; g bigint; a public.adaptive_attempts; b public.adaptive_attempts; j jsonb; req uuid:=gen_random_uuid();
  body jsonb:='{"setId":"p7-priority","level":"medium","rev":1,"questions":[{"id":"p7-priority-repeat","question":"Synthetic repeated","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-single","question":"Synthetic single","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-skip","question":"Synthetic skipped","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-removed","question":"Synthetic removed","options":["A","B","C","D"],"correct_option_id":0},{"id":"p7-priority-right","question":"Synthetic right","options":["A","B","C","D"],"correct_option_id":0}]}';
@@ -56,9 +56,9 @@ END $$;
 RESET ROLE;
 UPDATE public.passes SET ends_at=now()-interval '1 second' WHERE user_id='74000000-0000-0000-0000-000000000001';
 SET LOCAL ROLE service_role;
-DO $ DECLARE u uuid:='74000000-0000-0000-0000-000000000001'; BEGIN
+DO $$ DECLARE u uuid:='74000000-0000-0000-0000-000000000001'; BEGIN
  BEGIN PERFORM public.adaptive_priority_start(u,gen_random_uuid(),20,true,ARRAY[]::bigint[]); RAISE EXCEPTION 'expired priority allowed'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
-END $;
+END $$;
 RESET ROLE;
 SET LOCAL ROLE authenticated;
 DO $$ BEGIN
