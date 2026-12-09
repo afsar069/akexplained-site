@@ -298,3 +298,11 @@ Development branch: `feature/adaptive-tracking-engine`. Production remains uncha
 - [x] Execute read-only synthetic payload benchmark (50, 90, 100, 150 questions, fixed/custom modes) using `pg_column_size`. Fixed payload savings 95.63–95.89%, custom 92.54–92.84% against verbose synthetic JSONB, not actual on-disk usage. Script commit `7830315a260b9609eae102daf5bd6ce3d6b9a689`. No student data included.
 - [ ] Execute lean JSON baseline comparison; script committed as `29ce8f6e17f11cda64bb173b203c6745a847da0a`, Supabase connector returned unavailable twice.
 - [ ] Verify physical storage including TOAST compression, indexes, common metadata, version snapshots and notebook/legacy overhead in isolated fixtures; complete codec/compatibility and rollback tests. P2 remains unchecked. The 80% target is not yet verified. No runtime implementation or live schema change.
+
+### 9.8 Phase 2 — isolated physical benchmark initiated (2026-12-09)
+
+- [x] Lean JSON comparison executed: fixed 89.25–89.82% and custom 87.95–88.37% logical payload saving, not physical disk saving.
+- [x] Prototype codec: 80 assertions passed in JS execution, committed with tests on the feature branch.
+- [x] Added synthetic physical benchmark (`225e04905452cbf8e55676a9d65bcaf132da7a87`) and branch-only CI workflow (`e2f1489ed69660159b2c22a1ad1237516a7a8e1b`). The workflow uses a disposable PostgreSQL 17 service, 4,000 synthetic attempts, equivalent lean/compact records, indexes, shared version, sparse notebook and legacy metadata, and exact slot roundtrip assertions. No production credentials or student data.
+- [ ] Inspect CI run 48233433484 and verify results, fix any failures, review actual disk saving and limitations. At last check the workflow was in progress, no physical result yet. Local Postgres unavailable and package registry unreachable.
+- [ ] Remaining compatibility/rollback validation; P2 remains unchecked. No production runtime/schema changes. P1 recovery backup/confirmation remains open.
