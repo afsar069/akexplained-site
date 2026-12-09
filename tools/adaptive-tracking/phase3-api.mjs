@@ -51,9 +51,14 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
     const user=await authenticate(auth.slice(7));
     if(typeof user!=="string"||!uuid.test(user))return res(401,{error:"authentication required"});
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
-    const [fn,params]=prepare(await body(req),user);
+    let [fn,params]=prepare(await body(req),user);
     // Optional trusted server resolver, never a browser-supplied source.
-    if(fn==="adaptive_start_registered"&&preparePublicBank)await preparePublicBank(params.p_set,params.p_level);
+    if(fn==="adaptive_start_registered"&&preparePublicBank){
+      const bank=await preparePublicBank(params.p_set,params.p_level);
+      if(bank!==null&&(!Number.isSafeInteger(bank)||bank<1))throw Error("invalid trusted bank id");
+      fn="adaptive_start_catalogued";
+      params={...params,p_public_bank:bank};
+    }
     const result=await rpc(fn,params);
     if(result.error){
       const code=result.error.code;
@@ -87,7 +92,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
