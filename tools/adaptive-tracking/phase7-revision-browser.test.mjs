@@ -10,7 +10,7 @@ const qs=[{id:"wrong",question:"Synthetic wrong question",options:["A","B","C","
 const now=new Date().toISOString();
 function attempt(id,set_id,mode,items,answers,done,request_id=parent){return {id,user_id:u,request_id,set_id,mode,question_count:items.length,state_version:0,answers,timing:"\\x"+"ffffffff".repeat(items.length),marked:"0".repeat(items.length),seen:"1".repeat(items.length),started_at:now,deadline:new Date(Date.now()+600000).toISOString(),completed_at:done?now:null,correct:done?answers.split("").filter(x=>x==="1").length:null,answered:done?answers.split("").filter(x=>x!=="0").length:null,score_milli:done?1000:null};}
 const records=new Map([[parent,{a:attempt(parent,bank,"exam",qs,"201",true),q:qs}],[perfect,{a:attempt(perfect,bank,"exam",qs,"111",true),q:qs}]]);
-let base,handler,lost=false,delay=false,deny=false,legacyLoads=0,seq=10;
+let base,handler,lost=false,delay=false,deny=false,legacyLoads=0,seq=10,releaseOptions=null;
 const starts=[],trace=[],requests=new Map();
 const rpc=async(fn,p)=>{
  trace.push({fn,p});
@@ -19,7 +19,7 @@ const rpc=async(fn,p)=>{
  if(fn==="adaptive_history")return {data:{items:[...records.values()].filter(x=>x.a.user_id===p.p_user&&x.a.set_id===p.p_set).map(x=>({...x.a,status:x.a.completed_at?"completed":"in_progress"})),next_cursor:null}};
  if(fn==="adaptive_resume")return {data:{attempt:a.a,questions:a.q,status:a.a.completed_at?"completed":"in_progress",remaining_seconds:120,wrong_milli:0,correct_milli:1000,level:"medium"}};
  if(fn==="adaptive_attempt_revision_options"){
-   if(delay)await new Promise(r=>setTimeout(r,300));
+   if(delay)await new Promise(r=>{const timer=setTimeout(r,15000);releaseOptions=()=>{clearTimeout(timer);r();};});
    if(deny)return {error:{code:"42501"}};
    const wrong=a.a.answers.split("").filter(x=>x!=="0"&&x!=="1").length,unanswered=a.a.answers.split("").filter(x=>x==="0").length;
    return {data:{attempt_id:a.a.id,wrong,unanswered,both:wrong+unanswered,max_questions:1000}};
@@ -84,6 +84,6 @@ try{
  const skip=await page(375);await skip.goto(base+"/result/?attempt="+parent);await skip.getByRole("button",{name:"Practise Unanswered Questions (1)"}).click();await skip.waitForURL("**/attempt-revision-test/?attempt=*");await skip.locator("#cbtQ").waitFor();assert.equal(starts.at(-1).p_criteria,"unanswered");assert.equal(await skip.locator("#cbtQ").textContent(),"Synthetic skipped question");
  const allCorrect=await page(375);await allCorrect.goto(base+"/result/?attempt="+perfect);await allCorrect.getByText("No wrong or unanswered questions.").waitFor();assert.ok(await allCorrect.getByRole("button",{name:"Practise Both (0)"}).isDisabled());
  const stale=await page(375);await stale.goto(base+"/result/?attempt="+parent);await stale.getByRole("button",{name:"Practise Both (2)"}).waitFor();deny=true;await stale.getByRole("button",{name:"Practise Both (2)"}).click();await stale.getByText("These questions are no longer available.").waitFor();assert.ok(await stale.getByRole("button",{name:"Review answers"}).isEnabled());deny=false;
- const switching=await page(375);delay=true;await switching.goto(base+"/result/?attempt="+parent);await switching.getByText("Checking available questions…").waitFor();await switching.evaluate(()=>window.__switch());await switching.getByText("Your account changed. Log in again.").waitFor();await switching.waitForTimeout(350);assert.equal(await switching.locator("#cbtRevisionActions").count(),0);
+ const switching=await page(375);delay=true;const pendingOptions=switching.waitForResponse(r=>r.url()===base+"/api"&&r.request().postDataJSON()?.action==="revisionOptions");await switching.goto(base+"/result/?attempt="+parent,{waitUntil:"domcontentloaded"});await switching.getByText("Checking available questions…").waitFor();await switching.evaluate(()=>window.__switch());await switching.getByText("Your account changed. Log in again.").waitFor();releaseOptions?.();await pendingOptions;await switching.waitForTimeout(100);assert.equal(await switching.locator("#cbtRevisionActions").count(),0);delay=false;
  assert.equal(legacyLoads,0);assert.ok(trace.some(x=>x.fn==="adaptive_checked_action"&&x.p.p_action==="submit"));console.log("PHASE7_REVISION_BROWSER_UI_OK");
-}finally{await browser.close();await new Promise(r=>server.close(r));}
+}finally{releaseOptions?.();await browser.close();await new Promise(r=>server.close(r));}
