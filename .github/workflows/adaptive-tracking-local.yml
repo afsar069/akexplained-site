@@ -93,6 +93,18 @@ jobs:
           node tools/adaptive-tracking/local-supabase.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-recovery.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase4-batch.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE b jsonb;
+          BEGIN
+            b:=adaptive_private.legacy_batch(NULL,50,true);
+            IF b->>'dry_run'<>'true' OR jsonb_array_length(b->'accounts')<>2 THEN RAISE EXCEPTION 'real Supabase preview failed'; END IF;
+            b:=adaptive_private.legacy_batch(NULL,50,false);
+            IF EXISTS(SELECT 1 FROM jsonb_array_elements(b->'accounts') x WHERE x->>'status'<>'applied' OR x->'added'->>'answers_added'<>'0') THEN RAISE EXCEPTION 'real Supabase idempotency failed'; END IF;
+          END $$;
+          SELECT 'PHASE4_LOCAL_BATCH_OK' AS result;
+          SQL
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/local-supabase-recovery.test.mjs
