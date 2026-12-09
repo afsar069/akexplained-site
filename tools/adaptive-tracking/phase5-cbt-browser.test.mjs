@@ -15,6 +15,7 @@ const server=createServer(async(req,res)=>{
  if(url.pathname==="/adaptive"){
   let raw="";for await(const chunk of req)raw+=chunk;const p=JSON.parse(raw);requests.push(p);
   if(req.headers.authorization!=="Bearer synthetic")return send(res,{error:"auth"},401);
+  if(p.action==="sourceMetadata")return send(res,{data:{setId:p.setId,level:p.level,count:questions.length,durationSeconds:300}});
   if(p.action==="startSelection"){
    let a=rows.find(x=>x.request_id===p.requestId);
    if(!a){a={id:rows.length?crypto.randomUUID():id,user_id:uid,request_id:p.requestId,set_id:p.setId,question_count:p.count,state_version:0,started_at:new Date().toISOString(),deadline:new Date(Date.now()+300000).toISOString(),completed_at:null,answers:"0".repeat(p.count),timing:"\\x"+"ffffffff".repeat(p.count),marked:"0".repeat(p.count),seen:"0".repeat(p.count),score_milli:null,answered:null,correct:null};rows.push(a);}
