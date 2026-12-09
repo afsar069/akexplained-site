@@ -389,7 +389,6 @@
     // For literature sets, use a planned identity from the file before allowing metadata rewrites.
     function literatureIdentity() {
       var ids = {};
-      var invalid = false;
       papers.forEach(function (p) {
         var b = p.body;
         var m = /^(.+)-set-([1-9]\d*)$/.exec(String(b.setId || ''));
@@ -408,9 +407,9 @@
 
     function literatureError(dest, slug) {
       var identity = literatureIdentity();
-      if (identity.conflict && (dest.registryPlan || dest.needsAge)) return 'The file contains conflicting literature set IDs. Correct the JSON before uploading.';
+      if (identity.conflict && dest.registryPlan) return 'The file contains conflicting literature set IDs. Correct the JSON before uploading.';
       if (identity.id && plan[identity.id] && identity.id !== slug) return 'This file belongs to ' + identity.id + ', not ' + slug + '. Choose the correct destination.';
-      if (!(dest.registryPlan || dest.needsAge)) return '';
+      if (!dest.registryPlan) return '';
       var p = plan[slug];
       if (!p) return 'No planned literature set exists for ' + slug + '.';
       if (p.state === 'free') return 'This set is already free. Use the free MCQ upload page instead.';
