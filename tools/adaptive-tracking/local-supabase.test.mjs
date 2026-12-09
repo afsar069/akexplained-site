@@ -112,3 +112,10 @@ const picks=canonical.p_body.questions.map(q=>String(q.correct_option_id+1)).joi
 const graded=await publicInvoke({action:"submit",attemptId:pub.id,expected:0,answers:picks,timingHex:"00000001".repeat(n),marked:"0".repeat(n),seen:"1".repeat(n)});
 assert.equal(graded.correct,n);assert.equal(graded.score_milli,n*1000);
 console.log("PHASE3_REAL_PUBLIC_CATALOGUE_OK");
+
+// A genuinely revoked session cannot continue calling the tracking API even
+// while the old access token's exp timestamp is still in the future.
+const revoked=await fetch(root+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+a.token}});
+assert.ok(revoked.ok,"local logout failed "+revoked.status);
+await invoke(a.token,{...start,requestId:crypto.randomUUID()},401);
+console.log("PHASE3_REVOKED_SESSION_OK");
