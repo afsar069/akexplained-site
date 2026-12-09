@@ -15,10 +15,11 @@ export function stagingGate({auth,endpoint,origin=location.origin,onAccountChang
    // On logout or switch, reload clears all in-memory question/answer state.
    // A fresh page must obtain its own account-bound client.
    let changed=false;
+   const client=createAttemptClient({ownerId,session,endpoint:url.pathname+url.search});
    auth.client.auth.onAuthStateChange((event,next)=>{
      if(changed||next?.user?.id===ownerId)return;
-     changed=true;onAccountChange?.();
+     changed=true;client.invalidate();onAccountChange?.();
    });
-   return createAttemptClient({ownerId,session,endpoint:url.pathname+url.search});
+   return client;
  }};
 }
