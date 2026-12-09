@@ -122,6 +122,13 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase7-instant.test.sql
       - name: Phase 7 canonical instant catalogue and client
         run: node tools/adaptive-tracking/phase7-instant.test.mjs
+      - name: Phase 8 certified student overview
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-student-overview.test.sql
+      - name: Phase 8 authenticated student analytics
+        run: node tools/adaptive-tracking/phase8-student-overview.test.mjs
       - name: Phase 6 real Chromium notebook UI (synthetic Auth and RPC)
         run: |
           npm install --no-save --package-lock=false playwright@1.52.0
