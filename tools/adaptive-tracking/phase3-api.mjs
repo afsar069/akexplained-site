@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={revisionOptions:["action","attemptId"],startRevision:["action","attemptId","requestId","criteria"],notebookReference:["action"],notebookPreview:["action","stableId"],notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
+const fields={revisionImprovement:["action","attemptId"],learningTotals:["action"],revisionOptions:["action","attemptId"],startRevision:["action","attemptId","requestId","criteria"],notebookReference:["action"],notebookPreview:["action","stableId"],notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -17,6 +17,8 @@ export function prepare(b,user){
  requireId(user);
  if(!b||typeof b!=="object"||Array.isArray(b)||!Object.hasOwn(fields,b.action)||Object.keys(b).length!==fields[b.action].length||Object.keys(b).some(k=>!fields[b.action].includes(k)))invalid();
  const p={p_user:user};
+ if(b.action==="revisionImprovement")return ["adaptive_revision_improvement",{...p,p_id:requireId(b.attemptId)}];
+ if(b.action==="learningTotals")return ["adaptive_learning_totals",p];
  if(b.action==="revisionOptions")return ["adaptive_attempt_revision_options",{...p,p_id:requireId(b.attemptId)}];
  if(b.action==="startRevision"){
    if(!["wrong","unanswered","both"].includes(b.criteria))invalid();
@@ -113,6 +115,7 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
       }
       return [...new Set(banks)];
     };
+    if(["adaptive_revision_improvement","adaptive_learning_totals"].includes(fn)&&(!revisionEnabled||!historyEnabled||!selectionEnabled))return res(503,{error:"revision disabled"});
     if(fn==="adaptive_attempt_revision"||fn==="adaptive_attempt_revision_options"){
       if(!revisionEnabled||!selectionEnabled||!historyEnabled)return res(503,{error:"revision disabled"});
       if(typeof preparePublicBank!=="function")throw Error("missing trusted public resolver");
@@ -201,7 +204,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy","adaptive_notebook_reference","adaptive_notebook_preview","adaptive_attempt_revision","adaptive_attempt_revision_options"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy","adaptive_notebook_reference","adaptive_notebook_preview","adaptive_attempt_revision","adaptive_attempt_revision_options","adaptive_revision_improvement","adaptive_learning_totals"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
