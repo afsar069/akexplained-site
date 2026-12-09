@@ -129,7 +129,7 @@ jobs:
           node tools/adaptive-tracking/local-supabase-recovery.test.mjs
           node tools/adaptive-tracking/local-supabase-coverage.test.mjs
           # Package and replay P5 after the previous phase's historical tests.
-          cat tools/adaptive-tracking/phase5-history.sql tools/adaptive-tracking/phase5-selection.sql tools/adaptive-tracking/phase5-secure-actions.sql tools/adaptive-tracking/phase5-passages.sql tools/adaptive-tracking/phase5-metadata.sql > "$RUNNER_TEMP/phase5-candidate.sql"
+          cat tools/adaptive-tracking/phase5-history.sql tools/adaptive-tracking/phase5-selection.sql tools/adaptive-tracking/phase5-secure-actions.sql tools/adaptive-tracking/phase5-passages.sql tools/adaptive-tracking/phase5-metadata.sql tools/adaptive-tracking/phase5-legacy-history.sql > "$RUNNER_TEMP/phase5-candidate.sql"
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           candidates=("$repo"/supabase/migrations/*_adaptive_history_candidate.sql)
           if [ "${#candidates[@]}" -eq 0 ]; then
