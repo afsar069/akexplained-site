@@ -1,0 +1,23 @@
+name: Adaptive tracking CBT browser
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'assets/cbt.js'
+      - 'tools/adaptive-tracking/phase5-client.mjs'
+      - 'tools/adaptive-tracking/phase5-cbt-browser.test.mjs'
+      - '.github/workflows/adaptive-tracking-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Verify original CBT and staged account flow
+        run: node tools/adaptive-tracking/phase5-cbt-browser.test.mjs
