@@ -8,6 +8,7 @@ on:
       - 'tools/adaptive-tracking/phase3-publishing.sql'
       - 'tools/adaptive-tracking/phase3-api.mjs'
       - 'tools/adaptive-tracking/public-bank-resolver.mjs'
+      - 'supabase/migrations/*_adaptive_*_candidate.sql'
       - '.github/workflows/adaptive-tracking-local.yml'
 concurrency:
   group: adaptive-local-supabase
@@ -65,12 +66,13 @@ jobs:
           supabase migration new --help
           supabase migration new synthetic_entitlements
           cp "$repo/tools/adaptive-tracking/local-supabase-fixture.sql" "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
-          sleep 1
-          supabase migration new adaptive_tracking_candidate
-          cp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$(find supabase/migrations -name '*_adaptive_tracking_candidate.sql')"
-          sleep 1
-          supabase migration new adaptive_publishing_candidate
-          cp "$repo/tools/adaptive-tracking/phase3-publishing.sql" "$(find supabase/migrations -name '*_adaptive_publishing_candidate.sql')"
+          # Replay the exact checked-in candidates, not synthetic substitutes.
+          cmp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$repo/supabase/migrations/20261209083417_adaptive_tracking_candidate.sql"
+          cmp "$repo/tools/adaptive-tracking/phase3-publishing.sql" "$repo/supabase/migrations/20261209083418_adaptive_publishing_candidate.sql"
+          # The synthetic prerequisite must sort before the packaged versions.
+          mv "$(find supabase/migrations -name '*_synthetic_entitlements.sql')" supabase/migrations/20261209083415_synthetic_entitlements.sql
+          cp "$repo/supabase/migrations/20261209083417_adaptive_tracking_candidate.sql" supabase/migrations/
+          cp "$repo/supabase/migrations/20261209083418_adaptive_publishing_candidate.sql" supabase/migrations/
           supabase migration up --help
           supabase migration up --local
           supabase migration list --local
@@ -89,6 +91,14 @@ jobs:
           sleep 3
           node tools/adaptive-tracking/local-supabase.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
+      - name: Run provider security and performance advisors
+        run: |
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # Separate pinned advisor CLI: keep the proven stack CLI unchanged.
+          npx --yes supabase@3.0.0 --version
+          npx --yes supabase@3.0.0 db advisors --help
+          npx --yes supabase@3.0.0 db advisors --level info --fail-on error
+          echo "PHASE3_PROVIDER_ADVISORS_OK"
       - name: Stop disposable project
         if: always()
         run: |
