@@ -66,6 +66,19 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
+   async revisionOptions(attemptId){
+     if(!uuid.test(attemptId))throw new AttemptError(400,"invalid attempt ID");
+     const r=await call({action:"revisionOptions",attemptId});
+     if(r?.attempt_id!==attemptId||!["wrong","unanswered","both","max_questions"].every(k=>Number.isInteger(r[k])&&r[k]>=0)||r.wrong+r.unanswered!==r.both)throw new AttemptError(0,"invalid revision options");
+     return r;
+   },
+   async startRevision(attemptId,requestId,criteria){return exclusive(async()=>{
+     if(!uuid.test(attemptId)||!uuid.test(requestId)||!["wrong","unanswered","both"].includes(criteria))throw new AttemptError(400,"invalid revision");
+     if(pending)throw new AttemptError(409,"resolve pending save first");
+     const a=await call({action:"startRevision",attemptId,requestId,criteria});
+     if(a?.mode!=="revision"||a.set_id!=="attempt-revision"||a.request_id!==requestId||!Number.isInteger(a.question_count)||a.question_count<1||a.question_count>1000)throw new AttemptError(0,"invalid revision acknowledgement");
+     return accept(a);
+   });},
    async notebookReference(){return call({action:"notebookReference"});},
    async notebookPreview(stableId){return call({action:"notebookPreview",stableId});},
    async notebook({source=null,state="active",after=null,limit=20,topic=null,period=null,writer=null,untagged=false,exam=null}={}){return call({action:"notebook",source,state,after,limit,topic,period,writer,untagged,exam});},
