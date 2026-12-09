@@ -62,9 +62,16 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
       const loc=await rpc("adaptive_attempt_locator",params);
       if(loc.error)return res(500,{error:"server error"});
       if(!loc.data)return res(403,{error:"not allowed"});
-      const bank=preparePublicBank?await preparePublicBank(loc.data.setId,loc.data.level):null;
-      if(bank!==null&&(!Number.isSafeInteger(bank)||bank<1))throw Error("invalid trusted bank id");
-      params={...params,p_public_current:bank===null?[]:[bank]};
+      const sources=loc.data.sources??[{setId:loc.data.setId,level:loc.data.level}];
+      if(!Array.isArray(sources)||sources.length<1||sources.length>24)throw Error("invalid trusted source list");
+      const banks=[];
+      for(const source of sources){
+        if(typeof source?.setId!=="string"||!key.test(source.setId)||typeof source.level!=="string"||!key.test(source.level))throw Error("invalid trusted source");
+        const bank=preparePublicBank?await preparePublicBank(source.setId,source.level):null;
+        if(bank!==null&&(!Number.isSafeInteger(bank)||bank<1))throw Error("invalid trusted bank id");
+        if(bank!==null)banks.push(bank);
+      }
+      params={...params,p_public_current:[...new Set(banks)]};
     }
     // Optional trusted server resolver, never a browser-supplied source.
     if(fn==="adaptive_start_registered"&&preparePublicBank){
