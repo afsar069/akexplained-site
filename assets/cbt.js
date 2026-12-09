@@ -2989,6 +2989,9 @@
   /* Jis page par data-catalog-check nahi, wo seedha load() — purana vyavhaar bilkul waisa hi.
      Jis par hai (self-serve publish wale mock-test routes), pehle catalog dekho. */
   function boot() {
+    // Signed-in metadata already enforces canonical live source and entitlement.
+    // Do not let the legacy public catalogue block or override that decision.
+    if (adaptive) { load(); return; }
     var want = root.getAttribute('data-catalog-check');
     if (!want) { load(); return; }
     catalogLookup(want).then(function (r) {
