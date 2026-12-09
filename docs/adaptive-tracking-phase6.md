@@ -16,3 +16,7 @@ Branch: feature/adaptive-tracking-engine. P5 completed in local acceptance only;
 5. Document all results and update roadmap; P7 adaptive revision, P8 dashboard, P9 storage, P10–P12 full release gates remain.
 
 No production schema, data, runtime merge or additional paid resource in this increment. No new dependencies. Only private synthetic fixtures committed. Actual CI result pending, no deployed notebook.
+
+## First verification — PASS (2026-12-09)
+
+- CI 48314428457, job 148339909496, commit b34e681201dfbc16a6306fa69dfd72131b2d35c2 completed SUCCESS. Actual raw log emitted PHASE6_NOTEBOOK_FOUNDATION_OK at 13:38:23 UTC; preceding PHASE3_REGISTRATION_ATOMIC_SUBMIT_OK, PHASE4_LEGACY_EVIDENCE_OK, PHASE4_SAVED_RESULT_CLASSIFIER_OK (12 groups), PHASE4_BOUNDED_BATCH_OK and PHASE5_CLIENT_ACKNOWLEDGEMENT_OK also passed. Initial candidate and synthetic acceptance are verified in disposable PostgreSQL only. Supersedes pending CI statement; P6 overall remains PARTIAL. Next implement taxonomy, mastery/reopen and secure retry access, then actual local Supabase integration. No production changes.
