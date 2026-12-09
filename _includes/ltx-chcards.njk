@@ -48,7 +48,7 @@
 </ul>
 {%- endif %}
 {%- endmacro -%}
-{%- macro chcards(chapters, word="Chapter") -%}
+{%- macro chcards(chapters, word="Chapter", plainRead=false) -%}
 {%- for ch in chapters %}
       <li>
         {%- if ch.strips %}
@@ -60,7 +60,7 @@
         {%- elif ch.live %}
         <a class="ltx-card{% if ch.sub %} ltx-has-subs{% endif %}" href="/notes/{{ ch.slug }}/">
           {{ chbody(ch, word) }}
-          <span class="ltx-cta"><span class="ltx-ch-go">Read</span></span>
+          <span class="ltx-cta"><span class="ltx-ch-go">{% if plainRead %}Read chapter <span aria-hidden="true">&rarr;</span>{% else %}Read{% endif %}</span></span>
         </a>
         {%- else %}
         <div class="ltx-card ltx-card-soon{% if ch.sub %} ltx-has-subs{% endif %}">
