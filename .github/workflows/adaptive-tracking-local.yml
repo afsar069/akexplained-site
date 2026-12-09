@@ -142,6 +142,9 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/local-supabase-secure-actions.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase5-passages.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-passages.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE item record; synced integer:=0; blocked integer:=0;
