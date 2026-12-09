@@ -8,6 +8,7 @@ on:
       - 'tools/adaptive-tracking/phase3-publishing.sql'
       - 'tools/adaptive-tracking/phase3-api.mjs'
       - 'tools/adaptive-tracking/phase4-**'
+      - 'tools/adaptive-tracking/phase5-**'
       - 'tools/adaptive-tracking/public-bank-resolver.mjs'
       - 'supabase/migrations/*_adaptive_*_candidate.sql'
       - '.github/workflows/adaptive-tracking-local.yml'
@@ -126,6 +127,11 @@ jobs:
           sleep 3
           node tools/adaptive-tracking/local-supabase-recovery.test.mjs
           node tools/adaptive-tracking/local-supabase-coverage.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase5-history.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-history.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE item record; synced integer:=0; blocked integer:=0;
