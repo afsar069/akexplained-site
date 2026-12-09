@@ -50,3 +50,7 @@ Started 2026-12-09. Status PARTIAL. P7 verified non-production complete (CI 4835
 ### Second increment syntax correction — verification pending
 
 CI 48363063497, job 148514573616: previous overview SQL/API passed, detailed SQL function creation failed on reserved/ambiguous day alias at phase8-student-detail.sql line 94; client and subsequent browser steps skipped. Fixed date alias to day_key throughout CTE and join in commit 38f612fdcffe37d04feb8da12d274cfae7f4bb26 (blob 04c290fc24bd58d5a4f8c33409ece6821d18292e). [Corrected CI 48363377575](https://github.com/afsar069/akexplained-site/actions/runs/48363377575), job 148515692892, running. Require raw PHASE8_STUDENT_DETAIL_SQL_OK, PHASE8_STUDENT_DETAIL_API_CLIENT_OK and entire regression SUCCESS before closing second increment; correct further failures if any. No hosted migration or live changes. Next after acceptance is staged student dashboard integration as above.
+
+### Second increment SQL/API/client acceptance — PASS; browser regression pending
+
+Corrected CI 48363377575 job 148515692892 tested 38f612fdcffe37d04feb8da12d274cfae7f4bb26. Verified steps 27–30 completed SUCCESS, including detailed analytics SQL and validated authenticated client assertions. Prior browser regression in progress at checkpoint. Next check raw PHASE8_STUDENT_DETAIL_SQL_OK, PHASE8_STUDENT_DETAIL_API_CLIENT_OK and final browser markers/overall conclusion before closure. No additional runtime changes. P8 real Supabase and actual student dashboard integration remain pending.
