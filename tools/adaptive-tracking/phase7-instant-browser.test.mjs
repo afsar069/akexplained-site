@@ -42,9 +42,9 @@ const server=createServer(async(req,res)=>{try{
  if(url.pathname==="/api"){let body="";for await(const x of req)body+=x;const out=await handler(new Request(base+"/api",{method:"POST",headers:req.headers,body}));res.writeHead(out.status,Object.fromEntries(out.headers));res.end(await out.text());return;}
  if(url.pathname==="/daily/"||url.pathname==="/ap/"){
    const raw=await readFile(url.pathname==="/daily/"?"quizzes/daily/anglo-saxon/index.html":"exams/state-psc/up-assistant-professor/english-pyq-2026/index.njk","utf8");
-   const start=raw.indexOf('<div class="iq-main" data-iq'),end=raw.indexOf('id="iqChange"',start);if(start<0||end<0)throw Error("instant markup missing");
+   const start=raw.indexOf('<div class="iq-main" data-iq'),end=raw.indexOf('id="iqRMissed"',start);if(start<0||end<0)throw Error("instant markup missing");
    // Actual root markup through result controls; close all ancestors with browser HTML parser.
-   const html=raw.slice(start,raw.indexOf("</button>",end)+9).replace("data-iq data-bank","data-iq data-adaptive-instant-staging data-bank");
+   const html=raw.slice(start,raw.indexOf("</section>",end)+10).replace("data-iq data-bank","data-iq data-adaptive-instant-staging data-bank");
    res.writeHead(200,{"content-type":"text/html"});res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/site.css"></head><body>'+html+'</section></div><script src="/assets/instant.js"></script></body></html>');return;
  }
  if(url.pathname==="/attempt-revision-test/"){res.writeHead(200,{"content-type":"text/html"});res.end("revision navigation");return;}
@@ -65,13 +65,13 @@ async function page(width,owner=u){
  },{owner,u,v,token,other});return p;
 }
 try{
- const p=await page(375);await p.goto(base+"/daily/");await p.locator("#iqStart").click();await p.locator("#iqQ").getByText("Synthetic instant question 1").waitFor();
+ const p=await page(375);await p.goto(base+"/daily/");await p.locator("#iqStart").click();await p.getByText("Synthetic instant question 1",{exact:true}).waitFor();
  assert.equal(legacyLoads,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- const firstOrder=await p.locator(".iq-text").allTextContents();lost=true;await p.getByRole("button",{name:/Bravo/}).click();await p.getByRole("button",{name:"Retry same request"}).waitFor();assert.equal(await p.locator("#iqFb").isVisible(),false);await p.getByRole("button",{name:"Retry same request"}).click();await p.locator("#iqVerdict").getByText("Not quite").waitFor();assert.deepEqual(answers.at(-1),answers.at(-2));assert.equal(answers.at(-1).p_slot,2);
+ const firstOrder=await p.locator(".iq-text").allTextContents();lost=true;await p.getByRole("button",{name:/Bravo/}).click();await p.getByRole("button",{name:"Retry same request"}).waitFor();assert.equal(await p.locator("#iqFb").isVisible(),false);await p.getByRole("button",{name:"Retry same request"}).click();await p.getByText("Not quite",{exact:true}).waitFor();assert.deepEqual(answers.at(-1),answers.at(-2));assert.equal(answers.at(-1).p_slot,2);
  const id=answers.at(-1).p_id;assert.equal(records.get(id).a.answers[0],"2");assert.equal(await p.evaluate(()=>window.__legacyWrites),0);
- const q=await page(1280);await q.goto(base+"/daily/");await q.locator("#iqResumeGo").click();await q.locator("#iqQ").getByText("Synthetic instant question 2").waitFor();await q.getByRole("button",{name:/Alpha/}).click();await q.locator("#iqVerdict").getByText("Correct",{exact:true}).waitFor();await q.locator("#iqStop").click();await q.locator("#iqRRight").getByText("1",{exact:true}).waitFor();assert.equal(records.get(id).a.answered,2);assert.equal(records.get(id).a.correct,1);
+ const q=await page(1280);await q.goto(base+"/daily/");await q.locator("#iqResumeGo").click();await q.getByText("Synthetic instant question 2",{exact:true}).waitFor();await q.getByRole("button",{name:/Alpha/}).click();await q.getByText("Correct",{exact:true}).waitFor();await q.locator("#iqStop").click();await q.locator("#iqResult").waitFor();assert.equal(await q.locator("#iqRRight").textContent(),"1");assert.equal(records.get(id).a.answered,2);assert.equal(records.get(id).a.correct,1);
  assert.equal(await q.evaluate(()=>window.__legacyWrites),0);await q.getByRole("button",{name:"Practise wrong and unanswered"}).click();await q.waitForURL("**/attempt-revision-test/?attempt=*");
- const a=await page(375);await a.goto(base+"/ap/");await a.locator("#iqStart").click();await a.locator("#iqQ").getByText("Synthetic instant question 1").waitFor();assert.equal(starts.at(-1).p_set,ap);assert.equal(starts.at(-1).p_level,"paper");await a.evaluate(()=>window.__logout());await a.getByText("Your account changed. Log in again.").waitFor();assert.equal(await a.locator("#iqQ").count(),0);
+ const a=await page(375);await a.goto(base+"/ap/");await a.locator("#iqStart").click();await a.getByText("Synthetic instant question 1",{exact:true}).waitFor();assert.equal(starts.at(-1).p_set,ap);assert.equal(starts.at(-1).p_level,"paper");await a.evaluate(()=>window.__logout());await a.getByText("Your account changed. Log in again.").waitFor();assert.equal(await a.locator("#iqQ").count(),0);
  const guest=await page(375,null);await guest.goto(base+"/daily/");await guest.locator("#iqStart").click();await guest.locator(".iq-opt").first().waitFor();assert.ok(legacyLoads>=2);assert.ok(!(await guest.locator("#iqQ").textContent()).includes("Synthetic"));await guest.locator(".iq-opt").first().click();await guest.locator("#iqFb").waitFor();assert.equal(await guest.getByRole("button",{name:"Retry same request"}).count(),0);
  assert.ok(trace.some(x=>x.fn==="adaptive_instant_finish"));console.log("PHASE7_INSTANT_BROWSER_UI_OK");
 }finally{await browser.close();await new Promise(r=>server.close(r));}
