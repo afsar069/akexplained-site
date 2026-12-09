@@ -27,7 +27,7 @@ REVOKE ALL ON adaptive_private.gated_publishing_config,adaptive_private.gated_ba
 GRANT SELECT,INSERT,UPDATE ON adaptive_private.gated_publishing_config TO service_role;
 GRANT SELECT,INSERT ON adaptive_private.gated_bank_sources TO service_role;
 
--- Trusted settings must already exist. Read canonical content from the private DB,
+-- Trusted overrides are optional; standard defaults are derived from the existing CBT. Read canonical content from the private DB,
 -- not from the student request. Store only changed question versions.
 CREATE FUNCTION public.adaptive_sync_gated_bank(p_set text,p_level text) RETURNS bigint
 LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
@@ -189,6 +189,8 @@ BEGIN
  SELECT f.bank_id INTO bid FROM adaptive_private.free_bank_sources f JOIN adaptive_private.current_banks cb ON cb.bank_id=f.bank_id
  WHERE f.set_id=sid AND f.level=lv AND f.fingerprint=fp;
  IF FOUND THEN RETURN bid; END IF;
+ IF EXISTS(SELECT 1 FROM adaptive_private.free_bank_sources f JOIN adaptive_private.current_banks cb ON cb.bank_id=f.bank_id WHERE f.set_id=sid AND f.level=lv AND f.source_rev>src_rev)
+ THEN RAISE EXCEPTION 'stale public deployment' USING ERRCODE='PT409'; END IF;
  FOR q IN SELECT value FROM jsonb_array_elements(p_body->'questions') LOOP
    opts:=q->'options';
    IF jsonb_typeof(q)<>'object' OR nullif(btrim(q->>'id'),'') IS NULL OR length(q->>'id')>300
