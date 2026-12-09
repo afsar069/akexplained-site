@@ -21,6 +21,7 @@ const server=createServer(async(req,res)=>{
    if(!a){a={id:rows.length?crypto.randomUUID():id,user_id:uid,request_id:p.requestId,set_id:p.setId,question_count:p.count,state_version:0,started_at:new Date().toISOString(),deadline:new Date(Date.now()+300000).toISOString(),completed_at:null,answers:"0".repeat(p.count),timing:"\\x"+"ffffffff".repeat(p.count),marked:"0".repeat(p.count),seen:"0".repeat(p.count),score_milli:null,answered:null,correct:null};rows.push(a);}
    return send(res,{data:a});
   }
+  if(p.action==="legacyHistory")return send(res,{data:{items:[],saved_result_evidence_count:0,next_cursor:null}});
   if(p.action==="history")return send(res,{data:{items:rows.slice().reverse().map(a=>({...a,status:a.completed_at?"completed":"in_progress"})),next_cursor:null}});
   const a=rows.find(x=>x.id===p.attemptId);
   if(!a)return send(res,{error:"denied"},403);
