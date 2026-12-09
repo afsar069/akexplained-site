@@ -10,7 +10,12 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$
  WHERE c.bank_id=p_bank AND adaptive_private.allowed(p_user,c.bank_id)
  AND CASE WHEN s.access='free' THEN c.bank_id=ANY(coalesce(p_public_current,ARRAY[]::bigint[]))
  AND EXISTS(SELECT 1 FROM adaptive_private.free_bank_sources f WHERE f.bank_id=c.bank_id AND f.set_id=c.set_id AND f.level=c.level)
- ELSE EXISTS(SELECT 1 FROM adaptive_private.gated_bank_sources g WHERE g.bank_id=c.bank_id AND g.set_id=c.set_id AND g.level=c.level)
+ ELSE EXISTS(SELECT 1 FROM adaptive_private.gated_bank_sources g
+ JOIN adaptive_private.bank_versions b ON b.id=g.bank_id
+ JOIN public.mcq_papers m ON m.set_id=g.set_id AND m.level=g.level
+ WHERE g.bank_id=c.bank_id AND g.set_id=c.set_id AND g.level=c.level
+ AND m.status='live' AND m.access=s.access AND m.rev=g.source_rev
+ AND g.fingerprint=encode(sha256(convert_to(jsonb_build_object('body',m.body,'duration',b.duration_seconds,'correct',b.correct_milli,'wrong',b.wrong_milli,'access',m.access)::text,'UTF8')),'hex'))
  END
  );
 $$;
