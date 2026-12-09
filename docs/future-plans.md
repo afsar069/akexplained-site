@@ -330,6 +330,15 @@ P2 is DONE for design and representative benchmarking, not production implementa
 - [ ] Formal migration replay, schema security/advisor validation, trusted publishing and concurrency/deadline integration remain. Next action: extend free local CI, never apply to hosted production.
 - Phase 1 backup/identity/reset and Phase 9 storage target remain open. No production activation.
 
+### 9.12 Phase 3 security and publishing checkpoint — 2026-12-09
+
+- [x] Real local Supabase concurrency, deadline and migration replay verified in run [48253601027](https://github.com/afsar069/akexplained-site/actions/runs/48253601027); regression 48254010004 passed.
+- [x] Trusted gated and public SQL publishing, immutable historical scoring, correction version reuse, draft/paid access restrictions, invalid/unauthorised publishing rejection verified in [48258351661](https://github.com/afsar069/akexplained-site/actions/runs/48258351661).
+- [x] Standard full-bank scoring defaults verified in [48259939321](https://github.com/afsar069/akexplained-site/actions/runs/48259939321).
+- [x] Security review and durable technical handover recorded at [a7cd59f](https://github.com/afsar069/akexplained-site/commit/a7cd59ff5ac327e5593289bf2ec51a6d8cf5dd01), including discovered hosted ACL mismatch and candidate least-privilege corrections. No live permission changes.
+- [ ] Latest combined integration/security verification: [48260786711](https://github.com/afsar069/akexplained-site/actions/runs/48260786711) failed on Docker port 54324 before tests. Corrected runner isolation and final security assertions, commit 83138ebdfa47ade04be9df1a07a3a511e536639a. Check [48261666763](https://github.com/afsar069/akexplained-site/actions/runs/48261666763), pending at checkpoint. Verify all markers from the technical report, including actual service-role access, real public catalogue and security boundary. Isolated benchmark 48260786652 succeeded.
+- [ ] Final provider advisor results and formal migration packaging, full public catalogue/revocation and nonstandard formats, and safe per-attempt settings/custom manifest compatibility remain open. Do not claim production readiness. P3 remains unchecked. No paid staging resource or production migration. P1 backup/identity/reset and P9 storage benchmark remain unresolved.
+
 ## Owner's permanent development and handover rules (2026-12-09)
 
 - **Simple for students and admins; technical complexity belongs in the backend and AI-maintained automation.** Use familiar navigation, simple English, sensible defaults, clear feedback and minimal manual steps. Do not make the owner run SQL, terminal commands, sync scripts, or routine maintenance when an authorised automation can do it safely. Prefer reliable reusable architecture to unnecessary complexity; document any trade-offs.
