@@ -34,7 +34,7 @@ async function body(req){
  const reader=req.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let bytes=0,s="";
  try{while(true){const r=await reader.read();if(r.done)break;bytes+=r.value.byteLength;if(bytes>MAX_BODY){await reader.cancel();throw new ApiError(413,"payload too large");}s+=decoder.decode(r.value,{stream:true});}s+=decoder.decode();return JSON.parse(s);}catch(e){if(e instanceof ApiError)throw e;invalid();}
 }
-export function createHandler({enabled=false,origin,authenticate,rpc}){
+export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank}){
  if(typeof authenticate!=="function"||typeof rpc!=="function")throw Error("missing server dependencies");
  return async req=>{
   const requestOrigin=req.headers.get("origin");
@@ -52,6 +52,8 @@ export function createHandler({enabled=false,origin,authenticate,rpc}){
     if(typeof user!=="string"||!uuid.test(user))return res(401,{error:"authentication required"});
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
     const [fn,params]=prepare(await body(req),user);
+    // Optional trusted server resolver, never a browser-supplied source.
+    if(fn==="adaptive_start_registered"&&preparePublicBank)await preparePublicBank(params.p_set,params.p_level);
     const result=await rpc(fn,params);
     if(result.error){
       const code=result.error.code;
