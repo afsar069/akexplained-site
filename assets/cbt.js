@@ -2954,6 +2954,9 @@
   }
   // Only explicit staging pages expose the new completed-result actions.
   // An uncertain response retains the exact parent/criteria/request UUID.
+  function adaptiveClearAccount() {
+    adaptiveAccountChanged=true;if(adaptive)adaptive.invalidate();revisionPending=null;adaptivePlan=null;adaptiveRun=null;Q=[];paper=null;st={};adaptiveMessage('Your account changed. Log in again.');
+  }
   function adaptiveRevisionActions(a) {
     if(!REVISION_UI||!a.completed_at||!['exam','revision'].includes(a.mode)||adaptiveAccountChanged)return;
     var panel=document.createElement('section');panel.className='cbt-start';panel.id='cbtRevisionActions';panel.setAttribute('aria-label','Practise again');
@@ -2961,6 +2964,7 @@
     var note=document.createElement('p');note.className='small muted';note.textContent='Revision is separate from your original test score.';panel.appendChild(note);
     var status=document.createElement('p');status.setAttribute('role','status');status.textContent='Checking available questions…';panel.appendChild(status);
     var options=document.createElement('div');options.className='cbt-actions';panel.appendChild(options);
+    var historyLink=document.createElement('a');historyLink.className='cbt-btn';historyLink.textContent='View revision history';historyLink.href='/attempt-revision-test/';panel.appendChild(historyLink);
     root.appendChild(panel);
     function active(){return !adaptiveAccountChanged && panel.isConnected && adaptiveRun && adaptiveRun.id===a.id && !adaptive.snapshot().invalidated;}
     function locked(on){root.querySelectorAll('button').forEach(function(b){if(!panel.contains(b))b.disabled=on;});}
@@ -2980,7 +2984,7 @@
     async function load(){
       status.textContent='Checking available questions…';options.replaceChildren();
       try{data=await adaptive.revisionOptions(a.id);if(!active())return;status.textContent=data.both===0?'No wrong or unanswered questions.':data.both>data.max_questions?'Choose an available revision category. Large revisions are limited.':'Choose questions to practise.';render();}
-      catch(e){if(!active())return;status.textContent=e.status===503?'Revision is unavailable.':e.status===403?'This result is no longer eligible for revision.':'Could not load revision choices.';if(e.status!==503&&e.status!==403)button('Retry loading choices',load);}
+      catch(e){if(e.status===401){adaptiveClearAccount();return;}if(!active())return;status.textContent=e.status===503?'Revision is unavailable.':e.status===403?'This result is no longer eligible for revision.':'Could not load revision choices.';if(e.status!==503&&e.status!==403)button('Retry loading choices',load);}
     }
     async function start(criteria){
       if(!active()||adaptiveBusy)return;
@@ -2993,11 +2997,12 @@
         revisionPending=null;
         var target=new URL('/attempt-revision-test/',location.origin);target.searchParams.set('attempt',result.id);location.assign(target.pathname+target.search);
       }catch(e){
+        if(e.status===401){adaptiveClearAccount();return;}
         if(!active())return;
-        if([400,401,403,409].includes(e.status)){
+        if([400,403,409].includes(e.status)){
           revisionPending=null;locked(false);
           status.textContent=e.status===403?'These questions are no longer available.':e.status===409?'The request conflicts with a saved attempt. Open your revision history.':'This revision could not be started.';
-        }else status.textContent='Start not confirmed. Retry the same request to avoid a duplicate.';
+        }else status.textContent='Start not confirmed. Retry the same request to avoid a duplicate, or check your revision history.';
       }finally{adaptiveBusy=false;if(active())render();}
     }
     load();
@@ -3063,7 +3068,7 @@
   async function startEngine() {
     var gate = window.akAdaptiveStaging;
     // Account switch invalidates every explicitly staged CBT, including result actions.
-    if(root.hasAttribute('data-adaptive-staging'))root.addEventListener('notebook-account-change',function(){adaptiveAccountChanged=true;if(adaptive)adaptive.invalidate();revisionPending=null;adaptivePlan=null;adaptiveRun=null;Q=[];paper=null;st={};adaptiveMessage('Your account changed. Log in again.');});
+    if(root.hasAttribute('data-adaptive-staging'))root.addEventListener('notebook-account-change',adaptiveClearAccount);
     // Dedicated revision routes must never fall through to legacy mode.
     if (NOTEBOOK_REVISION || ATTEMPT_REVISION) {
       if (!root.hasAttribute('data-adaptive-staging') || !gate || gate.enabled !== true) {
