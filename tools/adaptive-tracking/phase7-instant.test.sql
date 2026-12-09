@@ -41,6 +41,23 @@ BEGIN
  g:=public.adaptive_publish_free_bank(jsonb_set(body,'{rev}','2'),'standard',300,1000,0);
  IF public.adaptive_instant_resume(u,a.id,ARRAY[g])->'attempt'->>'answers'<>'210' THEN RAISE EXCEPTION 'immutable replay changed'; END IF;
 END $$;
+-- A real source shape used by Chaucer: two-option True/False questions.
+DO $$
+DECLARE u uuid:='75000000-0000-0000-0000-000000000001'; f bigint; a public.adaptive_attempts; b public.adaptive_attempts; j jsonb;
+BEGIN
+ f:=public.adaptive_publish_free_bank('{"setId":"iq-test-short","level":"easy","rev":1,"questions":[{"id":"p7-short","question":"Synthetic true or false","options":["True","False"],"correct_option_id":1}]}','standard',300,1000,0);
+ a:=public.adaptive_instant_start(u,gen_random_uuid(),'iq-test-short','easy',1,ARRAY[f]);
+ j:=public.adaptive_instant_resume(u,a.id,ARRAY[f]);
+ IF jsonb_array_length(j->'questions'->0->'options')<>2 THEN RAISE EXCEPTION 'short source altered'; END IF;
+ BEGIN PERFORM public.adaptive_instant_answer(u,a.id,0,1,3,ARRAY[f]); RAISE EXCEPTION 'invalid short slot accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ j:=public.adaptive_instant_answer(u,a.id,0,1,1,ARRAY[f]);
+ IF j->>'correct_slot'<>'2' THEN RAISE EXCEPTION 'short answer changed'; END IF;
+ a:=public.adaptive_instant_finish(u,a.id,1,ARRAY[f]);
+ b:=public.adaptive_attempt_revision(u,gen_random_uuid(),a.id,'wrong',ARRAY[f]);
+ BEGIN PERFORM public.adaptive_checked_action(u,b.id,ARRAY[f],'submit',0,'3',decode('ffffffff','hex'),B'0',B'1'); RAISE EXCEPTION 'invalid revision short slot accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ j:=public.adaptive_checked_action(u,b.id,ARRAY[f],'submit',0,'2',decode('ffffffff','hex'),B'0',B'1');
+ IF j->>'correct'<>'1' THEN RAISE EXCEPTION 'short revision score mismatch'; END IF;
+END $$;
 RESET ROLE;
 SET LOCAL ROLE authenticated;
 DO $$ BEGIN
