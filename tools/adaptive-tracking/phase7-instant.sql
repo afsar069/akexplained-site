@@ -1,6 +1,137 @@
 -- Phase 7 instant quiz: trusted free standard source, per-run immutable daily manifest.
 -- All first answers committed before feedback. No legacy writes or browser score input.
 BEGIN;
+-- Preserve true/false and other short instant questions without fabricating options.
+DO $$
+DECLARE n text; matches integer;
+BEGIN
+ SELECT count(*),min(conname) INTO matches,n FROM pg_constraint WHERE conrelid='adaptive_private.question_versions'::regclass AND contype='c' AND pg_get_constraintdef(oid) LIKE '%jsonb_array_length%';
+ IF matches<>1 THEN RAISE EXCEPTION 'unexpected question options constraint'; END IF;
+ EXECUTE format('ALTER TABLE adaptive_private.question_versions DROP CONSTRAINT %I',n);
+END $$;
+ALTER TABLE adaptive_private.question_versions ADD CONSTRAINT question_versions_options_shape CHECK(
+ jsonb_typeof(body)='object' AND body ? 'options' AND jsonb_typeof(body->'options')='array'
+ AND (CASE WHEN starts_with(source_set,'iq-') THEN jsonb_array_length(body->'options') BETWEEN 2 AND 4 ELSE jsonb_array_length(body->'options')=4 END)
+ AND correct_slot<=jsonb_array_length(body->'options'));
+CREATE OR REPLACE FUNCTION public.adaptive_register_bank(p_set text,p_level text,p_revision integer,p_kind text,
+ p_duration integer,p_correct integer,p_wrong integer,p_questions jsonb)
+RETURNS bigint LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+DECLARE q jsonb; s text; v integer; k integer; qid bigint; refs bigint[]:=ARRAY[]::bigint[];
+ oldq adaptive_private.question_versions; b adaptive_private.bank_versions; current_rev integer;
+BEGIN
+ IF p_set IS NULL OR length(p_set) NOT BETWEEN 1 AND 200 OR p_level IS NULL OR length(p_level) NOT BETWEEN 1 AND 50
+ OR p_revision IS NULL OR p_revision<1 OR p_kind IS NULL OR p_kind NOT IN ('standard','daily','custom')
+ OR p_duration IS NULL OR p_correct IS NULL OR p_wrong IS NULL
+ OR p_questions IS NULL OR jsonb_typeof(p_questions)<>'array' OR jsonb_array_length(p_questions) NOT BETWEEN 1 AND 10000
+ THEN RAISE EXCEPTION 'invalid registration' USING ERRCODE='22023'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended(p_set||':'||p_level,0));
+ FOR q IN SELECT value FROM jsonb_array_elements(p_questions) LOOP
+   s:=q->>'source_set'; v:=(q->>'version')::integer; k:=(q->>'correct_slot')::integer;
+   IF q->>'stable_id' IS NULL OR length(q->>'stable_id') NOT BETWEEN 1 AND 300 OR s IS NULL OR v IS NULL OR v<1
+      OR k IS NULL OR k NOT BETWEEN 1 AND 4 OR (p_kind<>'custom' AND s<>p_set)
+      OR NOT EXISTS(SELECT 1 FROM adaptive_private.source_registry sr WHERE sr.set_id=s AND sr.live)
+      OR q->'body' IS NULL OR jsonb_typeof(q->'body')<>'object'
+      OR jsonb_typeof(q->'body'->'options') IS DISTINCT FROM 'array'
+      OR (CASE WHEN starts_with(s,'iq-') THEN jsonb_array_length(q->'body'->'options') NOT BETWEEN 2 AND 4 ELSE jsonb_array_length(q->'body'->'options')<>4 END)
+      OR k>jsonb_array_length(q->'body'->'options')
+      OR (SELECT count(DISTINCT x) FROM jsonb_array_elements(q->'body'->'options') x)<>jsonb_array_length(q->'body'->'options')
+   THEN RAISE EXCEPTION 'invalid question version' USING ERRCODE='22023'; END IF;
+   INSERT INTO adaptive_private.question_versions(stable_id,source_set,version,body,correct_slot)
+   VALUES(q->>'stable_id',s,v,q->'body',k) ON CONFLICT(stable_id,version) DO NOTHING RETURNING id INTO qid;
+   IF qid IS NULL THEN
+     SELECT * INTO STRICT oldq FROM adaptive_private.question_versions WHERE stable_id=q->>'stable_id' AND version=v;
+     IF oldq.source_set<>s OR oldq.body IS DISTINCT FROM q->'body' OR oldq.correct_slot<>k
+     THEN RAISE EXCEPTION 'question version conflict' USING ERRCODE='22023'; END IF;
+     qid:=oldq.id;
+   END IF;
+   IF qid=ANY(refs) OR EXISTS(SELECT 1 FROM adaptive_private.question_versions x WHERE x.id=ANY(refs) AND x.stable_id=q->>'stable_id')
+   THEN RAISE EXCEPTION 'duplicate question identity' USING ERRCODE='22023'; END IF;
+   refs:=array_append(refs,qid);
+ END LOOP;
+ INSERT INTO adaptive_private.bank_versions(set_id,level,revision,question_refs,duration_seconds,correct_milli,wrong_milli,kind)
+ VALUES(p_set,p_level,p_revision,refs,p_duration,p_correct,p_wrong,p_kind) ON CONFLICT(set_id,level,revision) DO NOTHING RETURNING * INTO b;
+ IF b.id IS NULL THEN
+   SELECT * INTO STRICT b FROM adaptive_private.bank_versions WHERE set_id=p_set AND level=p_level AND revision=p_revision;
+   IF b.question_refs<>refs OR b.duration_seconds<>p_duration OR b.correct_milli<>p_correct OR b.wrong_milli<>p_wrong OR b.kind<>p_kind
+   THEN RAISE EXCEPTION 'bank version conflict' USING ERRCODE='22023'; END IF;
+ END IF;
+ SELECT bv.revision INTO current_rev FROM adaptive_private.current_banks cb JOIN adaptive_private.bank_versions bv ON bv.id=cb.bank_id WHERE cb.set_id=p_set AND cb.level=p_level;
+ IF current_rev IS NULL OR p_revision>current_rev THEN
+   INSERT INTO adaptive_private.current_banks VALUES(p_set,p_level,b.id)
+   ON CONFLICT(set_id,level) DO UPDATE SET bank_id=EXCLUDED.bank_id;
+ END IF;
+ RETURN b.id;
+END $$;
+CREATE OR REPLACE FUNCTION public.adaptive_publish_free_bank(p_body jsonb,p_kind text,p_duration integer,p_correct integer,p_wrong integer)
+RETURNS bigint LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+DECLARE sid text; lv text; src_rev integer; q jsonb; opts jsonb; keyslot integer;
+ oldq adaptive_private.question_versions; version_no integer; next_rev integer; bid bigint;
+ fp text; items jsonb:='[]'::jsonb;
+BEGIN
+ sid:=p_body->>'setId'; lv:=p_body->>'level';
+ IF jsonb_typeof(p_body) IS DISTINCT FROM 'object' OR nullif(btrim(sid),'') IS NULL OR length(sid)>200
+ OR nullif(btrim(lv),'') IS NULL OR length(lv)>50 OR jsonb_typeof(p_body->'rev') IS DISTINCT FROM 'number'
+ OR (p_body->>'rev') !~ '^[1-9][0-9]{0,8}$' OR p_kind NOT IN ('standard','daily')
+ OR jsonb_typeof(p_body->'questions') IS DISTINCT FROM 'array'
+ OR jsonb_array_length(p_body->'questions') NOT BETWEEN 1 AND 10000
+ OR p_duration IS NULL OR p_correct IS NULL OR p_wrong IS NULL
+ THEN RAISE EXCEPTION 'invalid public source' USING ERRCODE='22023'; END IF;
+ src_rev:=(p_body->>'rev')::integer;
+ PERFORM pg_advisory_xact_lock(hashtextextended('gated:'||sid,0));
+ IF EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=sid)
+ OR EXISTS(SELECT 1 FROM adaptive_private.source_registry s WHERE s.set_id=sid AND s.access<>'free')
+ THEN RAISE EXCEPTION 'gated source collision' USING ERRCODE='42501'; END IF;
+ INSERT INTO adaptive_private.source_registry VALUES(sid,'free',true)
+ ON CONFLICT(set_id) DO UPDATE SET live=true;
+ fp:=encode(sha256(convert_to(jsonb_build_object('body',p_body,'kind',p_kind,'duration',p_duration,'correct',p_correct,'wrong',p_wrong)::text,'UTF8')),'hex');
+ SELECT f.bank_id INTO bid FROM adaptive_private.free_bank_sources f JOIN adaptive_private.current_banks cb ON cb.bank_id=f.bank_id
+ WHERE f.set_id=sid AND f.level=lv AND f.fingerprint=fp;
+ IF FOUND AND adaptive_private.passages_complete(bid) THEN RETURN bid; END IF;
+ IF EXISTS(SELECT 1 FROM adaptive_private.free_bank_sources f JOIN adaptive_private.current_banks cb ON cb.bank_id=f.bank_id WHERE f.set_id=sid AND f.level=lv AND f.source_rev>src_rev)
+ THEN RAISE EXCEPTION 'stale public deployment' USING ERRCODE='PT409'; END IF;
+ FOR q IN SELECT value FROM jsonb_array_elements(p_body->'questions') LOOP
+   q:=adaptive_private.with_question_passage(p_body,q);
+   opts:=q->'options';
+   IF jsonb_typeof(q)<>'object' OR nullif(btrim(q->>'id'),'') IS NULL OR length(q->>'id')>300
+   OR nullif(btrim(q->>'question'),'') IS NULL
+   OR jsonb_typeof(opts) IS DISTINCT FROM 'array' OR (CASE WHEN starts_with(sid,'iq-') THEN jsonb_array_length(opts) NOT BETWEEN 2 AND 4 ELSE jsonb_array_length(opts)<>4 END)
+   OR EXISTS(SELECT 1 FROM jsonb_array_elements(opts) o WHERE jsonb_typeof(o)<>'string' OR btrim(o#>>'{}')='')
+   OR (SELECT count(DISTINCT o) FROM jsonb_array_elements(opts) o)<>jsonb_array_length(opts)
+   OR jsonb_typeof(q->'correct_option_id') IS DISTINCT FROM 'number' OR (q->>'correct_option_id') !~ '^[0-3]$'
+   THEN RAISE EXCEPTION 'unsupported or invalid question' USING ERRCODE='22023'; END IF;
+   keyslot:=(q->>'correct_option_id')::integer+1;
+   IF keyslot>jsonb_array_length(opts) THEN RAISE EXCEPTION 'invalid answer slot' USING ERRCODE='22023'; END IF;
+   SELECT * INTO oldq FROM adaptive_private.question_versions WHERE stable_id=q->>'id' ORDER BY version DESC LIMIT 1;
+   IF FOUND THEN
+     IF oldq.source_set<>sid THEN RAISE EXCEPTION 'question source collision' USING ERRCODE='22023'; END IF;
+     version_no:=CASE WHEN oldq.body=q AND oldq.correct_slot=keyslot THEN oldq.version ELSE oldq.version+1 END;
+   ELSE version_no:=1; END IF;
+   items:=items||jsonb_build_array(jsonb_build_object('stable_id',q->>'id','source_set',sid,'version',version_no,'correct_slot',keyslot,'body',q));
+ END LOOP;
+ SELECT coalesce(max(revision),0)+1 INTO next_rev FROM adaptive_private.bank_versions WHERE set_id=sid AND level=lv;
+ bid:=public.adaptive_register_bank(sid,lv,next_rev,p_kind,p_duration,p_correct,p_wrong,items);
+ INSERT INTO adaptive_private.free_bank_sources VALUES(bid,sid,lv,src_rev,fp);
+ RETURN bid;
+END $$;
+
+-- A canonical slot must exist even when a short instant question is revisited
+-- through CBT. Also prevent modification of an already revealed instant answer.
+CREATE FUNCTION adaptive_private.guard_instant_slots() RETURNS trigger
+LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+BEGIN
+ IF NEW.answers IS DISTINCT FROM OLD.answers AND EXISTS(
+ SELECT 1 FROM adaptive_private.bank_versions b CROSS JOIN LATERAL unnest(b.question_refs) WITH ORDINALITY r(qid,ord)
+ JOIN adaptive_private.question_versions q ON q.id=r.qid
+ WHERE b.id=OLD.bank_version_id AND starts_with(q.source_set,'iq-')
+ AND (substring(NEW.answers,r.ord::integer,1)::integer>jsonb_array_length(q.body->'options')
+ OR (OLD.mode='daily' AND substring(OLD.answers,r.ord::integer,1)<>'0' AND substring(NEW.answers,r.ord::integer,1)<>substring(OLD.answers,r.ord::integer,1)))
+ ) THEN RAISE EXCEPTION 'invalid or immutable instant answer' USING ERRCODE='22023'; END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER adaptive_instant_slots_guard BEFORE UPDATE OF answers ON public.adaptive_attempts FOR EACH ROW EXECUTE FUNCTION adaptive_private.guard_instant_slots();
+REVOKE ALL ON FUNCTION adaptive_private.guard_instant_slots() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION adaptive_private.guard_instant_slots() TO service_role;
+
 CREATE TABLE adaptive_private.instant_requests (
  attempt_id uuid PRIMARY KEY REFERENCES public.adaptive_attempts(id) ON DELETE CASCADE,
  requested_count integer NOT NULL CHECK(requested_count BETWEEN 1 AND 90)
@@ -192,6 +323,7 @@ BEGIN
  IF p_index IS NULL OR p_index NOT BETWEEN 1 AND a.question_count OR p_slot IS NULL OR p_slot NOT BETWEEN 1 AND 4 OR p_expected IS NULL OR p_expected<0 THEN RAISE EXCEPTION 'invalid answer' USING ERRCODE='22023'; END IF;
  SELECT question_refs[p_index] INTO ref FROM adaptive_private.bank_versions WHERE id=a.bank_version_id;
  SELECT * INTO STRICT q FROM adaptive_private.question_versions WHERE id=ref;
+ IF p_slot>jsonb_array_length(q.body->'options') THEN RAISE EXCEPTION 'invalid answer slot' USING ERRCODE='22023'; END IF;
  old_slot:=substring(a.answers,p_index,1)::integer;
  IF old_slot=0 THEN
   IF a.completed_at IS NOT NULL OR a.state_version<>p_expected THEN RAISE EXCEPTION 'state conflict' USING ERRCODE='PT409'; END IF;
