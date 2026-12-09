@@ -138,7 +138,7 @@
   var savedToken = new URLSearchParams(location.search).get('saved');
   // Explicit isolated opt-in only. No production page sets the flag or supplies a client.
   var adaptive = null, adaptiveRun = null, adaptiveBusy = false, adaptiveFailed = false;
-  var adaptivePlan = null, adaptiveExpired = false, adaptiveEpoch = 0;
+  var adaptivePlan = null, adaptiveExpired = false;
 
   /* ---------------------------------------------------------
      File uthao
@@ -731,7 +731,7 @@
     var again = (root.getAttribute('data-new') || '') +
       (q.get('sets') ? '?' + q.toString() : '');
     var other = null;
-    try { other = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (!adaptive) { try { other = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
     var busy = other && other.custom && !other.done && other.endsAt > Date.now() &&
                (!cfg || other.custom.sig !== cfg.sig);
 
@@ -885,7 +885,7 @@
       b.addEventListener('click', function () { switchLevel(b.getAttribute('data-level')); });
     });
 
-    if (adaptive) adaptiveHistoryButton();
+    if (adaptive) { adaptiveHistoryButton(); var hint=document.createElement('p'); hint.className='small muted'; hint.textContent='Your progress is saved to your account. Wait for the saved confirmation before leaving.'; root.appendChild(hint); }
     $('#cbtBegin').addEventListener('click', function () {
       if (adaptive) { adaptiveStart(p); return; }
       var minutes = PLAN_CHOICE ? mp.minutes : p.minutes;
@@ -2842,7 +2842,7 @@
     button.addEventListener('click', function () { adaptiveHistory(); }); root.appendChild(button);
   }
   async function adaptiveHistory(cursor) {
-    if (adaptiveBusy) return;
+    if (adaptiveBusy || adaptive.snapshot().pending) return;
     adaptiveBusy = true; stopClock(); document.removeEventListener('keydown', keys);
     try {
       var data = await adaptive.history({limit:20,setId:adaptiveGroup() || null,beforeTime:cursor ? cursor.started_at : null,beforeId:cursor ? cursor.id : null});
@@ -2888,7 +2888,7 @@
     if (!adaptivePlan) adaptivePlan=Object.assign({requestId:crypto.randomUUID()},planBody);
     // Ambiguous start must retry the exact logical plan, not create a duplicate.
     adaptiveBusy=true; $('#cbtBegin').disabled=true;
-    try { var a=await adaptive.start(adaptivePlan); adaptiveRun=a; adaptivePlan=null; var data=await adaptive.resume(a.id); adaptiveBusy=false; adaptiveRestore(data); }
+    try { var a=await adaptive.start(adaptivePlan); adaptiveRun=a; var data=await adaptive.resume(a.id); adaptivePlan=null; adaptiveBusy=false; adaptiveRestore(data); }
     catch(e){adaptiveBusy=false; if(e.status===400||e.status===403||e.status===409)adaptivePlan=null; var beginButton=$('#cbtBegin'); if(beginButton)beginButton.disabled=false; adaptiveStatus('Could not open the test. Retry to recover the same request.');}
   }
   function adaptiveFailure(e) {
@@ -2919,6 +2919,7 @@
   }
   function adaptiveResult(a) {
     stopClock(); document.removeEventListener('keydown',keys); st.done=true; adaptiveRun=a;
+    st.pick={}; for(var i=0;i<a.answers.length;i++)if(a.answers[i]!=='0')st.pick[i]=Number(a.answers[i])-1;
     root.innerHTML='<div class="cbt-start"><h1>Your Final Score Board</h1><p role="status">Result saved to your account.</p><p><b>'+esc(a.score_milli/1000)+'</b> marks · '+esc(a.correct)+' correct · '+esc(a.answered)+' answered</p><button class="cbt-btn" type="button" id="cbtAdaptiveReview">Review answers</button></div>';
     $('#cbtAdaptiveReview').onclick=async function(){try{var rows=await adaptive.review(a.id);if(!Array.isArray(rows)||rows.length!==a.question_count)throw Error('invalid review');Q=rows.map(function(x){return Object.assign({},x.body,{id:x.stable_id,correct_option_id:x.correct_slot-1});});root.innerHTML='<div class="cbt-start"><h1>Review your answers</h1></div><div id="cbtReview">'+Q.map(card).join('')+'</div>';adaptiveHistoryButton();}catch(e){adaptiveMessage('Review is unavailable. Your result remains saved.');adaptiveHistoryButton();}};
     adaptiveHistoryButton();
