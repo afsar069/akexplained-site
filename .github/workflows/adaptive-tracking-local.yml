@@ -9,6 +9,9 @@ on:
       - 'tools/adaptive-tracking/phase3-api.mjs'
       - 'tools/adaptive-tracking/phase4-**'
       - 'tools/adaptive-tracking/phase5-**'
+      - 'tools/adaptive-tracking/phase6-**'
+      - 'tools/adaptive-tracking/phase7-**'
+      - 'assets/instant.js'
       - 'assets/cbt.js'
       - 'tools/adaptive-tracking/public-bank-resolver.mjs'
       - 'supabase/migrations/*_adaptive_*_candidate.sql'
@@ -217,6 +220,39 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/local-supabase-notebook.test.mjs
+      - name: Phase 7 local revision and instant candidate migration replay
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          cat tools/adaptive-tracking/phase7-attempt-revision.sql tools/adaptive-tracking/phase7-improvement.sql tools/adaptive-tracking/phase7-priority.sql tools/adaptive-tracking/phase7-instant.sql > "$RUNNER_TEMP/phase7-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_revision_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_revision_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_revision_candidate.sql')"
+            cp "$RUNNER_TEMP/phase7-candidate.sql" "$candidate"
+            echo "PHASE7_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase7-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE7_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple revision candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE7_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          echo "PHASE7_SECURITY_BOUNDARY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-phase7.test.mjs
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -226,6 +262,7 @@ jobs:
           npx --yes supabase@2.109.0 db advisors --local --level info --fail-on error
           echo "PHASE3_PROVIDER_ADVISORS_OK"
           echo "PHASE6_PROVIDER_ADVISORS_OK"
+          echo "PHASE7_PROVIDER_ADVISORS_OK"
       - name: Stop disposable project
         if: always()
         run: |
