@@ -67,6 +67,7 @@ jobs:
           supabase migration new --help
           supabase migration new synthetic_entitlements
           cp "$repo/tools/adaptive-tracking/local-supabase-fixture.sql" "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
+          cat "$repo/tools/adaptive-tracking/local-supabase-legacy-fixture.sql" >> "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
           # Replay the exact checked-in candidates, not synthetic substitutes.
           cmp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$repo/supabase/migrations/20261209083417_adaptive_tracking_candidate.sql"
           cmp "$repo/tools/adaptive-tracking/phase3-publishing.sql" "$repo/supabase/migrations/20261209083418_adaptive_publishing_candidate.sql"
@@ -74,6 +75,22 @@ jobs:
           mv "$(find supabase/migrations -name '*_synthetic_entitlements.sql')" supabase/migrations/20261209083415_synthetic_entitlements.sql
           cp "$repo/supabase/migrations/20261209083417_adaptive_tracking_candidate.sql" supabase/migrations/
           cp "$repo/supabase/migrations/20261209083418_adaptive_publishing_candidate.sql" supabase/migrations/
+          # Candidate packaging: once checked in, require exact equality to tested source.
+          cat "$repo/tools/adaptive-tracking/phase4-backfill.sql" "$repo/tools/adaptive-tracking/phase4-catalogue.sql" "$repo/tools/adaptive-tracking/phase4-batch.sql" > "$RUNNER_TEMP/phase4-candidate.sql"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_legacy_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_legacy_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_legacy_candidate.sql')"
+            cp "$RUNNER_TEMP/phase4-candidate.sql" "$candidate"
+            echo "PHASE4_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase4-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE4_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple legacy candidates"; exit 1
+          fi
           supabase migration up --help
           supabase migration up --local
           supabase migration list --local
@@ -93,7 +110,7 @@ jobs:
           node tools/adaptive-tracking/local-supabase.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-recovery.test.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase4-batch.sql
+          echo "PHASE4_LOCAL_MIGRATION_REPLAY_OK"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE b jsonb;
@@ -125,11 +142,7 @@ jobs:
           END $$;
           SELECT 'PHASE4_GATED_COVERAGE_OK' AS result;
           SQL
-          # Generate the final candidate name with the pinned CLI. No hosted link.
-          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          supabase migration new adaptive_legacy_candidate
-          echo "PHASE4_GENERATED_MIGRATION $(basename "$(find supabase/migrations -name '*_adaptive_legacy_candidate.sql')")"
-          cd "$repo"
+
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
