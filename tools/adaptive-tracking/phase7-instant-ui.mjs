@@ -1,11 +1,12 @@
 // Staging-only adapter for existing data-iq markup. No legacy writes or storage.
 // Every displayed option maps to an immutable canonical slot (1..4).
 export function instantPermutation(attemptId,q){
- const opts=q.options;if(!Array.isArray(opts)||opts.length!==4)throw Error("unsupported options");
- const order=[0,1,2,3];
+ const opts=q.options;if(!Array.isArray(opts)||(opts.length<2||opts.length>4))throw Error("unsupported options");
+ const order=opts.map((_,i)=>i);
+ if(opts.length===2&&opts.every(o=>/^(true|false|yes|no)$/i.test(o.trim())))return order;
  if(opts.some(o=>/\b(all|none|both|neither)\b[^,]*\b(above|below)\b/i.test(o)||/\bboth\s+[A-D]\b|\b[A-D]\s+(and|&)\s+[A-D]\b|^\s*[A-D]\s*$/.test(o)))return order;
  let h=2166136261;for(const ch of attemptId+"|"+q.id){h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;}
- for(let i=3;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);[order[i],order[j]]=[order[j],order[i]];}
+ for(let i=order.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);[order[i],order[j]]=[order[j],order[i]];}
  return order;
 }
 export async function mountInstant({root,client,navigate=url=>location.assign(url)}){
