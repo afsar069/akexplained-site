@@ -181,6 +181,7 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.52.0
           npx playwright install --with-deps chromium
           npm run build
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-phase5-edge.test.sql
           node tools/adaptive-tracking/local-supabase-cbt-browser.test.mjs
       - name: Run provider security and performance advisors
         run: |
