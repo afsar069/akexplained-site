@@ -31,7 +31,7 @@ const server=createServer(async(req,res)=>{
    if(p.action==="resume"&&out.ok){const result=JSON.parse(data).data;assert.ok(result.questions.every(q=>!Object.hasOwn(q,"correct_option_id")&&!Object.hasOwn(q,"correct_slot")&&!Object.hasOwn(q,"explanation")));}
    res.writeHead(out.status,Object.fromEntries(out.headers));res.end(data);return;
  }
- if(u.pathname==="/__adaptive-client.mjs"){res.writeHead(200,{"content-type":"text/javascript"});res.end(await readFile("tools/adaptive-tracking/phase5-client.mjs"));return;}
+ if(["/phase5-client.mjs","/phase5-staging-auth.mjs"].includes(u.pathname)){res.writeHead(200,{"content-type":"text/javascript","cache-control":"no-store"});res.end(await readFile("tools/adaptive-tracking"+u.pathname));return;}
  if(u.pathname.startsWith("/assets/questions/"))legacyLoads.push(u.pathname);
  let path=resolve(site,"."+decodeURIComponent(u.pathname));
  if(path!==site&&!path.startsWith(site+sep)){res.writeHead(403);res.end();return;}
@@ -51,10 +51,15 @@ async function page(session,width){
  await p.addInitScript(({session})=>{
    // Actual verified local Auth token, supplied by the isolated test session.
    // No service-role key, production credentials, or persistence.
+   let active=session?{user:{id:session.userId},access_token:session.accessToken}:null;
+   const listeners=[];
+   // Match the existing akAuth interface, with real local tokens. Avoid
+   // external Google sign-in or production SDK config in this local test.
+   const auth={configured:true,session:async()=>active,client:{auth:{onAuthStateChange(cb){listeners.push(cb);return {data:{subscription:{unsubscribe(){}}}};}}}};
+   window.__testLogout=()=>{active=null;listeners.forEach(cb=>cb("SIGNED_OUT",null));};
    window.akAdaptiveStaging={enabled:true,createClient:async()=>{
-    if(!session)return null;
-    const {createAttemptClient}=await import("/__adaptive-client.mjs");
-    return createAttemptClient({ownerId:session.userId,session:async()=>session,endpoint:"/adaptive-test-api"});
+    const {stagingGate}=await import("/phase5-staging-auth.mjs");
+    return stagingGate({auth,endpoint:"/adaptive-test-api",onAccountChange:()=>{document.querySelector("[data-cbt]").replaceChildren();document.body.dataset.accountChanged="true";}}).createClient();
    }};
    window.__legacyWrites=0;
    Object.defineProperty(window,"akTrack",{configurable:true,get(){return {recordMany(){window.__legacyWrites++},recordRun(){window.__legacyWrites++}}},set(){}});
@@ -85,6 +90,14 @@ try{
  assert.equal(await q.locator(".cbt-review").count(),10);
  await q.getByRole("button",{name:"My test history"}).click();await q.getByRole("button",{name:/View result/}).first().waitFor();
  assert.equal(legacyLoads.length,0,"signed-in flow fetched legacy question file");
+ // Revoke the actual local session and trigger the site auth event.
+ const logout=await fetch(root+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+first.accessToken}});
+ assert.ok(logout.ok);
+ await p.evaluate(()=>window.__testLogout());
+ assert.equal(await p.locator("#cbtQ").count(),0);
+ assert.equal(await p.locator("body").getAttribute("data-account-changed"),"true");
+ const denied=await handler(new Request(base+"/adaptive-test-api",{method:"POST",headers:{authorization:"Bearer "+first.accessToken,"content-type":"application/json"},body:JSON.stringify({action:"history",limit:1,beforeTime:null,beforeId:null,setId:null})}));
+ assert.equal(denied.status,401);
  const guest=await page(null,375);await guest.goto(base+route);await guest.getByRole("button",{name:"Begin the test"}).click();await guest.locator("#cbtQ").waitFor();
  assert.ok(legacyLoads.length>0,"guest legacy path not exercised");
  console.log("PHASE5_REAL_BUILT_PAGE_BROWSER_OK");
