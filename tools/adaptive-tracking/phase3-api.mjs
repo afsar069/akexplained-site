@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
+const fields={notebookReference:["action"],notebookPreview:["action","stableId"],notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -19,6 +19,11 @@ export function prepare(b,user){
  const p={p_user:user};
  const nullableText=(v,n)=>v===null||(typeof v==="string"&&v.length>=1&&v.length<=n&&!/[\u0000-\u001f\u007f]/.test(v));
  const stable=v=>v!==null&&nullableText(v,300);
+ if(b.action==="notebookReference")return ["adaptive_notebook_reference",p];
+ if(b.action==="notebookPreview"){
+   if(!stable(b.stableId))invalid();
+   return ["adaptive_notebook_preview",{...p,p_stable:b.stableId}];
+ }
  if(b.action==="notebook"){
    if(!nullableText(b.source,200)||!nullableText(b.after,300)||![b.topic,b.period,b.writer,b.exam].every(v=>nullableText(v,200))||!["active","removed","all","keep","mastered","repeated"].includes(b.state)||!Number.isInteger(b.limit)||b.limit<1||b.limit>50||typeof b.untagged!=="boolean"||(b.untagged&&b.topic!==null))invalid();
    return ["adaptive_notebook_filtered",{...p,p_source:b.source,p_state:b.state,p_after:b.after,p_limit:b.limit,p_topic:b.topic,p_period:b.period,p_writer:b.writer,p_untagged:b.untagged,p_exam:b.exam}];
@@ -112,8 +117,8 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
         if(!map||typeof map!=="object"||Array.isArray(map)||Object.keys(map).length>10000)throw Error("invalid trusted exam catalogue");
         params.p_public_exams=map;
       }
-      if(fn==="adaptive_notebook_retry"){
-        const loc=await rpc("adaptive_notebook_sources",params);
+      if(fn==="adaptive_notebook_retry"||fn==="adaptive_notebook_preview"){
+        const loc=await rpc("adaptive_notebook_sources",fn==="adaptive_notebook_preview"?{p_user:params.p_user,p_request:crypto.randomUUID(),p_items:[params.p_stable]}:params);
         if(loc.error){
           const code=loc.error.code;
           const status=code==="42501"?403:code==="PT409"?409:code==="22023"?400:500;
@@ -182,7 +187,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy","adaptive_notebook_reference","adaptive_notebook_preview"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
