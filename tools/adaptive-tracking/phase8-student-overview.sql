@@ -26,7 +26,7 @@ BEGIN
     count(*) FILTER(WHERE picked=correct_slot AND NOT EXISTS(SELECT 1 FROM adaptive_private.question_versions newer WHERE newer.stable_id=l.stable_id AND newer.version>l.version)) AS latest_version_correct
   FROM latest_answer l
  )
- SELECT jsonb_build_object('unique_presented',(SELECT count(DISTINCT stable_id) FROM events),
+ SELECT jsonb_build_object('unique_assigned',(SELECT count(DISTINCT stable_id) FROM events),
   'unique_answered',answered_unique,'latest_answer_correct',latest_correct,
   'latest_registered_version_answered',latest_version_answered,'latest_registered_version_correct',latest_version_correct)
  INTO activity FROM counted;
@@ -42,12 +42,13 @@ BEGIN
  'run_claims',(SELECT count(*) FROM adaptive_private.legacy_run_evidence WHERE user_id=p_user),
  'result_claims',(SELECT count(*) FROM adaptive_private.legacy_result_evidence WHERE user_id=p_user),'server_scored',false)
  INTO legacy;
- -- Rolling 30 days, completion time, not local calendar streaks.
+ -- Rolling 30 days by server completion time, not local calendar streaks.
+ -- Include all visible completions since the cutoff, including within this statement.
  SELECT jsonb_build_object('completed_attempts',count(*),'active_utc_days',count(DISTINCT (completed_at AT TIME ZONE 'UTC')::date),
  'question_opportunities',coalesce(sum(question_count),0),'answered',coalesce(sum(answered),0),
  'correct',coalesce(sum(correct),0),'last_completed_at',max(completed_at))
  INTO recent FROM public.adaptive_attempts
- WHERE user_id=p_user AND completed_at IS NOT NULL AND completed_at>=statement_timestamp()-interval '30 days' AND completed_at<=statement_timestamp();
+ WHERE user_id=p_user AND completed_at IS NOT NULL AND completed_at>=statement_timestamp()-interval '30 days';
  -- Last ten linked completed revisions, aggregate only comparable subsets.
  -- Unlinked notebook/priority practice is not attributed an invented baseline.
  WITH selected AS MATERIALIZED (
