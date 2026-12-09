@@ -1,0 +1,80 @@
+// Phase 5 isolated browser adapter. Not loaded by existing production CBT.
+// Caller owns the authenticated session provider; never persist tokens or
+// automatically import device-local legacy state into a signed-in account.
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export class AttemptError extends Error{
+ constructor(status,message){super(message);this.status=status;}
+}
+export function encodeSlots(slots){
+ if(!Array.isArray(slots)||slots.length<1||slots.length>10000)throw Error("invalid slots");
+ let answers="",timingHex="",marked="",seen="";
+ for(const s of slots){
+   if(!s||!Number.isInteger(s.answer)||s.answer<0||s.answer>4||typeof s.marked!=="boolean"||typeof s.seen!=="boolean"||
+      (s.elapsedMs!==null&&(!Number.isInteger(s.elapsedMs)||s.elapsedMs<0||s.elapsedMs>0xfffffffe)))throw Error("invalid slot");
+   answers+=String(s.answer);timingHex+=(s.elapsedMs===null?0xffffffff:s.elapsedMs).toString(16).padStart(8,"0");
+   marked+=s.marked?"1":"0";seen+=s.seen?"1":"0";
+ }
+ return {answers,timingHex,marked,seen};
+}
+export function decodeSlots(a){
+ const n=a?.question_count,t=typeof a?.timing==="string"?a.timing.replace(/^\\x/,""):"";
+ if(!Number.isInteger(n)||n<1||n>10000||typeof a.answers!=="string"||a.answers.length!==n||!/^[0-4]+$/.test(a.answers)||
+ t.length!==8*n||!/^[0-9a-f]+$/i.test(t)||typeof a.marked!=="string"||typeof a.seen!=="string"||a.marked.length!==n||a.seen.length!==n||!/^[01]+$/.test(a.marked)||!/^[01]+$/.test(a.seen))throw Error("invalid saved state");
+ return Array.from({length:n},(_,i)=>{const ms=parseInt(t.slice(i*8,i*8+8),16);return {answer:Number(a.answers[i]),elapsedMs:ms===0xffffffff?null:ms,marked:a.marked[i]==="1",seen:a.seen[i]==="1"};});
+}
+export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
+ if(!uuid.test(ownerId)||typeof session!=="function"||typeof endpoint!=="string"||!endpoint)throw Error("invalid configuration");
+ let current=null,pending=null,busy=false,invalidated=false;
+ async function auth(){
+   if(invalidated)throw new AttemptError(401,"account changed");
+   const s=await session();
+   if(!s||s.userId!==ownerId||typeof s.accessToken!=="string"||!s.accessToken){invalidated=true;current=null;pending=null;throw new AttemptError(401,"account changed");}
+   return s.accessToken;
+ }
+ async function call(body){
+   const token=await auth();
+   let response;
+   try{response=await fetcher(endpoint,{method:"POST",redirect:"error",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(body)});}catch{await auth();throw new AttemptError(0,"connection unavailable");}
+   await auth(); // discard responses received after account switch
+   if(!response.ok)throw new AttemptError(response.status,response.status===409?"saved state changed":"request failed");
+   let result;try{result=await response.json();}catch{throw new AttemptError(0,"response unavailable");}
+   await auth();return result.data;
+ }
+ function accept(a,id){
+   if(!a||a.user_id!==ownerId||!uuid.test(a.id)||(id&&a.id!==id)||!Number.isInteger(a.state_version)||a.state_version<0)throw new AttemptError(0,"invalid acknowledgement");
+   decodeSlots(a);current=structuredClone(a);return structuredClone(current);
+ }
+ async function exclusive(work){
+   if(busy)throw new AttemptError(409,"save already in progress");
+   busy=true;try{return await work();}finally{busy=false;}
+ }
+ async function sendPending(){
+   const p=pending;
+   if(!p)throw new AttemptError(400,"no pending save");
+   try{const a=await call(p);const out=accept(a,p.attemptId);pending=null;return out;}
+   catch(e){ // keep identical request for ambiguous failures; conflicts require resume
+     if(e.status!==0&&e.status!==500&&e.status!==502&&e.status!==503&&e.status!==504)pending=null;
+     if(e.status===409)current=null;
+     throw e;
+   }
+ }
+ return {
+   async start(plan){return exclusive(async()=>{if(pending)throw new AttemptError(409,"resolve pending save first");return accept(await call(plan));});},
+   async resume(attemptId){return exclusive(async()=>{
+     if(!uuid.test(attemptId))throw Error("invalid attempt ID");
+     if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
+     const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
+   });},
+   async history({limit=20,beforeTime=null,beforeId=null,setId=null}={}){return call({action:"history",limit,beforeTime,beforeId,setId});},
+   async save(slots,{submit=false}={}){return exclusive(async()=>{
+     if(pending)throw new AttemptError(409,"retry pending save first");
+     if(!current||current.completed_at!==null||slots.length!==current.question_count)throw new AttemptError(409,"resume active attempt first");
+     pending={action:submit?"submit":"save",attemptId:current.id,expected:current.state_version,...encodeSlots(slots)};
+     return sendPending();
+   });},
+   async retry(){return exclusive(sendPending);},
+   discardPending(){if(busy)throw new AttemptError(409,"save in progress");pending=null;current=null;},
+   async review(attemptId){if(!uuid.test(attemptId))throw Error("invalid attempt ID");return call({action:"review",attemptId});},
+   snapshot(){return {attempt:current?structuredClone(current):null,pending:!!pending,busy,invalidated};}
+ };
+}
