@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
+const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -27,6 +27,10 @@ export function prepare(b,user){
  if(b.action==="sourceMetadata"){
    if(typeof b.setId!=="string"||!key.test(b.setId)||typeof b.level!=="string"||b.level.length>50||!key.test(b.level))invalid();
    return ["adaptive_source_metadata",{...p,p_set:b.setId,p_level:b.level}];
+ }
+ if(b.action==="legacyHistory"){
+   if(!Number.isInteger(b.limit)||b.limit<1||b.limit>50||(b.beforeId!==null&&(typeof b.beforeId!=="string"||!/^[1-9][0-9]{0,18}$/.test(b.beforeId)||BigInt(b.beforeId)>9223372036854775807n))||(b.setId!==null&&(typeof b.setId!=="string"||!key.test(b.setId))))invalid();
+   return ["adaptive_legacy_history",{...p,p_before_id:b.beforeId,p_limit:b.limit,p_set:b.setId}];
  }
  if(b.action==="history"){
    if(!Number.isInteger(b.limit)||b.limit<1||b.limit>50||(b.beforeTime===null)!==(b.beforeId===null)|| (b.beforeTime!==null&&(typeof b.beforeTime!=="string"||b.beforeTime.length>40||!/^\d{4}-\d{2}-\d{2}T/.test(b.beforeTime)||!Number.isFinite(Date.parse(b.beforeTime))))|| (b.setId!==null&&(typeof b.setId!=="string"||!key.test(b.setId))))invalid();
@@ -68,7 +72,7 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
     if(typeof user!=="string"||!uuid.test(user))return res(401,{error:"authentication required"});
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
     let [fn,params]=prepare(await body(req),user);
-    if(["adaptive_history","adaptive_resume"].includes(fn)&&!historyEnabled)return res(503,{error:"history disabled"});
+    if(["adaptive_history","adaptive_resume","adaptive_legacy_history"].includes(fn)&&!historyEnabled)return res(503,{error:"history disabled"});
     const proof=async sources=>{
       if(!Array.isArray(sources)||sources.length<1||sources.length>24)throw Error("invalid trusted source list");
       const banks=[];
@@ -137,7 +141,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
