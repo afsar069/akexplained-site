@@ -1,5 +1,5 @@
 // Staging-only notebook UI. No production template imports it.
-// Uses metadata only; question contents are obtained by the checked CBT resume.
+// Uses metadata and optional current-access stem preview; full questions via checked CBT resume.
 export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath="/notebook-test/",navigate=url=>location.assign(url)}){
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
  const button=(text,fn)=>{const b=el("button",text,"cbt-btn");b.type="button";b.addEventListener("click",fn);return b;};
@@ -11,6 +11,13 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  if(!client){message("Log in to open your Mistake Notebook.");return;}
  let invalid=false,busy=false,rows=[],selected=new Set(),cursor=null,legacy=false,pending=null;
  let filter={state:"active",exam:null,period:null,writer:null,topic:null,untagged:false};
+ const reset=()=>{rows=[];selected.clear();cursor=null;};
+ const invalidate=()=>{invalid=true;client.invalidate();reset();pending=null;message("Your account changed. Log in again.");};
+ root.addEventListener("notebook-account-change",invalidate);
+ if(!taxonomy.length&&!exams.length){
+   try{const refs=await client.notebookReference();if(invalid)return;if(!Array.isArray(refs?.taxonomy)||!Array.isArray(refs?.exams))throw Error("bad reference");taxonomy=refs.taxonomy;exams=refs.exams;}
+   catch(e){if(!invalid){if(e?.status===401||client.snapshot().invalidated)invalidate();else message("Could not load notebook filters. Reload to try again.");}return;}
+ }
  const names=new Map([...taxonomy,...exams].map(x=>[x.id,x.name]));
  const label=id=>names.get(id)||id||"Not tagged";
  const panel=el("section",null,"nb-panel"),controls=el("div",null,"nb-filters"),actions=el("div",null,"nb-actions");
@@ -18,11 +25,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  const list=el("div",null,"nb-list");const navigation=el("div",null,"nb-actions");
  const info=el("p","Mistakes are collected from verified completed attempts. Choose questions to practise again.");
  root.replaceChildren(heading,info,panel);panel.append(controls,actions,status,list,navigation);
- const reset=()=>{rows=[];selected.clear();cursor=null;};
- const invalidate=()=>{invalid=true;client.invalidate();reset();pending=null;message("Your account changed. Log in again.");};
- // The caller's auth event clears UI as well; post-request session checks catch
- // switches during in-flight requests. No storage of notebook data or tokens.
- root.addEventListener("notebook-account-change",invalidate);
+ // Account listener installed before loading reference data.
  const selects=[];
  function select(field,title,options){
    const wrap=el("label",null,"nb-field");wrap.append(el("span",title));const s=el("select");s.setAttribute("aria-label",title);
@@ -68,7 +71,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
      const labels=[x.exam_id,x.taxonomy?.period_id,x.taxonomy?.writer_id].filter(Boolean).map(label);if(labels.length)card.append(el("p",labels.join(" · "),"nb-meta"));
      const row=el("div",null,"nb-actions");
      if(x.disposition==="removed")row.append(button("Restore",()=>mutate(x.stable_id,"restore")));
-     else{row.append(button("Retry",()=>start([x.stable_id])),button(x.disposition==="keep"?"Unkeep":"Keep",()=>mutate(x.stable_id,x.disposition==="keep"?"restore":"keep")),button("Remove",()=>mutate(x.stable_id,"remove")));}
+     else{row.append(button("Preview",()=>preview(x.stable_id,card)),button("Retry",()=>start([x.stable_id])),button(x.disposition==="keep"?"Unkeep":"Keep",()=>mutate(x.stable_id,x.disposition==="keep"?"restore":"keep")),button("Remove",()=>mutate(x.stable_id,"remove")));}
      card.append(row);list.append(card);
    }
    sync();
@@ -84,6 +87,12 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
      cursor=data.next_cursor||null;
      status.textContent=legacy?data.reported_wrong_claims+" historical incorrect claim(s); "+data.unresolved_wrong_claims+" unresolved. Read only; not included in mastery.":rows.length+" question(s) shown.";
    }catch(e){if(!invalid)fail(e);}finally{busy=false;if(!invalid)render();}
+ }
+ async function preview(id,card){
+   if(invalid||busy||pending)return;busy=true;sync();status.textContent="Checking access…";
+   card.querySelector(".nb-preview")?.remove();
+   try{const data=await client.notebookPreview(id);if(invalid)return;if(data?.stable_id!==id||typeof data.question!=="string")throw Error("invalid preview");card.append(el("p",data.question,"nb-preview"));status.textContent="Question preview";}
+   catch(e){if(!invalid)fail(e);}finally{busy=false;if(!invalid)sync();}
  }
  async function mutate(id,op){
    if(invalid||busy||pending)return;busy=true;sync();status.textContent="Saving…";
