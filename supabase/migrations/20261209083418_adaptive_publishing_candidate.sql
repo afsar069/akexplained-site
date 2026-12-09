@@ -229,4 +229,29 @@ $$;
 REVOKE ALL ON FUNCTION public.adaptive_session_active(uuid,uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.adaptive_session_active(uuid,uuid) TO service_role;
 
+
+-- Server-resolved catalogue start. A missing public source must not fall back
+-- to a formerly registered free bank. Existing completed history is preserved.
+-- Only a trusted server may supply p_public_bank; not a browser parameter.
+CREATE FUNCTION public.adaptive_start_catalogued(p_user uuid,p_request uuid,p_set text,p_level text,p_mode text,p_public_bank bigint)
+RETURNS public.adaptive_attempts LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+BEGIN
+ IF p_user IS NULL OR p_request IS NULL THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended(p_user::text||':'||p_request::text,0));
+ PERFORM pg_advisory_xact_lock(hashtextextended('gated:'||p_set,0));
+ IF p_public_bank IS NULL THEN
+   IF NOT EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=p_set AND m.level=p_level AND m.status='live')
+   THEN RAISE EXCEPTION 'source is unavailable' USING ERRCODE='42501'; END IF;
+ ELSE
+   IF EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=p_set)
+   THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
+   IF NOT EXISTS(SELECT 1 FROM adaptive_private.free_bank_sources f JOIN adaptive_private.current_banks c ON c.bank_id=f.bank_id
+    WHERE f.set_id=p_set AND f.level=p_level AND f.bank_id=p_public_bank)
+   THEN RAISE EXCEPTION 'stale source' USING ERRCODE='PT409'; END IF;
+ END IF;
+ RETURN public.adaptive_start_registered(p_user,p_request,p_set,p_level,p_mode);
+END $$;
+REVOKE ALL ON FUNCTION public.adaptive_start_catalogued(uuid,uuid,text,text,text,bigint) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.adaptive_start_catalogued(uuid,uuid,text,text,text,bigint) TO service_role;
+
 COMMIT;
