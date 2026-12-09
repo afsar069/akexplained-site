@@ -315,3 +315,10 @@ Development branch: `feature/adaptive-tracking-engine`. Production remains uncha
 - [x] [Phase 2 technical report](https://github.com/afsar069/akexplained-site/blob/feature/adaptive-tracking-engine/docs/adaptive-tracking-phase2.md) records design and verification, commit `47d33d14f3437d2dcbffdd05ea621804231c8c8e`.
 
 P2 is DONE for design and representative benchmarking, not production implementation. P1 remains open for backup and identity/reset confirmation; P3 may proceed in staging. P9–P12 remain required. No production schema, data, runtime or ranking change; rollout prohibited until full acceptance and owner approval.
+
+### 9.10 Phase 3 — secure persistence foundation (2026-12-09, PARTIAL)
+
+- [x] Additive SQL candidate in feature branch, `tools/adaptive-tracking/phase3-schema.sql` (06bc487d38568aaa817bfd14316a7f6636b3e4df): private immutable question/bank versions, own-row attempt read RLS, service-only start/save/finish/review, score computed from historical keys, idempotent request and completion, optimistic state version, row locking, current source entitlement checks. Not an applied Supabase migration.
+- [x] Isolated PostgreSQL CI run [48237765650](https://github.com/afsar069/akexplained-site/actions/runs/48237765650), job 148077008238, commit 5c9c0f4d6d562920dca49bb8abf1effef701a34d: log confirms PHASE3_SQL_FOUNDATION_OK, 80 codec assertions, 4,000 attempts / 390,000 slots roundtrip and legacy/rollback assertions. Synthetic role/entitlement fixtures only; no actual user data.
+- [ ] Trusted authenticated API adapter, bank publishing/manifest resolution, real Supabase staging grants/auth/API validation, concurrent request and deadline integration, formal additive migration and advisors. See [P3 technical notes](https://github.com/afsar069/akexplained-site/blob/feature/adaptive-tracking-engine/docs/adaptive-tracking-phase3.md). P3 remains unchecked.
+- P1 backup/confirmation remains open, P9 80% physical target unmet; no production change or feature activation.
