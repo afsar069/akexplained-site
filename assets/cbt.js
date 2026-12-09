@@ -2892,7 +2892,7 @@
     return Q.map(function (_, i) { return {answer:st.pick[i] === undefined ? 0 : st.pick[i]+1, elapsedMs:st.spent[i] === undefined ? null : Math.min(0xfffffffe,Math.round(st.spent[i]*1000)), marked:!!st.marked[i], seen:!!st.seen[i]}; });
   }
   function adaptiveRestore(data) {
-    if (!data || !data.attempt || data.attempt.set_id !== adaptiveGroup() || !Array.isArray(data.questions) || data.questions.length !== data.slots.length) throw Error('wrong test');
+    if (!data || !data.attempt || data.attempt.set_id !== adaptiveGroup() || (root.hasAttribute('data-notebook-revision') && data.attempt.mode !== 'revision') || !Array.isArray(data.questions) || data.questions.length !== data.slots.length) throw Error('wrong test');
     adaptiveRun=data.attempt; Q=data.questions; adaptiveFailed=false; adaptiveExpired=false;
     st={pick:{},marked:{},seen:{},spent:{},at:0,done:data.status==='completed',count:Q.length,neg:data.wrong_milli/1000,startedAt:Date.parse(adaptiveRun.started_at),endsAt:Date.now()+data.remaining_seconds*1000};
     data.slots.forEach(function (slot,i) { if(slot.answer)st.pick[i]=slot.answer-1; if(slot.marked)st.marked[i]=1; if(slot.seen)st.seen[i]=1; if(slot.elapsedMs!==null)st.spent[i]=slot.elapsedMs/1000; });
@@ -3004,6 +3004,18 @@
 
   async function startEngine() {
     var gate = window.akAdaptiveStaging;
+    // Dedicated notebook revision route must never fall through to legacy mode.
+    if (root.hasAttribute('data-notebook-revision')) {
+      if (!root.hasAttribute('data-adaptive-staging') || !gate || gate.enabled !== true) {
+        adaptiveMessage('Mistake Notebook is unavailable.'); return;
+      }
+      try {
+        adaptive = await gate.createClient();
+        var retryId = new URLSearchParams(location.search).get('attempt');
+        if (!adaptive || !retryId) { adaptiveMessage('Log in and start a revision from your Mistake Notebook.'); return; }
+        await adaptiveOpen(retryId); return;
+      } catch(e) { adaptiveMessage('Could not open this revision.'); return; }
+    }
     if (root.hasAttribute('data-adaptive-staging') && gate && gate.enabled === true) {
       try {
         adaptive = await gate.createClient();
