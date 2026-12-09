@@ -18,7 +18,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  const count=()=>Math.max(10,Math.min(max,Math.trunc(Number(e.iqCount.value)||10)));
  const show=x=>["iqSetup","iqPlay","iqResult"].forEach(k=>e[k].hidden=k!==x);
  const live=()=>!invalid&&!client.snapshot().invalidated;
- const sync=()=>{const locked=busy||!!pending;root.querySelectorAll("button,input").forEach(b=>{if(b!==retry)b.disabled=locked;});retry.hidden=!pending||busy;retry.disabled=busy;};
+ const sync=()=>{const locked=busy||!!pending;root.querySelectorAll("button,input").forEach(b=>{if(b!==retry)b.disabled=locked||b.dataset.permanentDisabled==='true';});retry.hidden=!pending||busy;retry.disabled=busy;};
  function invalidate(){if(invalid)return;invalid=true;client.invalidate();a=null;questions=[];feedback.clear();pending=null;root.textContent="Your account changed. Log in again.";}
  root.addEventListener("instant-account-change",invalidate);
  function setup(){e.iqCount.value=count();e.iqHint.textContent="Choose any number from 10 to "+max+".";e.iqSum.textContent=level()+" · "+count()+" questions";show("iqSetup");}
@@ -36,6 +36,8 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
      }else if(p.kind==="answer"){
        const r=await client.instantAnswer(p.id,p.expected,p.index,p.slot);
        if(!live())return;a=r.attempt;feedback.set(r.index,r);paint();
+     }else if(p.kind==="revision"){
+       const r=await client.startRevision(p.id,p.requestId,"both");if(!live())return;navigate("/attempt-revision-test/?attempt="+encodeURIComponent(r.id));
      }else if(p.kind==="finish"){
        a=await client.instantFinish(p.id,p.expected);if(!live())return;result();
      }
@@ -69,10 +71,10 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  function finish(){if(!live()||busy||pending||!a)return;pending={kind:"finish",id:a.id,expected:a.state_version};execute();}
  e.iqNext.onclick=()=>{if(!live()||busy||pending)return;if(i<questions.length-1){i++;paint();}else finish();};e.iqStop.onclick=finish;
  function result(){
-   show("iqResult");e.iqRRight.textContent=a.correct;e.iqRTotal.textContent=a.answered;e.iqRPct.textContent=(a.answered?Math.round(100*a.correct/a.answered):0)+"% right · "+(last?.level||"");
+   show("iqResult");e.iqRRight.textContent=a.correct;e.iqRTotal.textContent=a.answered;e.iqRPct.textContent=(a.answered?Math.round(100*a.correct/a.answered)+"% right of answered":"No questions answered")+" · "+(last?.level||"");
    e.iqRNote.textContent="Your result is saved to your account.";e.iqRSeen.textContent=a.answered+" answered · "+(a.question_count-a.answered)+" unanswered.";
    e.iqRMissed.replaceChildren();for(const [j,f] of feedback){if(f.selected_slot===f.correct_slot)continue;const q=questions[j-1],box=document.createElement("div");box.className="iq-miss";for(const t of [q.question,"Your answer: "+q.options[f.selected_slot-1],"Right answer: "+q.options[f.correct_slot-1],f.explanation||""]){const p=document.createElement("p");p.textContent=t;box.append(p);}e.iqRMissed.append(box);}
-   const rev=document.createElement("button");rev.type="button";rev.className="iq-btn";rev.textContent="Practise wrong and unanswered";rev.disabled=a.correct===a.question_count;rev.onclick=async()=>{if(!live()||busy||pending)return;busy=true;sync();try{const r=await client.startRevision(a.id,crypto.randomUUID(),"both");if(live())navigate("/attempt-revision-test/?attempt="+encodeURIComponent(r.id));}catch(error){if(live())status.textContent="Revision could not be started. Open revision history to check.";if(error?.status===401)invalidate();}finally{busy=false;if(live())sync();}};e.iqRMissed.append(rev);
+   const rev=document.createElement("button");rev.type="button";rev.className="iq-btn";rev.textContent="Practise wrong and unanswered";rev.dataset.permanentDisabled=String(a.correct===a.question_count);rev.disabled=a.correct===a.question_count;rev.onclick=()=>{if(!live()||busy||pending||a.correct===a.question_count)return;pending={kind:"revision",id:a.id,requestId:crypto.randomUUID()};execute();};e.iqRMissed.append(rev);
  }
  e.iqStart.onclick=()=>start();e.iqAgain.onclick=()=>start(last?.level,last?.count);e.iqChange.onclick=setup;
  document.addEventListener("keydown",event=>{if(!live()||busy||pending||e.iqPlay.hidden||event.ctrlKey||event.metaKey||event.altKey||/INPUT|SELECT|TEXTAREA/.test(event.target?.tagName||""))return;let k="1234".indexOf(event.key);if(k<0)k="abcd".indexOf(event.key.toLowerCase());if(k>=0)e.iqOpts.querySelector('[data-k="'+k+'"]')?.click();});
