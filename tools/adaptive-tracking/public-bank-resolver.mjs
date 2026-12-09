@@ -31,9 +31,13 @@ export function publicCatalogue(report=null){
  };
  for(const age of data("mcqSpec.json").ages){
    for(const set of age.sets||[]){
-     if(set.live!==true||(set.access&&set.access!=="free"))continue;
-     const id=age.slug+"-set-"+set.n;
-     for(const lv of set.levels||[])add(id,lv,id+"-"+lv);
+     if(set.access&&set.access!=="free")continue;
+     const id=age.slug+"-set-"+set.n, levels=set.levels||[];
+     // Match the existing mcqAges freeFilesPresent rule; a planned free
+     // slot opens automatically once all canonical level files exist.
+     const present=levels.length>0&&levels.every(lv=>valid.test(lv)&&valid.test(id)&&existsSync(join(root,"assets","questions",id+"-"+lv+".json")));
+     if(set.live!==true&&!present)continue;
+     for(const lv of levels)add(id,lv,id+"-"+lv);
    }
  }
  for(const p of data("pgtMcqLiveDays.js"))if(p.access==="free"&&typeof p.questionFile==="string"&&p.questionFile.endsWith(".json"))add(p.setId,null,p.questionFile.slice(0,-5));
