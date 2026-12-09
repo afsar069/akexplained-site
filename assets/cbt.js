@@ -247,6 +247,7 @@
 
   function fetchPaper(lv) {
     if (papers[lv]) return Promise.resolve(papers[lv]);
+    if (adaptive) return adaptivePaperMetadata(SET_ID, lv || 'all').then(function(d){ papers[lv]=d; return d; });
     var job = isGated(SET_ID) ? gatedPaper(SET_ID, lv) : getJson(srcFor(lv));
     return job.then(function (data) { papers[lv] = data; return data; });
   }
@@ -521,7 +522,7 @@
   }
 
   function begin() {
-    if (adaptive) { if (new URLSearchParams(location.search).get('only') === 'wrong') { adaptiveMessage('Wrong-only practice will be available through the new revision engine.'); return; } var ap=plan(); more=ap.more; showStart(ap); return; }
+    if (adaptive) { if (new URLSearchParams(location.search).get('only') === 'wrong') { adaptiveMessage('Wrong-only practice will be available through the new revision engine.'); return; } var ap=plan(); more=ap.more; Q=Array.from({length:ap.n},function(){return {};}); showStart(ap); return; }
     if (restored) { showSaved(); return; }
     var address = new URL(location.href);
     if (address.searchParams.get('fresh') === '1') {
@@ -578,6 +579,7 @@
   function fetchSet(sid, lv) {
     var k = sid + '|' + lv;
     if (cpapers[k]) return Promise.resolve(cpapers[k]);
+    if (adaptive) return adaptivePaperMetadata(sid,lv).then(function(d){cpapers[k]=d;return d;});
     var url = (root.getAttribute('data-src') || '').replace('{set}', sid).replace('{level}', lv);
     var job = isGated(sid) ? gatedPaper(sid, lv) : getJson(url);
     return job.then(function (d) { cpapers[k] = d; return d; });
@@ -2824,6 +2826,13 @@
 
   // Phase 5 staged bridge: existing question UI, server-authoritative completion.
   // Never calls legacy recordMany/recordRun/persistFullResult for adaptive attempts.
+  async function adaptivePaperMetadata(sid, lv) {
+    var m=await adaptive.sourceMetadata(sid,lv);
+    if(!m||m.setId!==sid||m.level!==lv||!Number.isInteger(m.count)||m.count<1||m.count>10000)throw Error('invalid source metadata');
+    // Count-only placeholders let existing plan UI compute limits. They never
+    // render questions; the immutable resume manifest replaces them on start.
+    return {setId:sid,level:lv,setName:($('#cbtTitle')&& !CUSTOM ? $('#cbtTitle').textContent : sid),setNumber:Number(sid.split('-').pop())||1,questions:Array.from({length:m.count},function(){return {};})};
+  }
   function adaptiveGroup() { return CUSTOM ? AGE + '-custom' : SET_ID; }
   function adaptiveMessage(message) {
     stopClock(); document.removeEventListener('keydown', keys); closeConfirm();
