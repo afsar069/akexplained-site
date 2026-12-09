@@ -283,6 +283,24 @@
   function studentsSection(ctx) {
     var box = el('admStudents');
     if (!box) return;
+    var staged = box.hasAttribute('data-adaptive-admin-staging') && window.akAdminAnalyticsStaging &&
+      window.akAdminAnalyticsStaging.enabled === true;
+    var changed = false, analytics = null;
+    function revokeView() {
+      if (changed) return;
+      changed = true;
+      if (analytics) analytics.invalidate();
+      box.replaceChildren();
+      var body = el('adminBody'), nav = el('adminNav'), notice = el('adminNotice');
+      hide(body); hide(nav);
+      if (notice) { notice.textContent = 'Admin access is no longer available. Log in again.'; show(notice); }
+    }
+    if (staged) {
+      if (!ctx.auth.client.auth || typeof ctx.auth.client.auth.onAuthStateChange !== 'function') { revokeView(); return; }
+      ctx.auth.client.auth.onAuthStateChange(function (event, next) {
+        if (!next || !next.user || next.user.id !== ctx.uid) revokeView();
+      });
+    }
     box.innerHTML = '<p class="small">Loading students…</p>';
 
     Promise.all([
@@ -290,6 +308,7 @@
       readAll(ctx.client, 'attempts', 'user_id, is_correct, answered_at'),
       ctx.client.from('quiz_runs').select('user_id, completed_at')
     ]).then(function (r) {
+      if (changed) return;
       if (r[0].error) { box.innerHTML = '<p class="admerr">Could not load students: ' + esc(r[0].error.message) + '</p>'; return; }
       var profiles = r[0].data || [];
       var attempts = r[1] || [];
@@ -351,7 +370,21 @@
         '<p class="small admnote">This is what the quiz records show. It does not include email addresses. "Last active" is the last time the student answered a question or finished a quiz. "Remove photo" takes down an uploaded photo and shows the student\'s ready-made picture instead; do it only for an unsuitable photo.</p>';
 
       wirePhotoRemoval(ctx, box);
+      if (staged) {
+        (async function () {
+          try {
+            var s = await ctx.auth.session();
+            if (changed || !s || !s.user || s.user.id !== ctx.uid) { revokeView(); return; }
+            var m = await import('/phase8-admin-ui.mjs');
+            if (changed) return;
+            analytics = m.mountAdminAnalytics({root:box,gate:window.akAdminAnalyticsStaging,isCurrent:function(){return !changed;},onDenied:revokeView});
+          } catch (e) {
+            if (!changed) { var msg=document.createElement('p');msg.className='small';msg.textContent='Learning analytics could not be opened.';box.appendChild(msg); }
+          }
+        })();
+      }
     }).catch(function (e) {
+      if (changed) return;
       box.innerHTML = '<p class="admerr">Could not load students: ' + esc(e && e.message ? e.message : 'unknown error') + '</p>';
     });
   }
