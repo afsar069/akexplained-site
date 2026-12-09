@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"]};
+const fields={start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -17,6 +17,13 @@ export function prepare(b,user){
  requireId(user);
  if(!b||typeof b!=="object"||Array.isArray(b)||!Object.hasOwn(fields,b.action)||Object.keys(b).length!==fields[b.action].length||Object.keys(b).some(k=>!fields[b.action].includes(k)))invalid();
  const p={p_user:user};
+ if(b.action==="startSelection"){
+   const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+   const valid=(x,n)=>typeof x==="string"&&x.length<=n&&slug.test(x);
+   if(!valid(b.setId,200)||!valid(b.level,50)||!["selected","custom"].includes(b.layout)||!Array.isArray(b.sources)||b.sources.length<1||b.sources.length>24||!Number.isInteger(b.primaryCount)||b.primaryCount<1||b.primaryCount>12||![b.primaryCount,b.primaryCount*2].includes(b.sources.length)||!Number.isInteger(b.count)||b.count<1||b.count>10000||!Number.isInteger(b.minutes)||b.minutes<1||b.minutes>120||![0,250,330].includes(b.negativeMilli)||b.sources.some(x=>!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).length!==2||!valid(x.setId,200)||!valid(x.level,50)))invalid();
+   if(new Set(b.sources.map(x=>x.setId+"|"+x.level)).size!==b.sources.length)invalid();
+   return ["adaptive_start_selection",{...p,p_request:requireId(b.requestId),p_group:b.setId,p_level:b.level,p_layout:b.layout,p_choices:b.sources,p_primary:b.primaryCount,p_count:b.count,p_minutes:b.minutes,p_negative:b.negativeMilli}];
+ }
  if(b.action==="history"){
    if(!Number.isInteger(b.limit)||b.limit<1||b.limit>50||(b.beforeTime===null)!==(b.beforeId===null)|| (b.beforeTime!==null&&(typeof b.beforeTime!=="string"||b.beforeTime.length>40||!/^\d{4}-\d{2}-\d{2}T/.test(b.beforeTime)||!Number.isFinite(Date.parse(b.beforeTime))))|| (b.setId!==null&&(typeof b.setId!=="string"||!key.test(b.setId))))invalid();
    return ["adaptive_history",{...p,p_before_time:b.beforeTime,p_before_id:b.beforeId===null?null:requireId(b.beforeId),p_limit:b.limit,p_set:b.setId}];
@@ -39,7 +46,7 @@ async function body(req){
  const reader=req.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let bytes=0,s="";
  try{while(true){const r=await reader.read();if(r.done)break;bytes+=r.value.byteLength;if(bytes>MAX_BODY){await reader.cancel();throw new ApiError(413,"payload too large");}s+=decoder.decode(r.value,{stream:true});}s+=decoder.decode();return JSON.parse(s);}catch(e){if(e instanceof ApiError)throw e;invalid();}
 }
-export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank,historyEnabled=false}){
+export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank,historyEnabled=false,selectionEnabled=false}){
  if(typeof authenticate!=="function"||typeof rpc!=="function")throw Error("missing server dependencies");
  return async req=>{
   const requestOrigin=req.headers.get("origin");
@@ -58,11 +65,7 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
     let [fn,params]=prepare(await body(req),user);
     if(["adaptive_history","adaptive_resume"].includes(fn)&&!historyEnabled)return res(503,{error:"history disabled"});
-    if(fn==="adaptive_resume"){
-      const loc=await rpc("adaptive_attempt_locator",params);
-      if(loc.error)return res(500,{error:"server error"});
-      if(!loc.data)return res(403,{error:"not allowed"});
-      const sources=loc.data.sources??[{setId:loc.data.setId,level:loc.data.level}];
+    const proof=async sources=>{
       if(!Array.isArray(sources)||sources.length<1||sources.length>24)throw Error("invalid trusted source list");
       const banks=[];
       for(const source of sources){
@@ -71,7 +74,20 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
         if(bank!==null&&(!Number.isSafeInteger(bank)||bank<1))throw Error("invalid trusted bank id");
         if(bank!==null)banks.push(bank);
       }
-      params={...params,p_public_current:[...new Set(banks)]};
+      return [...new Set(banks)];
+    };
+    if(fn==="adaptive_start_selection"){
+      if(!historyEnabled||!selectionEnabled)return res(503,{error:"selection disabled"});
+      params={...params,p_public_current:await proof(params.p_choices)};
+    }
+    const checked=selectionEnabled&&["adaptive_save","adaptive_submit","adaptive_finish","adaptive_review"].includes(fn);
+    if(fn==="adaptive_resume"||checked){
+      const loc=await rpc("adaptive_attempt_locator",{p_user:params.p_user,p_id:params.p_id});
+      if(loc.error)return res(500,{error:"server error"});
+      if(!loc.data)return res(403,{error:"not allowed"});
+      const sources=loc.data.sources??[{setId:loc.data.setId,level:loc.data.level}];
+      params={...params,p_public_current:await proof(sources)};
+      if(checked){params.p_action=fn.slice("adaptive_".length);fn="adaptive_checked_action";}
     }
     // Optional trusted server resolver, never a browser-supplied source.
     if(fn==="adaptive_start_registered"&&preparePublicBank){
@@ -113,7 +129,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }
