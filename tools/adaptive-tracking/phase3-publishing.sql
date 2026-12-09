@@ -14,6 +14,13 @@ CREATE TABLE adaptive_private.gated_bank_sources (
  set_id text NOT NULL, level text NOT NULL, source_rev integer NOT NULL,
  fingerprint text NOT NULL
 );
+CREATE TABLE adaptive_private.gated_question_sources (
+ question_version_id bigint PRIMARY KEY REFERENCES adaptive_private.question_versions,
+ set_id text NOT NULL, level text NOT NULL
+);
+ALTER TABLE adaptive_private.gated_question_sources ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON adaptive_private.gated_question_sources FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT ON adaptive_private.gated_question_sources TO service_role;
 ALTER TABLE adaptive_private.gated_publishing_config ENABLE ROW LEVEL SECURITY;
 ALTER TABLE adaptive_private.gated_bank_sources ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON adaptive_private.gated_publishing_config,adaptive_private.gated_bank_sources FROM PUBLIC,anon,authenticated;
@@ -27,7 +34,7 @@ LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE
  m public.mcq_papers; cfg adaptive_private.gated_publishing_config;
  q jsonb; oldq adaptive_private.question_versions; opts jsonb; keyslot integer;
- version_no integer; next_rev integer; bank_id bigint; fingerprint text;
+ version_no integer; next_rev integer; bank_id bigint; v_fingerprint text;
  items jsonb:='[]'::jsonb; src_access text;
 BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended('gated:'||p_set,0));
@@ -48,10 +55,10 @@ BEGIN
  IF FOUND AND src_access<>m.access THEN RAISE EXCEPTION 'source access change requires reconciliation' USING ERRCODE='22023'; END IF;
  INSERT INTO adaptive_private.source_registry VALUES(p_set,m.access,true)
  ON CONFLICT(set_id) DO UPDATE SET live=true;
- fingerprint:=encode(sha256(convert_to(jsonb_build_object('body',m.body,'duration',cfg.duration_seconds,'correct',cfg.correct_milli,'wrong',cfg.wrong_milli,'access',m.access)::text,'UTF8')),'hex');
+ v_fingerprint:=encode(sha256(convert_to(jsonb_build_object('body',m.body,'duration',cfg.duration_seconds,'correct',cfg.correct_milli,'wrong',cfg.wrong_milli,'access',m.access)::text,'UTF8')),'hex');
  SELECT g.bank_id INTO bank_id FROM adaptive_private.gated_bank_sources g
  JOIN adaptive_private.current_banks cb ON cb.bank_id=g.bank_id
- WHERE g.set_id=p_set AND g.level=p_level AND g.fingerprint=fingerprint;
+ WHERE g.set_id=p_set AND g.level=p_level AND g.fingerprint=v_fingerprint;
  IF FOUND THEN RETURN bank_id; END IF;
  FOR q IN SELECT value FROM jsonb_array_elements(m.body->'questions') LOOP
    opts:=q->'options';
@@ -73,7 +80,15 @@ BEGIN
  END LOOP;
  SELECT coalesce(max(revision),0)+1 INTO next_rev FROM adaptive_private.bank_versions WHERE set_id=p_set AND level=p_level;
  bank_id:=public.adaptive_register_bank(p_set,p_level,next_rev,'standard',cfg.duration_seconds,cfg.correct_milli,cfg.wrong_milli,items);
- INSERT INTO adaptive_private.gated_bank_sources VALUES(bank_id,p_set,p_level,m.rev,fingerprint);
+ IF EXISTS (
+  SELECT 1 FROM adaptive_private.bank_versions b CROSS JOIN LATERAL unnest(b.question_refs) ref
+  JOIN adaptive_private.gated_question_sources g ON g.question_version_id=ref
+  WHERE b.id=bank_id AND (g.set_id<>p_set OR g.level<>p_level)
+ ) THEN RAISE EXCEPTION 'question level collision' USING ERRCODE='22023'; END IF;
+ INSERT INTO adaptive_private.gated_question_sources
+ SELECT ref,p_set,p_level FROM adaptive_private.bank_versions b CROSS JOIN LATERAL unnest(b.question_refs) ref
+ WHERE b.id=bank_id ON CONFLICT(question_version_id) DO NOTHING;
+ INSERT INTO adaptive_private.gated_bank_sources VALUES(bank_id,p_set,p_level,m.rev,v_fingerprint);
  RETURN bank_id;
 END $$;
 
@@ -92,7 +107,7 @@ LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$
  LEFT JOIN adaptive_private.source_registry s ON s.set_id=q.source_set
  WHERE q.id IS NULL OR s.set_id IS NULL OR NOT s.live
  OR (s.access<>'free' AND NOT EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=s.set_id AND m.status='live' AND m.access=s.access
- AND m.level=coalesce((SELECT g.level FROM adaptive_private.gated_bank_sources g WHERE g.bank_id=b.id AND g.set_id=s.set_id),b.level)))
+ AND m.level=(SELECT g.level FROM adaptive_private.gated_question_sources g WHERE g.question_version_id=q.id AND g.set_id=s.set_id)))
  OR (s.access='paid' AND NOT (
  EXISTS(SELECT 1 FROM public.passes p WHERE p.user_id=p_user AND p.starts_at<=now() AND p.ends_at>now())
  OR EXISTS(SELECT 1 FROM public.site_access st WHERE st.free_trial_until>now())
