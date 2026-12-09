@@ -48,3 +48,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase4.test.sql
       - name: Phase 4 saved result recovery classifier
         run: node tools/adaptive-tracking/phase4-saved-result.test.mjs
+      - name: Phase 4 bounded legacy batch recovery
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase4-batch.test.sql
