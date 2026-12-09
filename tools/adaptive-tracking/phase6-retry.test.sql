@@ -65,7 +65,7 @@ BEGIN
 END $$;
 -- Verify actual service-role execution and denial to browser roles.
 SET LOCAL ROLE service_role;
-DO $ DECLARE a public.adaptive_attempts; f bigint; BEGIN
+DO $$ DECLARE a public.adaptive_attempts; f bigint; BEGIN
  SELECT bank_id INTO STRICT f FROM adaptive_private.current_banks WHERE set_id='p6-free' AND level='medium';
  a:=public.adaptive_notebook_retry('62000000-0000-0000-0000-000000000001',gen_random_uuid(),ARRAY['p6-free-q'],ARRAY[f]);
  IF a.mode<>'revision' THEN RAISE EXCEPTION 'service retry role failure'; END IF;
