@@ -72,6 +72,11 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      pending={action:submit?"submit":"save",attemptId:current.id,expected:current.state_version,...encodeSlots(slots)};
      return sendPending();
    });},
+   async finish(){return exclusive(async()=>{
+     if(pending)throw new AttemptError(409,"resolve pending save first");
+     if(!current)throw new AttemptError(409,"resume attempt first");
+     return accept(await call({action:"finish",attemptId:current.id,expected:current.state_version}),current.id);
+   });},
    async retry(){return exclusive(sendPending);},
    discardPending(){if(busy)throw new AttemptError(409,"save in progress");pending=null;current=null;},
    async review(attemptId){if(!uuid.test(attemptId))throw Error("invalid attempt ID");return call({action:"review",attemptId});},
