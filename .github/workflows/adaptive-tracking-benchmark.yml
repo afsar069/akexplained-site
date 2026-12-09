@@ -6,13 +6,16 @@ on:
       - 'tools/adaptive-tracking/**'
       - 'assets/cbt.js'
       - 'assets/instant.js'
+      - 'assets/dashboard.js'
+      - 'assets/dashboard.css'
+      - 'dashboard/index.html'
       - '.github/workflows/adaptive-tracking-benchmark.yml'
 permissions:
   contents: read
 jobs:
   benchmark:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:17
@@ -136,6 +139,10 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-student-detail.test.sql
       - name: Phase 8 analytics client validation
         run: node tools/adaptive-tracking/phase8-student-detail.test.mjs
+      - name: Build actual Eleventy dashboard for staged browser acceptance
+        run: |
+          npm ci
+          npm run build
       - name: Phase 6 real Chromium notebook UI (synthetic Auth and RPC)
         run: |
           npm install --no-save --package-lock=false playwright@1.52.0
@@ -146,3 +153,5 @@ jobs:
         run: node tools/adaptive-tracking/phase7-revision-browser.test.mjs
       - name: Phase 7 real Chromium instant quiz integration (synthetic Auth and RPC)
         run: node tools/adaptive-tracking/phase7-instant-browser.test.mjs
+      - name: Phase 8 actual built student dashboard (synthetic Auth and RPC)
+        run: node tools/adaptive-tracking/phase8-dashboard-browser.test.mjs
