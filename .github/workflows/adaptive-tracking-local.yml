@@ -7,6 +7,7 @@ on:
       - 'tools/adaptive-tracking/phase3-schema.sql'
       - 'tools/adaptive-tracking/phase3-publishing.sql'
       - 'tools/adaptive-tracking/phase3-api.mjs'
+      - 'tools/adaptive-tracking/phase4-**'
       - 'tools/adaptive-tracking/public-bank-resolver.mjs'
       - 'supabase/migrations/*_adaptive_*_candidate.sql'
       - '.github/workflows/adaptive-tracking-local.yml'
@@ -91,6 +92,10 @@ jobs:
           sleep 3
           node tools/adaptive-tracking/local-supabase.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-recovery.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-recovery.test.mjs
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
