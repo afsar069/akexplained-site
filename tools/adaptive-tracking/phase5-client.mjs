@@ -66,6 +66,30 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(pending)throw new AttemptError(409,"retry pending save or explicitly discard");
      const data=await call({action:"resume",attemptId});accept(data.attempt,attemptId);return {...data,slots:decodeSlots(current)};
    });},
+   async revisionImprovement(attemptId){
+     if(!uuid.test(attemptId))throw new AttemptError(400,"invalid attempt ID");
+     const r=await call({action:"revisionImprovement",attemptId});
+     if(r?.attempt_id!==attemptId||typeof r.comparable!=="boolean")throw new AttemptError(0,"invalid comparison");
+     if(r.comparable){
+       const keys=["matched_questions","before_correct","after_correct","baseline_wrong","baseline_unanswered","corrected_wrong","attempted_previous_skips","corrected_previous_skips","remaining_wrong","remaining_unanswered","regressed_correct"];
+       if(!keys.every(k=>Number.isInteger(r[k])&&r[k]>=0)||!uuid.test(r.parent_attempt_id)||r.matched_questions<1||r.matched_questions>1000||
+          r.before_correct!==0||r.baseline_wrong+r.baseline_unanswered!==r.matched_questions||
+          r.after_correct+r.remaining_wrong+r.remaining_unanswered!==r.matched_questions||
+          r.corrected_wrong+r.corrected_previous_skips!==r.after_correct||
+          r.corrected_wrong>r.baseline_wrong||r.corrected_previous_skips>r.attempted_previous_skips||r.attempted_previous_skips>r.baseline_unanswered||
+          r.regressed_correct!==0||r.before_accuracy_pct!==0||!Number.isFinite(r.after_accuracy_pct)||r.after_accuracy_pct<0||r.after_accuracy_pct>100||
+          Math.abs(r.after_accuracy_pct-100*r.after_correct/r.matched_questions)>.011||r.accuracy_gain_pp!==r.after_accuracy_pct)throw new AttemptError(0,"invalid comparison");
+     }
+     return r;
+   },
+   async learningTotals(){
+     const r=await call({action:"learningTotals"});
+     for(const mode of ["exam","revision","daily"]){
+       const x=r?.[mode];if(!x||!["completed_attempts","question_opportunities","answered","correct","wrong","unanswered"].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||x.correct+x.wrong!==x.answered||x.answered+x.unanswered!==x.question_opportunities||
+       (x.question_opportunities===0?x.accuracy_pct!==null:!Number.isFinite(x.accuracy_pct)||Math.abs(x.accuracy_pct-100*x.correct/x.question_opportunities)>.011))throw new AttemptError(0,"invalid learning totals");
+     }
+     return r;
+   },
    async revisionOptions(attemptId){
      if(!uuid.test(attemptId))throw new AttemptError(400,"invalid attempt ID");
      const r=await call({action:"revisionOptions",attemptId});
