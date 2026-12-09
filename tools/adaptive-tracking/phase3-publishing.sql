@@ -2,6 +2,7 @@
 -- The existing admin upload/live/draft workflow remains the source of truth.
 -- No trigger on legacy publishing, no student-supplied content or scoring rules.
 BEGIN;
+GRANT SELECT (level,rev,body) ON public.mcq_papers TO service_role;
 CREATE TABLE adaptive_private.gated_publishing_config (
  set_id text NOT NULL, level text NOT NULL,
  duration_seconds integer NOT NULL CHECK(duration_seconds BETWEEN 1 AND 86400),
@@ -39,7 +40,7 @@ DECLARE
 BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended('gated:'||p_set,0));
  SELECT * INTO cfg FROM adaptive_private.gated_publishing_config WHERE set_id=p_set AND level=p_level;
- SELECT * INTO m FROM public.mcq_papers WHERE set_id=p_set AND level=p_level FOR SHARE;
+ SELECT set_id,level,access,status,rev,body INTO m.set_id,m.level,m.access,m.status,m.rev,m.body FROM public.mcq_papers WHERE set_id=p_set AND level=p_level;
  IF NOT FOUND OR m.status IS DISTINCT FROM 'live' OR m.access NOT IN ('login','paid')
  THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
  IF m.rev IS NULL OR m.rev<1 OR m.body->>'setId' IS DISTINCT FROM p_set
@@ -137,7 +138,7 @@ BEGIN
    THEN RAISE EXCEPTION 'request conflict' USING ERRCODE='22023'; END IF;
    RETURN public.adaptive_start(p_user,p_request,a.bank_version_id,p_mode);
  END IF;
- SELECT * INTO m FROM public.mcq_papers WHERE set_id=p_set AND level=p_level;
+ SELECT set_id,level,access,status,rev,body INTO m.set_id,m.level,m.access,m.status,m.rev,m.body FROM public.mcq_papers WHERE set_id=p_set AND level=p_level;
  IF FOUND THEN
    IF m.status<>'live' OR m.access NOT IN ('login','paid') OR NOT EXISTS(SELECT 1 FROM auth.users u WHERE u.id=p_user)
    OR (m.access='paid' AND NOT (
