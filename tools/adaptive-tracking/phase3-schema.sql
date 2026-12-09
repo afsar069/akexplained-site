@@ -2,6 +2,12 @@
 -- Supabase prerequisites: auth.users, auth.uid(), public.passes, public.site_access,
 -- public.mcq_papers, anon/authenticated/service_role. Never expose adaptive_private.
 BEGIN;
+-- Existing hosted ACLs do not grant service_role these reads. Grant only
+-- the columns needed by the invoker RPCs (never auth credentials).
+GRANT SELECT (id) ON auth.users TO service_role;
+GRANT SELECT (set_id,access,status) ON public.mcq_papers TO service_role;
+GRANT SELECT (user_id,starts_at,ends_at) ON public.passes TO service_role;
+GRANT SELECT (free_trial_until) ON public.site_access TO service_role;
 CREATE SCHEMA adaptive_private;
 REVOKE ALL ON SCHEMA adaptive_private FROM PUBLIC, anon, authenticated;
 GRANT USAGE ON SCHEMA adaptive_private TO service_role;
