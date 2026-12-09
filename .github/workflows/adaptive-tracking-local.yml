@@ -37,8 +37,20 @@ jobs:
           source "$RUNNER_TEMP/adaptive-local.env"
           set +a
           case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-fixture.sql
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase3-schema.sql
+          repo="$PWD"
+          cd "$RUNNER_TEMP/adaptive-local"
+          supabase migration new --help
+          supabase migration new synthetic_entitlements
+          cp "$repo/tools/adaptive-tracking/local-supabase-fixture.sql" "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
+          sleep 1
+          supabase migration new adaptive_tracking_candidate
+          cp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$(find supabase/migrations -name '*_adaptive_tracking_candidate.sql')"
+          supabase migration up --help
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE3_LOCAL_MIGRATION_REPLAY_OK"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
           GRANT SELECT ON auth.users TO service_role;
           INSERT INTO adaptive_private.source_registry VALUES ('local-free','free',true),('local-paid','paid',true),('local-short','free',true);
