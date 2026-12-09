@@ -18,6 +18,10 @@ const rpc=async(fn,p)=>{
  if(fn==="adaptive_attempt_locator")return {data:a&&p.p_user===u?{sources:source}:null};
  if(fn==="adaptive_history")return {data:{items:[...records.values()].filter(x=>x.a.user_id===p.p_user&&x.a.set_id===p.p_set).map(x=>({...x.a,status:x.a.completed_at?"completed":"in_progress"})),next_cursor:null}};
  if(fn==="adaptive_resume")return {data:{attempt:a.a,questions:a.q,status:a.a.completed_at?"completed":"in_progress",remaining_seconds:120,wrong_milli:0,correct_milli:1000,level:"medium"}};
+ if(fn==="adaptive_revision_improvement"){
+   if(!a||p.p_user!==u)return {error:{code:"42501"}};
+   return {data:{attempt_id:a.a.id,parent_attempt_id:parent,criteria:"both",comparable:true,matched_questions:2,before_correct:0,after_correct:1,baseline_wrong:1,baseline_unanswered:1,corrected_wrong:1,attempted_previous_skips:0,corrected_previous_skips:0,remaining_wrong:0,remaining_unanswered:1,regressed_correct:0,before_accuracy_pct:0,after_accuracy_pct:50,accuracy_gain_pp:50}};
+ }
  if(fn==="adaptive_attempt_revision_options"){
    if(delay)await new Promise(r=>{const timer=setTimeout(r,15000);releaseOptions=()=>{clearTimeout(timer);r();};optionsEntered?.();});
    if(deny)return {error:{code:"42501"}};
@@ -78,7 +82,7 @@ try{
  await p.getByRole("button",{name:"Retry same request"}).click();await p.waitForURL("**/attempt-revision-test/?attempt=*");await p.locator("#cbtQ").waitFor();
  assert.deepEqual(starts.at(-1),starts.at(-2));assert.equal(starts.at(-1).p_criteria,"both");assert.equal(await p.locator("#cbtQ").textContent(),"Synthetic wrong question");
  await p.locator("#cbtOpts label.cbt-opt").first().click();await p.getByText("Saved to your account.",{exact:true}).waitFor();
- await p.getByRole("button",{name:"Submit the test"}).click();await p.getByRole("button",{name:"Submit test",exact:true}).click();await p.getByText("Your Revision Score Board").waitFor();await p.getByRole("button",{name:"Practise Unanswered Questions (1)"}).waitFor();assert.equal(await p.evaluate(()=>window.__legacyWrites),0);assert.equal(records.get(parent).a.answers,"201");
+ await p.getByRole("button",{name:"Submit the test"}).click();await p.getByRole("button",{name:"Submit test",exact:true}).click();await p.getByText("Your Revision Score Board").waitFor();await p.getByRole("button",{name:"Practise Unanswered Questions (1)"}).waitFor();await p.locator("#cbtImprovement").getByText("0 / 2 before · 1 / 2 after (+50 percentage points).",{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__legacyWrites),0);assert.equal(records.get(parent).a.answers,"201");
  await p.getByRole("button",{name:"My test history"}).click();await p.getByText("My test history",{exact:true}).waitFor();await p.getByRole("button",{name:/View result/}).first().click();await p.getByText("Your Revision Score Board").waitFor();
  const d=await page(1280);await d.goto(base+"/result/?attempt="+parent);await d.getByRole("button",{name:"Practise Wrong Questions (1)"}).click();await d.waitForURL("**/attempt-revision-test/?attempt=*");await d.locator("#cbtQ").waitFor();assert.equal(starts.at(-1).p_criteria,"wrong");assert.ok(await d.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await d.evaluate(()=>window.__logout());await d.getByText("Your account changed. Log in again.").waitFor();assert.equal(await d.locator("#cbtQ").count(),0);
  const skip=await page(375);await skip.goto(base+"/result/?attempt="+parent);await skip.getByRole("button",{name:"Practise Unanswered Questions (1)"}).click();await skip.waitForURL("**/attempt-revision-test/?attempt=*");await skip.locator("#cbtQ").waitFor();assert.equal(starts.at(-1).p_criteria,"unanswered");assert.equal(await skip.locator("#cbtQ").textContent(),"Synthetic skipped question");
