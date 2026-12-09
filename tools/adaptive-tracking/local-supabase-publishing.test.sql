@@ -32,6 +32,12 @@ BEGIN
  UPDATE public.mcq_papers SET status='live' WHERE set_id='fixture-gated' AND level='medium';
  UPDATE public.passes SET ends_at=now()-interval '1 second' WHERE user_id=u;
  BEGIN PERFORM public.adaptive_review(u,a.id); RAISE EXCEPTION 'expired review'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ -- No explicit config: existing CBT defaults apply automatically.
+ INSERT INTO public.mcq_papers(set_id,level,access,status,rev,body) VALUES('fixture-default','medium','login','live',1,jsonb_set(jsonb_set(body,'{setId}','"fixture-default"'),'{questions,0,id}','"fixture-default-m-1"'));
+ b:=public.adaptive_start_registered(v,gen_random_uuid(),'fixture-default','medium','exam');
+ IF b.deadline-b.started_at<>interval '5 minutes' THEN RAISE EXCEPTION 'default duration mismatch'; END IF;
+ b:=public.adaptive_submit(v,b.id,0,'2',decode('00000001','hex'),B'0',B'1');
+ IF b.score_milli<>0 THEN RAISE EXCEPTION 'default penalty mismatch'; END IF;
  free_bank:=public.adaptive_publish_free_bank(body,'standard',600,1000,0);
  IF public.adaptive_publish_free_bank(body,'standard',600,1000,0)<>free_bank THEN RAISE EXCEPTION 'public replay mismatch'; END IF;
  b:=public.adaptive_start_registered(v,gen_random_uuid(),'fixture-public','medium','exam');
