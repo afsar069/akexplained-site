@@ -22,7 +22,7 @@
     <p class="ltx-back"><a href="{{ series.back }}">&larr; All {{ unitsWord }}</a></p>
     <h2>Chapters in this {{ unitWord | lower }}</h2>
     <p>{% if series.note %}{{ series.note }}{% else %}{% if part.count == 1 %}One chapter{% else %}{{ part.count }} chapters{% endif %}, in order. Each chapter is one article. It opens with the thinkers of that school, and every name leads to a page of its own.{% endif %}</p>
-    <ol class="grid ltx-chcards">{{ chcards(part.chapters) }}
+    <ol class="grid ltx-chcards{% if series.name == "Literary Theory" %} ltx-chcards-theory{% endif %}">{{ chcards(part.chapters, "Chapter", series.name == "Literary Theory") }}
     </ol>
     {%- if part.liveCount == 0 %}
     <p class="meta" style="margin-top:16px">Articles coming soon</p>
