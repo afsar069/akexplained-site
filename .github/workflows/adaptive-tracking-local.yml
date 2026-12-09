@@ -1,0 +1,58 @@
+name: Adaptive tracking free local Supabase
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/local-supabase*'
+      - 'tools/adaptive-tracking/phase3-schema.sql'
+      - 'tools/adaptive-tracking/phase3-api.mjs'
+      - '.github/workflows/adaptive-tracking-local.yml'
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install local CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/adaptive-bin"
+          curl -fsSL https://github.com/supabase/cli/releases/download/v2.79.0/supabase_linux_amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/adaptive-bin" supabase
+          echo "$RUNNER_TEMP/adaptive-bin" >> "$GITHUB_PATH"
+      - name: Initialize disposable project
+        run: |
+          mkdir -p "$RUNNER_TEMP/adaptive-local"
+          cd "$RUNNER_TEMP/adaptive-local"
+          supabase --version
+          supabase init --help
+          supabase init
+          supabase start --help
+          supabase start -x studio,imgproxy,inbucket,storage-api,realtime,edge-runtime,logflare,vector,supavisor
+          supabase status --help
+          supabase status -o env > "$RUNNER_TEMP/adaptive-local.env"
+      - name: Apply synthetic fixture and schema
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-fixture.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase3-schema.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          GRANT SELECT ON auth.users TO service_role;
+          INSERT INTO adaptive_private.source_registry VALUES ('local-free','free',true),('local-paid','paid',true);
+          INSERT INTO public.mcq_papers VALUES ('local-paid','medium','paid','live');
+          SELECT public.adaptive_register_bank('local-free','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q1","source_set":"local-free","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}},{"stable_id":"local-q2","source_set":"local-free","version":1,"correct_slot":2,"body":{"options":["A","B","C","D"]}}]');
+          SELECT public.adaptive_register_bank('local-paid','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q3","source_set":"local-paid","version":1,"correct_slot":3,"body":{"options":["A","B","C","D"]}}]');
+          NOTIFY pgrst, 'reload schema';
+          SQL
+          sleep 3
+          node tools/adaptive-tracking/local-supabase.test.mjs
+      - name: Stop disposable project
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/adaptive-local/supabase" ]; then
+            cd "$RUNNER_TEMP/adaptive-local"
+            supabase stop --no-backup
+          fi
