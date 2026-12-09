@@ -89,6 +89,10 @@ try{
  await q.getByRole("button",{name:"Review answers"}).click();await q.getByRole("heading",{name:"Review your answers"}).waitFor();
  assert.equal(await q.locator(".cbt-review").count(),10);
  await q.getByRole("button",{name:"My test history"}).click();await q.getByRole("button",{name:/View result/}).first().waitFor();
+ await q.getByRole("button",{name:"Older saved test summaries"}).click();
+ await q.getByRole("heading",{name:"Older saved test summaries"}).waitFor();
+ assert.ok(trace.some(t=>t.action==="legacyHistory"&&t.status===200));
+ await q.getByRole("button",{name:"My test history"}).click();
  assert.equal(legacyLoads.length,0,"signed-in flow fetched legacy question file");
  // Revoke the actual local session and trigger the site auth event.
  const logout=await fetch(root+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+first.accessToken}});
