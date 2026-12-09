@@ -51,6 +51,49 @@ export function publicCatalogue(report=null){
  if(report)for(const file of readdirSync(join(root,"assets","questions")).filter(f=>f.endsWith(".json")).sort())if(!considered.has(file))report.push({file,status:"not_in_trusted_cbt_catalogue"});
  return map;
 }
+// Canonical instant quiz pages are the allowlist. Do not scan arbitrary JSON
+// or trust a browser path. UP AP PYQ is a public quick quiz, not a paid CBT.
+export function instantCatalogue(){
+ const map=new Map(),gated=new Set(data("paperCatalog.json").papers.map(p=>p.setId));
+ const add=(bank,level,file,examId,max)=>{
+   const id="iq-"+bank;
+   if(!valid.test(bank)||!valid.test(level)||gated.has(id))fail("invalid instant source");
+   const d=JSON.parse(readFileSync(join(root,file),"utf8"));
+   if(d.bankId!==bank||d.level!==level||!Number.isInteger(d.rev)||d.rev<1||!Array.isArray(d.questions)||!d.questions.length)fail("invalid instant metadata: "+bank);
+   if(d.questions.some(q=>!q||typeof q.id!=="string"||!q.id||typeof q.question!=="string"||!q.question.trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>typeof o!=="string"||!o.trim())||new Set(q.options).size!==4||!Number.isInteger(q.correct_option_id)||q.correct_option_id<0||q.correct_option_id>3))fail("unsupported instant questions: "+bank+"/"+level);
+   if(new Set(d.questions.map(q=>q.id)).size!==d.questions.length)fail("duplicate instant IDs");
+   const body={...d,setId:id};
+   const k=key(id,level);if(map.has(k))fail("ambiguous instant source");
+   map.set(k,{file,id,level,body,pace:60,examId,max});
+ };
+ for(const bank of readdirSync(join(root,"quizzes","daily"),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort()){
+   if(!valid.test(bank))continue;
+   const page=join(root,"quizzes","daily",bank,"index.html");
+   if(!existsSync(page))continue;
+   const html=readFileSync(page,"utf8");
+   if(!html.includes("data-iq"))continue;
+   if(!html.includes('data-bank="'+bank+'"')||!html.includes('data-src="/assets/instant/'+bank+'-{level}.json"'))fail("unexpected instant page: "+bank);
+   for(const level of ["easy","hard"])add(bank,level,"assets/instant/"+bank+"-"+level+".json",null,50);
+ }
+ const ap=readFileSync(join(root,"exams/state-psc/up-assistant-professor/english-pyq-2026/index.njk"),"utf8");
+ if(!ap.includes('data-bank="up-ap-english-2026"')||!ap.includes('data-levels="paper"')||!ap.includes('data-src="/assets/questions/up-ap-english-2026.json"'))fail("unexpected UP AP instant page");
+ add("up-ap-english-2026","paper","assets/questions/up-ap-english-2026.json","state-psc",90);
+ return map;
+}
+export function combinedPublicCatalogue(){
+ const c=publicCatalogue();
+ for(const [k,item] of instantCatalogue()){
+   if(c.has(k))fail("instant/CBT catalogue collision");
+   c.set(k,item);
+ }
+ const ids=new Map();
+ for(const x of c.values())for(const q of x.body.questions){
+   if(ids.has(q.id)&&ids.get(q.id)!==x.id)fail("cross-source stable question collision: "+q.id);
+   ids.set(q.id,x.id);
+ }
+ return c;
+}
+
 export function resolvePublicBank(catalogue,setId,level){
  const item=catalogue.get(key(setId,level));
  if(!item)return null;
@@ -58,11 +101,11 @@ export function resolvePublicBank(catalogue,setId,level){
  const duration=60*Math.max(5,Math.min(120,Math.round(n*item.pace/60)));
  return {p_body:item.body,p_kind:"standard",p_duration:duration,p_correct:1000,p_wrong:0};
 }
-export function localPublicPublisher({url,serviceKey,fetcher=fetch}){
+export function localPublicPublisher({url,serviceKey,fetcher=fetch,includeInstant=false}){
  const base=new URL(url);
  if(base.protocol!=="http:"||!["localhost","127.0.0.1"].includes(base.hostname)||base.pathname!=="/"||base.username||base.password||base.search||base.hash||!serviceKey)
    fail("staging publisher accepts local endpoints only");
- const catalogue=publicCatalogue();
+ const catalogue=includeInstant?combinedPublicCatalogue():publicCatalogue();
  return async (setId,level)=>{
    const params=resolvePublicBank(catalogue,setId,level);
    if(!params)return null;
