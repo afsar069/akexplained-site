@@ -18,7 +18,7 @@ BEGIN
  a:=public.adaptive_start_registered(u,request,'fixture-gated','medium','exam');
  old_bank:=a.bank_version_id;
  IF public.adaptive_sync_gated_bank('fixture-gated','medium')<>old_bank THEN RAISE EXCEPTION 'registration not idempotent'; END IF;
- UPDATE public.mcq_papers SET rev=2,body=jsonb_set(jsonb_set(body,'{rev}','2'),'{questions,0,correct_option_id}','3') WHERE set_id='fixture-gated' AND level='medium';
+ UPDATE public.mcq_papers AS m SET rev=2,body=jsonb_set(jsonb_set(m.body,'{rev}','2'),'{questions,0,correct_option_id}','3') WHERE set_id='fixture-gated' AND level='medium';
  b:=public.adaptive_start_registered(u,gen_random_uuid(),'fixture-gated','medium','exam'); new_bank:=b.bank_version_id;
  IF new_bank=old_bank OR (SELECT count(*) FROM adaptive_private.question_versions WHERE source_set='fixture-gated')<>3 THEN RAISE EXCEPTION 'version reuse failed'; END IF;
  IF (public.adaptive_start_registered(u,request,'fixture-gated','medium','exam')).bank_version_id<>old_bank THEN RAISE EXCEPTION 'old request lost original bank'; END IF;
