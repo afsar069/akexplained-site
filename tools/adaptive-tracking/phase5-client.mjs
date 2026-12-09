@@ -22,6 +22,31 @@ export function decodeSlots(a){
  t.length!==8*n||!/^[0-9a-f]+$/i.test(t)||typeof a.marked!=="string"||typeof a.seen!=="string"||a.marked.length!==n||a.seen.length!==n||!/^[01]+$/.test(a.marked)||!/^[01]+$/.test(a.seen))throw Error("invalid saved state");
  return Array.from({length:n},(_,i)=>{const ms=parseInt(t.slice(i*8,i*8+8),16);return {answer:Number(a.answers[i]),elapsedMs:ms===0xffffffff?null:ms,marked:a.marked[i]==="1",seen:a.seen[i]==="1"};});
 }
+// Analytics are read-only and never change the active attempt or pending save.
+const counts=(x,keys)=>!!x&&keys.every(k=>Number.isSafeInteger(x[k])&&x[k]>=0);
+const ratio=(v,n,d)=>d===0?v===null:Number.isFinite(v)&&v>=0&&v<=100&&Math.abs(v-100*n/d)<=.011;
+const validDate=v=>typeof v==="string"&&Number.isFinite(Date.parse(v));
+function validModes(r){return ["exam","revision","daily"].every(mode=>{const x=r?.[mode];return counts(x,["completed_attempts","question_opportunities","answered","correct","wrong","unanswered"])&&x.correct+x.wrong===x.answered&&x.answered+x.unanswered===x.question_opportunities&&ratio(x.accuracy_pct,x.correct,x.question_opportunities);});}
+function validOverview(r){
+ const h=r?.historical_unique,m=r?.notebook,l=r?.legacy_claims,d=r?.recent_30d,c=r?.recent_linked_revision;
+ return r?.schema_version===1&&validModes(r.mode_totals)&&
+ counts(h,["unique_assigned","unique_answered","latest_answer_correct","latest_registered_version_answered","latest_registered_version_correct"])&&h.unique_answered<=h.unique_assigned&&h.latest_answer_correct<=h.unique_answered&&h.latest_registered_version_answered<=h.unique_answered&&h.latest_registered_version_correct<=Math.min(h.latest_answer_correct,h.latest_registered_version_answered)&&
+ counts(m,["unique_mistakes","unresolved","repeated_unresolved","mastered","removed","kept"])&&m.unresolved+m.mastered+m.removed===m.unique_mistakes&&m.repeated_unresolved<=m.unresolved&&m.kept<=m.unique_mistakes-m.removed&&
+ counts(l,["answer_claims","run_claims","result_claims"])&&l.server_scored===false&&
+ counts(d,["completed_attempts","active_utc_days","question_opportunities","answered","correct"])&&d.correct<=d.answered&&d.answered<=d.question_opportunities&&d.active_utc_days<=Math.min(31,d.completed_attempts)&&(d.completed_attempts===0?d.last_completed_at===null:validDate(d.last_completed_at))&&
+ counts(c,["linked_attempts_considered","comparable_attempts","matched_opportunities","corrected_wrong","corrected_unanswered"])&&c.comparable_attempts<=c.linked_attempts_considered&&c.linked_attempts_considered<=10&&c.corrected_wrong+c.corrected_unanswered<=c.matched_opportunities&&ratio(c.selected_subset_accuracy_pct,c.corrected_wrong+c.corrected_unanswered,c.matched_opportunities);
+}
+function validDetail(r,mode){
+ if(r?.schema_version!==1||r.mode!==mode||r.min_unique_answers!==3||r.strength_threshold_pct!==70||r.coverage_available!==false||r.coverage_reason!=="current_accessible_pool_not_verified")return false;
+ const group=(g,untagged=false)=>counts(g,["opportunities","answered","correct","unanswered","unique_answered","latest_correct"])&&g.correct<=g.answered&&g.answered+g.unanswered===g.opportunities&&g.unique_answered<=g.answered&&g.latest_correct<=g.unique_answered&&ratio(g.latest_accuracy_pct,g.latest_correct,g.unique_answered)&&
+ (untagged?g.group_id===null&&g.assessment==="untagged":typeof g.group_id==="string"&&g.group_id.length>0&&g.assessment===(g.unique_answered<3?"insufficient":10*g.latest_correct>=7*g.unique_answered?"strength":"needs_practice"));
+ for(const key of ["topic","writer","period"]){const x=r.taxonomy?.[key];if(!counts(x,["group_count"])||!Array.isArray(x.groups)||x.groups.length!==Math.min(20,x.group_count)||new Set(x.groups.map(g=>g?.group_id)).size!==x.groups.length||!x.groups.every(g=>group(g))||(x.untagged!==null&&!group(x.untagged,true)))return false;}
+ const t=r.timing;if(!counts(t,["answered_slots","recorded_slots","unknown_slots"])||t.client_reported!==true||t.recorded_slots+t.unknown_slots!==t.answered_slots||(t.recorded_slots===0?t.mean_ms!==null:!Number.isFinite(t.mean_ms)||t.mean_ms<0||t.mean_ms>4294967294))return false;
+ const days=r.trend_utc_28d;if(!Array.isArray(days)||days.length!==28||!days.every((d,i)=>typeof d?.day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.day)&&validDate(d.day)&&(!i||Date.parse(d.day)-Date.parse(days[i-1].day)===86400000)&&counts(d,["completed_attempts","opportunities","answered","correct"])&&d.correct<=d.answered&&d.answered<=d.opportunities&&ratio(d.accuracy_pct,d.correct,d.opportunities)))return false;
+ const pairs=r.same_bank_exam_pairs;if(!Array.isArray(pairs)||pairs.length>10||(mode!=="exam"&&pairs.length)||!pairs.every(p=>counts(p,["question_count","previous_correct","correct"])&&p.question_count>0&&p.previous_correct<=p.question_count&&p.correct<=p.question_count&&validDate(p.completed_at)&&validDate(p.previous_at)&&Date.parse(p.completed_at)>=Date.parse(p.previous_at)&&Number.isFinite(p.gain_pp)&&Math.abs(p.gain_pp-100*(p.correct-p.previous_correct)/p.question_count)<=.011))return false;
+ return true;
+}
+
 export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
  if(!uuid.test(ownerId)||typeof session!=="function"||typeof endpoint!=="string"||!endpoint)throw Error("invalid configuration");
  let current=null,pending=null,busy=false,invalidated=false;
@@ -115,6 +140,17 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
           r.regressed_correct!==0||r.before_accuracy_pct!==0||!Number.isFinite(r.after_accuracy_pct)||r.after_accuracy_pct<0||r.after_accuracy_pct>100||
           Math.abs(r.after_accuracy_pct-100*r.after_correct/r.matched_questions)>.011||r.accuracy_gain_pp!==r.after_accuracy_pct)throw new AttemptError(0,"invalid comparison");
      }
+     return r;
+   },
+   async studentOverview(){
+     const r=await call({action:"studentOverview"});
+     if(!validOverview(r))throw new AttemptError(0,"invalid student overview");
+     return r;
+   },
+   async studentDetail(mode="exam"){
+     if(!["exam","revision","daily"].includes(mode))throw new AttemptError(400,"invalid mode");
+     const r=await call({action:"studentDetail",mode});
+     if(!validDetail(r,mode))throw new AttemptError(0,"invalid student detail");
      return r;
    },
    async learningTotals(){
