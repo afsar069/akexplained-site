@@ -57,7 +57,7 @@ RESET ROLE;
 SELECT 'PHASE3_TRUSTED_PUBLISHING_OK' AS result;
 -- Exercise the actual service role (not postgres) with restricted legacy ACLs.
 SET ROLE service_role;
-DO $
+DO $$
 DECLARE u uuid; a public.adaptive_attempts;
 BEGIN
  SELECT user_id INTO STRICT u FROM public.adaptive_attempts WHERE set_id='fixture-default';
@@ -69,6 +69,6 @@ BEGIN
  a:=public.adaptive_submit(u,a.id,0,'1',decode('00000001','hex'),B'0',B'1');
  IF a.score_milli<>1000 OR public.adaptive_review(u,a.id)->0->>'correct_slot'<>'1'
  THEN RAISE EXCEPTION 'service role scoring mismatch'; END IF;
-END $;
+END $$;
 RESET ROLE;
 SELECT 'PHASE3_PUBLISHING_SERVICE_ROLE_OK' AS result;
