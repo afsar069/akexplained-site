@@ -33,6 +33,8 @@ BEGIN
  IF p_user IS NULL OR NOT EXISTS(SELECT 1 FROM auth.users WHERE id=p_user) THEN
    RAISE EXCEPTION 'unknown account' USING ERRCODE='42501';
  END IF;
+ -- Serialize maintenance across accounts: legacy primary keys are global.
+ PERFORM pg_advisory_xact_lock(hashtextextended('adaptive-legacy-maintenance-v1',0));
  PERFORM pg_advisory_xact_lock(hashtextextended('legacy-recovery:'||p_user::text,0));
  -- No cross-account matching, no join of answer events to run summaries.
  WITH a AS MATERIALIZED (SELECT id AS legacy_id,user_id,question_id,topic_id,period_id,is_correct,source,answered_at FROM public.attempts WHERE user_id=p_user),
