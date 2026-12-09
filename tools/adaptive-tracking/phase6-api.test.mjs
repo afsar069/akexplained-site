@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
+const u="63000000-0000-0000-0000-000000000001",v="63000000-0000-0000-0000-000000000002";
+const origin="https://staging.example.test",token="synthetic.valid.token";
+const list={action:"notebook",source:null,state:"active",after:null,limit:20,topic:null,period:null,writer:null,untagged:false,exam:"pgt"};
+const retry={action:"notebookRetry",requestId:v,items:["q1","q2"]};
+const set={action:"notebookSet",stableId:"q1",operation:"remove"};
+const legacy={action:"notebookLegacy",after:null,limit:20};
+let owner=u,locError=null,locData=[{setId:"free-set",level:"medium"},{setId:"paid-set",level:"medium"}],calls=[],proofs=[],rpcError=null;
+const rpc=async (fn,p)=>{calls.push({fn,p});if(fn==="adaptive_notebook_sources")return locError?{error:locError}:{data:locData};if(fn==="adaptive_attempt_locator")return {data:{sources:locData}};return rpcError?{error:rpcError}:{data:{ok:true}};};
+const options={enabled:true,origin,authenticate:async t=>t===token?owner:null,rpc,historyEnabled:true,selectionEnabled:true,notebookEnabled:true,publicExamMap:()=>({"free-set":"pgt"}),preparePublicBank:async(s,l)=>{proofs.push([s,l]);return s==="free-set"?7:null;}};
+const handler=createHandler(options);
+async function check(status,payload,h=handler,headers={}){
+ const r=await h(new Request(origin+"/adaptive",{method:"POST",headers:{authorization:"Bearer "+token,origin,"content-type":"application/json",...headers},body:JSON.stringify(payload)}));
+ assert.equal(r.status,status,JSON.stringify(payload));assert.equal(r.headers.get("cache-control"),"no-store");return r.json();
+}
+await check(503,list,createHandler({...options,notebookEnabled:false}));
+await check(503,retry,createHandler({...options,selectionEnabled:false}));
+await check(503,retry,createHandler({...options,historyEnabled:false}));
+await check(401,list,handler,{authorization:"Bearer revoked.fake.token"});
+owner=null;await check(401,set);owner=u;
+assert.equal(calls.length,0);
+for(const b of [{...list,p_user:v},{...list,publicExamMap:{}},{...retry,source:"free-set"},{...retry,p_public_current:[7]},{...retry,items:["q1","q1"]},{...retry,items:[]},{...retry,items:Array(51).fill("x")},{...retry,items:[""]},{...retry,items:[null]},{...set,operation:"mastered"},{...list,limit:51},{...list,untagged:true,topic:"x"},{...legacy,after:""}])await check(400,b);
+assert.equal(calls.length,0);
+await check(200,list);assert.deepEqual(calls.at(-1),{fn:"adaptive_notebook_filtered",p:{p_user:u,p_source:null,p_state:"active",p_after:null,p_limit:20,p_topic:null,p_period:null,p_writer:null,p_untagged:false,p_exam:"pgt",p_public_exams:{"free-set":"pgt"}}});
+await check(200,set);assert.deepEqual(calls.at(-1),{fn:"adaptive_notebook_set",p:{p_user:u,p_stable:"q1",p_action:"remove"}});
+await check(200,legacy);assert.deepEqual(calls.at(-1),{fn:"adaptive_notebook_legacy",p:{p_user:u,p_after:null,p_limit:20}});
+await check(200,retry);assert.deepEqual(calls.slice(-2),[{fn:"adaptive_notebook_sources",p:{p_user:u,p_request:v,p_items:["q1","q2"]}},{fn:"adaptive_notebook_retry",p:{p_user:u,p_request:v,p_items:["q1","q2"],p_public_current:[7]}}]);assert.deepEqual(proofs,[["free-set","medium"],["paid-set","medium"]]);
+owner=v;await check(200,retry);assert.equal(calls.at(-1).p.p_user,v);owner=u;
+for(const [code,status] of [["42501",403],["PT409",409],["22023",400],["XX000",500]]){locError={code,message:"secret"};const n=calls.length,p=proofs.length;assert.ok(!JSON.stringify(await check(status,retry)).includes("secret"));assert.equal(calls.length,n+1);assert.equal(proofs.length,p);}locError=null;
+locData=[];await check(403,retry);
+locData=[{setId:"../private",level:"medium"}];await check(500,retry);
+locData=[{setId:"free-set",level:"medium"},{setId:"paid-set",level:"medium"}];
+await check(500,retry,createHandler({...options,preparePublicBank:undefined}));
+await check(500,list,createHandler({...options,publicExamMap:undefined}));
+rpcError={code:"42501",message:"secret"};assert.ok(!JSON.stringify(await check(403,retry)).includes("secret"));rpcError=null;
+await check(200,{action:"review",attemptId:v});assert.equal(calls.at(-1).fn,"adaptive_checked_action");assert.deepEqual(calls.at(-1).p.p_public_current,[7]);
+const sent=[];let session=true;
+const jwt="synthetic."+btoa(JSON.stringify({sub:u,session_id:v})).replace(/=/g,"")+".signature";
+const deps=supabaseDependencies({url:"https://synthetic.supabase.example",anonKey:"anon-test",serviceKey:"service-test",fetcher:async(url,opts)=>{sent.push({url,opts});return new Response(JSON.stringify(url.endsWith("/auth/v1/user")?{id:u}:url.endsWith("/adaptive_session_active")?session:{ok:true}),{status:200});}});
+assert.equal(await deps.authenticate(jwt),u);session=false;assert.equal(await deps.authenticate(jwt),null);
+for(const fn of ["adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy"]){await deps.rpc(fn,{p_user:u});assert.equal(sent.at(-1).url,"https://synthetic.supabase.example/rest/v1/rpc/"+fn);assert.equal(sent.at(-1).opts.headers.apikey,"service-test");}
+await assert.rejects(()=>deps.rpc("adaptive_register_bank",{}));
+console.log("PHASE6_NOTEBOOK_AUTH_API_OK");
