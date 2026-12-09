@@ -40,7 +40,7 @@ BEGIN
  a:=public.adaptive_save(u,a.id,0,'13',decode('0000000100000002','hex'),B'00',B'11');
  b:=public.adaptive_save(u,a.id,0,'13',decode('0000000100000002','hex'),B'00',B'11');
  IF a.state_version<>1 OR b.state_version<>1 THEN RAISE EXCEPTION 'save replay mismatch'; END IF;
- BEGIN PERFORM public.adaptive_save(u,a.id,0,'12',decode('0000000100000002','hex'),B'00',B'11'); RAISE EXCEPTION 'stale accepted'; EXCEPTION WHEN serialization_failure THEN NULL; END;
+ BEGIN PERFORM public.adaptive_save(u,a.id,0,'12',decode('0000000100000002','hex'),B'00',B'11'); RAISE EXCEPTION 'stale accepted'; EXCEPTION WHEN SQLSTATE 'PT409' THEN NULL; END;
  BEGIN PERFORM public.adaptive_finish(v,a.id,1); RAISE EXCEPTION 'foreign finish allowed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  a:=public.adaptive_finish(u,a.id,1); b:=public.adaptive_finish(u,a.id,1);
  IF a.correct<>1 OR a.answered<>2 OR a.score_milli<>750 OR a.state_version<>2 OR b.state_version<>2 THEN RAISE EXCEPTION 'score/replay mismatch'; END IF;
