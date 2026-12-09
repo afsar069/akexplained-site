@@ -77,7 +77,14 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     if(r.status===401||r.status===403)return null;
     if(!r.ok)throw Error("auth service unavailable");
     const u=await r.json();
-    return u.is_anonymous===true?null:u.id;
+    if(u.is_anonymous===true||typeof u.id!=="string"||!uuid.test(u.id))return null;
+    // The token was validated by Auth above; decoding here is ONLY to extract its session ID.
+    let claims;
+    try{const part=token.split(".")[1];claims=JSON.parse(atob(part.replace(/-/g,"+").replace(/_/g,"/")));}catch{return null;}
+    if(claims.sub!==u.id||typeof claims.session_id!=="string"||!uuid.test(claims.session_id))return null;
+    const session=await fetcher(root+"/rest/v1/rpc/adaptive_session_active",{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify({p_user:u.id,p_session:claims.session_id})});
+    if(!session.ok)throw Error("session verification unavailable");
+    return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
     if(!["adaptive_start_registered","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review"].includes(fn))throw Error("unapproved RPC");
