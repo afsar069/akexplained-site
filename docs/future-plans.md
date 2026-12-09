@@ -289,3 +289,12 @@ P1 remains unchecked; no production rollout permitted. Phase 2 design/benchmark 
   ```
 
 Security/recovery acceptance tests in staging remain part of P10. Production activation is still prohibited under section 9.4; do not mark P1 complete until its remaining recovery and backup checks are resolved or the owner explicitly accepts a documented historical gap. No runtime code, schema, policy, score or ranking changes were made in this follow-up.
+
+### 9.7 Phase 2 — started 2026-12-09 (PARTIAL)
+
+Development branch: `feature/adaptive-tracking-engine`. Production remains unchanged. P1 backup and ownership/reset confirmation remain open.
+
+- [x] Draft logical model for compact attempt storage, immutable question versions, custom order manifests, sparse notebook overrides, legacy import ledger, access control, indexes and rollback. See [Phase 2 design](https://github.com/afsar069/akexplained-site/blob/feature/adaptive-tracking-engine/docs/adaptive-tracking-phase2.md), commit `2030ade6d4e2cd16f00fb4e346bb8276f1115f30`.
+- [x] Execute read-only synthetic payload benchmark (50, 90, 100, 150 questions, fixed/custom modes) using `pg_column_size`. Fixed payload savings 95.63–95.89%, custom 92.54–92.84% against verbose synthetic JSONB, not actual on-disk usage. Script commit `7830315a260b9609eae102daf5bd6ce3d6b9a689`. No student data included.
+- [ ] Execute lean JSON baseline comparison; script committed as `29ce8f6e17f11cda64bb173b203c6745a847da0a`, Supabase connector returned unavailable twice.
+- [ ] Verify physical storage including TOAST compression, indexes, common metadata, version snapshots and notebook/legacy overhead in isolated fixtures; complete codec/compatibility and rollback tests. P2 remains unchecked. The 80% target is not yet verified. No runtime implementation or live schema change.
