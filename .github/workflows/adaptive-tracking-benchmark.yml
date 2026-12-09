@@ -65,3 +65,21 @@ jobs:
           PGPASSWORD: synthetic-only
         run: |
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase6-learning.test.sql
+      - name: Phase 6 trusted public exam mapping
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from "node:assert/strict";
+          import {publicCatalogue,notebookPublicExamMap} from "./tools/adaptive-tracking/public-bank-resolver.mjs";
+          const catalogue=publicCatalogue(), map=notebookPublicExamMap(catalogue);
+          assert.equal(map["up-pgt-mock-test-1"],"pgt");
+          assert.equal(map["augustan-age-set-1"],null);
+          assert.equal(map["up-tgt-mock-test-1"],"tgt");
+          assert.ok(Object.values(map).includes("ugc-net"));
+          assert.ok(!Object.hasOwn(map,"up-pgt-mock-test-6"));
+          console.log("PHASE6_PUBLIC_EXAM_MAP_OK",Object.keys(map).length);
+          JS
+      - name: Phase 6 exam and secure retry (isolated service only)
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase6-retry.test.sql
