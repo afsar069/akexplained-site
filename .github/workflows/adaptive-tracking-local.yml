@@ -7,7 +7,11 @@ on:
       - 'tools/adaptive-tracking/phase3-schema.sql'
       - 'tools/adaptive-tracking/phase3-publishing.sql'
       - 'tools/adaptive-tracking/phase3-api.mjs'
+      - 'tools/adaptive-tracking/public-bank-resolver.mjs'
       - '.github/workflows/adaptive-tracking-local.yml'
+concurrency:
+  group: adaptive-local-supabase
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -23,12 +27,18 @@ jobs:
           echo "$RUNNER_TEMP/adaptive-bin" >> "$GITHUB_PATH"
       - name: Initialize disposable project
         run: |
-          mkdir -p "$RUNNER_TEMP/adaptive-local"
-          cd "$RUNNER_TEMP/adaptive-local"
+          mkdir -p "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           supabase --version
           supabase init --help
           supabase init
-          supabase start --help
+          # Avoid conflicts with another local stack: distinct project ID and ports.
+          python3 - <<'PY'
+          import os, re, socket
+          from pathlib import Path
+          p=Path("supabase/config.toml")
+          s=p.read_text()
+          s=re.sub(r'(?m)^project_id\s*=.*
           supabase start -x studio,imgproxy,inbucket,storage-api,realtime,edge-runtime,logflare,vector,supavisor
           supabase status --help
           supabase status -o env > "$RUNNER_TEMP/adaptive-local.env"
@@ -39,7 +49,7 @@ jobs:
           set +a
           case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
           repo="$PWD"
-          cd "$RUNNER_TEMP/adaptive-local"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           supabase migration new --help
           supabase migration new synthetic_entitlements
           cp "$repo/tools/adaptive-tracking/local-supabase-fixture.sql" "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
@@ -69,7 +79,64 @@ jobs:
       - name: Stop disposable project
         if: always()
         run: |
-          if [ -d "$RUNNER_TEMP/adaptive-local/supabase" ]; then
-            cd "$RUNNER_TEMP/adaptive-local"
+          if [ -d "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/supabase" ]; then
+            cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            supabase stop --no-backup
+          fi
+, 'project_id = "adaptive-' + os.environ["GITHUB_RUN_ID"] + '-' + os.environ["GITHUB_RUN_ATTEMPT"] + '"', s)
+          sockets=[]
+          def port(m):
+              sock=socket.socket()
+              sock.bind(("127.0.0.1",0))
+              sockets.append(sock)
+              return m.group(1)+str(sock.getsockname()[1])
+          s=re.sub(r'(?m)^(\s*(?:port|shadow_port|smtp_port|pop3_port|inspector_port|db_port)\s*=\s*)\d+',port,s)
+          s=re.sub(r'(?m)(^\[inbucket\]\s*\n\s*enabled\s*=\s*)true',r'\g<1>false',s)
+          p.write_text(s)
+          for sock in sockets: sock.close()
+          PY
+          supabase start --help
+          supabase start -x studio,imgproxy,inbucket,storage-api,realtime,edge-runtime,logflare,vector,supavisor
+          supabase status --help
+          supabase status -o env > "$RUNNER_TEMP/adaptive-local.env"
+      - name: Apply synthetic fixture and schema
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          supabase migration new --help
+          supabase migration new synthetic_entitlements
+          cp "$repo/tools/adaptive-tracking/local-supabase-fixture.sql" "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
+          sleep 1
+          supabase migration new adaptive_tracking_candidate
+          cp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$(find supabase/migrations -name '*_adaptive_tracking_candidate.sql')"
+          sleep 1
+          supabase migration new adaptive_publishing_candidate
+          cp "$repo/tools/adaptive-tracking/phase3-publishing.sql" "$(find supabase/migrations -name '*_adaptive_publishing_candidate.sql')"
+          supabase migration up --help
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE3_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO adaptive_private.source_registry VALUES ('local-free','free',true),('local-paid','paid',true),('local-short','free',true);
+          INSERT INTO public.mcq_papers VALUES ('local-paid','medium','paid','live');
+          SELECT public.adaptive_register_bank('local-free','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q1","source_set":"local-free","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}},{"stable_id":"local-q2","source_set":"local-free","version":1,"correct_slot":2,"body":{"options":["A","B","C","D"]}}]');
+          SELECT public.adaptive_register_bank('local-paid','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q3","source_set":"local-paid","version":1,"correct_slot":3,"body":{"options":["A","B","C","D"]}}]');
+          SELECT public.adaptive_register_bank('local-short','medium',1,'standard',1,1000,250,'[{"stable_id":"local-short-q1","source_set":"local-short","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}}]');
+          NOTIFY pgrst, 'reload schema';
+          SQL
+          sleep 3
+          node tools/adaptive-tracking/local-supabase.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
+      - name: Stop disposable project
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/supabase" ]; then
+            cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             supabase stop --no-backup
           fi
