@@ -60,7 +60,7 @@ export function instantCatalogue(){
    if(!valid.test(bank)||!valid.test(level)||gated.has(id))fail("invalid instant source");
    const d=JSON.parse(readFileSync(join(root,file),"utf8"));
    if(d.bankId!==bank||d.level!==level||!Number.isInteger(d.rev)||d.rev<1||!Array.isArray(d.questions)||!d.questions.length)fail("invalid instant metadata: "+bank);
-   if(d.questions.some(q=>!q||typeof q.id!=="string"||!q.id||typeof q.question!=="string"||!q.question.trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>typeof o!=="string"||!o.trim())||new Set(q.options).size!==4||!Number.isInteger(q.correct_option_id)||q.correct_option_id<0||q.correct_option_id>3))fail("unsupported instant questions: "+bank+"/"+level);
+   if(d.questions.some(q=>!q||typeof q.id!=="string"||!q.id||typeof q.question!=="string"||!q.question.trim()||!Array.isArray(q.options)||(q.options.length<2||q.options.length>4)||q.options.some(o=>typeof o!=="string"||!o.trim())||new Set(q.options).size!==q.options.length||!Number.isInteger(q.correct_option_id)||q.correct_option_id<0||q.correct_option_id>=q.options.length))fail("unsupported instant questions: "+bank+"/"+level);
    if(new Set(d.questions.map(q=>q.id)).size!==d.questions.length)fail("duplicate instant IDs");
    const body={...d,setId:id};
    const k=key(id,level);if(map.has(k))fail("ambiguous instant source");
