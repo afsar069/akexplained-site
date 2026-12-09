@@ -1,0 +1,14 @@
+/* Scoped staging admin card only; existing admin roster/navigation unchanged. */
+.p8a{margin-top:20px;min-width:0;overflow-wrap:anywhere}
+.p8a h2{margin:0 0 8px}.p8a h3{font-size:1.05rem;margin:20px 0 10px}
+.p8a-note{margin:6px 0 10px}
+.p8a-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.p8a-metric{display:flex;flex-direction:column;gap:8px;min-width:0;background:#f5f4ec;border:1px solid #e7e5d9;border-radius:12px;padding:12px}
+.p8a-metric strong{font-size:1.7rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.p8a-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:12px 0}
+.p8a-controls label{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.p8a-controls select{min-height:44px;max-width:100%;border:1px solid #deded1;border-radius:8px;padding:8px;background:#fffdf8;font:inherit}
+.p8a-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 0}
+.p8a-row span{min-width:0}.p8a-row strong{text-align:right;max-width:55%;flex-shrink:0}
+.p8a-topic{border-bottom:1px solid #e7e5d9;padding:8px 0}
+@media(max-width:600px){.p8a-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.p8a-metric strong{font-size:1.35rem}.p8a-controls{align-items:stretch}.p8a-controls label{flex-basis:100%}}
