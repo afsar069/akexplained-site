@@ -565,9 +565,9 @@ BEGIN
  SELECT coalesce(jsonb_agg(to_jsonb(r) ORDER BY r.legacy_id::bigint DESC),'[]'::jsonb) INTO rows FROM (
  SELECT legacy_id::text AS legacy_id,bank_id,level,source,total_questions,answered,correct,completed_at,
  'legacy_reported_summary'::text AS provenance,false AS server_scored
- FROM adaptive_private.legacy_run_evidence
- WHERE user_id=p_user AND (p_set IS NULL OR bank_id=p_set) AND (p_before_id IS NULL OR legacy_id<p_before_id)
- ORDER BY legacy_id DESC LIMIT p_limit
+ FROM adaptive_private.legacy_run_evidence e
+ WHERE e.user_id=p_user AND (p_set IS NULL OR e.bank_id=p_set) AND (p_before_id IS NULL OR e.legacy_id<p_before_id)
+ ORDER BY e.legacy_id DESC LIMIT p_limit
  ) r;
  SELECT count(*) INTO result_count FROM adaptive_private.legacy_result_evidence WHERE user_id=p_user AND (p_set IS NULL OR set_id=p_set);
  RETURN jsonb_build_object('items',rows,'saved_result_evidence_count',result_count,
