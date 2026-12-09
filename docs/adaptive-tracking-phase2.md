@@ -39,3 +39,19 @@ Lean baseline SELECT now executed successfully:
 Codec prototype and tests: tools/adaptive-tracking/codec.cjs and codec.test.cjs; 80 assertions passed in JS execution before committing the same function bodies. Tests cover fixed and custom order, count/length, unknown timing, maximum timing, invalid answers/refs/padding, original option order, changed version IDs. These are prototype tests, not production integration or security tests. Option shuffling per attempt requires its own explicit immutable displayed-order manifest; caller must bind and validate manifest identity on server. Legacy unknown answers cannot be represented by answer 0; imports need separate recoverability flags/format. No multi-answer support in v1.
 
 Physical benchmark remains unexecuted: no isolated PostgreSQL runtime available in this session; no temporary or permanent tables created in live database. Actual relation/index/TOAST, notebook, legacy and version-bank overhead still unknown. P2 remains partial. Do not treat payload savings as final storage savings.
+
+## Physical measurement — 2026-12-09
+CI run 48233433484, job 148062622171: successful on PostgreSQL 17, 80 codec assertions, exact reconstruction of 390,000 slots across 4,000 attempts. Measured relation totals including indexes and TOAST:
+| Relation | Heap bytes | Index bytes | Total bytes |
+|---|---:|---:|---:|
+| Lean JSON | 4644864 | 892928 | 7815168 |
+| Compact | 2736128 | 892928 | 3661824 |
+| Shared versions | 245760 | 65536 | 344064 |
+| Notebook overrides | 65536 | 73728 | 163840 |
+| Legacy import | 32768 | 40960 | 98304 |
+
+53.14% attempt relation saving; 49.32% saving including the same 606,208-byte shared overhead on both sides. These measurements supersede any unverified physical storage assumptions above. The 80% target is NOT met against lean JSON in this fixture. Average compact relation cost ~915 bytes per attempt, versus ~1,954 bytes lean, excluding shared overhead. Actual site totals will vary. Indexes alone take 892,928 bytes in each layout; retaining equivalent index/query capabilities is important.
+
+Design decision: retain the lossless v1 format as a working foundation, not as a final storage optimum. In subsequent tuning, evaluate 3-bit answer packing, lossless variable-width timing deltas/unknown sentinel, compact order dictionaries, realistic repeated vs diverse manifests, and index consolidation only where equivalent queries remain performant. Compare equivalent fields with compressed JSON; never drop timing, old scores, recovery, or notebook capabilities to chase the target. The fixture is synthetic and does not include every final production field, full historical bank evolution, option shuffle permutations, real legacy tables or live traffic. P9 must measure the finished design. No production tables changed.
+
+Additional compatibility assertions (legacy unknown fields and idempotent replay, historical version coexistence, savepoint rollback) committed in 2d016c1d6a29dd95d4682da89de3d7ad3d1339ef; CI result must be checked before closing P2. Actual cutover/rollback rehearsal remains P11.
