@@ -106,6 +106,7 @@ LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$
  LEFT JOIN adaptive_private.question_versions q ON q.id=ref
  LEFT JOIN adaptive_private.source_registry s ON s.set_id=q.source_set
  WHERE q.id IS NULL OR s.set_id IS NULL OR NOT s.live
+ OR (s.access='free' AND EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=s.set_id))
  OR (s.access<>'free' AND NOT EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=s.set_id AND m.status='live' AND m.access=s.access
  AND m.level=(SELECT g.level FROM adaptive_private.gated_question_sources g WHERE g.question_version_id=q.id AND g.set_id=s.set_id)))
  OR (s.access='paid' AND NOT (
@@ -145,4 +146,65 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION public.adaptive_sync_gated_bank(text,text),public.adaptive_start_registered(uuid,uuid,text,text,text) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.adaptive_sync_gated_bank(text,text),public.adaptive_start_registered(uuid,uuid,text,text,text) TO service_role;
+
+-- Public-bank importer: trusted deployment worker only, never the student API.
+-- Caller must obtain the file from the approved public catalogue at a trusted
+-- deployment revision, not an arbitrary client URL/body. No paid file allowed.
+CREATE TABLE adaptive_private.free_bank_sources (
+ bank_id bigint PRIMARY KEY REFERENCES adaptive_private.bank_versions,
+ set_id text NOT NULL, level text NOT NULL, source_rev integer NOT NULL, fingerprint text NOT NULL
+);
+ALTER TABLE adaptive_private.free_bank_sources ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON adaptive_private.free_bank_sources FROM PUBLIC,anon,authenticated;
+GRANT SELECT,INSERT ON adaptive_private.free_bank_sources TO service_role;
+CREATE FUNCTION public.adaptive_publish_free_bank(p_body jsonb,p_kind text,p_duration integer,p_correct integer,p_wrong integer)
+RETURNS bigint LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+DECLARE sid text; lv text; src_rev integer; q jsonb; opts jsonb; keyslot integer;
+ oldq adaptive_private.question_versions; version_no integer; next_rev integer; bid bigint;
+ fp text; items jsonb:='[]'::jsonb;
+BEGIN
+ sid:=p_body->>'setId'; lv:=p_body->>'level';
+ IF jsonb_typeof(p_body) IS DISTINCT FROM 'object' OR nullif(btrim(sid),'') IS NULL OR length(sid)>200
+ OR nullif(btrim(lv),'') IS NULL OR length(lv)>50 OR jsonb_typeof(p_body->'rev') IS DISTINCT FROM 'number'
+ OR (p_body->>'rev') !~ '^[1-9][0-9]{0,8}$' OR p_kind NOT IN ('standard','daily')
+ OR jsonb_typeof(p_body->'questions') IS DISTINCT FROM 'array'
+ OR jsonb_array_length(p_body->'questions') NOT BETWEEN 1 AND 10000
+ OR p_duration IS NULL OR p_correct IS NULL OR p_wrong IS NULL
+ THEN RAISE EXCEPTION 'invalid public source' USING ERRCODE='22023'; END IF;
+ src_rev:=(p_body->>'rev')::integer;
+ PERFORM pg_advisory_xact_lock(hashtextextended('gated:'||sid,0));
+ IF EXISTS(SELECT 1 FROM public.mcq_papers m WHERE m.set_id=sid)
+ OR EXISTS(SELECT 1 FROM adaptive_private.source_registry s WHERE s.set_id=sid AND s.access<>'free')
+ THEN RAISE EXCEPTION 'gated source collision' USING ERRCODE='42501'; END IF;
+ INSERT INTO adaptive_private.source_registry VALUES(sid,'free',true)
+ ON CONFLICT(set_id) DO UPDATE SET live=true;
+ fp:=encode(sha256(convert_to(jsonb_build_object('body',p_body,'kind',p_kind,'duration',p_duration,'correct',p_correct,'wrong',p_wrong)::text,'UTF8')),'hex');
+ SELECT f.bank_id INTO bid FROM adaptive_private.free_bank_sources f JOIN adaptive_private.current_banks cb ON cb.bank_id=f.bank_id
+ WHERE f.set_id=sid AND f.level=lv AND f.fingerprint=fp;
+ IF FOUND THEN RETURN bid; END IF;
+ FOR q IN SELECT value FROM jsonb_array_elements(p_body->'questions') LOOP
+   opts:=q->'options';
+   IF jsonb_typeof(q)<>'object' OR nullif(btrim(q->>'id'),'') IS NULL OR length(q->>'id')>300
+   OR nullif(btrim(q->>'question'),'') IS NULL
+   OR jsonb_typeof(opts) IS DISTINCT FROM 'array' OR jsonb_array_length(opts)<>4
+   OR EXISTS(SELECT 1 FROM jsonb_array_elements(opts) o WHERE jsonb_typeof(o)<>'string' OR btrim(o#>>'{}')='')
+   OR (SELECT count(DISTINCT o) FROM jsonb_array_elements(opts) o)<>4
+   OR jsonb_typeof(q->'correct_option_id') IS DISTINCT FROM 'number' OR (q->>'correct_option_id') !~ '^[0-3]$'
+   THEN RAISE EXCEPTION 'unsupported or invalid question' USING ERRCODE='22023'; END IF;
+   keyslot:=(q->>'correct_option_id')::integer+1;
+   SELECT * INTO oldq FROM adaptive_private.question_versions WHERE stable_id=q->>'id' ORDER BY version DESC LIMIT 1;
+   IF FOUND THEN
+     IF oldq.source_set<>sid THEN RAISE EXCEPTION 'question source collision' USING ERRCODE='22023'; END IF;
+     version_no:=CASE WHEN oldq.body=q AND oldq.correct_slot=keyslot THEN oldq.version ELSE oldq.version+1 END;
+   ELSE version_no:=1; END IF;
+   items:=items||jsonb_build_array(jsonb_build_object('stable_id',q->>'id','source_set',sid,'version',version_no,'correct_slot',keyslot,'body',q));
+ END LOOP;
+ SELECT coalesce(max(revision),0)+1 INTO next_rev FROM adaptive_private.bank_versions WHERE set_id=sid AND level=lv;
+ bid:=public.adaptive_register_bank(sid,lv,next_rev,p_kind,p_duration,p_correct,p_wrong,items);
+ INSERT INTO adaptive_private.free_bank_sources VALUES(bid,sid,lv,src_rev,fp);
+ RETURN bid;
+END $$;
+REVOKE ALL ON FUNCTION public.adaptive_publish_free_bank(jsonb,text,integer,integer,integer) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.adaptive_publish_free_bank(jsonb,text,integer,integer,integer) TO service_role;
+
 COMMIT;
