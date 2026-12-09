@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/adaptive-tracking/local-supabase*'
       - 'tools/adaptive-tracking/phase3-schema.sql'
+      - 'tools/adaptive-tracking/phase3-publishing.sql'
       - 'tools/adaptive-tracking/phase3-api.mjs'
       - '.github/workflows/adaptive-tracking-local.yml'
 permissions:
@@ -62,6 +63,7 @@ jobs:
           SQL
           sleep 3
           node tools/adaptive-tracking/local-supabase.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
       - name: Stop disposable project
         if: always()
         run: |
