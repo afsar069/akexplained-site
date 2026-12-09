@@ -374,7 +374,7 @@
   }
 
   /* "Set 2" ya custom me "Your own test"; "this set" / "this test". */
-  function setTag() { return PYQ ? 'Previous-year paper' : MCQEXAM ? (paper.setName || 'MCQ set') : EXAM_DAY ? 'Day ' + (paper.setNumber || 1) : EXAM_MOCK ? 'Mock Test ' + (paper.setNumber || 1) : CUSTOM ? 'Your own test' : 'Set ' + String(paper.setNumber || 1); }
+  function setTag() { return root.hasAttribute('data-notebook-revision') ? 'Mistake practice' : PYQ ? 'Previous-year paper' : MCQEXAM ? (paper.setName || 'MCQ set') : EXAM_DAY ? 'Day ' + (paper.setNumber || 1) : EXAM_MOCK ? 'Mock Test ' + (paper.setNumber || 1) : CUSTOM ? 'Your own test' : 'Set ' + String(paper.setNumber || 1); }
   /* PYQ: paper ka apna naam (file ka setName, jaise "Paper II — December 2012"); upar ageName "UGC NET English" judta hai.
      MCQEXAM: set ka apna naam (setName, jaise "Research Aptitude — Set 1"). */
   function testName() { return PYQ ? (paper.setName || 'Previous-year paper') : MCQEXAM ? (paper.setName || setTag()) : EXAM_DAY ? (paper.setName || setTag()) : EXAM_MOCK ? setTag() : CUSTOM ? 'Your own test' : 'Practice Test ' + (paper.setNumber || 1); }
@@ -2896,7 +2896,7 @@
     adaptiveRun=data.attempt; Q=data.questions; adaptiveFailed=false; adaptiveExpired=false;
     st={pick:{},marked:{},seen:{},spent:{},at:0,done:data.status==='completed',count:Q.length,neg:data.wrong_milli/1000,startedAt:Date.parse(adaptiveRun.started_at),endsAt:Date.now()+data.remaining_seconds*1000};
     data.slots.forEach(function (slot,i) { if(slot.answer)st.pick[i]=slot.answer-1; if(slot.marked)st.marked[i]=1; if(slot.seen)st.seen[i]=1; if(slot.elapsedMs!==null)st.spent[i]=slot.elapsedMs/1000; });
-    if (!paper) paper={setId:adaptiveRun.set_id,setName:adaptiveRun.set_id,level:data.level,questions:Q};
+    if (!paper) paper={setId:adaptiveRun.set_id,setName:root.hasAttribute('data-notebook-revision')?'Mistake revision':adaptiveRun.set_id,level:data.level,questions:Q};
     if (st.done) { adaptiveResult(adaptiveRun); return; }
     if (data.status==='expired') { adaptiveExpired=true; adaptiveFinish(true); return; }
     runTest();
@@ -3006,6 +3006,7 @@
     var gate = window.akAdaptiveStaging;
     // Dedicated notebook revision route must never fall through to legacy mode.
     if (root.hasAttribute('data-notebook-revision')) {
+      root.addEventListener('notebook-account-change', function(){ if(adaptive) adaptive.invalidate(); adaptiveRun=null; Q=[]; st={}; adaptiveMessage('Your account changed. Log in again.'); });
       if (!root.hasAttribute('data-adaptive-staging') || !gate || gate.enabled !== true) {
         adaptiveMessage('Mistake Notebook is unavailable.'); return;
       }
