@@ -1,0 +1,90 @@
+name: Literary Theory scoped design verification
+on:
+  push:
+    branches: [verify/literary-theory-four-card-read-link]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a31a8fc0b8b57f8df9f0ffbe444cdb4ceba4789
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Verify rendered scoped layout and article links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          root=Path('_site')
+          pages=list((root/'literary-criticism/literary-theory').glob('*/index.html'))
+          assert len(pages)==8, len(pages)
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links=[]; self.cards=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='a' and 'ltx-card' in a.get('class','').split(): self.cards.append(a['href'])
+                  for k in ('href','src'):
+                      if a.get(k): self.links.append(a[k])
+          count=0
+          for p in pages:
+              html=p.read_text()
+              assert 'grid ltx-chcards ltx-chcards-theory' in html, p
+              a=Links(); a.feed(html)
+              assert html.count('Read chapter <span aria-hidden="true">&rarr;</span>') == len(a.cards),p
+              for link in a.cards:
+                  path=root/unquote(urlsplit(link).path).lstrip('/')
+                  assert (path/'index.html').is_file(),(p,link)
+                  count+=1
+          assert count>=7,count
+          for p in root.rglob('*.html'):
+              if p not in pages:
+                  assert 'grid ltx-chcards ltx-chcards-theory' not in p.read_text(errors='replace'),p
+          print('8 scoped pages;',count,'live article links; unrelated pages unchanged in scope')
+          PY
+      - name: Compare baseline links and verify no new missing internal targets
+        run: |
+          mv _site /tmp/ak-candidate
+          git checkout ed8505d0cb298eb6b1403367fc09e95de9dc1100
+          npm run build
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote, urljoin
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  for k in ('href','src','poster'):
+                      if a.get(k): self.links.append(a[k])
+          def scan(root):
+              refs=0; missing=set()
+              for p in root.rglob('*.html'):
+                  a=Links(); a.feed(p.read_text(errors='replace'))
+                  rel=p.relative_to(root).as_posix()
+                  for u in a.links:
+                      if not u or u.startswith(('#','data:','mailto:','tel:','javascript:','//')): continue
+                      url=urlsplit(urljoin('https://akexplained.com/'+rel,u))
+                      if url.scheme not in ('http','https') or url.hostname!='akexplained.com': continue
+                      path=root/unquote(url.path).lstrip('/')
+                      refs+=1
+                      if not (path.is_file() or (path/'index.html').is_file() or (Path(str(path)+'.html')).is_file()):
+                          missing.add((rel,url.path))
+              return refs,missing
+          b,bm=scan(Path('_site')); c,cm=scan(Path('/tmp/ak-candidate'))
+          print('Baseline references:',b,'existing unresolved:',len(bm))
+          print('Candidate references:',c,'unresolved:',len(cm))
+          new=cm-bm
+          assert not new, sorted(new)[:30]
+          print('No new missing internal targets')
+          PY
