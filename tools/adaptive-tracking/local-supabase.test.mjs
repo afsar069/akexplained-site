@@ -112,6 +112,13 @@ const picks=canonical.p_body.questions.map(q=>String(q.correct_option_id+1)).joi
 const graded=await publicInvoke({action:"submit",attemptId:pub.id,expected:0,answers:picks,timingHex:"00000001".repeat(n),marked:"0".repeat(n),seen:"1".repeat(n)});
 assert.equal(graded.correct,n);assert.equal(graded.score_milli,n*1000);
 console.log("PHASE3_REAL_PUBLIC_CATALOGUE_OK");
+// Simulate a later trusted catalogue in which this paper is no longer listed.
+// The previously registered free bank must never be used for new starts.
+const removedHandler=createHandler({enabled:true,origin:"https://staging.example.test",...deps,preparePublicBank:async()=>null});
+const removed=await removedHandler(new Request(root+"/adaptive",{method:"POST",headers:{authorization:"Bearer "+a.token,"content-type":"application/json"},body:JSON.stringify({...req,requestId:crypto.randomUUID()})}));
+assert.equal(removed.status,403);
+await publicInvoke({...req,requestId:crypto.randomUUID(),p_public_bank:pub.bank_version_id},400);
+console.log("PHASE3_REMOVED_PUBLIC_SOURCE_OK");
 
 // A genuinely revoked session cannot continue calling the tracking API even
 // while the old access token's exp timestamp is still in the future.
