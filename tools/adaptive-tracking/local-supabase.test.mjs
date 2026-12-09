@@ -51,3 +51,38 @@ assert.ok(!forbidden.ok);
 const paid={...start,requestId:crypto.randomUUID(),setId:"local-paid"};
 await invoke(a.token,paid,403);
 console.log("PHASE3_REAL_LOCAL_AUTH_REST_OK");
+
+// Actual concurrent HTTP requests against real PostgREST, not sequential mocks.
+async function concurrentCall(body){
+ const r=await handler(new Request(root+"/adaptive",{method:"POST",headers:{authorization:"Bearer "+a.token,"content-type":"application/json"},body:JSON.stringify(body)}));
+ return {status:r.status,data:(await r.json()).data};
+}
+const newStart={...start,requestId:crypto.randomUUID()};
+const starts=await Promise.all([concurrentCall(newStart),concurrentCall(newStart)]);
+assert.deepEqual(starts.map(x=>x.status),[200,200]);
+assert.equal(starts[0].data.id,starts[1].data.id);
+const concurrentId=starts[0].data.id;
+const competing={...payload,action:"save",attemptId:concurrentId};
+const saves=await Promise.all([concurrentCall(competing),concurrentCall({...competing,answers:"42"})]);
+assert.deepEqual(saves.map(x=>x.status).sort(),[200,409]);
+const winning=saves.find(x=>x.status===200).data;
+assert.equal(winning.state_version,1);
+const final={...payload,attemptId:concurrentId,expected:1,answers:winning.answers};
+const finishes=await Promise.all([concurrentCall(final),concurrentCall(final)]);
+assert.deepEqual(finishes.map(x=>x.status),[200,200]);
+assert.equal(finishes[0].data.id,finishes[1].data.id);
+assert.equal(finishes[0].data.state_version,finishes[1].data.state_version);
+assert.equal(finishes[0].data.answers,winning.answers);
+const own=await json("/rest/v1/adaptive_attempts?select=id&request_id=eq."+newStart.requestId,{apikey:ANON_KEY,authorization:"Bearer "+a.token},undefined,"GET");
+assert.ok(own.ok);assert.equal(own.data.length,1);
+console.log("PHASE3_CONCURRENT_HTTP_OK");
+
+// Server deadlines: short bank created by trusted fixture; no client clock manipulation.
+const short=await invoke(a.token,{...start,requestId:crypto.randomUUID(),setId:"local-short"});
+const until=Date.parse(short.deadline)-Date.now()+1500;
+assert.ok(until<=5000,"short test duration invalid");
+await new Promise(resolve=>setTimeout(resolve,Math.max(0,until)));
+await invoke(a.token,{...payload,attemptId:short.id},409);
+const expired=await invoke(a.token,{action:"finish",attemptId:short.id,expected:0});
+assert.equal(expired.answered,0);assert.equal(expired.correct,0);assert.equal(expired.answers,"0");
+console.log("PHASE3_SERVER_DEADLINE_OK");
