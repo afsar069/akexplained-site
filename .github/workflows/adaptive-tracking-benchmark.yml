@@ -130,3 +130,5 @@ jobs:
 
       - name: Phase 7 real Chromium completed-result revision UI (synthetic Auth and RPC)
         run: node tools/adaptive-tracking/phase7-revision-browser.test.mjs
+      - name: Phase 7 real Chromium instant quiz integration (synthetic Auth and RPC)
+        run: node tools/adaptive-tracking/phase7-instant-browser.test.mjs
