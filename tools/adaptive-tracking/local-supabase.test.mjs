@@ -86,3 +86,29 @@ await invoke(a.token,{...payload,attemptId:short.id},409);
 const expired=await invoke(a.token,{action:"finish",attemptId:short.id,expected:0});
 assert.equal(expired.answered,0);assert.equal(expired.correct,0);assert.equal(expired.answers,"0");
 console.log("PHASE3_SERVER_DEADLINE_OK");
+
+ // Exercise an actual public bank from the existing repository catalogue.
+ // The API receives only setId/level, not the content or marking values.
+const {publicCatalogue,resolvePublicBank,localPublicPublisher}=await import("./public-bank-resolver.mjs");
+const catalogue=publicCatalogue();
+const canonical=resolvePublicBank(catalogue,"up-pgt-mock-test-1","all");
+assert.ok(canonical,"known free paper missing");
+assert.equal(resolvePublicBank(catalogue,"up-pgt-mock-test-6","all"),null);
+assert.equal(resolvePublicBank(catalogue,"../private","all"),null);
+const publicHandler=createHandler({enabled:true,origin:"https://staging.example.test",...deps,preparePublicBank:localPublicPublisher({url:root,serviceKey:SERVICE_ROLE_KEY})});
+async function publicInvoke(body,status=200){
+ const r=await publicHandler(new Request(root+"/adaptive",{method:"POST",headers:{authorization:"Bearer "+a.token,"content-type":"application/json"},body:JSON.stringify(body)}));
+ assert.equal(r.status,status,"public integration status: "+r.status);
+ return (await r.json()).data;
+}
+const req={...start,requestId:crypto.randomUUID(),setId:"up-pgt-mock-test-1",level:"all"};
+const pub=await publicInvoke(req),n=canonical.p_body.questions.length;
+assert.equal(pub.question_count,n);
+assert.equal(Date.parse(pub.deadline)-Date.parse(pub.started_at),canonical.p_duration*1000);
+assert.equal((await publicInvoke(req)).id,pub.id);
+assert.equal((await publicInvoke({...req,requestId:crypto.randomUUID()})).bank_version_id,pub.bank_version_id);
+await publicInvoke({...req,p_body:{questions:[]}},400);
+const picks=canonical.p_body.questions.map(q=>String(q.correct_option_id+1)).join("");
+const graded=await publicInvoke({action:"submit",attemptId:pub.id,expected:0,answers:picks,timingHex:"00000001".repeat(n),marked:"0".repeat(n),seen:"1".repeat(n)});
+assert.equal(graded.correct,n);assert.equal(graded.score_milli,n*1000);
+console.log("PHASE3_REAL_PUBLIC_CATALOGUE_OK");
