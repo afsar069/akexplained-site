@@ -36,6 +36,14 @@ function validOverview(r){
  counts(d,["completed_attempts","active_utc_days","question_opportunities","answered","correct"])&&d.correct<=d.answered&&d.answered<=d.question_opportunities&&d.active_utc_days<=Math.min(31,d.completed_attempts)&&(d.completed_attempts===0?d.last_completed_at===null:validDate(d.last_completed_at))&&
  counts(c,["linked_attempts_considered","comparable_attempts","matched_opportunities","corrected_wrong","corrected_unanswered"])&&c.comparable_attempts<=c.linked_attempts_considered&&c.linked_attempts_considered<=10&&c.corrected_wrong+c.corrected_unanswered<=c.matched_opportunities&&ratio(c.selected_subset_accuracy_pct,c.corrected_wrong+c.corrected_unanswered,c.matched_opportunities);
 }
+function validAdminOverview(r,mode){
+ if(r?.schema_version!==1||r.window_days!==30||r.mode!==mode||r.min_learners!==3||r.min_samples!==10||r.linked_limit!==100||!validModes(r.mode_totals))return false;
+ const a=r.activity,d=r.difficulty,c=r.revision;
+ if(!counts(a,["tracked_learners","active_7d","active_30d"])||a.active_7d>a.active_30d||a.active_30d>a.tracked_learners)return false;
+ if(!counts(d,["eligible_group_count","repeated_wrong_pairs"])||!Array.isArray(d.groups)||d.groups.length!==Math.min(20,d.eligible_group_count)||new Set(d.groups.map(g=>g?.group_id)).size!==d.groups.length)return false;
+ if(!d.groups.every(g=>typeof g.group_id==="string"&&g.group_id.length>0&&typeof g.name==="string"&&g.name.trim()&&counts(g,["learners","samples","correct"])&&g.learners>=3&&g.samples>=10&&g.learners<=Math.min(g.samples,a.active_30d)&&g.correct<=g.samples&&ratio(g.accuracy_pct,g.correct,g.samples)))return false;
+ return counts(c,["linked_considered","comparable_attempts","matched_opportunities","corrected_wrong","corrected_unanswered"])&&c.comparable_attempts<=c.linked_considered&&c.linked_considered<=100&&c.corrected_wrong+c.corrected_unanswered<=c.matched_opportunities&&ratio(c.selected_subset_accuracy_pct,c.corrected_wrong+c.corrected_unanswered,c.matched_opportunities);
+}
 function validDetail(r,mode){
  if(r?.schema_version!==1||r.mode!==mode||r.min_unique_answers!==3||r.strength_threshold_pct!==70||r.coverage_available!==false||r.coverage_reason!=="current_accessible_pool_not_verified")return false;
  const group=(g,untagged=false)=>counts(g,["opportunities","answered","correct","unanswered","unique_answered","latest_correct"])&&g.correct<=g.answered&&g.answered+g.unanswered===g.opportunities&&g.unique_answered<=g.answered&&g.latest_correct<=g.unique_answered&&ratio(g.latest_accuracy_pct,g.latest_correct,g.unique_answered)&&
@@ -140,6 +148,12 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
           r.regressed_correct!==0||r.before_accuracy_pct!==0||!Number.isFinite(r.after_accuracy_pct)||r.after_accuracy_pct<0||r.after_accuracy_pct>100||
           Math.abs(r.after_accuracy_pct-100*r.after_correct/r.matched_questions)>.011||r.accuracy_gain_pp!==r.after_accuracy_pct)throw new AttemptError(0,"invalid comparison");
      }
+     return r;
+   },
+   async adminOverview(mode="exam"){
+     if(!["exam","revision","daily"].includes(mode))throw new AttemptError(400,"invalid mode");
+     const r=await call({action:"adminOverview",mode});
+     if(!validAdminOverview(r,mode))throw new AttemptError(0,"invalid admin overview");
      return r;
    },
    async studentOverview(){
