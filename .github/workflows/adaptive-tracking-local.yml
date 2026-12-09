@@ -46,6 +46,9 @@ jobs:
           sleep 1
           supabase migration new adaptive_tracking_candidate
           cp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$(find supabase/migrations -name '*_adaptive_tracking_candidate.sql')"
+          sleep 1
+          supabase migration new adaptive_publishing_candidate
+          cp "$repo/tools/adaptive-tracking/phase3-publishing.sql" "$(find supabase/migrations -name '*_adaptive_publishing_candidate.sql')"
           supabase migration up --help
           supabase migration up --local
           supabase migration list --local
