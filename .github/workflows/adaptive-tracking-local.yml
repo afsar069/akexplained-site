@@ -41,10 +41,11 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase3-schema.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
           GRANT SELECT ON auth.users TO service_role;
-          INSERT INTO adaptive_private.source_registry VALUES ('local-free','free',true),('local-paid','paid',true);
+          INSERT INTO adaptive_private.source_registry VALUES ('local-free','free',true),('local-paid','paid',true),('local-short','free',true);
           INSERT INTO public.mcq_papers VALUES ('local-paid','medium','paid','live');
           SELECT public.adaptive_register_bank('local-free','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q1","source_set":"local-free","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}},{"stable_id":"local-q2","source_set":"local-free","version":1,"correct_slot":2,"body":{"options":["A","B","C","D"]}}]');
           SELECT public.adaptive_register_bank('local-paid','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q3","source_set":"local-paid","version":1,"correct_slot":3,"body":{"options":["A","B","C","D"]}}]');
+          SELECT public.adaptive_register_bank('local-short','medium',1,'standard',1,1000,250,'[{"stable_id":"local-short-q1","source_set":"local-short","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}}]');
           NOTIFY pgrst, 'reload schema';
           SQL
           sleep 3
