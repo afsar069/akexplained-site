@@ -17,3 +17,5 @@ jobs:
       - run: grep -q 'Run updated public catalogue test' tools/adaptive-tracking/phase11-browser-smoke.html
 
       - run: grep -q 'Run paid-course access test' tools/adaptive-tracking/phase11-browser-smoke.html
+
+      - run: grep -q 'Run ranking system test' tools/adaptive-tracking/phase11-browser-smoke.html
