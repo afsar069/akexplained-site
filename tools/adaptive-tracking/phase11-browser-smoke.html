@@ -5,7 +5,7 @@
 <p>Use only the two synthetic test accounts created in the separate staging project. Never enter your production or Google password. Passwords are cleared from the fields on submission; tokens remain in memory for this test and are not saved to browser storage.</p>
 <label for="learner">Synthetic learner password</label><small>synthetic-p11-learner@example.test</small><input id="learner" type="password" autocomplete="off" disabled>
 <label for="other">Synthetic other-account password</label><small>synthetic-p11-other@example.test</small><input id="other" type="password" autocomplete="off" disabled>
-<button id="auth" disabled>Verify staging logins only</button><button id="full" disabled>Run authenticated tracking test</button><button id="catalogue" disabled>Run updated public catalogue test</button>
+<button id="auth" disabled>Verify staging logins only</button><button id="full" disabled>Run authenticated tracking test</button><button id="catalogue" disabled>Run updated public catalogue test</button><button id="paid" disabled>Run paid-course access test</button>
 <pre id="status" role="status" aria-live="polite">Checking preview isolation…</pre><p><small>Use a new private browsing window. The tracking test is available only after the owner enables the synthetic staging endpoint.</small></p>
 </main><script>
 "use strict";
@@ -13,7 +13,7 @@ const ROOT="https://zxzdcrteovjcixpluuyc.supabase.co";
 const ORIGIN="https://feature-adaptive-tracking-en.akexplained.pages.dev";
 const KEY="sb_publishable_PjHTcfsXAJ831D7rHM8-Ag_F1w4fkgG";
 const $=id=>document.getElementById(id);
-const controls=["learner","other","auth","full","catalogue"];
+const controls=["learner","other","auth","full","catalogue","paid"];
 const status=$("status");
 let busy=false;
 const log=message=>{status.textContent+="\n"+message;};
@@ -52,6 +52,40 @@ async function run(full){
   await call({action:"studentOverview"},null,401);log("PASS: guest denied");
   await call({action:"studentOverview"},a);
   await call({action:"rankingPreview"},a,503);log("PASS: ranking disabled");
+  if(full==="paid"){
+   const setId="p11-stage-paid-browser";
+   const start={action:"start",requestId:crypto.randomUUID(),setId,level:"all",mode:"exam"};
+   const history={action:"history",limit:20,beforeTime:null,beforeId:null,setId};
+   await call({...start,requestId:crypto.randomUUID()},b,403);
+   log("PASS: expired member cannot start paid paper");
+   const h=await call(history,b);
+   check(h.items?.length===1&&h.items[0].question_count===2&&!h.items[0].completed_at,"Expired member retains own attempt metadata");
+   const expiredId=h.items[0].id;
+   await call({action:"resume",attemptId:expiredId},b,403);
+   await call({action:"submit",attemptId:expiredId,expected:0,answers:"10",timingHex:"00000001ffffffff",marked:"00",seen:"10"},b,403);
+   log("PASS: expired member cannot resume or submit own paid attempt");
+   await call({...start,requestId:crypto.randomUUID(),setId:"p11-stage-draft-browser"},a,403);
+   log("PASS: active member cannot start unpublished draft");
+   const x=await call(start,a),same=await call(start,a2);
+   check(x?.id&&x.id===same.id&&x.question_count===2,"Active member starts paid paper with cross-session replay");
+   const r=await call({action:"resume",attemptId:x.id},a2);
+   check(r.questions?.length===2&&r.questions.every(q=>q.id.startsWith("p11-stage-paid-browser-")&&!Object.hasOwn(q,"correct_slot")&&!Object.hasOwn(q,"correct_option_id")&&!Object.hasOwn(q,"explanation")),"Paid resume returns questions without answer keys");
+   await call({action:"resume",attemptId:x.id},b,403);
+   const save={action:"save",attemptId:x.id,expected:x.state_version,answers:"10",timingHex:"00000001ffffffff",marked:"00",seen:"10"};
+   await call(save,b,403);
+   const saved=await call(save,a);
+   check(saved.state_version===x.state_version+1,"Paid owner save acknowledged; cross-account denied");
+   const submit={...save,action:"submit",expected:saved.state_version};
+   await call(submit,b,403);
+   const done=await call(submit,a2),dup=await call(submit,a);
+   check(done.correct===1&&done.answered===1&&done.score_milli===1000&&done.id===dup.id&&done.correct===dup.correct,"Paid server scoring and duplicate submit protection");
+   await call({action:"review",attemptId:x.id},b,403);
+   check(Boolean(await call({action:"review",attemptId:x.id},a)),"Paid owner review and cross-account denial");
+   const direct=await request("/rest/v1/rpc/adaptive_review",{p_user:a.id,p_id:x.id},a.token);
+   check(direct.status>=400,"Direct privileged RPC denied");
+   log("PHASE11_HOSTED_PAID_BROWSER_OK");
+   return;
+  }
   if(full==="catalogue"){
    const hidden=qs=>Array.isArray(qs)&&qs.every(q=>!Object.hasOwn(q,"correct_slot")&&!Object.hasOwn(q,"correct_option_id")&&!Object.hasOwn(q,"explanation"));
    for(const level of ["easy","medium"]){
@@ -111,6 +145,6 @@ async function run(full){
  }catch(e){log("FAILED: "+(e instanceof TypeError?"Network or CORS blocked (endpoint may be disabled)":e.message));}
  finally{await Promise.all([logout(a),logout(b),logout(a2)]);a=b=a2=null;busy=false;if(safe())controls.forEach(x=>$(x).disabled=false);}
 }
-if(safe()){status.textContent="Isolated preview verified locally. Staging target only.";controls.forEach(x=>$(x).disabled=false);$("auth").addEventListener("click",()=>run(false));$("full").addEventListener("click",()=>run(true));$("catalogue").addEventListener("click",()=>run("catalogue"));}
+if(safe()){status.textContent="Isolated preview verified locally. Staging target only.";controls.forEach(x=>$(x).disabled=false);$("auth").addEventListener("click",()=>run(false));$("full").addEventListener("click",()=>run(true));$("catalogue").addEventListener("click",()=>run("catalogue"));$("paid").addEventListener("click",()=>run("paid"));}
 else status.textContent="BLOCKED: wrong origin or existing service worker. Open the designated preview in a fresh private window.";
 </script></body></html>
