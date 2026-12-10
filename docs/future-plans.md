@@ -312,3 +312,8 @@ Security/recovery acceptance tests in staging remain part of P10. Production act
 ### Phase 1 renewed recovery verification — 2026-12-10 (PARTIAL)
 
 [Recovery checkpoint and private backup procedure](adaptive-tracking-phase1-recovery.md), commit 23024b555ac6f8a7543d5ebda2ee32d721e1b8d6. Updated read-only inventory: 2,620 answer rows, 30 CBT and one Daily run, one latest result, 491 distinct historical/latest wrong IDs; 460 unique live gated and 31 unique public matches, no unmatched or ambiguous IDs in checked inventory. Exact one-statement export format validation (652,549 bytes, row count and SHA-256/JSON roundtrip checks passed); generic recipe `tools/adaptive-tracking/phase1-private-export.sql`, no student identifiers or raw data committed. Account identity confirmation and actual independent encrypted file/readback remain outstanding, original device reset trigger unknown. Do not mark P1 DONE or restore until verified. No live mutation or production activation.
+
+
+### Phase 1 owner identity confirmation — 2026-12-10
+
+The owner explicitly confirmed that the reported student and the matching candidate account display name refer to the same person. Identity milestone complete; [private recovery checkpoint](adaptive-tracking-phase1-recovery.md), commit 8b82443b0722fb47e7f23bebf63944d667b8501d. Earlier pending identity checkpoints are superseded. Independent encrypted backup/export readback and original device reset cause remain outstanding. No student identity, UUID or raw data committed, no production restoration authorized or applied. P1 PARTIAL, P11/P12 release gates binding.
