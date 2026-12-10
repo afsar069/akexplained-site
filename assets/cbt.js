@@ -3032,6 +3032,15 @@
     adaptiveHistoryButton();
     adaptiveRevisionActions(a);
     adaptiveImprovementPanel(a);
+    if (root.hasAttribute('data-adaptive-ranking-staging') && window.akRankingStaging && window.akRankingStaging.enabled === true && a.mode==='exam') {
+      var holder=document.createElement('div');holder.innerHTML=boardCard();root.appendChild(holder);
+      adaptive.rankingPreview().then(function (r) {
+        if (adaptiveAccountChanged || !holder.isConnected || adaptiveRun.id!==a.id) return;
+        paintBoard(holder,r);
+        var note=holder.querySelector('#cbtBoardSub');
+        if(note)note.textContent='Ranked by unique correct answers: frozen historical claims and latest certified exam or Daily answers. Revision does not count.';
+      }).catch(function(e){if(e.status===401&&!adaptiveAccountChanged)adaptiveClearAccount();});
+    }
   }
 
   /* --------------------------------------------------------- */
