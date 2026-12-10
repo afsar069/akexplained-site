@@ -11,6 +11,9 @@ on:
       - 'tools/adaptive-tracking/phase5-**'
       - 'tools/adaptive-tracking/phase6-**'
       - 'tools/adaptive-tracking/phase7-**'
+      - 'tools/adaptive-tracking/phase8-**'
+      - 'assets/admin.js'
+      - 'assets/dashboard.js'
       - 'assets/instant.js'
       - 'assets/cbt.js'
       - 'tools/adaptive-tracking/public-bank-resolver.mjs'
@@ -253,6 +256,118 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/local-supabase-phase7.test.mjs
+      - name: Phase 8 local analytics candidate migration replay
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          # Disposable fixture reproduces the existing production allowlist ACL.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE public.paper_admins(user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,added_at timestamptz NOT NULL DEFAULT now());
+          ALTER TABLE public.paper_admins ENABLE ROW LEVEL SECURITY;
+          REVOKE ALL ON public.paper_admins FROM PUBLIC,anon,authenticated,service_role;
+          GRANT SELECT ON public.paper_admins TO authenticated;
+          CREATE POLICY paper_admins_read_own ON public.paper_admins FOR SELECT TO authenticated USING (user_id=auth.uid());
+          SQL
+          cat tools/adaptive-tracking/phase8-student-overview.sql tools/adaptive-tracking/phase8-student-detail.sql tools/adaptive-tracking/phase8-admin-overview.sql > "$RUNNER_TEMP/phase8-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_analytics_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_analytics_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_analytics_candidate.sql')"
+            cp "$RUNNER_TEMP/phase8-candidate.sql" "$candidate"
+            echo "PHASE8_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase8-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE8_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple analytics candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE8_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          DO $
+          BEGIN
+            IF NOT has_column_privilege('service_role','public.paper_admins','user_id','SELECT')
+              OR has_column_privilege('service_role','public.paper_admins','added_at','SELECT')
+              OR has_table_privilege('service_role','public.paper_admins','INSERT,UPDATE,DELETE,TRUNCATE')
+              OR has_table_privilege('authenticated','public.paper_admins','INSERT,UPDATE,DELETE,TRUNCATE')
+              OR has_table_privilege('anon','public.paper_admins','SELECT') THEN
+              RAISE EXCEPTION 'incorrect allowlist ACL';
+            END IF;
+          END $;
+          NOTIFY pgrst, 'reload schema';
+          SQL
+          echo "PHASE8_SECURITY_BOUNDARY_OK"
+          sleep 3
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {execFileSync} from "node:child_process";
+          import {createHandler,supabaseDependencies} from "./tools/adaptive-tracking/phase3-api.mjs";
+          const {API_URL,DB_URL,ANON_KEY,SERVICE_ROLE_KEY}=process.env;
+          const api=new URL(API_URL),db=new URL(DB_URL);
+          assert.ok(api.protocol==="http:"&&["127.0.0.1","localhost"].includes(api.hostname)&&["127.0.0.1","localhost"].includes(db.hostname));
+          const root=api.origin;
+          const service={apikey:SERVICE_ROLE_KEY,authorization:"Bearer "+SERVICE_ROLE_KEY,"content-type":"application/json"};
+          async function request(path,headers,body){
+            const r=await fetch(root+path,{method:"POST",headers,body:JSON.stringify(body)});
+            return {status:r.status,data:await r.json(),ok:r.ok};
+          }
+          async function login(email,password,create=false){
+            if(create)assert.ok((await request("/auth/v1/admin/users",service,{email,password,email_confirm:true})).ok);
+            const r=await request("/auth/v1/token?grant_type=password",{apikey:ANON_KEY,"content-type":"application/json"},{email,password});
+            assert.ok(r.ok);
+            assert.match(r.data.user.id,/^[0-9a-f-]{36}$/);
+            return {id:r.data.user.id,token:r.data.access_token};
+          }
+          const learner=await login("synthetic-p7-1@example.test","SyntheticP7-2026-Only!");
+          const empty=await login("synthetic-p8-empty@example.test","SyntheticP8-2026-Only!",true);
+          const admin=await login("synthetic-p8-admin@example.test","SyntheticP8-2026-Only!",true);
+          const deps=supabaseDependencies({url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY});
+          const flags={enabled:true,historyEnabled:true,revisionEnabled:true,notebookEnabled:true,analyticsEnabled:true,adminAnalyticsEnabled:true,...deps};
+          const handler=createHandler(flags);
+          async function invoke(account,body,status=200,h=handler){
+            const r=await h(new Request(root+"/api",{method:"POST",headers:{"content-type":"application/json",...(account?{authorization:"Bearer "+account.token}:{})},body:JSON.stringify(body)}));
+            const j=await r.json();
+            assert.equal(r.status,status,body.action+": "+JSON.stringify(j));
+            return j.data;
+          }
+          const sql=s=>execFileSync("psql",[DB_URL,"-X","-v","ON_ERROR_STOP=1","-At","-c",s],{encoding:"utf8",stdio:["ignore","pipe","pipe"]});
+          const overview={action:"studentOverview"},detail={action:"studentDetail",mode:"daily"},aggregate={action:"adminOverview",mode:"daily"};
+          const populated=await invoke(learner,overview),blank=await invoke(empty,overview);
+          assert.ok(populated.historical_unique.unique_answered>0);
+          assert.equal(blank.historical_unique.unique_answered,0);
+          assert.equal((await invoke(learner,detail)).schema_version,1);
+          assert.equal((await invoke(empty,detail)).schema_version,1);
+          await invoke(learner,{...overview,userId:empty.id},400);
+          await invoke(learner,aggregate,403);
+          await invoke(admin,aggregate,403);
+          await invoke(learner,overview,503,createHandler({...flags,analyticsEnabled:false}));
+          const browserHeaders={apikey:ANON_KEY,authorization:"Bearer "+learner.token,"content-type":"application/json"};
+          for(const [fn,args] of [["adaptive_student_overview",{p_user:empty.id}],["adaptive_student_detail",{p_user:learner.id,p_mode:"daily"}],["adaptive_admin_overview",{p_user:admin.id,p_mode:"daily"}]]){
+            assert.equal((await request("/rest/v1/rpc/"+fn,browserHeaders,args)).ok,false,fn+" browser RPC exposed");
+          }
+          sql("INSERT INTO public.paper_admins(user_id) VALUES ('"+admin.id+"')");
+          try{
+            const data=await invoke(admin,aggregate);
+            assert.equal(data.schema_version,1);
+            assert.equal(data.mode,"daily");
+            assert.ok(data.activity.tracked_learners>=1);
+            await invoke(admin,{...aggregate,mode:"invalid"},400);
+          }finally{
+            sql("DELETE FROM public.paper_admins WHERE user_id='"+admin.id+"'");
+          }
+          await invoke(admin,aggregate,403);
+          console.log("PHASE8_REAL_AUTH_REST_SECURITY_OK");
+          JS
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -263,6 +378,7 @@ jobs:
           echo "PHASE3_PROVIDER_ADVISORS_OK"
           echo "PHASE6_PROVIDER_ADVISORS_OK"
           echo "PHASE7_PROVIDER_ADVISORS_OK"
+          echo "PHASE8_PROVIDER_ADVISORS_OK"
       - name: Stop disposable project
         if: always()
         run: |
