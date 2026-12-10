@@ -1,0 +1,38 @@
+name: Adaptive staging browser page isolation
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/phase11-browser-smoke.html'
+      - 'eleventy.config.js'
+      - '_headers'
+      - '.github/workflows/adaptive-tracking-smoke-page.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-save --package-lock=false; fi
+      - name: Verify preview-only build and exact raw file
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=feature/adaptive-tracking-engine npm run build
+          cmp tools/adaptive-tracking/phase11-browser-smoke.html _site/staging-smoke/index.html
+          grep -q 'Cache-Control: private, no-store' _site/_headers
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const html=readFileSync('_site/staging-smoke/index.html','utf8');
+          assert.ok(html.includes("connect-src https://zxzdcrteovjcixpluuyc.supabase.co"));
+          assert.ok(html.includes("https://feature-adaptive-tracking-en.akexplained.pages.dev"));
+          assert.ok(!/almlqoxcyzwieuwrgwry|service_role|sb_secret_|localStorage|sessionStorage|<script[^>]+src=/.test(html));
+          assert.ok(html.includes("navigator.serviceWorker.controller"));
+          const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+          new Function(script);
+          JS
+          CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+          test ! -f _site/staging-smoke/index.html
+          echo PHASE11_STAGING_BROWSER_PAGE_ISOLATION_OK
