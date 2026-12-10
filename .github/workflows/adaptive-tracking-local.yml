@@ -32,6 +32,36 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Non-mutating current-main merge rehearsal
+        run: |
+          git fetch origin main
+          echo "PHASE10_FEATURE_SHA $(git rev-parse HEAD)"
+          echo "PHASE10_MAIN_SHA $(git rev-parse origin/main)"
+          git rev-list --left-right --count HEAD...origin/main
+          if ! git -c user.name=CI -c user.email=ci@example.test merge --no-commit --no-ff origin/main; then
+            echo "PHASE10_MAIN_MERGE_CONFLICT"
+            git diff --name-only --diff-filter=U
+            # Only the exact, manually reconciled documentation blobs are approved.
+            # A new main head or any new conflict must be audited again.
+            test "$(git rev-parse origin/main)" = 4e71d328b76b4730bb11d449c7be6d9123f09c05
+            expected="$(printf '%s\n' AGENTS.md CLAUDE.md docs/future-plans.md | sort)"
+            actual="$(git diff --name-only --diff-filter=U | sort)"
+            test "$actual" = "$expected"
+            test "$(git rev-parse :3:AGENTS.md)" = e96833453d5128521742848792934709b92aef07
+            test "$(git rev-parse :3:CLAUDE.md)" = 98c263e5e28127b76503626e5e7fe8838b2f69bf
+            test "$(git rev-parse :3:docs/future-plans.md)" = 187c68683ae0129a2ccc458baf86e6ce6a59d1c0
+            test "$(git rev-parse :2:AGENTS.md)" = 165ad5020eeeb739a874b9723ccaeeef7d9a6830
+            test "$(git rev-parse :2:CLAUDE.md)" = 93e59f6e0b2c0673a5cdb57d165b0662a3f94245
+            test "$(git rev-parse :2:docs/future-plans.md)" = 8d7f79d97d8b83c8d711a1388fa5ff5ea2e60a06
+            git checkout --ours -- AGENTS.md CLAUDE.md docs/future-plans.md
+            git add AGENTS.md CLAUDE.md docs/future-plans.md
+            test -z "$(git diff --name-only --diff-filter=U)"
+            echo "PHASE10_RECONCILED_DOCS_OK"
+          fi
+          git diff --cached --check
+          echo "PHASE10_MAIN_MERGE_REHEARSAL_OK"
       - name: Install local CLI
         run: |
           mkdir -p "$RUNNER_TEMP/adaptive-bin"
@@ -456,3 +486,7 @@ jobs:
             cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             supabase stop --no-backup
           fi
+      - name: Discard local merge rehearsal
+        if: always()
+        run: |
+          if git rev-parse -q --verify MERGE_HEAD >/dev/null; then git merge --abort; fi
