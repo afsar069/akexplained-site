@@ -1,0 +1,48 @@
+name: Adaptive Phase 10 current main compatibility
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - '.github/workflows/adaptive-tracking-main-compatibility.yml'
+      - 'tools/adaptive-tracking/phase10-link-check.py'
+      - 'assets/cbt.js'
+      - 'assets/instant.js'
+      - 'assets/dashboard.js'
+      - 'assets/admin.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: adaptive-main-compatibility
+  cancel-in-progress: true
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Non-mutating current-main merge rehearsal
+        run: |
+          git fetch origin main
+          echo "PHASE10_FEATURE_SHA $(git rev-parse HEAD)"
+          echo "PHASE10_MAIN_SHA $(git rev-parse origin/main)"
+          git rev-list --left-right --count HEAD...origin/main
+          git -c user.name=CI -c user.email=ci@example.test merge --no-commit --no-ff origin/main || {
+            echo "PHASE10_MAIN_MERGE_CONFLICT"
+            git diff --name-only --diff-filter=U
+            git merge --abort
+            exit 1
+          }
+          echo "PHASE10_MAIN_MERGE_REHEARSAL_OK"
+      - name: Build and links on rehearsal tree
+        run: |
+          npm ci
+          npm run build
+          python3 tools/adaptive-tracking/phase10-link-check.py
+          echo "PHASE10_CURRENT_MAIN_BUILD_OK"
+      - name: Discard rehearsal
+        if: always()
+        run: |
+          if git rev-parse -q --verify MERGE_HEAD >/dev/null; then git merge --abort; fi
