@@ -1,6 +1,6 @@
 # Phase 1 private recovery checkpoint
 
-Status PARTIAL — 2026-12-10. Technical audit and recovery inventory complete; owner-confirmed student identity recorded; independent private backup and original device reset cause remain open. No recovery applied or hosted mutation.
+Status PARTIAL — 2026-12-10. Technical audit and recovery inventory complete; owner-confirmed student identity and independent encrypted backup verified; original device reset cause remains open. No recovery applied or hosted mutation.
 
 ## Current read-only verification
 
@@ -38,3 +38,7 @@ Prior connector does not offer verified direct export to an owner-controlled enc
 ## Owner identity confirmation — 2026-12-10
 
 The owner explicitly confirmed that the previously reported student and the uniquely matching candidate display name refer to the same student. Identity milestone complete on owner confirmation plus earlier unique account match and recovery inventory. This is not an independent authentication challenge or authorization to modify live records. No name, email, UUID, raw records or private backup are committed here. Next: export the verified account snapshot to owner-controlled encrypted storage and independently verify counts, byte length and SHA-256; preserve the original device state if available, or explicitly document the historical reset cause as unresolved. P1 remains PARTIAL until these gates are addressed.
+
+## Independent encrypted backup — verified 2026-12-10
+
+Owner-confirmed unique account snapshot taken in one read-only statement. Actual payload: 2,620 answer rows, 31 quiz runs, one latest CBT result, 652,549 UTF-8 bytes. Encrypted inside PostgreSQL with existing pgcrypto OpenPGP AES-256, compressed payload, iterated salted S2K, independently generated 256-bit random recovery passphrase; 35,495 encrypted bytes. Exact decrypt-to-original comparison passed inside DB before export. Only encoded ciphertext and nonsensitive counts/integrity metadata written to a new owner-only Google Drive backup document, outside the public repository; verified destination and document are unshared, one owner permission, not a shared drive. Read-back ciphertext matched exactly (47,328 base64 characters). Recovery key delivered privately to owner separately from backup document, not committed or stored alongside ciphertext; owner must preserve it in password manager. No plaintext records, student identifiers, actual backup URL, ciphertext, hash or passphrase committed here. This is actual independently stored encrypted account recovery backup, not a full-project backup or production restoration rehearsal. Existing data and schema unchanged; no paid resources. Backup milestone verified; owner key custody is operational follow-up. Remaining P1: establish original device/browser reset cause if evidence survives or obtain explicit owner acceptance of documented unresolved historical gap. Do not claim certainty without evidence; P1 remains PARTIAL, P11/P12 release gates binding.
