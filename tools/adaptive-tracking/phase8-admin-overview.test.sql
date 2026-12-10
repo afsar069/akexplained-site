@@ -12,9 +12,9 @@ BEGIN;
 -- Earlier isolated tests intentionally retain synthetic completed attempts. Reset
 -- only the disposable fixture inside this rollback transaction for exact totals.
 TRUNCATE public.adaptive_attempts CASCADE;
-DO $ BEGIN
+DO $p8_acl$ BEGIN
  IF NOT has_column_privilege('service_role','public.topics','name','SELECT') THEN RAISE EXCEPTION 'migration omitted topic label permission'; END IF;
-END $;
+END $p8_acl$;
 INSERT INTO auth.users(id) VALUES ('84000000-0000-0000-0000-000000000001'),('84000000-0000-0000-0000-000000000002'),('84000000-0000-0000-0000-000000000003'),('84000000-0000-0000-0000-000000000004');
 INSERT INTO public.paper_admins(user_id) VALUES ('84000000-0000-0000-0000-000000000001');
 INSERT INTO public.topics(id,parent_id,kind,name) VALUES ('p8-admin-topic',NULL,'topic','Synthetic Admin Topic'),('p8-admin-small',NULL,'topic','Synthetic Small Topic');
