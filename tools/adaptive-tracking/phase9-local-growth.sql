@@ -138,5 +138,6 @@ SELECT 'PHASE9_GROWTH_COMPARISON' AS marker,lean,compact,auxiliary_growth,
  round(100*(1-(compact+auxiliary_growth)::numeric/(lean+auxiliary_growth)),2) AS illustrative_shared_growth_saving_pct FROM s;
 -- Common auxiliary growth scenario is not a whole-database comparison. No new
 -- legacy import load, hosted latency, network or WAL bytes measured in this increment.
+\ir phase9-local-churn.sql
 ROLLBACK;
 SELECT 'PHASE9_GROWTH_COMPLETE' AS marker;
