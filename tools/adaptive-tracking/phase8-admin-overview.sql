@@ -2,6 +2,8 @@
 -- No browser RPC privilege, new table, profile/email read or individual question exposure.
 BEGIN;
 GRANT SELECT(user_id) ON public.paper_admins TO service_role;
+-- Phase 6 grants id, parent_id and kind; the aggregate also returns the public topic label.
+GRANT SELECT(name) ON public.topics TO service_role;
 CREATE FUNCTION public.adaptive_admin_overview(p_user uuid,p_mode text)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path='' AS $$
 DECLARE activity jsonb; totals jsonb; difficulty jsonb; revision jsonb; repeats bigint; cutoff timestamptz:=statement_timestamp()-interval '30 days';
