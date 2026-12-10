@@ -54,7 +54,12 @@ echo PHASE11_ENCRYPTED_BACKUP_INTEGRITY_OK
 # Supabase-managed extension/role compatibility must be independently tested
 # with the actual owner backup later. Restore fails closed on any error.
 dbexec createdb -w -U supabase_admin -T template0 "$target"
-dbexec pg_restore -w -U supabase_admin -d "$target" --exit-on-error < "$root/recovered/local-restore.dump"
+# Provider-managed GraphQL objects are provisioned by Supabase, not by
+# restoring a raw archive into an empty generic database. Keep the complete
+# archive encrypted; rehearse the application/managed data schemas separately.
+# This is a scoped database restore check, not a full provider service restore.
+dbexec psql -w -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;'
+dbexec pg_restore -w -U supabase_admin -d "$target" --exit-on-error --schema=public --schema=adaptive_private --schema=auth --schema=storage --schema=supabase_migrations < "$root/recovered/local-restore.dump"
 # Compare exact row digests, security policy and function definitions, not
 # just row totals; results contain hashes only, never user records.
 cat > "$root/compare.sql" <<'SQL'
@@ -73,4 +78,4 @@ dbexec psql -w -U supabase_admin -d postgres -X -At -v ON_ERROR_STOP=1 < "$root/
 dbexec psql -w -U supabase_admin -d "$target" -X -At -v ON_ERROR_STOP=1 < "$root/compare.sql" > "$root/restored.digest"
 cmp "$root/source.digest" "$root/restored.digest"
 dbexec psql -w -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 < tools/adaptive-tracking/local-supabase-security.test.sql
-echo PHASE11_LOCAL_DATABASE_RESTORE_OK
+echo PHASE11_LOCAL_SCOPED_DATABASE_RESTORE_OK
