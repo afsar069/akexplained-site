@@ -368,6 +368,7 @@ jobs:
           await invoke(admin,aggregate,403);
           console.log("PHASE8_REAL_AUTH_REST_SECURITY_OK");
           JS
+          node tools/adaptive-tracking/local-supabase-phase8-browser.test.mjs
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
