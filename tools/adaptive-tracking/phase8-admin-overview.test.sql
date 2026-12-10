@@ -5,13 +5,16 @@ ALTER TABLE public.paper_admins ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.paper_admins FROM PUBLIC,anon,authenticated,service_role;
 GRANT SELECT ON public.paper_admins TO authenticated;
 CREATE POLICY paper_admins_read_own ON public.paper_admins FOR SELECT TO authenticated USING(user_id=auth.uid());
+-- Match the public taxonomy schema before the real migration; do not grant the permission in the test.
+ALTER TABLE public.topics ADD COLUMN IF NOT EXISTS name text;
 \ir phase8-admin-overview.sql
 BEGIN;
 -- Earlier isolated tests intentionally retain synthetic completed attempts. Reset
 -- only the disposable fixture inside this rollback transaction for exact totals.
 TRUNCATE public.adaptive_attempts CASCADE;
-ALTER TABLE public.topics ADD COLUMN IF NOT EXISTS name text;
-GRANT SELECT(name) ON public.topics TO service_role;
+DO $ BEGIN
+ IF NOT has_column_privilege('service_role','public.topics','name','SELECT') THEN RAISE EXCEPTION 'migration omitted topic label permission'; END IF;
+END $;
 INSERT INTO auth.users(id) VALUES ('84000000-0000-0000-0000-000000000001'),('84000000-0000-0000-0000-000000000002'),('84000000-0000-0000-0000-000000000003'),('84000000-0000-0000-0000-000000000004');
 INSERT INTO public.paper_admins(user_id) VALUES ('84000000-0000-0000-0000-000000000001');
 INSERT INTO public.topics(id,parent_id,kind,name) VALUES ('p8-admin-topic',NULL,'topic','Synthetic Admin Topic'),('p8-admin-small',NULL,'topic','Synthetic Small Topic');
