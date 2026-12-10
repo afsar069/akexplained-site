@@ -1469,3 +1469,9 @@ the CBT engine, the dashboard, the pass gate and the admin tools a second time a
 - **Existing students need nothing**: a pass lives in `public.passes` by `user_id`, so the same login carries pass, progress and
   dashboard into the app. `/privacy/` needs no change: the worker stores nothing new about anybody; it only keeps copies of public pages
   and public files in the browser's own store.
+
+
+## Adaptive tracking storage optimisation — owner rule, 2026-12-10
+
+Storage optimisation rule (owner, 2026-12-10): maximise easily achievable, practical lossless storage savings; no mandatory percentage (80% is withdrawn as a release target). Preserve every existing function, feature, historical record, security boundary, score and access rule. Prefer minimal complexity for users and admins, existing free infrastructure, and measured benefits over invasive codec/schema changes. Do not delete information, weaken security, or add paid resources to chase storage numbers.
+This supersedes any earlier numerical storage-saving target in historical plans or reports.
