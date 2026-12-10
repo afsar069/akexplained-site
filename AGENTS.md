@@ -69,3 +69,9 @@ rule 15. The owner-only **admin area** (`/admin/...`: upload, papers, notices to
 reviews, payments — one allow list, `public.paper_admins`): rule 16. The paid layer (All Access pass, promo codes,
 Razorpay; Razorpay secrets never in the repo or chat): rule 22. What is not built yet (R2 for big PDFs): rule 13. Daily quiz: rule 8. NET PYQs: rule 18. Self-serve publishing (a live paper shows with no rebuild): rule 17.
 The installable app and the Android plan: rule 28 and `docs/android-app.md`.
+
+
+## Adaptive tracking storage optimisation — owner rule, 2026-12-10
+
+Storage optimisation rule (owner, 2026-12-10): maximise easily achievable, practical lossless storage savings; no mandatory percentage (80% is withdrawn as a release target). Preserve every existing function, feature, historical record, security boundary, score and access rule. Prefer minimal complexity for users and admins, existing free infrastructure, and measured benefits over invasive codec/schema changes. Do not delete information, weaken security, or add paid resources to chase storage numbers.
+This supersedes any earlier numerical storage-saving target in historical plans or reports.
