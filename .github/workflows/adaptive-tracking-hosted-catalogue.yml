@@ -1,0 +1,20 @@
+name: Adaptive hosted public catalogue package
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/phase11-hosted-catalogue-package.mjs'
+      - 'tools/adaptive-tracking/phase11-packed-catalogue.mjs'
+      - 'tools/adaptive-tracking/phase11-hosted-edge-adapter.mjs'
+      - 'tools/adaptive-tracking/phase11-preview-runtime.mjs'
+      - '.github/workflows/adaptive-tracking-hosted-catalogue.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node tools/adaptive-tracking/phase11-hosted-edge-adapter.test.mjs
+      - run: node tools/adaptive-tracking/phase11-hosted-catalogue-package.mjs --emit-public-payload
