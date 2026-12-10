@@ -13,17 +13,23 @@ function legacyKeyMatches(value,ref,role){
   return claims.ref===ref&&claims.role===role;
  }catch{return false;}
 }
-export function createPreviewRuntime({env={},catalogue,fetcher=fetch}={}){
+export function createPreviewRuntime({env={},catalogue,fetcher=fetch,providerBoundStaging=false}={}){
+ // Modern opaque keys are allowed only for the explicit hosted staging adapter.
+ // The adapter obtains them exclusively from provider-managed secrets and
+ // verifies its own project binding. Generic Pages runtime remains JWT-only.
  // Default off, including on misconfiguration. No default project URL,
  // production key, localhost fallback, or user-controlled upstream.
  if(env.ADAPTIVE_PREVIEW_ENABLED!=="true")return async()=>response(503,"preview disabled");
  const origin=env.ADAPTIVE_PREVIEW_ORIGIN,ref=env.ADAPTIVE_PREVIEW_PROJECT_REF;
  const anonKey=env.ADAPTIVE_PREVIEW_ANON_KEY,serviceKey=env.ADAPTIVE_PREVIEW_SERVICE_ROLE_KEY;
+ const modern=providerBoundStaging===true&&ref==="zxzdcrteovjcixpluuyc"&&
+ typeof anonKey==="string"&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(anonKey)&&
+ typeof serviceKey==="string"&&/^sb_secret_[A-Za-z0-9_-]+$/.test(serviceKey);
  const raw=env.ADAPTIVE_PREVIEW_TEST_USERS;
  const users=typeof raw==="string"?raw.split(","):[]; 
  const flags=[env.ADAPTIVE_PREVIEW_RECEIPTS,env.ADAPTIVE_PREVIEW_RANKING,env.ADAPTIVE_PREVIEW_ADMIN];
  if(typeof origin!=="string"||!previewPattern.test(origin)||typeof ref!=="string"||!refPattern.test(ref)||ref===PRODUCTION_REF||
- !legacyKeyMatches(anonKey,ref,"anon")||!legacyKeyMatches(serviceKey,ref,"service_role")||anonKey===serviceKey||
+ (!modern&&(!legacyKeyMatches(anonKey,ref,"anon")||!legacyKeyMatches(serviceKey,ref,"service_role")))||anonKey===serviceKey||
  users.length<1||users.length>20||users.some(x=>!uuid.test(x))||new Set(users).size!==users.length||
  flags.some(x=>x!==undefined&&x!=="true"&&x!=="false")||!(catalogue instanceof Map))
  return async()=>response(503,"preview configuration invalid");
@@ -43,7 +49,17 @@ export function createPreviewRuntime({env={},catalogue,fetcher=fetch}={}){
   }
  }catch{return async()=>response(503,"preview configuration invalid");}
  if(!banks.size)return async()=>response(503,"preview configuration invalid");
- const safeFetch=(input,init)=>{if(new URL(input).origin!==root)throw Error("unexpected upstream");return fetcher(input,{...init,redirect:"error"});};
+ const safeFetch=(input,init)=>{
+  if(new URL(input).origin!==root)throw Error("unexpected upstream");
+  // Opaque elevated keys are sent on apikey only, never as bearer JWTs.
+  // Auth user JWTs retain their original Authorization header.
+  if(modern&&init?.headers?.apikey===serviceKey){
+   const headers={...init.headers};
+   if(headers.authorization==="Bearer "+serviceKey)delete headers.authorization;
+   return fetcher(input,{...init,headers,redirect:"error"});
+  }
+  return fetcher(input,{...init,redirect:"error"});
+ };
  const deps=supabaseDependencies({url:root,anonKey,serviceKey,fetcher:safeFetch});
  async function rpc(fn,params){
   const r=await safeFetch(root+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(params)});
