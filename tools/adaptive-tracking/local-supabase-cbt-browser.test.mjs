@@ -7,6 +7,7 @@ import {resolve,extname,sep} from "node:path";
 import {chromium} from "playwright";
 import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
 import {localPublicPublisher} from "./public-bank-resolver.mjs";
+import {createStagedRuntime} from "./phase10-staged-runtime.mjs";
 const {API_URL,ANON_KEY,SERVICE_ROLE_KEY}=process.env;
 const root=new URL(API_URL).origin;
 assert.ok(["127.0.0.1","localhost"].includes(new URL(root).hostname));
@@ -43,7 +44,9 @@ const server=createServer(async(req,res)=>{
  }catch(e){res.writeHead(e.code==="ENOENT"?404:500);res.end("local test error");}
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));base="http://127.0.0.1:"+server.address().port;
-handler=createHandler({enabled:true,historyEnabled:true,selectionEnabled:true,origin:base,...supabaseDependencies({url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY}),preparePublicBank:localPublicPublisher({url:root,serviceKey:SERVICE_ROLE_KEY})});
+handler=process.env.PHASE10_INTEGRATED_BROWSER==="1"
+ ? createStagedRuntime({enabled:true,receiptEnabled:true,origin:base,url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY})
+ : createHandler({enabled:true,historyEnabled:true,selectionEnabled:true,origin:base,...supabaseDependencies({url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY}),preparePublicBank:localPublicPublisher({url:root,serviceKey:SERVICE_ROLE_KEY})});
 const browser=await chromium.launch({headless:true});
 async function page(session,width){
  const p=await browser.newPage({viewport:{width,height:820}});
