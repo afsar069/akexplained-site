@@ -16,3 +16,11 @@
 # as JSON, so it must arrive as application/json.
 /.well-known/assetlinks.json
   Content-Type: application/json
+
+# Synthetic staging verification only (feature preview; not a production page).
+/staging-smoke/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
