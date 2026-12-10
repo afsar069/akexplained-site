@@ -11,6 +11,9 @@ BEGIN
  SELECT id INTO STRICT v FROM auth.users WHERE email='synthetic-p10-other@example.test';
  PERFORM set_config('p10.rank_test_user',u::text,true);
  PERFORM set_config('request.jwt.claim.sub',u::text,true);
+ INSERT INTO public.profiles(id,display_name,avatar_id,photo_path) VALUES(u,'Synthetic Ranked Learner','a3','synthetic/rank.webp')
+ ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name,avatar_id=excluded.avatar_id,photo_path=excluded.photo_path;
+ UPDATE auth.users SET raw_user_meta_data=jsonb_build_object('full_name','Synthetic Fallback','private_sentinel','must-not-leak') WHERE id=v;
  -- Restrict to controlled synthetic legacy records; transaction is rolled back.
  DELETE FROM public.attempts;
  DELETE FROM adaptive_private.legacy_answer_evidence;
@@ -33,6 +36,7 @@ BEGIN
  IF frozen->>'legacy_rows'<>'4' OR adaptive_private.freeze_ranking_baseline()<>frozen THEN RAISE EXCEPTION 'freeze not idempotent'; END IF;
  baseline:=public.adaptive_ranking_preview(u);
  IF baseline->'you' IS DISTINCT FROM oldboard->'you' OR baseline->'total_ranked' IS DISTINCT FROM oldboard->'total_ranked'
+ OR baseline->'board' IS DISTINCT FROM oldboard->'board' OR baseline->'min_questions' IS DISTINCT FROM oldboard->'min_questions'
  OR baseline->'legacy_baseline' <> '{"questions":2,"score":1,"server_scored":false}'::jsonb
  OR baseline->'certified_exam' <> '{"questions":0,"score":0,"server_scored":true}'::jsonb THEN RAISE EXCEPTION 'legacy rank parity'; END IF;
  bid:=public.adaptive_publish_free_bank(b,'standard',600,1000,250);
@@ -69,6 +73,11 @@ BEGIN
  IF public.adaptive_ranking_preview(v)->'you'->>'questions'<>'1' OR public.adaptive_ranking_preview(v)->'you'->>'score'<>'1'
  THEN RAISE EXCEPTION 'cross-owner ranking changed'; END IF;
  IF (SELECT count(*) FROM adaptive_private.legacy_answer_evidence WHERE ranking_baseline)<>4 THEN RAISE EXCEPTION 'baseline count changed'; END IF;
+END $$;
+DO $$ BEGIN
+ IF has_column_privilege('service_role','auth.users','raw_user_meta_data','SELECT') OR
+ has_table_privilege('authenticated','adaptive_private.ranking_display_identity','SELECT') OR
+ has_table_privilege('anon','adaptive_private.ranking_display_identity','SELECT') THEN RAISE EXCEPTION 'excess ranking identity permissions'; END IF;
 END $$;
 SET LOCAL ROLE service_role;
 DO $$ BEGIN
