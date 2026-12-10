@@ -294,7 +294,7 @@ jobs:
           echo "PHASE8_LOCAL_MIGRATION_REPLAY_OK"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
+          DO $p8_acl$
           BEGIN
             IF NOT has_column_privilege('service_role','public.paper_admins','user_id','SELECT')
               OR has_column_privilege('service_role','public.paper_admins','added_at','SELECT')
@@ -303,7 +303,7 @@ jobs:
               OR has_table_privilege('anon','public.paper_admins','SELECT') THEN
               RAISE EXCEPTION 'incorrect allowlist ACL';
             END IF;
-          END $;
+          END $p8_acl$;
           NOTIFY pgrst, 'reload schema';
           SQL
           echo "PHASE8_SECURITY_BOUNDARY_OK"
