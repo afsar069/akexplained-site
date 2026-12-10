@@ -1182,7 +1182,7 @@
     // Work out every card first, so an empty one never leaves a hole in a pair.
     var made = [];
     sections.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (def) {
-      if (def.needs === 'attempts' && !hasAttempts) return;
+      if (def.needs === 'attempts' && !hasAttempts && !(ctx.board && ctx.board.schema_version === 1 && (def.id === 'rank' || def.id === 'board'))) return;
       var body = '';
       try { body = def.render(ctx) || ''; } catch (e) { body = ''; }    // one broken section never breaks the page
       if (!body) return;
@@ -1314,8 +1314,10 @@
     // Explicit isolated host opt-in only; production pages keep the original dashboard.
     var staged = view === 'main' && root.hasAttribute('data-adaptive-dashboard-staging') &&
       window.akDashboardStaging && window.akDashboardStaging.enabled === true;
-    var changed = false, analytics = null;
-    if (staged) {
+    var rankingStaged = view === 'main' && root.hasAttribute('data-adaptive-ranking-staging') &&
+      window.akRankingStaging && window.akRankingStaging.enabled === true;
+    var changed = false, analytics = null, rankingClient = null;
+    if (staged || rankingStaged) {
       if (!auth.client.auth || typeof auth.client.auth.onAuthStateChange !== 'function') {
         root.textContent = 'Could not verify your account. Reload to try again.'; return;
       }
@@ -1324,6 +1326,7 @@
         if (changed) return;
         changed = true;
         if (analytics) analytics.invalidate();
+        if (rankingClient) rankingClient.invalidate();
         root.textContent = 'Your account changed. Log in again.';
         var quote = document.getElementById('qw-dashboard');
         if (quote) { quote.hidden = true; quote.replaceChildren(); }
@@ -1352,7 +1355,11 @@
       }
     }, function () { /* keep the quick name */ });
 
-    var pBoard = loadBoard(client).then(function (b) { ctx.board = b; }, function () { ctx.board = null; });
+    var pBoard = (rankingStaged ? (async function () {
+      rankingClient = await window.akRankingStaging.createClient();
+      if (changed || !rankingClient) { if (rankingClient) rankingClient.invalidate(); return null; }
+      return rankingClient.rankingPreview();
+    })() : loadBoard(client)).then(function (b) { if (!changed) ctx.board = b; }, function () { ctx.board = null; });
     /* The syllabus file gives the pool as it was at the last build; the live catalog corrects the
        MCQ part of it, so a set published or hidden since then is counted right (rule 17). */
     var pSyl = Promise.all([loadSyllabus('british'), loadSyllabus('world'), loadMcqCatalog(client), loadPaidAccess(client)])
@@ -1384,6 +1391,14 @@
       try { ctx.world = computeBritish(ctx.rows, ctx.syllabusWorld); } catch (e) { ctx.world = null; }
       try { ctx.currentAge = currentAge(ctx.rows, ctx.british); } catch (e) { ctx.currentAge = ''; }
       root.innerHTML = renderAll(ctx, view);
+      if (rankingStaged && ctx.board) {
+        var rankSection = root.querySelector('[data-section="rank"]');
+        if (rankSection) {
+          var rankNote = document.createElement('p');rankNote.className='small dashnote';
+          rankNote.textContent='Ranking continuity: frozen historical claims plus server-scored exam and Daily answers. Revision is excluded.';
+          rankSection.appendChild(rankNote);
+        }
+      }
       if (view === 'main') enhanceDashboard(root);
       if (staged) {
         (async function () {
