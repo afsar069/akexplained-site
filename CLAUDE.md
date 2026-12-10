@@ -1470,6 +1470,12 @@ the CBT engine, the dashboard, the pass gate and the admin tools a second time a
   dashboard into the app. `/privacy/` needs no change: the worker stores nothing new about anybody; it only keeps copies of public pages
   and public files in the browser's own store.
 
+## Owner's permanent development and handover rules (2026-12-09)
+
+- **Simple for students and admins; technical complexity belongs in the backend and AI-maintained automation.** Use familiar navigation, simple English, sensible defaults, clear feedback and minimal manual steps. Do not make the owner run SQL, terminal commands, sync scripts, or routine maintenance when an authorised automation can do it safely. Prefer reliable reusable architecture to unnecessary complexity; document any trade-offs.
+- **Zero additional paid services or upgrades.** Stay within existing free-plan limits; use free public-repository standard GitHub Actions runners and disposable local Supabase/Postgres testing. Never create a billable hosted staging branch, resource, or subscription without a new explicit owner decision. Monitor capacity rather than silently increasing cost.
+- **Repository is the durable handover, not chat memory.** Before each session, read AGENTS.md, CLAUDE.md, docs/accounts-status.md, docs/future-plans.md and the relevant feature-branch technical report. Verify the branch head and outstanding CI runs rather than trusting stale notes. At the end of every development session, update the master roadmap and relevant technical report with verified changes, branch, commit/PR links, file paths, tests and results, unresolved errors/blockers, assumptions and decisions, production state, and the exact next action. Mark done only after verification; distinguish built, tested, staged and live. Record a pending CI run ID and check its final result on resume. Do not restart completed work or repeat failed approaches without a reason. Keep handovers useful to any AI agent without access to previous chats.
+- Preserve existing student data, access, ranking and live behavior. No adaptive-tracking production activation, schema migration or runtime merge before complete system verification and explicit owner approval. No credentials, personal records, or private/gated question content in this public repo. Docs-only checkpoints may be committed on main; runtime changes stay on the feature branch.
 
 ## Adaptive tracking storage optimisation — owner rule, 2026-12-10
 
