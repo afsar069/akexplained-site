@@ -42,7 +42,22 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION adaptive_private.freeze_ranking_baseline() FROM PUBLIC,anon,authenticated,service_role;
 
--- Service-only owner projection; no public ranking replacement yet.
+-- Deliberately owner-executed narrow projection in the non-exposed schema:
+-- only the same display fields already returned by the legacy top-ten board.
+-- Do not grant service_role raw auth metadata or broad auth.users access.
+CREATE VIEW adaptive_private.ranking_display_identity WITH (security_barrier=true,security_invoker=false) AS
+ SELECT u.id AS user_id,
+  coalesce(nullif(btrim(p.display_name),''),nullif(btrim(u.raw_user_meta_data->>'display_name'),''),
+   nullif(btrim(u.raw_user_meta_data->>'name'),''),nullif(btrim(u.raw_user_meta_data->>'full_name'),''),'Student') AS name,
+  CASE WHEN p.avatar_id IN ('a1','a2','a3','a4','a5','a6','a7','a8','a9','a10') THEN p.avatar_id END AS avatar,
+  p.photo_path AS photo
+ FROM auth.users u LEFT JOIN public.profiles p ON p.id=u.id
+ WHERE u.last_sign_in_at IS NOT NULL AND u.deleted_at IS NULL;
+REVOKE ALL ON adaptive_private.ranking_display_identity FROM PUBLIC,anon,authenticated,service_role;
+GRANT SELECT ON adaptive_private.ranking_display_identity TO service_role;
+
+-- Service-only owner projection; retains the existing top-ten display contract.
+-- No public ranking replacement yet.
 -- Continuity mirrors old latest-answered unique scoring with old claims frozen.
 -- After freeze, a certified exam OR daily answer supersedes the legacy claim for
 -- the SAME stable question ID (regardless of client timestamps). Revision and
@@ -99,7 +114,10 @@ BEGIN
  ), exam_stats AS (
   SELECT count(*)::int AS questions,count(*) FILTER(WHERE is_correct)::int AS score FROM exam
  )
- SELECT jsonb_build_object('schema_version',1,'frozen_at',cutover,'total_ranked',(SELECT count(*) FROM ranked),
+ SELECT jsonb_build_object('schema_version',1,'frozen_at',cutover,'min_questions',0,'total_ranked',(SELECT count(*) FROM ranked),
+  'board',coalesce((SELECT jsonb_agg(jsonb_build_object('rank',top.pos,'name',i.name,'avatar',i.avatar,'photo',i.photo,
+    'score',top.score,'accuracy',top.accuracy,'is_you',top.user_id=p_user) ORDER BY top.pos)
+    FROM ranked top JOIN adaptive_private.ranking_display_identity i ON i.user_id=top.user_id WHERE top.pos<=10),'[]'::jsonb),
   'you',jsonb_build_object('questions',r.questions,'score',r.score,'accuracy',r.accuracy,'rank',r.pos,'eligible',true,'needed',0),
   'legacy_baseline',jsonb_build_object('questions',l.questions,'score',l.score,'server_scored',false),
   'certified_exam',jsonb_build_object('questions',x.questions,'score',x.score,'server_scored',true),
