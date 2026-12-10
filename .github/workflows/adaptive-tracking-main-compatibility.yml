@@ -53,7 +53,8 @@ jobs:
           echo "PHASE10_MAIN_MERGE_REHEARSAL_OK"
       - name: Build and links on rehearsal tree
         run: |
-          npm ci
+          # Mirror the proven local build path; this repository has no tracked lockfile.
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-save --package-lock=false; fi
           npm run build
           python3 tools/adaptive-tracking/phase10-link-check.py
           echo "PHASE10_CURRENT_MAIN_BUILD_OK"
