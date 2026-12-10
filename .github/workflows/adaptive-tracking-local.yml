@@ -13,6 +13,7 @@ on:
       - 'tools/adaptive-tracking/phase7-**'
       - 'tools/adaptive-tracking/phase8-**'
       - 'tools/adaptive-tracking/phase9-**'
+      - 'tools/adaptive-tracking/phase10-**'
       - 'assets/admin.js'
       - 'assets/dashboard.js'
       - 'assets/instant.js'
@@ -422,6 +423,13 @@ jobs:
           sleep 3
           node tools/adaptive-tracking/phase9-local-receipt.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+      - name: Phase 10 integrated staged runtime and rollback switch
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          node tools/adaptive-tracking/phase10-local-runtime.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -434,6 +442,7 @@ jobs:
           echo "PHASE7_PROVIDER_ADVISORS_OK"
           echo "PHASE8_PROVIDER_ADVISORS_OK"
           echo "PHASE9_PROVIDER_ADVISORS_OK"
+          echo "PHASE10_PROVIDER_ADVISORS_OK"
       - name: Stop disposable project
         if: always()
         run: |
