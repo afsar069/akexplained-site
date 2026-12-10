@@ -53,7 +53,7 @@ jobs:
           echo "PHASE10_MAIN_MERGE_REHEARSAL_OK"
       - name: Phase 11 current-main public catalogue and stable-ID audit
         run: |
-          node tools/adaptive-tracking/phase11-hosted-catalogue-package.mjs
+          node tools/adaptive-tracking/phase11-hosted-catalogue-package.mjs --emit-public-payload
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {publicCatalogue, combinedPublicCatalogue} from './tools/adaptive-tracking/public-bank-resolver.mjs';
@@ -72,6 +72,7 @@ jobs:
           }
           assert.equal(ids.size,100);
           assert.ok(!report.some(x=>x.status==='gated_collision' && x.id==='american-colonial-set-2'));
+          console.log('PHASE11_PUBLIC_CATALOGUE_EXCLUSIONS '+JSON.stringify(report));
           const summary={cbt:c.size,banks:combined.size,questions:[...combined.values()].reduce((n,x)=>n+x.body.questions.length,0),newStableIds:ids.size,report:report.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{})};
           console.log('PHASE11_CURRENT_MAIN_CATALOGUE_OK '+JSON.stringify(summary));
           JS
