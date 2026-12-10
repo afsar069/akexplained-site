@@ -263,6 +263,16 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.on('eleventy.after', ({ dir }) => {
     require('./tools/build-offline-shell')(__dirname, dir.output, NEW_HEADER);
+    // Raw isolated smoke page: no shared layout, Auth glue or PWA scripts.
+    // Only this specific Cloudflare feature preview may publish it.
+    const smokeDir = path.resolve(dir.output, "staging-smoke");
+    if (process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "feature/adaptive-tracking-engine") {
+      fs.mkdirSync(smokeDir, { recursive: true });
+      fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking/phase11-browser-smoke.html"), path.join(smokeDir, "index.html"));
+    } else if (fs.existsSync(path.join(smokeDir, "index.html"))) {
+      const smoke = path.join(smokeDir, "index.html");
+      if (fs.readFileSync(smoke, "utf8").includes("STAGING_LOGIN_OK")) fs.unlinkSync(smoke);
+    }
   });
 
   return {
