@@ -18,9 +18,9 @@ DELETE FROM adaptive_private.ranking_cutover;
 DELETE FROM adaptive_private.legacy_answer_evidence;
 DELETE FROM public.attempts;
 INSERT INTO public.attempts(id,user_id,question_id,is_correct,source,answered_at)
- SELECT -400000-g,o.id,'p10-bench-legacy-'||((g/100)%110),g%7<>0,
- CASE WHEN g%3=0 THEN 'daily' ELSE 'cbt' END,now()-interval '20 days'+g*interval '1 second'
- FROM generate_series(1,14113) g JOIN p10_rank_owners o ON o.g=1+(g-1)%100;
+ SELECT -400000-s.n,o.id,'p10-bench-legacy-'||((s.n/100)%110),s.n%7<>0,
+ CASE WHEN s.n%3=0 THEN 'daily' ELSE 'cbt' END,now()-interval '20 days'+s.n*interval '1 second'
+ FROM generate_series(1,14113) AS s(n) JOIN p10_rank_owners o ON o.g=1+(s.n-1)%100;
 DO $$ DECLARE u uuid; f jsonb;
 BEGIN
  FOR u IN SELECT id FROM p10_rank_owners ORDER BY g LOOP
@@ -46,9 +46,9 @@ END $$;
 -- Clone existing genuinely server-completed payloads only to measure query
 -- work under growth, not to claim 4,000 real network submissions.
 CREATE TEMP TABLE p10_rank_growth AS
- SELECT g,o.id AS owner,t.id AS template FROM generate_series(1,4000) g
- JOIN p10_rank_owners o ON o.g=1+(g-1)%100
- JOIN p10_rank_templates t ON t.rn=1+((g-1)/100+(g-1)%100)% (SELECT count(*) FROM p10_rank_templates);
+ SELECT s.n AS g,o.id AS owner,t.id AS template FROM generate_series(1,4000) AS s(n)
+ JOIN p10_rank_owners o ON o.g=1+(s.n-1)%100
+ JOIN p10_rank_templates t ON t.rn=1+((s.n-1)/100+(s.n-1)%100)% (SELECT count(*) FROM p10_rank_templates);
 DO $$ DECLARE lo integer:=1; hi integer; u uuid; ts timestamptz; j jsonb; scale text;
 BEGIN
  FOREACH hi IN ARRAY ARRAY[400,4000] LOOP
