@@ -474,6 +474,9 @@ jobs:
           case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase10-ranking-preview.sql
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase10-local-ranking-transition.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/phase10-local-ranking-api.test.mjs
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
       - name: Run provider security and performance advisors
         run: |
