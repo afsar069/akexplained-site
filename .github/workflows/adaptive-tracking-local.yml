@@ -384,6 +384,12 @@ jobs:
           set +a
           case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase9-local-growth.sql
+      - name: Phase 9 real local API latency and logical payload bytes
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          node tools/adaptive-tracking/phase9-local-api-benchmark.mjs
       - name: Run provider security and performance advisors
         run: |
           cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
