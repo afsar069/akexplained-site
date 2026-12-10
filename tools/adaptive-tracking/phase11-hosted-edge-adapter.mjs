@@ -11,7 +11,7 @@ const syntheticCatalogue=new Map([["p11-hosted-smoke|all",{
  ]}
 }]]);
 const deny=(status,error)=>new Response(JSON.stringify({error}),{status,headers:{"content-type":"application/json","cache-control":"private, no-store","x-content-type-options":"nosniff"}});
-export function createHostedEdgeAdapter(env={},fetcher=fetch){
+export function createHostedEdgeAdapter(env={},fetcher=fetch,publicCatalogue=null){
  // Provider-bound URL is a hard guard. No credentials in source or browser.
  if(env.SUPABASE_URL!==ROOT||env.ADAPTIVE_STAGING_ENABLED!=="true")return async()=>deny(503,"staging disabled");
  const origin=env.ADAPTIVE_STAGING_ORIGIN;
@@ -28,6 +28,10 @@ export function createHostedEdgeAdapter(env={},fetcher=fetch){
  if(useModern&&!deploymentBound)return async()=>deny(503,"preview configuration invalid");
  const anonKey=useModern?publishable:env.SUPABASE_ANON_KEY;
  const serviceKey=useModern?secret:env.SUPABASE_SERVICE_ROLE_KEY;
+ // Only an internally generated public-only map may extend the synthetic bank.
+ if(publicCatalogue!==null&&(!(publicCatalogue instanceof Map)||publicCatalogue.size===0||[...syntheticCatalogue.keys()].some(k=>publicCatalogue.has(k))))
+  return async()=>deny(503,"preview configuration invalid");
+ const catalogue=publicCatalogue===null?syntheticCatalogue:new Map([...publicCatalogue,...syntheticCatalogue]);
  const handler=createPreviewRuntime({env:{
  ADAPTIVE_PREVIEW_ENABLED:"true",ADAPTIVE_PREVIEW_PROJECT_REF:STAGE_REF,
  ADAPTIVE_PREVIEW_ORIGIN:origin,ADAPTIVE_PREVIEW_ANON_KEY:anonKey,
@@ -36,7 +40,7 @@ export function createHostedEdgeAdapter(env={},fetcher=fetch){
  ADAPTIVE_PREVIEW_RECEIPTS:env.ADAPTIVE_STAGING_RECEIPTS,
  ADAPTIVE_PREVIEW_RANKING:env.ADAPTIVE_STAGING_RANKING,
  ADAPTIVE_PREVIEW_ADMIN:env.ADAPTIVE_STAGING_ADMIN
- },catalogue:syntheticCatalogue,fetcher,providerBoundStaging:useModern&&deploymentBound});
+ },catalogue,fetcher,providerBoundStaging:useModern&&deploymentBound});
  return async request=>{
   const url=new URL(request.url);
   if(!paths.has(url.pathname)||url.search||request.headers.get("origin")!==origin||
