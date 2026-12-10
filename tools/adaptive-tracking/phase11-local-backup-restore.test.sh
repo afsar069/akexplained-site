@@ -5,26 +5,29 @@ case "${DB_URL:-}" in postgresql://*127.0.0.1:*|postgresql://*localhost:*) ;; *)
 : "${GITHUB_RUN_ID:?}" "${GITHUB_RUN_ATTEMPT:?}" "${RUNNER_TEMP:?}"
 container="supabase_db_adaptive-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 [[ "$(docker inspect -f '{{.State.Running}}' "$container")" == true ]]
-docker exec "$container" pg_dump --version
+# Use the disposable container's own password without reading or logging it.
+# Fail immediately rather than leaving a password prompt hanging in CI.
+dbexec(){ docker exec -i "$container" sh -c 'export PGPASSWORD="${POSTGRES_PASSWORD:?missing local database password}"; exec "$@"' sh "$@"; }
+dbexec pg_dump --version
 umask 077
 root="$(mktemp -d "$RUNNER_TEMP/phase11-backup.XXXXXX")"
 target="phase11_restore_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
 [[ "$target" =~ ^phase11_restore_[0-9]+_[0-9]+$ ]]
 cleanup() {
- docker exec "$container" dropdb -U supabase_admin --if-exists "$target" >/dev/null 2>&1 || true
+ dbexec dropdb -w -U supabase_admin --if-exists "$target" >/dev/null 2>&1 || true
  rm -rf -- "$root"
 }
 trap cleanup EXIT
 mkdir -p "$root/original/storage/synthetic" "$root/original/edge-functions/synthetic" "$root/recovered"
 # A full custom archive of the synthetic local PostgreSQL database is used
 # here, not an unsupported claim of a hosted provider-managed backup.
-docker exec "$container" pg_dump -U supabase_admin -d postgres -Fc > "$root/original/local-restore.dump"
+dbexec pg_dump -w -U supabase_admin -d postgres -Fc > "$root/original/local-restore.dump"
 test -s "$root/original/local-restore.dump"
-docker exec "$container" pg_dumpall -U supabase_admin --roles-only --no-role-passwords > "$root/original/roles.sql"
-docker exec "$container" pg_dump -U supabase_admin -d postgres --schema-only --schema=public --schema=adaptive_private > "$root/original/schema.sql"
-docker exec "$container" pg_dump -U supabase_admin -d postgres --data-only --schema=public --schema=adaptive_private > "$root/original/data.sql"
-docker exec "$container" pg_dump -U supabase_admin -d postgres --schema-only --schema=supabase_migrations > "$root/original/history_schema.sql"
-docker exec "$container" pg_dump -U supabase_admin -d postgres --data-only --schema=supabase_migrations > "$root/original/history_data.sql"
+dbexec pg_dumpall -w -U supabase_admin --roles-only --no-role-passwords > "$root/original/roles.sql"
+dbexec pg_dump -w -U supabase_admin -d postgres --schema-only --schema=public --schema=adaptive_private > "$root/original/schema.sql"
+dbexec pg_dump -w -U supabase_admin -d postgres --data-only --schema=public --schema=adaptive_private > "$root/original/data.sql"
+dbexec pg_dump -w -U supabase_admin -d postgres --schema-only --schema=supabase_migrations > "$root/original/history_schema.sql"
+dbexec pg_dump -w -U supabase_admin -d postgres --data-only --schema=supabase_migrations > "$root/original/history_data.sql"
 # The archive already covers auth/storage schema. This explicit synthetic note
 # is NOT a production auth/storage diff.
 printf '%s\n' '-- Synthetic rehearsal only: managed schema included in custom archive.' > "$root/original/auth-storage-changes.sql"
@@ -50,8 +53,8 @@ echo PHASE11_ENCRYPTED_BACKUP_INTEGRITY_OK
 # Same local cluster, separate database, no production host and no API route.
 # Supabase-managed extension/role compatibility must be independently tested
 # with the actual owner backup later. Restore fails closed on any error.
-docker exec "$container" createdb -U supabase_admin -T template0 "$target"
-docker exec -i "$container" pg_restore -U supabase_admin -d "$target" --exit-on-error < "$root/recovered/local-restore.dump"
+dbexec createdb -w -U supabase_admin -T template0 "$target"
+dbexec pg_restore -w -U supabase_admin -d "$target" --exit-on-error < "$root/recovered/local-restore.dump"
 # Compare exact row digests, security policy and function definitions, not
 # just row totals; results contain hashes only, never user records.
 cat > "$root/compare.sql" <<'SQL'
@@ -66,8 +69,8 @@ SELECT jsonb_build_object(
  'rls',(SELECT md5(coalesce(string_agg(n.nspname||'.'||c.relname||':'||c.relrowsecurity::text,E'\n' ORDER BY n.nspname,c.relname),'')) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname IN ('public','adaptive_private') AND c.relkind IN ('r','p')),
  'migration_history',(SELECT md5(coalesce(string_agg(to_jsonb(m)::text,E'\n' ORDER BY version),'')) FROM supabase_migrations.schema_migrations m));
 SQL
-docker exec -i "$container" psql -U supabase_admin -d postgres -X -At -v ON_ERROR_STOP=1 < "$root/compare.sql" > "$root/source.digest"
-docker exec -i "$container" psql -U supabase_admin -d "$target" -X -At -v ON_ERROR_STOP=1 < "$root/compare.sql" > "$root/restored.digest"
+dbexec psql -w -U supabase_admin -d postgres -X -At -v ON_ERROR_STOP=1 < "$root/compare.sql" > "$root/source.digest"
+dbexec psql -w -U supabase_admin -d "$target" -X -At -v ON_ERROR_STOP=1 < "$root/compare.sql" > "$root/restored.digest"
 cmp "$root/source.digest" "$root/restored.digest"
-docker exec -i "$container" psql -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 < tools/adaptive-tracking/local-supabase-security.test.sql
+dbexec psql -w -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 < tools/adaptive-tracking/local-supabase-security.test.sql
 echo PHASE11_LOCAL_DATABASE_RESTORE_OK
