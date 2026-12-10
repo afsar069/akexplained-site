@@ -307,3 +307,8 @@ Security/recovery acceptance tests in staging remain part of P10. Production act
 ### Phase 10 start — 2026-12-10 (PARTIAL)
 
 [Technical plan](adaptive-tracking-phase10.md). Integrated local runtime composition and explicit original/receipt publisher switch committed; actual cross-device/legacy isolation/security test and CI 48480851457 initiated; acceptance pending. Earlier stale P2–P7 checkboxes reconciled against their explicit final technical reports and CI references only, not a claim of hosted completion. Historical roadmap discrepancy remains recorded; did not replace the current file or erase newer notes. P1 recovery/backup and P11/P12 release gates remain open. No production changes or additional paid resources.
+
+
+### Phase 1 renewed recovery verification — 2026-12-10 (PARTIAL)
+
+[Recovery checkpoint and private backup procedure](adaptive-tracking-phase1-recovery.md), commit 23024b555ac6f8a7543d5ebda2ee32d721e1b8d6. Updated read-only inventory: 2,620 answer rows, 30 CBT and one Daily run, one latest result, 491 distinct historical/latest wrong IDs; 460 unique live gated and 31 unique public matches, no unmatched or ambiguous IDs in checked inventory. Exact one-statement export format validation (652,549 bytes, row count and SHA-256/JSON roundtrip checks passed); generic recipe `tools/adaptive-tracking/phase1-private-export.sql`, no student identifiers or raw data committed. Account identity confirmation and actual independent encrypted file/readback remain outstanding, original device reset trigger unknown. Do not mark P1 DONE or restore until verified. No live mutation or production activation.
