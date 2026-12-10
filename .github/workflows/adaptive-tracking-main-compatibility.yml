@@ -34,7 +34,7 @@ jobs:
             git diff --name-only --diff-filter=U
             # Only the exact, manually reconciled documentation blobs are approved.
             # A new main head or any new conflict must be audited again.
-            test "$(git rev-parse origin/main)" = 4e71d328b76b4730bb11d449c7be6d9123f09c05
+            test "$(git rev-parse origin/main)" = 3725ef3032732384d44f83ae891bb91f6d308ece
             expected="$(printf '%s\n' AGENTS.md CLAUDE.md docs/future-plans.md | sort)"
             actual="$(git diff --name-only --diff-filter=U | sort)"
             test "$actual" = "$expected"
