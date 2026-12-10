@@ -225,7 +225,7 @@ Owed by the owner before step 2 and step 3 can move:
 - [ ] P5 — Implement cross-device resume, completed-set restoration, all-attempt history and fresh-attempt isolation for standard and custom tests.
 - [ ] P6 — Implement Mistake Notebook with category filters, deduplication, individual/bulk retry, keep/remove/restore, repeated mistakes and mastery states.
 - [ ] P7 — Implement adaptive wrong/unanswered revision and separate exam, mastery and improvement metrics; cover daily practice and other engines as applicable.
-- [ ] P8 — Integrate student dashboard and admin aggregate analytics; preserve existing desktop/mobile/TWA UI, paid/free gates and all tracking behaviour.
+- [x] P8 — Student dashboard and admin aggregate analytics: DONE in non-production (2026-12-10); verified packaged migration, real local Supabase Auth/REST, desktop/mobile Chromium, security and prior regressions. Hosted/TWA, ranking and coverage cutover parity remain P10/P11. [Final CI](https://github.com/afsar069/akexplained-site/actions/runs/48463512776).
 - [ ] P9 — Benchmark actual bytes including indexes and notebook/revision metadata, read/write performance, network usage and representative growth; compare equivalent data against baseline; optimise and report actual saving.
 - [ ] P10 — Pass migration/recovery, RLS and cross-account isolation, ranking integrity, duplicate submission, cross-device/offline, timer, question revision/reordering, guest, paid/free, browser/mobile and regression tests; run build and link checks.
 - [ ] P11 — Complete staging/preview end-to-end verification, rollback rehearsal and owner review of the full working system; obtain explicit owner approval for activation.
@@ -289,3 +289,10 @@ P1 remains unchecked; no production rollout permitted. Phase 2 design/benchmark 
   ```
 
 Security/recovery acceptance tests in staging remain part of P10. Production activation is still prohibited under section 9.4; do not mark P1 complete until its remaining recovery and backup checks are resolved or the owner explicitly accepts a documented historical gap. No runtime code, schema, policy, score or ranking changes were made in this follow-up.
+
+
+### Phase 8 final closure — 2026-12-10 (DONE; non-production)
+
+- All five Phase 8 milestones accepted. [Technical report and full evidence](adaptive-tracking-phase8.md); closure commit e9e5fd5909554811495e36ee424db3df953cf621. [Final CI 48463512776](https://github.com/afsar069/akexplained-site/actions/runs/48463512776), job 148869594624, package commit 9466293fa26423bbfad7261729f115a978424432, completed SUCCESS on all steps. Exact candidate `supabase/migrations/20261210031819_adaptive_analytics_candidate.sql` replayed successfully; Auth/REST, security boundary, real built student/admin dashboard Chromium and previous regression markers verified. Advisors 37 INFO, 1 WARN (synthetic membership RLS performance), 0 ERROR.
+- P9 is the next development step: actual storage (heap/index/TOAST and all persisted metadata), read/write latency, network and representative growth benchmark against equivalent baseline; investigate RLS/index performance; retain free plan and minimal user/admin complexity. No fabricated saving, hosted schema change, data mutation, paid resource or main merge. Production gates P1 and P10–P12 remain binding.
+- Roadmap reconciliation note: current branch's `docs/future-plans.md` lacked historical sections after 9.6 compared with commit 4e71d328b76b4730bb11d449c7be6d9123f09c05; P2–P7 checkbox status in this copy is stale relative to their technical reports and historical checkpoints. Existing contents and unrelated checkbox values preserved during P8 closure; reconcile those earlier entries against their verified technical reports separately, without marking unverified recovery or release gates complete.
