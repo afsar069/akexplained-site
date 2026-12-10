@@ -15,7 +15,12 @@ async function login(n){
  const r=await fetch(root+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:ANON_KEY,"content-type":"application/json"},body:JSON.stringify({email:"synthetic-"+n+"@example.test",password:"SyntheticTest-2026-Only!"})});
  assert.ok(r.ok);const a=await r.json();return {userId:a.user.id,accessToken:a.access_token};
 }
-const first=await login(2),second=await login(2),foreign=await login(1);
+const integrated=process.env.PHASE10_INTEGRATED_BROWSER==="1";
+async function integratedLogin(){
+ const r=await fetch(root+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:ANON_KEY,"content-type":"application/json"},body:JSON.stringify({email:"synthetic-p10-learner@example.test",password:"SyntheticP10-2026-Only!"})});
+ assert.ok(r.ok);const a=await r.json();return {userId:a.user.id,accessToken:a.access_token};
+}
+const first=integrated?await integratedLogin():await login(2),second=integrated?await integratedLogin():await login(2),foreign=await login(1);
 assert.notEqual(first.accessToken,second.accessToken);
 const site=resolve("_site"),route="/exams/pgt/up-pgt/mock-tests/test-1/";
 const trace=[],legacyLoads=[];
@@ -111,6 +116,7 @@ try{
  await q.getByRole("button",{name:"Review answers"}).click();await q.getByRole("heading",{name:"Review your answers"}).waitFor();
  assert.equal(await q.locator(".cbt-review").count(),10);
  await q.getByRole("button",{name:"My test history"}).click();await q.getByRole("button",{name:/View result/}).first().waitFor();
+ if(!integrated){
  await q.getByRole("button",{name:"Older saved test summaries"}).click();
  await q.getByRole("heading",{name:"Older saved test summaries"}).waitFor();
  assert.ok(trace.some(t=>t.action==="legacyHistory"&&t.status===200));
@@ -124,6 +130,7 @@ try{
  await q.getByRole("button",{name:/Close expired test/}).first().click();
  await q.getByText("Result saved to your account.",{exact:true}).waitFor();
  await q.getByText("1 answered",{exact:false}).waitFor();
+ }
  // A genuine custom mixed-level route and immutable order across browser contexts.
  const customRoute="/quizzes/mcq/old-english/custom/";
  const custom=await page(second,375);
@@ -169,4 +176,5 @@ try{
  const guest=await page(null,375);await guest.goto(base+route);await guest.getByRole("button",{name:"Begin the test"}).click();await guest.locator("#cbtQ").waitFor();
  assert.ok(legacyLoads.length>0,"guest legacy path not exercised");
  console.log("PHASE5_REAL_BUILT_PAGE_BROWSER_OK");
+ if(integrated)console.log("PHASE10_REAL_INTEGRATED_BROWSER_OK");
 }finally{await browser.close();await new Promise(r=>server.close(r));}
