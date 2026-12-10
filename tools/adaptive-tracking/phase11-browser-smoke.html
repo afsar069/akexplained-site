@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zxzdcrteovjcixpluuyc.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>AK Explained - isolated staging verification</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172234;margin:0;padding:22px}main{max-width:640px;margin:24px auto;background:white;border:1px solid #dbe2ea;border-radius:16px;padding:24px}h1{font-size:25px;line-height:1.2}label{display:block;font-weight:600;margin:15px 0 5px}input,button{font:inherit;padding:12px;border-radius:8px;box-sizing:border-box;width:100%}input{border:1px solid #aab7c6}button{background:#164e63;color:white;border:0;margin-top:12px;cursor:pointer}button:disabled{opacity:.45;cursor:default}small{color:#4b5563}pre{white-space:pre-wrap;background:#eef2f7;padding:14px;border-radius:8px}strong{color:#155e75}</style></head><body><main>
+<p><strong>STAGING ONLY • Synthetic accounts</strong></p><h1>Adaptive tracking verification</h1>
+<p>Use only the two synthetic test accounts created in the separate staging project. Never enter your production or Google password. Passwords are cleared from the fields on submission; tokens remain in memory for this test and are not saved to browser storage.</p>
+<label for="learner">Synthetic learner password</label><small>synthetic-p11-learner@example.test</small><input id="learner" type="password" autocomplete="off" disabled>
+<label for="other">Synthetic other-account password</label><small>synthetic-p11-other@example.test</small><input id="other" type="password" autocomplete="off" disabled>
+<button id="auth" disabled>Verify staging logins only</button><button id="full" disabled>Run authenticated tracking test</button>
+<pre id="status" role="status" aria-live="polite">Checking preview isolation…</pre><p><small>Use a new private browsing window. The tracking test is available only after the owner enables the synthetic staging endpoint.</small></p>
+</main><script>
+"use strict";
+const ROOT="https://zxzdcrteovjcixpluuyc.supabase.co";
+const ORIGIN="https://feature-adaptive-tracking-en.akexplained.pages.dev";
+const KEY="sb_publishable_PjHTcfsXAJ831D7rHM8-Ag_F1w4fkgG";
+const $=id=>document.getElementById(id);
+const controls=["learner","other","auth","full"];
+const status=$("status");
+let busy=false;
+const log=message=>{status.textContent+="\n"+message;};
+function check(ok,label){if(!ok)throw Error(label);log("PASS: "+label);}
+function safe(){return location.origin===ORIGIN&&location.pathname==="/staging-smoke/"&&!(navigator.serviceWorker&&navigator.serviceWorker.controller);}
+async function request(path,body,token,edge=false){
+ if(!safe())throw Error("Preview isolation blocked");
+ const r=await fetch(ROOT+path,{method:"POST",redirect:"error",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(20000),headers:{"content-type":"application/json",...(!edge?{apikey:KEY}:{}),...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});
+ let data=null;if(r.status!==204){try{data=await r.json()}catch{throw Error("Unexpected response format")}}
+ return {status:r.status,data,cache:r.headers.get("cache-control")||""};
+}
+async function login(email,password){
+ const r=await request("/auth/v1/token?grant_type=password",{email,password});
+ if(r.status!==200||!r.data?.access_token||r.data.user?.email!==email)throw Error("Staging login failed for "+email);
+ return {id:r.data.user.id,token:r.data.access_token};
+}
+async function logout(s){if(s)await request("/auth/v1/logout?scope=local",{},s.token).catch(()=>{});}
+async function run(full){
+ if(busy||!safe())return;
+ const p=$("learner").value,q=$("other").value;
+ if(!p||!q||p===q){status.textContent="Enter the two different synthetic test passwords.";return;}
+ $("learner").value="";$("other").value="";busy=true;controls.forEach(x=>$(x).disabled=true);status.textContent="Testing isolated staging only…";
+ let a,b,a2;
+ try{
+  a=await login("synthetic-p11-learner@example.test",p);
+  b=await login("synthetic-p11-other@example.test",q);
+  check(a.id!==b.id,"Two confirmed staging accounts");
+  if(!full){log("STAGING_LOGIN_OK — no adaptive API writes performed");return;}
+  a2=await login("synthetic-p11-learner@example.test",p);
+  check(a.id===a2.id&&a.token!==a2.token,"Independent sessions for one learner");
+  async function call(body,session,expected=200){
+   const r=await request("/functions/v1/adaptive-staging-smoke",body,session?.token,true);
+   if(r.status!==expected||!/no-store/i.test(r.cache))throw Error(body.action+" expected "+expected+", received "+r.status);
+   return r.data?.data;
+  }
+  await call({action:"studentOverview"},null,401);log("PASS: guest denied");
+  await call({action:"studentOverview"},a);
+  await call({action:"rankingPreview"},a,503);log("PASS: ranking disabled");
+  const start={action:"start",requestId:crypto.randomUUID(),setId:"p11-hosted-smoke",level:"all",mode:"exam"};
+  const x=await call(start,a),same=await call(start,a2);
+  check(x?.id&&same?.id===x.id,"Idempotent cross-session start");
+  const resume=await call({action:"resume",attemptId:x.id},a2);
+  check(resume.questions?.length===2&&resume.questions.every(q=>!Object.hasOwn(q,"correct_slot")&&!Object.hasOwn(q,"correct_option_id")),"Question resume without answer key");
+  await call({action:"resume",attemptId:x.id},b,403);log("PASS: foreign owner denied");
+  const save={action:"save",attemptId:x.id,expected:0,answers:"10",timingHex:"00000001ffffffff",marked:"00",seen:"10"};
+  await call(save,b,403);
+  const saved=await call(save,a);check(saved.state_version===1,"Acknowledged save");
+  const submit={...save,action:"submit",expected:1};
+  const done=await call(submit,a2),duplicate=await call(submit,a);
+  check(done.correct===1&&duplicate.id===done.id&&duplicate.correct===done.correct,"Server scoring and duplicate submit");
+  await call({action:"review",attemptId:x.id},b,403);
+  check(Boolean(await call({action:"review",attemptId:x.id},a)),"Authorized review");
+  const direct=await request("/rest/v1/rpc/adaptive_review",{p_user:a.id,p_id:x.id},a.token);
+  check(direct.status>=400,"Direct adaptive RPC denied");
+  const revoke=await request("/auth/v1/logout?scope=local",{},a.token);
+  check([200,204].includes(revoke.status),"Session logout");
+  await call({action:"studentOverview"},a,401);
+  await call({action:"studentOverview"},a2);log("PASS: revoked session denied, other session retained");
+  log("PHASE11_HOSTED_BROWSER_AUTH_API_OK");
+ }catch(e){log("FAILED: "+(e instanceof TypeError?"Network or CORS blocked (endpoint may be disabled)":e.message));}
+ finally{await Promise.all([logout(a),logout(b),logout(a2)]);a=b=a2=null;busy=false;if(safe())controls.forEach(x=>$(x).disabled=false);}
+}
+if(safe()){status.textContent="Isolated preview verified locally. Staging target only.";controls.forEach(x=>$(x).disabled=false);$("auth").addEventListener("click",()=>run(false));$("full").addEventListener("click",()=>run(true));}
+else status.textContent="BLOCKED: wrong origin or existing service worker. Open the designated preview in a fresh private window.";
+</script></body></html>
