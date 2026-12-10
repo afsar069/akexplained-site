@@ -1,10 +1,10 @@
 # Phase 1 private recovery checkpoint
 
-Status PARTIAL — 2026-12-10. Technical audit and recovery inventory complete; account ownership, independent private backup, and original device reset cause remain open. No recovery applied or hosted mutation.
+Status PARTIAL — 2026-12-10. Technical audit and recovery inventory complete; owner-confirmed student identity recorded; independent private backup and original device reset cause remain open. No recovery applied or hosted mutation.
 
 ## Current read-only verification
 
-One strong candidate matched the earlier report; owner has not yet confirmed identity. Candidate details are deliberately excluded from this public repository. Current hosted read-only counts: 2,620 answer rows; 30 CBT runs and one Daily run; one latest CBT result; 491 distinct historical/latest wrong question IDs. 460 uniquely match current live gated banks, 31 uniquely match the current main branch's five free UP PGT mock files and Chaucer easy Daily file; zero unmatched or ambiguous within checked inventory. Latest result revision matches current live gated paper; state contains ordered questionIds array, pick and spent objects, revision and count. This proves references and available latest state, not complete historical per-attempt selected options or timing, nor the cause of the original reset. Never reconstruct absent values or ungate content.
+One strong candidate matched the earlier report; the owner explicitly confirmed on 2026-12-10 that the reported student and matching account display name refer to the same person. Candidate details are deliberately excluded from this public repository. Current hosted read-only counts: 2,620 answer rows; 30 CBT runs and one Daily run; one latest CBT result; 491 distinct historical/latest wrong question IDs. 460 uniquely match current live gated banks, 31 uniquely match the current main branch's five free UP PGT mock files and Chaucer easy Daily file; zero unmatched or ambiguous within checked inventory. Latest result revision matches current live gated paper; state contains ordered questionIds array, pick and spent objects, revision and count. This proves references and available latest state, not complete historical per-attempt selected options or timing, nor the cause of the original reset. Never reconstruct absent values or ungate content.
 
 ## Backup preparation and validation
 
@@ -31,6 +31,10 @@ Owner-controlled procedure (after confirming the account):
    }
    Write-Output 'Private snapshot integrity OK'
    ```
-4. Preserve encrypted backup outside the public repo and report only success/counts; never attach private records to an issue. Keep student device/browser state untouched until assessed. Actual ownership and backup confirmation must be recorded separately; no exact reset mechanism asserted. Full-project backup/cutover rehearsal remain release gates.
+4. Preserve encrypted backup outside the public repo and report only success/counts; never attach private records to an issue. Keep student device/browser state untouched until assessed. Owner identity confirmation is recorded; independent backup confirmation must be recorded separately; no exact reset mechanism asserted. Full-project backup/cutover rehearsal remain release gates.
 
-Prior connector does not offer verified direct export to an owner-controlled encrypted destination. Do not bypass by logging plaintext or saving a public/shared file. No account-specific restoration before confirmation, no fabricated historical records. P1 remains unchecked; P10 work remains on feature branch and P11/P12 release gates binding.
+Prior connector does not offer verified direct export to an owner-controlled encrypted destination. Do not bypass by logging plaintext or saving a public/shared file. No account-specific restoration until independent backup is verified and the release gates are satisfied; no fabricated historical records. P1 remains unchecked; P10 work remains on feature branch and P11/P12 release gates binding.
+
+## Owner identity confirmation — 2026-12-10
+
+The owner explicitly confirmed that the previously reported student and the uniquely matching candidate display name refer to the same student. Identity milestone complete on owner confirmation plus earlier unique account match and recovery inventory. This is not an independent authentication challenge or authorization to modify live records. No name, email, UUID, raw records or private backup are committed here. Next: export the verified account snapshot to owner-controlled encrypted storage and independently verify counts, byte length and SHA-256; preserve the original device state if available, or explicitly document the historical reset cause as unresolved. P1 remains PARTIAL until these gates are addressed.
