@@ -34,7 +34,7 @@ async function logout(s){if(s)await request("/auth/v1/logout?scope=local",{},s.t
 async function run(full){
  if(busy||!safe())return;
  const p=$("learner").value,q=$("other").value;
- if(!p||!q||p===q){status.textContent="Enter the two different synthetic test passwords.";return;}
+ if(!p||!q){status.textContent="Enter the password for each synthetic test account. The passwords may be the same.";return;}
  $("learner").value="";$("other").value="";busy=true;controls.forEach(x=>$(x).disabled=true);status.textContent="Testing isolated staging only…";
  let a,b,a2;
  try{
