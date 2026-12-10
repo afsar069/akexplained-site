@@ -4,6 +4,8 @@ on:
     branches: [feature/adaptive-tracking-engine]
     paths:
       - 'tools/adaptive-tracking/phase11-preview-runtime*.mjs'
+      - 'tools/adaptive-tracking/phase11-preview-package*.mjs'
+      - 'tools/adaptive-tracking/public-bank-resolver.mjs'
       - 'tools/adaptive-tracking/phase3-api.mjs'
       - '.github/workflows/adaptive-tracking-preview-boundary.yml'
 permissions:
@@ -15,3 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: node tools/adaptive-tracking/phase11-preview-runtime.test.mjs
+      - run: node tools/adaptive-tracking/phase11-preview-package.test.mjs
