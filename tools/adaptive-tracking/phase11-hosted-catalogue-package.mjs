@@ -29,10 +29,11 @@ const fetcher=async(url,init)=>{
  if(name==="adaptive_session_active")return json(true);
  if(name==="adaptive_publish_free_bank"){assert.deepEqual(JSON.parse(init.body),expected);publications++;return json(123);}
  if(name==="adaptive_start_catalogued"){assert.equal(JSON.parse(init.body).p_public_bank,expected?123:null);return json({id:"synthetic-attempt"});}
+ if(name==="adaptive_instant_start"){assert.deepEqual(JSON.parse(init.body).p_public_current,[123]);return json({id:"synthetic-instant-attempt"});}
  throw Error("unexpected upstream "+name);
 };
 const handler=createHostedEdgeAdapter(env,fetcher,map);
-const invoke=(item,h=handler)=>h(new Request(root+"/functions/v1/adaptive-staging-smoke",{method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({action:"start",requestId:crypto.randomUUID(),setId:item.id,level:item.level,mode:"exam"})}));
+const invoke=(item,h=handler)=>h(new Request(root+"/functions/v1/adaptive-staging-smoke",{method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify(item.id.startsWith("iq-")?{action:"instantStart",requestId:crypto.randomUUID(),setId:item.id,level:item.level,count:Math.min(5,item.body.questions.length)}:{action:"start",requestId:crypto.randomUUID(),setId:item.id,level:item.level,mode:"exam"})}));
 for(const [,item] of rows){expected=resolvePublicBank(catalogue,item.id,item.level);const r=await invoke(item);assert.equal(r.status,200,item.id+"/"+item.level);assert.match(r.headers.get("cache-control"),/no-store/);}
 assert.equal(publications,map.size);
 assert.equal((await invoke(rows[0][1],createHostedEdgeAdapter({...env,ADAPTIVE_STAGING_ENABLED:"false"},fetcher,map))).status,503);
