@@ -44,6 +44,40 @@ const overview={action:"studentOverview"};
 const off=await invoke(disabled,learner,overview,503);assert.equal(off.hops.length,0);
 await invoke(optimized,null,overview,401);
 await invoke(optimized,learner,overview,403,"https://foreign.example.test");
+// Use only fresh synthetic identities and globally unused negative fixture IDs.
+// Equal timestamps resolve by greater legacy id, just as the existing leaderboard.
+const u=learner.id,v=other.id;
+sql(`INSERT INTO public.attempts(id,user_id,question_id,topic_id,is_correct,source,answered_at,period_id) VALUES
+ (-100020,'${u}','p10-legacy-q',NULL,false,'cbt',now()-interval '1 day',NULL),
+ (-100019,'${u}','p10-legacy-q',NULL,true,'cbt',now()-interval '1 day',NULL),
+ (-100018,'${u}','p10-legacy-other',NULL,false,'daily',now(),NULL),
+ (-100017,'${v}','p10-legacy-q',NULL,false,'cbt',now(),NULL);
+ INSERT INTO public.quiz_runs(id,user_id,source,bank_id,level,total_questions,answered,correct,completed_at) VALUES
+ (1000010,'${u}','cbt','p10-legacy-bank','all',3,2,1,now());
+ INSERT INTO public.latest_cbt_results(user_id,set_id,test_url,review_url,ended_at,state) VALUES
+ ('${u}','p10-legacy-bank','/synthetic/','/synthetic/review/',1000000,'{"done":true,"questionIds":["p10-legacy-q"],"pick":{"0":0}}');`);
+async function legacyBoard(account){
+ const r=await json("/rest/v1/rpc/leaderboard",{apikey:ANON_KEY,authorization:"Bearer "+account.token,"content-type":"application/json"},{});
+ assert.ok(r.ok);return r.data;
+}
+const boardBefore=await legacyBoard(learner);
+assert.equal(boardBefore.you.questions,2);assert.equal(boardBefore.you.score,1);assert.equal(boardBefore.you.accuracy,50);
+assert.equal((await legacyBoard(other)).you.score,0);
+const inventory=()=>JSON.parse(sql(`SELECT adaptive_private.legacy_reconcile('${u}'::uuid)`));
+assert.equal(inventory().answers.missing,3);
+const initialBackfill=JSON.parse(sql(`SELECT adaptive_private.backfill_legacy('${u}'::uuid)`));
+assert.deepEqual(initialBackfill,{answers_added:3,runs_added:1,results_added:1});
+assert.deepEqual(JSON.parse(sql(`SELECT adaptive_private.backfill_legacy('${u}'::uuid)`)),{answers_added:0,runs_added:0,results_added:0});
+for(const k of ["answers","runs","results"]){assert.equal(inventory()[k].missing,0);assert.equal(inventory()[k].conflicts,0);}
+const legacy=await invoke(optimized,learner,{action:"legacyHistory",limit:20,beforeId:null,setId:null});
+assert.equal(legacy.data.items.length,1);assert.equal(legacy.data.items[0].server_scored,false);assert.equal(legacy.data.items[0].correct,1);
+assert.equal(legacy.data.saved_result_evidence_count,1);
+assert.equal((await invoke(optimized,other,{action:"legacyHistory",limit:20,beforeId:null,setId:null})).data.items.length,0);
+const initialOverview=(await invoke(original,learner,overview)).data;
+assert.deepEqual(initialOverview.legacy_claims,{answer_claims:3,run_claims:1,result_claims:1,server_scored:false});
+assert.equal(initialOverview.mode_totals.exam.completed_attempts,0);
+assert.deepEqual(await legacyBoard(learner),boardBefore);
+console.log("PHASE10_INTEGRATED_LEGACY_BACKFILL_OK");
 const legacyBefore=sql("SELECT jsonb_build_array((SELECT count(*) FROM public.attempts),(SELECT count(*) FROM public.quiz_runs),(SELECT count(*) FROM public.latest_cbt_results))");
 const catalogue=combinedPublicCatalogue(),setId="up-pgt-mock-test-1",level="all",bank=catalogue.get(setId+"|"+level).body;
 const start={action:"start",requestId:crypto.randomUUID(),setId,level,mode:"exam"};
@@ -85,6 +119,27 @@ const hist=(await invoke(original,learner,{action:"history",limit:20,beforeTime:
 assert.ok(hist.items.some(x=>x.id===done.id));assert.ok(hist.items.some(x=>x.id===revision.id));assert.ok(hist.items.some(x=>x.id===daily.id));
 assert.equal((await invoke(optimized,second,resume)).data.attempt.score_milli,done.score_milli);
 assert.equal(sql("SELECT jsonb_build_array((SELECT count(*) FROM public.attempts),(SELECT count(*) FROM public.quiz_runs),(SELECT count(*) FROM public.latest_cbt_results))"),legacyBefore,"certified writes unexpectedly touched legacy tables");
+// Backfill, certified exam, revision and daily writes must not rewrite old rank.
+assert.deepEqual(await legacyBoard(learner),boardBefore);
+assert.deepEqual(certified.legacy_claims,initialOverview.legacy_claims);
+assert.equal(certified.mode_totals.exam.correct,0);
+assert.equal(certified.mode_totals.revision.correct,1);
+assert.equal(certified.mode_totals.exam.completed_attempts,1);
+// Atomic conflict rehearsal: alter a source row and add a new one inside a
+// disposable transaction. A conflict must reject the whole backfill, then rollback.
+sql(`BEGIN;
+ UPDATE public.attempts SET is_correct=false WHERE id=-100019;
+ INSERT INTO public.attempts(id,user_id,question_id,is_correct,source,answered_at) VALUES(-100016,'${u}','p10-catchup',true,'cbt',now());
+ DO $$ BEGIN
+ BEGIN PERFORM adaptive_private.backfill_legacy('${u}'::uuid); RAISE EXCEPTION 'expected conflict';
+ EXCEPTION WHEN SQLSTATE 'PT409' THEN NULL; END;
+ IF EXISTS(SELECT 1 FROM adaptive_private.legacy_answer_evidence WHERE legacy_id=-100016) THEN RAISE EXCEPTION 'partial backfill on conflict'; END IF;
+ END $$;
+ ROLLBACK;`);
+assert.deepEqual(await legacyBoard(learner),boardBefore);
+assert.equal(inventory().answers.conflicts,0);
+console.log("PHASE10_LEGACY_RANK_BASELINE_UNCHANGED_OK");
+console.log("PHASE10_RECOVERY_CONFLICT_ROLLBACK_OK");
 // Revoking one actual session must not revoke the independent session.
 const logout=await fetch(root+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+learner.token}});
 assert.ok(logout.ok);await invoke(optimized,learner,overview,401);
