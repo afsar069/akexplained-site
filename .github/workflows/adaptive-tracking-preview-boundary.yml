@@ -1,0 +1,17 @@
+name: Adaptive preview isolation boundary
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/phase11-preview-runtime*.mjs'
+      - 'tools/adaptive-tracking/phase3-api.mjs'
+      - '.github/workflows/adaptive-tracking-preview-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node tools/adaptive-tracking/phase11-preview-runtime.test.mjs
