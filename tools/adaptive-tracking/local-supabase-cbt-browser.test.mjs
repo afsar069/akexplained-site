@@ -77,8 +77,17 @@ try{
  await p.locator("#cbtPlanN").fill("10");await p.locator("#cbtPlanN").blur();
  await p.getByRole("button",{name:"Begin the test"}).click();await p.locator("#cbtQ").waitFor();
  await p.getByText("Saved to your account.",{exact:true}).waitFor();
+ // Drop one save before it reaches the server; retry the identical in-memory payload.
+ await p.route("**/adaptive-test-api",async r=>{
+  const body=r.request().postDataJSON();
+  if(body.action==="save"){await r.abort("internetdisconnected");return;}
+  await r.fallback();
+ },{times:1});
  await p.locator('#cbtOpts label.cbt-opt').first().click();
+ await p.getByRole("button",{name:"Retry save",exact:true}).waitFor();
+ await p.getByRole("button",{name:"Retry save",exact:true}).click();
  await p.getByText("Saved to your account.",{exact:true}).waitFor();
+ console.log("PHASE10_BROWSER_OFFLINE_SAVE_RETRY_OK");
  assert.ok(await p.locator('input[name="opt"][value="0"]').isChecked());
  const aid=trace.filter(t=>t.action==="resume"&&t.status===200).at(-1).attemptId;
  assert.ok(aid);
@@ -87,8 +96,18 @@ try{
  assert.ok(await q.locator('input[name="opt"][value="0"]').isChecked());
  const other=await page(foreign,375);await other.goto(base+route+"?attempt="+aid);
  await other.getByText("This attempt could not be opened.",{exact:false}).waitFor();assert.equal(await other.locator("#cbtQ").count(),0);
+ // Deliver the submission to the real server but discard the acknowledgement.
+ // The retry must return the same completed attempt, not award extra marks.
+ await q.route("**/adaptive-test-api",async r=>{
+  if(r.request().postDataJSON().action==="submit"){const response=await r.fetch();assert.equal(response.status(),200);await r.abort("connectionreset");return;}
+  await r.fallback();
+ },{times:1});
  await q.getByRole("button",{name:"Submit the test"}).click();await q.getByRole("button",{name:"Submit test",exact:true}).click();
- await q.getByText("Result saved to your account.",{exact:true}).waitFor();assert.equal(await q.evaluate(()=>window.__legacyWrites),0);
+ await q.getByRole("button",{name:"Retry save",exact:true}).waitFor();
+ await q.getByRole("button",{name:"Retry save",exact:true}).click();
+ await q.getByText("Result saved to your account.",{exact:true}).waitFor();
+ assert.equal(trace.filter(t=>t.action==="submit"&&t.attemptId===aid&&t.status===200).length,2);
+ console.log("PHASE10_BROWSER_LOST_SUBMIT_ACK_OK");assert.equal(await q.evaluate(()=>window.__legacyWrites),0);
  await q.getByRole("button",{name:"Review answers"}).click();await q.getByRole("heading",{name:"Review your answers"}).waitFor();
  assert.equal(await q.locator(".cbt-review").count(),10);
  await q.getByRole("button",{name:"My test history"}).click();await q.getByRole("button",{name:/View result/}).first().waitFor();
