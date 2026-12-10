@@ -51,6 +51,30 @@ jobs:
           fi
           git diff --cached --check
           echo "PHASE10_MAIN_MERGE_REHEARSAL_OK"
+      - name: Phase 11 current-main public catalogue and stable-ID audit
+        run: |
+          node tools/adaptive-tracking/phase11-hosted-catalogue-package.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {publicCatalogue, combinedPublicCatalogue} from './tools/adaptive-tracking/public-bank-resolver.mjs';
+          const report=[];
+          const c=publicCatalogue(report);
+          const combined=combinedPublicCatalogue();
+          const ids=new Set();
+          for (const level of ['easy','medium']) {
+            const bank=c.get('american-colonial-set-2|'+level);
+            assert.ok(bank, 'new main public bank missing: '+level);
+            assert.equal(bank.body.questions.length,50);
+            for (const q of bank.body.questions) {
+              assert.ok(!ids.has(q.id),'new bank duplicate stable ID: '+q.id);
+              ids.add(q.id);
+            }
+          }
+          assert.equal(ids.size,100);
+          assert.ok(!report.some(x=>x.status==='gated_collision' && x.id==='american-colonial-set-2'));
+          const summary={cbt:c.size,banks:combined.size,questions:[...combined.values()].reduce((n,x)=>n+x.body.questions.length,0),newStableIds:ids.size,report:report.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{})};
+          console.log('PHASE11_CURRENT_MAIN_CATALOGUE_OK '+JSON.stringify(summary));
+          JS
       - name: Build and links on rehearsal tree
         run: |
           # Mirror the proven local build path; this repository has no tracked lockfile.
