@@ -156,6 +156,25 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      if(!validAdminOverview(r,mode))throw new AttemptError(0,"invalid admin overview");
      return r;
    },
+   async rankingPreview(){
+     const r=await call({action:"rankingPreview"});
+     const n=v=>Number.isSafeInteger(v)&&v>=0;
+     const stat=x=>x&&n(x.questions)&&n(x.score)&&x.score<=x.questions;
+     const acc=v=>v===null||n(v)&&v<=100;
+     const y=r?.you;
+     if(r?.schema_version!==1||!Number.isFinite(Date.parse(r.frozen_at))||r.min_questions!==0||
+        !n(r.total_ranked)||!r.total_ranked||!stat(y)||!n(y.rank)||y.rank<1||y.rank>r.total_ranked||
+        y.eligible!==true||y.needed!==0||!acc(y.accuracy)||(y.questions===0?y.accuracy!==null:y.accuracy!==Math.round(y.score*100/y.questions))||
+        !stat(r.legacy_baseline)||r.legacy_baseline.server_scored!==false||!stat(r.certified_exam)||r.certified_exam.server_scored!==true||
+        !n(r.certified_unique)||!n(r.overlap)||r.overlap>Math.min(r.certified_unique,r.legacy_baseline.questions)||
+        y.questions!==r.certified_unique+r.legacy_baseline.questions-r.overlap||r.certified_exam.questions>r.certified_unique||
+        !Array.isArray(r.board)||r.board.length!==Math.min(10,r.total_ranked)||
+        r.board.some((b,i)=>!b||b.rank!==i+1||typeof b.name!=="string"||!b.name.trim()||!n(b.score)||!acc(b.accuracy)||
+          !(b.avatar===null||/^a(?:[1-9]|10)$/.test(b.avatar))||!(b.photo===null||typeof b.photo==="string")||
+          b.is_you!==(b.rank===y.rank)||(b.is_you&&(b.score!==y.score||b.accuracy!==y.accuracy))))
+       throw new AttemptError(0,"invalid ranking preview");
+     return r;
+   },
    async studentOverview(){
      const r=await call({action:"studentOverview"});
      if(!validOverview(r))throw new AttemptError(0,"invalid student overview");
