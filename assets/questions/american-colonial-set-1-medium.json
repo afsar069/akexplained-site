@@ -1,0 +1,874 @@
+{
+  "setId": "american-colonial-set-1",
+  "rev": 1,
+  "age": "american-colonial",
+  "ageName": "Colonial and Early National Period",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/american-colonial/",
+  "notesTitle": "Colonial and Early National American Literature — the full notes",
+  "topics": {
+    "puritans": "Bradstreet & Edwards",
+    "franklin": "Benjamin Franklin",
+    "paine": "Thomas Paine",
+    "wheatley": "Phillis Wheatley",
+    "irving": "Washington Irving",
+    "cooper": "James Fenimore Cooper"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Publication histories, intellectual contexts, multi-statement comparisons, and chronologies across early American writing.",
+  "questions": [
+    {
+      "id": "american-colonial-set-1-m-01",
+      "question": "Which two seventeenth-century poets or translators did Anne Bradstreet admire and draw influence from in her verse?",
+      "options": [
+        "Francis Quarles and Joshua Sylvester's translation of Du Bartas",
+        "John Donne and George Herbert",
+        "John Milton and Andrew Marvell",
+        "Edmund Spenser and Sir Philip Sidney"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Anne Bradstreet admired and was influenced by Francis Quarles and Joshua Sylvester's English translation of Guillaume Du Bartas.",
+      "topic": "puritans",
+      "topicId": "anne-bradstreet",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-02",
+      "question": "In which city and year was the posthumous second edition of Anne Bradstreet's poems, containing her own corrections and additions, published?",
+      "options": [
+        "London, 1650",
+        "Boston, 1678",
+        "Philadelphia, 1690",
+        "Ipswich, 1672"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After the unauthorized 1650 London printing of The Tenth Muse, a posthumous second edition with Bradstreet's own revisions and additions appeared in Boston in 1678.",
+      "topic": "puritans",
+      "topicId": "the-tenth-muse",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-03",
+      "question": "Why was Jonathan Edwards dismissed from his church at Northampton, Massachusetts, in 1750?",
+      "options": [
+        "For opposing the Great Awakening",
+        "For supporting British colonial taxation",
+        "For making the distinction between grace and worldliness a criterion for receiving the Eucharist",
+        "For publishing a defence of Arminian free will"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edwards's insistence on making his strict distinction between the state of grace and worldliness a test of fitness for the Eucharist led to his dismissal at Northampton in 1750.",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-04",
+      "question": "Which famous aphorism by Samuel Johnson (recorded by Boswell in 1778) was occasioned by Jonathan Edwards's 1754 philosophical treatise?",
+      "options": [
+        "'No man but a blockhead ever wrote, except for money.'",
+        "'Patriotism is the last refuge of a scoundrel.'",
+        "'Nothing odd will do long.'",
+        "'All theory is against the freedom of the will; all experience for it.'"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Edwards's predestinarian argument in Freedom of Will occasioned Boswell's confession that he forgot it for relief and Johnson's famous epigram: 'All theory is against the freedom of the will; all experience for it.'",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-05",
+      "question": "To which newspaper, printed by his half-brother in Boston, did Benjamin Franklin contribute as an apprentice?",
+      "options": [
+        "The New England Courant",
+        "The Pennsylvania Gazette",
+        "The Boston Newsletter",
+        "The Spectator"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Apprenticed at age twelve to his half-brother, a printer, Franklin contributed to the New England Courant before quarrelling with him and leaving for Philadelphia.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-06",
+      "question": "In which years was Benjamin Franklin's Autobiography first published in England (translated from French) and in America respectively?",
+      "options": [
+        "1771 in England and 1790 in America",
+        "1793 in England and 1818 in America",
+        "1785 in England and 1806 in America",
+        "1790 in England and 1810 in America"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Franklin's Autobiography was published in England in 1793 (translated from the French) and in America in 1818.",
+      "topic": "franklin",
+      "topicId": "franklin-autobiography",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-07",
+      "question": "In which 1923 critical work did D. H. Lawrence deplore 'middle-sized, sturdy, snuff-coloured Doctor Franklin' for threatening his freedom?",
+      "options": [
+        "Aspects of the Novel",
+        "The Common Reader",
+        "Studies in Classic American Literature",
+        "The Sacred Wood"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In Studies in Classic American Literature (1923), D. H. Lawrence attacked Franklin's thrift and orderliness, writing: 'He tries to take away my wholeness and my dark forest, my freedom.'",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-08",
+      "question": "Which major American university grew out of the academy founded by Benjamin Franklin?",
+      "options": [
+        "Harvard University",
+        "Columbia University",
+        "Yale University",
+        "The University of Pennsylvania"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Among his civic initiatives in Philadelphia, Franklin founded both the American Philosophical Society and the academy that became the University of Pennsylvania.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-09",
+      "question": "Why was Thomas Paine imprisoned for nearly a year in revolutionary France, narrowly escaping the guillotine?",
+      "options": [
+        "For opposing the execution of Louis XVI",
+        "For supporting Edmund Burke's Reflections",
+        "For publishing Agrarian Justice",
+        "For refusing election to the National Convention"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Although warmly received and elected to the French National Convention, Paine opposed the execution of Louis XVI, resulting in nearly a year's imprisonment.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-10",
+      "question": "Which famous line from Part I of Thomas Paine's The Rights of Man criticizes Edmund Burke for caring only for chivalric show rather than the French nation?",
+      "options": [
+        "'I believe in one God, and no more.'",
+        "'He pities the plumage, and forgets the dying bird.'",
+        "'All theory is against the freedom of the will.'",
+        "'These are the times that try men's souls.'"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In The Rights of Man, Paine mocked Burke's theatrical lament for French chivalry with the line: 'He pities the plumage, and forgets the dying bird.'",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-11",
+      "question": "Which bishop of Llandaff famously attacked Thomas Paine's The Age of Reason in print?",
+      "options": [
+        "Bishop Berkeley",
+        "William Laud",
+        "Richard Watson",
+        "Hugh Latimer"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Richard Watson, bishop of Llandaff, was among the prominent Anglican critics who attacked Paine's Deist treatise The Age of Reason in print.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-12",
+      "question": "What is the full subtitle of Thomas Paine's The Age of Reason (1793)?",
+      "options": [
+        "Hints on the Social and Civic Relation of the United States",
+        "Plain Truth for the American Colonies",
+        "Reflections on the Revolution in France",
+        "Being an Investigation of True and Fabulous Theology"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Age of Reason carries the subtitle 'Being an Investigation of True and Fabulous Theology' and is dedicated to his 'Fellow Citizens of the U.S.'",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-m-13",
+      "question": "Which American statesman remarked that 'Without the pen of the author of Common Sense, the sword of Washington would have been raised in vain'?",
+      "options": [
+        "John Adams",
+        "Benjamin Franklin",
+        "Thomas Jefferson",
+        "James Madison"
+      ],
+      "correct_option_id": 0,
+      "explanation": "John Adams paid tribute to the decisive power of Common Sense with this famous remark linking Paine's pen to Washington's leadership.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-m-14",
+      "question": "Before London publisher Archibald Bell and the Countess of Huntingdon would accept Phillis Wheatley's manuscript, how many prominent Bostonians had to attest to her authorship?",
+      "options": [
+        "Twelve",
+        "Eighteen",
+        "Seven",
+        "Thirty"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Doubting that an African girl could have written the poems, Bell and the Countess of Huntingdon required a signed attestation from eighteen prominent Bostonians.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-15",
+      "question": "Who drew the famous frontispiece portrait of Phillis Wheatley holding a quill pen for her 1773 volume?",
+      "options": [
+        "John Wheatley",
+        "Archibald Bell",
+        "Scipio Moorhead",
+        "Nathaniel Wheatley"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The enslaved artist and poet Scipio Moorhead drew the portrait of Phillis Wheatley holding a quill pen for Poems on Various Subjects, Religious and Moral (1773).",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-16",
+      "question": "To whom did Phillis Wheatley plan to dedicate her later, lost volume of mature poems before her death in 1784?",
+      "options": [
+        "George Washington",
+        "John Adams",
+        "Thomas Paine",
+        "Benjamin Franklin"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Wheatley planned to publish her later compositions—including her 1784 Boston Magazine poem on her baby son's death—in a volume dedicated to Benjamin Franklin, but the manuscript vanished.",
+      "topic": "wheatley",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-17",
+      "question": "Which earlier enslaved poet in Massachusetts, author of the ballad 'The Bars Fight', preceded Phillis Wheatley as an African American verse narrator?",
+      "options": [
+        "Lucy Terry Prince",
+        "Harriet E. Adams Wilson",
+        "Anne Hutchinson",
+        "Susannah Wheatley"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Lucy Terry Prince composed the oral ballad 'The Bars Fight' on a Deerfield massacre; it was first printed by Josiah Gilbert Holland in 1855.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-18",
+      "question": "With which two collaborators did Washington Irving write the whimsical periodical essays collected as Salmagundi (1808)?",
+      "options": [
+        "Sir Walter Scott and publisher John Murray",
+        "His brother William and friend J. K. Paulding",
+        "Poets Thomas Moore and Thomas Campbell",
+        "James Fenimore Cooper and William Cullen Bryant"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Irving collaborated with his brother William Irving and friend J. K. Paulding on the satirical essays and poems collected in Salmagundi (1808).",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-19",
+      "question": "In Washington Irving's 'The Legend of Sleepy Hollow', whose hand in marriage is courted by schoolmaster Ichabod Crane?",
+      "options": [
+        "Judith Hutter",
+        "Cora Munro",
+        "Katrina van Tassel",
+        "Anne Dudley"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Ichabod Crane is a suitor for the hand of Katrina van Tassel, whose other suitor Brom Bones is suspected of staging the headless horseman episode.",
+      "topic": "irving",
+      "topicId": "the-legend-of-sleepy-hollow",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-20",
+      "question": "What is the subject of Washington Irving's 1836 book Astoria?",
+      "options": [
+        "The Moorish palaces of Granada",
+        "The life of George Washington",
+        "The Dutch governors of early New York",
+        "John Jacob Astor's development of the fur trade"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Astoria (1836) is Washington Irving's account of John Jacob Astor's development of the fur trade.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-21",
+      "question": "What distinctive historical milestone did Washington Irving reach upon returning to America in 1832?",
+      "options": [
+        "First American author to achieve international fame",
+        "First American poet published in London",
+        "First American to win a royal literary pension",
+        "First American to write a historical sea novel"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After the transatlantic triumph of The Sketch Book and diplomatic posts in Spain and London, Irving returned home in 1832 as the first American author to achieve international fame.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-22",
+      "question": "Which university dismissed James Fenimore Cooper in his youth before he served in the merchant marine and the American navy?",
+      "options": [
+        "Harvard",
+        "Yale",
+        "Princeton",
+        "Columbia"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After being dismissed from Yale, Cooper served in the merchant marine and the US Navy before settling as a country proprietor and novelist.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-23",
+      "question": "Which Scottish biographer and critic violently attacked James Fenimore Cooper's critical account England, with Sketches of Society in the Metropolis (1837)?",
+      "options": [
+        "Sir Walter Scott",
+        "Francis Jeffrey",
+        "John Gibson Lockhart",
+        "James Boswell"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Cooper's sharp observations of English society in his 1837 book drew fierce attacks in Britain, notably from John Gibson Lockhart.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-24",
+      "question": "Which two 1838 novels by James Fenimore Cooper gave fictional expression to the conservative critique of American democracy he stated in The American Democrat?",
+      "options": [
+        "Satanstoe and The Crater",
+        "Precaution and Lionel Lincoln",
+        "The Pathfinder and The Deerslayer",
+        "Homeward Bound and Home as Found"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Cooper paired his direct political treatise The American Democrat (1838) with two 1838 novels, Homeward Bound and Home as Found, voicing the same conservative critique.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-25",
+      "question": "What is the full subtitle of James Fenimore Cooper's The Last of the Mohicans (1826)?",
+      "options": [
+        "A Narrative of 1757",
+        "Or, The Sources of the Susquehanna",
+        "A Tale of the Neutral Ground",
+        "Or, The Inland Sea"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Last of the Mohicans (1826) carries the subtitle 'A Narrative of 1757', whereas 'The Sources of the Susquehanna' belongs to The Pioneers and 'A Tale of the Neutral Ground' to The Spy.",
+      "topic": "cooper",
+      "topicId": "the-last-of-the-mohicans",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-m-26",
+      "question": "Consider the following statements about Anne Bradstreet:\n(I) Her father Thomas Dudley managed the estate of the Earl of Lincoln, giving her free access to a rich library of classics, poetry, and religious texts.\n(II) Both her father and her husband Simon Bradstreet served as governors of the Massachusetts colony.\n(III) Her later shorter poems are now more highly regarded than her longer philosophical and historical discourses.\n(IV) Governor John Winthrop enthusiastically encouraged Puritan women to pursue independent literary careers.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I), (II), and (IV) only",
+        "(I), (II), and (III) only",
+        "(II), (III), and (IV) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because Winthrop lamented women who gave themselves to reading and writing and had banished Anne Hutchinson.",
+      "topic": "puritans",
+      "topicId": "anne-bradstreet",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-27",
+      "question": "Evaluate the following statements about Jonathan Edwards:\n(I) He sparked the New England religious revival known as the 'Great Awakening'.\n(II) After his 1750 dismissal from Northampton, he spent six years as a missionary to Native Americans.\n(III) In Freedom of Will (1754), he attacked the Arminian view of liberty from a predestinarian standpoint.\n(IV) He collaborated with Benjamin Franklin on Poor Richard's Almanack.\nWhich of the statements given above are true?",
+      "options": [
+        "(II), (III), and (IV) only",
+        "(I), (II), and (IV) only",
+        "(I), (II), and (III) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statements (I), (II), and (III) are true of Jonathan Edwards; Statement (IV) is false because Poor Richard's Almanack was Franklin's solo venture.",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-28",
+      "question": "Consider the following statements about Benjamin Franklin's years in Britain and intellectual reputation:\n(I) In 1724 he travelled to England to buy printing equipment and worked in a London printing house before returning to Philadelphia in 1726.\n(II) During his 1757–74 stay in England as colonial agent, his circle included Edmund Burke, David Hume, Adam Smith, and Joseph Priestley.\n(III) Francis Jeffrey in the Edinburgh Review (1806) praised Franklin's prose for its 'force and clearness'.\n(IV) His Autobiography covers his entire life right up to his death in 1790.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I), (III), and (IV) only",
+        "(I), (II), and (IV) only",
+        "(II), (III), and (IV) only",
+        "(I), (II), and (III) only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because Franklin's unfinished Autobiography breaks off with his return to England in 1757.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-29",
+      "question": "Which of the following famous proverbs or maxims are drawn from Benjamin Franklin's Poor Richard's Almanack?\n(I) 'There are no gains without pains.'\n(II) 'For want of a nail...'\n(III) 'Early to bed and early to rise makes a man healthy, wealthy, and wise.'\n(IV) 'He pities the plumage, and forgets the dying bird.'\nSelect the correct option:",
+      "options": [
+        "(I), (II), and (III) only",
+        "(I), (II), and (IV) only",
+        "(II), (III), and (IV) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements (I), (II), and (III) come from Poor Richard's Almanack; Statement (IV) is false because that line belongs to Thomas Paine's The Rights of Man.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-m-30",
+      "question": "Consider the following statements about Thomas Paine's political philosophy and prose:\n(I) He wrote against slavery and in favour of the emancipation of women.\n(II) Part II of The Rights of Man (1792) proposed reforms in taxation, family allowances, and maternity grants.\n(III) His prose is plainer, more colloquial, and less rhetorical than Edmund Burke's.\n(IV) He kept all the substantial earnings from his pamphlets to buy an aristocratic estate in England.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I), (II), and (IV) only",
+        "(I), (II), and (III) only",
+        "(II), (III), and (IV) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because Paine gave away most of his literary earnings, partly to the Society of Constitutional Information.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-31",
+      "question": "Evaluate the following statements about Thomas Paine's The Age of Reason and later life:\n(I) Written in Paris during the Terror (with Part II composed in prison), it appeared as a whole in 1795.\n(II) It attacks the Old and New Testaments and concludes with a plea for religious tolerance.\n(III) On returning to America in 1802, Paine's religious views and opposition to George Washington made him unpopular.\n(IV) After his conviction in absentia in 1792 for seditious libel, his books were officially praised by the British Crown.\nWhich of the statements given above are true?",
+      "options": [
+        "(II), (III), and (IV) only",
+        "(I), (II), and (IV) only",
+        "(I), (II), and (III) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because Paine's effigy and books were repeatedly burned in England.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-32",
+      "question": "Consider the following statements about Phillis Wheatley's 1773 London visit and reception:\n(I) Accompanied by Nathaniel Wheatley, she travelled to London partly to restore her weakening health.\n(II) Introduced into London society by the Countess of Huntingdon, she was celebrated in the press as 'the African poetess'.\n(III) Even in Boston, while ushered into elite literary circles, her enslaved status prevented her from dining at her hosts' tables.\n(IV) Her London visit ended when she was appointed Poet Laureate of Great Britain.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I), (III), and (IV) only",
+        "(I), (II), and (IV) only",
+        "(II), (III), and (IV) only",
+        "(I), (II), and (III) only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because she returned to Boston and never held the British Poet Laureateship.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-33",
+      "question": "Evaluate the following statements about Phillis Wheatley's final years:\n(I) Susannah Wheatley, her maternal figure in Boston, died the year after her 1773 volume appeared.\n(II) Freed after John Wheatley's death, Phillis married a free Black Boston grocer, but the couple fell into poverty.\n(III) Her final published attention came from a 1784 Boston Magazine poem mourning the death of her baby son.\n(IV) Her complete second volume of mature poems survives in a lavish 1785 Philadelphia folio.\nWhich of the statements given above are true?",
+      "options": [
+        "(I), (II), and (III) only",
+        "(I), (II), and (IV) only",
+        "(II), (III), and (IV) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because the manuscript of her later compositions disappeared without trace.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-34",
+      "question": "Consider the following statements about Washington Irving's career:\n(I) Born in New York to a wealthy British merchant who sided with the rebels, he trained as a lawyer before turning to literature.\n(II) The Sketch Book (1819–20) combines sketches of English life, essays on American subjects, and American adaptations of German folk tales.\n(III) He served as secretary to the US legation in London from 1829 to 1832.\n(IV) He never travelled outside New York State during his lifetime.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I), (II), and (IV) only",
+        "(I), (II), and (III) only",
+        "(II), (III), and (IV) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements (I), (II), and (III) are true; Statement (IV) is false because Irving spent long periods in England and Spain as a writer and diplomat.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-35",
+      "question": "Which of the following sketches or tales appear in Washington Irving's The Sketch Book (1819–20)?\n(I) 'Rip Van Winkle'\n(II) 'The Legend of Sleepy Hollow'\n(III) 'The Christmas Dinner' and 'Westminster Abbey'\n(IV) 'The Last of the Mohicans'\nChoose the correct option:",
+      "options": [
+        "(II), (III), and (IV) only",
+        "(I), (II), and (IV) only",
+        "(I), (II), and (III) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statements (I), (II), and (III) belong to Irving's The Sketch Book; Statement (IV) is false because The Last of the Mohicans is a novel by James Fenimore Cooper.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-36",
+      "question": "Consider the following statements about James Fenimore Cooper's Leather-Stocking Tales and critical reception:\n(I) Natty Bumppo is known under aliases including 'Deerslayer', 'Pathfinder', and 'Hawkeye'.\n(II) Historian Francis Parkman (1852) compared Cooper to Sir Walter Scott and praised his descriptions as breathing 'the sombre poetry of solitude and danger'.\n(III) D. H. Lawrence wrote two influential essays on Cooper.\n(IV) Cooper wrote only frontier tales and never published naval history or novels of manners.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I), (III), and (IV) only",
+        "(I), (II), and (IV) only",
+        "(II), (III), and (IV) only",
+        "(I), (II), and (III) only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements (I), (II), and (III) are accurate; Statement (IV) is false because Cooper also wrote The History of the Navy of the United States (1839) and Satanstoe (1845), a historical novel of manners.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-37",
+      "question": "Evaluate the following statements about James Fenimore Cooper's career:\n(I) From 1826 to 1833 he travelled in Europe, later publishing critical accounts of European society.\n(II) His first published novel was Precaution (1820), followed by The Spy (1821).\n(III) The Prairie (1827) is one of the five Leather-Stocking Tales.\n(IV) He was a devoted admirer of mass democracy who never criticized American civic life.\nWhich of the statements given above are true?",
+      "options": [
+        "(I), (II), and (III) only",
+        "(I), (II), and (IV) only",
+        "(II), (III), and (IV) only",
+        "(I), (III), and (IV) only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements (I), (II), and (III) are true; Statement (IV) is false because Cooper was deeply critical of American democracy in The American Democrat (1838).",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-38",
+      "question": "Match the colonial and early American writers (List I) with their notable epithets or historical distinctions (List II):\nList I:\n(a) Anne Bradstreet\n(b) Jonathan Edwards\n(c) Benjamin Franklin\n(d) Washington Irving\nList II:\n(1) Provoker of New England's 'Great Awakening'\n(2) 'The First American'\n(3) First poet of the New World\n(4) First American author to achieve international fame\nSelect the correct code:",
+      "options": [
+        "(a)-(1), (b)-(3), (c)-(2), (d)-(4)",
+        "(a)-(3), (b)-(1), (c)-(2), (d)-(4)",
+        "(a)-(3), (b)-(2), (c)-(1), (d)-(4)",
+        "(a)-(4), (b)-(1), (c)-(2), (d)-(3)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Bradstreet is the first poet of the New World, Edwards provoked the Great Awakening, Franklin was 'The First American', and Irving was the first American author to achieve international fame.",
+      "topic": "puritans",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-39",
+      "question": "Match the milestones in Benjamin Franklin's life (List I) with the corresponding place (List II):\nList I:\n(a) Birthplace (1706)\n(b) City where he issued the Pennsylvania Gazette\n(c) English location where he began his Autobiography (1771)\n(d) Country where he served as American ambassador\nList II:\n(1) France\n(2) Twyford\n(3) Boston\n(4) Philadelphia\nSelect the correct code:",
+      "options": [
+        "(a)-(3), (b)-(2), (c)-(4), (d)-(1)",
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)",
+        "(a)-(1), (b)-(4), (c)-(2), (d)-(3)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Franklin was born in Boston, published the Pennsylvania Gazette in Philadelphia, began his Autobiography at Twyford in England, and served as ambassador in France.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-40",
+      "question": "Match the places in Thomas Paine's transatlantic career (List I) with their significance (List II):\nList I:\n(a) Thetford\n(b) Philadelphia / America (1776)\n(c) Paris (1792–95)\n(d) New Rochelle\nList II:\n(1) Farm where Paine was buried before Cobbett exhumed his bones\n(2) Birthplace where his Quaker father worked as a stay-maker\n(3) Publication of Common Sense urging independence\n(4) Elected to the National Convention and imprisoned during the Terror\nSelect the correct code:",
+      "options": [
+        "(a)-(1), (b)-(3), (c)-(4), (d)-(2)",
+        "(a)-(3), (b)-(2), (c)-(4), (d)-(1)",
+        "(a)-(2), (b)-(4), (c)-(3), (d)-(1)",
+        "(a)-(2), (b)-(3), (c)-(4), (d)-(1)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Paine was born in Thetford, published Common Sense in America in 1776, was elected and imprisoned in Paris, and was buried at New Rochelle.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-41",
+      "question": "Match the people connected to Phillis Wheatley's life (List I) with their roles (List II):\nList I:\n(a) John Wheatley\n(b) Countess of Huntingdon\n(c) Scipio Moorhead\n(d) Archibald Bell\nList II:\n(1) London publisher who received Wheatley's manuscript\n(2) Enslaved artist who drew Wheatley's portrait with a quill pen\n(3) Boston purchaser who encouraged her literary talent\n(4) English noblewoman to whom the 1773 Poems were dedicated\nSelect the correct code:",
+      "options": [
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)",
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(2), (c)-(4), (d)-(1)",
+        "(a)-(1), (b)-(4), (c)-(2), (d)-(3)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "John Wheatley bought and encouraged her in Boston, the Countess of Huntingdon was her dedicatee, Scipio Moorhead drew her portrait, and Archibald Bell published her book in London.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-m-42",
+      "question": "Match Washington Irving's characters or personas (List I) with the works in which they appear (List II):\nList I:\n(a) Diedrich Knickerbocker\n(b) Geoffrey Crayon, Gent.\n(c) Squire Bracebridge\n(d) Launcelot Langstaff, Esq.\nList II:\n(1) Salmagundi (1808)\n(2) Bracebridge Hall (1822)\n(3) A History of New York\n(4) The Sketch Book (1819–20)\nSelect the correct code:",
+      "options": [
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(2), (c)-(4), (d)-(1)",
+        "(a)-(1), (b)-(4), (c)-(2), (d)-(3)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Diedrich Knickerbocker narrates A History of New York, Geoffrey Crayon narrates The Sketch Book, Squire Bracebridge appears in Bracebridge Hall, and Launcelot Langstaff fronts Salmagundi.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-43",
+      "question": "Match James Fenimore Cooper's non-Leatherstocking works (List I) with their genre or subject (List II):\nList I:\n(a) The Spy (1821)\n(b) The American Democrat (1838)\n(c) The History of the Navy of the United States (1839)\n(d) Satanstoe (1845)\nList II:\n(1) Historical novel of manners\n(2) Scholarly naval history\n(3) Conservative critique of American democracy\n(4) Counterespionage tale of the American Revolution\nSelect the correct code:",
+      "options": [
+        "(a)-(4), (b)-(2), (c)-(3), (d)-(1)",
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)",
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)",
+        "(a)-(1), (b)-(3), (c)-(2), (d)-(4)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Spy is a Revolutionary tale, The American Democrat critiques democracy, The History of the Navy is scholarly history, and Satanstoe is a historical novel of manners.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-44",
+      "question": "Match the colonial and early national works (List I) with their authors (List II):\nList I:\n(a) The Tenth Muse (1650)\n(b) Freedom of Will (1754)\n(c) Poems on Various Subjects, Religious and Moral (1773)\n(d) The Way to Wealth (1758)\nList II:\n(1) Benjamin Franklin\n(2) Phillis Wheatley\n(3) Anne Bradstreet\n(4) Jonathan Edwards\nSelect the correct code:",
+      "options": [
+        "(a)-(1), (b)-(4), (c)-(2), (d)-(3)",
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(2), (c)-(4), (d)-(1)",
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Anne Bradstreet wrote The Tenth Muse, Jonathan Edwards wrote Freedom of Will, Phillis Wheatley wrote Poems on Various Subjects, and Benjamin Franklin wrote The Way to Wealth.",
+      "topic": "puritans",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-45",
+      "question": "Match the early American literary critics or admirers (List I) with the writers they commented upon (List II):\nList I:\n(a) Adrienne Rich & John Berryman\n(b) Samuel Johnson & James Boswell\n(c) D. H. Lawrence & Francis Jeffrey\n(d) Francis Parkman & J. G. Lockhart\nList II:\n(1) James Fenimore Cooper\n(2) Benjamin Franklin\n(3) Jonathan Edwards\n(4) Anne Bradstreet\nSelect the correct code:",
+      "options": [
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)",
+        "(a)-(4), (b)-(2), (c)-(3), (d)-(1)",
+        "(a)-(1), (b)-(3), (c)-(2), (d)-(4)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Rich and Berryman praised Bradstreet, Johnson and Boswell reacted to Edwards's Freedom of Will, Lawrence and Jeffrey debated Franklin, and Parkman and Lockhart critiqued Cooper.",
+      "topic": "irving",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-46",
+      "question": "Arrange the following landmark early American publications in chronological order:\n(1) Jonathan Edwards's Treatise Concerning Religious Affections\n(2) Anne Bradstreet's The Tenth Muse (London edition)\n(3) Phillis Wheatley's Poems on Various Subjects, Religious and Moral\n(4) Thomas Paine's Common Sense",
+      "options": [
+        "(2), (3), (1), (4)",
+        "(2), (1), (3), (4)",
+        "(1), (2), (3), (4)",
+        "(2), (1), (4), (3)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Bradstreet's The Tenth Muse appeared in 1650, Edwards's Religious Affections in 1746, Wheatley's Poems in 1773, and Paine's Common Sense in 1776.",
+      "topic": "puritans",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-47",
+      "question": "Arrange the following milestones in Benjamin Franklin's career in chronological order:\n(1) Begins writing his Autobiography at Twyford\n(2) First travels to England to buy printing equipment\n(3) First English publication of his Autobiography\n(4) Travels to England as agent for the colonies",
+      "options": [
+        "(4), (2), (1), (3)",
+        "(2), (1), (4), (3)",
+        "(2), (4), (1), (3)",
+        "(2), (4), (3), (1)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Franklin first went to England in 1724, returned as colonial agent in 1757, began his Autobiography in 1771, and had it published in England in 1793.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-48",
+      "question": "Arrange the following events in Thomas Paine's life in chronological order:\n(1) Leaves England for France after William Blake's warning\n(2) Dismissed as an exciseman and sails for America\n(3) Returns to America in his final decade\n(4) Publishes Part I of The Rights of Man",
+      "options": [
+        "(2), (4), (3), (1)",
+        "(2), (1), (4), (3)",
+        "(4), (2), (1), (3)",
+        "(2), (4), (1), (3)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Paine sailed to America in 1774, published Part I of The Rights of Man in 1791, fled to France in 1792, and returned to America in 1802.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-49",
+      "question": "Arrange the following works by Washington Irving in chronological order of publication:\n(1) Legends of the Alhambra\n(2) Salmagundi\n(3) Astoria\n(4) Bracebridge Hall",
+      "options": [
+        "(2), (4), (1), (3)",
+        "(2), (1), (4), (3)",
+        "(4), (2), (1), (3)",
+        "(2), (4), (3), (1)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Salmagundi appeared in 1808, Bracebridge Hall in 1822, Legends of the Alhambra in 1832, and Astoria in 1836.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-m-50",
+      "question": "Arrange the following works by James Fenimore Cooper in chronological order of publication:\n(1) The American Democrat\n(2) The Spy\n(3) Satanstoe\n(4) The Prairie",
+      "options": [
+        "(2), (1), (4), (3)",
+        "(2), (4), (1), (3)",
+        "(4), (2), (1), (3)",
+        "(2), (4), (3), (1)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Spy appeared in 1821, The Prairie in 1827, The American Democrat in 1838, and Satanstoe in 1845.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    }
+  ]
+}
