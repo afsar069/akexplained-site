@@ -5,7 +5,7 @@
 <p>Use only the two synthetic test accounts created in the separate staging project. Never enter your production or Google password. Passwords are cleared from the fields on submission; tokens remain in memory for this test and are not saved to browser storage.</p>
 <label for="learner">Synthetic learner password</label><small>synthetic-p11-learner@example.test</small><input id="learner" type="password" autocomplete="off" disabled>
 <label for="other">Synthetic other-account password</label><small>synthetic-p11-other@example.test</small><input id="other" type="password" autocomplete="off" disabled>
-<button id="auth" disabled>Verify staging logins only</button><button id="full" disabled>Run authenticated tracking test</button><button id="catalogue" disabled>Run updated public catalogue test</button><button id="paid" disabled>Run paid-course access test</button>
+<button id="auth" disabled>Verify staging logins only</button><button id="full" disabled>Run authenticated tracking test</button><button id="catalogue" disabled>Run updated public catalogue test</button><button id="paid" disabled>Run paid-course access test</button><button id="ranking" disabled>Run ranking system test</button>
 <pre id="status" role="status" aria-live="polite">Checking preview isolation…</pre><p><small>Use a new private browsing window. The tracking test is available only after the owner enables the synthetic staging endpoint.</small></p>
 </main><script>
 "use strict";
@@ -13,7 +13,7 @@ const ROOT="https://zxzdcrteovjcixpluuyc.supabase.co";
 const ORIGIN="https://feature-adaptive-tracking-en.akexplained.pages.dev";
 const KEY="sb_publishable_PjHTcfsXAJ831D7rHM8-Ag_F1w4fkgG";
 const $=id=>document.getElementById(id);
-const controls=["learner","other","auth","full","catalogue","paid"];
+const controls=["learner","other","auth","full","catalogue","paid","ranking"];
 const status=$("status");
 let busy=false;
 const log=message=>{status.textContent+="\n"+message;};
@@ -51,7 +51,47 @@ async function run(full){
   }
   await call({action:"studentOverview"},null,401);log("PASS: guest denied");
   await call({action:"studentOverview"},a);
-  await call({action:"rankingPreview"},a,503);log("PASS: ranking disabled");
+  if(full!=="ranking"){await call({action:"rankingPreview"},a,503);log("PASS: ranking disabled");}
+  if(full==="ranking"){
+   const action={action:"rankingPreview"};
+   const equal=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+   const legacy=async session=>{
+    const r=await request("/rest/v1/rpc/leaderboard",{},session.token);
+    if(r.status!==200)throw Error("Legacy ranking request failed");
+    return r.data;
+   };
+   await call(action,null,401);
+   await call({...action,userId:b.id},a,400);
+   await call({...action,score:999},a,400);
+   log("PASS: ranking guest and client score/user injection denied");
+   const before=await call(action,a),old=await legacy(a),peer=await call(action,b);
+   check(["board","you","total_ranked","min_questions"].every(k=>equal(before[k],old[k]))&&before.you?.questions===2&&before.you.score===1&&before.certified_unique===0&&before.overlap===0,"Frozen legacy leaderboard parity; no historic score falsely certified");
+   check(peer.you?.questions===1&&peer.you.score===1&&before.total_ranked===2,"Separate learner and peer ranking");
+   const direct=await request("/rest/v1/rpc/adaptive_ranking_preview",{p_user:a.id},a.token);
+   check(direct.status>=400,"Direct privileged ranking RPC denied");
+   const x=await call({action:"start",requestId:crypto.randomUUID(),setId:"p11-hosted-smoke",level:"all",mode:"exam"},a);
+   check(x?.id&&x.question_count===2,"Synthetic exam started");
+   const submit={action:"submit",attemptId:x.id,expected:x.state_version,answers:"10",timingHex:"00000001ffffffff",marked:"00",seen:"10"};
+   const done=await call(submit,a2);
+   check(done.correct===1&&done.answered===1,"Certified server score");
+   const after=await call(action,a);
+   check(after.you.questions===2&&after.you.score===2&&after.overlap===1&&after.certified_unique===1&&after.certified_exam?.questions===1&&after.certified_exam.score===1&&equal(after.legacy_baseline,before.legacy_baseline),"Certified answer replaces overlapping legacy claim without double count");
+   await call(submit,a);
+   check(equal(await call(action,a2),after),"Duplicate submission leaves rank unchanged");
+   const rev=await call({action:"startRevision",attemptId:done.id,requestId:crypto.randomUUID(),criteria:"unanswered"},a);
+   check(rev.question_count===1,"Unanswered question revision created");
+   await call({action:"submit",attemptId:rev.id,expected:rev.state_version,answers:"2",timingHex:"00000001",marked:"0",seen:"1"},a);
+   check(equal(await call(action,a),after),"Revision does not affect ranking");
+   const peerAfter=await call(action,b);
+   check(equal(peerAfter.you.questions,peer.you.questions)&&peerAfter.you.score===peer.you.score&&equal(peerAfter.certified_exam,peer.certified_exam),"Peer score remains unchanged");
+   check(equal(await legacy(a),old),"Legacy leaderboard remains unchanged");
+   const revoke=await request("/auth/v1/logout?scope=local",{},a.token);
+   check([200,204].includes(revoke.status),"Ranking session logout");
+   await call(action,a,401);
+   check(equal(await call(action,a2),after),"Revoked session denied; other session retains ranking");
+   log("PHASE11_HOSTED_RANKING_BROWSER_OK");
+   return;
+  }
   if(full==="paid"){
    const setId="p11-stage-paid-browser";
    const start={action:"start",requestId:crypto.randomUUID(),setId,level:"all",mode:"exam"};
@@ -145,6 +185,6 @@ async function run(full){
  }catch(e){log("FAILED: "+(e instanceof TypeError?"Network or CORS blocked (endpoint may be disabled)":e.message));}
  finally{await Promise.all([logout(a),logout(b),logout(a2)]);a=b=a2=null;busy=false;if(safe())controls.forEach(x=>$(x).disabled=false);}
 }
-if(safe()){status.textContent="Isolated preview verified locally. Staging target only.";controls.forEach(x=>$(x).disabled=false);$("auth").addEventListener("click",()=>run(false));$("full").addEventListener("click",()=>run(true));$("catalogue").addEventListener("click",()=>run("catalogue"));$("paid").addEventListener("click",()=>run("paid"));}
+if(safe()){status.textContent="Isolated preview verified locally. Staging target only.";controls.forEach(x=>$(x).disabled=false);$("auth").addEventListener("click",()=>run(false));$("full").addEventListener("click",()=>run(true));$("catalogue").addEventListener("click",()=>run("catalogue"));$("paid").addEventListener("click",()=>run("paid"));$("ranking").addEventListener("click",()=>run("ranking"));}
 else status.textContent="BLOCKED: wrong origin or existing service worker. Open the designated preview in a fresh private window.";
 </script></body></html>
