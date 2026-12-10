@@ -396,7 +396,28 @@ jobs:
           source "$RUNNER_TEMP/adaptive-local.env"
           set +a
           case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase9-public-bank-receipt.sql
+          repo="$PWD"
+          cp tools/adaptive-tracking/phase9-public-bank-receipt.sql "$RUNNER_TEMP/phase9-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_receipt_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_receipt_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_receipt_candidate.sql')"
+            cp "$RUNNER_TEMP/phase9-candidate.sql" "$candidate"
+            echo "PHASE9_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase9-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE9_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple receipt candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE9_LOCAL_MIGRATION_REPLAY_OK"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
           sleep 3
           node tools/adaptive-tracking/phase9-local-receipt.test.mjs
@@ -412,6 +433,7 @@ jobs:
           echo "PHASE6_PROVIDER_ADVISORS_OK"
           echo "PHASE7_PROVIDER_ADVISORS_OK"
           echo "PHASE8_PROVIDER_ADVISORS_OK"
+          echo "PHASE9_PROVIDER_ADVISORS_OK"
       - name: Stop disposable project
         if: always()
         run: |
