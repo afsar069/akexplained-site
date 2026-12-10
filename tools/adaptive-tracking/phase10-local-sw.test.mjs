@@ -4,11 +4,15 @@ import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {chromium} from "playwright";
 const worker=await readFile("sw.js");
-let version=1,base;
+let version=1,base,outage=false;
+let blockedRequests=0;
 const hits=[];
 const server=createServer((req,res)=>{
  const path=new URL(req.url,base).pathname;
  hits.push({path,method:req.method});
+ // Chromium page emulation may not take the worker's separate network target
+ // offline. Drop the actual origin connection for every client during outage.
+ if(outage){blockedRequests++;req.socket.destroy();return;}
  const send=(body,type="text/plain",cache="public, max-age=0")=>{res.writeHead(200,{"content-type":type,"cache-control":cache});res.end(body);};
  if(path==="/sw.js")return send(worker,"text/javascript","no-cache");
  if(path==="/offline.html")return send("<h1>Offline fallback</h1>","text/html");
@@ -43,13 +47,22 @@ try{
  version=2;
  assert.equal(await fetchText("/assets/questions/synthetic.json"),"public-question-2");
  assert.equal(await fetchText("/assets/instant/synthetic.json"),"public-daily-2");
+ // Let the latest cache writes finish before cutting the origin connection.
+ for(const [p,want] of [["/assets/questions/synthetic.json","public-question-2"],["/assets/instant/synthetic.json","public-daily-2"]]){
+  for(let i=0;i<50;i++){if(await page.evaluate(async path=>{const r=await caches.match(path);return r?await r.text():null;},p)===want)break;await new Promise(r=>setTimeout(r,50));}
+  assert.equal(await page.evaluate(async path=>{const r=await caches.match(path);return r?await r.text():null;},p),want);
+ }
  await page.goto(base+"/public-page/");assert.match(await page.locator("h1").textContent(),/Public 2/);await waitCached("/public-page/",true);
  await page.goto(base+"/private-page/");await waitCached("/private-page/",false);
  await page.goto(base+"/");
  for(const path of ["/assets/private.json","/assets/questions/private.json","/api/ranking","/adaptive-test-api","/admin/private"]){assert.ok(await fetchText(path));await waitCached(path,false);}
  assert.ok(await fetchText("/assets/auth.json",{headers:{Authorization:"Bearer synthetic-only"}}));await waitCached("/assets/auth.json",false);
  assert.ok(await fetchText("/adaptive-test-api",{method:"POST",body:"{}"}));
- await context.setOffline(true);
+ // Check CacheStorage directly, then force a real origin outage. A successful
+ // private request here is a failure even if Chromium's offline emulation lies.
+ outage=true;
+ await assert.rejects(()=>fetch(base+"/api/ranking"));
+ assert.ok(blockedRequests>0);
  assert.equal(await fetchText("/assets/questions/synthetic.json"),"public-question-2");
  assert.equal(await fetchText("/assets/instant/synthetic.json"),"public-daily-2");
  assert.ok(await fetchText("/assets/public.js"));
@@ -58,7 +71,8 @@ try{
  assert.equal(await fetchText("/adaptive-test-api",{method:"POST",body:"{}"}),null);
  await page.goto(base+"/public-page/");assert.match(await page.locator("h1").textContent(),/Public 2/);
  await page.goto(base+"/private-page/");assert.match(await page.locator("h1").textContent(),/Offline fallback/);
- await context.setOffline(false);
+ assert.ok(blockedRequests>1);
+ outage=false;
  await page.goto(base+"/");assert.ok(await fetchText("/api/ranking"));
  assert.ok(hits.some(h=>h.method==="POST"&&h.path==="/adaptive-test-api"));
  console.log("PHASE10_SW_PRIVATE_CACHE_BOUNDARY_OK");
