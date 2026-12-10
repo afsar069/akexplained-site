@@ -317,3 +317,8 @@ Security/recovery acceptance tests in staging remain part of P10. Production act
 ### Phase 1 owner identity confirmation — 2026-12-10
 
 The owner explicitly confirmed that the reported student and the matching candidate account display name refer to the same person. Identity milestone complete; [private recovery checkpoint](adaptive-tracking-phase1-recovery.md), commit 8b82443b0722fb47e7f23bebf63944d667b8501d. Earlier pending identity checkpoints are superseded. Independent encrypted backup/export readback and original device reset cause remain outstanding. No student identity, UUID or raw data committed, no production restoration authorized or applied. P1 PARTIAL, P11/P12 release gates binding.
+
+
+### Phase 1 independent backup verified — 2026-12-10
+
+Actual owner-confirmed account recovery snapshot (2,620 answers, 31 runs, one latest result; 652,549 UTF-8 bytes) encrypted inside DB with existing pgcrypto OpenPGP AES-256, 35,495 encrypted bytes. Exact decrypt comparison passed; owner-only unshared independent Drive destination and exact ciphertext read-back verified. No private identifiers, ciphertext, key, hash or backup link committed. Recovery passphrase delivered separately to owner, must be securely retained. [Phase 1 recovery checkpoint](adaptive-tracking-phase1-recovery.md), commit 0e64e9e8f71ea7d2abce0dc013ccbc6b8530d84d. Supersedes earlier backup blockers. No live restoration, schema change or paid resources. Not a full-project backup. Only original reset cause investigation or explicit owner acceptance of documented unresolved historical gap remains before P1 closure. P1 PARTIAL; other release gates unchanged.
