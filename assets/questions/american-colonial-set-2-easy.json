@@ -1,0 +1,874 @@
+{
+  "setId": "american-colonial-set-2",
+  "rev": 1,
+  "age": "american-colonial",
+  "ageName": "Colonial and Early National Period",
+  "setNumber": 2,
+  "setName": "Early prose and Puritan writing",
+  "notes": "/notes/american-colonial/",
+  "notesTitle": "Colonial and Early National American Literature — the full notes",
+  "topics": {
+    "smith": "John Smith",
+    "bradford": "William Bradford",
+    "rowlandson": "Mary Rowlandson",
+    "mather": "Cotton Mather",
+    "edwards": "Jonathan Edwards",
+    "puritanism": "Puritanism & Jeremiad"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core authors, landmark works, historical events, and key terms of early colonial prose and Puritan writing.",
+  "questions": [
+    {
+      "id": "american-colonial-set-2-e-01",
+      "question": "Which 1608 work by Captain John Smith was his earliest published account of the Jamestown colony in Virginia?",
+      "options": [
+        "A True Relation of Such Occurrences and Accidents of Noate as Hath Hapned in Virginia",
+        "The Generall Historie of Virginia, New-England, and the Summer Isles",
+        "A Description of New England",
+        "Advertisements for the Unexperienced Planters of New-England"
+      ],
+      "correct_option_id": 0,
+      "explanation": "John Smith published A True Relation in 1608 as his first account of the Jamestown settlement.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-02",
+      "question": "Which Native American princess's famous rescue of John Smith was omitted from his 1608 A True Relation but expanded in his 1624 Generall Historie?",
+      "options": [
+        "Sacagawea",
+        "Pocahontas",
+        "Metacom",
+        "Weetamoo"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Smith's rescue by Pocahontas was omitted from A True Relation (1608) and recounted in extended form in The Generall Historie (1624).",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-03",
+      "question": "In what year did John Smith explore the New England coast, later publishing A Description of New England (1616)?",
+      "options": [
+        "1607",
+        "1609",
+        "1614",
+        "1620"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After leaving Virginia in 1609, John Smith explored the New England coast in 1614 and described the region in A Description of New England (1616).",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-04",
+      "question": "Which 1624 compilation by John Smith gathered earlier accounts of Virginia, New England, and Bermuda into a single volume?",
+      "options": [
+        "A Map of Virginia",
+        "New England's Trials",
+        "The True Travels, Adventures, and Observations",
+        "The Generall Historie of Virginia, New-England, and the Summer Isles"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Generall Historie of Virginia, New-England, and the Summer Isles (1624) compiled Smith's earlier accounts of colonial exploration and settlement.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-05",
+      "question": "Why did John Smith leave Jamestown and return to England in October 1609?",
+      "options": [
+        "He was severely burned by a gunpowder explosion",
+        "He was recalled by King James I to face treason charges",
+        "He sailed west to join the Plymouth Separatists in Leyden",
+        "He was appointed governor of the Bermuda islands"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Smith left Jamestown in October 1609 after being badly burned in an accidental gunpowder explosion.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-06",
+      "question": "Which 1631 tract by John Smith includes his poem 'The Sea-Mark'?",
+      "options": [
+        "A Sea Grammar",
+        "Advertisements for the Unexperienced Planters of New-England, or Any Where",
+        "A Map of Virginia",
+        "An Accidence for Young Sea-men"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Smith's final work, Advertisements for the Unexperienced Planters of New-England (1631), contains his poem 'The Sea-Mark'.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-07",
+      "question": "Which empty title was bestowed on John Smith after his 1614 exploration of the northern Atlantic coast?",
+      "options": [
+        "Viceroy of Chesapeake Bay",
+        "Lord Proprietor of Plymouth",
+        "Admiral of New England",
+        "Captain-General of Jamestown"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Smith received the honorary but empty title of 'Admiral of New England' following his 1614 coastal survey.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-08",
+      "question": "What is the title of John Smith's 1630 autobiographical narrative recounting his early military career in Europe and Turkey?",
+      "options": [
+        "The Generall Historie of Virginia",
+        "A True Relation",
+        "New England's Trials",
+        "The True Travels, Adventures, and Observations of Captaine John Smith"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The True Travels, Adventures, and Observations of Captaine John Smith (1630) recounts his early soldier-of-fortune years in Europe and Turkey.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-09",
+      "question": "On which ship did William Bradford and the Pilgrims sail from Plymouth, England, to North America in 1620?",
+      "options": [
+        "Mayflower",
+        "Arbella",
+        "Speedwell",
+        "Susan Constant"
+      ],
+      "correct_option_id": 0,
+      "explanation": "William Bradford sailed to New England aboard the Mayflower in 1620 after the companion ship Speedwell proved unseaworthy.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-10",
+      "question": "Who was elected the second governor of Plymouth Colony in April 1621, serving for more than thirty years?",
+      "options": [
+        "John Winthrop",
+        "William Bradford",
+        "John Smith",
+        "Edward Johnson"
+      ],
+      "correct_option_id": 1,
+      "explanation": "William Bradford was chosen governor of Plymouth Colony in April 1621 and was re-elected continuously from 1622 to 1656 except in five years.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-11",
+      "question": "What is the subject of William Bradford's History of Plimmoth Plantation?",
+      "options": [
+        "The founding of Jamestown and the Chesapeake Bay surveys",
+        "The Salem witchcraft trials of 1692",
+        "The Separatist migration to Holland and the colony's annals through 1646",
+        "The Great Awakening revivals in western Massachusetts"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Bradford's History traces the Separatists' origins and move to Holland (Book I) and the Plymouth Colony annals from 1620 to 1646 (Book II).",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-12",
+      "question": "Which English translation of the Scriptures shaped the plain, dignified prose style of Bradford's History of Plimmoth Plantation?",
+      "options": [
+        "The Douay-Rheims Bible",
+        "The Wycliffe Bible",
+        "The Coverdale Psalter",
+        "The Geneva Bible"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Bradford's prose style in History of Plimmoth Plantation was deeply influenced by the Geneva Bible.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-13",
+      "question": "Before sailing to America in 1620, to which Dutch city did William Bradford and his Separatist congregation move in 1609 after a year in Amsterdam?",
+      "options": [
+        "Leyden",
+        "Rotterdam",
+        "Utrecht",
+        "Delft"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Bradford and William Brewster's Separatist congregation moved from England to Amsterdam in 1608 and settled in Leyden in 1609.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-14",
+      "question": "In what year was William Bradford's manuscript History of Plimmoth Plantation finally published in full for the first time?",
+      "options": [
+        "1657",
+        "1856",
+        "1702",
+        "1776"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Long lost during the American Revolution and rediscovered in the Bishop of London's library in 1855, the complete History was first published in 1856.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-15",
+      "question": "Which 1622 London publication is believed to have been written largely by Edward Winslow and William Bradford as the first printed account of Plymouth?",
+      "options": [
+        "The Bay Psalm Book",
+        "Wonder-Working Providence",
+        "Mourt's Relation",
+        "The Day of Doom"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Mourt's Relation (1622) is the earliest published account of the Plymouth settlement, attributed largely to Bradford and Edward Winslow.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-16",
+      "question": "What agreement, drafted on November 11, 1620, by 41 adult male passengers aboard the Pilgrims' ship, bound the settlers into a 'civil body politic'?",
+      "options": [
+        "The Cambridge Platform",
+        "The Half-Way Covenant",
+        "The Saybrook Platform",
+        "The Mayflower Compact"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Drafted on November 11, 1620, the Mayflower Compact bound the 41 adult male signers into a civil body politic for the governance of Plymouth Colony.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-17",
+      "question": "Match the early colonial work (List I) with its author or primary compiler (List II):\nList I:\n(a) History of Plimmoth Plantation\n(b) A True Relation (1608)\n(c) Wonder-Working Providence of Sions Saviour in New England\n(d) Magnalia Christi Americana\n\nList II:\n(i) Edward Johnson\n(ii) Cotton Mather\n(iii) William Bradford\n(iv) John Smith",
+      "options": [
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Bradford wrote History of Plimmoth Plantation; John Smith wrote A True Relation; Edward Johnson wrote Wonder-Working Providence; Cotton Mather wrote Magnalia Christi Americana.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-18",
+      "question": "During which seventeenth-century conflict was Mary Rowlandson abducted from Lancaster, Massachusetts, on February 10, 1676?",
+      "options": [
+        "The Pequot War",
+        "King Philip's War",
+        "Bacon's Rebellion",
+        "King William's War"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Mary Rowlandson was taken captive by Narragansett Indians during the attack on Lancaster in King Philip's War on February 10, 1676.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-19",
+      "question": "How long was Mary Rowlandson held captive before she was ransomed?",
+      "options": [
+        "Six months",
+        "Two weeks",
+        "Eleven weeks and five days",
+        "One full year"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Mary Rowlandson was held captive for 11 weeks and 5 days before her ransom and return.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-20",
+      "question": "What is the main title of Mary Rowlandson's 1682 captivity narrative?",
+      "options": [
+        "The Wonders of the Invisible World",
+        "A Narrative of the Uncommon Sufferings",
+        "The Tenth Muse Lately Sprung up in America",
+        "The Sovereignty & Goodness of God, Together with the Faithfulness of His Promises Displayed"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Her narrative appeared in 1682 as The Sovereignty & Goodness of God, Together with the Faithfulness of His Promises Displayed; Being a Narrative of the Captivity and Restauration of Mrs Mary Rowlandson.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-21",
+      "question": "Which text served as Mary Rowlandson's chief source of spiritual comfort and support throughout her captivity?",
+      "options": [
+        "The Bible",
+        "The Bay Psalm Book",
+        "Bradford's History",
+        "The New England Primer"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Rowlandson's narrative emphasizes her devout dependence upon the Bible for comfort and interpretation during her captivity.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-22",
+      "question": "Whom did Mary White marry in 1656 in Lancaster, Massachusetts?",
+      "options": [
+        "John White, a Lancaster proprietor",
+        "Joseph Rowlandson, a Congregational minister",
+        "Increase Mather, president of Harvard",
+        "William Brewster, a Plymouth elder"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Mary White married Joseph Rowlandson, the Congregational minister of Lancaster, Massachusetts, in 1656.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-23",
+      "question": "Which Native American group carried out the February 1676 raid on Lancaster in which Mary Rowlandson was captured?",
+      "options": [
+        "The Pequots",
+        "The Mohawks",
+        "The Narragansetts",
+        "The Powhatans"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Narragansett warriors attacked Lancaster, Massachusetts, on February 10, 1676, and abducted Mary Rowlandson.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-24",
+      "question": "Which monumental 1702 ecclesiastical history of New England was written by Cotton Mather?",
+      "options": [
+        "Bonifacius",
+        "Christian Philosopher",
+        "A Faithful Narrative",
+        "Magnalia Christi Americana"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Published in London in 1702, Magnalia Christi Americana is Cotton Mather's seven-book ecclesiastical history of New England.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-25",
+      "question": "Which two prominent Puritan divines were Cotton Mather's grandfathers?",
+      "options": [
+        "Richard Mather and John Cotton",
+        "John Cotton and William Bradford",
+        "Samuel Mather and Thomas Hooker",
+        "John Eliot and Edward Taylor"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Cotton Mather was the son of Increase Mather and the grandson of both Richard Mather and John Cotton.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-26",
+      "question": "Which 1693 book by Cotton Mather recounted some of the Salem witchcraft trials alongside theological observations on devils?",
+      "options": [
+        "More Wonders of the Invisible World",
+        "The Wonders of the Invisible World",
+        "Magnalia Christi Americana",
+        "The Negro Christianized"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Cotton Mather published The Wonders of the Invisible World in 1693 as a narrative and theological examination of the Salem witchcraft trials.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-27",
+      "question": "Who wrote More Wonders of the Invisible World (1700) to attack Cotton Mather's role in the witchcraft trials?",
+      "options": [
+        "Charles Chauncey",
+        "Samuel Sewall",
+        "Robert Calef",
+        "John Wise"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Robert Calef attacked Cotton Mather's witchcraft writings in More Wonders of the Invisible World (1700), prompting Mather's reply in 1701.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-28",
+      "question": "Under what popular alternative title is Cotton Mather's 1710 work Bonifacius frequently known?",
+      "options": [
+        "Pietas in Patriam",
+        "The Christian Philosopher",
+        "Biblia Americana",
+        "Essays to Do Good"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Bonifacius (1710), subtitled An Essay Upon the Good, That Is to be Devised and Designed, is commonly called Essays to Do Good and was admired by Benjamin Franklin.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-29",
+      "question": "Which medical practice did Cotton Mather bravely champion in Boston during the 1721 epidemic?",
+      "options": [
+        "Smallpox inoculation",
+        "Quarantine of merchant ships from England",
+        "Herbal bloodletting",
+        "Chlorination of public wells"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Cotton Mather championed smallpox inoculation in 1721, defending it in Sentiments on the Small Pox Inoculated despite fierce public opposition.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-30",
+      "question": "At which New England church did Cotton Mather serve alongside his father Increase Mather and then as sole minister until 1728?",
+      "options": [
+        "Old South Church",
+        "Second Church of Boston",
+        "First Church of Cambridge",
+        "King's Chapel"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Cotton Mather became co-minister with his father Increase at the Second Church of Boston and served there until his death in 1728.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-31",
+      "question": "How many books or parts divide Cotton Mather's Magnalia Christi Americana (1702)?",
+      "options": [
+        "Three",
+        "Five",
+        "Seven",
+        "Twelve"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Magnalia Christi Americana is organized into seven books covering New England's settlement, governors, divines, Harvard, church polity, providences, and church disturbances.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-32",
+      "question": "Which 1697 biography by Cotton Mather celebrated Sir William Phips, the governor of Massachusetts?",
+      "options": [
+        "Manductio ad Ministerium",
+        "Memorable Providences",
+        "The Negro Christianized",
+        "Pietas in Patriam"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Pietas in Patriam: The Life of His Excellency Sir William Phips (1697) was Cotton Mather's laudatory biography of Governor Phips.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-33",
+      "question": "Consider the following statements about Cotton Mather:\n(I) He entered Harvard College at the age of twelve and graduated with an M.A. in 1681.\n(II) His private library contained around 2,000 volumes.\nWhich of the above statements is/are true?",
+      "options": [
+        "Both (I) and (II) are true",
+        "Only (I) is true",
+        "Only (II) is true",
+        "Neither (I) nor (II) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Cotton Mather entered Harvard at 12, earned his M.A. in 1681, mastered seven languages, and amassed a private library of roughly 2,000 volumes.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-34",
+      "question": "In which year was Jonathan Edwards's famous sermon Sinners in the Hands of an Angry God both delivered and published?",
+      "options": [
+        "1731",
+        "1741",
+        "1750",
+        "1754"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jonathan Edwards delivered Sinners in the Hands of an Angry God in 1741 and published it the same year.",
+      "topic": "edwards",
+      "topicId": "sinners-in-the-hands-of-an-angry-god",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-35",
+      "question": "At which New England town did Jonathan Edwards deliver Sinners in the Hands of an Angry God in 1741?",
+      "options": [
+        "Northampton",
+        "Boston",
+        "Enfield",
+        "Stockbridge"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edwards delivered Sinners in the Hands of an Angry God at Enfield in 1741 during the height of the Great Awakening.",
+      "topic": "edwards",
+      "topicId": "sinners-in-the-hands-of-an-angry-god",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-36",
+      "question": "Which theological doctrine does Jonathan Edwards's Sinners in the Hands of an Angry God most powerfully expound?",
+      "options": [
+        "Deistic natural religion and human perfectibility",
+        "Arminian free will and universal salvation",
+        "Unitarian rationalism",
+        "God's vindictive justice and humanity's natural corruption"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sinners in the Hands of an Angry God is an imprecatory sermon expounding God's vindictive justice and humanity's natural corruption.",
+      "topic": "edwards",
+      "topicId": "sinners-in-the-hands-of-an-angry-god",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-37",
+      "question": "Who was the influential grandfather whom Jonathan Edwards assisted in 1726 and succeeded as pastor at Northampton in 1729?",
+      "options": [
+        "Solomon Stoddard",
+        "Increase Mather",
+        "John Cotton",
+        "Thomas Hooker"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 1726 Edwards became colleague to his grandfather Solomon Stoddard at Northampton, succeeding him as sole pastor upon Stoddard's death in 1729.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-38",
+      "question": "Which college did Jonathan Edwards enter before turning thirteen, graduating in 1720?",
+      "options": [
+        "Harvard",
+        "Yale",
+        "Princeton",
+        "Dartmouth"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jonathan Edwards entered Yale before he was thirteen years old and graduated in 1720.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-39",
+      "question": "What natural phenomenon did Jonathan Edwards observe and analyze in his precocious boyhood essay 'Of Insects', written around age twelve?",
+      "options": [
+        "The metamorphosis of monarch butterflies",
+        "The bioluminescence of fireflies",
+        "The flight of the flying spider",
+        "The swarming of honeybees"
+      ],
+      "correct_option_id": 2,
+      "explanation": "At about age twelve, Edwards wrote 'Of Insects', a remarkably precise scientific observation of the flying spider.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-40",
+      "question": "After his dismissal from Northampton in 1750, where did Jonathan Edwards serve for seven years as a missionary to the Housatonic River Indians?",
+      "options": [
+        "Lancaster",
+        "Salem",
+        "Plymouth",
+        "Stockbridge"
+      ],
+      "correct_option_id": 3,
+      "explanation": "From 1751 until early 1758, Edwards served as pastor and missionary to the Housatonic River Indians at Stockbridge, Massachusetts.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-41",
+      "question": "Which early philosophical notebook by Jonathan Edwards was deeply shaped by his reading of John Locke's Essay Concerning Human Understanding at Yale?",
+      "options": [
+        "'Notes on the Mind'",
+        "'Of Insects'",
+        "Farewell Sermon",
+        "Sinners in the Hands of an Angry God"
+      ],
+      "correct_option_id": 0,
+      "explanation": "While at Yale, Edwards read John Locke's Essay Concerning Human Understanding, which influenced his philosophical 'Notes on the Mind'.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-42",
+      "question": "Which 1737 work by Jonathan Edwards documented the early Northampton religious revival?",
+      "options": [
+        "God Glorified in Man's Dependence",
+        "A Faithful Narrative of the Surprising Work of God",
+        "Original Sin Defended",
+        "Farewell Sermon"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A Faithful Narrative of the Surprising Work of God (1737) recorded the dramatic revival in Northampton and the surrounding Connecticut Valley.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-43",
+      "question": "Which religious movement's name is associated with the revivals sparked by Jonathan Edwards's 1731 lecture God Glorified in Man's Dependence and 1734 sermon A Divine and Supernatural Light?",
+      "options": [
+        "The Enlightenment",
+        "Transcendentalism",
+        "The Great Awakening",
+        "Unitarianism"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edwards's evangelical preaching in the 1730s sparked the Great Awakening across New England and the colonies.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-44",
+      "question": "Match the work by Jonathan Edwards (List I) with its year of publication (List II):\nList I:\n(a) God Glorified in Man's Dependence\n(b) A Divine and Supernatural Light\n(c) Sinners in the Hands of an Angry God\n(d) Original Sin Defended\n\nList II:\n(i) 1741\n(ii) 1758\n(iii) 1731\n(iv) 1734",
+      "options": [
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Edwards published God Glorified in Man's Dependence in 1731, A Divine and Supernatural Light in 1734, Sinners in the Hands of an Angry God in 1741, and Original Sin Defended in 1758.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-45",
+      "question": "In literary usage, what does the term 'jeremiad' denote?",
+      "options": [
+        "A celebratory civic ode for a colonial governor",
+        "A doleful complaint or lamentation, alluding to the Book of Lamentations of Jeremiah",
+        "A dialogue between a Puritan minister and a Separatist elder",
+        "A metrical translation of the Book of Genesis"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A jeremiad is a doleful complaint or lamentation, named in allusion to the Lamentations of the Old Testament prophet Jeremiah.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-2-e-46",
+      "question": "Which 1640 hymnal, translated by Richard Mather, John Eliot, and Thomas Weld, was the first book printed in the English colonies (aside from a broadside and almanac)?",
+      "options": [
+        "The New England Primer",
+        "The Day of Doom",
+        "The Bay Psalm Book",
+        "The Cambridge Platform"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Printed by Stephen Daye at Cambridge in 1640, The Bay Psalm Book (The Whole Booke of Psalmes) was the first full book printed in the English colonies.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-47",
+      "question": "What 1662 doctrinal revision of New England Congregationalism allowed baptized children of unconverted second-generation members to transmit partial church membership to their own children?",
+      "options": [
+        "The Saybrook Platform",
+        "The Mayflower Compact",
+        "The Toleration Act",
+        "The Half-Way Covenant"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Drafted by Richard Mather and approved by a church synod in 1662, the Half-Way Covenant extended partial church membership to the children of second-generation members who had not experienced conversion.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-48",
+      "question": "Which Calvinist schoolbook, compiled by Benjamin Harris before 1690, taught colonial children the alphabet through rhymed couplets and Old Testament moral texts?",
+      "options": [
+        "The New England Primer",
+        "Poor Richard's Almanack",
+        "The Bay Psalm Book",
+        "Common Sense"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The New England Primer (compiled by Benjamin Harris before 1690) taught reading and Calvinist doctrine to generations of colonial children, selling over five million copies.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-49",
+      "question": "Consider the following statements about early New England Congregationalism:\n(I) Its basic statement of church discipline was the Cambridge Platform (1648/1649), drafted chiefly by Richard Mather.\n(II) Each local church was governed by a hierarchical bishopric centered in Boston.\nWhich of the above statements is/are true?",
+      "options": [
+        "Both (I) and (II) are true",
+        "Only (I) is true",
+        "Only (II) is true",
+        "Neither (I) nor (II) is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statement (I) is true; Statement (II) is false because Congregationalism held that each congregation was autonomous with no hierarchy of bishops.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-e-50",
+      "question": "Which option gives the correct chronological order of these seventeenth-century colonial landmarks?\n(1) Signing of the Mayflower Compact\n(2) Publication of The Bay Psalm Book\n(3) Approval of the Half-Way Covenant\n(4) Publication of Mary Rowlandson's captivity narrative",
+      "options": [
+        "(1), (3), (2), (4)",
+        "(2), (1), (3), (4)",
+        "(1), (2), (4), (3)",
+        "(1), (2), (3), (4)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The chronological order is Mayflower Compact (1620), The Bay Psalm Book (1640), Half-Way Covenant (1662), and Mary Rowlandson's captivity narrative (1682).",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    }
+  ]
+}
