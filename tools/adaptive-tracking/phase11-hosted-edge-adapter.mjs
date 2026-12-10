@@ -32,7 +32,7 @@ export function createHostedEdgeAdapter(env={},fetcher=fetch){
   // Direct requests still need Auth verification and active allowlisted session.
   const mapped=new Request(origin+"/api/adaptive-preview",{
    method:request.method,headers:request.headers,
-   ...(["GET","HEAD","OPTIONS"].includes(request.method)?{}:{body:await request.arrayBuffer()})
+   ...(["GET","HEAD","OPTIONS"].includes(request.method)?{}:{body:request.body,duplex:"half"})
   });
   return handler(mapped);
  };
