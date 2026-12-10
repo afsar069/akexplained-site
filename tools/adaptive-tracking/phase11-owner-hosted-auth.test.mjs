@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const root="https://zxzdcrteovjcixpluuyc.supabase.co";
 const endpoint=root+"/functions/v1/adaptive-staging-smoke";
 const {STAGING_PUBLIC_KEY:key,STAGING_TEST_ORIGIN:origin,STAGING_LEARNER_PASSWORD:password,STAGING_OTHER_PASSWORD:otherPassword}=process.env;
-if(!key||!password||!otherPassword||password===otherPassword||!/^https:\/\/[a-z0-9-]+\.akexplained\.pages\.dev$/.test(origin??""))throw Error("Owner-local staging inputs required");
+if(!key||!password||!otherPassword||!/^https:\/\/[a-z0-9-]+\.akexplained\.pages\.dev$/.test(origin??""))throw Error("Owner-local staging inputs required");
 if(key.startsWith("sb_secret_"))throw Error("Public key only");
 if(!key.startsWith("sb_publishable_")){
  let c;try{c=JSON.parse(Buffer.from(key.split(".")[1],"base64url").toString())}catch{throw Error("Invalid public key")}
