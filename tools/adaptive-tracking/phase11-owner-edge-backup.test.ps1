@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/phase11-owner-db-backup.ps1"
 . "$PSScriptRoot/phase11-owner-edge-backup.ps1"
 
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $zipFixture = Join-Path ([IO.Path]::GetTempPath()) ('ak-edge-zip-' + [Guid]::NewGuid())
 New-Item -ItemType Directory -Path $zipFixture | Out-Null
 try {

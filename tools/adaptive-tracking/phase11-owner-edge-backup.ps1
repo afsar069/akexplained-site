@@ -89,7 +89,7 @@ function Expand-EdgeArchive([string]$ZipPath, [string]$Source) {
 }
 
 function Import-EdgeDashboardArchives([string]$Root, [string]$FilesPath, [string]$IndexPath) {
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
     $inputFolder = Get-Item -LiteralPath (Join-Path $Root 'Edge-Downloads')
     if (-not $inputFolder.PSIsContainer -or ($inputFolder.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
         throw 'The encrypted Edge-Downloads folder is required.'
