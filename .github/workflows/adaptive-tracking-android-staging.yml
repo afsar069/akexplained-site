@@ -1,0 +1,53 @@
+name: Adaptive Android staging-only TWA package
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/android-staging-twa/**'
+      - '.github/workflows/adaptive-tracking-android-staging.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build isolated test APK using ephemeral debug certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feature/adaptive-tracking-engine
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          cd "$RUNNER_TEMP"
+          curl -fsSLo gradle.zip https://services.gradle.org/distributions/gradle-8.13-bin.zip
+          curl -fsSLo gradle.sha256 https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256
+          printf '%s  gradle.zip\n' "$(cat gradle.sha256)" | sha256sum -c -
+          unzip -q gradle.zip
+          cd "$GITHUB_WORKSPACE/tools/adaptive-tracking/android-staging-twa"
+          "$RUNNER_TEMP/gradle-8.13/bin/gradle" --no-daemon :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/aapt" dump badging "$apk" | head -n 1 > "$RUNNER_TEMP/package.txt"
+          grep -q "package: name='com.akexplained.stagingtest'" "$RUNNER_TEMP/package.txt"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/signature.txt"
+          fp="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/signature.txt")"
+          [[ "$fp" =~ ^[0-9a-fA-F]{64}$ ]]
+          mkdir -p "$RUNNER_TEMP/staging-output"
+          cp "$apk" "$RUNNER_TEMP/staging-output/AK-Staging-Test.apk"
+          cd "$RUNNER_TEMP/staging-output"
+          sha256sum AK-Staging-Test.apk > SHA256SUMS.txt
+          printf '%s\n' "$fp" > certificate-sha256.txt
+          printf '%s\n' "$GITHUB_SHA" > source-commit.txt
+          echo "PHASE11_ANDROID_STAGING_APK_BUILT"
+          echo "PHASE11_ANDROID_STAGING_CERT_SHA256 $fp"
+      - name: Publish test-only build artifact (no signing keys)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AK-Staging-TWA-test-only
+          path: ${{ runner.temp }}/staging-output/
+          retention-days: 7
+          if-no-files-found: error
