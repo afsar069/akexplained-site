@@ -54,6 +54,23 @@ jobs:
           const fps=app.target.sha256_cert_fingerprints;
           assert.ok(fps.length===4&&new Set(fps).size===4&&fps.every(x=>/^[0-9A-F]{2}(?::[0-9A-F]{2}){31}$/.test(x)));
           console.log('PHASE11_ANDROID_ASSETLINKS_OK package=com.akexplained.app fingerprints=4');
+          const previewLink=await fetch(origin+'/.well-known/assetlinks.json',{redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(previewLink.status,200);
+          assert.match(previewLink.headers.get('content-type')??'',/application\/json/i);
+          const expectedPreview=JSON.parse(readFileSync('tools/adaptive-tracking/android-staging-twa/preview-assetlinks.json','utf8'));
+          assert.deepEqual(await previewLink.json(),expectedPreview);
+          assert.equal(expectedPreview.length,1);
+          const testApp=expectedPreview[0].target;
+          assert.equal(testApp.package_name,'com.akexplained.stagingtest');
+          assert.deepEqual(testApp.sha256_cert_fingerprints,['57:78:CF:E7:7E:12:5B:6B:6C:2F:FF:CF:66:D1:35:38:54:E5:64:9B:3D:77:9A:83:2B:B4:82:64:5B:2D:35:90']);
+          assert.ok(!actual.some(x=>x.target?.package_name===testApp.package_name));
+          console.log('PHASE11_ANDROID_STAGING_ASSETLINKS_LIVE_OK');
+          const params=new URLSearchParams({'source.web.site':origin,relation:'delegate_permission/common.handle_all_urls','target.androidApp.packageName':testApp.package_name,'target.androidApp.certificate.sha256Fingerprint':testApp.sha256_cert_fingerprints[0]});
+          const dal=await fetch('https://digitalassetlinks.googleapis.com/v1/assetlinks:check?'+params,{redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(dal.status,200);
+          const result=await dal.json();
+          assert.equal(result.linked,true,'Google DAL has not confirmed association');
+          console.log('PHASE11_ANDROID_STAGING_GOOGLE_DAL_LINKED_OK');
           // Public staging Auth settings only; do not sign in or read production Auth.
           const key=source.match(/const KEY="(sb_publishable_[A-Za-z0-9_-]+)";/)?.[1];
           assert.ok(key,'staging publishable key missing');
