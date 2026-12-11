@@ -1,59 +1,70 @@
-# Owner-only full backup procedure (Windows; no paid service)
-This is a preparation/runbook, not evidence of a completed production backup. Do not put any export, credentials, keys, object names or manifest in this public repository, public CI, or chat. Use an owner-controlled encrypted local disk/folder (e.g. an encrypted container) and an independent encrypted offsite copy. Do not export onto a shared/synced unencrypted desktop. Preserve the existing database password; do not reset it merely for this task without reviewing effects.
+# Owner-only full backup procedure
 
-## 1. Database export (owner's trusted PC)
-Prerequisites: official Supabase CLI, Docker Desktop running, and Node (for integrity checker). Open the Supabase project's Connect panel, select Session pooler (port 5432), copy the connection string privately, and substitute the known database password locally. Use TLS as supported by the connection. Never send the URL/password to an assistant, issue, or public CI.
-Open PowerShell in an empty directory on the encrypted volume. Prompt locally (not a pasted command with credentials in shell history):
-```powershell
-$secure = Read-Host "Database connection URL (private)" -AsSecureString
-$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
-try {
-    $db = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
-    $uri = [Uri]$db
-    if ($uri.Scheme -ne 'postgresql' -or $uri.Port -ne 5432 -or ($uri.Host -notlike '*.supabase.com' -and $uri.Host -notlike '*.supabase.co')) { throw 'Check the Session pooler or direct database URL' }
-    & supabase db dump --db-url $db -f roles.sql --role-only
-    if ($LASTEXITCODE -ne 0) { throw 'Roles export failed' }
-    & supabase db dump --db-url $db -f schema.sql
-    if ($LASTEXITCODE -ne 0) { throw 'Schema export failed' }
-    & supabase db dump --db-url $db -f data.sql --use-copy --data-only -x storage.buckets_vectors -x storage.vector_indexes
-    if ($LASTEXITCODE -ne 0) { throw 'Data export failed' }
-    & supabase db dump --db-url $db -f history_schema.sql --schema supabase_migrations
-    if ($LASTEXITCODE -ne 0) { throw 'Migration schema export failed' }
-    & supabase db dump --db-url $db -f history_data.sql --use-copy --data-only --schema supabase_migrations
-    if ($LASTEXITCODE -ne 0) { throw 'Migration history export failed' }
-} finally {
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
-    Remove-Variable db,secure,uri,ptr -ErrorAction SilentlyContinue
-}
-```
-These official CLI commands use the connection string in a local process argument, so run only on your trusted single-user machine, not on shared hosting or a recording session. Do not use debug logging. The separate exports are not one atomic full-project snapshot. Record capture times and counts, then repeat a final consistent reconciliation during the owner-approved quiet cutover window. No production write or freeze is authorized by this guide.
+Run the production export and restore rehearsal on the owner's trusted computer. Keep all dumps, logs, object names, manifests and configuration notes private. Use the existing database password. A password reset or production configuration change needs separate approval.
 
-Official references: https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore and https://supabase.com/docs/guides/platform/backups.
+## 1. Verify Windows and choose the backup location
 
-## 2. Managed schema, Storage and functions
-- Follow official guide's "Schema changes to auth and storage" section: obtain the custom auth/storage schema diff in a separate private local Supabase working directory and save as auth-storage-changes.sql. Review the diff; never apply it to production. Preserve custom triggers/policies, extensions and realtime publication settings. Document if a diff is empty; use a comment file with verified rationale.
-- Download every Storage object through the owner Dashboard or documented Storage migration utility. Keep the original bucket/key mapping in the private storage-index.json. Use storage/<bucket>/<relative object path> where possible; unsafe Windows paths need a safe local file mapping with original bucket/key recorded separately. Record object count and size against the same captured inventory, not an old count. Database metadata is not the object bytes.
-- Export each deployed Edge Function source (including dependency/import maps, deno.json, shared modules and settings), using Dashboard/official CLI in a private working directory. Preserve as edge-functions/<slug>/. Review payment webhook and authentication behavior; do not invoke production functions as tests. Record environment variable/secret names and owner-controlled recovery method; never export secret values to a public repository.
-- Keep private configuration notes for Google OAuth, redirect URLs, email and payment webhooks, Storage buckets/policies, auth settings, extensions, realtime, deployment, and secrets recovery, including an isolated restore target. Provider-generated secrets/JWT keys and external services require separate recovery configuration. No need to disclose secrets in chat.
+1. In **Windows PowerShell → Run as administrator**, run `manage-bde -status C:` and check the three fields for conversion, percentage encrypted and protection. Use a volume that you have verified is encrypted and protected. On 2026-12-11 the owner confirmed C: was fully decrypted, 0.0% encrypted, with protection off. Use an existing encrypted drive or a mounted standard encrypted file container for the working backup. Leave Windows drive encryption settings as they are. [BitLocker status documentation](https://learn.microsoft.com/windows-server/administration/windows-commands/manage-bde-status) · [VeraCrypt file-container tutorial](https://www.veracrypt.fr/en/Beginner%27s%20Tutorial.html)
+2. Make a private folder on the mounted encrypted volume, outside repositories, Downloads, Desktop and cloud-sync folders. Allow room for the snapshot, encrypted archive, independent decrypted copy and disposable Docker data. Use separate physical media under the owner's control for the independent encrypted copy.
+3. Close the administrator window. In ordinary **Windows PowerShell**, confirm WSL and restore the official CLI path for this session. Start Docker Desktop and use `desktop-linux`. The helper also checks the running engine and required CLI flags.
 
-## 3. Seal, encrypt, independently verify
-In the backup folder, create storage-index.json using actual captured inventory (example uses fake values):
+   ```powershell
+   wsl --status
+   docker context show
+   $env:Path = (Join-Path $env:LOCALAPPDATA 'SupabaseCLI') + ';' + $env:Path
+   supabase --version
+   ```
+
+4. The [reviewed PowerShell helper](https://raw.githubusercontent.com/afsar069/akexplained-site/c84b080a6459f347efde2b746067063e4c6cdb71/tools/adaptive-tracking/phase11-owner-db-backup.ps1) passed the [Windows offline guard](https://github.com/afsar069/akexplained-site/actions/runs/48721197766). Open the downloaded script in Notepad for inspection. Compare its SHA-256 with the pinned source before removing the download marker from this file. If PowerShell still blocks the script under a managed execution policy, stop at preflight and report the policy name only. [Microsoft Unblock-File documentation](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-5.1)
+
+   ```powershell
+   $script = Join-Path $env:USERPROFILE 'Downloads\phase11-owner-db-backup.ps1'
+   $expected = '0c515e6df4c5e9fe880a121c66c562aa2063a3ee6ff977d5e695b348dc189a62'
+   if ((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ne $expected) {
+       throw 'The file differs from the reviewed source. Download the pinned raw file again.'
+   }
+   Unblock-File -LiteralPath $script
+   & $script
+   ```
+
+   The success marker is `AK_BACKUP_PREFLIGHT_OK`. This command makes no database connection. It can run while encrypted storage is being prepared.
+
+## 2. Capture the production backup
+
+1. Once the encrypted folder is ready, open the production project's **Connect** panel and select **Session pooler** (port 5432). Copy the URL privately and fill in the existing password on the trusted machine. In the same ordinary PowerShell window run `& $script -Export`. Enter the encrypted folder, confirm the prompt, and paste the URL only into the script's masked input. Keep the terminal private and avoid screen sharing or debug logging. The helper passes the URL to a local CLI process and writes private logs only on the encrypted volume. [Supabase CLI backup and restore](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
+2. Require `AK_DATABASE_EXPORT_OK` before continuing. The fresh output folder must contain the five SQL files for roles, schema, records, migration schema and migration records, plus the helper's private SHA-256 inventory and capture timestamps. The helper follows the provider's vector-table exclusions. Determine privately whether excluded tables contain application data and record a separate capture and recovery plan if they do. Each dump is a separate snapshot. Record the start/end window, and reconcile drift among database, Storage and deployment inventories before accepting the capture.
+3. Capture custom changes to the managed `auth` and `storage` schemas as `auth-storage-changes.sql` using the provider's schema-diff procedure in a separate private CLI working directory. Review the diff and record why if no custom changes are found. Keep extension, publication, trigger and policy inventories. Check the source PostgreSQL version from backup metadata and record it for recovery. [Supabase managed schema and migration history guidance](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore#special-considerations)
+4. Capture a same-window inventory of all buckets, including empty and private buckets, and every object's original bucket, key and size. Download all bytes through the owner Dashboard or a read-only CLI/S3 listing and download with existing access. If a production setting or credential must be created to continue, pause for approval. Give filenames that Windows cannot represent a unique safe local path. Keep their original names in the private mapping. Compare against the source inventory before sealing. [Supabase Storage download methods](https://supabase.com/docs/guides/storage/management/download-objects)
+5. Record the deployed Edge Function inventory and capture each function's deployed source and dependencies under `edge-functions/<slug>/`, including shared modules, import maps and runtime configuration. Record deployment version and JWT verification settings where exposed by the provider. List secret names and how the owner will recover them. Production secret values stay in the owner's existing secure storage. [Supabase function configuration](https://supabase.com/docs/guides/functions/function-configuration)
+6. Record the actual private authentication, payment, deployment and recovery settings. Include Google OAuth and redirect settings, email/SMTP, payment webhooks, Storage bucket settings and policies, extensions, Realtime, deployment revisions, the source and target component versions, and how the owner recovers credentials and provider-managed keys. Record any settings or secrets that cannot be exported and the recovery dependency they create.
+
+## 3. Seal, encrypt and verify the independent copy
+
+In the backup folder, create `storage-index.json` with the captured count, one record per downloaded object, and its original mapping. Keep the captured bucket list, including empty buckets, as a separate private file. This example uses synthetic values.
+
 ```json
-{"expectedCount":1,"objects":[{"path":"storage/synthetic/example.txt","bytes":19}]}
+{"expectedCount":1,"objects":[{"bucket":"synthetic","key":"example.txt","path":"storage/synthetic/example.txt","bytes":19}]}
 ```
-Create configuration-checklist.json only after actually recording each required item. Example (synthetic function name):
+
+Create `configuration-checklist.json` after recording each item in the private inventory. A synthetic example follows.
+
 ```json
 {"edgeFunctions":["synthetic"],"auth":"recorded","storagePolicies":"recorded","extensions":"recorded","realtime":"recorded","paymentWebhooks":"recorded","deployment":"recorded","secretsRecovery":"recorded","restoreTarget":"recorded"}
 ```
-Use the repository helper tools/adaptive-tracking/phase11-backup-manifest.mjs locally with Node:
+
+Run the repository helper locally with Node. The manifest records and verifies the file inventory and SHA-256 hashes. The source inventory comparison and configuration review establish capture coverage.
+
 ```powershell
 node "PATH-TO-HELPER\phase11-backup-manifest.mjs" seal "PATH-TO-PRIVATE-BACKUP"
 node "PATH-TO-HELPER\phase11-backup-manifest.mjs" verify "PATH-TO-PRIVATE-BACKUP"
 ```
-The helper checks required files, inventory and SHA-256; it cannot prove the source completeness or validity of manually acknowledged config, or encryption. Use a trusted archive tool supporting AES-256 encryption with encrypted file names, e.g. 7-Zip 7z format, or a trusted OpenPGP tool. Set a strong unique recovery passphrase in your password manager; never in the manifest or chat. Test decryption in a different encrypted local directory, re-run verify on the decrypted copy, and keep the encrypted archive on independent owner-only storage. Do not publish the backup archive or manifest. Preserve ciphertext checksum separately. Retain original private snapshot until restore acceptance.
 
-## 4. Restore rehearsal (never against live project)
-Use a fresh disposable Supabase-compatible isolated environment with compatible PostgreSQL, managed services, extensions, roles and configuration. Follow provider restore guidance with a verified **different target**; never point restore at the production connection. Restore roles/schema/data and migration history, reviewed auth/storage changes, separate Storage bytes and function sources. Isolate external network, do not copy production payment secrets or send real email; disable scheduled jobs/webhooks; use synthetic test sessions. Compare exact row counts/content digests and security grants/policies, object bytes and function inventory, then exercise backup restore and cutover rollback. A synthetic CI rehearsal validates technique only, not the owner backup. Report only successful checks/counts and timestamps; no raw data, secrets or identifying hashes to chat/repo. P11.2 remains open until actual backup, independent decrypt/readback, and isolated restore evidence accepted.
+Create an AES-256 encrypted archive with encrypted filenames, for example in 7-Zip using 7z format and **Encrypt file names**. Enter a unique passphrase through the archive tool and save it in the owner's password manager separately from the backup. Calculate the archive's SHA-256 locally. Copy the encrypted archive to separate owner-only media, read it back from that media and compare the ciphertext hash. Independently decrypt that copy into a different encrypted local directory and run the manifest helper in `verify` mode against the decrypted tree. Keep both verified copies and the original private capture until recovery acceptance. Keep ciphertext hashes and manifests private.
 
-## Simplified owner-local helper (database export portion only)
-The companion `phase11-owner-db-backup.ps1` defaults to a local prerequisite check with no database access. After the offline guard workflow passes, download the exact source, review it, and run from PowerShell on the trusted Windows PC. No execution-policy bypass is required or recommended. Run `./phase11-owner-db-backup.ps1` for preflight; only after encryption and a trusted local destination are ready, run `./phase11-owner-db-backup.ps1 -Export`. It prompts for the existing private production connection URL, checks exact project identity and session/direct port, uses the installed CLI's supported connection flag, and saves five SQL dumps, private logs and a SHA-256 inventory in a fresh private folder. The encrypted-volume confirmation is owner attestation, not independent encryption validation. No restore command, upload or production mutation is included. Report only AK_BACKUP_PREFLIGHT_OK or AK_DATABASE_EXPORT_OK; never send URLs, logs, SQL or inventory. DB export is not full backup acceptance: Storage bytes, managed schemas, Edge Functions, private configuration, encryption/decryption and isolated restore remain separate.
+## 4. Restore from the verified copy
+
+1. Use a fresh local Docker Supabase-compatible stack whose PostgreSQL major version, managed schema versions and extensions match the source requirements. Pre-pull required images and dependencies before connecting the recovery stack. Use an internal Docker network with no external egress. Use local test credentials, local sinks or disabled external services, and keep Edge Functions, scheduled jobs, outbound HTTP/webhooks, real SMTP and live payment access disabled before importing. Keep container data, volumes, swap and temporary files containing production data on verified encrypted storage. On Windows, check **Docker Desktop → Settings → Resources → Advanced** for the disk image location and verify the WSL swap location separately. The Docker data disk defaults to a folder on C:. If encrypted persistence cannot be verified, use a different trusted encrypted host for the restore. [Docker's WSL 2 storage guidance](https://docs.docker.com/desktop/features/wsl/) · [Supabase self-hosted restore](https://supabase.com/docs/guides/self-hosting/restore-from-platform)
+2. Run the import through the disposable container's local database socket. Use `psql -X --single-transaction --set ON_ERROR_STOP=1` for compatible dump groups, and review ordering and prerequisites first. Apply roles and schema, data using the provider's restore-time trigger handling, migration history and reviewed Auth/Storage changes. Before re-enabling normal local triggers, confirm that restored schedules and webhooks cannot run against external services. Review any managed role/extension conflicts explicitly and record adjustments. Preserve the sealed originals. Production and hosted staging are outside the restore environment.
+3. Compare database records and migration history locally against captured counts and stable content checks. Include student accounts, progress, rankings, subscriptions/entitlements, table ownership, grants, RLS policies, custom triggers and function definitions. Use synthetic identities for access tests and keep identifiers, raw rows and comparison hashes private.
+4. Restore the object bytes through the isolated local Storage API or S3 endpoint so it writes the expected physical layout. First preserve and compare the captured Storage metadata, then reconcile it in a disposable restore instance with the rows written by the Storage service. Account for object ownership, metadata, bucket settings and policies and avoid duplicate object records. Verify the complete bucket/key mapping and byte hashes by reading the restored objects back through local Storage. Keep Edge Function sources offline and verify the recovered deployment inventory, dependencies and configuration. Test functions only with local substitutes for external services. [Supabase self-hosted Storage recovery](https://supabase.com/docs/guides/self-hosting/copy-from-platform-s3)
+5. Record non-sensitive results, capture and restore timestamps with timezone, verified component counts, remaining limitations, production impact and cost. Share status markers or aggregate evidence only. Gate A requires actual production capture, independent ciphertext readback and manifest verification, and a successful isolated restore from that copy.
