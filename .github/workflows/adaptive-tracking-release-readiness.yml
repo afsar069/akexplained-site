@@ -36,6 +36,8 @@ jobs:
           assert.match(google.headers.get('x-robots-tag')??'',/noindex/i);
           const googleSource=readFileSync('tools/adaptive-tracking/phase11-google-smoke.html','utf8');
           assert.equal(await google.text(),googleSource);
+          assert.ok(googleSource.includes('Verify existing attempts: account isolation only'));
+          assert.ok(googleSource.includes('PHASE11_GOOGLE_EXISTING_ATTEMPT_ISOLATION_OK'));
           const sdk=await fetch(origin+'/assets/supabase-2.118.0.js',{redirect:'error',signal:AbortSignal.timeout(20000)});
           assert.equal(sdk.status,200);
           assert.equal(await sdk.text(),readFileSync('assets/supabase-2.118.0.js','utf8'));
