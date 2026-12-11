@@ -23,6 +23,10 @@ $encoded = 'a%40%20b%3A%25%2F%3F%23%2B%26%22'
 if ($connection -cne $template.Replace('[YOUR-PASSWORD]', $encoded) -or -not (Test-ProductionConnection $connection)) {
     throw 'Synthetic password was not encoded correctly or was rejected'
 }
+$dashboardTemplate = $template.Replace('[YOUR-PASSWORD]', '[YOUR-DATABASE-PASSWORD]')
+if ((New-ProductionPoolerConnection $dashboardTemplate $syntheticPassword) -cne $connection -or (Test-ProductionConnection $dashboardTemplate)) {
+    throw 'Current dashboard password placeholder was not handled correctly'
+}
 $badTemplates = @(
     $template.Replace(':5432/', ':6543/'),
     $template.Replace('almlqoxcyzwieuwrgwry', 'zxzdcrteovjcixpluuyc'),

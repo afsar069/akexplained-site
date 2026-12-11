@@ -11,12 +11,13 @@ function Test-ProductionConnection([string]$Connection) {
     if ($uri.Scheme -ne 'postgresql' -or $uri.Port -ne 5432 -or $uri.AbsolutePath -ne '/postgres' -or $uri.Fragment) { return $false }
     if ($uri.Query -notin @('', '?sslmode=require', '?sslmode=verify-full')) { return $false }
     $parts = $uri.UserInfo.Split(':', 2)
-    if ($parts.Count -ne 2 -or -not $parts[1] -or $parts[1] -match 'YOUR.PASSWORD|%5BYOUR') { return $false }
+    if ($parts.Count -ne 2 -or -not $parts[1] -or $parts[1] -match 'YOUR(?:.DATABASE)?.PASSWORD|%5BYOUR') { return $false }
     $pooler = $uri.Host -match '^aws-[0-9]+-[a-z0-9-]+\.pooler\.supabase\.com$' -and $parts[0] -ceq "postgres.$ProjectRef"
     $direct = $uri.Host -in @("db.$ProjectRef.supabase.co", "db.$ProjectRef.supabase.com") -and $parts[0] -cin @('postgres', "postgres.$ProjectRef")
     return ($pooler -or $direct)
 }
 function New-ProductionPoolerConnection([string]$Template, [string]$Password) {
+    $Template = $Template.Trim().Replace('[YOUR-DATABASE-PASSWORD]', '[YOUR-PASSWORD]')
     $prefix = "postgresql://postgres.${ProjectRef}:[YOUR-PASSWORD]@"
     if (-not $Template.StartsWith($prefix, [StringComparison]::Ordinal) -or
         $Template.Substring($prefix.Length) -cnotmatch '^aws-[0-9]+-[a-z0-9-]+\.pooler\.supabase\.com:5432/postgres(?:\?sslmode=(?:require|verify-full))?\z') {
@@ -91,7 +92,7 @@ try {
     $failureStage = 'connection input'
     try {
         if ($SessionPoolerTemplate) {
-            $template = Read-BackupSecureText 'Paste the production Session pooler URI exactly as copied, with [YOUR-PASSWORD]'
+            $template = Read-BackupSecureText 'Paste the production Session pooler URI exactly as copied, with its password placeholder'
             $password = Read-BackupSecureText 'Enter the existing database password'
             $db = New-ProductionPoolerConnection $template $password
             Remove-Variable password
