@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zxzdcrteovjcixpluuyc.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Isolated Google Auth verification</title><style>body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172234;padding:22px}main{max-width:640px;margin:auto;background:white;padding:24px;border-radius:16px}button{font:inherit;padding:12px;margin:8px 0;width:100%;background:#164e63;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}pre{white-space:pre-wrap;background:#eef2f7;padding:14px}</style></head>
+<body><main><p><strong>STAGING ONLY</strong></p><h1>Google authentication verification</h1><p>Use only an owner-controlled Google test account authorized in the separate staging OAuth client. Do not use a student's account. This page checks identity and local session logout only, not ranking or payment. No adaptive engine activation is required.</p><button id="login" disabled>Sign in with Google (staging)</button><button id="logout" disabled>Verify logout</button><pre id="status" role="status" aria-live="polite">Checking isolation…</pre></main>
+<script src="/assets/supabase-2.118.0.js"></script>
+<script>
+"use strict";
+const ROOT="https://zxzdcrteovjcixpluuyc.supabase.co";
+const REDIRECT="https://feature-adaptive-tracking-en.akexplained.pages.dev/staging-smoke/google/";
+const KEY="sb_publishable_PjHTcfsXAJ831D7rHM8-Ag_F1w4fkgG";
+const $=id=>document.getElementById(id);
+const say=s=>{$("status").textContent=s;};
+const safe=()=>location.origin+location.pathname===REDIRECT&&!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+const storageKey="ak-p11-google-smoke";
+const verifierKey=storageKey+"-code-verifier";
+const ephemeral=new Map();
+// Only the PKCE verifier survives the full-page redirect. Sessions/tokens
+// stay in memory; no localStorage, no token display or logging.
+const storage={
+ getItem(k){return k===verifierKey?sessionStorage.getItem(k):ephemeral.get(k)??null;},
+ setItem(k,v){if(k===verifierKey)sessionStorage.setItem(k,v);else ephemeral.set(k,v);},
+ removeItem(k){if(k===verifierKey)sessionStorage.removeItem(k);else ephemeral.delete(k);}
+};
+async function init(){
+ if(!safe()||!window.supabase?.createClient){say("BLOCKED: wrong preview origin, client missing, or service worker active. Use a fresh private window.");return;}
+ const params=new URLSearchParams(location.search);
+ const code=params.get("code");
+ const error=params.has("error")||params.has("error_description")||Boolean(location.hash);
+ if(location.search||location.hash)history.replaceState(null,"",REDIRECT);
+ const client=window.supabase.createClient(ROOT,KEY,{auth:{flowType:"pkce",storageKey,storage,persistSession:true,autoRefreshToken:false,detectSessionInUrl:false}});
+ const fail=async()=>{sessionStorage.removeItem(verifierKey);try{await client.auth.signOut({scope:"local"});}catch{}ephemeral.clear();$("logout").disabled=true;$("login").disabled=false;say("FAILED: staging Google authentication or session verification. Check provider configuration and exact redirect URL. No tokens displayed.");};
+ if(error){await fail();return;}
+ $("login").onclick=async()=>{
+  $("login").disabled=true;
+  try{
+   sessionStorage.removeItem(verifierKey);
+   const {data,error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:REDIRECT,skipBrowserRedirect:true,queryParams:{prompt:"select_account"}}});
+   if(error||!data?.url)throw Error("oauth");
+   const target=new URL(data.url);
+   if(target.origin!==ROOT||target.pathname!=="/auth/v1/authorize"||target.searchParams.get("provider")!=="google"||target.searchParams.get("redirect_to")!==REDIRECT||!target.searchParams.get("code_challenge")||target.searchParams.get("code_challenge_method")?.toLowerCase()!=="s256")throw Error("redirect");
+   location.assign(target.href);
+  }catch{await fail();}
+ };
+ $("logout").onclick=async()=>{
+  $("logout").disabled=true;
+  try{
+   const {error}=await client.auth.signOut({scope:"local"});
+   const {data}=await client.auth.getSession();
+   if(error||data?.session)throw Error("logout");
+   ephemeral.clear();sessionStorage.removeItem(verifierKey);
+   say("PASS: Google identity verified by staging Auth\nPASS: Local session logged out\nPHASE11_HOSTED_GOOGLE_AUTH_SMOKE_OK");
+   $("login").disabled=false;
+  }catch{await fail();}
+ };
+ if(!code){say("Ready. Staging Google provider must be enabled by owner. No production requests.");$("login").disabled=false;return;}
+ try{
+  if(!sessionStorage.getItem(verifierKey))throw Error("verifier");
+  const {data,error}=await client.auth.exchangeCodeForSession(code);
+  if(error||!data?.session?.access_token)throw Error("exchange");
+  const user=await client.auth.getUser();
+  if(user.error||!user.data?.user?.id||!user.data.user.identities?.some(i=>i.provider==="google")||user.data.user.id!==data.session.user.id)throw Error("identity");
+  sessionStorage.removeItem(verifierKey);
+  say("PASS: Google identity verified by staging Auth\nClick Verify logout to finish the smoke test.");
+  $("logout").disabled=false;
+ }catch{await fail();}
+}
+init().catch(()=>say("BLOCKED: staging client initialization failed."));
+</script></body></html>

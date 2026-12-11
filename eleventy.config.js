@@ -269,7 +269,13 @@ module.exports = function (eleventyConfig) {
     if (process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "feature/adaptive-tracking-engine") {
       fs.mkdirSync(smokeDir, { recursive: true });
       fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking/phase11-browser-smoke.html"), path.join(smokeDir, "index.html"));
-    } else if (fs.existsSync(path.join(smokeDir, "index.html"))) {
+      fs.mkdirSync(path.join(smokeDir, "google"), { recursive: true });
+      fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking/phase11-google-smoke.html"), path.join(smokeDir, "google", "index.html"));
+    } else {
+      const google = path.join(smokeDir, "google", "index.html");
+      if (fs.existsSync(google) && fs.readFileSync(google, "utf8").includes("PHASE11_HOSTED_GOOGLE_AUTH_SMOKE_OK")) fs.unlinkSync(google);
+    }
+    if (!(process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "feature/adaptive-tracking-engine") && fs.existsSync(path.join(smokeDir, "index.html"))) {
       const smoke = path.join(smokeDir, "index.html");
       if (fs.readFileSync(smoke, "utf8").includes("STAGING_LOGIN_OK")) fs.unlinkSync(smoke);
     }

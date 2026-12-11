@@ -4,6 +4,7 @@ on:
     branches: [feature/adaptive-tracking-engine]
     paths:
       - 'tools/adaptive-tracking/phase11-browser-smoke.html'
+      - 'tools/adaptive-tracking/phase11-google-smoke.html'
       - 'eleventy.config.js'
       - '_headers'
       - '.github/workflows/adaptive-tracking-smoke-page.yml'
@@ -21,6 +22,7 @@ jobs:
         run: |
           CF_PAGES=1 CF_PAGES_BRANCH=feature/adaptive-tracking-engine npm run build
           cmp tools/adaptive-tracking/phase11-browser-smoke.html _site/staging-smoke/index.html
+          cmp tools/adaptive-tracking/phase11-google-smoke.html _site/staging-smoke/google/index.html
           grep -q 'Cache-Control: private, no-store' _site/_headers
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
@@ -32,7 +34,15 @@ jobs:
           assert.ok(html.includes("navigator.serviceWorker.controller"));
           const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
           new Function(script);
+          const google=readFileSync('_site/staging-smoke/google/index.html','utf8');
+          assert.ok(google.includes("connect-src https://zxzdcrteovjcixpluuyc.supabase.co"));
+          assert.ok(google.includes("https://feature-adaptive-tracking-en.akexplained.pages.dev/staging-smoke/google/"));
+          assert.ok(!/almlqoxcyzwieuwrgwry|service_role|sb_secret_/.test(google));
+          assert.ok(google.includes('flowType:"pkce"')&&google.includes('exchangeCodeForSession')&&google.includes('getUser()'));
+          assert.ok(google.includes("navigator.serviceWorker.controller"));
+          new Function(google.match(/<script>([\s\S]*?)<\/script>/)[1]);
           JS
           CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
           test ! -f _site/staging-smoke/index.html
+          test ! -f _site/staging-smoke/google/index.html
           echo PHASE11_STAGING_BROWSER_PAGE_ISOLATION_OK
