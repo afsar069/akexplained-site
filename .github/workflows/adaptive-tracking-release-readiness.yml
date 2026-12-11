@@ -1,0 +1,54 @@
+name: Adaptive Phase 11 read-only release readiness
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - '.github/workflows/adaptive-tracking-release-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify deployed isolation, Android association and Google provider readiness
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const origin='https://feature-adaptive-tracking-en.akexplained.pages.dev';
+          const stage='https://zxzdcrteovjcixpluuyc.supabase.co';
+          const source=readFileSync('tools/adaptive-tracking/phase11-browser-smoke.html','utf8');
+          const page=await fetch(origin+'/staging-smoke/',{redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(page.status,200);
+          assert.match(page.headers.get('cache-control')??'',/no-store/i);
+          assert.match(page.headers.get('x-robots-tag')??'',/noindex/i);
+          assert.equal(await page.text(),source);
+          const api=await fetch(stage+'/functions/v1/adaptive-staging-smoke',{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{'content-type':'application/json',origin},body:JSON.stringify({action:'studentOverview'})});
+          assert.equal(api.status,503);
+          assert.deepEqual(await api.json(),{error:'staging disabled'});
+          console.log('PHASE11_RELEASE_STAGING_ISOLATION_OK');
+          // This checks public website-to-package association only, not installed app behavior.
+          const link=await fetch('https://akexplained.com/.well-known/assetlinks.json',{redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(link.status,200);
+          assert.match(link.headers.get('content-type')??'',/application\/json/i);
+          const expected=JSON.parse(readFileSync('.well-known/assetlinks.json','utf8'));
+          const actual=await link.json();
+          assert.deepEqual(actual,expected);
+          const app=actual.find(x=>x.target?.package_name==='com.akexplained.app'&&x.relation?.includes('delegate_permission/common.handle_all_urls'));
+          assert.ok(app);
+          const fps=app.target.sha256_cert_fingerprints;
+          assert.ok(fps.length===4&&new Set(fps).size===4&&fps.every(x=>/^[0-9A-F]{2}(?::[0-9A-F]{2}){31}$/.test(x)));
+          console.log('PHASE11_ANDROID_ASSETLINKS_OK package=com.akexplained.app fingerprints=4');
+          // Public staging Auth settings only; do not sign in or read production Auth.
+          const key=source.match(/const KEY="(sb_publishable_[A-Za-z0-9_-]+)";/)?.[1];
+          assert.ok(key,'staging publishable key missing');
+          const auth=await fetch(stage+'/auth/v1/settings',{redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:key}});
+          assert.equal(auth.status,200);
+          const settings=await auth.json();
+          assert.equal(typeof settings.external?.google,'boolean');
+          console.log('PHASE11_STAGING_GOOGLE_PROVIDER_ENABLED '+settings.external.google);
+          console.log('PHASE11_READ_ONLY_RELEASE_PREFLIGHT_OK (not release approval)');
+          JS
