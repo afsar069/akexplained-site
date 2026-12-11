@@ -29,6 +29,7 @@ async function inventory(root){
  const seen=new Set();
  for(const o of index.objects){
   if(typeof o.path!=="string"||!o.path.startsWith("storage/")||!map.has(o.path)||seen.has(o.path)||!Number.isSafeInteger(o.bytes)||o.bytes<0||map.get(o.path).bytes!==o.bytes)throw new Error("Storage inventory mismatch");
+  if(o.sha256!==undefined&&o.sha256!==map.get(o.path).sha256)throw new Error("Storage object digest differs from capture");
   seen.add(o.path);
  }
  if(rows.filter(r=>r.path.startsWith("storage/")).length!==seen.size)throw new Error("Unindexed Storage files");

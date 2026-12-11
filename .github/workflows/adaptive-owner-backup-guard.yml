@@ -4,6 +4,7 @@ on:
     branches: [feature/adaptive-tracking-engine]
     paths:
       - 'tools/adaptive-tracking/phase11-owner-db-backup*.ps1'
+      - 'tools/adaptive-tracking/phase11-owner-storage-backup*.ps1'
       - '.github/workflows/adaptive-owner-backup-guard.yml'
 permissions:
   contents: read
@@ -21,5 +22,6 @@ jobs:
           [System.Management.Automation.Language.Parser]::ParseFile("$PWD/tools/adaptive-tracking/phase11-owner-db-backup.ps1", [ref]$tokens, [ref]$errors) | Out-Null
           if ($errors.Count -gt 0) { throw 'PowerShell parser errors' }
           & ./tools/adaptive-tracking/phase11-owner-db-backup.test.ps1
+          & ./tools/adaptive-tracking/phase11-owner-storage-backup.test.ps1
           # The test deliberately leaves a nonzero native exit code after its assertions pass.
           exit 0
