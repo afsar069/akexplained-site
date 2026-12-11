@@ -30,6 +30,19 @@ function Read-ExistingStorageKey {
     return $key
 }
 
+function ConvertFrom-StorageListJson([string]$Json) {
+    if ($Json -notmatch '^\s*\[') { throw 'Storage returned an invalid list response.' }
+    if ($Json -match '^\s*\[\s*\]\s*\z') { return }
+    # Windows PowerShell 5.1 can emit a whole JSON array as one pipeline item.
+    # Enumerate the decoded records explicitly and emit nothing for an empty page.
+    $decoded = ConvertFrom-Json -InputObject $Json
+    if ($null -eq $decoded) { throw 'Storage returned an invalid list response.' }
+    foreach ($record in $decoded) {
+        if ($record -isnot [pscustomobject]) { throw 'Storage returned an invalid list response.' }
+        $record
+    }
+}
+
 function Read-StorageJson([System.Net.Http.HttpClient]$Client, [string]$Path, [string]$Body) {
     $response = if ($Body) {
         $content = [System.Net.Http.StringContent]::new($Body, [Text.Encoding]::UTF8, 'application/json')
@@ -41,8 +54,7 @@ function Read-StorageJson([System.Net.Http.HttpClient]$Client, [string]$Path, [s
     try {
         if (-not $response.IsSuccessStatusCode) { throw "Storage HTTP $([int]$response.StatusCode)" }
         $json = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
-        if ($json -notmatch '^\s*\[') { throw 'Storage returned an invalid list response.' }
-        ConvertFrom-Json -InputObject $json
+        ConvertFrom-StorageListJson $json
     } finally { $response.Dispose() }
 }
 
@@ -83,28 +95,34 @@ function Read-StorageSnapshot([System.Net.Http.HttpClient]$Client) {
                 } | ConvertTo-Json -Compress
                 $page = @(Read-StorageJson $Client "object/list/$bucketPath" $body)
                 foreach ($entry in $page) {
-                    $name = [string]$entry.name
+                    $nameField = $entry.PSObject.Properties['name']
+                    if (-not $nameField) { throw 'Storage returned an object entry without a name.' }
+                    $name = [string]$nameField.Value
                     if (-not $name -or $name -in @('.', '..') -or $name -match '[/\\]') {
                         throw 'Unsupported Storage object path.'
                     }
                     $objectKey = if ($prefix) { "$prefix/$name" } else { $name }
-                    if (-not $entry.id) {
+                    $idField = $entry.PSObject.Properties['id']
+                    $metadataField = $entry.PSObject.Properties['metadata']
+                    if (-not $idField -or -not $idField.Value) {
+                        if ($metadataField -and $null -ne $metadataField.Value) { throw 'Invalid or duplicated Storage object inventory.' }
                         if (-not $seenFolders.Add($objectKey)) { throw 'Duplicated Storage folder.' }
                         $folders.Enqueue($objectKey)
                         continue
                     }
-                    if (-not $keys.Add($objectKey) -or $null -eq $entry.metadata -or
-                        $entry.metadata.PSObject.Properties.Name -notcontains 'size' -or
-                        $null -eq $entry.metadata.size -or [long]$entry.metadata.size -lt 0) {
+                    $metadata = if ($metadataField) { $metadataField.Value }
+                    $size = if ($null -ne $metadata) { $metadata.PSObject.Properties['size'] }
+                    if (-not $keys.Add($objectKey) -or -not $size -or $null -eq $size.Value -or [long]$size.Value -lt 0) {
                         throw 'Invalid or duplicated Storage object inventory.'
                     }
-                    $etag = $entry.metadata.PSObject.Properties['eTag']
+                    $etag = $metadata.PSObject.Properties['eTag']
+                    $updatedAt = $entry.PSObject.Properties['updated_at']
                     $objects.Add([pscustomobject][ordered]@{
                         bucket = [string]$bucket.id
                         key = $objectKey
-                        bytes = [long]$entry.metadata.size
-                        id = [string]$entry.id
-                        updatedAt = $entry.updated_at
+                        bytes = [long]$size.Value
+                        id = [string]$idField.Value
+                        updatedAt = if ($updatedAt) { $updatedAt.Value } else { $null }
                         etag = if ($etag) { [string]$etag.Value } else { '' }
                     })
                 }
@@ -219,7 +237,11 @@ try {
     Write-Host "AK_STORAGE_CAPTURE_OK | buckets=$($first.buckets.Count) | objects=$($entries.Count) | started=$start | finished=$finish"
     Write-Host 'Keep the Storage files and inventory on the encrypted volume.'
 } catch {
-    $status = if ($_.Exception.Message -match '^Storage HTTP [1-5]\d\d\z') { " | $($_.Exception.Message)" } else { '' }
+    $status = if ($_.Exception.Message -match '^Storage HTTP [1-5]\d\d\z') {
+        " | $($_.Exception.Message)"
+    } else {
+        " | $($_.Exception.GetType().Name) | line=$($_.InvocationInfo.ScriptLineNumber)"
+    }
     Write-Host "STORAGE BACKUP STOPPED ($stage)$status" -ForegroundColor Red
     exit 1
 } finally {

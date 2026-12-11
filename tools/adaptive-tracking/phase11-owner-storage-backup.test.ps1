@@ -1,6 +1,15 @@
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/phase11-owner-storage-backup.ps1"
 
+$empty = @(ConvertFrom-StorageListJson '[]')
+$single = @(ConvertFrom-StorageListJson '[{"name":"only"}]')
+$several = @(ConvertFrom-StorageListJson '[{"name":"first"},{"name":"second"}]')
+if ($empty.Count -ne 0 -or $single.Count -ne 1 -or $single[0].name -cne 'only' -or
+    $several.Count -ne 2 -or $several[1].name -cne 'second') {
+    throw 'Storage JSON pages must emit individual records even on Windows PowerShell 5.1.'
+}
+Write-Host "PHASE11_OWNER_STORAGE_JSON_PAGES_OK (empty raw page items=$(@(ConvertFrom-Json '[]').Count))"
+
 $pageSize = 1
 $privateBucket = [pscustomobject]@{id='private'; public=$false; type='STANDARD'; versioning_status='DISABLED'}
 function Read-StorageJson($Client, [string]$Path, [string]$Body) {
