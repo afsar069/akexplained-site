@@ -20,7 +20,19 @@ jobs:
           test "$GITHUB_REF" = refs/heads/feature/adaptive-tracking-engine
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
-          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          export ANDROID_HOME="$RUNNER_TEMP/ak-android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fsSLo "$RUNNER_TEMP/android-cli.zip" https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
+          printf '%s  %s\n' 4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583 "$RUNNER_TEMP/android-cli.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/android-cli.zip" -d "$RUNNER_TEMP/ak-cli"
+          mv "$RUNNER_TEMP/ak-cli/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          # yes exits on a closed pipe; sdkmanager itself must still succeed.
+          set +o pipefail
+          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          set -o pipefail
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;35.0.0"
           cd "$RUNNER_TEMP"
           curl -fsSLo gradle.zip https://services.gradle.org/distributions/gradle-8.13-bin.zip
           curl -fsSLo gradle.sha256 https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256
@@ -31,7 +43,7 @@ jobs:
           apk=app/build/outputs/apk/debug/app-debug.apk
           test -s "$apk"
           tools="$ANDROID_HOME/build-tools/35.0.0"
-          "$tools/aapt" dump badging "$apk" | head -n 1 > "$RUNNER_TEMP/package.txt"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/package.txt"
           grep -q "package: name='com.akexplained.stagingtest'" "$RUNNER_TEMP/package.txt"
           "$tools/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/signature.txt"
           fp="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/signature.txt")"
