@@ -30,6 +30,16 @@ jobs:
           assert.equal(api.status,503);
           assert.deepEqual(await api.json(),{error:'staging disabled'});
           console.log('PHASE11_RELEASE_STAGING_ISOLATION_OK');
+          const google=await fetch(origin+'/staging-smoke/google/',{redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(google.status,200);
+          assert.match(google.headers.get('cache-control')??'',/no-store/i);
+          assert.match(google.headers.get('x-robots-tag')??'',/noindex/i);
+          const googleSource=readFileSync('tools/adaptive-tracking/phase11-google-smoke.html','utf8');
+          assert.equal(await google.text(),googleSource);
+          const sdk=await fetch(origin+'/assets/supabase-2.118.0.js',{redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(sdk.status,200);
+          assert.equal(await sdk.text(),readFileSync('assets/supabase-2.118.0.js','utf8'));
+          console.log('PHASE11_GOOGLE_CALLBACK_DEPLOYMENT_OK');
           // This checks public website-to-package association only, not installed app behavior.
           const link=await fetch('https://akexplained.com/.well-known/assetlinks.json',{redirect:'error',signal:AbortSignal.timeout(20000)});
           assert.equal(link.status,200);
