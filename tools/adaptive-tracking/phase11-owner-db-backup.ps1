@@ -1,7 +1,7 @@
-# Owner-local database export only. No restore, deployment, SQL mutation or upload.
+# Owner-local backup capture only. No restore, deployment, SQL mutation or upload.
 # Default invocation checks prerequisites without reading production.
 [CmdletBinding()]
-param([switch]$Export, [switch]$SessionPoolerTemplate)
+param([switch]$Export, [switch]$SessionPoolerTemplate, [switch]$CaptureManagedSchemas)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProjectRef = 'almlqoxcyzwieuwrgwry'
@@ -39,12 +39,25 @@ function Read-BackupSecureText([string]$Prompt) {
         $inputValue.Dispose()
     }
 }
-function Invoke-BackupCommand([string]$Executable, [string[]]$Arguments, [string]$LogPath) {
+function Invoke-BackupCommand([string]$Executable, [string[]]$Arguments, [string]$LogPath, [string]$OutputPath) {
     # Windows PowerShell 5.1 can turn redirected native stderr into a terminating
     # RemoteException under Stop, even when the process exits successfully.
     $ErrorActionPreference = 'Continue'
     $PSNativeCommandUseErrorActionPreference = $false
     $global:LASTEXITCODE = -1
+    if ($OutputPath) {
+        # Keep CLI diagnostics out of the SQL and write UTF-8 without a BOM on PowerShell 5.1.
+        $encoding = [Console]::OutputEncoding
+        try {
+            [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+            $lines = @(& $Executable @Arguments 2> $LogPath)
+            $exitCode = $LASTEXITCODE
+            if ($exitCode -eq 0) { [IO.File]::WriteAllLines($OutputPath, [string[]]$lines, [Text.UTF8Encoding]::new($false)) }
+            return @{ExitCode=$exitCode}
+        } finally {
+            [Console]::OutputEncoding = $encoding
+        }
+    }
     if ($LogPath) {
         & $Executable @Arguments *> $LogPath
         return @{ExitCode=$LASTEXITCODE}
@@ -68,13 +81,31 @@ function Assert-LocalPrerequisites {
     $remoteFlag = if ($help -match '(?m)^\s*(?:-\w,\s*)?--db-url\b') {'--db-url'} elseif ($help -match '(?m)^\s*(?:-\w,\s*)?--remote\b') {'--remote'} else {throw 'No supported remote connection flag.'}
     return @{Cli=$cli.Source; RemoteFlag=$remoteFlag}
 }
+function Save-BackupManagedSchemaDiff([string]$Cli, [string]$Connection, [string]$WorkFolder, [string]$Destination) {
+    $draft = Join-Path $WorkFolder 'auth-storage-changes.draft.sql'
+    Push-Location -LiteralPath $WorkFolder
+    try {
+        $init = Invoke-BackupCommand $Cli @('init') (Join-Path $WorkFolder 'init.private.log')
+        if ($init.ExitCode -ne 0) { throw 'Managed schema diff local initialization failed.' }
+        # The CLI compares a disposable local shadow database with the remote
+        # catalog. Its generated SQL is saved for review, never applied here.
+        $diff = Invoke-BackupCommand $Cli @('db','diff','--db-url',$Connection,'--schema','auth,storage') (Join-Path $WorkFolder 'diff.private.log') $draft
+        if ($diff.ExitCode -ne 0) { throw 'Managed schema diff failed.' }
+    } finally {
+        Pop-Location
+    }
+    if ([string]::IsNullOrWhiteSpace([IO.File]::ReadAllText($draft))) { return $false }
+    [IO.File]::Move($draft, $Destination)
+    return $true
+}
 # Dot-sourcing loads functions for offline synthetic unit tests only.
 if ($MyInvocation.InvocationName -eq '.') { return }
 $failureStage = 'CLI preflight'
 try {
     $tools = Assert-LocalPrerequisites
     Write-Host 'PASS: official CLI command, Docker engine and dump options available.'
-    if (-not $Export) {
+    if ($Export -and $CaptureManagedSchemas) { throw 'Choose one backup stage at a time.' }
+    if (-not ($Export -or $CaptureManagedSchemas)) {
         Write-Host 'AK_BACKUP_PREFLIGHT_OK (no production connection made)'
         exit 0
     }
@@ -101,6 +132,32 @@ try {
         }
         if (-not (Test-ProductionConnection $db)) { throw 'Connection does not match the exact AK Explained production project and supported session/direct port.' }
         if (-not $db.Contains('?')) { $db += '?sslmode=require' }
+        if ($CaptureManagedSchemas) {
+            $failureStage = 'managed schema capture'
+            $backup = Get-ChildItem -LiteralPath $root.FullName -Directory -Filter 'AK-Database-*' |
+                Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'database-export-inventory.json') -PathType Leaf } |
+                Sort-Object Name -Descending | Select-Object -First 1
+            if (-not $backup -or ($backup.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'A completed export in a regular directory is required.'
+            }
+            $destination = Join-Path $backup.FullName 'auth-storage-changes.sql'
+            if (Test-Path -LiteralPath $destination) { throw 'Managed schema capture already exists.' }
+            $inventory = Get-Content -LiteralPath (Join-Path $backup.FullName 'database-export-inventory.json') -Raw | ConvertFrom-Json
+            if ($inventory.status -cne 'DB_EXPORT_ONLY') { throw 'Completed database export inventory required.' }
+            $databaseFinished = ([DateTimeOffset]$inventory.finishedUtc).UtcDateTime.ToString('o')
+            $work = Join-Path $root.FullName ('AK-ManagedSchemaWork-' + [Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $work | Out-Null
+            $start = [DateTime]::UtcNow.ToString('o')
+            $hasDiff = Save-BackupManagedSchemaDiff $tools.Cli $db $work $destination
+            $finished = [DateTime]::UtcNow.ToString('o')
+            if (-not $hasDiff) {
+                Write-Host "AK_MANAGED_SCHEMA_DIFF_EMPTY | started=$start | finished=$finished | databaseFinished=$databaseFinished"
+                exit 0
+            }
+            Write-Host "AK_MANAGED_SCHEMA_DIFF_OK | started=$start | finished=$finished | databaseFinished=$databaseFinished"
+            Write-Host 'The SQL is saved for review. Keep generated SQL and private logs on the encrypted volume.'
+            exit 0
+        }
         $failureStage = 'output folder'
         $out = Join-Path $root.FullName ('AK-Database-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ'))
         if (Test-Path -LiteralPath $out) { throw 'Backup destination already exists.' }

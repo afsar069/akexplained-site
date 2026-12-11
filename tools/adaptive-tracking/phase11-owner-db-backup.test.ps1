@@ -59,6 +59,11 @@ exit /b 0
         @'
 @echo off
 echo synthetic CLI notice 1>&2
+if "%1"=="init" exit /b 0
+if "%1 %2"=="db diff" (
+    echo -- Synthetic schema SQL
+    exit /b 0
+)
 echo    --db-url string
 echo    --role-only --data-only --use-copy --schema --file
 if "%1 %2 %3"=="db dump --help" exit /b 0
@@ -73,6 +78,17 @@ exit /b 9
         if ($result.ExitCode -ne 9 -or (Get-Content -LiteralPath $log -Raw) -notmatch 'synthetic CLI notice') {
             throw 'Native error exit or redirected stderr was lost'
         }
+
+        $work = Join-Path $fixture 'schema-work'
+        New-Item -ItemType Directory -Path $work | Out-Null
+        $sqlPath = Join-Path $fixture 'auth-storage-changes.sql'
+        $captured = Save-BackupManagedSchemaDiff $supabaseFake 'synthetic-connection' $work $sqlPath
+        $sql = Get-Content -LiteralPath $sqlPath -Raw
+        $diffLog = Get-Content -LiteralPath (Join-Path $work 'diff.private.log') -Raw
+        if (-not $captured -or $sql.Trim() -cne '-- Synthetic schema SQL' -or $diffLog -notmatch 'synthetic CLI notice') {
+            throw 'Managed schema capture mixed SQL and diagnostics or lost output'
+        }
+        Write-Host 'PHASE11_OWNER_MANAGED_SCHEMA_CAPTURE_OK (synthetic executable only)'
 
         '@exit /b 9' | Set-Content -LiteralPath $dockerFake -Encoding ASCII
         try {
