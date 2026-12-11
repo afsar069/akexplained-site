@@ -1,0 +1,23 @@
+name: Owner backup helper offline guard
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/phase11-owner-db-backup*.ps1'
+      - '.github/workflows/adaptive-owner-backup-guard.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Parse helper and test synthetic connection guard without network
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/tools/adaptive-tracking/phase11-owner-db-backup.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { throw 'PowerShell parser errors' }
+          & ./tools/adaptive-tracking/phase11-owner-db-backup.test.ps1
