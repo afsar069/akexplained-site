@@ -9,7 +9,7 @@ const tail='init().catch(()=>say("BLOCKED: staging client initialization failed.
 assert.ok(script.includes(tail));
 const root="https://zxzdcrteovjcixpluuyc.supabase.co";
 const origin="https://feature-adaptive-tracking-en.akexplained.pages.dev";
-const elements=new Map(["status","login","logout","adaptive"].map(id=>[id,{disabled:true,textContent:""}]));
+const elements=new Map(["status","login","logout","adaptive","existing","isolation"].map(id=>[id,{disabled:true,textContent:"",value:""}]));
 const store=new Map(),sessions=new Map(),attempts=new Map(),requests=new Map();
 let disabled=false;
 const respond=(status,data)=>new Response(JSON.stringify({data}),{status,headers:{"content-type":"application/json","cache-control":"private, no-store"}});
@@ -25,6 +25,7 @@ const fakeFetch=async(url,options)=>{
  if(!user)return respond(401,null);
  if(body.action==="rankingPreview")return respond(503,null);
  if(body.action==="studentOverview")return respond(200,{});
+ if(body.action==="history")return respond(200,{items:[...attempts.values()].filter(a=>a.user===user&&a.done).map(a=>({id:a.id,question_count:2,completed_at:"synthetic"}))});
  if(body.action==="start"){
   const key=user+":"+body.requestId;
   if(!requests.has(key)){const id=randomUUID();requests.set(key,id);attempts.set(id,{id,user,question_count:2,state_version:0});}
@@ -35,11 +36,11 @@ const fakeFetch=async(url,options)=>{
  if(body.action==="resume")return respond(200,{questions:[{id:"q1"},{id:"q2"}]});
  if(body.action==="save"){assert.equal(body.expected,a.state_version);a.state_version++;return respond(200,{state_version:a.state_version});}
  if(body.action==="submit"){if(!a.done){assert.equal(body.expected,a.state_version);a.done=true;}return respond(200,{id:a.id,correct:1,answered:1,score_milli:1000});}
- if(body.action==="review")return respond(200,{id:a.id});
+ if(body.action==="review")return respond(200,[{id:"q1"},{id:"q2"}]);
  throw Error("unexpected action "+body.action);
 };
 const context=createContext({document:{getElementById:id=>elements.get(id)},location:{origin,pathname:"/staging-smoke/google/"},navigator:{serviceWorker:{controller:null}},sessionStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},crypto:{randomUUID},fetch:fakeFetch,AbortSignal,URL,URLSearchParams,console});
-runInContext(script.replace(tail,"")+"\nglobalThis.testRun=runAdaptive;",context);
+runInContext(script.replace(tail,"")+"\nglobalThis.testRun=runAdaptive;globalThis.testIsolation=runIsolation;",context);
 function clientFor(id,token){
  sessions.set(token,id);
  const user={id,identities:[{provider:"google"}]};
@@ -59,6 +60,20 @@ assert.match(status(),/First account's attempt and review denied to second accou
 assert.match(status(),/Revoked Google session denied/);
 assert.match(status(),/PHASE11_HOSTED_GOOGLE_ADAPTIVE_BROWSER_OK/);
 assert.equal(attempts.size,2);assert.equal(store.size,0);assert.equal(sessions.size,0);
+const pair=[...attempts.keys()].join(",");
+for(const [i,id] of [first,second].entries()){
+ elements.get("existing").value=pair;
+ await context.testIsolation(clientFor(id,"mock-isolation-"+i));
+ assert.match(status(),/PHASE11_GOOGLE_EXISTING_ATTEMPT_ISOLATION_OK/);
+ assert.ok(status().includes("review allowed ("+(i+1)+")"));
+ assert.match(status(),/Other account resume and review both denied/);
+ assert.equal(attempts.size,2);assert.equal(sessions.size,0);assert.equal(store.size,0);
+}
+elements.get("existing").value=[...attempts.keys()][0]+","+randomUUID();
+await context.testIsolation(clientFor(second,"mock-wrong-pair"));
+assert.match(status(),/FAILED:/);assert.doesNotMatch(status(),/PHASE11_GOOGLE_EXISTING_ATTEMPT_ISOLATION_OK/);
+assert.equal(attempts.size,2);assert.equal(sessions.size,0);
+console.log("PHASE11_GOOGLE_EXISTING_ATTEMPT_ISOLATION_MOCK_OK");
 disabled=true;
 await context.testRun(clientFor(first,"mock-token-disabled"));
 assert.match(status(),/FAILED:/);assert.equal(attempts.size,2);assert.equal(sessions.size,0);

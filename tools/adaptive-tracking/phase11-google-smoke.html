@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zxzdcrteovjcixpluuyc.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Isolated Google Auth verification</title><style>body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172234;padding:22px}main{max-width:640px;margin:auto;background:white;padding:24px;border-radius:16px}button{font:inherit;padding:12px;margin:8px 0;width:100%;background:#164e63;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}pre{white-space:pre-wrap;background:#eef2f7;padding:14px}</style></head>
-<body><main><p><strong>STAGING ONLY</strong></p><h1>Google authentication verification</h1><p>Use only an owner-controlled Google test account authorized in the separate staging OAuth client. Do not use a student's account. Identity-only login/logout needs no adaptive activation. The optional adaptive test requires the owner to enable staging temporarily and allowlist the four designated test identities. Use the same private tab for both Google accounts. Only a synthetic attempt identifier is retained across the two sign-ins; tokens remain in memory.</p><button id="login" disabled>Sign in with Google (staging)</button><button id="adaptive" disabled>Run Google adaptive tracking test</button><button id="logout" disabled>Verify logout</button><pre id="status" role="status" aria-live="polite">Checking isolation…</pre></main>
+<body><main><p><strong>STAGING ONLY</strong></p><h1>Google authentication verification</h1><p>Use only an owner-controlled Google test account authorized in the separate staging OAuth client. Do not use a student's account. Identity-only login/logout needs no adaptive activation. The optional adaptive test requires the owner to enable staging temporarily and allowlist the four designated test identities. Use the same private tab for both Google accounts. Only a synthetic attempt identifier is retained across the two sign-ins; tokens remain in memory.</p><button id="login" disabled>Sign in with Google (staging)</button><button id="adaptive" disabled>Run Google adaptive tracking test</button><label for="existing">Existing synthetic attempt references (two comma-separated UUIDs, supplied privately)</label><input id="existing" autocomplete="off" spellcheck="false" disabled style="box-sizing:border-box;width:100%;padding:10px"><button id="isolation" disabled>Verify existing attempts: account isolation only</button><button id="logout" disabled>Verify logout</button><pre id="status" role="status" aria-live="polite">Checking isolation…</pre></main>
 <script src="/assets/supabase-2.118.0.js"></script>
 <script>
 "use strict";
@@ -73,6 +73,44 @@ async function runAdaptive(client){
   $("login").disabled=false;
  }
 }
+// Focused read-only check: reuse the two completed synthetic attempts.
+async function runIsolation(client){
+ const ids=$("existing").value.trim().split(",").map(x=>x.trim().toLowerCase());
+ $("existing").value="";
+ if(ids.length!==2||new Set(ids).size!==2||ids.some(x=>!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x))){say("Enter the two distinct synthetic attempt references.");return;}
+ for(const id of ["existing","isolation","adaptive","logout","login"])$(id).disabled=true;
+ say("Checking existing attempts only. No new exam or scoring.");
+ const log=s=>{$("status").textContent+="\nPASS: "+s;};
+ try{
+  const {data,error}=await client.auth.getSession();
+  const token=data?.session?.access_token;
+  const u=await client.auth.getUser();
+  if(error||!token||u.error||u.data?.user?.id!==data.session.user.id||!u.data.user.identities?.some(i=>i.provider==="google"))throw Error("Google session unavailable");
+  await adaptiveCall({action:"studentOverview"},token);
+  const history=await adaptiveCall({action:"history",limit:20,beforeTime:null,beforeId:null,setId:"p11-hosted-smoke"},token);
+  const owned=ids.filter(id=>history.items?.some(a=>a.id===id&&a.completed_at&&a.question_count===2));
+  if(owned.length!==1)throw Error("Expected exactly one own completed synthetic attempt");
+  const foreign=ids.find(id=>id!==owned[0]);
+  const review=await adaptiveCall({action:"review",attemptId:owned[0]},token);
+  if(!Array.isArray(review)||review.length!==2)throw Error("Own review unavailable");
+  log("Own existing attempt visible and review allowed ("+(ids.indexOf(owned[0])+1)+")");
+  await adaptiveCall({action:"resume",attemptId:foreign},token,403);
+  await adaptiveCall({action:"review",attemptId:foreign},token,403);
+  log("Other account resume and review both denied");
+  const logout=await client.auth.signOut({scope:"local"});
+  const current=await client.auth.getSession();
+  if(logout.error||current.data?.session)throw Error("Logout failed");
+  await adaptiveCall({action:"studentOverview"},token,401);
+  log("Revoked Google session denied");
+  ephemeral.clear();sessionStorage.removeItem(verifierKey);sessionStorage.removeItem(priorKey);
+  $("status").textContent+="\nPHASE11_GOOGLE_EXISTING_ATTEMPT_ISOLATION_OK";
+ }catch{
+  try{await client.auth.signOut({scope:"local"});}catch{}
+  ephemeral.clear();sessionStorage.removeItem(verifierKey);
+  $("status").textContent+="\nFAILED: Existing attempt access or staging configuration check. No identity or token displayed.";
+ }
+ $("login").disabled=false;
+}
 async function init(){
  if(!safe()||!window.supabase?.createClient){say("BLOCKED: wrong preview origin, client missing, or service worker active. Use a fresh private window.");return;}
  const params=new URLSearchParams(location.search);
@@ -93,9 +131,11 @@ async function init(){
    location.assign(target.href);
   }catch{await fail();}
  };
- $("adaptive").onclick=()=>runAdaptive(client);
+ $("adaptive").onclick=()=>{$("existing").disabled=true;$("isolation").disabled=true;return runAdaptive(client);};
+ $("isolation").onclick=()=>runIsolation(client);
  $("logout").onclick=async()=>{
   $("adaptive").disabled=true;
+  $("existing").disabled=true;$("isolation").disabled=true;$("existing").value="";
   $("logout").disabled=true;
   try{
    const {error}=await client.auth.signOut({scope:"local"});
@@ -117,6 +157,7 @@ async function init(){
   say("PASS: Google identity verified by staging Auth\nClick Verify logout to finish the smoke test.");
   $("logout").disabled=false;
   $("adaptive").disabled=false;
+  $("existing").disabled=false;$("isolation").disabled=false;
  }catch{await fail();}
 }
 init().catch(()=>say("BLOCKED: staging client initialization failed."));
