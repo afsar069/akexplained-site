@@ -1,10 +1,10 @@
-# Owner-local capture of deployed source and settings using read-only Management API operations.
+# Owner-local capture of deployed source from Dashboard ZIPs or read-only Management API operations.
 [CmdletBinding()]
-param([string]$BackupRoot)
+param([string]$BackupRoot, [switch]$FromDashboardZips)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$stage = 'reviewed database helper'
+$stage = 'encrypted destination'
 $project = 'almlqoxcyzwieuwrgwry'
 $previousToken = $env:SUPABASE_ACCESS_TOKEN
 $previousTemp = $env:TEMP
@@ -26,17 +26,116 @@ function Read-EdgeInventory([string]$Cli, [string]$Work, [string]$Label) {
     }
 }
 
+function Save-EdgeBackup([string]$Work, [string]$Source, [string]$FilesPath, [string]$IndexPath, [System.Collections.IDictionary]$Index) {
+    $draft = Join-Path $Work 'edge-functions-index.json'
+    [IO.File]::WriteAllText($draft, (ConvertTo-Json $Index -Depth 12), [Text.UTF8Encoding]::new($false))
+    [IO.Directory]::Move($Source, $FilesPath)
+    try { [IO.File]::Move($draft, $IndexPath) }
+    catch {
+        [IO.Directory]::Move($FilesPath, $Source)
+        throw
+    }
+}
+
+function Expand-EdgeArchive([string]$ZipPath, [string]$Source) {
+    $rootPrefix = [IO.Path]::GetFullPath($Source) + [IO.Path]::DirectorySeparatorChar
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $archive = [IO.Compression.ZipFile]::OpenRead($ZipPath)
+    $fileCount = 0
+    $sourceCount = 0
+    try {
+        foreach ($entry in $archive.Entries) {
+            $name = $entry.FullName -creplace '^(\./)+', ''
+            if ($entry.FullName -eq './') { continue }
+            $isDirectory = $name.EndsWith('/')
+            $parts = $name.TrimEnd('/').Split('/')
+            foreach ($part in $parts) {
+                if (-not $part -or $part -in @('.', '..') -or $part -match '[<>:"\\|?*\x00-\x1f]' -or
+                    $part -match '[. ]\z' -or $part -match '^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|\z)') {
+                    throw 'ZIP contains an unsafe Windows path.'
+                }
+            }
+            $mode = ($entry.ExternalAttributes -shr 16) -band 0xF000
+            if ($mode -notin @(0, 0x4000, 0x8000) -or ($entry.ExternalAttributes -band 0x400)) {
+                throw 'ZIP contains a link or unsupported file.'
+            }
+            $relativePath = $parts -join [IO.Path]::DirectorySeparatorChar
+            $destination = [IO.Path]::GetFullPath((Join-Path $Source $relativePath))
+            if (-not $destination.StartsWith($rootPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+                throw 'ZIP path leaves its extraction folder.'
+            }
+            if ($isDirectory) {
+                [IO.Directory]::CreateDirectory($destination) | Out-Null
+                continue
+            }
+            if (-not $seen.Add($destination)) { throw 'ZIP contains files with conflicting Windows names.' }
+            [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination)) | Out-Null
+            $stream = $entry.Open()
+            try {
+                $file = [IO.File]::Open($destination, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+                try { $stream.CopyTo($file) }
+                finally { $file.Dispose() }
+            } finally { $stream.Dispose() }
+            if ((Get-Item -LiteralPath $destination).Length -ne $entry.Length) {
+                throw 'Extracted file size differs from the ZIP.'
+            }
+            $fileCount++
+            if ($entry.Length -gt 0 -and [IO.Path]::GetExtension($destination) -in
+                @('.ts','.tsx','.js','.jsx','.mjs','.cjs','.mts','.cts')) { $sourceCount++ }
+        }
+    } finally { $archive.Dispose() }
+    if ($sourceCount -eq 0) { throw 'The ZIP contains no nonempty Edge Function source.' }
+    return $fileCount
+}
+
+function Import-EdgeDashboardArchives([string]$Root, [string]$FilesPath, [string]$IndexPath) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $inputFolder = Get-Item -LiteralPath (Join-Path $Root 'Edge-Downloads')
+    if (-not $inputFolder.PSIsContainer -or ($inputFolder.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'The encrypted Edge-Downloads folder is required.'
+    }
+    $zips = @(Get-ChildItem -LiteralPath $inputFolder.FullName -File -Filter '*.zip' | Sort-Object Name)
+    if ($zips.Count -eq 0) { throw 'No Dashboard ZIP archives found.' }
+    $work = Join-Path $Root ('AK-EdgeDashboardWork-' + [Guid]::NewGuid().ToString('N'))
+    $source = Join-Path $work 'edge-functions'
+    New-Item -ItemType Directory -Path $source | Out-Null
+    $entries = [System.Collections.Generic.List[object]]::new()
+    $slugs = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $start = [DateTime]::UtcNow.ToString('o')
+    foreach ($zip in $zips) {
+        $slug = $zip.BaseName
+        if ($slug -cnotmatch '^[A-Za-z0-9_-]+\z' -or -not $slugs.Add($slug) -or $zip.Length -le 0 -or
+            ($zip.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Use one regular, nonempty ZIP named for each function slug.'
+        }
+        $package = Join-Path $source $slug
+        $extracted = Join-Path $package 'source'
+        New-Item -ItemType Directory -Path $extracted | Out-Null
+        $zipCopy = Join-Path $package 'source.zip'
+        $digest = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash
+        [IO.File]::Copy($zip.FullName, $zipCopy)
+        if ((Get-FileHash -LiteralPath $zipCopy -Algorithm SHA256).Hash -cne $digest) {
+            throw 'The archived ZIP copy differs from the download.'
+        }
+        $fileCount = Expand-EdgeArchive $zipCopy $extracted
+        $entries.Add([pscustomobject][ordered]@{
+            slug=$slug; archive="edge-functions/$slug/source.zip"; sha256=$digest.ToLowerInvariant(); files=$fileCount
+            downloadFileLastWriteUtc=$zip.LastWriteTimeUtc.ToString('o')
+        })
+    }
+    $finish = [DateTime]::UtcNow.ToString('o')
+    $index = [ordered]@{
+        projectRef=$project; method='dashboard-zip'; startedUtc=$start; finishedUtc=$finish
+        deploymentSettings='pending'; functions=$entries.ToArray()
+    }
+    Save-EdgeBackup $work $source $FilesPath $IndexPath $index
+    Write-Host "AK_EDGE_ARCHIVES_OK | functions=$($entries.Count) | started=$start | finished=$finish"
+    Write-Host 'Deployment settings still need Dashboard verification. Keep all ZIPs and source private.'
+}
+
 if ($MyInvocation.InvocationName -eq '.') { return }
 
 try {
-    $dbHelper = Join-Path $PSScriptRoot 'phase11-owner-db-backup-managed.ps1'
-    $dbHelperHash = '6b6883627919d0536cbac706b6fd45e255b5e015d3d8c190c4da97cac94bbe9b'
-    if ((Get-FileHash -LiteralPath $dbHelper -Algorithm SHA256).Hash -ne $dbHelperHash) {
-        throw 'The reviewed database helper must be beside this script.'
-    }
-    . $dbHelper
-
-    $stage = 'encrypted destination'
     if (-not $BackupRoot) { $BackupRoot = Read-Host 'Enter the encrypted backup parent folder' }
     if ($BackupRoot -notmatch '^[A-Za-z]:\\' -or $BackupRoot -match '(?i)\\(OneDrive|Dropbox|Google Drive|Desktop|Downloads)(\\|$)') {
         throw 'An encrypted local backup folder is required.'
@@ -60,6 +159,20 @@ try {
     $indexPath = Join-Path $backup.FullName 'edge-functions-index.json'
     $filesPath = Join-Path $backup.FullName 'edge-functions'
     if ((Test-Path -LiteralPath $indexPath) -or (Test-Path -LiteralPath $filesPath)) { throw 'Edge Function capture already exists.' }
+
+    if ($FromDashboardZips) {
+        $stage = 'Dashboard ZIP validation'
+        Import-EdgeDashboardArchives $root.FullName $filesPath $indexPath
+        exit 0
+    }
+
+    $stage = 'reviewed database helper'
+    $dbHelper = Join-Path $PSScriptRoot 'phase11-owner-db-backup-managed.ps1'
+    $dbHelperHash = '6b6883627919d0536cbac706b6fd45e255b5e015d3d8c190c4da97cac94bbe9b'
+    if ((Get-FileHash -LiteralPath $dbHelper -Algorithm SHA256).Hash -ne $dbHelperHash) {
+        throw 'The reviewed database helper must be beside this script.'
+    }
+    . $dbHelper
 
     $stage = 'local CLI'
     $cli = (Get-Command supabase -CommandType Application | Select-Object -First 1).Source
@@ -119,14 +232,7 @@ try {
         }
         $finish = [DateTime]::UtcNow.ToString('o')
         $index = [ordered]@{projectRef=$project; startedUtc=$start; finishedUtc=$finish; functions=$first}
-        $draft = Join-Path $work 'edge-functions-index.json'
-        [IO.File]::WriteAllText($draft, (ConvertTo-Json $index -Depth 12), [Text.UTF8Encoding]::new($false))
-        [IO.Directory]::Move($source, $filesPath)
-        try { [IO.File]::Move($draft, $indexPath) }
-        catch {
-            [IO.Directory]::Move($filesPath, $source)
-            throw
-        }
+        Save-EdgeBackup $work $source $filesPath $indexPath $index
         Write-Host "AK_EDGE_CAPTURE_OK | functions=$($first.Count) | started=$start | finished=$finish"
         Write-Host 'Keep all source, deployment metadata and logs on the encrypted volume.'
     } finally { Pop-Location }
