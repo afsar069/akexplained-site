@@ -15,16 +15,19 @@ Run the production export and restore rehearsal on the owner's trusted computer.
    supabase --version
    ```
 
-4. The [reviewed PowerShell helper](https://raw.githubusercontent.com/afsar069/akexplained-site/c84b080a6459f347efde2b746067063e4c6cdb71/tools/adaptive-tracking/phase11-owner-db-backup.ps1) passed the [Windows offline guard](https://github.com/afsar069/akexplained-site/actions/runs/48721197766). Open the downloaded script in Notepad for inspection. Compare its SHA-256 with the pinned source before removing the download marker from this file. If PowerShell still blocks the script under a managed execution policy, stop at preflight and report the policy name only. [Microsoft Unblock-File documentation](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-5.1)
+4. Use the [reviewed Windows PowerShell 5.1 helper](https://raw.githubusercontent.com/afsar069/akexplained-site/90ac11276a95315ba392d2f0aed2d7a156ba2aa9/tools/adaptive-tracking/phase11-owner-db-backup.ps1). Open the downloaded script in Notepad for inspection. Compare its SHA-256 with the pinned source before removing the download marker from this file. If PowerShell still blocks the script under a managed execution policy, stop at preflight and report the policy name only. [Microsoft Unblock-File documentation](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-5.1)
 
    ```powershell
-   $script = Join-Path $env:USERPROFILE 'Downloads\phase11-owner-db-backup.ps1'
-   $expected = '0c515e6df4c5e9fe880a121c66c562aa2063a3ee6ff977d5e695b348dc189a62'
-   if ((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ne $expected) {
-       throw 'The file differs from the reviewed source. Download the pinned raw file again.'
+   $script = Join-Path $env:USERPROFILE 'Downloads\phase11-owner-db-backup-win51.ps1'
+   & {
+       $ErrorActionPreference = 'Stop'
+       $expected = 'cc05d408cbbe4a09a3bf76a99acaa1731d2c9d9ddb1aa0e510077e8d6ff102f1'
+       if ((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ne $expected) {
+           throw 'The file differs from the reviewed source. Download the pinned raw file again.'
+       }
+       Unblock-File -LiteralPath $script
+       & $script
    }
-   Unblock-File -LiteralPath $script
-   & $script
    ```
 
    The success marker is `AK_BACKUP_PREFLIGHT_OK`. This command makes no database connection. It can run while encrypted storage is being prepared.
