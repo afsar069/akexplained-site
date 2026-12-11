@@ -62,7 +62,7 @@ jobs:
           assert.equal(expectedPreview.length,1);
           const testApp=expectedPreview[0].target;
           assert.equal(testApp.package_name,'com.akexplained.stagingtest');
-          assert.deepEqual(testApp.sha256_cert_fingerprints,['57:78:CF:E7:7E:12:5B:6B:6C:2F:FF:CF:66:D1:35:38:54:E5:64:9B:3D:77:9A:83:2B:B4:82:64:5B:2D:35:90']);
+          assert.deepEqual(testApp.sha256_cert_fingerprints,['CF:00:15:C8:57:25:F6:8F:37:07:F8:85:D1:0B:BC:B4:A0:B6:68:C6:3A:BF:8D:1C:92:B6:80:16:93:C9:9D:E7']);
           assert.ok(!actual.some(x=>x.target?.package_name===testApp.package_name));
           console.log('PHASE11_ANDROID_STAGING_ASSETLINKS_LIVE_OK');
           const params=new URLSearchParams({'source.web.site':origin,relation:'delegate_permission/common.handle_all_urls','target.androidApp.packageName':testApp.package_name,'target.androidApp.certificate.sha256Fingerprint':testApp.sha256_cert_fingerprints[0]});

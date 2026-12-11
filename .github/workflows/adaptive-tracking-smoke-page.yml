@@ -25,7 +25,7 @@ jobs:
           cmp tools/adaptive-tracking/phase11-browser-smoke.html _site/staging-smoke/index.html
           cmp tools/adaptive-tracking/phase11-google-smoke.html _site/staging-smoke/google/index.html
           cmp tools/adaptive-tracking/android-staging-twa/preview-assetlinks.json _site/.well-known/assetlinks.json
-          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const a=JSON.parse(readFileSync("_site/.well-known/assetlinks.json")); assert.equal(a.length,1); assert.equal(a[0].target.package_name,"com.akexplained.stagingtest"); assert.deepEqual(a[0].target.sha256_cert_fingerprints,["57:78:CF:E7:7E:12:5B:6B:6C:2F:FF:CF:66:D1:35:38:54:E5:64:9B:3D:77:9A:83:2B:B4:82:64:5B:2D:35:90"]);'
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const a=JSON.parse(readFileSync("_site/.well-known/assetlinks.json")); assert.equal(a.length,1); assert.equal(a[0].target.package_name,"com.akexplained.stagingtest"); assert.deepEqual(a[0].target.sha256_cert_fingerprints,["CF:00:15:C8:57:25:F6:8F:37:07:F8:85:D1:0B:BC:B4:A0:B6:68:C6:3A:BF:8D:1C:92:B6:80:16:93:C9:9D:E7"]);'
           grep -q 'Cache-Control: private, no-store' _site/_headers
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
