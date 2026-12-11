@@ -34,7 +34,7 @@ jobs:
             git diff --name-only --diff-filter=U
             # Only the exact, manually reconciled documentation blobs are approved.
             # A new main head or any new conflict must be audited again.
-            test "$(git rev-parse origin/main)" = 4c6f2a4a6df8e2aea237e8074c0fb0f80223691c
+            test "$(git rev-parse origin/main)" = 4609f5fb0ca5a3a934c9b1af3ceab06976c45de9
             expected="$(printf '%s\n' AGENTS.md CLAUDE.md docs/future-plans.md | sort)"
             actual="$(git diff --name-only --diff-filter=U | sort)"
             test "$actual" = "$expected"
@@ -71,6 +71,17 @@ jobs:
             }
           }
           assert.equal(ids.size,100);
+          for (const level of ['easy','medium']) {
+            const bank=c.get('american-renaissance-set-2|'+level);
+            assert.ok(bank, 'new Renaissance bank missing: '+level);
+            assert.equal(bank.body.questions.length,50);
+            for (const q of bank.body.questions) {
+              assert.ok(!ids.has(q.id),'duplicate audited stable ID: '+q.id);
+              ids.add(q.id);
+            }
+          }
+          assert.equal(ids.size,200);
+          assert.ok(!report.some(x=>x.status==='gated_collision' && x.id==='american-renaissance-set-2'));
           assert.ok(!report.some(x=>x.status==='gated_collision' && x.id==='american-colonial-set-2'));
           console.log('PHASE11_PUBLIC_CATALOGUE_EXCLUSIONS '+JSON.stringify(report));
           const summary={cbt:c.size,banks:combined.size,questions:[...combined.values()].reduce((n,x)=>n+x.body.questions.length,0),newStableIds:ids.size,report:report.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{})};

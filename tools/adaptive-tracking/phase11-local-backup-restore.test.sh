@@ -15,6 +15,7 @@ target="phase11_restore_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
 [[ "$target" =~ ^phase11_restore_[0-9]+_[0-9]+$ ]]
 cleanup() {
  dbexec dropdb -w -U supabase_admin --if-exists "$target" >/dev/null 2>&1 || true
+ docker exec "$container" rm -f -- "/tmp/$target.restore.list" >/dev/null 2>&1 || true
  rm -rf -- "$root"
 }
 trap cleanup EXIT
@@ -23,6 +24,13 @@ mkdir -p "$root/original/storage/synthetic" "$root/original/edge-functions/synth
 # here, not an unsupported claim of a hosted provider-managed backup.
 dbexec pg_dump -w -U supabase_admin -d postgres -Fc > "$root/original/local-restore.dump"
 test -s "$root/original/local-restore.dump"
+# Capture exact namespace owners in the sealed archive. Provider-managed
+# namespaces may be absent from the schema-creation TOC.
+dbexec psql -w -U supabase_admin -d postgres -X -At -v ON_ERROR_STOP=1 <<'SQL' > "$root/original/restore-namespaces.sql"
+SELECT format('CREATE SCHEMA IF NOT EXISTS %I AUTHORIZATION %I; ALTER SCHEMA %I OWNER TO %I;',nspname,pg_get_userbyid(nspowner),nspname,pg_get_userbyid(nspowner))
+FROM pg_namespace WHERE nspname IN ('public','adaptive_private','auth','storage','supabase_migrations','extensions') ORDER BY nspname;
+SQL
+test "$(wc -l < "$root/original/restore-namespaces.sql")" -eq 6
 dbexec pg_dumpall -w -U supabase_admin --roles-only --no-role-passwords > "$root/original/roles.sql"
 dbexec pg_dump -w -U supabase_admin -d postgres --schema-only --schema=public --schema=adaptive_private > "$root/original/schema.sql"
 dbexec pg_dump -w -U supabase_admin -d postgres --data-only --schema=public --schema=adaptive_private > "$root/original/data.sql"
@@ -58,12 +66,20 @@ dbexec createdb -w -U supabase_admin -T template0 "$target"
 # restoring a raw archive into an empty generic database. Keep the complete
 # archive encrypted; rehearse the application/managed data schemas separately.
 # This is a scoped database restore check, not a full provider service restore.
-dbexec psql -w -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;'
-dbexec pg_restore -w -U supabase_admin -d "$target" --exit-on-error --schema=public --schema=adaptive_private --schema=auth --schema=storage --schema=supabase_migrations < "$root/recovered/local-restore.dump"
+# Restore prerequisite namespaces from the integrity-verified archive.
+dbexec psql -w -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 < "$root/recovered/restore-namespaces.sql"
+dbexec psql -w -U supabase_admin -d "$target" -X -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;'
+# Exclude only CREATE SCHEMA entries for already provisioned namespaces.
+# Keep ACL, policies, functions, data and constraints in the scoped restore.
+dbexec pg_restore --list < "$root/recovered/local-restore.dump" > "$root/archive.list"
+awk '$4=="SCHEMA" && $5=="-" && $6 ~ /^(public|adaptive_private|auth|storage|supabase_migrations|extensions)$/ {print ";" $0; next} {print}' "$root/archive.list" > "$root/restore.list"
+docker cp "$root/restore.list" "$container:/tmp/$target.restore.list"
+dbexec pg_restore -w -U supabase_admin -d "$target" --exit-on-error --use-list="/tmp/$target.restore.list" --schema=public --schema=adaptive_private --schema=auth --schema=storage --schema=supabase_migrations < "$root/recovered/local-restore.dump"
 # Compare exact row digests, security policy and function definitions, not
 # just row totals; results contain hashes only, never user records.
 cat > "$root/compare.sql" <<'SQL'
 SELECT jsonb_build_object(
+ 'namespace_owners',(SELECT md5(coalesce(string_agg(nspname||':'||pg_get_userbyid(nspowner),',' ORDER BY nspname),'')) FROM pg_namespace WHERE nspname IN ('public','adaptive_private','auth','storage','supabase_migrations','extensions')),
  'attempts',(SELECT md5(coalesce(string_agg(to_jsonb(a)::text,E'\n' ORDER BY id),'')) FROM public.attempts a),
  'quiz_runs',(SELECT md5(coalesce(string_agg(to_jsonb(a)::text,E'\n' ORDER BY id),'')) FROM public.quiz_runs a),
  'adaptive_attempts',(SELECT md5(coalesce(string_agg(to_jsonb(a)::text,E'\n' ORDER BY id),'')) FROM public.adaptive_attempts a),
