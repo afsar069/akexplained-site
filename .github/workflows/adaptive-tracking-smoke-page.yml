@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/adaptive-tracking/phase11-browser-smoke.html'
       - 'tools/adaptive-tracking/phase11-google-smoke.html'
+      - 'tools/adaptive-tracking/phase11-google-adaptive.test.mjs'
       - 'eleventy.config.js'
       - '_headers'
       - '.github/workflows/adaptive-tracking-smoke-page.yml'
@@ -42,6 +43,7 @@ jobs:
           assert.ok(google.includes("navigator.serviceWorker.controller"));
           new Function(google.match(/<script>([\s\S]*?)<\/script>/)[1]);
           JS
+          node tools/adaptive-tracking/phase11-google-adaptive.test.mjs
           CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
           test ! -f _site/staging-smoke/index.html
           test ! -f _site/staging-smoke/google/index.html
