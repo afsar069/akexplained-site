@@ -1,6 +1,6 @@
 # Owner-local capture of deployed source from Dashboard ZIPs or read-only Management API operations.
 [CmdletBinding()]
-param([string]$BackupRoot, [switch]$FromDashboardZips)
+param([string]$BackupRoot, [switch]$FromDashboardZips, [switch]$RecordDashboardSettings)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -133,6 +133,64 @@ function Import-EdgeDashboardArchives([string]$Root, [string]$FilesPath, [string
     Write-Host 'Deployment settings still need Dashboard verification. Keep all ZIPs and source private.'
 }
 
+function Write-EdgeSettingsFile([string]$Path, $Settings) {
+    $draft = "$Path.$([Guid]::NewGuid().ToString('N')).tmp"
+    try {
+        [IO.File]::WriteAllText($draft, (ConvertTo-Json $Settings -Depth 8), [Text.UTF8Encoding]::new($false))
+        [IO.File]::Move($draft, $Path)
+    } finally { [IO.File]::Delete($draft) }
+}
+
+function Save-EdgeDashboardSettings([string]$FilesPath, [string]$IndexPath) {
+    $index = Get-Content -LiteralPath $IndexPath -Raw | ConvertFrom-Json
+    if ($index.projectRef -cne $project -or $index.method -cne 'dashboard-zip' -or @($index.functions).Count -eq 0) {
+        throw 'A valid Dashboard ZIP inventory is required.'
+    }
+    $rows = [System.Collections.Generic.List[object]]::new()
+    $slugs = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($entry in $index.functions) {
+        if ($entry.slug -cnotmatch '^[A-Za-z0-9_-]+\z' -or -not $slugs.Add([string]$entry.slug)) {
+            throw 'Invalid or duplicated function slug.'
+        }
+        $package = Get-Item -LiteralPath (Join-Path $FilesPath $entry.slug)
+        if (-not $package.PSIsContainer -or ($package.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'A verified function folder is required.'
+        }
+        $settingsPath = Join-Path $package.FullName 'deployment-settings.json'
+        if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
+            $saved = Get-Content -LiteralPath $settingsPath -Raw | ConvertFrom-Json
+            if ($saved.slug -cne $entry.slug -or $saved.verify_jwt -isnot [bool]) {
+                throw 'Existing function settings do not match the archived function.'
+            }
+            $rows.Add($saved)
+            continue
+        }
+
+        Write-Host "Function: $($entry.slug)"
+        Start-Process "https://supabase.com/dashboard/project/$project/functions/$($entry.slug)"
+        do {
+            $value = Read-Host 'Enter Deployments number and JWT state, for example 7 off. Use unknown off if version is unavailable, or q to pause'
+            if ($value -eq 'q') {
+                Write-Host "AK_EDGE_SETTINGS_PENDING | recorded=$($rows.Count) | total=$(@($index.functions).Count)"
+                return
+            }
+        } until ($value -match '^\s*(?<version>[1-9]\d{0,8}|unknown)\s+(?<jwt>on|off)\s*\z')
+        $settings = [pscustomobject][ordered]@{
+            slug=$entry.slug
+            version=if ($Matches.version -ne 'unknown') { [int]$Matches.version } else { $null }
+            verify_jwt=($Matches.jwt -eq 'on')
+            source='owner-dashboard'
+            observedUtc=[DateTime]::UtcNow.ToString('o')
+        }
+        Write-EdgeSettingsFile $settingsPath $settings
+        $rows.Add($settings)
+    }
+
+    $unknown = @($rows | Where-Object { $null -eq $_.version }).Count
+    $status = if ($unknown) { 'AK_EDGE_SETTINGS_PARTIAL' } else { 'AK_EDGE_SETTINGS_OK' }
+    Write-Host "$status | functions=$($rows.Count) | versionsUnknown=$unknown"
+}
+
 if ($MyInvocation.InvocationName -eq '.') { return }
 
 try {
@@ -158,6 +216,12 @@ try {
     if (-not $backup -or ($backup.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Existing database backup required.' }
     $indexPath = Join-Path $backup.FullName 'edge-functions-index.json'
     $filesPath = Join-Path $backup.FullName 'edge-functions'
+    if ($RecordDashboardSettings) {
+        if ($FromDashboardZips) { throw 'Choose either ZIP import or Dashboard settings recording.' }
+        $stage = 'Dashboard settings recording'
+        Save-EdgeDashboardSettings $filesPath $indexPath
+        exit 0
+    }
     if ((Test-Path -LiteralPath $indexPath) -or (Test-Path -LiteralPath $filesPath)) { throw 'Edge Function capture already exists.' }
 
     if ($FromDashboardZips) {

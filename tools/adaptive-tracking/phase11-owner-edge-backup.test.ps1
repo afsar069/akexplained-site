@@ -34,6 +34,36 @@ try {
     }
     if (Test-Path -LiteralPath (Join-Path $zipFixture 'outside.ts')) { throw 'ZIP extraction left its target.' }
     Write-Host 'PHASE11_OWNER_EDGE_DASHBOARD_ZIP_OK (synthetic archives only)'
+
+    & {
+        $indexPath = Join-Path $zipFixture 'settings-inventory.json'
+        $functionsPath = Join-Path $zipFixture 'settings-functions'
+        New-Item -ItemType Directory -Path (Join-Path $functionsPath 'first'), (Join-Path $functionsPath 'second') | Out-Null
+        [IO.File]::WriteAllText($indexPath, '{"projectRef":"almlqoxcyzwieuwrgwry","method":"dashboard-zip","functions":[{"slug":"first"},{"slug":"second"}]}')
+        $replies = [System.Collections.Generic.Queue[string]]::new()
+        $opened = [System.Collections.Generic.List[string]]::new()
+        function Read-Host([string]$Prompt) { return $replies.Dequeue() }
+        function Start-Process([string]$FilePath) { $opened.Add($FilePath) }
+
+        $replies.Enqueue('4 off')
+        $replies.Enqueue('q')
+        $partial = @(Save-EdgeDashboardSettings $functionsPath $indexPath 6>&1)
+        if (-not ($partial -match 'AK_EDGE_SETTINGS_PENDING \| recorded=1 \| total=2')) {
+            throw 'Partial settings capture was not reported.'
+        }
+        $replies.Enqueue('9 on')
+        $done = @(Save-EdgeDashboardSettings $functionsPath $indexPath 6>&1)
+        if (-not ($done -match 'AK_EDGE_SETTINGS_OK \| functions=2 \| versionsUnknown=0') -or
+            $opened.Count -ne 3 -or $opened[2] -notmatch '/functions/second\z') {
+            throw 'Resuming settings capture did not skip the completed item.'
+        }
+        $one = Get-Content -LiteralPath (Join-Path $functionsPath 'first/deployment-settings.json') -Raw | ConvertFrom-Json
+        $two = Get-Content -LiteralPath (Join-Path $functionsPath 'second/deployment-settings.json') -Raw | ConvertFrom-Json
+        if ($one.version -ne 4 -or $one.verify_jwt -or $two.version -ne 9 -or -not $two.verify_jwt) {
+            throw 'Observed deployment settings did not round-trip.'
+        }
+        Write-Host 'PHASE11_OWNER_EDGE_DASHBOARD_SETTINGS_OK (synthetic input only)'
+    }
 } finally { Remove-Item -LiteralPath $zipFixture -Recurse -Force }
 
 if ($env:OS -eq 'Windows_NT') {
