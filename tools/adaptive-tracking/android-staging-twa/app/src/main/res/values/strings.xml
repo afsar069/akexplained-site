@@ -1,3 +1,4 @@
 <resources>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://feature-adaptive-tracking-en.akexplained.pages.dev\"}}]</string>
+    <string name="staging_launch_url" translatable="false">https://feature-adaptive-tracking-en.akexplained.pages.dev/staging-smoke/google/</string>
 </resources>
