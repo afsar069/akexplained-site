@@ -16,14 +16,29 @@ function Test-ProductionConnection([string]$Connection) {
     $direct = $uri.Host -in @("db.$ProjectRef.supabase.co", "db.$ProjectRef.supabase.com") -and $parts[0] -cin @('postgres', "postgres.$ProjectRef")
     return ($pooler -or $direct)
 }
+function Invoke-BackupCommand([string]$Executable, [string[]]$Arguments, [string]$LogPath) {
+    # Windows PowerShell 5.1 can turn redirected native stderr into a terminating
+    # RemoteException under Stop, even when the process exits successfully.
+    $ErrorActionPreference = 'Continue'
+    $PSNativeCommandUseErrorActionPreference = $false
+    $global:LASTEXITCODE = -1
+    if ($LogPath) {
+        & $Executable @Arguments *> $LogPath
+        return @{ExitCode=$LASTEXITCODE}
+    }
+    $output = & $Executable @Arguments 2>&1 | Out-String
+    return @{ExitCode=$LASTEXITCODE; Output=$output}
+}
 function Assert-LocalPrerequisites {
-    $cli = Get-Command supabase -CommandType Application -ErrorAction SilentlyContinue
+    $cli = Get-Command supabase -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $cli) { throw 'Supabase CLI is missing. Install the official Windows CLI first.' }
-    if (-not (Get-Command docker -CommandType Application -ErrorAction SilentlyContinue)) { throw 'Docker Desktop is missing.' }
-    & docker info *> $null
-    if ($LASTEXITCODE -ne 0) { throw 'Open Docker Desktop and wait until its engine is running.' }
-    $help = (& $cli.Source db dump --help 2>&1 | Out-String)
-    if ($LASTEXITCODE -ne 0) { throw 'Cannot read CLI dump options.' }
+    $docker = Get-Command docker -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $docker) { throw 'Docker Desktop is missing.' }
+    $dockerInfo = Invoke-BackupCommand $docker.Source @('info')
+    if ($dockerInfo.ExitCode -ne 0) { throw 'Open Docker Desktop and wait until its engine is running.' }
+    $dumpHelp = Invoke-BackupCommand $cli.Source @('db','dump','--help')
+    if ($dumpHelp.ExitCode -ne 0) { throw 'Cannot read CLI dump options.' }
+    $help = $dumpHelp.Output
     foreach ($flag in @('--role-only','--data-only','--use-copy','--schema','--file')) {
         if (-not $help.Contains($flag)) { throw 'Unsupported CLI dump options. Review the official documentation.' }
     }
@@ -70,8 +85,9 @@ try {
             $dest = Join-Path $out $step.File
             $argsForDump = @('db','dump',$tools.RemoteFlag,$db,'-f',$dest) + $step.Flags
             # CLI output stays on the owner's encrypted local disk; never share these logs.
-            & $tools.Cli @argsForDump *> (Join-Path $out ($step.File + '.private.log'))
-            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $dest) -or (Get-Item -LiteralPath $dest).Length -eq 0) { throw ('Export failed: ' + $step.File + '. Keep partial files private. Do not report success.') }
+            $logPath = Join-Path $out ($step.File + '.private.log')
+            $dump = Invoke-BackupCommand $tools.Cli $argsForDump $logPath
+            if ($dump.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $dest) -or (Get-Item -LiteralPath $dest).Length -eq 0) { throw ('Export failed: ' + $step.File + '. Keep partial files private. Do not report success.') }
             Write-Host ('PASS: ' + $step.File)
         }
         $rows = foreach ($step in $steps) {

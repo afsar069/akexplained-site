@@ -13,8 +13,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Parse helper and test synthetic connection guard without network
-        shell: pwsh
+      - name: Check Windows PowerShell 5.1 backup preflight without network
+        shell: powershell
         run: |
           $tokens = $null
           $errors = $null
