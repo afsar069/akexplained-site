@@ -1,7 +1,7 @@
 # Owner-local database export only. No restore, deployment, SQL mutation or upload.
 # Default invocation checks prerequisites without reading production.
 [CmdletBinding()]
-param([switch]$Export)
+param([switch]$Export, [switch]$SessionPoolerTemplate)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProjectRef = 'almlqoxcyzwieuwrgwry'
@@ -15,6 +15,28 @@ function Test-ProductionConnection([string]$Connection) {
     $pooler = $uri.Host -match '^aws-[0-9]+-[a-z0-9-]+\.pooler\.supabase\.com$' -and $parts[0] -ceq "postgres.$ProjectRef"
     $direct = $uri.Host -in @("db.$ProjectRef.supabase.co", "db.$ProjectRef.supabase.com") -and $parts[0] -cin @('postgres', "postgres.$ProjectRef")
     return ($pooler -or $direct)
+}
+function New-ProductionPoolerConnection([string]$Template, [string]$Password) {
+    $prefix = "postgresql://postgres.${ProjectRef}:[YOUR-PASSWORD]@"
+    if (-not $Template.StartsWith($prefix, [StringComparison]::Ordinal) -or
+        $Template.Substring($prefix.Length) -cnotmatch '^aws-[0-9]+-[a-z0-9-]+\.pooler\.supabase\.com:5432/postgres(?:\?sslmode=(?:require|verify-full))?\z') {
+        throw 'Use the exact production Session pooler template with its password placeholder.'
+    }
+    if (-not $Password) { throw 'The existing database password is required.' }
+    return $Template.Replace('[YOUR-PASSWORD]', [Uri]::EscapeDataString($Password))
+}
+function Read-BackupSecureText([string]$Prompt) {
+    $inputValue = Read-Host $Prompt -AsSecureString
+    try {
+        $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($inputValue)
+        try {
+            return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+        } finally {
+            [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
+        }
+    } finally {
+        $inputValue.Dispose()
+    }
 }
 function Invoke-BackupCommand([string]$Executable, [string[]]$Arguments, [string]$LogPath) {
     # Windows PowerShell 5.1 can turn redirected native stderr into a terminating
@@ -47,6 +69,7 @@ function Assert-LocalPrerequisites {
 }
 # Dot-sourcing loads functions for offline synthetic unit tests only.
 if ($MyInvocation.InvocationName -eq '.') { return }
+$failureStage = 'CLI preflight'
 try {
     $tools = Assert-LocalPrerequisites
     Write-Host 'PASS: official CLI command, Docker engine and dump options available.'
@@ -54,6 +77,7 @@ try {
         Write-Host 'AK_BACKUP_PREFLIGHT_OK (no production connection made)'
         exit 0
     }
+    $failureStage = 'encrypted destination'
     $folder = Read-Host 'Enter the full path of an existing private encrypted LOCAL folder'
     if ($folder -notmatch '^[A-Za-z]:\\' -or $folder -match '(?i)\\(OneDrive|Dropbox|Google Drive|Desktop|Downloads)(\\|$)') { throw 'Use a private encrypted local drive or container, not a synced or download folder.' }
     $root = Get-Item -LiteralPath $folder
@@ -64,12 +88,19 @@ try {
         $probe = $probe.Parent
     }
     if ((Read-Host 'Type ENCRYPTED to confirm this is an owner-only encrypted local volume') -cne 'ENCRYPTED') { throw 'Encryption confirmation required.' }
-    $secure = Read-Host 'Paste production Session pooler connection URL privately (with existing DB password)' -AsSecureString
-    $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+    $failureStage = 'connection input'
     try {
-        $db = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
+        if ($SessionPoolerTemplate) {
+            $template = Read-BackupSecureText 'Paste the production Session pooler URI exactly as copied, with [YOUR-PASSWORD]'
+            $password = Read-BackupSecureText 'Enter the existing database password'
+            $db = New-ProductionPoolerConnection $template $password
+            Remove-Variable password
+        } else {
+            $db = Read-BackupSecureText 'Paste production Session pooler connection URL privately (with existing DB password)'
+        }
         if (-not (Test-ProductionConnection $db)) { throw 'Connection does not match the exact AK Explained production project and supported session/direct port.' }
         if (-not $db.Contains('?')) { $db += '?sslmode=require' }
+        $failureStage = 'output folder'
         $out = Join-Path $root.FullName ('AK-Database-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ'))
         if (Test-Path -LiteralPath $out) { throw 'Backup destination already exists.' }
         New-Item -ItemType Directory -Path $out | Out-Null
@@ -82,6 +113,7 @@ try {
             @{File='history_data.sql'; Flags=@('--use-copy','--data-only','--schema','supabase_migrations')}
         )
         foreach ($step in $steps) {
+            $failureStage = $step.File
             $dest = Join-Path $out $step.File
             $argsForDump = @('db','dump',$tools.RemoteFlag,$db,'-f',$dest) + $step.Flags
             # CLI output stays on the owner's encrypted local disk; never share these logs.
@@ -90,6 +122,7 @@ try {
             if ($dump.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $dest) -or (Get-Item -LiteralPath $dest).Length -eq 0) { throw ('Export failed: ' + $step.File + '. Keep partial files private. Do not report success.') }
             Write-Host ('PASS: ' + $step.File)
         }
+        $failureStage = 'database inventory'
         $rows = foreach ($step in $steps) {
             $file = Get-Item -LiteralPath (Join-Path $out $step.File)
             @{file=$step.File; bytes=$file.Length; sha256=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash}
@@ -98,11 +131,10 @@ try {
         Write-Host 'AK_DATABASE_EXPORT_OK (five nonempty SQL dumps; NOT full backup or restore acceptance)'
         Write-Host 'Keep the private folder and logs on the encrypted volume. Do not upload them or send screenshots of contents.'
     } finally {
-        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
-        Remove-Variable db,secure,ptr,argsForDump -ErrorAction SilentlyContinue
+        Remove-Variable db,template,password,argsForDump -ErrorAction SilentlyContinue
     }
 } catch {
     # No raw exception, URL, student data, path or credentials printed.
-    Write-Host 'BACKUP STOPPED. Check the local prerequisite or private log; no success marker was issued.' -ForegroundColor Red
+    Write-Host "BACKUP STOPPED (${failureStage}). No success marker was issued." -ForegroundColor Red
     exit 1
 }

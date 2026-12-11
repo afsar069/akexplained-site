@@ -16,6 +16,30 @@ foreach ($v in $good) { if (-not (Test-ProductionConnection $v)) { throw 'Valid 
 foreach ($v in $bad) { if (Test-ProductionConnection $v) { throw 'Unsafe synthetic route accepted' } }
 Write-Host 'PHASE11_OWNER_BACKUP_CONNECTION_GUARD_OK (synthetic URLs only)'
 
+$template = 'postgresql://postgres.almlqoxcyzwieuwrgwry:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:5432/postgres'
+$syntheticPassword = 'a@ b:%/?#+&"'
+$connection = New-ProductionPoolerConnection $template $syntheticPassword
+$encoded = 'a%40%20b%3A%25%2F%3F%23%2B%26%22'
+if ($connection -cne $template.Replace('[YOUR-PASSWORD]', $encoded) -or -not (Test-ProductionConnection $connection)) {
+    throw 'Synthetic password was not encoded correctly or was rejected'
+}
+$badTemplates = @(
+    $template.Replace(':5432/', ':6543/'),
+    $template.Replace('almlqoxcyzwieuwrgwry', 'zxzdcrteovjcixpluuyc'),
+    $template.Replace('[YOUR-PASSWORD]', 'already-filled'),
+    $template.Replace('.com:', '.com.example.test:'),
+    ($template + '?sslmode=disable')
+)
+foreach ($badTemplate in $badTemplates) {
+    try {
+        New-ProductionPoolerConnection $badTemplate $syntheticPassword | Out-Null
+        throw 'Unsafe synthetic Session pooler template accepted'
+    } catch {
+        if ($_.Exception.Message -ne 'Use the exact production Session pooler template with its password placeholder.') { throw }
+    }
+}
+Write-Host 'PHASE11_OWNER_BACKUP_POOLER_TEMPLATE_OK (synthetic values only)'
+
 if ($env:OS -eq 'Windows_NT') {
     $fixture = Join-Path ([IO.Path]::GetTempPath()) ('ak-backup-guard-' + [Guid]::NewGuid())
     $originalPath = $env:Path
