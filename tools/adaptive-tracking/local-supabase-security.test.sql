@@ -15,8 +15,18 @@ BEGIN
  FOR r IN SELECT c.relname,c.relrowsecurity FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE c.relkind='r' AND (n.nspname='adaptive_private' OR (n.nspname='public' AND c.relname='adaptive_attempts')) LOOP
   IF NOT r.relrowsecurity THEN RAISE EXCEPTION 'RLS disabled on %',r.relname; END IF;
  END LOOP;
- FOR r IN SELECT p.proname,p.prosecdef,p.proconfig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='adaptive_private' OR (n.nspname='public' AND p.proname LIKE 'adaptive_%') LOOP
-  IF r.prosecdef OR NOT EXISTS(SELECT 1 FROM unnest(r.proconfig) x WHERE x='search_path=""') THEN RAISE EXCEPTION 'unsafe function %',r.proname; END IF;
+ FOR r IN SELECT p.oid,p.proname,p.prosecdef,p.proconfig,n.nspname FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='adaptive_private' OR (n.nspname='public' AND p.proname LIKE 'adaptive_%') LOOP
+  IF NOT EXISTS(SELECT 1 FROM unnest(r.proconfig) x WHERE x='search_path=""') THEN RAISE EXCEPTION 'unsafe search path %',r.proname; END IF;
+  -- Handoff has two private exceptions. The trigger holds the operator row
+  -- lock, and the ranking projection never grants the server raw Auth metadata.
+  IF r.prosecdef THEN
+   IF r.nspname<>'adaptive_private' OR NOT (
+    r.oid=to_regprocedure('adaptive_private.guard_release_attempt_write()')
+    OR r.oid=to_regprocedure('adaptive_private.continuity_projection(uuid)')
+   ) OR has_function_privilege('anon',r.oid,'EXECUTE') OR has_function_privilege('authenticated',r.oid,'EXECUTE')
+   OR has_function_privilege('service_role',r.oid,'EXECUTE') IS DISTINCT FROM (r.proname='continuity_projection')
+   THEN RAISE EXCEPTION 'unsafe privileged function %',r.proname; END IF;
+  END IF;
  END LOOP;
  IF has_column_privilege('service_role','auth.users','email','SELECT') OR has_column_privilege('service_role','public.mcq_papers','body','UPDATE') THEN RAISE EXCEPTION 'excess legacy privileges'; END IF;
 END $$;
