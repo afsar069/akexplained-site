@@ -21,8 +21,8 @@ BEGIN
   -- lock, and the ranking projection never grants the server raw Auth metadata.
   IF r.prosecdef THEN
    IF r.nspname<>'adaptive_private' OR NOT (
-    r.oid=to_regprocedure('adaptive_private.guard_release_attempt_write()')
-    OR r.oid=to_regprocedure('adaptive_private.continuity_projection(uuid)')
+    r.oid IS NOT DISTINCT FROM to_regprocedure('adaptive_private.guard_release_attempt_write()')::oid
+    OR r.oid IS NOT DISTINCT FROM to_regprocedure('adaptive_private.continuity_projection(uuid)')::oid
    ) OR has_function_privilege('anon',r.oid,'EXECUTE') OR has_function_privilege('authenticated',r.oid,'EXECUTE')
    OR has_function_privilege('service_role',r.oid,'EXECUTE') IS DISTINCT FROM (r.proname='continuity_projection')
    THEN RAISE EXCEPTION 'unsafe privileged function %',r.proname; END IF;
