@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zxzdcrteovjcixpluuyc.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Isolated Google Auth verification</title><style>body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172234;padding:22px}main{max-width:640px;margin:auto;background:white;padding:24px;border-radius:16px}button{font:inherit;padding:12px;margin:8px 0;width:100%;background:#164e63;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}pre{white-space:pre-wrap;background:#eef2f7;padding:14px}</style></head>
-<body><main><p><strong>STAGING ONLY</strong></p><h1>Google authentication verification</h1><p>Use only an owner-controlled Google test account authorized in the separate staging OAuth client. Do not use a student's account. Identity-only login/logout needs no adaptive activation. The optional adaptive test requires the owner to enable staging temporarily and allowlist the four designated test identities. Use the same private tab for both Google accounts. Only a synthetic attempt identifier is retained across the two sign-ins; tokens remain in memory.</p><button id="login" disabled>Sign in with Google (staging)</button><button id="adaptive" disabled>Run Google adaptive tracking test</button><label for="existing">Existing synthetic attempt references (two comma-separated UUIDs, supplied privately)</label><input id="existing" autocomplete="off" spellcheck="false" disabled style="box-sizing:border-box;width:100%;padding:10px"><button id="isolation" disabled>Verify existing attempts: account isolation only</button><button id="logout" disabled>Verify logout</button><pre id="status" role="status" aria-live="polite">Checking isolation…</pre></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zxzdcrteovjcixpluuyc.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>Isolated Google Auth verification</title><link rel="stylesheet" href="/assets/site.css"><style>body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172234;padding:22px}#google-controls{max-width:640px;margin:auto;background:white;padding:24px;border-radius:16px}#google-controls button{font:inherit;padding:12px;margin:8px 0;width:100%;background:#164e63;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}pre{white-space:pre-wrap;background:#eef2f7;padding:14px}</style></head>
+<body><main id="google-controls"><p><strong>STAGING ONLY</strong></p><h1>Google authentication verification</h1><p>Use only an owner-controlled Google test account authorized in the separate staging OAuth client. Do not use a student's account. Identity-only login/logout needs no adaptive activation. The optional adaptive test requires the owner to enable staging temporarily and allowlist the four designated test identities. Use the same private tab for both Google accounts. Only a synthetic attempt identifier is retained across the two sign-ins; tokens remain in memory.</p><button id="login" disabled>Sign in with Google (staging)</button><button id="android-cbt" disabled>Open Android tracking test</button><button id="adaptive" disabled>Run Google adaptive tracking test</button><label for="existing">Existing synthetic attempt references (two comma-separated UUIDs, supplied privately)</label><input id="existing" autocomplete="off" spellcheck="false" disabled style="box-sizing:border-box;width:100%;padding:10px"><button id="isolation" disabled>Verify existing attempts: account isolation only</button><button id="logout" disabled>Verify logout</button><pre id="status" role="status" aria-live="polite">Checking isolation…</pre></main>
+<section id="android-panel" class="cbt wrap" hidden><h2 id="cbtTitle">Android tracking test</h2><button type="button" class="cbt-btn" disabled>Drop next submit reply once</button><p role="status"></p></section>
 <script src="/assets/supabase-2.118.0.js"></script>
 <script>
 "use strict";
@@ -131,9 +132,25 @@ async function init(){
    location.assign(target.href);
   }catch{await fail();}
  };
+ $("android-cbt").onclick=async()=>{
+  $("android-cbt").disabled=true;
+  try{
+   const {openAndroidCbt}=await import("/staging-smoke/android-cbt/phase11-android-cbt.mjs");
+   await openAndroidCbt(client,$("android-panel"));
+   $("adaptive").disabled=true;
+   $("isolation").disabled=true;
+   $("existing").disabled=true;
+   $("android-panel").scrollIntoView();
+  }catch{
+   say("The Android test could not open. Check that staging tracking is enabled and try again.");
+   $("android-cbt").disabled=false;
+  }
+ };
  $("adaptive").onclick=()=>{$("existing").disabled=true;$("isolation").disabled=true;return runAdaptive(client);};
  $("isolation").onclick=()=>runIsolation(client);
  $("logout").onclick=async()=>{
+  $("android-cbt").disabled=true;
+  $("android-panel").hidden=true;
   $("adaptive").disabled=true;
   $("existing").disabled=true;$("isolation").disabled=true;$("existing").value="";
   $("logout").disabled=true;
@@ -156,6 +173,7 @@ async function init(){
   sessionStorage.removeItem(verifierKey);
   say("PASS: Google identity verified by staging Auth\nClick Verify logout to finish the smoke test.");
   $("logout").disabled=false;
+  $("android-cbt").disabled=false;
   $("adaptive").disabled=false;
   $("existing").disabled=false;$("isolation").disabled=false;
  }catch{await fail();}

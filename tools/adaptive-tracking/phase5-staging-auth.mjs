@@ -1,7 +1,7 @@
 // Explicit staging-only bridge for the existing window.akAuth interface.
-// No production template loads this file. Never accepts a cross-origin API.
+// No production template loads this file. The client endpoint must be same-origin.
 import {createAttemptClient} from "./phase5-client.mjs";
-export function stagingGate({auth,endpoint,origin=location.origin,onAccountChange}){
+export function stagingGate({auth,endpoint,origin=location.origin,onAccountChange,fetcher=fetch}){
  const url=new URL(endpoint,origin);
  if(url.origin!==origin||url.username||url.password||url.hash||!auth?.configured||typeof auth.session!=="function")throw Error("staging auth unavailable");
  return {enabled:true,async createClient(){
@@ -15,7 +15,7 @@ export function stagingGate({auth,endpoint,origin=location.origin,onAccountChang
    // On logout or switch, reload clears all in-memory question/answer state.
    // A fresh page must obtain its own account-bound client.
    let changed=false;
-   const client=createAttemptClient({ownerId,session,endpoint:url.pathname+url.search});
+   const client=createAttemptClient({ownerId,session,endpoint:url.pathname+url.search,fetcher});
    auth.client.auth.onAuthStateChange((event,next)=>{
      if(changed||next?.user?.id===ownerId)return;
      changed=true;client.invalidate();onAccountChange?.();

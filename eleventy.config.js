@@ -266,17 +266,23 @@ module.exports = function (eleventyConfig) {
     // Raw isolated smoke page: no shared layout, Auth glue or PWA scripts.
     // Only this specific Cloudflare feature preview may publish it.
     const smokeDir = path.resolve(dir.output, "staging-smoke");
+    const androidCbtDir = path.join(smokeDir, "android-cbt");
     const association = path.resolve(dir.output, ".well-known", "assetlinks.json");
     fs.mkdirSync(path.dirname(association), { recursive: true });
     // Only the exact feature preview trusts the disposable test APK. Never add its key to the production origin.
     const stagingAssociation = process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "feature/adaptive-tracking-engine";
     fs.copyFileSync(path.join(__dirname, stagingAssociation ? "tools/adaptive-tracking/android-staging-twa/preview-assetlinks.json" : ".well-known/assetlinks.json"), association);
-    if (process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "feature/adaptive-tracking-engine") {
+    if (stagingAssociation) {
       fs.mkdirSync(smokeDir, { recursive: true });
       fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking/phase11-browser-smoke.html"), path.join(smokeDir, "index.html"));
       fs.mkdirSync(path.join(smokeDir, "google"), { recursive: true });
       fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking/phase11-google-smoke.html"), path.join(smokeDir, "google", "index.html"));
+      fs.mkdirSync(androidCbtDir, { recursive: true });
+      for (const file of ["phase11-android-cbt.mjs", "phase5-staging-auth.mjs", "phase5-client.mjs"]) {
+        fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking", file), path.join(androidCbtDir, file));
+      }
     } else {
+      fs.rmSync(androidCbtDir, { recursive: true, force: true });
       const google = path.join(smokeDir, "google", "index.html");
       if (fs.existsSync(google) && fs.readFileSync(google, "utf8").includes("PHASE11_HOSTED_GOOGLE_AUTH_SMOKE_OK")) fs.unlinkSync(google);
     }

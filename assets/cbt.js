@@ -1125,9 +1125,17 @@
     document.addEventListener('keydown', keys);
 
     buildPal();
-    if (adaptive) adaptiveStatus('Saved to your account.');
     arrived = Date.now();
-    go(st.at || 0);
+    if (adaptive) {
+      // Opening an acknowledged attempt on another device must not advance its
+      // server version. The next answer, navigation or submit saves this view.
+      st.seen[st.at] = 1;
+      paintQ();
+      paintPal();
+      adaptiveStatus('Saved to your account.');
+    } else {
+      go(st.at || 0);
+    }
     startClock();
   }
 

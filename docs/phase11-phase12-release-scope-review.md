@@ -1,12 +1,12 @@
 # Phase 11 / Phase 12 release scope review
 
-Reviewed 2026-12-12. **Proposal awaiting owner approval; existing mandatory gates remain in force. Phase 11 OPEN; Phase 12 BLOCKED.** This review does not approve migration, ranking freeze, production deployment or activation.
+Reviewed 2026-12-12. **Owner agreed to begin the scoped plan in direct reply to the approval question. Phase 11 OPEN; Phase 12 BLOCKED.** The decision covers the deferrals below. Migration, ranking freeze, production deployment and activation require separate release approval.
 
-## Decision requested
+## Recorded scope decision
 
 Approve replacing the remaining infrastructure-wide Gate A completion requirements with the already verified encrypted capture, independent off-site readback/decryption, equivalent restore inputs and actual isolated database recovery evidence, while retaining the application migration, preservation, rollback and device gates below. Defer another physical backup copy and a complete Auth/Storage/Edge/configuration disaster-recovery exercise. Do not repeat the successful database restore or expand into Windows auditing or unrelated optimisation without a concrete release-critical finding.
 
-This changes acceptance scope only after an explicit owner decision. Approval of this proposal is **not final release approval**. If declined or unanswered, the existing Gate A and full hosted rollback requirements remain open. The original checklist and historical milestones are preserved in [final acceptance](phase11-final-acceptance.md) and [Phase 11 report](adaptive-tracking-phase11.md).
+On 2026-12-12 the owner replied “theek hai suru karte hai” to the approval question. This is recorded as approval of the scoped Gate A evidence and residual risks, with the application rollback and final release gates retained. The original checklist and historical milestones remain in [final acceptance](phase11-final-acceptance.md) and the [Phase 11 report](adaptive-tracking-phase11.md).
 
 ## Objectives and retained acceptance
 
@@ -48,7 +48,7 @@ The encrypted recovery disk R: has no established post-unmount integrity; do not
 | Milestone / gate | Disposition | Minimum remaining work |
 | --- | --- | --- |
 | 11.1 preflight | Reuse; refresh on drift | Exact candidate, main, canonical deployment, catalogue and capacity/health observations. No infrastructure expansion. |
-| 11.2 / Gate A | Proposed scope reduction; OPEN pending owner | Accept evidence above for additive application rollout; retain preservation/rollback verification. Physical-copy and whole-service recovery requirements cannot disappear without approval. |
+| 11.2 / Gate A | Accepted in the approved scope | Reuse the capture, readback and isolated database recovery evidence. Retain application preservation and rollback verification. |
 | 11.3 isolated staging | Reuse provisioned free project and deployed API | Complete only the narrow actual UI connection described below. No second staging environment or new hosting architecture. |
 | 11.4 migration/ranking/rollback | Retain mandatory | Review additive migration order/checksums, bounded idempotent backfill/catch-up, historical uncertainty, all active ranked sources, baseline parity and safe writer transition. Reuse unchanged SQL/security tests; validate any new integration. |
 | 11.5 / Gates B and C | B accepted; C PARTIAL | Actual Android UI interruption/reconnect/duplicate-submit and cross-device result continuity, then stage shutdown. Reuse Google/basic TWA/API evidence. |
@@ -110,4 +110,4 @@ Do not defer actual Android behavior, migration/data/score/rank preservation, cu
 
 ## Exact next action
 
-Obtain owner approval or rejection of the specific deferrals above, leaving current criteria intact meanwhile. Independently prepare the small isolated actual-CBT route and concrete writer-transition/rollback execution plan using existing components. Physical Android checks follow route isolation proof; final release approval follows all retained acceptance evidence. No new backup copies, restoration runs, Windows audit, hosted infrastructure or production changes are needed just to decide this scope proposal.
+Verify the feature preview serves the scoped actual CBT entry and that the staging API is off. Follow with the focused physical Android check using an existing designated identity, and confirm stage shutdown. Then finish the writer-transition and application rollback execution plan and the remaining release acceptance checks.

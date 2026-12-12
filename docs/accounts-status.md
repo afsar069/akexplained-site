@@ -6,6 +6,8 @@ Keep it updated when the state changes.
 
 ## Adaptive release scope review — 2026-12-12
 
+Owner agreed to start the scoped plan. The first Android CBT implementation and local mock-browser checks are complete. Hosted build/isolation and the physical device gate are pending. See the latest [Phase 11 checkpoint](adaptive-tracking-phase11.md) for evidence and next action. The paragraph below is the earlier review snapshot.
+
 [Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
 _Last updated: 2026-12-08 (dashboard Last Result)_
