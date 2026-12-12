@@ -54,9 +54,9 @@ jobs:
             test "$(git rev-parse :3:AGENTS.md)" = e96833453d5128521742848792934709b92aef07
             test "$(git rev-parse :3:CLAUDE.md)" = 98c263e5e28127b76503626e5e7fe8838b2f69bf
             test "$(git rev-parse :3:docs/future-plans.md)" = 187c68683ae0129a2ccc458baf86e6ce6a59d1c0
-            test "$(git rev-parse :2:AGENTS.md)" = 165ad5020eeeb739a874b9723ccaeeef7d9a6830
-            test "$(git rev-parse :2:CLAUDE.md)" = 93e59f6e0b2c0673a5cdb57d165b0662a3f94245
-            test "$(git rev-parse :2:docs/future-plans.md)" = f68dd6e308da56558e9fdcc3bb10fb151707e373
+            test "$(git rev-parse :2:AGENTS.md)" = 084582efdf23da81fd0a8b0e4c23ad1ed3674e89
+            test "$(git rev-parse :2:CLAUDE.md)" = cda3c514006b208eccc7c86fbb2ebaabe3938a83
+            test "$(git rev-parse :2:docs/future-plans.md)" = 9f1928e15bea26eccdbe8e518bf30bb86ddd2161
             git checkout --ours -- AGENTS.md CLAUDE.md docs/future-plans.md
             git add AGENTS.md CLAUDE.md docs/future-plans.md
             test -z "$(git diff --name-only --diff-filter=U)"

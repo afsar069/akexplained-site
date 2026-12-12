@@ -1,6 +1,8 @@
 # Phase 11 final acceptance — owner checklist
 Updated 2026-12-11. This is a release gate, not approval to merge, migrate, or activate production. Existing free infrastructure only. Do not include secrets, student data, passwords, token-bearing URLs or private backups in the repository, CI or chat.
 
+**2026-12-12 scope review:** [Phase 11 / Phase 12 release scope proposal](phase11-phase12-release-scope-review.md) records current autonomous checks, evidence reuse, retained Android/data/catalogue/security/rollback/release gates, and proposed deferrals with residual risks. **Owner approval is pending; none of the existing mandatory acceptance criteria below is waived or marked complete by this proposal.** Gate A remains OPEN, Gate B PASS, Gate C PARTIAL, Gate D OPEN; Phase 12 remains blocked. Do not repeat verified backups/restoration/authentication as routine. Actual Android UI and safe certified-writer rollback remain release-critical.
+
 ## Already verified
 - Local integrated migration, ranking, regression and encrypted scoped restore: CI [48690434313](https://github.com/afsar069/akexplained-site/actions/runs/48690434313).
 - Current-main build and 127-bank / 7,441-question catalogue audit: CI [48690434319](https://github.com/afsar069/akexplained-site/actions/runs/48690434319).
