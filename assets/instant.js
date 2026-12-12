@@ -496,13 +496,17 @@
   // Only isolated staging pages opt in. The existing guest engine is unchanged.
   var gate=window.akInstantStaging;
   if(!root.hasAttribute('data-adaptive-instant-staging')||!gate||gate.enabled!==true){legacyBoot();return;}
+  // The legacy markup renders before account setup finishes. Block clicks
+  // until the chosen engine owns Start and can handle the first request.
+  var stagedStart = root.querySelector('#iqStart');
+  stagedStart.disabled = true;
   var changed=false;
   root.addEventListener('instant-account-change',function(){changed=true;root.textContent='Your account changed. Log in again.';});
   (async function(){
     try{
       var client=await gate.createClient();
       if(changed){if(client)client.invalidate();return;}
-      if(!client){legacyBoot();return;}
+      if(!client){legacyBoot();stagedStart.disabled=false;return;}
       var module=await import('/phase7-instant-ui.mjs');
       if(changed){client.invalidate();return;}
       await module.mountInstant({root:root,client:client});

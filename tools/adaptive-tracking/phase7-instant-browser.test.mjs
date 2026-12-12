@@ -53,7 +53,7 @@ const server=createServer(async(req,res)=>{try{
 }catch(e){res.writeHead(500);res.end("test error: "+e.message);}});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));base="http://127.0.0.1:"+server.address().port;
 handler=createHandler({enabled:true,instantEnabled:true,revisionEnabled:true,historyEnabled:true,selectionEnabled:true,origin:base,authenticate:async t=>t===token?u:t===other?v:null,rpc,preparePublicBank:async s=>[daily,ap].includes(s)?7:null});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
 async function page(width,owner=u){
  const p=await browser.newPage({viewport:{width,height:850}});await p.route("**/*",r=>r.request().url().startsWith(base+"/")?r.continue():r.abort());
  await p.addInitScript(({owner,u,v,token,other})=>{
@@ -65,7 +65,18 @@ async function page(width,owner=u){
  },{owner,u,v,token,other});return p;
 }
 try{
- const p=await page(375);await p.goto(base+"/daily/");await p.locator("#iqStart").click();await p.getByText("Synthetic instant question 1",{exact:true}).waitFor();
+ const p=await page(375);
+ let releaseModule;
+ const release=new Promise(resolve=>{releaseModule=resolve;});
+ await p.route(base+"/phase7-instant-ui.mjs",async route=>{
+  await release;await route.continue();
+ });
+ try{
+  await Promise.all([p.waitForRequest(base+"/phase7-instant-ui.mjs"),p.goto(base+"/daily/",{waitUntil:"domcontentloaded"})]);
+  assert.equal(await p.locator("#iqStart").isDisabled(),true,"Start must wait for the account quiz handler");
+ }
+ finally{releaseModule();}
+ await p.locator("#iqStart").click();await p.getByText("Synthetic instant question 1",{exact:true}).waitFor();
  assert.equal(legacyLoads,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  const firstOrder=await p.locator(".iq-text").allTextContents();lost=true;await p.getByRole("button",{name:/Bravo/}).click();await p.getByRole("button",{name:"Retry same request"}).waitFor();assert.equal(await p.locator("#iqFb").isVisible(),false);await p.getByRole("button",{name:"Retry same request"}).click();await p.getByText("Not quite",{exact:true}).waitFor();assert.deepEqual(answers.at(-1),answers.at(-2));assert.equal(answers.at(-1).p_slot,2);
  const id=answers.at(-1).p_id;assert.equal(records.get(id).a.answers[0],"2");assert.equal(await p.evaluate(()=>window.__legacyWrites),0);

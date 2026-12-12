@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-12. **Owner agreed to begin the scoped plan in direct reply to the approval question. Phase 11 OPEN; Phase 12 BLOCKED.** The decision covers the deferrals below. Migration, ranking freeze, production deployment and activation require separate release approval.
 
+Continuation outcome: recovery, authentication and observed physical Android evidence retained. Staging shutdown confirmed independently. The production writer transition and application rollback remain mandatory and open. The [current Phase 12 runbook](adaptive-tracking-phase12-runbook.md) and [acceptance status](phase11-final-acceptance.md) supersede the earlier next actions in this scope review.
+
 ## Recorded scope decision
 
 Approve replacing the remaining infrastructure-wide Gate A completion requirements with the already verified encrypted capture, independent off-site readback/decryption, equivalent restore inputs and actual isolated database recovery evidence, while retaining the application migration, preservation, rollback and device gates below. Defer another physical backup copy and a complete Auth/Storage/Edge/configuration disaster-recovery exercise. Do not repeat the successful database restore or expand into Windows auditing or unrelated optimisation without a concrete release-critical finding.
