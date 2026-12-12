@@ -41,7 +41,10 @@ const catalogue = new Map([[sid + '|all', {id:sid,level:'all',pace:40,examId:nul
 
 // Project policies relevant to the legacy REST calls. The disposable prerequisite
 // table uses explicit fixture IDs instead of the production sequences.
-sql(`GRANT INSERT ON public.attempts, public.quiz_runs TO authenticated;
+sql(`-- The previous disposable ranking test intentionally leaves a frozen marker.
+ DELETE FROM adaptive_private.ranking_cutover;
+ UPDATE adaptive_private.legacy_answer_evidence SET ranking_baseline=false WHERE ranking_baseline;
+ GRANT INSERT ON public.attempts, public.quiz_runs TO authenticated;
  CREATE POLICY p12_fixture_attempts_insert ON public.attempts FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid())=user_id);
  CREATE POLICY p12_fixture_runs_insert ON public.quiz_runs FOR INSERT TO authenticated WITH CHECK ((SELECT auth.uid())=user_id);`);
 const oldHeaders = {apikey:ANON_KEY, authorization:'Bearer ' + learner.token, 'content-type':'application/json'};
@@ -62,11 +65,6 @@ async function oldBoard() {
 assert.equal(await oldWrite('attempts',answer(q(0),false)),201);
 const baseline = await oldBoard();
 assert.equal(baseline.you.questions,1);
-execFileSync('psql', [...psql, '-f', migration], {stdio:['ignore','pipe','pipe']});
-assert.deepEqual(await oldBoard(),baseline);
-assert.throws(() => sql('SELECT adaptive_private.set_release_writes(true)'), /ranking baseline required/);
-assert.match(sql(`SELECT bool_and(NOT has_function_privilege(r,'adaptive_private.set_release_writes(boolean)','EXECUTE'))
- FROM unnest(ARRAY['anon','authenticated','service_role']) r;`),/^t$/);
 
 const providerPub = 'sb_publishable_synthetic_p12', providerSecret = 'sb_secret_synthetic_p12';
 const env = {SUPABASE_URL: production, DENO_DEPLOYMENT_ID: productionRef + '_synthetic_1',
@@ -101,6 +99,23 @@ const start = {action:'start',requestId:crypto.randomUUID(),setId:sid,level:'all
 assert.equal((await send(start,learner,origin,createProductionEdge({},catalogue))).status,503);
 assert.equal((await send(start,learner,origin,createProductionEdge({...env,SUPABASE_URL:'https://zxzdcrteovjcixpluuyc.supabase.co'},catalogue))).status,503);
 assert.equal((await send(start,learner,'https://untrusted.invalid')).status,403);
+await call(start,500); // Valid session on the nine old migrations must not start an attempt.
+assert.equal(sql(`SELECT count(*) FROM public.adaptive_attempts WHERE set_id='${sid}'`),'0');
+execFileSync('psql', [...psql, '-f', migration], {stdio:['ignore','pipe','pipe']});
+sql("NOTIFY pgrst, 'reload schema'");
+// Wait for PostgREST's asynchronous catalogue update, with a bounded probe.
+for (let retry=0;;retry++) {
+  const response = await send({action:'history',setId:sid,limit:20,beforeId:null,beforeTime:null});
+  if (response.ok) break;
+  assert.equal(response.status,500);
+  if (retry===20) throw Error('Release session RPC not visible in disposable PostgREST');
+  await new Promise(resolve=>setTimeout(resolve,250));
+}
+assert.deepEqual(await oldBoard(),baseline);
+assert.throws(() => sql('SELECT adaptive_private.set_release_writes(true)'), /ranking baseline required/);
+assert.match(sql(`SELECT bool_and(NOT has_function_privilege(r,'adaptive_private.set_release_writes(boolean)','EXECUTE'))
+ FROM unnest(ARRAY['anon','authenticated','service_role']) r;`),/^t$/);
+assert.equal(sql("SELECT has_table_privilege('service_role','adaptive_private.release_control','UPDATE,INSERT,DELETE');"),'f');
 await call(start,401,foreign);
 await call(start,503);
 assert.equal(sql(`SELECT count(*) FROM public.adaptive_attempts WHERE set_id='${sid}'`),'0');

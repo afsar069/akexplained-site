@@ -10,6 +10,17 @@ CREATE TABLE adaptive_private.release_control (
 INSERT INTO adaptive_private.release_control(singleton) VALUES (true);
 ALTER TABLE adaptive_private.release_control ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON adaptive_private.release_control FROM PUBLIC, anon, authenticated, service_role;
+GRANT SELECT ON adaptive_private.release_control TO service_role;
+
+-- The production Edge requires this RPC instead of the staging session check.
+-- With only the earlier migrations installed it cannot authorize any attempt.
+CREATE FUNCTION public.adaptive_release_session_active(p_user uuid,p_session uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$
+ SELECT EXISTS (SELECT 1 FROM adaptive_private.release_control WHERE singleton)
+   AND public.adaptive_session_active(p_user,p_session);
+$$;
+REVOKE ALL ON FUNCTION public.adaptive_release_session_active(uuid,uuid) FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.adaptive_release_session_active(uuid,uuid) TO service_role;
 
 -- Operator-only. Updating the singleton waits for every in-flight adaptive write
 -- to release its shared row lock. Pause never clears the original activation time.

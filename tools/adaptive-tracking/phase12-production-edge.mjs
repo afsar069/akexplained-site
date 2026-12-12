@@ -37,7 +37,7 @@ export function createProductionEdge(env, catalogue, fetcher = fetch) {
     return async () => error(503, 'invalid release configuration');
   }
   const handler = createBoundAdaptiveRuntime({ref: productionRef, origin, anonKey, serviceKey, modern, users,
-    catalogue, fetcher, rankingEnabled: true, useReceipts: env.ADAPTIVE_RELEASE_RECEIPTS === 'true',
+    catalogue, fetcher, rankingEnabled: true, requireReleaseSchema: true, useReceipts: env.ADAPTIVE_RELEASE_RECEIPTS === 'true',
     adminEnabled: env.ADAPTIVE_RELEASE_ADMIN === 'true'});
   return async request => {
     const url = new URL(request.url);

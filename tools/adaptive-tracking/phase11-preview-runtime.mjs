@@ -40,7 +40,7 @@ export function createPreviewRuntime({env={},catalogue,fetcher=fetch,providerBou
 
 // Server-only shared transport. Callers authenticate their deployment and validate config first.
 export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern,users,catalogue,fetcher,
- useReceipts=false,rankingEnabled=false,adminEnabled=false}){
+ useReceipts=false,rankingEnabled=false,adminEnabled=false,requireReleaseSchema=false}){
  const root="https://"+ref+".supabase.co",allowed=new Set(users),receipts=new Map();
  // Snapshot trusted server-built public catalogue; never accept an upstream
  // URL, bank body or service key from a request.
@@ -68,7 +68,7 @@ export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern
   }
   return fetcher(input,{...init,redirect:"error"});
  };
- const deps=supabaseDependencies({url:root,anonKey,serviceKey,fetcher:safeFetch});
+ const deps=supabaseDependencies({url:root,anonKey,serviceKey,fetcher:safeFetch,requireReleaseSchema});
  async function rpc(fn,params){
   const r=await safeFetch(root+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(params)});
   if(!r.ok)throw Error("trusted publication unavailable");return r.json();

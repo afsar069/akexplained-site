@@ -228,11 +228,12 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
 }
 // Supabase Auth server verifies the access token; no decoding-only trust.
 // Service key is sent only to the configured server endpoint. Never log keys or token.
-export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
+export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch,requireReleaseSchema=false}){
  const base=new URL(url);
  if(base.protocol!=="https:"&&!(base.protocol==="http:"&&["localhost","127.0.0.1"].includes(base.hostname)))throw Error("invalid API URL");
  if(base.username||base.password||base.search||base.hash||base.pathname!=="/"||!anonKey||!serviceKey||anonKey===serviceKey)throw Error("invalid server configuration");
  const root=base.origin;
+ const sessionRpc=requireReleaseSchema?"adaptive_release_session_active":"adaptive_session_active";
  return {
   authenticate:async token=>{
     const r=await fetcher(root+"/auth/v1/user",{headers:{apikey:anonKey,authorization:"Bearer "+token},redirect:"error"});
@@ -244,7 +245,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch}){
     let claims;
     try{const part=token.split(".")[1];claims=JSON.parse(atob(part.replace(/-/g,"+").replace(/_/g,"/")));}catch{return null;}
     if(claims.sub!==u.id||typeof claims.session_id!=="string"||!uuid.test(claims.session_id))return null;
-    const session=await fetcher(root+"/rest/v1/rpc/adaptive_session_active",{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify({p_user:u.id,p_session:claims.session_id})});
+    const session=await fetcher(root+"/rest/v1/rpc/"+sessionRpc,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify({p_user:u.id,p_session:claims.session_id})});
     if(!session.ok)throw Error("session verification unavailable");
     return (await session.json())===true?u.id:null;
   },
