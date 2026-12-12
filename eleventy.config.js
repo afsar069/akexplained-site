@@ -32,6 +32,7 @@ const SHARE_ALT = "AK Explained: English Literature, explained. Notes, literary 
 const THEME_COLOR = "#FAF5E9";
 
 module.exports = function (eleventyConfig) {
+  const adaptiveRelease = process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "main" && process.env.AK_ADAPTIVE_RELEASE_UI === "true";
   // Publish-time safety: every question's topicId must exist in the master
   // taxonomy, and no two questions may share an id. Throwing fails the build.
   eleventyConfig.on("eleventy.before", function () {
@@ -88,6 +89,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("docs/**");
   eleventyConfig.ignores.add("design-qa.md");
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addTransform("adaptiveReleaseEntry", function (content) {
+    if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html") || !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
+    return content.replace("</head>", '<script src="/assets/adaptive-release.js" defer></script></head>');
+  });
   eleventyConfig.addPassthroughCopy("404.html");
   eleventyConfig.addPassthroughCopy("_redirects");
   eleventyConfig.addPassthroughCopy("_headers");
@@ -267,6 +272,13 @@ module.exports = function (eleventyConfig) {
     // Only this specific Cloudflare feature preview may publish it.
     const smokeDir = path.resolve(dir.output, "staging-smoke");
     const androidCbtDir = path.join(smokeDir, "android-cbt");
+    const releaseClient = path.resolve(dir.output, "assets", "adaptive-release");
+    if (adaptiveRelease) {
+      fs.mkdirSync(releaseClient, { recursive: true });
+      for (const file of ["phase5-client.mjs", "phase5-staging-auth.mjs", "phase7-instant-ui.mjs"]) {
+        fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking", file), path.join(releaseClient, file));
+      }
+    } else fs.rmSync(releaseClient, { recursive: true, force: true });
     const association = path.resolve(dir.output, ".well-known", "assetlinks.json");
     fs.mkdirSync(path.dirname(association), { recursive: true });
     // Only the exact feature preview trusts the disposable test APK. Never add its key to the production origin.

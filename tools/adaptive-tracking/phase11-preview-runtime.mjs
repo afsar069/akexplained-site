@@ -6,7 +6,7 @@ const refPattern=/^[a-z0-9]{20}$/;
 const previewPattern=/^https:\/\/[a-z0-9-]+\.akexplained\.pages\.dev$/;
 const route="/api/adaptive-preview";
 function response(status,message){return new Response(JSON.stringify({error:message}),{status,headers:{"content-type":"application/json","cache-control":"private, no-store","x-content-type-options":"nosniff"}});}
-function legacyKeyMatches(value,ref,role){
+export function legacyKeyMatches(value,ref,role){
  try{
   if(typeof value!=="string"||value.split(".").length!==3)return false;
   const part=value.split(".")[1];const claims=JSON.parse(atob(part.replace(/-/g,"+").replace(/_/g,"/")));
@@ -33,6 +33,14 @@ export function createPreviewRuntime({env={},catalogue,fetcher=fetch,providerBou
  users.length<1||users.length>20||users.some(x=>!uuid.test(x))||new Set(users).size!==users.length||
  flags.some(x=>x!==undefined&&x!=="true"&&x!=="false")||!(catalogue instanceof Map))
  return async()=>response(503,"preview configuration invalid");
+ return createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern,users,catalogue,fetcher,
+  useReceipts:env.ADAPTIVE_PREVIEW_RECEIPTS==="true",rankingEnabled:env.ADAPTIVE_PREVIEW_RANKING==="true",
+  adminEnabled:env.ADAPTIVE_PREVIEW_ADMIN==="true"});
+}
+
+// Server-only shared transport. Callers authenticate their deployment and validate config first.
+export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern,users,catalogue,fetcher,
+ useReceipts=false,rankingEnabled=false,adminEnabled=false}){
  const root="https://"+ref+".supabase.co",allowed=new Set(users),receipts=new Map();
  // Snapshot trusted server-built public catalogue; never accept an upstream
  // URL, bank body or service key from a request.
@@ -68,7 +76,7 @@ export function createPreviewRuntime({env={},catalogue,fetcher=fetch,providerBou
  async function preparePublicBank(setId,level){
   const key=setId+"|"+level,params=banks.get(key);
   if(!params)return null;
-  if(env.ADAPTIVE_PREVIEW_RECEIPTS!=="true")return rpc("adaptive_publish_free_bank",params);
+  if(!useReceipts)return rpc("adaptive_publish_free_bank",params);
   const old=receipts.get(key);
   if(old&&await rpc("adaptive_confirm_free_bank_receipt",{p_set:setId,p_level:level,p_bank:old.bank_id,p_fingerprint:old.fingerprint})===true)return old.bank_id;
   receipts.delete(key);
@@ -78,7 +86,7 @@ export function createPreviewRuntime({env={},catalogue,fetcher=fetch,providerBou
  }
  const handler=createHandler({enabled:true,origin,...deps,authenticate:async token=>{
   const u=await deps.authenticate(token);return allowed.has(u)?u:null;
- },preparePublicBank,publicExamMap:()=>examMap,historyEnabled:true,selectionEnabled:true,notebookEnabled:true,revisionEnabled:true,instantEnabled:true,analyticsEnabled:true,adminAnalyticsEnabled:env.ADAPTIVE_PREVIEW_ADMIN==="true",rankingEnabled:env.ADAPTIVE_PREVIEW_RANKING==="true"});
+ },preparePublicBank,publicExamMap:()=>examMap,historyEnabled:true,selectionEnabled:true,notebookEnabled:true,revisionEnabled:true,instantEnabled:true,analyticsEnabled:true,adminAnalyticsEnabled:adminEnabled,rankingEnabled});
  return async req=>{
   const url=new URL(req.url);
   if(url.origin!==origin||url.pathname!==route||url.search||req.headers.get("origin")!==origin)return response(403,"not allowed");

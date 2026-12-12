@@ -136,8 +136,9 @@
   var freshlyFinished = false;
   var savingResult = null;
   var savedToken = new URLSearchParams(location.search).get('saved');
-  // Explicit isolated opt-in only. No production page sets the flag or supplies a client.
+  // Isolated staging or an explicitly enabled account pilot can supply a client.
   var adaptive = null, adaptiveRun = null, adaptiveBusy = false, adaptiveFailed = false;
+  var releaseGate = null;
   var adaptivePlan = null, adaptiveExpired = false;
   var adaptiveAccountChanged = false, revisionPending = null;
   var ATTEMPT_REVISION = root.hasAttribute('data-attempt-revision');
@@ -2909,6 +2910,7 @@
   function adaptiveRestore(data) {
     if (!data || !data.attempt || data.attempt.set_id !== adaptiveGroup() || ((NOTEBOOK_REVISION || ATTEMPT_REVISION || PRIORITY_REVISION) && data.attempt.mode !== 'revision') || !Array.isArray(data.questions) || data.questions.length !== data.slots.length) throw Error('wrong test');
     adaptiveRun=data.attempt; Q=data.questions; adaptiveFailed=false; adaptiveExpired=false;
+    if (releaseGate) releaseGate.remember(adaptiveRun.id);
     st={pick:{},marked:{},seen:{},spent:{},at:0,done:data.status==='completed',count:Q.length,neg:data.wrong_milli/1000,startedAt:Date.parse(adaptiveRun.started_at),endsAt:Date.now()+data.remaining_seconds*1000};
     data.slots.forEach(function (slot,i) { if(slot.answer)st.pick[i]=slot.answer-1; if(slot.marked)st.marked[i]=1; if(slot.seen)st.seen[i]=1; if(slot.elapsedMs!==null)st.spent[i]=slot.elapsedMs/1000; });
     if (!paper) paper={setId:adaptiveRun.set_id,setName:NOTEBOOK_REVISION?'Mistake revision':PRIORITY_REVISION?'Personalised revision':ATTEMPT_REVISION?'Test revision':adaptiveRun.set_id,level:data.level,questions:Q};
@@ -3100,7 +3102,9 @@
   }
 
   async function startEngine() {
-    var gate = window.akAdaptiveStaging;
+    var storageKey = CUSTOM ? 'akq:' + AGE + '-custom:v1' : SET_ID && 'akq:' + SET_ID + ':v1';
+    releaseGate = window.akAdaptiveRelease?.(storageKey, adaptiveClearAccount) || null;
+    var gate = releaseGate || window.akAdaptiveStaging;
     // Account switch invalidates every explicitly staged CBT, including result actions.
     if(root.hasAttribute('data-adaptive-staging'))root.addEventListener('notebook-account-change',adaptiveClearAccount);
     // Dedicated revision routes must never fall through to legacy mode.
@@ -3117,7 +3121,7 @@
         await adaptiveOpen(retryId); return;
       } catch(e) { adaptiveMessage('Could not open this revision.'); return; }
     }
-    if (root.hasAttribute('data-adaptive-staging') && gate && gate.enabled === true) {
+    if ((releaseGate || root.hasAttribute('data-adaptive-staging')) && gate && gate.enabled === true) {
       try {
         adaptive = await gate.createClient();
         if(adaptiveAccountChanged){if(adaptive)adaptive.invalidate();return;}

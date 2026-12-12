@@ -6,6 +6,8 @@ Keep it updated when the state changes.
 
 ## Adaptive release scope review — 2026-12-12
 
+Handoff candidate added on the feature branch. Default-off production Edge, opt-in account pilot, shared leaderboard, and after-save pause are reviewed separately from the disabled hosted staging endpoint. A paused account attempt remains readable and legacy writing keeps its existing behavior. See [verification and next action](adaptive-tracking-phase11.md#production-transport-writer-handoff-and-recovery-candidate--2026-12-12). Production activation requires explicit owner approval.
+
 Current continuation: staging disabled by independent HTTP 503 probe. Physical Android accepted in observed scope with two completed results, three unchanged legacy fixture answer rows and no legacy runs. Production catalogue compatible in the new read-only snapshot. No production adaptive schema. The feature candidate and [Phase 12 runbook](adaptive-tracking-phase12-runbook.md) are for review. Production routing, old-writer transition and safe after-write rollback remain open. See [latest evidence](adaptive-tracking-phase11.md#remaining-acceptance-review--2026-12-12). No production writes or additional spend.
 
 Owner agreed to start the scoped plan. The first Android CBT implementation and local mock-browser checks are complete. Hosted build/isolation and the physical device gate are pending. See the latest [Phase 11 checkpoint](adaptive-tracking-phase11.md) for evidence and next action. The paragraph below is the earlier review snapshot.

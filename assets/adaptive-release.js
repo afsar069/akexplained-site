@@ -1,0 +1,57 @@
+/* Included only in an explicitly enabled production build for the account pilot. */
+(function () {
+  'use strict';
+  var origin = 'https://akexplained.com';
+  var endpoint = 'https://almlqoxcyzwieuwrgwry.supabase.co/functions/v1/adaptive-tracking';
+  var params = new URLSearchParams(location.search);
+  if (location.origin !== origin || params.get('account-practice') !== '1' || params.has('saved') || params.has('only')) return;
+  var attempt = params.get('attempt');
+  var invalidAttempt = params.has('attempt') && !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(attempt);
+
+  function hasLegacyAttempt(storageKey) {
+    // Treat unreadable/unknown legacy state conservatively. Never delete or
+    // reinterpret it as server-scored progress.
+    try {
+      var value = localStorage.getItem(storageKey);
+      return value !== null && JSON.parse(value)?.done !== true;
+    } catch (_) { return true; }
+  }
+
+  function remember(id) {
+    var url = new URL(location.href);
+    url.searchParams.set('attempt', id);
+    history.replaceState(null, '', url);
+  }
+
+  window.akAdaptiveRelease = function (storageKey, onAccountChange) {
+    if (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey))) return null;
+    return {
+      enabled: true, attempt: attempt, remember: remember,
+      async createClient() {
+        if (invalidAttempt) throw Error('Invalid attempt link');
+        if (!window.akAuth && document.readyState !== 'complete') {
+          await new Promise(function (resolve) {
+            var timer = setTimeout(done, 3000);
+            function done() {
+              clearTimeout(timer);
+              document.removeEventListener('DOMContentLoaded', done);
+              resolve();
+            }
+            document.addEventListener('DOMContentLoaded', done, {once: true});
+          });
+        }
+        var auth = window.akAuth;
+        if (!auth?.configured) throw Error('Account service unavailable');
+        var {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs');
+        var client = await stagingGate({auth: auth, endpoint: '/account-adaptive', onAccountChange: onAccountChange,
+          fetcher: function (path, options) {
+            if (path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');
+            return fetch(endpoint, Object.assign({}, options, {credentials: 'omit', referrerPolicy: 'no-referrer'}));
+          }
+        }).createClient();
+        if (!client) throw Error('Sign in to open account practice');
+        return client;
+      }
+    };
+  };
+})();
