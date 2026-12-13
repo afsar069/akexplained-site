@@ -1,0 +1,874 @@
+{
+  "setId": "american-colonial-set-1",
+  "rev": 1,
+  "age": "american-colonial",
+  "ageName": "Colonial and Early National Period",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/american-colonial/",
+  "notesTitle": "Colonial and Early National American Literature — the full notes",
+  "topics": {
+    "puritans": "Bradstreet & Edwards",
+    "franklin": "Benjamin Franklin",
+    "paine": "Thomas Paine",
+    "wheatley": "Phillis Wheatley",
+    "irving": "Washington Irving",
+    "cooper": "James Fenimore Cooper"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core authors, landmark works, characters, and historical milestones of early American literature.",
+  "questions": [
+    {
+      "id": "american-colonial-set-1-e-01",
+      "question": "Under what title were Anne Bradstreet's poems first published in London in 1650?",
+      "options": [
+        "The Tenth Muse Lately Sprung up in America",
+        "Poems on Various Subjects, Religious and Moral",
+        "Homage to Mistress Bradstreet and Other Poems",
+        "The Sketch Book of Geoffrey Crayon, Gent."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Anne Bradstreet's poems appeared in London in 1650 without her knowledge under the title The Tenth Muse Lately Sprung up in America.",
+      "topic": "puritans",
+      "topicId": "the-tenth-muse",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-02",
+      "question": "In which year did Anne Bradstreet emigrate from England to Massachusetts with her father Thomas Dudley and husband Simon Bradstreet?",
+      "options": [
+        "1620",
+        "1630",
+        "1650",
+        "1678"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Born in England, Anne Bradstreet emigrated to Massachusetts in 1630, settling first at Ipswich and later in North Andover.",
+      "topic": "puritans",
+      "topicId": "anne-bradstreet",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-03",
+      "question": "Which relative arranged to have Anne Bradstreet's poems printed in London in 1650 and wrote a foreword praising her?",
+      "options": [
+        "Her father, Governor Thomas Dudley",
+        "Her husband, Governor Simon Bradstreet",
+        "Her brother-in-law John Woodbridge",
+        "Massachusetts Governor John Winthrop"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Anne Bradstreet's brother-in-law John Woodbridge took her poems to London, had them printed as The Tenth Muse, and supplied a foreword.",
+      "topic": "puritans",
+      "topicId": "anne-bradstreet",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-e-04",
+      "question": "What is the title of John Berryman's 1956 poem paying tribute to the Puritan poet who settled in Massachusetts in 1630?",
+      "options": [
+        "The Tenth Muse Lately Sprung up in America",
+        "A New World Elegy",
+        "Poems on Various Subjects",
+        "Homage to Mistress Bradstreet"
+      ],
+      "correct_option_id": 3,
+      "explanation": "John Berryman celebrated Anne Bradstreet as the first poet of the New World in his 1956 poem Homage to Mistress Bradstreet.",
+      "topic": "puritans",
+      "topicId": "anne-bradstreet",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-05",
+      "question": "Which religious revival in New England was provoked by the preaching of Jonathan Edwards?",
+      "options": [
+        "The Great Awakening",
+        "The Oxford Movement",
+        "The Enlightenment",
+        "The Transcendentalist Revival"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Jonathan Edwards (1703–58), born in Connecticut, was the ardent divine and preacher who sparked the New England revival known as the 'Great Awakening'.",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-06",
+      "question": "In which American colony was the philosopher and preacher Jonathan Edwards born in 1703?",
+      "options": [
+        "Virginia",
+        "Connecticut",
+        "New Jersey",
+        "Pennsylvania"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jonathan Edwards was born in Connecticut in 1703 and later served as minister of the church at Northampton, Massachusetts.",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-07",
+      "question": "In 1746, Jonathan Edwards published a work discriminating between the state of grace and the state of worldliness. What was its title?",
+      "options": [
+        "An Enquiry into Freedom of the Will",
+        "The Age of Reason and True Theology",
+        "Treatise Concerning Religious Affections",
+        "The American Democrat on Civic Life"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edwards's Treatise Concerning Religious Affections (1746) distinguished between the state of grace and the state of worldliness.",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-08",
+      "question": "What was Jonathan Edwards's principal philosophical work, published in 1754?",
+      "options": [
+        "Common Sense",
+        "Poor Richard's Almanack",
+        "The Rights of Man",
+        "Freedom of Will"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Edwards's 1754 philosophical treatise A Careful and Strict Enquiry into the Modern Prevailing Notions of ... Freedom of Will attacked the Arminian view of liberty.",
+      "topic": "puritans",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-09",
+      "question": "In which American city was Benjamin Franklin born in 1706, the son of a tallow chandler?",
+      "options": [
+        "Boston",
+        "Philadelphia",
+        "New York",
+        "Charleston"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Benjamin Franklin was born in Boston, Massachusetts, in 1706 before moving to Philadelphia as a young printer.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-10",
+      "question": "Which newspaper did Benjamin Franklin issue from his own printing press in Philadelphia?",
+      "options": [
+        "The New England Courant",
+        "The Pennsylvania Gazette",
+        "The Edinburgh Review",
+        "The Boston Magazine"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After setting up his own press in Philadelphia, Franklin issued the Pennsylvania Gazette and prospered through thrift and industry.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-11",
+      "question": "What was the title of Benjamin Franklin's best-known American almanac, mixing practical information with proverbs and aphorisms?",
+      "options": [
+        "Salmagundi Miscellany",
+        "The Crayon Miscellany",
+        "Poor Richard's Almanack",
+        "The American Crisis"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Poor Richard's Almanack became the most famous American almanac, blending practical facts with satiric predictions and proverbs.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-12",
+      "question": "Which famous scientific experiment did Benjamin Franklin perform using a kite?",
+      "options": [
+        "Measuring the speed of Atlantic ocean currents",
+        "Charting the elliptical paths of planetary orbits",
+        "Testing changes in mountain atmospheric pressure",
+        "Demonstrating the identity of lightning and electricity"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Franklin's celebrated kite experiment demonstrated the identity of lightning and electricity, complementing his inventions such as the Franklin stove.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-13",
+      "question": "In which year did Benjamin Franklin begin writing his Autobiography while staying at Twyford in England?",
+      "options": [
+        "1771",
+        "1757",
+        "1793",
+        "1818"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Franklin began writing his Autobiography at Twyford in England in 1771, though the narrative breaks off with his return to England in 1757.",
+      "topic": "franklin",
+      "topicId": "franklin-autobiography",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-14",
+      "question": "Which learned society did Benjamin Franklin help found in America?",
+      "options": [
+        "The Royal Society of London",
+        "The American Philosophical Society",
+        "The Society of Constitutional Information",
+        "The Linonian Literary Society"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Active as a public figure, Franklin founded the American Philosophical Society as well as the academy that became the University of Pennsylvania.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-15",
+      "question": "Which 1758 essay by Benjamin Franklin is also known as 'Father Abraham's Sermon'?",
+      "options": [
+        "Agrarian Justice",
+        "Common Sense",
+        "The Way to Wealth",
+        "The Sketch Book"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 1758, Franklin printed 'Father Abraham's Sermon', widely known as The Way to Wealth, gathering proverbs from Poor Richard's Almanack.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-e-16",
+      "question": "By what honorific title was Benjamin Franklin known for his early campaigning for colonial unity?",
+      "options": [
+        "The Father of American Literature",
+        "The Muse of Africa",
+        "The Tenth Muse",
+        "The First American"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Franklin earned the title 'The First American' for his tireless early campaigning for colonial unity as writer and spokesman.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-e-17",
+      "question": "Which 1776 pamphlet by Thomas Paine urged American independence and resistance to Britain?",
+      "options": [
+        "Common Sense",
+        "The Rights of Man",
+        "The Age of Reason",
+        "Agrarian Justice"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Published in 1776 after Paine sailed to America, Common Sense made a powerful case for American independence.",
+      "topic": "paine",
+      "topicId": "common-sense",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-18",
+      "question": "From what British government post was Thomas Paine dismissed in 1774 for agitating for higher pay, shortly before sailing to America?",
+      "options": [
+        "Custom-house surveyor",
+        "Exciseman",
+        "Postmaster general",
+        "Diplomatic attaché"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dismissed as an exciseman in 1774 after agitating for higher pay, Thomas Paine sailed to America at Benjamin Franklin's suggestion.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-19",
+      "question": "Which two-part political treatise (1791–92) did Thomas Paine write in reply to Edmund Burke's Reflections on the Revolution in France?",
+      "options": [
+        "The Age of Reason",
+        "The American Crisis",
+        "The Rights of Man",
+        "Agrarian Justice"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Part I of The Rights of Man (1791) and Part II (1792) were written primarily in reply to Edmund Burke's Reflections on the Revolution in France.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-20",
+      "question": "After William Blake alerted Thomas Paine to an impending arrest in 1792, to which country did Paine cross and win election to the National Convention?",
+      "options": [
+        "United States",
+        "Switzerland",
+        "Netherlands",
+        "France"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Alerted by William Blake of an impending arrest in 1792, Paine crossed to France, where he was warmly received and elected to the National Convention.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-21",
+      "question": "From what religious standpoint did Thomas Paine attack Christianity and the Bible in The Age of Reason?",
+      "options": [
+        "Deist",
+        "Puritan",
+        "Arminian",
+        "Quaker"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In The Age of Reason, Paine wrote from a Deist standpoint ('I believe in one God, and no more'), attacking organized Christianity and the Bible.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-22",
+      "question": "What series of pamphlets did Thomas Paine publish between 1776 and 1783 to sustain American resistance during the Revolutionary War?",
+      "options": [
+        "The Federalist",
+        "The Crisis",
+        "Salmagundi",
+        "Poor Richard's Almanack"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Between 1776 and 1783, Paine published The Crisis (The American Crisis), encouraging American independence and endurance.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-23",
+      "question": "In which English town was Thomas Paine born in 1737 as the son of a Quaker stay-maker?",
+      "options": [
+        "Ipswich",
+        "London",
+        "Thetford",
+        "Boston"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Thomas Paine was born in Thetford, Norfolk, in 1737, the son of a Quaker stay-maker.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-24",
+      "question": "At his farm in which New York town was Thomas Paine buried before William Cobbett exhumed his bones ten years later?",
+      "options": [
+        "Cooperstown",
+        "Ipswich",
+        "North Andover",
+        "New Rochelle"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Paine was buried at his farm in New Rochelle; ten years later William Cobbett exhumed his bones and brought them to England, where they were eventually mislaid.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-25",
+      "question": "What was the title of Phillis Wheatley's single published volume of poetry, issued in London in 1773?",
+      "options": [
+        "Poems on Various Subjects, Religious and Moral",
+        "The Tenth Muse Lately Sprung up in America",
+        "The Bars Fight and Other Early Ballads",
+        "Hymn to Humanity and Occasional Verses"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Phillis Wheatley's Poems on Various Subjects, Religious and Moral was first published in London in 1773.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-26",
+      "question": "In which American city's slave-market was Phillis Wheatley purchased as a child by John Wheatley?",
+      "options": [
+        "Philadelphia",
+        "Boston",
+        "New York",
+        "Charleston"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Born in Africa and kidnapped as a child, Phillis Wheatley was shipped to the Boston slave-market and purchased by John Wheatley.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-27",
+      "question": "To which aristocratic patroness in England did Phillis Wheatley dedicate Poems on Various Subjects, Religious and Moral (1773)?",
+      "options": [
+        "Lady Mary Wortley Montagu",
+        "Queen Charlotte of England",
+        "The Countess of Huntingdon",
+        "The Duchess of Devonshire"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Wheatley dedicated her 1773 volume to the Countess of Huntingdon, who also introduced her into London society.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-e-28",
+      "question": "Which 1770 occasional elegy printed on a Boston broadside first brought Phillis Wheatley wide renown across the colonies and England?",
+      "options": [
+        "'The Bars Fight at Deerfield Meadow'",
+        "'On Being Brought from Africa to New England Shores'",
+        "'Hymn to Humanity and the Muse of Africa'",
+        "'On the Death of the Reverend Mr. George Whitefield'"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Wheatley's 1770 broadside elegy 'On the Death of the Reverend Mr. George Whitefield' was reprinted throughout the colonies and England.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-e-29",
+      "question": "Which American general was impressed by Phillis Wheatley's 'elegant lines' and invited her to be received by him and his officers?",
+      "options": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Benjamin Franklin",
+        "John Adams"
+      ],
+      "correct_option_id": 0,
+      "explanation": "With the Revolutionary War impending, Wheatley wrote to General George Washington, who praised her 'elegant lines' and invited her to meet him and his officers.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-e-30",
+      "question": "How many poems were included in Phillis Wheatley's 1773 volume Poems on Various Subjects, Religious and Moral?",
+      "options": [
+        "Twenty-four",
+        "Thirty-nine",
+        "Fifty-two",
+        "Twelve"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Wheatley's 1773 London collection contained thirty-nine poems along with a portrait of her holding a quill pen.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-e-31",
+      "question": "Under what pseudonym did Washington Irving publish The Sketch Book (1819–20)?",
+      "options": [
+        "Diedrich Knickerbocker",
+        "Launcelot Langstaff",
+        "Geoffrey Crayon, Gent.",
+        "Poor Richard"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Washington Irving published The Sketch Book under the pen name 'Geoffrey Crayon, Gent.', whereas 'Diedrich Knickerbocker' was used for A History of New York.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-32",
+      "question": "For how many years does Rip Van Winkle sleep in the Catskill Mountains in Washington Irving's famous tale?",
+      "options": [
+        "Ten years",
+        "Seven years",
+        "Thirty years",
+        "Twenty years"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Taking refuge from his termagant wife in a solitary ramble in the Catskills, Rip Van Winkle falls asleep and awakens after twenty years to a changed world.",
+      "topic": "irving",
+      "topicId": "rip-van-winkle",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-33",
+      "question": "Who is the schoolmaster pursued at night by a headless horseman in Washington Irving's 'The Legend of Sleepy Hollow'?",
+      "options": [
+        "Ichabod Crane",
+        "Brom Bones",
+        "Rip Van Winkle",
+        "Squire Bracebridge"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Schoolmaster Ichabod Crane, suitor of Katrina van Tassel, disappears after being pursued at night by a headless horseman.",
+      "topic": "irving",
+      "topicId": "the-legend-of-sleepy-hollow",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-34",
+      "question": "Who is Ichabod Crane's rival for Katrina van Tassel, suspected of staging the headless horseman incident in 'The Legend of Sleepy Hollow'?",
+      "options": [
+        "Natty Bumppo",
+        "Brom Bones",
+        "Diedrich Knickerbocker",
+        "Launcelot Langstaff"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ichabod Crane's rival Brom Bones is suspected of being responsible for the nocturnal pursuit by the headless horseman.",
+      "topic": "irving",
+      "topicId": "the-legend-of-sleepy-hollow",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-35",
+      "question": "Under what Dutch-sounding pseudonym did Washington Irving publish his burlesque A History of New York?",
+      "options": [
+        "Geoffrey Crayon",
+        "Squire Bracebridge",
+        "Diedrich Knickerbocker",
+        "Ichabod Crane"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Irving published A History of New York under the pseudonym 'Diedrich Knickerbocker', a name that became synonymous with descendants of New York's original Dutch settlers.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-36",
+      "question": "Which collection of essays and tales did Washington Irving write with Sir Walter Scott's encouragement, publishing it serially in 1819–20?",
+      "options": [
+        "Legends of the Alhambra",
+        "The Crayon Miscellany",
+        "Bracebridge Hall",
+        "The Sketch Book"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Encouraged by Sir Walter Scott during his stay in Britain, Irving wrote The Sketch Book, making him a celebrity on both continents.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-37",
+      "question": "Which 1832 work by Washington Irving was inspired by his period as diplomatic attaché in Spain (1826–29)?",
+      "options": [
+        "Legends of the Alhambra",
+        "Bracebridge Hall",
+        "Astoria",
+        "Salmagundi"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Irving's service as diplomatic attaché in Spain (1826–29) inspired Legends of the Alhambra (1832).",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-38",
+      "question": "Of which American Founding Father did the author of The Sketch Book write a monumental five-volume biography (1855–59)?",
+      "options": [
+        "Benjamin Franklin",
+        "George Washington",
+        "Thomas Jefferson",
+        "John Adams"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Irving's monumental five-volume biography of George Washington appeared between 1855 and 1859.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-39",
+      "question": "What is the real name of the pioneer scout hero of James Fenimore Cooper's Leather-Stocking Tales?",
+      "options": [
+        "Ichabod Crane",
+        "Harvey Birch",
+        "Natty Bumppo",
+        "Rip Van Winkle"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Leather-Stocking Tales are named after the deerskin leggings of their pioneer scout hero, Natty Bumppo (also called Hawkeye, Pathfinder, and Deerslayer).",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-40",
+      "question": "In which year was James Fenimore Cooper's most famous frontier novel, The Last of the Mohicans, published?",
+      "options": [
+        "1821",
+        "1841",
+        "1838",
+        "1826"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Last of the Mohicans was published in 1826 as the second of Cooper's five Leather-Stocking Tales.",
+      "topic": "cooper",
+      "topicId": "the-last-of-the-mohicans",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-41",
+      "question": "Which 1823 novel was the first published volume of James Fenimore Cooper's Leather-Stocking Tales?",
+      "options": [
+        "The Pioneers",
+        "The Deerslayer",
+        "The Prairie",
+        "The Pathfinder"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Pioneers (1823) inaugurated the Leather-Stocking Tales, followed by The Last of the Mohicans (1826), The Prairie (1827), The Pathfinder (1840), and The Deerslayer (1841).",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-42",
+      "question": "Which 1821 tale of the American Revolution brought James Fenimore Cooper into literary prominence?",
+      "options": [
+        "Precaution",
+        "The Spy",
+        "Satanstoe",
+        "The Crater"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Cooper's second book, The Spy (1821), a tale of the American Revolution, first brought him wide prominence.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-43",
+      "question": "In which 1838 non-fiction work did James Fenimore Cooper set forth his conservative criticisms of democratic institutions in the United States?",
+      "options": [
+        "The Rights of Man",
+        "Common Sense",
+        "The American Democrat",
+        "The Sketch Book"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Cooper expressed his conservative reservations about the defects and dangers of American democracy in The American Democrat (1838).",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-44",
+      "question": "In which American state was James Fenimore Cooper born in 1789 before spending much of his youth at Cooperstown, New York?",
+      "options": [
+        "Massachusetts",
+        "Pennsylvania",
+        "Connecticut",
+        "New Jersey"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Cooper was born in New Jersey in 1789 and spent part of his youth on the family estate at Cooperstown on Otsego Lake, New York.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-45",
+      "question": "How many historical frontier novels make up James Fenimore Cooper's Leather-Stocking Tales?",
+      "options": [
+        "Five",
+        "Three",
+        "Seven",
+        "Four"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Leather-Stocking Tales consist of five frontier novels: The Pioneers, The Last of the Mohicans, The Prairie, The Pathfinder, and The Deerslayer.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: UGC NET English Notes: Complete Coverage"
+    },
+    {
+      "id": "american-colonial-set-1-e-46",
+      "question": "Consider the following statements about Benjamin Franklin:\n(I) He helped draft the Declaration of Independence and later signed the US Constitution.\n(II) He invented the Franklin stove and a new kind of clock.\n(III) He served as American ambassador to France.\nWhich of the statements given above are correct?",
+      "options": [
+        "(I) and (II) only",
+        "(I), (II), and (III)",
+        "(I) and (III) only",
+        "(II) and (III) only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All three statements are accurate: Franklin helped draft the Declaration of Independence, signed the Constitution, served as ambassador in France, and invented the Franklin stove.",
+      "topic": "franklin",
+      "topicId": "benjamin-franklin",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-47",
+      "question": "Which of the following statements about Phillis Wheatley are true?\n(I) She is widely regarded as the first Black woman writer in America.\n(II) She called herself 'Africa's Muse' in her Hymn to Humanity.\n(III) She was freed from slavery only after John Wheatley died.\nSelect the correct option:",
+      "options": [
+        "(I) and (II) only",
+        "(II) and (III) only",
+        "(I), (II), and (III)",
+        "(I) and (III) only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All three statements accurately reflect Phillis Wheatley's literary milestone, self-designation in Hymn to Humanity, and emancipation after John Wheatley's death.",
+      "topic": "wheatley",
+      "topicId": "phillis-wheatley",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: Becca Anderson, Women Writers"
+    },
+    {
+      "id": "american-colonial-set-1-e-48",
+      "question": "Match Thomas Paine's major works (List I) with their years of first publication (List II):\nList I:\n(a) Common Sense\n(b) The Rights of Man (Part I)\n(c) The Age of Reason (Part I)\n(d) Agrarian Justice\nList II:\n(1) 1797\n(2) 1791\n(3) 1776\n(4) 1793\nSelect the correct code:",
+      "options": [
+        "(a)-(1), (b)-(2), (c)-(4), (d)-(3)",
+        "(a)-(2), (b)-(3), (c)-(4), (d)-(1)",
+        "(a)-(3), (b)-(4), (c)-(2), (d)-(1)",
+        "(a)-(3), (b)-(2), (c)-(4), (d)-(1)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Common Sense appeared in 1776, The Rights of Man (Part I) in 1791, The Age of Reason (Part I) in 1793, and Agrarian Justice in 1797.",
+      "topic": "paine",
+      "topicId": "thomas-paine",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-49",
+      "question": "Match Washington Irving's works (List I) with their distinctive features (List II):\nList I:\n(a) Salmagundi (1808)\n(b) A History of New York\n(c) The Sketch Book (1819–20)\n(d) Bracebridge Hall (1822)\nList II:\n(1) Features Squire Bracebridge, a nineteenth-century Sir Roger de Coverley\n(2) Written with William Irving and J. K. Paulding under Launcelot Langstaff\n(3) Contains 'Rip Van Winkle' and 'The Legend of Sleepy Hollow'\n(4) Burlesque of New York's Dutch dynasty by Diedrich Knickerbocker\nSelect the correct code:",
+      "options": [
+        "(a)-(2), (b)-(4), (c)-(3), (d)-(1)",
+        "(a)-(4), (b)-(2), (c)-(3), (d)-(1)",
+        "(a)-(2), (b)-(3), (c)-(4), (d)-(1)",
+        "(a)-(1), (b)-(4), (c)-(3), (d)-(2)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Salmagundi was co-written under Launcelot Langstaff, A History of New York used Diedrich Knickerbocker, The Sketch Book included 'Rip Van Winkle', and Bracebridge Hall featured Squire Bracebridge.",
+      "topic": "irving",
+      "topicId": "washington-irving",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-colonial-set-1-e-50",
+      "question": "Arrange the following novels by James Fenimore Cooper in chronological order of publication:\n(1) The Deerslayer\n(2) The Pioneers\n(3) The Pathfinder\n(4) The Last of the Mohicans",
+      "options": [
+        "(2), (3), (4), (1)",
+        "(2), (4), (3), (1)",
+        "(4), (2), (3), (1)",
+        "(2), (4), (1), (3)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Pioneers appeared in 1823, The Last of the Mohicans in 1826, The Pathfinder in 1840, and The Deerslayer in 1841.",
+      "topic": "cooper",
+      "topicId": "james-fenimore-cooper",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    }
+  ]
+}

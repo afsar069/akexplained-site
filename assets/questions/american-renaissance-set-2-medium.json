@@ -1,0 +1,873 @@
+{
+  "setId": "american-renaissance-set-2",
+  "rev": 1,
+  "age": "american-renaissance",
+  "ageName": "The American Renaissance",
+  "setNumber": 2,
+  "setName": "Transcendentalism: Emerson, Thoreau and Fuller",
+  "notes": "/notes/american-renaissance/",
+  "notesTitle": "The American Renaissance — the full notes",
+  "topics": {
+    "emerson": "Emerson's Key Essays",
+    "thoreau": "Thoreau: Walden & Dissent",
+    "fuller": "Margaret Fuller",
+    "the-dial": "The Dial & Brook Farm",
+    "philosophy": "Transcendentalist Ideas"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Philosophical sources, essay structures, editorial histories, pairings, and chronologies of Transcendentalism.",
+  "questions": [
+    {
+      "id": "american-renaissance-set-2-m-01",
+      "question": "In which 1849 volume did Ralph Waldo Emerson reprint his 1836 foundational essay alongside 'The American Scholar' (1837)?",
+      "options": [
+        "Essays, First Series",
+        "Essays, Second Series",
+        "Nature, Addresses, and Lectures",
+        "Representative Men"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Emerson reprinted Nature (1836) and 'The American Scholar' (1837) together in Nature, Addresses, and Lectures (1849).",
+      "topic": "emerson",
+      "topicId": "nature-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-02",
+      "question": "In Nature (1836), how does Emerson define the 'lover of nature'—the rare poetic person who responds directly to the universe?",
+      "options": [
+        "One who masters mechanical science and commercial enterprise",
+        "One who rejects all books, friendships, and civic obligations",
+        "One who adheres strictly to Calvinist scriptural commentary",
+        "One whose inward and outer senses remain truly adjusted"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Emerson characterizes the rare poetic lover of nature as one 'whose inward and outer senses are still truly adjusted to each other.'",
+      "topic": "emerson",
+      "topicId": "nature-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-03",
+      "question": "In 'The American Scholar', Emerson pairs 'the ancient precept, \"Know thyself\"' with which modern precept to define the scholar's twin sources of truth?",
+      "options": [
+        "Study Nature",
+        "Trust the State",
+        "Simplify, simplify",
+        "Imitate the Classics"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Emerson unites 'the ancient precept, \"Know thyself\"' with 'the modern precept, \"Study Nature\"' because both mind and nature share the same spiritual law.",
+      "topic": "emerson",
+      "topicId": "the-american-scholar",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-04",
+      "question": "In 'The American Scholar', what single hyphenated term does Emerson use to sum up all the scholar's duties—keeping him free from bondage to the 'popular cry'?",
+      "options": [
+        "Non-conformity",
+        "Self-trust",
+        "Over-Soul",
+        "Self-culture"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Emerson states that the scholar's duties are all implied in the term 'self-trust', enabling him to act independently of the 'popular cry'.",
+      "topic": "emerson",
+      "topicId": "the-american-scholar",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-05",
+      "question": "According to Emerson's 'Self-Reliance', what are the two 'terrors' that discourage originality and creative living?",
+      "options": [
+        "Material poverty and chronic physical illness in society",
+        "Lack of formal university training and religious scepticism",
+        "Fear of public opinion and undue reverence for consistency",
+        "Political tyranny and rapid industrial mechanization"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 'Self-Reliance', Emerson identifies fear of public opinion and undue reverence for one's own consistency as the two chief terrors that stifle originality.",
+      "topic": "emerson",
+      "topicId": "self-reliance",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-06",
+      "question": "In Nature (1836), Emerson describes the material universe as 'to us, the present expositor of' what higher reality?",
+      "options": [
+        "Empirical sensation",
+        "Historical progress",
+        "Social contract",
+        "The divine mind"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Developing his concept of the Over-Soul or Universal Mind, Emerson calls nature 'to us, the present expositor of the divine mind.'",
+      "topic": "emerson",
+      "topicId": "nature-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-07",
+      "question": "Which of the following ideas are developed in Ralph Waldo Emerson's Nature (1836)?\n1. Originally published anonymously and based on his early lectures, it was Emerson's first book.\n2. It teaches that 'Discipline' is the function of the natural environment in educating both the Understanding and the Reason.\n3. It celebrates the mystical 'unity of Nature—the unity in variety—which meets us everywhere.'\n4. It argues that material nature is wholly independent of spirit and exists only for industrial exploitation.",
+      "options": [
+        "1, 2 and 3 only",
+        "1 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2 and 3 accurately represent Emerson's Nature. Statement 4 contradicts his idealism, which views material nature as the outward expression of spirit.",
+      "topic": "emerson",
+      "topicId": "nature-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-08",
+      "question": "Which of the following statements accurately reflect the argument of Emerson's 'The American Scholar' (1837)?\n1. It opens with the optimistic announcement that 'Events, actions arise, that must be sung, that will sing themselves.'\n2. It laments that the original unit, man, has been 'minutely subdivided and peddled out' into narrow trades.\n3. It insists that the scholar must act as well as think and write, using divine inspiration for the highest good of his fellows.\n4. It urges American scholars to avoid all contact with nature and confine themselves to university libraries.",
+      "options": [
+        "1 and 4 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements 1, 2 and 3 capture Emerson's call for active, whole 'Man Thinking'. Statement 4 contradicts his insistence on free intercourse with nature and lived action.",
+      "topic": "emerson",
+      "topicId": "the-american-scholar",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-09",
+      "question": "Which of the following arguments belong to Emerson's 'Self-Reliance' (1841)?\n1. A person 'must take himself for better, for worse, as his portion.'\n2. Deference to authority, institutions, or tradition is disobedience to the inner law each person must follow.\n3. Truth is revealed intuitively and can be achieved only through developing and expressing one's individual nature.\n4. If a person honestly expresses their nature, they will be largely consistent without forcing artificial consistency.",
+      "options": [
+        "1 and 2 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4",
+        "1, 3 and 4 only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All four statements accurately reflect Emerson's ethical individualism and intuitive view of truth in 'Self-Reliance'.",
+      "topic": "emerson",
+      "topicId": "self-reliance",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-10",
+      "question": "Match each famous quotation with the exact Emerson essay in which it appears:\n(a) 'Why should not we also enjoy an original relation to the universe?'\n(b) 'Events, actions arise, that must be sung, that will sing themselves.'\n(c) 'Nothing is at last sacred but the integrity of your own mind.'\n(d) 'Our log-rolling, our stumps and their politics'\n\n(i) 'The American Scholar'\n(ii) 'Self-Reliance'\n(iii) 'The Poet'\n(iv) Nature",
+      "options": [
+        "a-i, b-iv, c-ii, d-iii",
+        "a-iv, b-ii, c-i, d-iii",
+        "a-iii, b-i, c-ii, d-iv",
+        "a-iv, b-i, c-ii, d-iii"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The four quotations belong respectively to Nature (1836), 'The American Scholar' (1837), 'Self-Reliance' (1841), and 'The Poet' (1844).",
+      "topic": "emerson",
+      "topicId": "ralph-waldo-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-11",
+      "question": "Match each of Emerson's early Dial pieces or lectures with its publication or delivery context:\n(a) 'Divinity School Address'\n(b) 'The Problem' and 'Man the Reformer'\n(c) 'Lectures on the Times'\n(d) Nature, Addresses, and Lectures\n\n(i) Delivered at Harvard in 1838\n(ii) Early contributions to The Dial under Margaret Fuller's editorship\n(iii) Published in The Dial after Emerson assumed the editorship in July 1842\n(iv) 1849 collection reprinting Nature and 'The American Scholar'",
+      "options": [
+        "a-i, b-ii, c-iii, d-iv",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-i, b-iii, c-ii, d-iv",
+        "a-iv, b-ii, c-iii, d-i"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Emerson delivered the 'Divinity School Address' in 1838, contributed 'The Problem' and 'Man the Reformer' early to The Dial, printed 'Lectures on the Times' as Dial editor, and reprinted his major addresses in 1849.",
+      "topic": "emerson",
+      "topicId": "ralph-waldo-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-12",
+      "question": "Arrange the following Emerson publications and addresses in strict chronological order:\n1. Anonymous publication of Nature\n2. Delivery of the 'Divinity School Address'\n3. Assumption of the editorship of The Dial\n4. Publication of Nature, Addresses, and Lectures",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Nature appeared in 1836, the 'Divinity School Address' in 1838, Emerson became editor of The Dial in July 1842, and Nature, Addresses, and Lectures appeared in 1849.",
+      "topic": "emerson",
+      "topicId": "ralph-waldo-emerson",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-13",
+      "question": "Which unlikely human neighbour does Thoreau highlight alongside the moles in his cellar and the pickerel in Walden Pond when describing his intimacy with his surroundings in Walden?",
+      "options": [
+        "A Boston Unitarian minister",
+        "A Harvard classics professor",
+        "An educated Canadian woodcutter",
+        "A retired New England whaling captain"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In Walden, Thoreau celebrates his varied neighbours—from the moles in his cellar and the pickerel in the pond to an educated Canadian woodcutter.",
+      "topic": "thoreau",
+      "topicId": "walden",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-14",
+      "question": "Which modern technological sound—alongside the distant railroad whistle—does Thoreau listen to poetically in Walden?",
+      "options": [
+        "The clatter of steam looms in Lowell",
+        "The roar of Boston harbour steamships",
+        "The clang of iron foundries",
+        "The music of the wind in the telegraph wires"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Balancing wilderness observation with awareness of industrial modernity, Thoreau notes both the distant railroad whistle and 'the music of the wind in the telegraph wires.'",
+      "topic": "thoreau",
+      "topicId": "walden",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-15",
+      "question": "In 'Civil Disobedience', what three specific governmental injustices and abuses does Thoreau point to as reasons an honest citizen must withdraw cooperation from the state?",
+      "options": [
+        "The Mexican War, treatment of Indians, and slavery",
+        "The Stamp Act, Townshend duties, and naval impressment",
+        "Paper money inflation, the Yazoo Frauds, and tariffs",
+        "Shays's Rebellion, property taxes, and sedition laws"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Thoreau cites the prosecution of the Mexican War, the treatment of native Indians, and the institution of slavery as grave state crimes that an honest man must not condone.",
+      "topic": "thoreau",
+      "topicId": "civil-disobedience",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-16",
+      "question": "In 'Civil Disobedience', what condition does Thoreau say must be met before there can ever be 'a really free and enlightened State'?",
+      "options": [
+        "Abolishing private property and adopting Fourierist phalanxes",
+        "Recognizing the individual as a higher, independent power",
+        "Restricting political suffrage solely to university scholars",
+        "Uniting church and legislature under Unitarian orthodoxy"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Thoreau concludes that a truly free and enlightened State can exist only when it recognizes 'the individual as a higher and independent power, from which all its own power and authority are derived.'",
+      "topic": "thoreau",
+      "topicId": "civil-disobedience",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-17",
+      "question": "In 'Civil Disobedience', what phrase does Thoreau use for the civic complicity—even through paying taxes—from which an 'honest man' must withdraw?",
+      "options": [
+        "This social contract",
+        "This silent majority",
+        "This copartnership",
+        "This retrospective age"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Thoreau insists that paying taxes to an unjust government condones its crimes, so an 'honest man' must 'withdraw from this copartnership.'",
+      "topic": "thoreau",
+      "topicId": "civil-disobedience",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-18",
+      "question": "What dual tension defines the philosophical temper of Thoreau's Walden?",
+      "options": [
+        "Puritan orthodoxy paired with staunch royalist sympathies",
+        "Hatred of wilderness paired with devotion to urban commerce",
+        "Rejection of all reading paired with partisan journalism",
+        "Near-anarchic individualism balanced by vital sensory awareness"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Walden blends an individualism pushed almost to anarchy and a high idealism of arts and ideas with a keen, concrete appreciation of the life of the senses.",
+      "topic": "thoreau",
+      "topicId": "walden",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-19",
+      "question": "Which of the following daily pursuits occupied Thoreau during his two-year stay at Walden Pond (1845–47)?\n1. Domestic and agricultural labour, including raising beans and vegetables\n2. Fishing, swimming, rowing, and recording the flora and fauna of the locality\n3. Writing his voluminous journals and reading ancient and modern poetry and philosophy\n4. Serving as salaried editor of The Dial from his lakeside cabin",
+      "options": [
+        "1, 2 and 3 only",
+        "1 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2 and 3 describe Thoreau's daily rhythm at Walden Pond. Statement 4 is false because The Dial ceased publication in April 1844, before Thoreau moved to Walden.",
+      "topic": "thoreau",
+      "topicId": "walden",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-20",
+      "question": "Which of the following principles are central to Thoreau's 'Civil Disobedience' (1849)?\n1. Individual conscience, not statutory law, is the ultimate moral arbiter.\n2. Paying taxes to a government engaged in injustice amounts to participating in its crimes.\n3. A citizen should participate only in those governmental activities that he approves.\n4. Citizens are morally obliged to obey every unjust law until a two-thirds legislative majority repeals it.",
+      "options": [
+        "1 and 4 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements 1, 2 and 3 summarize Thoreau's theory of conscientious non-cooperation. Statement 4 directly contradicts his 'majority of one' principle.",
+      "topic": "thoreau",
+      "topicId": "civil-disobedience",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-21",
+      "question": "Which of the following statements accurately link Thoreau's Walden and 'Civil Disobedience'?\n1. Both works express Thoreau's Transcendentalist conviction that spiritual independence outweighs material or institutional conformity.\n2. Walden itself mentions Thoreau's temporary imprisonment for refusing to pay a poll tax to a state that returned fugitive slaves to the South.\n3. Both texts grew out of Thoreau's lived Concord experiments—his 1845–47 lakeside retreat and his tax protest.\n4. Neither work attracted any international attention after Thoreau's death in 1862.",
+      "options": [
+        "1 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2 and 3 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statements 1, 2 and 3 are accurate. Statement 4 is false because both Walden and 'Civil Disobedience' achieved immense posthumous international influence, aided by Henry S. Salt's 1890 biography.",
+      "topic": "thoreau",
+      "topicId": "henry-david-thoreau",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-22",
+      "question": "Match each phrase or image with the exact Thoreau work in which it appears:\n(a) 'to live deep and suck out all the marrow of life'\n(b) 'A field of water betrays the spirit that is in the air'\n(c) 'Government is at best but an expedient'\n(d) 'any man more right than his neighbors constitutes a majority of one already'\n\n(i) Walden (poetic sensibility toward nature)\n(ii) 'Civil Disobedience' (critique of state authority)\n(iii) 'Civil Disobedience' (moral sovereignty of conscience)\n(iv) Walden (aim of ascetic simplification)",
+      "options": [
+        "a-i, b-iv, c-ii, d-iii",
+        "a-iv, b-ii, c-i, d-iii",
+        "a-iii, b-i, c-ii, d-iv",
+        "a-iv, b-i, c-ii, d-iii"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Quotes (a) and (b) belong to Walden, while (c) and (d) belong to 'Civil Disobedience'.",
+      "topic": "thoreau",
+      "topicId": "henry-david-thoreau",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-23",
+      "question": "Match each publication or episode in Thoreau's life with its exact year:\n(a) Boat journey with his brother on the Concord and Merrimack rivers\n(b) Joint tax refusal with Bronson Alcott\n(c) End of his two-year residence at Walden Pond\n(d) Publication of Henry S. Salt's biography of Thoreau\n\n(i) 1839\n(ii) 1843\n(iii) 1847\n(iv) 1890",
+      "options": [
+        "a-i, b-ii, c-iii, d-iv",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-i, b-iii, c-ii, d-iv",
+        "a-iv, b-ii, c-iii, d-i"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Thoreau's river journey took place in 1839, his tax refusal with Alcott in 1843, his departure from Walden Pond in September 1847, and Salt's biography appeared in 1890.",
+      "topic": "thoreau",
+      "topicId": "henry-david-thoreau",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-24",
+      "question": "Arrange the following events in Thoreau's career and posthumous reputation in chronological order:\n1. Refusal to pay taxes alongside Bronson Alcott\n2. Publication of A Week on the Concord and Merrimack Rivers\n3. Publication of Walden, or Life in the Woods\n4. Publication of Henry S. Salt's biography of Thoreau",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Thoreau and Alcott refused taxes in 1843, A Week appeared in 1849, Walden in 1854, and Henry S. Salt's biography in 1890.",
+      "topic": "thoreau",
+      "topicId": "henry-david-thoreau",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-25",
+      "question": "Which Roman classical poet did Margaret Fuller read at the precocious age of eight under her father's rigorous tutelage in Cambridgeport, Massachusetts?",
+      "options": [
+        "Her history of the Roman revolution of 1848–49",
+        "Her complete translation of Kant's Critique of Practical Reason",
+        "Her planned two-volume biography of Ralph Waldo Emerson",
+        "Her unfinished sequel to Woman in the Nineteenth Century"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Educated intensively by her father, Margaret Fuller read Ovid at the age of eight before later joining the New England Transcendentalists as their intellectual equal.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-26",
+      "question": "Under what consolidated title were Margaret Fuller's 1846 Tribune collections—Papers on Literature and Art, Life Without and Within, and At Home and Abroad—reissued in 1869?",
+      "options": [
+        "Woman in the Nineteenth Century",
+        "Memoirs of Margaret Fuller",
+        "Summer on the Lakes",
+        "Literature and Art"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Fuller's 1846 collections drawn from her New-York Tribune essays were reissued together in 1869 under the title Literature and Art.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-27",
+      "question": "What unfinished manuscript was lost forever in the 1850 Fire Island shipwreck that killed Margaret Fuller and her family?",
+      "options": [
+        "Her book on the Roman revolution of 1848–49",
+        "Her translation of Kant's Critique of Practical Reason",
+        "Her biography of Ralph Waldo Emerson",
+        "Her sequel to Woman in the Nineteenth Century"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Fuller had intended to publish a history of the Roman revolution of 1848–49, but the manuscript was lost in the 1850 shipwreck off Fire Island.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-28",
+      "question": "Besides Zenobia in Hawthorne's The Blithedale Romance, which other nineteenth-century American literary character is thought to have had Margaret Fuller as her prototype?",
+      "options": [
+        "Hester Prynne",
+        "Elsie Venner",
+        "Isabel Archer",
+        "Edna Pontellier"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Margaret Fuller's commanding personality is regarded as the probable prototype of both Zenobia in The Blithedale Romance and Elsie Venner.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-29",
+      "question": "Which German literary figure was the subject of Margaret Fuller's notable early essay contributed to The Dial?",
+      "options": [
+        "Immanuel Kant",
+        "Friedrich Schelling",
+        "Goethe",
+        "Novalis"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Among the notable early contributions to The Dial was Margaret Fuller's critical essay 'Goethe', alongside Theodore Parker's 'German Literature'.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-30",
+      "question": "Which of the following accurately trace Margaret Fuller's career as editor, critic, and foreign correspondent?\n1. She edited The Dial (1840–42), though her openness to contradictory viewpoints prevented the magazine from achieving full unity.\n2. She published Summer on the Lakes in 1843 (1844) and Woman in the Nineteenth Century (1845).\n3. After two years as a critic on the New-York Tribune, she visited Europe in 1846 and sent front-page dispatches back to the paper.\n4. In Italy she actively supported Mazzini's republican cause and married the Marquis Angelo Ossoli.",
+      "options": [
+        "1 and 2 only",
+        "2, 3 and 4 only",
+        "1, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All four statements accurately trace Margaret Fuller's multifaceted career across Boston, New York, and Italy.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-31",
+      "question": "Which of the following statements about Margaret Fuller's Woman in the Nineteenth Century (1845) and early American feminism are correct?\n1. Woman in the Nineteenth Century grew directly out of Fuller's 1839–44 conversational classes at Elizabeth Peabody's home.\n2. It examined women's condition across intellectual, economic, political, and sexual dimensions.\n3. Three years after its publication, the first serious demand for women's suffrage was made at the Seneca Falls convention in July 1848 by Elizabeth Cady Stanton, Lucretia Mott, and others.\n4. Woman in the Nineteenth Century argued that women should be barred from economic and political life.",
+      "options": [
+        "1, 2 and 3 only",
+        "1 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2 and 3 are accurate. Statement 4 is the exact opposite of Fuller's feminist argument for full intellectual, economic, and political equality.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-32",
+      "question": "Match each work by or about Margaret Fuller with its publication year:\n(a) Summer on the Lakes in 1843\n(b) Woman in the Nineteenth Century\n(c) Papers on Literature and Art\n(d) Memoirs (by Emerson, W. H. Channing, and J. F. Clarke)\n\n(i) 1845\n(ii) 1844\n(iii) 1846\n(iv) 1852",
+      "options": [
+        "a-i, b-ii, c-iii, d-iv",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-ii, b-iii, c-i, d-iv",
+        "a-iv, b-i, c-iii, d-ii"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Summer on the Lakes appeared in 1844, Woman in the Nineteenth Century in 1845, Papers on Literature and Art in 1846, and her posthumous Memoirs in 1852.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-33",
+      "question": "Match each person with their specific connection to Margaret Fuller:\n(a) Elizabeth Peabody\n(b) Marquis Angelo Ossoli\n(c) James Russell Lowell\n(d) Emerson, W. H. Channing, and J. F. Clarke\n\n(i) Italian follower of Mazzini whom Fuller married\n(ii) Satirized Fuller as 'Miranda' in A Fable for Critics\n(iii) Hosted Fuller's 1839–44 conversational classes in Boston\n(iv) Joint authors of Fuller's posthumous Memoirs (1852)",
+      "options": [
+        "a-i, b-iii, c-ii, d-iv",
+        "a-iii, b-ii, c-i, d-iv",
+        "a-iii, b-i, c-ii, d-iv",
+        "a-iv, b-i, c-ii, d-iii"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Elizabeth Peabody hosted her classes, Marquis Angelo Ossoli was her husband, Lowell satirized her as 'Miranda', and Emerson, Channing, and Clarke co-wrote her 1852 Memoirs.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-34",
+      "question": "Arrange the following events in Margaret Fuller's life in chronological order:\n1. Opening of her conversational classes at Elizabeth Peabody's home\n2. Assumption of the editorship of The Dial\n3. Departure for Europe as correspondent for the New-York Tribune\n4. Death in the Fire Island shipwreck",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 4, 3",
+        "1, 2, 3, 4"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Fuller began her conversational classes in 1839, began editing The Dial in July 1840, sailed for Europe in summer 1846, and died off Fire Island in 1850.",
+      "topic": "fuller",
+      "topicId": "margaret-fuller",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-35",
+      "question": "Of the many prominent Transcendentalists and writers interested in Brook Farm—including Emerson, Fuller, and Alcott—which three actually took up residence there?",
+      "options": [
+        "Nathaniel Hawthorne, Charles A. Dana, and John S. Dwight",
+        "Ralph Waldo Emerson, Margaret Fuller, and Bronson Alcott",
+        "Henry David Thoreau, Theodore Parker, and Orestes Brownson",
+        "Elizabeth Peabody, W. E. Channing, and Jones Very"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Although Emerson, Fuller, Alcott, Parker, and others took an interest in Brook Farm, only Nathaniel Hawthorne, Charles A. Dana, and John S. Dwight actually lived there.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-36",
+      "question": "What was the official joint-stock name under which George Ripley and the Transcendental Club first incorporated Brook Farm in 1841?",
+      "options": [
+        "The Concord Transcendental and Agricultural Association",
+        "Brook Farm Institute of Agriculture and Education",
+        "The New England Fourierist Phalanx of Industry",
+        "The West Roxbury Cooperative Literary Society"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Before reorganizing as the Fourierist Brook Farm Phalanx in 1843, the community formed a joint-stock company called the Brook Farm Institute of Agriculture and Education.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-37",
+      "question": "Who edited the later 1860 Cincinnati monthly journal also named The Dial, patterned after the Boston Transcendentalist quarterly as the Western organ of Transcendentalism?",
+      "options": [
+        "George Ripley",
+        "Margaret Fuller",
+        "Moncure Conway",
+        "Scofield Thayer"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 1860 Moncure Conway edited a monthly Western organ of Transcendentalism named The Dial in Cincinnati, printing pieces by Emerson, Alcott, Howells, and O. B. Frothingham.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-38",
+      "question": "Which three operational departments were established when Brook Farm reorganized into the Fourierist Brook Farm Phalanx after 1843?",
+      "options": [
+        "Theology, Classics, and Natural History",
+        "Printing, Journalism, and Oratory",
+        "Farming, Fishing, and Forestry",
+        "Agriculture, Domestic Industry, and Mechanical Arts"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Upon adopting Fourierist principles as the Brook Farm Phalanx, the community organized itself into Agriculture, Domestic Industry, and Mechanical Arts.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-39",
+      "question": "Which of the following statements accurately describe The Dial (July 1840–April 1844)?\n1. It grew out of the informal meetings of the Transcendental Club (1836–c. 1844) and served as the quarterly organ of New England Transcendentalism.\n2. Considered obscure by the general public, it was savagely attacked by the press.\n3. Under Emerson's editorship (from July 1842), it gained a more unified attitude and featured writers such as Fuller, Parker, Charles Lane, Jones Very, J. F. Clarke, Lowell, and C. A. Dana.\n4. It was a commercially lucrative weekly newspaper edited by Nathaniel Hawthorne.",
+      "options": [
+        "1, 2 and 3 only",
+        "1 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2 and 3 accurately recount the history of The Dial. Statement 4 is false: it was a quarterly edited by Margaret Fuller and then Emerson.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-40",
+      "question": "Which of the following statements accurately describe the aims and daily life of Brook Farm (1841–47)?\n1. It sought to substitute brotherly cooperation for selfish competition in order to secure physical, intellectual, and moral education.\n2. All members shared in the work—farm tilling, industrial employments, and school teaching—and received similar pay.\n3. Its Fourierist phase produced The Phalanx (1843–45) and The Harbinger (1845).\n4. It lasted continuously until the outbreak of the American Civil War in 1861.",
+      "options": [
+        "1 and 4 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements 1, 2 and 3 accurately describe Brook Farm's cooperative ideal and Fourierist shift. Statement 4 is false because Brook Farm dissolved in October 1847.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-41",
+      "question": "Match each journal named The Dial with its exact historical identity:\n(a) The Dial (July 1840–April 1844, Boston)\n(b) The Dial (1860, Cincinnati)\n(c) The Dial (1880–1929, Chicago / New York)\n(d) The Phalanx (1843–45)\n\n(i) Western monthly organ of Transcendentalism edited by Moncure Conway\n(ii) Later literary monthly that championed modernism under Scofield Thayer and Marianne Moore\n(iii) Original quarterly organ of New England Transcendentalism edited by Fuller and Emerson\n(iv) Fourierist journal published by the Brook Farm Phalanx",
+      "options": [
+        "a-i, b-iii, c-ii, d-iv",
+        "a-iii, b-ii, c-i, d-iv",
+        "a-iii, b-i, c-ii, d-iv",
+        "a-iv, b-i, c-ii, d-iii"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The 1840–44 Boston Dial was the original Transcendentalist quarterly; the 1860 Cincinnati Dial was Conway's Western organ; the 1880–1929 Dial became a famous modernist monthly; and The Phalanx was Brook Farm's Fourierist paper.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-42",
+      "question": "Arrange the following institutional milestones of New England Transcendentalism in chronological order:\n1. First meetings of the Transcendental Club\n2. Founding of The Dial\n3. Establishment of Brook Farm\n4. Reorganization of Brook Farm under Fourierist influence\n5. Final dissolution of Brook Farm",
+      "options": [
+        "2, 1, 3, 4, 5",
+        "1, 3, 2, 4, 5",
+        "1, 2, 4, 3, 5",
+        "1, 2, 3, 4, 5"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Transcendental Club began in 1836, The Dial in 1840, Brook Farm in 1841, its Fourierist reorganization in 1843, and its dissolution in October 1847.",
+      "topic": "the-dial",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-43",
+      "question": "According to Immanuel Kant's Critique of Practical Reason (1788)—cited as the source of the term 'transcendental'—what is transcendental knowledge concerned with?",
+      "options": [
+        "Our mode of knowing objects a priori, not objects themselves",
+        "Sensory impressions gathered exclusively through Lockean experience",
+        "Historical miracles recorded in ancient scriptural revelations",
+        "Empirical measurements of material and commercial utility"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Kant defined transcendental knowledge as that which is concerned 'not with objects, but with our mode of knowing objects so far as this is possible a priori.'",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-44",
+      "question": "Which pair of seventeenth-century English neo-Platonists—alongside Plato and Plotinus—helped shape New England Transcendentalist thought?",
+      "options": [
+        "Locke and Hobbes",
+        "Cudworth and More",
+        "Bacon and Boyle",
+        "Dryden and Pope"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Alongside Plato and Plotinus, the English neo-Platonists Ralph Cudworth and Henry More were among the eclectic philosophical sources of New England Transcendentalism.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-45",
+      "question": "Which French eclectic idealist philosopher—alongside European mystics such as Thomas à Kempis, Pascal, and Swedenborg—contributed to the eclectic stream of American Transcendentalism?",
+      "options": [
+        "Voltaire",
+        "Montesquieu",
+        "Victor Cousin",
+        "Diderot"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The eclectic idealist Victor Cousin, together with Thomas à Kempis, Pascal, and Emanuel Swedenborg, influenced New England Transcendentalism.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-46",
+      "question": "In Transcendentalist thought, because divinity indwells all creation, every single object in the world functions as what?",
+      "options": [
+        "A fleeting material illusion that wise thinkers must despise",
+        "A mechanical cog governed solely by blind physical chance",
+        "A fallen remnant permanently corrupted by original sin",
+        "A microcosm containing all laws and meaning of existence"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Because God is immanent in the world, Transcendentalism held that every object is a microcosm containing within itself all the laws and meaning of existence.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-47",
+      "question": "Which of the following Eastern and European traditions contributed to the eclectic sources of New England Transcendentalism?\n1. German idealist philosophers (Kant, Jacobi, Fichte, Schleiermacher, Schelling, Herder) and writers (Goethe, Richter, Novalis)\n2. Ancient and neo-Platonic thinkers (Plato, Plotinus, Cudworth, More)\n3. Eastern spiritual traditions including Confucius, the Sufis, the Upanishads, the Bhagavadgita, and Buddhism\n4. Strict Lockean empiricism and eighteenth-century mechanistic Deism",
+      "options": [
+        "1, 2 and 3 only",
+        "1 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2 and 3 enumerate the rich German, Platonic, and Eastern sources of Transcendentalism. Statement 4 names the very rationalism and Lockean empiricism against which Transcendentalism reacted.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-48",
+      "question": "Match each group of thinkers or writers with their specific relationship to New England Transcendentalism:\n(a) Jacobi, Fichte, Schleiermacher, Schelling, and Herder\n(b) Goethe, Richter, and Novalis\n(c) Hawthorne and Julia Ward Howe\n(d) Lowell, Longfellow, Bryant, Whittier, Melville, and Whitman\n\n(i) German literary figures who communicated transcendental philosophy more easily to American authors\n(ii) German philosophers who gave impulses toward mysticism and practical action as expression of the will\n(iii) Writers on the fringe of the steadfast Transcendentalist believers\n(iv) Major American writers outside the movement who were nonetheless affected by its beliefs",
+      "options": [
+        "a-i, b-ii, c-iii, d-iv",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-ii, b-iii, c-i, d-iv",
+        "a-iv, b-i, c-iii, d-ii"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jacobi through Herder were German philosophers; Goethe, Richter, and Novalis were German literary mediators; Hawthorne and Julia Ward Howe stood on the fringe; and Lowell through Whitman felt its broader influence.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-49",
+      "question": "Arrange the following milestones in the broader intellectual arc of Transcendentalism in chronological order:\n1. Publication of Kant's Critique of Practical Reason\n2. Emerson's meeting with Thomas Carlyle at Craigenputtock\n3. Publication of Emerson's Essays, First Series ('Self-Reliance')\n4. Launch of Moncure Conway's Cincinnati Dial",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 3, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Kant's Critique of Practical Reason appeared in 1788, Emerson met Carlyle in 1833, Essays, First Series appeared in 1841, and Conway's Cincinnati Dial appeared in 1860.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-2-m-50",
+      "question": "Arrange the following Transcendentalist-era books and essays in strict chronological order:\n1. Emerson's 'The American Scholar'\n2. Margaret Fuller's Summer on the Lakes in 1843\n3. Thoreau's 'Resistance to Civil Government' in Aesthetic Papers\n4. Emerson, Channing, and Clarke's Memoirs of Margaret Fuller\n5. Thoreau's Walden",
+      "options": [
+        "1, 3, 2, 4, 5",
+        "2, 1, 3, 4, 5",
+        "1, 2, 4, 3, 5",
+        "1, 2, 3, 4, 5"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'The American Scholar' appeared in 1837, Summer on the Lakes in 1844, 'Resistance to Civil Government' in 1849, Fuller's Memoirs in 1852, and Walden in 1854.",
+      "topic": "philosophy",
+      "topicId": "transcendentalism",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    }
+  ]
+}

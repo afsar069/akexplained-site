@@ -1,0 +1,874 @@
+{
+  "setId": "american-colonial-set-2",
+  "rev": 1,
+  "age": "american-colonial",
+  "ageName": "Colonial and Early National Period",
+  "setNumber": 2,
+  "setName": "Early prose and Puritan writing",
+  "notes": "/notes/american-colonial/",
+  "notesTitle": "Colonial and Early National American Literature — the full notes",
+  "topics": {
+    "smith": "John Smith",
+    "bradford": "William Bradford",
+    "rowlandson": "Mary Rowlandson",
+    "mather": "Cotton Mather",
+    "edwards": "Jonathan Edwards",
+    "puritanism": "Puritanism & Jeremiad"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Publication histories, theological debates, multi-statement comparisons, assertions, and chronologies in early American prose.",
+  "questions": [
+    {
+      "id": "american-colonial-set-2-m-01",
+      "question": "Before arriving in Virginia in 1607, where did John Smith fight as a soldier of fortune around 1602, leading to his capture and later escape from Constantinople?",
+      "options": [
+        "In Austria against the Turks",
+        "In Ireland under the Earl of Essex",
+        "In Scotland during the Bishops' Wars",
+        "In the Caribbean against Spanish privateers"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Smith fought with the Austrian army against the Turks in 1602, was captured and sent to Constantinople, and escaped around 1604.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-02",
+      "question": "Who arrived at Jamestown in January 1608 just in time to rescue John Smith from imprisonment and execution by rival council members?",
+      "options": [
+        "Sir Ferdinando Gorges",
+        "Captain Christopher Newport",
+        "Governor Thomas Dale",
+        "Sir Walter Raleigh"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Captain Christopher Newport returned to Jamestown in January 1608 and rescued Smith from rival councilors who had imprisoned him and threatened his execution.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-03",
+      "question": "Which prominent English colonizer and patron supported John Smith's later New England ventures after Smith's 1614 survey?",
+      "options": [
+        "Lord Baltimore",
+        "William Penn",
+        "Sir Ferdinando Gorges",
+        "John Locke"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sir Ferdinando Gorges patronized Smith in England, though Smith's attempts to return to New England in 1615 and 1617 failed.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-04",
+      "question": "Which 1626 instructional manual by John Smith was expanded the following year as A Sea Grammar (1627)?",
+      "options": [
+        "A Description of New England",
+        "New England's Trials",
+        "A Map of Virginia",
+        "An Accidence or the Path-way to Experience, Necessary for All Young Sea-men"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Smith published An Accidence or the Path-way to Experience (1626) and enlarged it into A Sea Grammar (1627).",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-05",
+      "question": "Consider these statements about John Smith's writings:\n(I) His 1608 A True Relation omitted the Pocahontas rescue.\n(II) The Pilgrims hired him as their guide for the 1620 voyage.\n(III) A Description of New England (1616) grew from his 1614 survey.\nWhich statements are true?",
+      "options": [
+        "(I) and (III) only",
+        "(I) and (II) only",
+        "(II) and (III) only",
+        "(I), (II), and (III)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements (I) and (III) are true. Statement (II) is false because the Puritans rejected Smith's offer to serve as their guide, preferring his maps and books instead.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-06",
+      "question": "Assertion (A): John Smith's Generall Historie (1624) was written entirely from scratch.\nReason (R): Smith compiled and revised his earlier tracts alongside other colonists' accounts.\nWhich option is correct?",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "(A) is false, but (R) is true",
+        "(A) is true, but (R) is false",
+        "Both (A) and (R) are false"
+      ],
+      "correct_option_id": 1,
+      "explanation": "(A) is false because the Generall Historie was not written entirely from scratch; (R) is true because Smith compiled and adapted his earlier writings and other witnesses' accounts.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-07",
+      "question": "Which option gives the chronological order of John Smith's publications?\n(1) A Map of Virginia\n(2) A True Relation\n(3) The Generall Historie of Virginia, New-England, and the Summer Isles\n(4) A Description of New England",
+      "options": [
+        "(1), (2), (4), (3)",
+        "(2), (4), (1), (3)",
+        "(2), (1), (4), (3)",
+        "(2), (1), (3), (4)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Smith published A True Relation in 1608, A Map of Virginia in 1612, A Description of New England in 1616, and The Generall Historie in 1624.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-08",
+      "question": "Match John Smith's publications (List I) with their years of first publication (List II):\nList I:\n(a) New England's Trials\n(b) A Sea Grammar\n(c) The True Travels\n(d) Advertisements for the Unexperienced Planters\n\nList II:\n(i) 1627\n(ii) 1630\n(iii) 1631\n(iv) 1620",
+      "options": [
+        "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
+        "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)",
+        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+        "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "New England's Trials appeared in 1620, A Sea Grammar in 1627, The True Travels in 1630, and Advertisements for the Unexperienced Planters in 1631.",
+      "topic": "smith",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-09",
+      "question": "Which Separatist elder led the Scrooby-area congregation that Bradford joined in his youth before emigrating to Holland?",
+      "options": [
+        "William Brewster",
+        "John Carver",
+        "Myles Standish",
+        "Edward Winslow"
+      ],
+      "correct_option_id": 0,
+      "explanation": "As a youth in Yorkshire, Bradford joined the Separatist congregation led by William Brewster, with whom he emigrated to Amsterdam and Leyden.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-10",
+      "question": "What financial arrangement did Bradford and seven other Pilgrims make in 1627 with four London merchants to pay off the Plymouth Colony's £1,800 debt?",
+      "options": [
+        "They sold the colony's charter to the Massachusetts Bay Company",
+        "They formed the 'Undertakers' to assume the debt in exchange for a six-year monopoly of trade",
+        "They petitioned Parliament for an emergency royal grant",
+        "They levied a property tax on all New England Congregational churches"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In 1627 Bradford and seven other Pilgrims, joined by four London merchants as 'Undertakers', assumed the £1,800 debt in return for a six-year trade monopoly.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-11",
+      "question": "Which three seventeenth- and eighteenth-century New England historians drew on William Bradford's unpublished manuscript before it disappeared during the Revolutionary War?",
+      "options": [
+        "John Smith, Edward Johnson, and Samuel Sewall",
+        "Increase Mather, Jonathan Edwards, and Benjamin Franklin",
+        "Nathaniel Morton, Thomas Prince, and Thomas Hutchinson",
+        "John Cotton, Richard Mather, and Roger Williams"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Bradford's nephew Nathaniel Morton (in New Englands Memoriall), Thomas Prince, and Thomas Hutchinson all used the manuscript before its wartime disappearance.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-12",
+      "question": "Where was the missing manuscript of William Bradford's History of Plimmoth Plantation rediscovered in 1855 before being returned to Massachusetts?",
+      "options": [
+        "In the Bodleian Library, Oxford",
+        "In the Guildhall Library, London",
+        "In the archives of Leyden University",
+        "In the Bishop of London's library at Fulham"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The manuscript was discovered in the Bishop of London's library in 1855, enabling its full publication in 1856 and eventual return to Massachusetts.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-13",
+      "question": "Consider these statements about Bradford's History of Plimmoth Plantation:\n(I) Bradford began writing it around 1630.\n(II) Book I traces the Separatists through the Mayflower voyage.\n(III) Book II covers 1620-1646 in annals written between 1646 and 1650.\nWhich statements are true?",
+      "options": [
+        "(I), (II), and (III)",
+        "(I) and (II) only",
+        "(II) and (III) only",
+        "(I) and (III) only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three statements are accurate: Bradford began the History c. 1630, devoted Book I to the Separatist background and voyage, and wrote Book II's annals (1620-1646) in 1646-1650.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-14",
+      "question": "Evaluate these statements about William Bradford's lesser-known writings:\n(I) His 1648 Dialogue between 'young men' and 'Ancient men' explains Separatist church principles.\n(II) His late poems include 'A Word to New Plymouth' and 'Of Boston in New-England'.\nWhich of the above is/are true?",
+      "options": [
+        "Only (I) is true",
+        "Both (I) and (II) are true",
+        "Only (II) is true",
+        "Neither (I) nor (II) is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements are true: Bradford wrote the 1648 Dialogue on Separatist principles and composed late verses such as 'A Word to New Plymouth' and 'Of Boston in New-England'.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-15",
+      "question": "Assertion (A): Bradford's History was widely printed in seventeenth-century London.\nReason (R): Though used in manuscript by Morton, Prince, and Hutchinson, the complete History was first published in 1856.\nWhich option is correct?",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is false, but (R) is true",
+        "(A) is true, but (R) is false"
+      ],
+      "correct_option_id": 2,
+      "explanation": "(A) is false because the History remained in manuscript until the nineteenth century; (R) is true and explains why only a few historians read it earlier.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-16",
+      "question": "Which option gives the chronological order of these events in Bradford's career?\n(1) Separatist congregation moves to Leyden\n(2) Election as governor of Plymouth Colony\n(3) Addition of the Mayflower passenger list to the History\n(4) Rediscovery of the History manuscript in London",
+      "options": [
+        "(1), (2), (4), (3)",
+        "(2), (1), (3), (4)",
+        "(1), (3), (2), (4)",
+        "(1), (2), (3), (4)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The sequence is: move to Leyden (1609), election as Plymouth governor (1621), addition of the passenger list (1651), and rediscovery in London (1855).",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-17",
+      "question": "Match the Plymouth Colony document or event (List I) with its date (List II):\nList I:\n(a) Departure of the Mayflower from Plymouth, England\n(b) Drafting of the Mayflower Compact\n(c) Publication of Mourt's Relation\n(d) First complete publication of History of Plimmoth Plantation\n\nList II:\n(i) 1622\n(ii) September 16, 1620\n(iii) 1856\n(iv) November 11, 1620",
+      "options": [
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+        "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
+        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Mayflower sailed from Plymouth, England on September 16, 1620; the Compact was drafted November 11, 1620; Mourt's Relation appeared in 1622; and Bradford's complete History appeared in 1856.",
+      "topic": "bradford",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-18",
+      "question": "What happened to the earliest edition of Mary Rowlandson's captivity narrative in 1682?",
+      "options": [
+        "It was suppressed by Cotton Mather",
+        "It was lost, leaving the Cambridge second issue as the oldest surviving text",
+        "It was serialized in Publick Occurrences",
+        "It was published posthumously in 1750"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The first edition of Rowlandson's narrative (1682) is lost; the earliest surviving text is the second edition printed at Cambridge later in 1682.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-19",
+      "question": "Which eighteenth-century writer later collected Entertaining Passages Relating to King Philip's War (1716), in the same historical tradition of colonial conflict accounts as Rowlandson's narrative?",
+      "options": [
+        "Samuel Sewall",
+        "Benjamin Tompson",
+        "Thomas Church",
+        "Robert Calef"
+      ],
+      "correct_option_id": 2,
+      "explanation": "While Benjamin Tompson wrote verse on King Philip's War and Mary Rowlandson recounted her captivity, Thomas Church compiled Entertaining Passages Relating to King Philip's War (1716).",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-20",
+      "question": "Which stylistic quality characterizes Mary Rowlandson's 1682 narrative?",
+      "options": [
+        "Ornate Latinate periods modeled on Ciceronian rhetoric",
+        "Mock-heroic couplets imitating neoclassical satire",
+        "Epistolary sentimentality borrowed from Richardson",
+        "Pure, idiomatic, sinewy English prose"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Rowlandson's narrative is noted for its pure, idiomatic, sinewy English prose depicting frontier danger, captivity, and scriptural faith.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-21",
+      "question": "Consider these statements about Mary Rowlandson:\n(I) Her father, John White, was a wealthy proprietor of Lancaster, Massachusetts.\n(II) Her narrative was reprinted roughly 30 times.\n(III) It shows both the settlers' contempt for the Indians and her reliance on the Bible.\nWhich statements are true?",
+      "options": [
+        "(I), (II), and (III)",
+        "(I) and (II) only",
+        "(II) and (III) only",
+        "(I) and (III) only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three statements accurately reflect Mary Rowlandson's biography and the reception and content of her 1682 captivity narrative.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-22",
+      "question": "Assertion (A): Mary Rowlandson's 1682 narrative remained an obscure local pamphlet rarely read outside Lancaster.\nReason (R): The Sovereignty & Goodness of God was reprinted approximately thirty times.\nWhich option is correct?",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "(A) is false, but (R) is true",
+        "(A) is true, but (R) is false",
+        "Both (A) and (R) are false"
+      ],
+      "correct_option_id": 1,
+      "explanation": "(A) is false because the book achieved wide popularity; (R) is true because it went through roughly thirty editions and reprints.",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-23",
+      "question": "Match the colonial writers on King Philip's War or New England captivity (List I) with their works (List II):\nList I:\n(a) Mary Rowlandson\n(b) Benjamin Tompson\n(c) Thomas Church\n(d) James Fenimore Cooper\n\nList II:\n(i) The Wept of Wish-ton-Wish\n(ii) Entertaining Passages Relating to King Philip's War\n(iii) The Sovereignty & Goodness of God\n(iv) New Englands Crisis",
+      "options": [
+        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
+        "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Rowlandson wrote The Sovereignty & Goodness of God (1682); Benjamin Tompson wrote New Englands Crisis (1676); Thomas Church collected Entertaining Passages (1716); Cooper wrote The Wept of Wish-ton-Wish (1829).",
+      "topic": "rowlandson",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-24",
+      "question": "In the general introduction to Magnalia Christi Americana (1702), which epic opening line echoes Virgil's Aeneid?",
+      "options": [
+        "'Of Man's first disobedience, and the fruit...'",
+        "'Arms and the Puritan I sing, who first from England's shore...'",
+        "'To vindicate the ways of New England to the world...'",
+        "'I write the wonders of the Christian religion, flying from the deprivations of Europe, to the American strand...'"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Cotton Mather opens Magnalia Christi Americana with the epic declaration: 'I write the wonders of the Christian religion, flying from the deprivations of Europe, to the American strand...'.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-25",
+      "question": "Which 1721 work by Cotton Mather sought to reconcile Newtonian science with religious faith?",
+      "options": [
+        "The Christian Philosopher",
+        "Manductio ad Ministerium",
+        "Memorable Providences",
+        "Some Few Remarks upon a Scandalous Book"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Christian Philosopher (1721) argued that natural science and rational inquiry confirm rather than undermine Christian faith.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-26",
+      "question": "Which 1726 manual by Cotton Mather offered advice and reading guidance to young candidates for the ministry?",
+      "options": [
+        "Pietas in Patriam",
+        "Manductio ad Ministerium",
+        "Bonifacius",
+        "The Negro Christianized"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Manductio ad Ministerium (1726) was Mather's handbook of intellectual and pastoral counsel for young ministers.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-27",
+      "question": "Which royal governor of the Dominion of New England did Cotton Mather oppose in a 1689 manifesto, while Increase Mather negotiated a new charter in London?",
+      "options": [
+        "Sir William Phips",
+        "Thomas Hutchinson",
+        "Sir Edmund Andros",
+        "John Endecott"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Cotton Mather drafted the 1689 manifesto against Governor Sir Edmund Andros while Increase Mather worked in London to secure a new Massachusetts charter.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-28",
+      "question": "What massive, unpublished scholarly work by Cotton Mather remained in manuscript as a lifelong biblical commentary?",
+      "options": [
+        "Psalterium Americanum",
+        "Magnalia Christi Americana",
+        "A Brand Pluck'd Out of the Burning",
+        "Biblia Americana"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Biblia Americana was Cotton Mather's vast biblical commentary, left unpublished in manuscript.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-29",
+      "question": "Consider these statements about Cotton Mather's Magnalia Christi Americana (1702):\n(I) Books II and III contain biographies of governors and sixty divines.\n(II) Book IV gives an account of Harvard College.\n(III) Book VI records 'remarkable providences' in the colonies.\nWhich statements are true?",
+      "options": [
+        "(I), (II), and (III)",
+        "(I) and (II) only",
+        "(II) and (III) only",
+        "(I) and (III) only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three statements accurately describe the seven-part structure of Magnalia Christi Americana.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-30",
+      "question": "Evaluate these statements about Increase Mather (1639-1723):\n(I) He served as acting president and Rector of Harvard College from 1685 to 1701.\n(II) He organized a society in Massachusetts to discuss scientific matters.\nWhich of the above is/are true?",
+      "options": [
+        "Only (I) is true",
+        "Both (I) and (II) are true",
+        "Only (II) is true",
+        "Neither (I) nor (II) is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements are true: Increase Mather led Harvard from 1685 to 1701 while encouraging scientific study and organizing a Boston scientific society.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-31",
+      "question": "Assertion (A): Cotton Mather's Bonifacius (1710) anticipated Benjamin Franklin's pragmatic civic spirit.\nReason (R): Bonifacius proposed the systematic transaction of good deeds and was admired by Franklin.\nWhich option is correct?",
+      "options": [
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is false, but (R) is true",
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "(A) is true, but (R) is false"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both (A) and (R) are true, and (R) explains why Franklin praised Bonifacius (Essays to Do Good) as a model for practical benevolence.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-32",
+      "question": "Which option gives the chronological order of these works by Cotton Mather?\n(1) The Wonders of the Invisible World\n(2) Bonifacius (Essays to Do Good)\n(3) Magnalia Christi Americana\n(4) The Christian Philosopher",
+      "options": [
+        "(1), (2), (3), (4)",
+        "(3), (1), (2), (4)",
+        "(1), (3), (4), (2)",
+        "(1), (3), (2), (4)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The chronological order is The Wonders of the Invisible World (1693), Magnalia Christi Americana (1702), Bonifacius (1710), and The Christian Philosopher (1721).",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-33",
+      "question": "Match Cotton Mather's works (List I) with their primary subject or occasion (List II):\nList I:\n(a) Magnalia Christi Americana\n(b) The Wonders of the Invisible World\n(c) Pietas in Patriam\n(d) Sentiments on the Small Pox Inoculated\n\nList II:\n(i) Defense of medical inoculation\n(ii) Ecclesiastical history of New England\n(iii) Salem witchcraft trials\n(iv) Biography of Governor Sir William Phips",
+      "options": [
+        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
+        "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
+        "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Magnalia Christi Americana is the ecclesiastical history; The Wonders of the Invisible World treats the Salem trials; Pietas in Patriam is the life of Phips; Sentiments defends inoculation.",
+      "topic": "mather",
+      "topicId": "cotton-mather",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-34",
+      "question": "Which religious controversy did Jonathan Edwards combat in Freedom of Will (1754) by defending the Calvinist doctrine of necessity?",
+      "options": [
+        "Quakerism",
+        "Arminianism",
+        "Antinomianism",
+        "Deism"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Edwards wrote Freedom of Will (1754) specifically to uphold predestined necessity against Arminian notions of self-determining free will.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-35",
+      "question": "In Freedom of Will (1754), how does Jonathan Edwards define 'freedom' or 'liberty'?",
+      "options": [
+        "The capacity of the soul to suspend all desires indefinitely",
+        "The absence of divine foreknowledge in human affairs",
+        "The power, opportunity, or advantage that anyone has to do as he pleases",
+        "The innate moral sense implanted by social custom"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edwards defines freedom as 'The power, opportunity, or advantage, that any one has to do as he pleases', arguing that volitions are nonetheless caused by the strongest motive.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-36",
+      "question": "Who led the liberal 'Old Lights' of Boston in opposing the emotional excesses of the Great Awakening, in contrast to Jonathan Edwards's 'New Lights'?",
+      "options": [
+        "George Whitefield",
+        "Gilbert Tennent",
+        "Eleazar Wheelock",
+        "Charles Chauncey"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Charles Chauncey led the Boston Old Lights against the New Lights of western Massachusetts who followed Edwards's theology.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-37",
+      "question": "Which 1751 publication by Jonathan Edwards marked his departure from his Northampton congregation after twenty-three years of ministry?",
+      "options": [
+        "Farewell Sermon",
+        "A Divine and Supernatural Light",
+        "Sinners in the Hands of an Angry God",
+        "Original Sin Defended"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After his dismissal in 1750, Edwards preached and published his Farewell Sermon (1751) before moving to Stockbridge.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-38",
+      "question": "Whom did Jonathan Edwards marry in 1727, a New Haven woman celebrated for her spiritual sensitivity?",
+      "options": [
+        "Anne Dudley",
+        "Sarah Pierpont",
+        "Mary White",
+        "Mercy Otis"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jonathan Edwards married Sarah Pierpont in 1727, shortly after becoming his grandfather's colleague at Northampton.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-39",
+      "question": "Which New England college was founded as a result of renewed missionary work among Native Americans sparked by the Great Awakening, in which Eleazar Wheelock was active?",
+      "options": [
+        "Harvard College",
+        "Williams College",
+        "Dartmouth College",
+        "Amherst College"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Missionary activity among Native Americans during the Great Awakening, led by figures like Eleazar Wheelock, led to the founding of Dartmouth College (while New Side Presbyterians helped found Princeton).",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-40",
+      "question": "Consider these statements about Edwards's Sinners in the Hands of an Angry God (1741):\n(I) It was delivered at Enfield and published in 1741.\n(II) Its tone is calm and detached, avoiding emotional appeal.\n(III) It expounds God's vindictive justice and human corruption.\nWhich statements are true?",
+      "options": [
+        "(I) and (II) only",
+        "(II) and (III) only",
+        "(I), (II), and (III)",
+        "(I) and (III) only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements (I) and (III) are true. Statement (II) is false because the sermon is renowned as a fervid, imprecatory address with vivid effect during the Great Awakening.",
+      "topic": "edwards",
+      "topicId": "sinners-in-the-hands-of-an-angry-god",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-41",
+      "question": "Evaluate these statements about Jonathan Edwards's late career:\n(I) At Stockbridge (1751-1758), he wrote Freedom of Will (1754) and Original Sin Defended (1758).\n(II) In 1758 he became president of the College of New Jersey, dying two months later.\nWhich of the above is/are true?",
+      "options": [
+        "Both (I) and (II) are true",
+        "Only (I) is true",
+        "Only (II) is true",
+        "Neither (I) nor (II) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true: Edwards wrote his greatest theological treatises during his Stockbridge years and died in March 1758 shortly after assuming the presidency of the College of New Jersey.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-42",
+      "question": "Assertion (A): In Freedom of Will (1754), Edwards defended an independent 'liberty of choice'.\nReason (R): Edwards argued that every volition has a cause, namely the strongest motive.\nWhich option is correct?",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "(A) is false, but (R) is true",
+        "(A) is true, but (R) is false",
+        "Both (A) and (R) are false"
+      ],
+      "correct_option_id": 1,
+      "explanation": "(A) is false because Edwards explicitly rejected any independent liberty of choice; (R) is true because he argued that the strongest motive in the mind's view determines the will.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-43",
+      "question": "Which option gives the chronological order of these milestones in Jonathan Edwards's career?\n(1) Graduation from Yale\n(2) Delivery of Sinners in the Hands of an Angry God\n(3) Publication of A Faithful Narrative\n(4) Dismissal from Northampton",
+      "options": [
+        "(1), (2), (3), (4)",
+        "(3), (1), (2), (4)",
+        "(1), (3), (2), (4)",
+        "(1), (3), (4), (2)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edwards graduated from Yale in 1720, published A Faithful Narrative in 1737, delivered Sinners in 1741, and was dismissed from Northampton in 1750.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-44",
+      "question": "Match the figure associated with the Great Awakening (List I) with his denomination or faction (List II):\nList I:\n(a) Theodore Frelinghuysen\n(b) Gilbert Tennent\n(c) Jonathan Edwards\n(d) Charles Chauncey\n\nList II:\n(i) New Jersey Presbyterian (New Side)\n(ii) Boston Congregationalist (Old Lights)\n(iii) New Jersey Dutch Reformed Church\n(iv) Western Massachusetts Congregationalist (New Lights)",
+      "options": [
+        "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)",
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+        "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Frelinghuysen was Dutch Reformed in New Jersey; Tennent was a New Side Presbyterian; Edwards led the western Massachusetts New Lights; Chauncey led the Boston Old Lights.",
+      "topic": "edwards",
+      "topicId": "jonathan-edwards",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-45",
+      "question": "Which 1708 ecclesiastical platform in Connecticut moved closer to Presbyterianism, whereas Massachusetts churches had rejected higher church assemblies in 1705 due to John Wise's opposition?",
+      "options": [
+        "The Saybrook Platform",
+        "The Cambridge Platform",
+        "The Westminster Confession",
+        "The Savoy Declaration"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 1708 the Saybrook Platform in Connecticut tended toward Presbyterian church assemblies, unlike Massachusetts where John Wise's democratic opposition defeated a 1705 proposal.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-46",
+      "question": "Which two English Puritan theologians—alongside early New England ministers—articulated the 'Covenant Theology' holding that God made a covenant of works with Adam and a covenant of grace with Abraham?",
+      "options": [
+        "Richard Hooker and Lancelot Andrewes",
+        "William Perkins and William Ames",
+        "John Bunyan and Richard Baxter",
+        "George Fox and William Penn"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In the writings of English Puritans William Perkins and William Ames and early New England divines, Covenant Theology framed salvation through the covenants of works and grace.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-47",
+      "question": "Which 1653/1654 chronicle by Edward Johnson depicted New England's settlement from 1628 to 1652 as a spiritual crusade by 'soldiers of Christ'?",
+      "options": [
+        "History of New-England (Magnalia)",
+        "New Englands Memoriall",
+        "The Wonder-Working Providence of Sions Saviour in New England",
+        "A Relation of the Troubles"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edward Johnson's The Wonder-Working Providence of Sions Saviour in New England (published 1653, dated 1654) celebrates New England's settlement as a divine crusade.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-48",
+      "question": "Consider these statements about New England Puritan education and toleration:\n(I) Puritans fostered education so clergy and laity could read the Bible.\n(II) Boston Latin School (1635) and Harvard (1636) were early foundations.\n(III) Early Massachusetts Bay freely tolerated Quakers and Roger Williams.\nWhich statements are true?",
+      "options": [
+        "(I) and (III) only",
+        "(II) and (III) only",
+        "(I), (II), and (III)",
+        "(I) and (II) only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements (I) and (II) are true. Statement (III) is false because early theocratic rule in Boston did not tolerate nonconformists such as Anne Hutchinson, Roger Williams, and the Quakers.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-49",
+      "question": "Match the colonial institution, group, or text (List I) with its distinction (List II):\nList I:\n(a) The Bay Psalm Book (1640)\n(b) The New England Primer\n(c) The Half-Way Covenant (1662)\n(d) Separatists\n\nList II:\n(i) Split from the Established Church of England to form independent congregations\n(ii) First full book printed in the English colonies\n(iii) Revised Congregational church membership rules for third-generation children\n(iv) Calvinist schoolbook with rhymed alphabet couplets",
+      "options": [
+        "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
+        "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
+        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+        "(a)-(i), (b)-(iv), (c)-(iii), (d)-(ii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Bay Psalm Book (1640) was the first full book printed in the English colonies; The New England Primer was the rhymed Calvinist schoolbook; the Half-Way Covenant revised membership; Separatists split from the Church of England.",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-colonial-set-2-m-50",
+      "question": "Which option gives the chronological order of these milestones in New England Puritanism?\n(1) Founding of Harvard College\n(2) Adoption of the Cambridge Platform\n(3) Approval of the Half-Way Covenant\n(4) Adoption of the Saybrook Platform",
+      "options": [
+        "(1), (3), (2), (4)",
+        "(1), (2), (3), (4)",
+        "(2), (1), (3), (4)",
+        "(1), (2), (4), (3)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The chronological sequence is: founding of Harvard (1636), Cambridge Platform (1648/1649), Half-Way Covenant (1662), and Saybrook Platform (1708).",
+      "topic": "puritanism",
+      "topicId": "american-colonial",
+      "periodId": "american-colonial",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    }
+  ]
+}
