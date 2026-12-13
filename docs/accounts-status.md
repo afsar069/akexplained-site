@@ -4,6 +4,10 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
+## Adaptive disabled production endpoint — 2026-12-13
+
+PR #398's disabled-endpoint milestone is verified. Saved-token Management API access succeeded; `adaptive-tracking` version 1 was deployed from feature `3f748f2` with all release flags unset (default-off). Credential-free POST and OPTIONS both returned HTTP 503, `adaptive tracking disabled`, and private/no-store at 10:27 IST. Seven existing functions remain unchanged. No migration, pilot activation or main merge occurred; the legacy Pages deployment still serves production. Next is the pinned additive migration/reconciliation sequence with the endpoint disabled. [Deployment evidence, scoped credential limitation and exact next action](adaptive-tracking-phase11.md#phase-12-disabled-production-endpoint-verified--2026-12-13).
+
 ## Adaptive release scope review — 2026-12-12
 
 Handoff candidate added on the feature branch. Default-off production Edge, opt-in account pilot, shared leaderboard, and after-save pause are reviewed separately from the disabled hosted staging endpoint. A paused account attempt remains readable and legacy writing keeps its existing behavior. See [verification and next action](adaptive-tracking-phase11.md#production-transport-writer-handoff-and-recovery-candidate--2026-12-12). Production activation requires explicit owner approval.
