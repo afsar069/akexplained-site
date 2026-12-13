@@ -28,7 +28,32 @@ Owner agreed to start the scoped plan. The first Android CBT implementation and 
 
 [Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
-_Last updated: 2026-12-13 (Android Article Reading — publication approved)_
+_Last updated: 2026-12-13 (Android Article Reading polish — publication approved)_
+
+## Android Article Reading polish — 2026-12-13 (publication approved)
+
+- Refined all `/notes/...` article reading pages (`layout: base.njk`,
+  `body.android-article-page`) strictly for the Play Store TWA package
+  (`html.ak-android`, up to 1023px) on branch `android-article-polish`, leaving
+  desktop/mobile Chrome website and standalone PWA untouched:
+  - Kept the article heading (`h1`) visible on all `body.android-article-page`
+    templates (including articles without `hero_image` such as
+    `/notes/literary-theory-deconstruction/`) and hid the subtitle (`p.lede`),
+    eyebrow, and `UGC-NET / PGT / MA / BA / STATE PSC` exam tag pills so the
+    hero consistently shows artwork (when present), heading, read time/date,
+    and `Share` / `Print`. (`637` links verified across 4 article routes, `0`
+    broken, `h1Visible: true` everywhere.)
+  - Fixed Mind map contrast (`#article-study-map-title`) where the generic
+    article `h2` color had overridden `.study-map-hub` styling: now dark forest
+    green background with bright gold heading and white title.
+  - Converted **Related articles** from plain list rows into full-width
+    single-row horizontal 3D buttons (`.rellist a`).
+  - Converted **Download important books for NET**, **Need guidance? Contact
+    here** (slimmer dark teal bar), and single-line **Your progress** / **Create
+    a free account** into uniform full-width horizontal 3D buttons (`a.railbox`).
+- Owner approved the updated screenshots on 2026-12-13 and authorized merging
+  `android-article-polish` to `main` for the Android app. Next: Priority Page 3
+  (MCQ Hub & Set List).
 
 ## Android Article Reading — 2026-12-13 (publication approved)
 
