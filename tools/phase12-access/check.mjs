@@ -28,6 +28,13 @@ const steps = Object.freeze({
     ledger: 'e63838a3c864bc81e6264d4a92f6529def0cb19a10291a1b8f413589d090c37e',
     count: 40,
     state: "to_regclass('adaptive_private.gated_publishing_config') is not null and to_regclass('adaptive_private.legacy_answer_evidence') is null"
+  },
+  4: {
+    file: '20261209123735_adaptive_history_candidate.sql',
+    hash: '872ad26df3b26124e62e29a4374a23b352d14f54052de2e0d31a3d2c10bc3544',
+    ledger: '94695834d1022dcc5f1105106a5fa5c85329185beb90c4deb0be2f3fc725b252',
+    count: 41,
+    state: "to_regclass('adaptive_private.legacy_answer_evidence') is not null and to_regclass('adaptive_private.selected_manifests') is null"
   }
 });
 const digest = data => createHash('sha256').update(data).digest('hex');
