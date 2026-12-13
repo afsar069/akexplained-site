@@ -65,7 +65,7 @@ export function requirePass(value, stage) {
   if (!value) throw new Error(stage);
 }
 
-export async function checkWeb(request=fetch) {
+export async function checkWeb(request=fetch,mainSha='4609f5fb0ca5a3a934c9b1af3ceab06976c45de9') {
   const options = {redirect:'error',credentials:'omit',cache:'no-store'};
   async function get(url,stage,method='GET') {
     try {
@@ -73,7 +73,7 @@ export async function checkWeb(request=fetch) {
     } catch { throw new Error(stage); }
   }
   const main = await get('https://api.github.com/repos/afsar069/akexplained-site/git/ref/heads/main','MAIN_NETWORK');
-  requirePass(main.status===200 && (await main.json()).object?.sha==='4609f5fb0ca5a3a934c9b1af3ceab06976c45de9','MAIN_PIN');
+  requirePass(main.status===200 && (await main.json()).object?.sha===mainSha,'MAIN_PIN');
   const site = await get('https://akexplained.com/','LEGACY_NETWORK');
   requirePass(site.status===200 && /AK Explained/i.test(await site.text()),'LEGACY_SITE');
   const edge = await get('https://almlqoxcyzwieuwrgwry.supabase.co/functions/v1/adaptive-tracking',
