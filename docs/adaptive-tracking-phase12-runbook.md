@@ -28,6 +28,8 @@ The December 13 read-only preflight matched the deployment, code, catalogue and 
 
 ## Resume at the migration access gate
 
+The [Windows access check](../tools/phase12-access/README.md) automates the initial connection, history fetch, file selection and dry run on the owner's existing backup PC. It uses the production Session pooler on port 5432 and an encrypted V drive. It can only preview the first file. Share only the result marker. A successful preview establishes that local path and does not give a Cloud task a database connection. Keep the fetched history private and recheck the live preflight before any actual apply.
+
 The approved gated fingerprint uses **both** ordering columns and an empty separator. The December 13 live result matched the pin above. Reuse this aggregate query for drift checks. Ordering by set ID alone leaves tied levels in an unspecified order.
 
 ```sql

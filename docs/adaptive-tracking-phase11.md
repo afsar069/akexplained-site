@@ -497,3 +497,13 @@ Reused [verification report 7666833538](https://github.com/afsar069/akexplained-
 | 8. Handover | [Exact fingerprint SQL and scoped CLI resume steps](adaptive-tracking-phase12-runbook.md#resume-at-the-migration-access-gate). Resume with a trusted production PostgreSQL operator connection. Verify a one-file dry run before applying anything. |
 
 No production writes, flag changes, deployments, merge or additional expenditure in this continuation. The database pause control is part of migration 10 and does not exist yet. The Edge master remains off.
+
+#### Phase 12 owner-local access check prepared
+
+December 13, 2026. Resumed [PR #398](https://github.com/afsar069/akexplained-site/pull/398) at `32a0225` on `feature/adaptive-tracking-engine`. The Cloud credential still returned HTTP 403 for migration listing and database reads. Edge secret-name inventory returned 200 with no release settings. The separate connected read confirmed the unchanged 38-version digest, all entries with SQL and standard names, and no adaptive schema. Reused the catalogue and disabled endpoint evidence above. No production migration, backfill, freeze, activation, merge or added spend.
+
+Prepared [the local access check](../tools/phase12-access/README.md) for the same Windows PC and encrypted volume used for backup. The helper validates the production Session pooler template, keeps the password out of command arguments, checks operator privileges and ledger state, fetches private history in a fresh folder, verifies the pinned first file and requires exactly one pending migration in the official CLI dry run. It rechecks the ledger afterward. No apply mode exists. The distributed ZIP SHA-256 is `615e53ecde90873060074fdc45c427067bdfd74115f3091a6cdfacd2cec62372`.
+
+Local verification used Node 24, the official CLI 2.79.0 matching the owner's recorded version, and a disposable TLS PostgreSQL 17.11 instance with 38 synthetic migrations. The synthetic dry run selected only `20261209083417_adaptive_tracking_candidate.sql`. Server logs showed SELECTs only during the check. The wrong history and changed candidate were rejected. `node tools/phase12-access/check.test.mjs` passed for target, transport and plan guards. A simulated Linux terminal with local fixture paths verified hidden input and the success marker. Windows and the actual production dry run remain unverified.
+
+Next obtain only the local success or stop marker. Keep the current authorization boundary through the paused freeze and the one-file sequence in the [runbook](adaptive-tracking-phase12-runbook.md#resume-at-the-migration-access-gate). Production remains at 0/10 new migrations.

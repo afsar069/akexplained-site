@@ -1,0 +1,129 @@
+// Owner-local preflight only. No apply mode. Do not share the encrypted work folder.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createInterface } from 'node:readline/promises';
+
+const first = '20261209083417_adaptive_tracking_candidate.sql';
+const firstHash = '7a2b3faf587939b31b84384b943f080ebdecc8b87141228855a6f9da763d4048';
+const ledger = '1c8cebb1e98a3c39b62829642288e47aef7450ff72345864376274cefe55498c';
+const digest = data => createHash('sha256').update(data).digest('hex');
+const check = (ok, stage) => { if (!ok) throw new Error(stage); };
+
+export function sessionUrl(template) {
+  const found = /^postgresql:\/\/postgres\.almlqoxcyzwieuwrgwry:\[YOUR-(?:DATABASE-)?PASSWORD\]@(aws-\d+-[a-z0-9-]+\.pooler\.supabase\.com):5432\/postgres(?:\?sslmode=(?:require|verify-full))?$/.exec(template.trim());
+  check(found, 'POOLER_TEMPLATE');
+  return 'postgresql://postgres.almlqoxcyzwieuwrgwry@' + found[1] + ':5432/postgres?sslmode=verify-full';
+}
+
+const preflight = [
+  "select current_database()='postgres' and current_user='postgres' and not pg_is_in_recovery()",
+  "and current_setting('transaction_read_only')='off'",
+  "and has_database_privilege(current_user,current_database(),'CREATE')",
+  "and has_schema_privilege(current_user,'public','CREATE')",
+  "and has_table_privilege(current_user,'supabase_migrations.schema_migrations','INSERT') as operator_ok,",
+  "to_regnamespace('adaptive_private') is null and to_regclass('public.adaptive_attempts') is null as absent,",
+  "count(*)=38 and bool_and(coalesce(cardinality(statements),0)>0 and coalesce(name,'') ~ '^[A-Za-z0-9_-]+$') as complete,",
+  "encode(sha256(convert_to(string_agg(version,',' order by version),'UTF8')),'hex') as ledger",
+  "from supabase_migrations.schema_migrations"
+].join(' ');
+
+export function verifyPlan(output) {
+  const pending = output.match(/[A-Za-z0-9_-]+\.sql\b/gi) ?? [];
+  check(/DRY RUN/i.test(output) && /Would push these migrations/i.test(output) &&
+    pending.length===1 && pending[0]===first,'UNEXPECTED_PLAN');
+}
+
+export function dryRun({cli, url, password, root, sql, expectedLedger = ledger, env = process.env}) {
+  check(digest(sql) === firstHash, 'FILE_HASH');
+  const cwd = mkdtempSync(join(root, 'AK-Private-DryRun-'));
+  const childEnv = {PGPASSWORD:password, SUPABASE_HOME:join(cwd,'cli'), DO_NOT_TRACK:'1',
+    SUPABASE_TELEMETRY_DISABLED:'1', TEMP:cwd, TMP:cwd, TMPDIR:cwd};
+  for (const key of ['SystemRoot','WINDIR','USERPROFILE','LOCALAPPDATA','APPDATA','PATH','LANG']) {
+    if (env[key]) childEnv[key] = env[key];
+  }
+  function run(args, stage) {
+    const result = spawnSync(cli, [...args, '--db-url', url], {cwd, env:childEnv, encoding:'utf8',
+      windowsHide:true, timeout:90000, stdio:['ignore','pipe','pipe']});
+    if (result.status !== 0) {
+      const hint = /password authentication failed/i.test(result.stderr) ? '_AUTH' :
+        /certificate|x509/i.test(result.stderr) ? '_TLS' : '';
+      throw new Error(stage + hint);
+    }
+    return result;
+  }
+  function snapshot(stage) {
+    const response = run(['db','query',preflight,'--output','json'],stage);
+    const output = JSON.parse(response.stdout);
+    const rows = output.rows ?? output;
+    check(rows.length===1 && rows[0].operator_ok===true, 'OPERATOR_PRIVILEGES');
+    check(rows[0].absent===true && rows[0].complete===true && rows[0].ledger===expectedLedger,'HISTORY_DRIFT');
+  }
+  snapshot('CONNECTION');
+  run(['migration','fetch','--yes'],'FETCH');
+  const migrations = join(cwd,'supabase','migrations');
+  const versions = readdirSync(migrations,{withFileTypes:true}).map(entry=>{
+    check(entry.isFile() && /^\d{14}_[A-Za-z0-9_-]+\.sql$/.test(entry.name),'FETCHED_NAME');
+    return entry.name.slice(0,14);
+  });
+  check(versions.length===38 && digest(versions.sort().join(','))===expectedLedger,'FETCHED_HISTORY');
+  writeFileSync(join(migrations, first),sql,{flag:'wx',mode:0o600});
+  const plan = run(['db','push','--dry-run'],'PLAN');
+  verifyPlan(plan.stdout + '\n' + plan.stderr);
+  snapshot('READBACK');
+  return 'AK_PHASE12_DRY_RUN_OK | history=38 | pending=1 | first=20261209083417 | applied=0';
+}
+
+async function main() {
+  check(process.platform==='win32' && process.stdin.isTTY,'WINDOWS_CONSOLE');
+  const cli = join(process.env.LOCALAPPDATA,'SupabaseCLI','supabase.exe');
+  check(existsSync(cli),'CLI_PATH');
+  const root = 'V:\\';
+  check(existsSync(root),'MOUNT_ENCRYPTED_V');
+  const file = new URL('./' + first,import.meta.url);
+  const sql = readFileSync(existsSync(file) ? file : new URL('../../supabase/migrations/' + first,import.meta.url));
+  check(digest(sql)===firstHash,'FILE_HASH');
+  console.log('Read-only check. Use the encrypted V: drive. Keep the private work folder on V: only.');
+  const rl = createInterface({input:process.stdin,output:process.stdout,terminal:true,historySize:0});
+  let url;
+  try {
+    check((await rl.question('Type YES if V: is mounted and encrypted. ')).trim()==='YES','CANCELLED');
+    url = sessionUrl(await rl.question('Paste the Session pooler URI with its password placeholder. Press Enter. '));
+  } finally { rl.close(); }
+  // Read locally with echo off. No password in argv, output, history or working files.
+  const password = await new Promise((accept,reject)=>{
+    let value='';
+    const input=process.stdin;
+    const finish=()=>{
+      input.off('data',collect);
+      input.setRawMode(false);
+      input.pause();
+      console.log();
+    };
+    function collect(chunk) {
+      for (const c of chunk) {
+        if (c==='\r'||c==='\n') {finish();accept(value);return;}
+        if (c==='\x03'||c==='\x1b') {finish();reject(new Error('CANCELLED'));return;}
+        if (c==='\b'||c==='\x7f') value=Array.from(value).slice(0,-1).join('');
+        else if(c>=' ') value+=c;
+      }
+    }
+    input.setRawMode(true);
+    input.setEncoding('utf8');
+    input.on('data',collect);
+    input.resume();
+    process.stdout.write('Existing database password (hidden). Press Enter. ');
+  });
+  check(password.length>0,'EMPTY_INPUT');
+  console.log('Checking production access and migration history. No migrations will be applied.');
+  console.log(dryRun({cli,url,password,root,sql}));
+}
+if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+  main().catch(e=>{
+    const stage=/^[A-Z_]+$/.test(e.message) ? e.message : 'LOCAL_CHECK';
+    console.error('AK_PHASE12_STOP | ' + stage);
+    process.exitCode=1;
+  });
+}
