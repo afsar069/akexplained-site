@@ -1,6 +1,6 @@
 # The Android app — plan and handover
 
-## Article Reading (`/notes/...`) — 2026-12-13 (feature branch `android-article-page`)
+## Article Reading (`/notes/...`) — 2026-12-13 (publication approved)
 
 All 55+ markdown notes articles (`layout: base.njk`, `body.android-article-page`
 when `extras` is true) now have a dedicated TWA reading presentation scoped to
@@ -9,7 +9,7 @@ compact forest-green hero with crisp `148px` banner art, 3D `Share`/`Print`
 buttons, `#edf5ee` `On this page` card, clean white reading column, 3D quiz/FAQ
 accordions, Gold 3D `Start MCQ practice` CTA, and uniform 2-column 3D `Previous /
 Next` buttons. Shared header, bottom tabs, and browser/PWA views stay unchanged.
-Awaiting owner approval to merge to `main`.
+Owner authorized merging to `main`.
 
 ## Notes Hub (`/english-literature/`) — 2026-12-13 (publication approved)
 

@@ -4,15 +4,15 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android Article Reading — feature branch)_
+_Last updated: 2026-12-13 (Android Article Reading — publication approved)_
 
-## Android Article Reading — 2026-12-13 (feature branch, awaiting merge approval)
+## Android Article Reading — 2026-12-13 (publication approved)
 
 - Redesigned all `/notes/...` article reading pages (`layout: base.njk`,
   `body.android-article-page` when `extras` is active) strictly for the Play
   Store TWA package (`html.ak-android`, up to 1023px) on branch
   `android-article-page`, keeping the shared floating header and bottom tabs
-  untouched.
+  untouched. Owner explicitly approved merging to `main` for the app.
 - Compact forest-green `#194a35` hero card displays any `hero_image` cleanly at
   top (`148px` banner) instead of the 540px full-bleed mobile scrim, followed by
   white title, sage lede, metadata pills, and uniform `40px` 3D `Share` / `Print`
@@ -29,8 +29,8 @@ _Last updated: 2026-12-13 (Android Article Reading — feature branch)_
   `/notes/literary-theory-introduction/` checked (`0` broken); headless Chrome
   verified TWA (`320`, `360`, `390`, `768px` — `0` overflow, uniform `40px`
   `Share`/`Print` and `66`/`71px` `Prev`/`Next` heights) and Web/PWA (`390`,
-  `1280px` — original `rgb(250, 245, 233)` hero untouched). Next: owner review
-  before merging `android-article-page` to `main`.
+  `1280px` — original `rgb(250, 245, 233)` hero untouched). Next: Priority 1
+  Page 3 (MCQ Hub & Set List).
 
 ## Android Notes Hub — 2026-12-13 (publication approved)
 
