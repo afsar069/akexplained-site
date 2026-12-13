@@ -36,7 +36,7 @@ export function verifyPlan(output) {
     pending.length===1 && pending[0]===first,'UNEXPECTED_PLAN');
 }
 
-export function dryRun({cli, url, password, root, sql, expectedLedger = ledger, env = process.env}) {
+export function prepare({cli, url, password, root, sql, expectedLedger = ledger, env = process.env}) {
   check(digest(sql) === firstHash, 'FILE_HASH');
   const cwd = mkdtempSync(join(root, 'AK-Private-DryRun-'));
   const childEnv = {PGPASSWORD:password, SUPABASE_HOME:join(cwd,'cli'), DO_NOT_TRACK:'1',
@@ -54,12 +54,17 @@ export function dryRun({cli, url, password, root, sql, expectedLedger = ledger, 
     }
     return result;
   }
-  function snapshot(stage) {
-    const response = run(['db','query',preflight,'--output','json'],stage);
+  function query(statement,stage) {
+    const response = run(['db','query',statement,'--output','json'],stage);
     const output = JSON.parse(response.stdout);
     const rows = output.rows ?? output;
-    check(rows.length===1 && rows[0].operator_ok===true, 'OPERATOR_PRIVILEGES');
-    check(rows[0].absent===true && rows[0].complete===true && rows[0].ledger===expectedLedger,'HISTORY_DRIFT');
+    check(rows.length===1,stage);
+    return rows[0];
+  }
+  function snapshot(stage) {
+    const row = query(preflight,stage);
+    check(row.operator_ok===true, 'OPERATOR_PRIVILEGES');
+    check(row.absent===true && row.complete===true && row.ledger===expectedLedger,'HISTORY_DRIFT');
   }
   snapshot('CONNECTION');
   run(['migration','fetch','--yes'],'FETCH');
@@ -73,10 +78,24 @@ export function dryRun({cli, url, password, root, sql, expectedLedger = ledger, 
   const plan = run(['db','push','--dry-run'],'PLAN');
   verifyPlan(plan.stdout + '\n' + plan.stderr);
   snapshot('READBACK');
+  function verifyFiles() {
+    const files = readdirSync(migrations,{withFileTypes:true});
+    check(files.length===39 && files.every(f=>f.isFile() && /^\d{14}_[A-Za-z0-9_-]+\.sql$/.test(f.name)),
+      'DIRECTORY_DRIFT');
+    const old = files.filter(f=>f.name!==first).map(f=>f.name.slice(0,14));
+    check(old.length===38 && digest(old.sort().join(','))===expectedLedger,'FETCHED_HISTORY');
+    check(digest(readFileSync(join(migrations,first)))===firstHash,'FILE_HASH');
+  }
+  verifyFiles();
+  return {run,query,snapshot,verifyFiles};
+}
+
+export function dryRun(config) {
+  prepare(config);
   return 'AK_PHASE12_DRY_RUN_OK | history=38 | pending=1 | first=20261209083417 | applied=0';
 }
 
-async function main() {
+export async function readInputs(applyFirst=false) {
   check(process.platform==='win32' && process.stdin.isTTY,'WINDOWS_CONSOLE');
   const cli = join(process.env.LOCALAPPDATA,'SupabaseCLI','supabase.exe');
   check(existsSync(cli),'CLI_PATH');
@@ -85,11 +104,13 @@ async function main() {
   const file = new URL('./' + first,import.meta.url);
   const sql = readFileSync(existsSync(file) ? file : new URL('../../supabase/migrations/' + first,import.meta.url));
   check(digest(sql)===firstHash,'FILE_HASH');
-  console.log('Read-only check. Use the encrypted V: drive. Keep the private work folder on V: only.');
+  console.log(applyFirst ? 'PRODUCTION CHANGE. Apply migration 1 of 10 only. Keep the pilot off.' : 'Read-only check.');
+  console.log('Use the encrypted V: drive. Keep the private work folder on V: only.');
   const rl = createInterface({input:process.stdin,output:process.stdout,terminal:true,historySize:0});
   let url;
   try {
-    check((await rl.question('Type YES if V: is mounted and encrypted. ')).trim()==='YES','CANCELLED');
+    const confirmation = applyFirst ? 'APPLY 1' : 'YES';
+    check((await rl.question('Type '+confirmation+' if V: is mounted and encrypted. ')).trim()===confirmation,'CANCELLED');
     url = sessionUrl(await rl.question('Paste the Session pooler URI with its password placeholder. Press Enter. '));
   } finally { rl.close(); }
   // Read locally with echo off. No password in argv, output, history or working files.
@@ -126,8 +147,13 @@ async function main() {
     process.stdout.write('Database password > ');
   });
   check(password.length>0,'EMPTY_INPUT');
+  return {cli,url,password,root,sql};
+}
+
+async function main() {
+  const config = await readInputs();
   console.log('Checking production access and migration history. No migrations will be applied.');
-  console.log(dryRun({cli,url,password,root,sql}));
+  console.log(dryRun(config));
 }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   main().catch(e=>{

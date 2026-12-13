@@ -8,3 +8,13 @@ This check uses the Windows PC from the backup. It needs the existing Supabase C
 4. Share only the line beginning with `AK_PHASE12_`. The expected success line is `AK_PHASE12_DRY_RUN_OK | history=38 | pending=1 | first=20261209083417 | applied=0`. If you get `AK_PHASE12_STOP`, share that line only. Do not upload the working folder, screenshots, passwords or connection details.
 
 The CLI uses a private, newly created folder on V for the fetched history. Those files may contain confidential SQL. Keep them on that encrypted volume. The helper checks the original 38 timestamps, database role privileges, the absence of adaptive tables, the candidate hash, the dry-run selection and the ledger afterward. The check does not grant remote access to the PC. A successful result establishes the local preparation path only. Keep the pilot disabled.
+
+## Separate production launcher for migration 1
+
+The access launcher above stays read-only. The separate [production instructions](APPLY-1.txt) are for the approved first migration only, after a successful Windows access check. Use **Apply migration 1.cmd** once on the same PC. It runs [apply-first.mjs](apply-first.mjs). The production ZIP contains those two files, the instructions, the shared check module and only the pinned first SQL file.
+
+Before the push, the launcher checks the Session pooler host, repeats the isolated fetch and one-file dry run, verifies main, the homepage and disabled Edge response, checks catalogue and legacy prerequisites, then rechecks history and the candidate file. It uses the official CLI in that fresh folder. It compares a digest over the original versions, names and statements, verifies the new ledger entry, checks schema protections and legacy counts, then probes the public endpoints again. Public requests carry no database credentials. Count checks can stop on concurrent changes and do not establish historical reconciliation or final parity.
+
+Stop on any result, including success. The operator must inspect the live ledger, schema, grants, RLS, [provider advisors](https://supabase.com/dashboard/project/almlqoxcyzwieuwrgwry/advisors/security) and legacy health before staging file 2. A timeout or lost response can follow a commit. Never retry automatically or repair history. Keep all private folders on the encrypted volume.
+
+Run `node tools/phase12-access/check.test.mjs` and `node tools/phase12-access/apply-first.test.mjs` for offline guard tests.
