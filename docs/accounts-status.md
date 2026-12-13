@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 migration access checkpoint — 2026-12-13
 
-Production files **3/10** passed independent review. The ledger has 41 entries through `20261209110527`. Twelve adaptive tables remain empty. RLS, maintenance-only functions, service-only compatibility reads and restricted Auth grants passed. Legacy tracking and the original leaderboard remain in service. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 14:37 IST. Next use the scoped Windows package for file 4, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-3-verified).
+Production files **4/10** passed independent review. The ledger has 42 entries through `20261209123735`. Thirteen adaptive tables remain empty. RLS, the immutable selection trigger, service-only functions and restricted Auth grants passed. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 14:46 IST. Main and canonical Pages moved to `7883906` for the Android Notes Hub. The new merged-source build and links passed, with adaptive SQL, server files and catalogue unchanged. Next use the scoped Windows package for file 5, then stop for independent review. Copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-4-verified).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 
