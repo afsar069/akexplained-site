@@ -4,9 +4,11 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-## Phase 12 migration access checkpoint — 2026-12-13
+## Phase 12 paused baseline complete — 2026-12-13
 
-Production files **9/10** passed independent review. The ledger has 47 entries through `20261210082151`. Eighteen adaptive tables remain empty and ranking is unfrozen. Private display-view, Auth column scope, freeze restrictions and earlier checks passed. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 19:38 IST. A read-only same-snapshot comparison matched all 127 eligible accounts plus the signed-out case against the paused handoff projection. Next run the scoped final schema helper once, then review before copying history. Backfill, catch-up, final parity and freeze remain pending. Main and canonical Pages remain at `9b75ff4`. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-9-verified).
+All ten approved production migrations passed independent review. The ledger has 48 entries, original history intact. The secure connected operator completed the historical procedure without another Windows command. All 17,813 answers, 326 runs and 20 results reconcile with zero missing or conflicts. A fresh catch-up sweep added zero rows. The baseline froze at 19:58 IST with 17,813 marked answers. All 128 same-snapshot leaderboard comparisons and the actual public RPC matched. Accounts, profiles and passes retained their checked counts.
+
+Adaptive writes remain paused, activation time is null and there are zero adaptive attempts. Edge release flags remain unset and POST/OPTIONS returned disabled HTTP 503 at 19:59 IST. No adaptive advisor warnings or health issues. Main and canonical Pages remain at `9b75ff4`. Keep the pilot off and PR #398 draft and unmerged. [Completed evidence and remaining activation work](adaptive-tracking-phase11.md#phase-12-historical-reconciliation-and-paused-baseline-freeze).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 
