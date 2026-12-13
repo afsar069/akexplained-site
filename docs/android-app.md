@@ -1,5 +1,14 @@
 # The Android app — plan and handover
 
+## MCQ Hub (`/quizzes/mcq/...`) 3D buttons — 2026-12-13 (branch `android-mcq-hub`, awaiting approval)
+
+- Strictly scoped to `html.ak-android` (`<=1023px`) in `assets/android-home.css`:
+  upgraded `.mcq-modes` pills (compact single-row fit without scrollbar),
+  `.mcq-start` + gold `.mcq-start-go`, `.mcq-cat` cards + `Open`/`View plan`
+  buttons, `.mcq-other` cards, and live `.mcq-agecard` links to 3D buttons
+  with `:active` press animation, while preserving all layout/copy and leaving
+  browser/PWA unchanged. Not merged to `main` yet.
+
 ## Article Reading (`/notes/...`) polish — 2026-12-13 (publication approved)
 
 - Owner-requested TWA-only polish across the shared `_includes/base.njk`

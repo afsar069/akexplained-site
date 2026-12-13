@@ -341,6 +341,28 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-article-page .sn:active,
   html.ak-android body.android-article-page .rellist a:active,
   html.ak-android body.android-article-page a.railbox:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
+
+  /* MCQ Hub & category hubs (/quizzes/mcq/...): strictly scoped to ak-android TWA up to 1023px.
+     Keeps existing layout and copy intact; upgrades buttons & clickable cards to crisp 3D depth. */
+  html.ak-android body.mcq-sec-page .mcq-modes{gap:7px;padding:2px 0 4px;scrollbar-width:none}
+  html.ak-android body.mcq-sec-page .mcq-modes::-webkit-scrollbar{display:none}
+  html.ak-android body.mcq-sec-page .mcq-modes a,
+  html.ak-android body.mcq-sec-page .mcq-modes span{padding:7px 13px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font-size:13px;font-weight:700;line-height:1.15;box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page .mcq-modes span[aria-current]{background:#17685e;border-color:#12524a;border-bottom-color:#0b3832;color:#fff}
+  html.ak-android body.mcq-sec-page .mcq-start{border:1px solid #123828;border-bottom:4px solid #091d14;border-radius:14px;box-shadow:0 3px 8px rgba(10,32,22,.16);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page .mcq-start-go{background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43;box-shadow:0 2px 4px rgba(10,32,22,.2)}
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon){background:#fff;border:1px solid #bfd6ce;border-bottom:4px solid #8eb1a5;border-radius:16px;box-shadow:0 3px 8px rgba(24,47,67,.09);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon):hover{transform:none}
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon) .mcq-cat-state{min-height:36px;padding:0 18px;border-radius:10px;background:#17685e;border:1px solid #12524a;border-bottom:3px solid #0b3832;color:#fff;box-shadow:0 2px 5px rgba(10,32,22,.18);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page .mcq-cat.is-plan .mcq-cat-state{background:#fff;border:1px solid #8eb1a5;border-bottom:3px solid #699386;color:#17685e;box-shadow:0 2px 4px rgba(24,47,67,.08)}
+  html.ak-android body.mcq-sec-page .mcq-cat.is-soon{border-radius:16px}
+  html.ak-android body.mcq-sec-page .mcq-other{background:#fff;border:1px solid #bfd6ce;border-bottom:4px solid #8eb1a5;border-radius:14px;box-shadow:0 3px 7px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page .mcq-agecard:not([aria-disabled="true"]){border:1px solid #bfd6ce;border-bottom:4px solid #8eb1a5;border-radius:14px;background:#fff;box-shadow:0 3px 7px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page .mcq-modes a:active,
+  html.ak-android body.mcq-sec-page .mcq-start:active,
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon):active,
+  html.ak-android body.mcq-sec-page .mcq-other:active,
+  html.ak-android body.mcq-sec-page .mcq-agecard:not([aria-disabled="true"]):active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
 }
 @media(max-width:1023px) and (prefers-reduced-motion:reduce){
   html.ak-android body.android-notes-page .age-tile,
@@ -352,7 +374,14 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-article-page .article .quizcta .btn,
   html.ak-android body.android-article-page .sn,
   html.ak-android body.android-article-page .rellist a,
-  html.ak-android body.android-article-page a.railbox{transition:none}
+  html.ak-android body.android-article-page a.railbox,
+  html.ak-android body.mcq-sec-page .mcq-modes a,
+  html.ak-android body.mcq-sec-page .mcq-modes span,
+  html.ak-android body.mcq-sec-page .mcq-start,
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon),
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon) .mcq-cat-state,
+  html.ak-android body.mcq-sec-page .mcq-other,
+  html.ak-android body.mcq-sec-page .mcq-agecard:not([aria-disabled="true"]){transition:none}
   html.ak-android body.android-notes-page .age-tile:active,
   html.ak-android body.android-notes-page .android-notes-jump:active,
   html.ak-android body.android-notes-page .android-notes-next .card:active,
@@ -362,7 +391,12 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-article-page .article .quizcta .btn:active,
   html.ak-android body.android-article-page .sn:active,
   html.ak-android body.android-article-page .rellist a:active,
-  html.ak-android body.android-article-page a.railbox:active{transform:none}
+  html.ak-android body.android-article-page a.railbox:active,
+  html.ak-android body.mcq-sec-page .mcq-modes a:active,
+  html.ak-android body.mcq-sec-page .mcq-start:active,
+  html.ak-android body.mcq-sec-page .mcq-cat:not(.is-soon):active,
+  html.ak-android body.mcq-sec-page .mcq-other:active,
+  html.ak-android body.mcq-sec-page .mcq-agecard:not([aria-disabled="true"]):active{transform:none}
 }
 @media(max-width:359px){
   html.ak-android body .site-header{gap:5px;padding:6px 8px}
