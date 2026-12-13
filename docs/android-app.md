@@ -5,8 +5,8 @@
 The owner approved the Notes Hub Figma design (`xhFsoitAFaPQFARiR4T2hB?node-id=3-2`)
 and authorized pushing it live for the Play Store app. All 20 British ages (plus
 American and Indian English sections) render as uniform-height 3D pastel buttons
-with `:active` press animation, 3D jump pills, and bottom `← MCQs` / `American
-Literature →` buttons, strictly scoped to `html.ak-android` (<=1023px) in
+with `:active` press animation, 3D jump pills, and bottom `← MCQs` / `Literary
+Criticism →` buttons, strictly scoped to `html.ak-android` (<=1023px) in
 `assets/android-home.css` and `english-literature/index.html`. Existing shared
 header and bottom tabs stay untouched, and browser/PWA views remain unchanged.
 
