@@ -1,6 +1,6 @@
 # Adaptive Tracking Phase 12 release runbook
 
-**Owner approval recorded December 13 for candidate `397c5a9` and the controlled pilot.** The default-off production transport, allowlisted opt-in pilot and additive migration are ready on the feature branch. The owner has designated one existing administrator account, verified read-only, for the pilot. The production operator session is still needed. Production continues on the legacy writer and existing leaderboard. General rollout and account dashboard/revision UI activation are outside the approved scope. [Pilot account verification and access](adaptive-tracking-phase11.md#phase-12-pilot-account-verified--2026-12-13)
+**Current boundary, December 13.** Catalogue and disabled endpoint checks passed. Production migration access is blocked before file 1 of 10. Production continues on the legacy writer and existing leaderboard. The current authorization covers preparation through the paused baseline freeze for candidate `397c5a9`. Keep PR #398 in draft. Pilot activation and merge each require explicit approval. [Operator checkpoint](adaptive-tracking-phase11.md#phase-12-catalogue-match-and-migration-access)
 
 ## Candidate inputs and preflight
 
@@ -25,6 +25,22 @@ The December 13 read-only preflight matched the deployment, code, catalogue and 
 5b458ace047b2bd0a384d7e4ad4f80d0f6f4e2a3fd327cfb463e1bbff0d2e8d0  20261210082151_adaptive_ranking_candidate.sql
 1d895a6d2f30e9eb3626b60569ce13e85d79cffcbca56e1bb757e97ec75f2de7  20261212150142_adaptive_handoff_candidate.sql
 ```
+
+## Resume at the migration access gate
+
+The approved gated fingerprint uses **both** ordering columns and an empty separator. The December 13 live result matched the pin above. Reuse this aggregate query for drift checks. Ordering by set ID alone leaves tied levels in an unspecified order.
+
+```sql
+SELECT count(*) AS banks, count(DISTINCT (set_id, level)) AS distinct_banks,
+       md5(string_agg(md5(body::text), '' ORDER BY set_id, level)) AS gated_fingerprint
+FROM public.mcq_papers
+WHERE status = 'live';
+```
+
+1. Use a trusted operator environment with a secure PostgreSQL connection to the verified production project. Keep credentials and all fetched SQL outside the public checkout, build, logs and chat. Check the target and session permissions before running any migration. Recheck the source pins, live prerequisites, catalogue, existing site and both write gates as applicable.
+2. For the CLI route, use a new empty private Supabase work directory. Use `supabase migration fetch` there against the verified production connection. Check the fetched versions against the live ledger. At the pre-migration checkpoint all 38 entries had statements and the SHA-256 of the UTF-8 comma-joined versions in ascending order was `1c8cebb1e98a3c39b62829642288e47aef7450ff72345864376274cefe55498c`. Keep historical SQL private. Do not replay it, invent placeholder history or repair the ledger.
+3. Add only the next hash-verified candidate to that directory, initially `20261209083417_adaptive_tracking_candidate.sql`. Require `supabase db push --dry-run` to list exactly that file on the same target before applying. Stop on any discrepancy. Verify the original ledger, new version, schema, grants, RLS, advisors and legacy health after each file before staging the next. On failure inspect actual state before retrying, as several files contain multiple explicit transactions.
+4. Continue with the bounded historical procedure below only after all ten files pass. The current stopping point after preparation is a verified freeze with writes still paused. Leave the Pages build, allowlist, Edge master and PR unchanged pending explicit approval.
 
 ## Additive migration and historical preservation
 
