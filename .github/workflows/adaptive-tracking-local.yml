@@ -3,6 +3,7 @@ on:
   push:
     branches: [feature/adaptive-tracking-engine]
     paths:
+      - '.github/scripts/adaptive-main-check.sh'
       - 'tools/adaptive-tracking/local-supabase*'
       - 'tools/adaptive-tracking/phase3-schema.sql'
       - 'tools/adaptive-tracking/phase3-publishing.sql'
@@ -38,34 +39,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Non-mutating current-main merge rehearsal
-        run: |
-          git fetch origin main
-          echo "PHASE10_FEATURE_SHA $(git rev-parse HEAD)"
-          echo "PHASE10_MAIN_SHA $(git rev-parse origin/main)"
-          git rev-list --left-right --count HEAD...origin/main
-          if ! git -c user.name=CI -c user.email=ci@example.test merge --no-commit --no-ff origin/main; then
-            echo "PHASE10_MAIN_MERGE_CONFLICT"
-            git diff --name-only --diff-filter=U
-            # Only the exact, manually reconciled documentation blobs are approved.
-            # A new main head or any new conflict must be audited again.
-            test "$(git rev-parse origin/main)" = 4609f5fb0ca5a3a934c9b1af3ceab06976c45de9
-            expected="$(printf '%s\n' AGENTS.md CLAUDE.md docs/future-plans.md | sort)"
-            actual="$(git diff --name-only --diff-filter=U | sort)"
-            test "$actual" = "$expected"
-            test "$(git rev-parse :3:AGENTS.md)" = e96833453d5128521742848792934709b92aef07
-            test "$(git rev-parse :3:CLAUDE.md)" = 98c263e5e28127b76503626e5e7fe8838b2f69bf
-            test "$(git rev-parse :3:docs/future-plans.md)" = 187c68683ae0129a2ccc458baf86e6ce6a59d1c0
-            test "$(git rev-parse :2:AGENTS.md)" = 084582efdf23da81fd0a8b0e4c23ad1ed3674e89
-            test "$(git rev-parse :2:CLAUDE.md)" = cda3c514006b208eccc7c86fbb2ebaabe3938a83
-            test "$(git rev-parse :2:docs/future-plans.md)" = bfb87dcf111f1c9bc0e60a45acb16741a9ad1b45
-            git checkout --ours -- AGENTS.md CLAUDE.md docs/future-plans.md
-            git add AGENTS.md CLAUDE.md docs/future-plans.md
-            test -z "$(git diff --name-only --diff-filter=U)"
-            echo "PHASE10_RECONCILED_DOCS_OK"
-          fi
-          git diff --cached --check
-          echo "PHASE10_MAIN_MERGE_REHEARSAL_OK"
+      - name: Verify reviewed main is included in this exact checkout
+        run: bash .github/scripts/adaptive-main-check.sh
       - name: Install local CLI
         run: |
           mkdir -p "$RUNNER_TEMP/adaptive-bin"
@@ -550,7 +525,3 @@ jobs:
             cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             supabase stop --no-backup
           fi
-      - name: Discard local merge rehearsal
-        if: always()
-        run: |
-          if git rev-parse -q --verify MERGE_HEAD >/dev/null; then git merge --abort; fi
