@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 migration access checkpoint — 2026-12-13
 
-Production files **5/10** passed independent review. The ledger has 43 entries through `20261209152418`. Fourteen adaptive tables remain empty. Notebook RLS, server-only functions, reference reads and all preceding boundaries passed. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 18:26 IST. Main and canonical Pages are now at `bd0106e` for the Notes Hub link update. Merged-source build and links passed. Next use the scoped Windows package for file 6, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-5-verified).
+Production files **6/10** passed independent review. The ledger has 44 entries through `20261209170827`. Seventeen adaptive tables remain empty. Revision and Daily Quiz grants, two guards and the replacement options constraint passed alongside all earlier boundaries. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 18:49 IST. Main and canonical Pages remain at `bd0106e`. Next use the scoped Windows package for file 7, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-6-verified).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 
