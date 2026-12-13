@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 migration access checkpoint — 2026-12-13
 
-The Windows production dry run verified the original 38 versions and selected only `20261209083417`. No production file applied. The owner-local first migration is ready for a single run, followed by independent verification. Both catalogues match. The disabled endpoint returned HTTP 503 at 13:44 IST. Legacy data and ranking remain in service. Backfill, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-windows-access-verified).
+Production file **1/10** passed independent review. The ledger has 39 entries through `20261209083417`. Five adaptive tables are empty with RLS enabled. Legacy tracking and the original leaderboard remain in service. The Edge master is off and the disabled endpoint returned 503 at 13:57 IST. No adaptive advisor warnings. Next use the scoped Windows package for file 2 only, then stop for independent review. History reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-1-verified).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 
