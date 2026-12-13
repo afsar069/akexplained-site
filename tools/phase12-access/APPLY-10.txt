@@ -1,0 +1,22 @@
+AK Explained - Phase 12 - production migration 10 only
+
+Use once after the provider review of file 10. This changes the production
+database. The pilot stays off. Use only in the verified release window.
+
+1. Mount the existing encrypted V drive. Extract this ZIP into a new folder on V.
+2. Open Apply migration 10.cmd on the same Windows PC. Type APPLY 10 and press Enter.
+3. Enter the existing Supabase database password at the masked password prompt.
+   The verified Session pooler address is already set. No URI paste is needed.
+   Press Enter and let the program finish without closing the window.
+4. Share only the line beginning with AK_PHASE12_. Keep credentials, screenshots
+   and the private fetched history on the encrypted volume.
+
+The expected stop is ADVISOR_REVIEW after file 10. Do not retry if the tool stops,
+the connection fails or you lose the result. A change may already be committed.
+Check the live state and provider advisors before staging another file.
+
+This installs the final schema file and replaces the leaderboard implementation
+while adaptive writes stay paused. The helper requires zero differences in
+same-snapshot old/new leaderboard checks before and after the push. It does not
+run backfill, freeze or activation. Stop for review even after success.
+Inspect actual state after any interruption before retrying.

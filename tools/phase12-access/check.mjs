@@ -70,6 +70,13 @@ const steps = Object.freeze({
     ledger: '029224454691b07ec65dd810cf0db5f50f30f63e9b2798d1d186fd71e770ca6e',
     count: 46,
     state: "to_regprocedure('public.adaptive_confirm_free_bank_receipt(text,text,bigint,text)') is not null and to_regclass('adaptive_private.ranking_cutover') is null"
+  },
+  10: {
+    file: '20261212150142_adaptive_handoff_candidate.sql',
+    hash: '1d895a6d2f30e9eb3626b60569ce13e85d79cffcbca56e1bb757e97ec75f2de7',
+    ledger: '19b5b8fca7d759862832a0a9b37d226d3dbb43254d1e4625b7059da1c349ca3a',
+    count: 47,
+    state: "to_regclass('adaptive_private.ranking_cutover') is not null and to_regclass('adaptive_private.release_control') is null"
   }
 });
 const digest = data => createHash('sha256').update(data).digest('hex');
