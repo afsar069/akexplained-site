@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 release checks passed — 2026-12-13
 
-[Draft PR #398](https://github.com/afsar069/akexplained-site/pull/398) now includes reviewed main `9b75ff4` on the feature branch. Both GitHub workflows passed on [c7a1d4c](https://github.com/afsar069/akexplained-site/commit/c7a1d4c0fed907bbcac69d3b1744978bb926d232). Both local builds preserved the Quote Wall setting and passed link checks. The frozen count, ledger, catalogue, paused writer, disabled 503 and all 128 board comparisons matched. Production Pages is unchanged. The pilot awaits explicit approval and fresh cutover checks. Merge needs separate approval. [Release evidence](adaptive-tracking-phase11.md#phase-12-release-checks-before-pilot-approval).
+[Draft PR #398](https://github.com/afsar069/akexplained-site/pull/398) includes reviewed main `b964276` on the feature branch. Both GitHub workflows passed on [bbe4ed8](https://github.com/afsar069/akexplained-site/commit/bbe4ed8fa693776e05216de91664deab420bad4d). Local builds retained Quote Wall, passed link checks and reproduced the pilot output. Canonical Pages serves main with the pilot flag absent. The frozen count, ledger, catalogue, paused writer, disabled 503 and all 128 board comparisons matched at the release check. Next is explicit pilot approval and fresh cutover checks. Merge requires separate approval. [Latest release checks](adaptive-tracking-phase11.md#phase-12-android-article-update-and-release-build).
 
 ## Phase 12 paused baseline complete — 2026-12-13
 

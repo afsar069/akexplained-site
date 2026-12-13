@@ -707,3 +707,18 @@ At 21:05 IST saved-token readback showed zero release secret names and the uncha
 [Disposable Supabase CI 49128574545](https://github.com/afsar069/akexplained-site/actions/runs/49128574545) passed all 24 steps on the same commit, including the isolated writer handoff, rollback, retry and recovery tests, browser checks, security and performance advisors and cleanup. Neither CI run changed production.
 
 **Next decision.** The tested candidate is ready for owner review. Before any live pilot, obtain explicit approval for one previously verified administrator, opt-in CBT and Daily practice and the shared ranking rules. Follow the [runbook](adaptive-tracking-phase12-runbook.md#approved-production-sequence) in order. Verify current pins and exact reconciliation at cutover, including late legacy activity. Preserve Quote Wall. Keep receipt and admin actions off. Do not merge PR #398 to publish a pilot. Stop if a separate, authorized Pages deployment path or any other gate is unavailable. Merge requires separate approval.
+
+#### Phase 12 Android article update and release build
+
+December 13, 2026. Just before the handover push the shared guard detected a newer main and stopped. The only runtime change from `9b75ff4` was in `assets/android-home.css` for Android article presentation. The other two changes were documentation. [28b029a](https://github.com/afsar069/akexplained-site/commit/28b029afb08f80fe66568cdb239c2f0de796db25) retained both sides of the accounts handover on the feature branch. [bbe4ed8](https://github.com/afsar069/akexplained-site/commit/bbe4ed8fa693776e05216de91664deab420bad4d) pins reviewed main `b9642762039658f96156c5da4a552a3f36adc083`. Candidate tree `f59bc51d065e8aa80bbee766c255d096a6449f94`. This supersedes the earlier candidate and site manifests. Cloudflare confirmed the new canonical pre-write fallback `50dd5ee5-0fdd-4dc0-b5c2-051d4569d71c` on that main with Quote Wall enabled and no pilot flag.
+
+The same production-shaped settings and clean build procedure above gave the following results. The production association file matched, staging was absent, both builds preserved all 1,665 Quote Wall markers, and no current-main output path disappeared. Enabling the local pilot added only the three client modules and 1,397 eligible script tags relative to the disabled build.
+
+| Local build | Files | References on 1,667 pages | Broken | Manifest SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| Default | 3,803 | 154,544 | 0 | `385f3b6dd72f8457adc3e22cac631a8793d18a3f77f6677c1c95ecc15dcaf9b8` |
+| Pilot | 3,806 | 155,941 | 0 | `eb44f458394fa7a58f78330e4d0060d27e96986e97f4d3ec3f62f58a5a665a45` |
+
+A second isolated pilot build reproduced every byte. The [runbook verifier](adaptive-tracking-phase12-runbook.md) accepted both pilot copies and the control against their own pins. It rejected the pilot when deliberately given the control digest. The browser handoff and mocked disabled CBT and Daily start/resume probes passed again. No changes to Edge, migrations, account logic or catalogue since the service checks above. Reused those results. [Current-main CI 49129356701](https://github.com/afsar069/akexplained-site/actions/runs/49129356701) passed all seven steps.
+
+[Disposable Supabase CI 49129356676](https://github.com/afsar069/akexplained-site/actions/runs/49129356676) passed all 24 steps, including isolated recovery, transport and writer handoff, browser and rollback checks, advisors and cleanup. Both runs tested `bbe4ed8`. The subsequent handover is documentation only. PR #398 remains a draft. No pilot deployment, activation, production database writes, additional expenditure or merge to main during release verification. The approval boundary and cutover checks above still apply.

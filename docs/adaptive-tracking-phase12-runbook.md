@@ -1,6 +1,27 @@
 # Adaptive Tracking Phase 12 release runbook
 
-**Release checks passed, December 13.** The tested source is [c7a1d4c](https://github.com/afsar069/akexplained-site/commit/c7a1d4c0fed907bbcac69d3b1744978bb926d232), tree `690b8a08b7e5597329f1cf2be850f195bc3b5d6c`, including main `9b75ff493e256ecaa9dec9236f35e7a8b2ddaee3`. Both GitHub workflows passed. Use the [release evidence](adaptive-tracking-phase11.md#phase-12-release-checks-before-pilot-approval) for the exact local output manifests and live pins. Earlier candidate and fallback identifiers below are historical. Keep `QUOTE_WALL_BETA=true` in both builds. The pilot build was tested locally only.
+**December 13 release candidate.** Use [bbe4ed8](https://github.com/afsar069/akexplained-site/commit/bbe4ed8fa693776e05216de91664deab420bad4d), tree `f59bc51d065e8aa80bbee766c255d096a6449f94`, including reviewed main `b9642762039658f96156c5da4a552a3f36adc083`. Pre-write fallback is successful Pages deployment `50dd5ee5-0fdd-4dc0-b5c2-051d4569d71c` at that main. Older candidate and fallback identifiers below are historical. The [latest release evidence](adaptive-tracking-phase11.md#phase-12-android-article-update-and-release-build) includes the exact local output manifests. The pilot build was tested locally only.
+
+For a local reproduction, extract the exact candidate into a fresh directory, install the build dependencies and run `CF_PAGES=1 CF_PAGES_BRANCH=main QUOTE_WALL_BETA=true AK_ADAPTIVE_RELEASE_UI=true npm run build`. Keep the Quote Wall setting for both builds. Use `AK_ADAPTIVE_RELEASE_UI=false` for the control build in a separate clean directory. Validate each build with `python3 tools/adaptive-tracking/phase10-link-check.py`. Set `EXPECTED_SHA256` to the corresponding reviewed digest and run this read-only verification from the build root.
+
+```bash
+python3 - "$EXPECTED_SHA256" <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import sys
+root = Path('_site')
+manifest = sha256()
+paths = sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file())
+if not paths or not sys.argv[1]:
+    raise SystemExit("Missing build or approved digest")
+for path in paths:
+    digest = sha256((root / path).read_bytes()).hexdigest()
+    manifest.update(f"{digest}  {path}\n".encode())
+print(len(paths), manifest.hexdigest())
+if manifest.hexdigest() != sys.argv[1]:
+    raise SystemExit("Stop and review the changed output before deployment")
+PY
+```
 
 **Resume only after explicit approval of the one-account pilot.** Recheck the pins, current schema, full source-to-evidence reconciliation, fresh same-snapshot parity and release gates. Investigate any differences and handle late rows under the existing bounded procedure. Never refreeze or replay migrations. Confirm a scoped deployment path for the exact Pages artifact without merging the PR. If it is unavailable, stop with the existing site and disabled controls intact. Follow the remaining Pages and activation steps below in order. Merge is a separate decision.
 
@@ -40,7 +61,7 @@ The existing connected postgres session was verified for data-maintenance permis
 
 The control singleton remains `writes_enabled=false` with `activated_at=NULL`, and there are zero adaptive attempts. The final 128 comparisons and the actual public RPC passed. Legacy clients can continue writing. Later evidence can be caught up without changing the frozen baseline. Stop at this approved boundary. Any later activation still needs explicit approval and the current release checks.
 
-**Current source and deployment pins.** Main is `9b75ff493e256ecaa9dec9236f35e7a8b2ddaee3`, the Android article-reading redesign. Canonical Pages is successful deployment `0c9196a2-d3d9-47f6-a141-1011edeab963` at that commit, pilot build flag absent. Use this as the current pre-write fallback. Since the preceding rehearsal, only the base layout, Android CSS and two documentation files changed. Adaptive code, migrations and catalogue remain unchanged. The isolated merged-source build and link audit passed. Files 9 and 10 use this main pin. Earlier deployment and rehearsal identifiers below remain historical evidence.
+**Historical source and deployment pins at freeze.** Main was `9b75ff493e256ecaa9dec9236f35e7a8b2ddaee3`, the Android article-reading redesign. Canonical Pages is successful deployment `0c9196a2-d3d9-47f6-a141-1011edeab963` at that commit, pilot build flag absent. The newer pre-write fallback is listed at the top. Since the preceding rehearsal, only the base layout, Android CSS and two documentation files changed. Adaptive code, migrations and catalogue remain unchanged. The isolated merged-source build and link audit passed. Files 9 and 10 use this main pin. Earlier deployment and rehearsal identifiers below remain historical evidence.
 
 The approved gated fingerprint uses **both** ordering columns and an empty separator. The December 13 live result matched the pin above. Reuse this aggregate query for drift checks. Ordering by set ID alone leaves tied levels in an unspecified order.
 
