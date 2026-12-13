@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 migration access checkpoint — 2026-12-13
 
-Production files **7/10** passed independent review. The ledger has 45 entries through `20261210031819`. Seventeen adaptive tables remain empty. Three analytics functions are STABLE invoker functions with service-only execution. All preceding boundaries passed. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 19:03 IST. Main and canonical Pages remain at `bd0106e`. Next use the scoped Windows package for file 8, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-7-verified).
+Production files **8/10** passed independent review. The ledger has 46 entries through `20261210050423`. Seventeen adaptive tables remain empty. Both receipt functions have the expected invoker security and service-only execution. All preceding boundaries passed. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 19:08 IST. Main and canonical Pages moved to `9b75ff4` for Android article reading. Merged-source build and links passed. Next use the scoped Windows package for file 9, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-8-verified).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 
