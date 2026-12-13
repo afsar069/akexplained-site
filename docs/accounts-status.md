@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android MCQ Hub Figma 3A design — awaiting owner review)_
+_Last updated: 2026-12-13 (Android MCQ Hub Figma 3A — publication approved)_
 
-## Android MCQ Hub (Figma 3A) — 2026-12-13 (built & tested on `android-mcq-hub`)
+## Android MCQ Hub (Figma 3A) — 2026-12-13 (publication approved)
 
 - Implemented the **Figma `3A · MCQ Hub`** design (`xhFsoitAFaPQFARiR4T2hB`) across
   `/quizzes/mcq/` and sibling MCQ category hubs (`body.mcq-sec-page:has(.mcq-modes)`)
@@ -31,8 +31,8 @@ _Last updated: 2026-12-13 (Android MCQ Hub Figma 3A design — awaiting owner re
   broken); headless Chrome verified TWA (`320`, `360`, `390`, `768px` — `0`
   overflow, `3px` 3D borders, `annHeight: 26–30px`, `annHref: /login/`,
   `annTruncated: false`, full-width link) and Web (`390`, `1280px` — original
-  layout and `1px` borders unchanged). Awaiting owner approval to merge
-  `android-mcq-hub` to `main`.
+  layout and `1px` borders unchanged). Owner approved merging `android-mcq-hub`
+  to `main` on 2026-12-13. Next: Age Set List (`3B`) or Daily Quiz (`5`).
 
 ## Android Article Reading polish — 2026-12-13 (publication approved)
 

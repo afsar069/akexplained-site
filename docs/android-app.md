@@ -1,6 +1,6 @@
 # The Android app — plan and handover
 
-## MCQ Hub (`/quizzes/mcq/...`, Figma 3A) — 2026-12-13 (branch `android-mcq-hub`, awaiting approval)
+## MCQ Hub (`/quizzes/mcq/...`, Figma 3A) — 2026-12-13 (publication approved)
 
 - Implemented the `3A · MCQ Hub` Figma design strictly for `html.ak-android`
   (`<=1023px`) in `assets/android-home.css`: forest-green hero card with 3D
@@ -10,7 +10,8 @@
   Practice Zone and category hubs, plus a single-line full-width clickable
   `.site-ann-offer` login/announcement bar (`assets/announce-bar.js` +
   `assets/android-home.css`) across all Android app pages. Browser/PWA views
-  remain unchanged. Not merged to `main` yet.
+  remain unchanged. Owner approved merging `android-mcq-hub` to `main` on
+  2026-12-13. Next: Age Set List (`3B`).
 
 ## Article Reading (`/notes/...`) polish — 2026-12-13 (publication approved)
 
