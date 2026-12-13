@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 migration access checkpoint — 2026-12-13
 
-Production files **2/10** passed independent review. The ledger has 40 entries through `20261209083418`. Nine adaptive tables remain empty. RLS, server-only RPCs and restricted Auth column grants passed. Legacy tracking and the original leaderboard remain in service. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 14:21 IST. Next use the scoped Windows package for file 3, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-2-verified).
+Production files **3/10** passed independent review. The ledger has 41 entries through `20261209110527`. Twelve adaptive tables remain empty. RLS, maintenance-only functions, service-only compatibility reads and restricted Auth grants passed. Legacy tracking and the original leaderboard remain in service. No adaptive advisor warnings or errors. The endpoint returned disabled HTTP 503 at 14:37 IST. Next use the scoped Windows package for file 4, then stop for independent review. Historical copying, reconciliation, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-production-file-3-verified).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 
