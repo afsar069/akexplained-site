@@ -12,10 +12,13 @@ _Last updated: 2026-12-13 (Android Article Reading polish — awaiting owner rev
   `body.android-article-page`) strictly for the Play Store TWA package
   (`html.ak-android`, up to 1023px) on branch `android-article-polish`, leaving
   desktop/mobile Chrome website and standalone PWA untouched:
-  - Kept the article heading (`h1`) below `.heroimg` and hid the subtitle
-    (`p.lede`), eyebrow, and `UGC-NET / PGT / MA / BA / STATE PSC` exam tag
-    pills so the compact hero shows clean artwork, heading, read time/date,
-    and `Share` / `Print`.
+  - Kept the article heading (`h1`) visible on all `body.android-article-page`
+    templates (including articles without `hero_image` such as
+    `/notes/literary-theory-deconstruction/`) and hid the subtitle (`p.lede`),
+    eyebrow, and `UGC-NET / PGT / MA / BA / STATE PSC` exam tag pills so the
+    hero consistently shows artwork (when present), heading, read time/date,
+    and `Share` / `Print`. (`637` links verified across 4 article routes, `0`
+    broken, `h1Visible: true` everywhere.)
   - Fixed Mind map contrast (`#article-study-map-title`) where the generic
     article `h2` color had overridden `.study-map-hub` styling: now dark forest
     green background with bright gold heading and white title.
