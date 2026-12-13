@@ -4,25 +4,27 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android MCQ Hub 3D buttons — awaiting owner review)_
+_Last updated: 2026-12-13 (Android MCQ Hub Figma 3A design — awaiting owner review)_
 
-## Android MCQ Hub 3D buttons — 2026-12-13 (built & tested on `android-mcq-hub`)
+## Android MCQ Hub (Figma 3A) — 2026-12-13 (built & tested on `android-mcq-hub`)
 
-- Upgraded buttons and clickable cards across `/quizzes/mcq/` and sibling MCQ
-  category hubs (`body.mcq-sec-page`) to clean 3D depth with `:active` press
-  animation in `assets/android-home.css`, strictly scoped to
-  `html.ak-android` (up to 1023px), while keeping existing copy, layout, and
-  Chrome website/PWA views untouched:
-  - 3D mode pills (`.mcq-modes`: `Daily Quiz`, `MCQs`, `PYQs`, `Mock Tests`),
-    fitting cleanly on one row without a visible scrollbar at 390px.
-  - 3D `.mcq-start` (`Not Sure Where To Begin?`) card with 3D gold `→` button.
-  - 3D `.mcq-cat` category cards, `Open` / `View plan` buttons (`.mcq-cat-state`),
-    `.mcq-other` Practice Zone cards, and clickable `.mcq-agecard` items on
-    category hubs.
+- Implemented the **Figma `3A · MCQ Hub`** design (`xhFsoitAFaPQFARiR4T2hB`) across
+  `/quizzes/mcq/` and sibling MCQ category hubs (`body.mcq-sec-page:has(.mcq-modes)`)
+  strictly for `html.ak-android` (up to 1023px) in `assets/android-home.css`,
+  leaving Chrome website and standalone PWA untouched:
+  - Forest-green `#194a35` hero card with gold eyebrow, `MCQ Practice` title,
+    clean sage lede, and single-row 3D mode pills (`Daily Quiz`, gold active
+    `MCQs`, `PYQs`, `Mock Tests`).
+  - Dark `#182f43` 3D `Not Sure Where To Begin?` card with gold 3D `→` button.
+  - `#edf1e7` sage container (`20px` radius) holding compact horizontal pastel
+    category rows with 3D bottom borders, press animations, and right-aligned
+    3D `Open` (`#194a35`) / `View plan` (`#fff`) pills.
+  - Matching `#edf1e7` Practice Zone / Topic containers with 3D clickable
+    cards and 3D `← All MCQ categories` / age cards on category hubs.
 - Checks: `npx eleventy` clean (`1,668` files written); `237` internal links
   across `/quizzes/mcq/` and `/quizzes/mcq/british-literature/` verified (`0`
   broken); headless Chrome verified TWA (`320`, `360`, `390`, `768px` — `0`
-  overflow, 3D `3px`/`4px` bottom borders) and Web (`390`, `1280px` — original
+  overflow, `3px` 3D borders) and Web (`390`, `1280px` — original layout and
   `1px` borders unchanged). Awaiting owner approval to merge `android-mcq-hub` to
   `main`.
 
