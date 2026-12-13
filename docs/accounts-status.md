@@ -24,7 +24,54 @@ Owner agreed to start the scoped plan. The first Android CBT implementation and 
 
 [Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
-_Last updated: 2026-12-08 (dashboard Last Result)_
+_Last updated: 2026-12-13 (Android Article Reading — publication approved)_
+
+## Android Article Reading — 2026-12-13 (publication approved)
+
+- Redesigned all `/notes/...` article reading pages (`layout: base.njk`,
+  `body.android-article-page` when `extras` is active) strictly for the Play
+  Store TWA package (`html.ak-android`, up to 1023px) on branch
+  `android-article-page`, keeping the shared floating header and bottom tabs
+  untouched. Owner explicitly approved merging to `main` for the app.
+- Compact forest-green `#194a35` hero card displays any `hero_image` cleanly at
+  top (`148px` banner) instead of the 540px full-bleed mobile scrim, followed by
+  white title, sage lede, metadata pills, and uniform `40px` 3D `Share` / `Print`
+  buttons.
+- Clean white `#fff` reading card (`#d4dfd0` border) with `#edf5ee` 3D `On this
+  page` TOC, comfortable `Literata` reading typography, `#194a35` headings, 3D
+  accordions/quiz option buttons, forest-green `Test your knowledge` CTA card
+  with Gold 3D `Start MCQ practice` button, uniform 2-column 3D `Previous / Next`
+  series buttons (`.serialnav`), and `#edf5ee` 3D study rail cards.
+- Normal website and standalone Chrome PWA retain their exact original hero and
+  article presentation.
+- Checks: `npx eleventy` clean (`1,668` files written); `478` internal links
+  across `/notes/ages/elizabethan/`, `/notes/romantic-age/`, and
+  `/notes/literary-theory-introduction/` checked (`0` broken); headless Chrome
+  verified TWA (`320`, `360`, `390`, `768px` — `0` overflow, uniform `40px`
+  `Share`/`Print` and `66`/`71px` `Prev`/`Next` heights) and Web/PWA (`390`,
+  `1280px` — original `rgb(250, 245, 233)` hero untouched). Next: Priority 1
+  Page 3 (MCQ Hub & Set List).
+
+## Android Notes Hub — 2026-12-13 (publication approved)
+
+- Redesigned `/english-literature/` strictly for the Play Store TWA package
+  (`html.ak-android`, up to 1023px) on branch `android-notes-hub` (`46246c8`),
+  matching the approved Figma design (`xhFsoitAFaPQFARiR4T2hB`). Owner
+  explicitly approved merging and pushing to `main` for the app.
+- Keeps the existing shared floating header and bottom navigation bar unchanged.
+  Adds the forest-green hero card, 3D section jump pills (`British (20)`,
+  `American (5)`, `Indian (6)`), all 20 British ages (plus American 5 and Indian
+  English 6) as uniform-size 3D pastel buttons with `:active` press animation,
+  and bottom 3D navigation buttons (`Previous page: ← MCQs` → `/quizzes/mcq/`,
+  `Next page: Literary Criticism →` → `/literary-criticism/`).
+- Normal desktop/mobile browser and standalone Chrome PWA views stay unchanged
+  (`.android-notes-jumps` and `.android-notes-pager` stay `hidden` outside
+  `ak-android`).
+- Checks: `npx eleventy` clean (`1,668` files written, `127` question files
+  checked); `157` references on `/english-literature/` verified with `0` broken;
+  headless Chrome verified TWA mode (`320`, `360`, `390`, `768px` — uniform
+  heights `129`/`135`/`135`/`128px`, `0` overflow, `0` JS errors) and Web/PWA
+  mode (`390`, `1280px` — unchanged). Next: Priority 1 Page 2 (Article Reading).
 
 ## Dashboard Last Result — 2026-12-08
 

@@ -1,5 +1,26 @@
 # The Android app — plan and handover
 
+## Article Reading (`/notes/...`) — 2026-12-13 (publication approved)
+
+All 55+ markdown notes articles (`layout: base.njk`, `body.android-article-page`
+when `extras` is true) now have a dedicated TWA reading presentation scoped to
+`html.ak-android` (<=1023px) in `assets/android-home.css` and `_includes/base.njk`:
+compact forest-green hero with crisp `148px` banner art, 3D `Share`/`Print`
+buttons, `#edf5ee` `On this page` card, clean white reading column, 3D quiz/FAQ
+accordions, Gold 3D `Start MCQ practice` CTA, and uniform 2-column 3D `Previous /
+Next` buttons. Shared header, bottom tabs, and browser/PWA views stay unchanged.
+Owner authorized merging to `main`.
+
+## Notes Hub (`/english-literature/`) — 2026-12-13 (publication approved)
+
+The owner approved the Notes Hub Figma design (`xhFsoitAFaPQFARiR4T2hB?node-id=3-2`)
+and authorized pushing it live for the Play Store app. All 20 British ages (plus
+American and Indian English sections) render as uniform-height 3D pastel buttons
+with `:active` press animation, 3D jump pills, and bottom `← MCQs` / `Literary
+Criticism →` buttons, strictly scoped to `html.ak-android` (<=1023px) in
+`assets/android-home.css` and `english-literature/index.html`. Existing shared
+header and bottom tabs stay untouched, and browser/PWA views remain unchanged.
+
 ## Shared bars on every app page — 2026-12-07
 
 The owner now requests the home header and bottom tabs everywhere in the Android
