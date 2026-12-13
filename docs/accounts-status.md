@@ -17,7 +17,7 @@ _Last updated: 2026-12-13 (Android Notes Hub)_
   `American (5)`, `Indian (6)`), all 20 British ages (plus American 5 and Indian
   English 6) as uniform-size 3D pastel buttons with `:active` press animation,
   and bottom 3D navigation buttons (`Previous page: ← MCQs` → `/quizzes/mcq/`,
-  `Next literature: American Literature →` → `#american-literature`).
+  `Next page: Literary Criticism →` → `/literary-criticism/`).
 - Normal desktop/mobile browser and standalone Chrome PWA views stay unchanged
   (`.android-notes-jumps` and `.android-notes-pager` stay `hidden` outside
   `ak-android`).
