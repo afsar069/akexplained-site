@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android Article Reading polish — awaiting owner review)_
+_Last updated: 2026-12-13 (Android Article Reading polish — publication approved)_
 
-## Android Article Reading polish — 2026-12-13 (built & tested on `android-article-polish`)
+## Android Article Reading polish — 2026-12-13 (publication approved)
 
 - Refined all `/notes/...` article reading pages (`layout: base.njk`,
   `body.android-article-page`) strictly for the Play Store TWA package
@@ -27,8 +27,9 @@ _Last updated: 2026-12-13 (Android Article Reading polish — awaiting owner rev
   - Converted **Download important books for NET**, **Need guidance? Contact
     here** (slimmer dark teal bar), and single-line **Your progress** / **Create
     a free account** into uniform full-width horizontal 3D buttons (`a.railbox`).
-- Awaiting owner approval of screenshots before merging `android-article-polish`
-  to `main`.
+- Owner approved the updated screenshots on 2026-12-13 and authorized merging
+  `android-article-polish` to `main` for the Android app. Next: Priority Page 3
+  (MCQ Hub & Set List).
 
 ## Android Article Reading — 2026-12-13 (publication approved)
 

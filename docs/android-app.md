@@ -1,16 +1,18 @@
 # The Android app — plan and handover
 
-## Article Reading (`/notes/...`) polish — 2026-12-13 (branch `android-article-polish`, awaiting approval)
+## Article Reading (`/notes/...`) polish — 2026-12-13 (publication approved)
 
 - Owner-requested TWA-only polish across the shared `_includes/base.njk`
   article template (`html.ak-android`, `<=1023px`) in `assets/android-home.css`:
-  kept the main heading below the header image while hiding the subtitle/exam
-  tags, fixed Mind map heading contrast (light gold text on dark forest
+  kept the main heading visible across all `body.android-article-page` articles
+  (both with and without header artwork) while hiding the subtitle/exam tags,
+  fixed Mind map heading contrast (light gold text on dark forest
   background), and converted **Related articles**, **Download important books
   for NET**, a slimmer darker **Need guidance? Contact here**, and single-line
   **Your progress** / **Create a free account** into horizontal 3D single-row
   buttons.
-- Not merged to `main` yet; awaiting owner review of updated screenshots.
+- Owner approved and authorized merging `android-article-polish` to `main` on
+  2026-12-13. Next: Priority Page 3 (MCQ Hub & Set List).
 
 ## Article Reading (`/notes/...`) — 2026-12-13 (publication approved)
 
