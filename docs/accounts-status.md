@@ -4,7 +4,27 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android Article Reading — publication approved)_
+_Last updated: 2026-12-13 (Android Article Reading polish — awaiting owner review)_
+
+## Android Article Reading polish — 2026-12-13 (built & tested on `android-article-polish`)
+
+- Refined all `/notes/...` article reading pages (`layout: base.njk`,
+  `body.android-article-page`) strictly for the Play Store TWA package
+  (`html.ak-android`, up to 1023px) on branch `android-article-polish`, leaving
+  desktop/mobile Chrome website and standalone PWA untouched:
+  - Hid the heading, subtitle, and `UGC-NET / PGT / MA / BA / STATE PSC` exam
+    tag pills below `.heroimg` so the compact hero shows clean artwork + read
+    time/date + `Share` / `Print`.
+  - Fixed Mind map contrast (`#article-study-map-title`) where the generic
+    article `h2` color had overridden `.study-map-hub` styling: now dark forest
+    green background with bright gold heading and white title.
+  - Converted **Related articles** from plain list rows into full-width
+    single-row horizontal 3D buttons (`.rellist a`).
+  - Converted **Download important books for NET**, **Need guidance? Contact
+    here** (slimmer dark teal bar), and single-line **Your progress** / **Create
+    a free account** into uniform full-width horizontal 3D buttons (`a.railbox`).
+- Awaiting owner approval of screenshots before merging `android-article-polish`
+  to `main`.
 
 ## Android Article Reading — 2026-12-13 (publication approved)
 
