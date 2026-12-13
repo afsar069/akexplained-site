@@ -17,7 +17,7 @@ select (select count(*)=286 and count(distinct (set_id,level))=286 and
        (select count(*) from public.passes) as passes,
        (select encode(sha256(convert_to(string_agg(json_build_array(version,name,statements)::text,
          ',' order by version),'UTF8')),'hex') from supabase_migrations.schema_migrations
-         where version<'${step===2?'20261209083418':'20261209083417'}') as prior`;
+         where version<'${step===3?'20261209110527':step===2?'20261209083418':'20261209083417'}') as prior`;
 
 export const firstChecks = historySize => `,
   (select count(*)=${historySize} and count(*) filter(where version='20261209083417'

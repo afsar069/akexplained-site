@@ -21,6 +21,13 @@ const steps = Object.freeze({
     ledger: '872844df9d5639ef85cb4e1cfb73688ec3c446fba81088a399a848ff1f290743',
     count: 39,
     state: "to_regclass('public.adaptive_attempts') is not null and to_regclass('adaptive_private.gated_publishing_config') is null"
+  },
+  3: {
+    file: '20261209110527_adaptive_legacy_candidate.sql',
+    hash: '5ecb6171b2a77d39ae25bb75b7baa5c47ecefcbbfc7a2d36379bd818d4a69b7b',
+    ledger: 'e63838a3c864bc81e6264d4a92f6529def0cb19a10291a1b8f413589d090c37e',
+    count: 40,
+    state: "to_regclass('adaptive_private.gated_publishing_config') is not null and to_regclass('adaptive_private.legacy_answer_evidence') is null"
   }
 });
 const digest = data => createHash('sha256').update(data).digest('hex');
@@ -129,7 +136,7 @@ export async function readInputs(number=0) {
   try {
     const confirmation = number ? 'APPLY '+number : 'YES';
     check((await rl.question('Type '+confirmation+' if V: is mounted and encrypted. ')).trim()===confirmation,'CANCELLED');
-    url = number===2
+    url = number>=2
       ? sessionUrl('postgresql://postgres.almlqoxcyzwieuwrgwry:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres')
       : sessionUrl(await rl.question('Paste the Session pooler URI with its password placeholder. Press Enter. '));
   } finally { rl.close(); }
