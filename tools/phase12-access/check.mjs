@@ -49,6 +49,13 @@ const steps = Object.freeze({
     ledger: '43a98c4c726077174b90b9c99bd51f558392547248d00c68dc0da42f89cf4c92',
     count: 43,
     state: "to_regclass('adaptive_private.notebook_overrides') is not null and to_regclass('adaptive_private.attempt_revision_links') is null"
+  },
+  7: {
+    file: '20261210031819_adaptive_analytics_candidate.sql',
+    hash: '762c2c0d7afe5b64dbc7efb0b0e9846b8e903718adfd40cbb3d6c819f1fa3390',
+    ledger: '8ffdc29d94a10c587d84d943f0f5961832b5ba0a1cd914cc010e8299e21dcb16',
+    count: 44,
+    state: "to_regclass('adaptive_private.instant_requests') is not null and to_regprocedure('public.adaptive_student_overview(uuid)') is null"
   }
 });
 const digest = data => createHash('sha256').update(data).digest('hex');
