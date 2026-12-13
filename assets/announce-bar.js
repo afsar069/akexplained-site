@@ -80,7 +80,15 @@
     tick();
   }
   function annInner(a) {
-    var link = (a.link_url && a.link_label && safePath(a.link_url))
+    var hasLink = !!(a.link_url && safePath(a.link_url));
+    if (document.documentElement.classList.contains('ak-android') && hasLink) {
+      var msg = String(a.message || '');
+      var lbl = String(a.link_label || '').trim();
+      var suffix = (lbl && msg.toLowerCase().indexOf(lbl.toLowerCase()) === -1)
+        ? ' \u00b7 <span class="site-ann-cta">' + esc(lbl) + '</span>' : '';
+      return '<a class="site-ann-link site-ann-full-link" href="' + esc(a.link_url) + '">' + esc(msg) + suffix + '</a>';
+    }
+    var link = (hasLink && a.link_label)
       ? '<a class="site-ann-link" href="' + esc(a.link_url) + '">' + esc(a.link_label) + '</a>' : '';
     return '<span class="site-ann-msg site-ann-msg-wide">' + esc(a.message) + '</span>' + link;
   }

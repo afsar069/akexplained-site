@@ -21,6 +21,9 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android .cbt-bar{top:calc(82px + env(safe-area-inset-top,0px))}
   html.ak-android .cbt-side{top:calc(158px + env(safe-area-inset-top,0px))}
   html.ak-android .site-footer{display:none}
+  html.ak-android body .site-ann-offer .site-ann-in{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;max-width:none;padding:0}
+  html.ak-android body .site-ann-offer .site-ann-full-link{display:block;width:100%;margin:0;padding:7px 10px;color:#fff;font:600 clamp(9.5px,2.95vw,13px)/1.25 var(--android-ui);text-align:center;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.ak-android body .site-ann-offer .site-ann-cta{color:#e9b957;font-weight:700}
   html.ak-android .app-tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex!important;
     padding-bottom:env(safe-area-inset-bottom,0px);background:var(--cream);

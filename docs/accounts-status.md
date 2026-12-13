@@ -21,12 +21,18 @@ _Last updated: 2026-12-13 (Android MCQ Hub Figma 3A design — awaiting owner re
     3D `Open` (`#194a35`) / `View plan` (`#fff`) pills.
   - Matching `#edf1e7` Practice Zone / Topic containers with 3D clickable
     cards and 3D `← All MCQ categories` / age cards on category hubs.
+  - Single-line top announcement/trial green bar (`.site-ann-offer`) inside
+    `html.ak-android` (`assets/announce-bar.js` + `assets/android-home.css`):
+    wraps the entire announcement text in one full-width clickable link
+    (`.site-ann-full-link` → `/login/`) on a single `28px`-tall row (`320`–
+    `768px`, `0` truncation) across every Android app page.
 - Checks: `npx eleventy` clean (`1,668` files written); `237` internal links
   across `/quizzes/mcq/` and `/quizzes/mcq/british-literature/` verified (`0`
   broken); headless Chrome verified TWA (`320`, `360`, `390`, `768px` — `0`
-  overflow, `3px` 3D borders) and Web (`390`, `1280px` — original layout and
-  `1px` borders unchanged). Awaiting owner approval to merge `android-mcq-hub` to
-  `main`.
+  overflow, `3px` 3D borders, `annHeight: 26–30px`, `annHref: /login/`,
+  `annTruncated: false`, full-width link) and Web (`390`, `1280px` — original
+  layout and `1px` borders unchanged). Awaiting owner approval to merge
+  `android-mcq-hub` to `main`.
 
 ## Android Article Reading polish — 2026-12-13 (publication approved)
 

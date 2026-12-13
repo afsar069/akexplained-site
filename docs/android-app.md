@@ -7,8 +7,10 @@
   mode pills (gold active `MCQs`), dark 3D `Not Sure Where To Begin?` card with
   gold `→` button, `#edf1e7` sage container with horizontal pastel category
   rows and right-aligned 3D `Open`/`View plan` pills, plus matching 3D cards on
-  Practice Zone and category hubs. Browser/PWA views remain unchanged. Not
-  merged to `main` yet.
+  Practice Zone and category hubs, plus a single-line full-width clickable
+  `.site-ann-offer` login/announcement bar (`assets/announce-bar.js` +
+  `assets/android-home.css`) across all Android app pages. Browser/PWA views
+  remain unchanged. Not merged to `main` yet.
 
 ## Article Reading (`/notes/...`) polish — 2026-12-13 (publication approved)
 
