@@ -1,6 +1,6 @@
 # Adaptive Tracking Phase 12 release runbook
 
-**Owner approval recorded December 13 for candidate `397c5a9` and the controlled pilot.** The default-off production transport, allowlisted opt-in pilot and additive migration are ready on the feature branch. The pilot account and a verified production operator session are still needed. Production continues on the legacy writer and existing leaderboard. General rollout and account dashboard/revision UI activation are outside the approved scope. [Approval and operator access checkpoint](adaptive-tracking-phase11.md#phase-12-owner-approval-and-operator-access-check--2026-12-13)
+**Owner approval recorded December 13 for candidate `397c5a9` and the controlled pilot.** The default-off production transport, allowlisted opt-in pilot and additive migration are ready on the feature branch. The owner has designated one existing administrator account, verified read-only, for the pilot. The production operator session is still needed. Production continues on the legacy writer and existing leaderboard. General rollout and account dashboard/revision UI activation are outside the approved scope. [Pilot account verification and access](adaptive-tracking-phase11.md#phase-12-pilot-account-verified--2026-12-13)
 
 ## Candidate inputs and preflight
 
