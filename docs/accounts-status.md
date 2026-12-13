@@ -6,7 +6,7 @@ Keep it updated when the state changes.
 
 ## Phase 12 migration access checkpoint — 2026-12-13
 
-Both catalogue hashes matched and the production endpoint returned the expected disabled 503 at 12:45 IST. Production still uses the legacy tables and ranking. The 38-entry migration ledger is unchanged. Secure access preserving the ten original migration versions is pending. No backfill, parity certification or freeze has occurred. Keep the pilot off and PR #398 unmerged until explicit approval. [Evidence and resume instructions](adaptive-tracking-phase11.md#phase-12-catalogue-match-and-migration-access).
+The Windows production dry run verified the original 38 versions and selected only `20261209083417`. No production file applied. The owner-local first migration is ready for a single run, followed by independent verification. Both catalogues match. The disabled endpoint returned HTTP 503 at 13:44 IST. Legacy data and ranking remain in service. Backfill, parity and freeze are pending. Keep the pilot off and PR #398 unmerged. [Evidence and next step](adaptive-tracking-phase11.md#phase-12-windows-access-verified).
 
 ## Adaptive disabled production endpoint — 2026-12-13
 

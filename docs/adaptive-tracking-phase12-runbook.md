@@ -1,6 +1,6 @@
 # Adaptive Tracking Phase 12 release runbook
 
-**Current boundary, December 13.** Catalogue and disabled endpoint checks passed. Production migration access is blocked before file 1 of 10. Production continues on the legacy writer and existing leaderboard. The current authorization covers preparation through the paused baseline freeze for candidate `397c5a9`. Keep PR #398 in draft. Pilot activation and merge each require explicit approval. [Operator checkpoint](adaptive-tracking-phase11.md#phase-12-catalogue-match-and-migration-access)
+**Current boundary, December 13.** Catalogue and disabled endpoint checks passed. The owner-local access check passed. Production is at 0/10 new migrations, awaiting the first controlled apply. Production continues on the legacy writer and existing leaderboard. The current authorization covers preparation through the paused baseline freeze for candidate `397c5a9`. Keep PR #398 in draft. Pilot activation and merge each require explicit approval. [Operator checkpoint](adaptive-tracking-phase11.md#phase-12-windows-access-verified)
 
 ## Candidate inputs and preflight
 
@@ -29,6 +29,8 @@ The December 13 read-only preflight matched the deployment, code, catalogue and 
 ## Resume at the migration access gate
 
 The [Windows access check](../tools/phase12-access/README.md) automates the initial connection, history fetch, file selection and dry run on the owner's existing backup PC. It uses the production Session pooler on port 5432 and an encrypted V drive. It can only preview the first file. Share only the result marker. A successful preview establishes that local path and does not give a Cloud task a database connection. Keep the fetched history private and recheck the live preflight before any actual apply.
+
+**Windows check passed on December 13.** The owner reported 38 prior entries, one pending version `20261209083417` and zero applied. Use the [separate first-file launcher](../tools/phase12-access/README.md#separate-production-launcher-for-migration-1) once in this verified release window. It rechecks the one-file plan on the same production connection before applying. A successful result stops for a separate provider and database review. On any error or interruption, inspect actual state before taking further action. Never infer rollback from missing output.
 
 The approved gated fingerprint uses **both** ordering columns and an empty separator. The December 13 live result matched the pin above. Reuse this aggregate query for drift checks. Ordering by set ID alone leaves tied levels in an unspecified order.
 
