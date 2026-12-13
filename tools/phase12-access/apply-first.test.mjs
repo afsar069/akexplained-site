@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { checkWeb, verifyAfter } from './apply-first.mjs';
+import { checkWeb, verifyAfter } from './guards.mjs';
 
 const approved = '4609f5fb0ca5a3a934c9b1af3ceab06976c45de9';
 function web({sha=approved,site=200,status=503,error='adaptive tracking disabled',cache='private, no-store'}={}) {

@@ -18,3 +18,9 @@ Before the push, the launcher checks the Session pooler host, repeats the isolat
 Stop on any result, including success. The operator must inspect the live ledger, schema, grants, RLS, [provider advisors](https://supabase.com/dashboard/project/almlqoxcyzwieuwrgwry/advisors/security) and legacy health before staging file 2. A timeout or lost response can follow a commit. Never retry automatically or repair history. Keep all private folders on the encrypted volume.
 
 Run `node tools/phase12-access/check.test.mjs` and `node tools/phase12-access/apply-first.test.mjs` for offline guard tests.
+
+## Separate production launcher for migration 2
+
+After independent file 1 review, use [the file 2 instructions](APPLY-2.txt) once. The second package contains these instructions, **Apply migration 2.cmd**, [apply-second.mjs](apply-second.mjs), [check.mjs](check.mjs), [guards.mjs](guards.mjs) and the approved publishing SQL only. The fixed Session pooler host and project match the successful Windows run. Passwords remain local. The access and first-file launchers are historical at this point and are excluded from this ZIP.
+
+The helper expects 39 versions and verifies the first SQL statement array, the installed function definitions, permission boundaries and legacy checks. It fetches private history on V, stages only the pinned publishing migration, verifies its CLI preview and pushes once. It checks the digest of the original 39 entries, the new version and statement array, all adaptive function definitions, four new private tables and four new server-only functions, column-level privileges, legacy counts, website and disabled endpoint. It stops before file 3. The provider review is separate. Run `node tools/phase12-access/apply-second.test.mjs` alongside the two guard tests above.

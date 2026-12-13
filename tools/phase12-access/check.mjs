@@ -6,9 +6,23 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline/promises';
 
-const first = '20261209083417_adaptive_tracking_candidate.sql';
-const firstHash = '7a2b3faf587939b31b84384b943f080ebdecc8b87141228855a6f9da763d4048';
-const ledger = '1c8cebb1e98a3c39b62829642288e47aef7450ff72345864376274cefe55498c';
+// Each launcher selects one pinned step. No automatic advancement or CLI file arguments.
+const steps = Object.freeze({
+  1: {
+    file: '20261209083417_adaptive_tracking_candidate.sql',
+    hash: '7a2b3faf587939b31b84384b943f080ebdecc8b87141228855a6f9da763d4048',
+    ledger: '1c8cebb1e98a3c39b62829642288e47aef7450ff72345864376274cefe55498c',
+    count: 38,
+    state: "to_regnamespace('adaptive_private') is null and to_regclass('public.adaptive_attempts') is null"
+  },
+  2: {
+    file: '20261209083418_adaptive_publishing_candidate.sql',
+    hash: '2671d0e30bf150af2b4448fe9c9dab0fd5b4f1bcb61a2bfe9b340af6896f0961',
+    ledger: '872844df9d5639ef85cb4e1cfb73688ec3c446fba81088a399a848ff1f290743',
+    count: 39,
+    state: "to_regclass('public.adaptive_attempts') is not null and to_regclass('adaptive_private.gated_publishing_config') is null"
+  }
+});
 const digest = data => createHash('sha256').update(data).digest('hex');
 const check = (ok, stage) => { if (!ok) throw new Error(stage); };
 
@@ -18,26 +32,29 @@ export function sessionUrl(template) {
   return 'postgresql://postgres.almlqoxcyzwieuwrgwry@' + found[1] + ':5432/postgres?sslmode=verify-full';
 }
 
-const preflight = [
+const preflight = step => [
   "select current_database()='postgres' and current_user='postgres' and not pg_is_in_recovery()",
   "and current_setting('transaction_read_only')='off'",
   "and has_database_privilege(current_user,current_database(),'CREATE')",
   "and has_schema_privilege(current_user,'public','CREATE')",
   "and has_table_privilege(current_user,'supabase_migrations.schema_migrations','INSERT') as operator_ok,",
-  "to_regnamespace('adaptive_private') is null and to_regclass('public.adaptive_attempts') is null as absent,",
-  "count(*)=38 and bool_and(coalesce(cardinality(statements),0)>0 and coalesce(name,'') ~ '^[A-Za-z0-9_-]+$') as complete,",
+  step.state + " as expected_state,",
+  "count(*)=" + step.count + " and bool_and(coalesce(cardinality(statements),0)>0 and coalesce(name,'') ~ '^[A-Za-z0-9_-]+$') as complete,",
   "encode(sha256(convert_to(string_agg(version,',' order by version),'UTF8')),'hex') as ledger",
   "from supabase_migrations.schema_migrations"
 ].join(' ');
 
-export function verifyPlan(output) {
+export function verifyPlan(output, number=1) {
   const pending = output.match(/[A-Za-z0-9_-]+\.sql\b/gi) ?? [];
   check(/DRY RUN/i.test(output) && /Would push these migrations/i.test(output) &&
-    pending.length===1 && pending[0]===first,'UNEXPECTED_PLAN');
+    pending.length===1 && pending[0]===steps[number].file,'UNEXPECTED_PLAN');
 }
 
-export function prepare({cli, url, password, root, sql, expectedLedger = ledger, env = process.env}) {
-  check(digest(sql) === firstHash, 'FILE_HASH');
+export function prepare({cli, url, password, root, sql, expectedLedger, env = process.env}, number=1) {
+  const step = steps[number];
+  const {file,hash,count} = step;
+  expectedLedger ??= step.ledger;
+  check(digest(sql) === hash, 'FILE_HASH');
   const cwd = mkdtempSync(join(root, 'AK-Private-DryRun-'));
   const childEnv = {PGPASSWORD:password, SUPABASE_HOME:join(cwd,'cli'), DO_NOT_TRACK:'1',
     SUPABASE_TELEMETRY_DISABLED:'1', TEMP:cwd, TMP:cwd, TMPDIR:cwd};
@@ -62,9 +79,9 @@ export function prepare({cli, url, password, root, sql, expectedLedger = ledger,
     return rows[0];
   }
   function snapshot(stage) {
-    const row = query(preflight,stage);
+    const row = query(preflight(step),stage);
     check(row.operator_ok===true, 'OPERATOR_PRIVILEGES');
-    check(row.absent===true && row.complete===true && row.ledger===expectedLedger,'HISTORY_DRIFT');
+    check(row.expected_state===true && row.complete===true && row.ledger===expectedLedger,'HISTORY_DRIFT');
   }
   snapshot('CONNECTION');
   run(['migration','fetch','--yes'],'FETCH');
@@ -73,18 +90,18 @@ export function prepare({cli, url, password, root, sql, expectedLedger = ledger,
     check(entry.isFile() && /^\d{14}_[A-Za-z0-9_-]+\.sql$/.test(entry.name),'FETCHED_NAME');
     return entry.name.slice(0,14);
   });
-  check(versions.length===38 && digest(versions.sort().join(','))===expectedLedger,'FETCHED_HISTORY');
-  writeFileSync(join(migrations, first),sql,{flag:'wx',mode:0o600});
+  check(versions.length===count && digest(versions.sort().join(','))===expectedLedger,'FETCHED_HISTORY');
+  writeFileSync(join(migrations, file),sql,{flag:'wx',mode:0o600});
   const plan = run(['db','push','--dry-run'],'PLAN');
-  verifyPlan(plan.stdout + '\n' + plan.stderr);
+  verifyPlan(plan.stdout + '\n' + plan.stderr,number);
   snapshot('READBACK');
   function verifyFiles() {
     const files = readdirSync(migrations,{withFileTypes:true});
-    check(files.length===39 && files.every(f=>f.isFile() && /^\d{14}_[A-Za-z0-9_-]+\.sql$/.test(f.name)),
+    check(files.length===count+1 && files.every(f=>f.isFile() && /^\d{14}_[A-Za-z0-9_-]+\.sql$/.test(f.name)),
       'DIRECTORY_DRIFT');
-    const old = files.filter(f=>f.name!==first).map(f=>f.name.slice(0,14));
-    check(old.length===38 && digest(old.sort().join(','))===expectedLedger,'FETCHED_HISTORY');
-    check(digest(readFileSync(join(migrations,first)))===firstHash,'FILE_HASH');
+    const old = files.filter(f=>f.name!==file).map(f=>f.name.slice(0,14));
+    check(old.length===count && digest(old.sort().join(','))===expectedLedger,'FETCHED_HISTORY');
+    check(digest(readFileSync(join(migrations,file)))===hash,'FILE_HASH');
   }
   verifyFiles();
   return {run,query,snapshot,verifyFiles};
@@ -95,23 +112,26 @@ export function dryRun(config) {
   return 'AK_PHASE12_DRY_RUN_OK | history=38 | pending=1 | first=20261209083417 | applied=0';
 }
 
-export async function readInputs(applyFirst=false) {
+export async function readInputs(number=0) {
+  const {file:name,hash} = steps[number || 1];
   check(process.platform==='win32' && process.stdin.isTTY,'WINDOWS_CONSOLE');
   const cli = join(process.env.LOCALAPPDATA,'SupabaseCLI','supabase.exe');
   check(existsSync(cli),'CLI_PATH');
   const root = 'V:\\';
   check(existsSync(root),'MOUNT_ENCRYPTED_V');
-  const file = new URL('./' + first,import.meta.url);
-  const sql = readFileSync(existsSync(file) ? file : new URL('../../supabase/migrations/' + first,import.meta.url));
-  check(digest(sql)===firstHash,'FILE_HASH');
-  console.log(applyFirst ? 'PRODUCTION CHANGE. Apply migration 1 of 10 only. Keep the pilot off.' : 'Read-only check.');
+  const file = new URL('./' + name,import.meta.url);
+  const sql = readFileSync(existsSync(file) ? file : new URL('../../supabase/migrations/' + name,import.meta.url));
+  check(digest(sql)===hash,'FILE_HASH');
+  console.log(number ? 'PRODUCTION CHANGE. Apply migration '+number+' of 10 only. Keep the pilot off.' : 'Read-only check.');
   console.log('Use the encrypted V: drive. Keep the private work folder on V: only.');
   const rl = createInterface({input:process.stdin,output:process.stdout,terminal:true,historySize:0});
   let url;
   try {
-    const confirmation = applyFirst ? 'APPLY 1' : 'YES';
+    const confirmation = number ? 'APPLY '+number : 'YES';
     check((await rl.question('Type '+confirmation+' if V: is mounted and encrypted. ')).trim()===confirmation,'CANCELLED');
-    url = sessionUrl(await rl.question('Paste the Session pooler URI with its password placeholder. Press Enter. '));
+    url = number===2
+      ? sessionUrl('postgresql://postgres.almlqoxcyzwieuwrgwry:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres')
+      : sessionUrl(await rl.question('Paste the Session pooler URI with its password placeholder. Press Enter. '));
   } finally { rl.close(); }
   // Read locally with echo off. No password in argv, output, history or working files.
   const password = await new Promise((accept,reject)=>{
