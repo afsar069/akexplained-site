@@ -1,5 +1,15 @@
 # The Android app — plan and handover
 
+## Notes Hub (`/english-literature/`) — 2026-12-13 (publication approved)
+
+The owner approved the Notes Hub Figma design (`xhFsoitAFaPQFARiR4T2hB?node-id=3-2`)
+and authorized pushing it live for the Play Store app. All 20 British ages (plus
+American and Indian English sections) render as uniform-height 3D pastel buttons
+with `:active` press animation, 3D jump pills, and bottom `← MCQs` / `American
+Literature →` buttons, strictly scoped to `html.ak-android` (<=1023px) in
+`assets/android-home.css` and `english-literature/index.html`. Existing shared
+header and bottom tabs stay untouched, and browser/PWA views remain unchanged.
+
 ## Shared bars on every app page — 2026-12-07
 
 The owner now requests the home header and bottom tabs everywhere in the Android
