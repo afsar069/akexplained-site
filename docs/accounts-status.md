@@ -4,6 +4,10 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
+## Phase 12 release checks passed — 2026-12-13
+
+[Draft PR #398](https://github.com/afsar069/akexplained-site/pull/398) now includes reviewed main `9b75ff4` on the feature branch. Both GitHub workflows passed on [c7a1d4c](https://github.com/afsar069/akexplained-site/commit/c7a1d4c0fed907bbcac69d3b1744978bb926d232). Both local builds preserved the Quote Wall setting and passed link checks. The frozen count, ledger, catalogue, paused writer, disabled 503 and all 128 board comparisons matched. Production Pages is unchanged. The pilot awaits explicit approval and fresh cutover checks. Merge needs separate approval. [Release evidence](adaptive-tracking-phase11.md#phase-12-release-checks-before-pilot-approval).
+
 ## Phase 12 paused baseline complete — 2026-12-13
 
 All ten approved production migrations passed independent review. The ledger has 48 entries, original history intact. The secure connected operator completed the historical procedure without another Windows command. All 17,813 answers, 326 runs and 20 results reconcile with zero missing or conflicts. A fresh catch-up sweep added zero rows. The baseline froze at 19:58 IST with 17,813 marked answers. All 128 same-snapshot leaderboard comparisons and the actual public RPC matched. Accounts, profiles and passes retained their checked counts.
