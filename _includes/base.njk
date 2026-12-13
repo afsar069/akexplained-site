@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="/assets/article-maps.css">
 {% endif %}
 </head>
-<body>
+{% if article_extras is defined %}{% set extras = article_extras %}{% else %}{% set extras = page.url.startsWith('/notes/') %}{% endif %}
+<body{% if extras %} class="android-article-page"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="topbar">
@@ -182,7 +183,7 @@
 {# Ye extras (On this page, Related articles, FAQ/Quick revision patti, Important points/Key terms box, Quiz box,
    Share/Print) notes/ ke articles par apne aap lagte hain. Kisi aur page par chahiye to front matter me
    article_extras: true, aur notes/ ke kisi page par na chahiye to article_extras: false #}
-{% if article_extras is defined %}{% set extras = article_extras %}{% else %}{% set extras = page.url.startsWith('/notes/') %}{% endif %}
+{# Article extras flag already resolved before <body> #}
 
 {% if extras %}
 {# Sirf print me dikhta hai: logo + naam upar, aur har page ke neeche website ka address. Screen par chhupa rehta hai. #}

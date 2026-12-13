@@ -228,16 +228,105 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-notes-page .android-notes-jump:active,
   html.ak-android body.android-notes-page .android-notes-next .card:active,
   html.ak-android body.android-notes-page .android-notes-pager-btn:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
+
+  /* Article Reading (/notes/...): strictly scoped to ak-android TWA up to 1023px.
+     Keeps existing shared floating header and bottom tabs untouched. */
+  html.ak-android body.android-article-page{--android-serif:'AK Home Serif',Georgia,serif;--android-ui:'AK Home UI',Arial,sans-serif;background:#f7f7f0;color:#182f43}
+  html.ak-android body.android-article-page .crumb{display:none}
+  html.ak-android body.android-article-page #main{display:flex;flex-direction:column;gap:16px;width:100%;max-width:640px;margin:0 auto;padding:12px 20px 24px}
+  html.ak-android body.android-article-page #main > .wrap{width:100%;max-width:none;margin:0;padding:0}
+  html.ak-android body.android-article-page #main > section.pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:18px;background:#194a35!important;color:#fff;overflow:visible;box-shadow:none;text-align:left}
+  html.ak-android body.android-article-page .pagehead::before,
+  html.ak-android body.android-article-page .pagehead::after,
+  html.ak-android body.android-article-page .pagehead .motif,
+  html.ak-android body.android-article-page .pagehead .mark{display:none!important}
+  html.ak-android body.android-article-page .pagehead .pagehead-art{position:relative!important;inset:auto!important;display:block;width:100%!important;height:148px!important;margin:0;border-radius:18px 18px 0 0;object-fit:cover!important;object-position:center 35%!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html.ak-android body.android-article-page .pagehead > .wrap{width:100%;max-width:none;margin:0;padding:16px 18px 18px!important;background:none!important;border:0!important;box-shadow:none!important}
+  html.ak-android body.android-article-page .pagehead .eyebrow{display:block!important;margin:0 0 6px;color:#e9b957;font:700 11px/15px 'AK Home Label',Georgia,serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:none!important}
+  html.ak-android body.android-article-page .pagehead h1{margin:0 0 8px;padding:0;max-width:none;background:none!important;border:0!important;color:#fff!important;font:700 clamp(22px,6.8vw,27px)/1.18 'AK Home Sans',Arial,sans-serif;letter-spacing:0;text-shadow:none!important}
+  html.ak-android body.android-article-page .pagehead p.lede{margin:0;padding:0;max-width:none;background:none!important;border:0!important;color:#edf1e7!important;font:400 14px/20px var(--android-serif);text-shadow:none!important}
+  html.ak-android body.android-article-page .pagehead .metarow{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:12px}
+  html.ak-android body.android-article-page .pagehead .artmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;color:#dbe7df;font:500 12px/16px var(--android-ui);text-shadow:none!important}
+  html.ak-android body.android-article-page .pagehead .artmeta .rt::before{background:#e9b957}
+  html.ak-android body.android-article-page .pagehead .artmeta .up::before{background:#9ad1c2}
+  html.ak-android body.android-article-page .pagehead .artmeta .xt{padding:4px 9px;border-radius:100px;background:#235f46;border:1px solid #48866d;color:#fff;font:600 11px/14px var(--android-ui);text-decoration:none}
+  html.ak-android body.android-article-page .pagehead .pagetools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;width:100%}
+  html.ak-android body.android-article-page .pagehead .sharewrap{position:relative;display:block}
+  html.ak-android body.android-article-page .pagehead .ptbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;padding:8px 12px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font:700 13px/16px var(--android-ui);box-shadow:0 2px 5px rgba(10,32,22,.18);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.android-article-page .pagehead .sharemenu{left:0;right:auto;min-width:190px;z-index:40}
+
+  html.ak-android body.android-article-page .readlayout{display:flex;flex-direction:column;gap:16px;margin:0}
+  html.ak-android body.android-article-page .article{width:100%;max-width:none;margin:0;padding:18px 16px;background:#fff;border:1px solid #d4dfd0;border-radius:18px;font-family:var(--serif);font-size:17px;line-height:1.72;color:#182f43;box-shadow:none}
+  html.ak-android body.android-article-page .article h2[id],
+  html.ak-android body.android-article-page .article h3[id]{scroll-margin-top:calc(102px + env(safe-area-inset-top,0px))}
+  html.ak-android body.android-article-page .article--notes h2{margin-top:28px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #ddeee7;color:#194a35;font-family:var(--android-serif);font-size:21px;line-height:1.28}
+  html.ak-android body.android-article-page .article--notes h3{margin-top:22px;margin-bottom:8px;color:#17685e;font-family:var(--android-serif);font-size:18px;line-height:1.32}
+  html.ak-android body.android-article-page .article--notes > p:first-of-type::first-letter{color:#17685e}
+  html.ak-android body.android-article-page .article p{margin-bottom:15px}
+  html.ak-android body.android-article-page .article blockquote{border-left:4px solid #e9b957;background:#f7f7f0;border-radius:0 12px 12px 0;padding:14px 16px;color:#182f43}
+  html.ak-android body.android-article-page .article figure.article-illustration{margin:20px 0}
+  html.ak-android body.android-article-page .article .article-illustration img{width:100%;height:auto;border-radius:12px;border:1px solid #d4dfd0}
+
+  html.ak-android body.android-article-page .tocmobile{margin:0 0 20px;background:#edf5ee;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;border-radius:16px;font-family:var(--android-ui);box-shadow:0 2px 5px rgba(24,47,67,.07)}
+  html.ak-android body.android-article-page .tocmobile summary{padding:12px 16px;color:#194a35;font:700 15px/20px var(--android-serif)}
+  html.ak-android body.android-article-page .tocmobile ol{padding:0 16px 14px 34px}
+  html.ak-android body.android-article-page .tocmobile a{display:inline-block;padding:4px 0;color:#17685e;font-weight:600;text-decoration:none}
+
+  html.ak-android body.android-article-page .article .abox{border-radius:14px;border:1px solid #bfd6ce;background:#edf5ee;padding:14px}
+  html.ak-android body.android-article-page .article .abox--fun{background:#faf0e6;border-color:#dbc1ad}
+  html.ak-android body.android-article-page .article .abox h2,
+  html.ak-android body.android-article-page .article .abox h3{color:#194a35;border-bottom:0;padding-bottom:0;font-size:17px}
+  html.ak-android body.android-article-page .faq-item,
+  html.ak-android body.android-article-page .revbox,
+  html.ak-android body.android-article-page .quizbox{background:#f7f7f0;border:1px solid #c1d5cc;border-bottom:3px solid #9dbbb1;border-radius:14px;margin:0 0 10px;box-shadow:0 2px 5px rgba(24,47,67,.06)}
+  html.ak-android body.android-article-page .article .qz-opts button{min-height:46px;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;border-radius:12px;background:#fff;font-family:var(--android-ui);transition:transform .12s ease,box-shadow .12s ease}
+
+  html.ak-android body.android-article-page .quizcta{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:24px 0 0;padding:18px;border:0;border-radius:18px;background:#194a35;color:#fff}
+  html.ak-android body.android-article-page .quizcta .qic{display:none}
+  html.ak-android body.android-article-page .quizcta .qtx{flex:none;width:100%}
+  html.ak-android body.android-article-page .article .quizcta h2{margin:0 0 4px;padding:0;border:0;color:#e9b957;font:700 18px/23px var(--android-serif)}
+  html.ak-android body.android-article-page .quizcta p{margin:0;color:#edf1e7;font:400 13px/18px var(--android-ui)}
+  html.ak-android body.android-article-page .article .quizcta .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:10px 16px;border-radius:100px;background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43;font:700 14px/18px var(--android-ui);text-decoration:none;box-shadow:0 3px 6px rgba(10,32,22,.22);transition:transform .12s ease,box-shadow .12s ease}
+
+  html.ak-android body.android-article-page .serialnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin-top:24px;padding-top:18px;border-top:1px solid #d4dfd0}
+  html.ak-android body.android-article-page .sn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:66px;padding:10px;border-radius:16px;text-align:center;text-decoration:none;box-shadow:0 3px 6px rgba(24,47,67,.1);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.android-article-page .sn.prev{background:#fff;border:1px solid #adcac1;border-bottom:3px solid #89b0a5;color:#17685e}
+  html.ak-android body.android-article-page .sn.next{background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43;text-align:center}
+  html.ak-android body.android-article-page .sn .dir{margin:0;font:600 10px/12px var(--android-ui);color:inherit;opacity:.82}
+  html.ak-android body.android-article-page .sn .ttl{font:700 13px/16px var(--android-ui);color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html.ak-android body.android-article-page .sn:hover{transform:none}
+
+  html.ak-android body.android-article-page .rail{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:none}
+  html.ak-android body.android-article-page .railbox{padding:14px;border-radius:16px;border:1px solid #c1d5cc;border-bottom:3px solid #9dbbb1;background:#edf5ee;box-shadow:0 2px 5px rgba(24,47,67,.07);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.android-article-page .railhead{color:#194a35;font-family:var(--android-serif);border-bottom-color:#c1d5cc}
+  html.ak-android body.android-article-page .railbox h3{color:#194a35;font-family:var(--android-serif)}
+  html.ak-android body.android-article-page .railbox .go{color:#17685e}
+
+  html.ak-android body.android-article-page .pagehead .ptbtn:active,
+  html.ak-android body.android-article-page .article .qz-opts button:active,
+  html.ak-android body.android-article-page .article .quizcta .btn:active,
+  html.ak-android body.android-article-page .sn:active,
+  html.ak-android body.android-article-page a.railbox:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
 }
 @media(max-width:1023px) and (prefers-reduced-motion:reduce){
   html.ak-android body.android-notes-page .age-tile,
   html.ak-android body.android-notes-page .android-notes-jump,
   html.ak-android body.android-notes-page .android-notes-next .card,
-  html.ak-android body.android-notes-page .android-notes-pager-btn{transition:none}
+  html.ak-android body.android-notes-page .android-notes-pager-btn,
+  html.ak-android body.android-article-page .pagehead .ptbtn,
+  html.ak-android body.android-article-page .article .qz-opts button,
+  html.ak-android body.android-article-page .article .quizcta .btn,
+  html.ak-android body.android-article-page .sn,
+  html.ak-android body.android-article-page a.railbox{transition:none}
   html.ak-android body.android-notes-page .age-tile:active,
   html.ak-android body.android-notes-page .android-notes-jump:active,
   html.ak-android body.android-notes-page .android-notes-next .card:active,
-  html.ak-android body.android-notes-page .android-notes-pager-btn:active{transform:none}
+  html.ak-android body.android-notes-page .android-notes-pager-btn:active,
+  html.ak-android body.android-article-page .pagehead .ptbtn:active,
+  html.ak-android body.android-article-page .article .qz-opts button:active,
+  html.ak-android body.android-article-page .article .quizcta .btn:active,
+  html.ak-android body.android-article-page .sn:active,
+  html.ak-android body.android-article-page a.railbox:active{transform:none}
 }
 @media(max-width:359px){
   html.ak-android body .site-header{gap:5px;padding:6px 8px}
@@ -253,4 +342,7 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-notes-page .age-tile{padding:9px;min-height:122px}
   html.ak-android body.android-notes-page .age-tile h3{font-size:14px;line-height:18px}
   html.ak-android body.android-notes-page .android-notes-pager-label{font-size:12px}
+  html.ak-android body.android-article-page #main{padding:10px 14px 22px}
+  html.ak-android body.android-article-page .article{padding:14px 13px;font-size:16px}
+  html.ak-android body.android-article-page .sn .ttl{font-size:12px}
 }

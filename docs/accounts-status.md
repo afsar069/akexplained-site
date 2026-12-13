@@ -4,7 +4,33 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android Notes Hub)_
+_Last updated: 2026-12-13 (Android Article Reading — feature branch)_
+
+## Android Article Reading — 2026-12-13 (feature branch, awaiting merge approval)
+
+- Redesigned all `/notes/...` article reading pages (`layout: base.njk`,
+  `body.android-article-page` when `extras` is active) strictly for the Play
+  Store TWA package (`html.ak-android`, up to 1023px) on branch
+  `android-article-page`, keeping the shared floating header and bottom tabs
+  untouched.
+- Compact forest-green `#194a35` hero card displays any `hero_image` cleanly at
+  top (`148px` banner) instead of the 540px full-bleed mobile scrim, followed by
+  white title, sage lede, metadata pills, and uniform `40px` 3D `Share` / `Print`
+  buttons.
+- Clean white `#fff` reading card (`#d4dfd0` border) with `#edf5ee` 3D `On this
+  page` TOC, comfortable `Literata` reading typography, `#194a35` headings, 3D
+  accordions/quiz option buttons, forest-green `Test your knowledge` CTA card
+  with Gold 3D `Start MCQ practice` button, uniform 2-column 3D `Previous / Next`
+  series buttons (`.serialnav`), and `#edf5ee` 3D study rail cards.
+- Normal website and standalone Chrome PWA retain their exact original hero and
+  article presentation.
+- Checks: `npx eleventy` clean (`1,668` files written); `478` internal links
+  across `/notes/ages/elizabethan/`, `/notes/romantic-age/`, and
+  `/notes/literary-theory-introduction/` checked (`0` broken); headless Chrome
+  verified TWA (`320`, `360`, `390`, `768px` — `0` overflow, uniform `40px`
+  `Share`/`Print` and `66`/`71px` `Prev`/`Next` heights) and Web/PWA (`390`,
+  `1280px` — original `rgb(250, 245, 233)` hero untouched). Next: owner review
+  before merging `android-article-page` to `main`.
 
 ## Android Notes Hub — 2026-12-13 (publication approved)
 
