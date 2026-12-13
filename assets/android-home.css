@@ -241,12 +241,11 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-article-page .pagehead .motif,
   html.ak-android body.android-article-page .pagehead .mark{display:none!important}
   html.ak-android body.android-article-page .pagehead .pagehead-art{position:relative!important;inset:auto!important;display:block;width:100%!important;height:148px!important;margin:0;border-radius:18px 18px 0 0;object-fit:cover!important;object-position:center 35%!important;-webkit-mask-image:none!important;mask-image:none!important}
-  html.ak-android body.android-article-page .pagehead > .wrap{width:100%;max-width:none;margin:0;padding:12px 16px 14px!important;background:none!important;border:0!important;box-shadow:none!important}
+  html.ak-android body.android-article-page .pagehead > .wrap{width:100%;max-width:none;margin:0;padding:14px 16px 15px!important;background:none!important;border:0!important;box-shadow:none!important}
   html.ak-android body.android-article-page #main > section.pagehead:has(.pagehead-art) .eyebrow,
-  html.ak-android body.android-article-page #main > section.pagehead:has(.pagehead-art) h1,
   html.ak-android body.android-article-page #main > section.pagehead:has(.pagehead-art) p.lede,
   html.ak-android body.android-article-page #main > section.pagehead:has(.pagehead-art) .artmeta .xt{display:none!important}
-  html.ak-android body.android-article-page #main > section.pagehead:has(.pagehead-art) .metarow{margin-top:0;gap:10px}
+  html.ak-android body.android-article-page #main > section.pagehead:has(.pagehead-art) .metarow{margin-top:2px;gap:10px}
   html.ak-android body.android-article-page .pagehead .eyebrow{display:block!important;margin:0 0 6px;color:#e9b957;font:700 11px/15px 'AK Home Label',Georgia,serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:none!important}
   html.ak-android body.android-article-page .pagehead h1{margin:0 0 8px;padding:0;max-width:none;background:none!important;border:0!important;color:#fff!important;font:700 clamp(22px,6.8vw,27px)/1.18 'AK Home Sans',Arial,sans-serif;letter-spacing:0;text-shadow:none!important}
   html.ak-android body.android-article-page .pagehead p.lede{margin:0;padding:0;max-width:none;background:none!important;border:0!important;color:#edf1e7!important;font:400 14px/20px var(--android-serif);text-shadow:none!important}

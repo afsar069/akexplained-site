@@ -4,11 +4,12 @@
 
 - Owner-requested TWA-only polish across the shared `_includes/base.njk`
   article template (`html.ak-android`, `<=1023px`) in `assets/android-home.css`:
-  removed the hero heading/subtitle/exam tags under the header image, fixed
-  Mind map heading contrast (light gold text on dark forest background), and
-  converted **Related articles**, **Download important books for NET**, a
-  slimmer darker **Need guidance? Contact here**, and single-line **Your
-  progress** / **Create a free account** into horizontal 3D single-row buttons.
+  kept the main heading below the header image while hiding the subtitle/exam
+  tags, fixed Mind map heading contrast (light gold text on dark forest
+  background), and converted **Related articles**, **Download important books
+  for NET**, a slimmer darker **Need guidance? Contact here**, and single-line
+  **Your progress** / **Create a free account** into horizontal 3D single-row
+  buttons.
 - Not merged to `main` yet; awaiting owner review of updated screenshots.
 
 ## Article Reading (`/notes/...`) — 2026-12-13 (publication approved)
