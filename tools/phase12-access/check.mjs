@@ -106,15 +106,24 @@ async function main() {
       for (const c of chunk) {
         if (c==='\r'||c==='\n') {finish();accept(value);return;}
         if (c==='\x03'||c==='\x1b') {finish();reject(new Error('CANCELLED'));return;}
-        if (c==='\b'||c==='\x7f') value=Array.from(value).slice(0,-1).join('');
-        else if(c>=' ') value+=c;
+        if (c==='\b'||c==='\x7f') {
+          if (value) {
+            value=Array.from(value).slice(0,-1).join('');
+            process.stdout.write('\b \b');
+          }
+        } else if (c>=' ') {
+          value+=c;
+          process.stdout.write('*');
+        }
       }
     }
     input.setRawMode(true);
     input.setEncoding('utf8');
     input.on('data',collect);
     input.resume();
-    process.stdout.write('Existing database password (hidden). Press Enter. ');
+    console.log('Use the Supabase database password. The V: drive has a separate password.');
+    console.log('Each character shows as *. Use Backspace to correct it, then press Enter.');
+    process.stdout.write('Database password > ');
   });
   check(password.length>0,'EMPTY_INPUT');
   console.log('Checking production access and migration history. No migrations will be applied.');
