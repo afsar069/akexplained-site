@@ -4,7 +4,28 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-08 (dashboard Last Result)_
+_Last updated: 2026-12-13 (Android Notes Hub)_
+
+## Android Notes Hub — 2026-12-13 (publication approved)
+
+- Redesigned `/english-literature/` strictly for the Play Store TWA package
+  (`html.ak-android`, up to 1023px) on branch `android-notes-hub` (`46246c8`),
+  matching the approved Figma design (`xhFsoitAFaPQFARiR4T2hB`). Owner
+  explicitly approved merging and pushing to `main` for the app.
+- Keeps the existing shared floating header and bottom navigation bar unchanged.
+  Adds the forest-green hero card, 3D section jump pills (`British (20)`,
+  `American (5)`, `Indian (6)`), all 20 British ages (plus American 5 and Indian
+  English 6) as uniform-size 3D pastel buttons with `:active` press animation,
+  and bottom 3D navigation buttons (`Previous page: ← MCQs` → `/quizzes/mcq/`,
+  `Next literature: American Literature →` → `#american-literature`).
+- Normal desktop/mobile browser and standalone Chrome PWA views stay unchanged
+  (`.android-notes-jumps` and `.android-notes-pager` stay `hidden` outside
+  `ak-android`).
+- Checks: `npx eleventy` clean (`1,668` files written, `127` question files
+  checked); `157` references on `/english-literature/` verified with `0` broken;
+  headless Chrome verified TWA mode (`320`, `360`, `390`, `768px` — uniform
+  heights `129`/`135`/`135`/`128px`, `0` overflow, `0` JS errors) and Web/PWA
+  mode (`390`, `1280px` — unchanged). Next: Priority 1 Page 2 (Article Reading).
 
 ## Dashboard Last Result — 2026-12-08
 

@@ -4,7 +4,7 @@
 @font-face{font-family:'AK Android Serif';src:url('/assets/fonts/net/literata-latin-normal.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
 @font-face{font-family:'AK Android Sans';src:url('/assets/fonts/net/source-sans-3-latin-normal.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
 html.ak-android{--android-serif:'AK Home Serif',Georgia,serif;--android-ui:'AK Home UI',Arial,sans-serif;--serif:'AK Android Serif',Georgia,serif;--sans:'AK Android Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-html.ak-android .android-home[hidden]{display:none}
+html.ak-android .android-home[hidden],html.ak-android .android-notes-jumps[hidden],html.ak-android .android-notes-pager[hidden]{display:none}
 html.ak-android .android-guest-icon{display:none}
 
 @font-face{font-family:'AK Home Serif';src:url('/assets/fonts/android-home/inria-serif-regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -166,6 +166,78 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body .app-tabs svg{display:none}
   html.ak-android body .app-tabs a > span{padding:0;border-radius:0;background:none}
   html.ak-android body .app-tabs .android-tab-symbol{display:block;color:#17685e;font:400 17px/20px var(--android-ui)}
+
+  /* Notes Hub (/english-literature/): strictly scoped to ak-android TWA up to 1023px.
+     Keeps existing shared floating header and 5-tab bottom bar untouched. */
+  html.ak-android body.android-notes-page{--android-serif:'AK Home Serif',Georgia,serif;--android-ui:'AK Home UI',Arial,sans-serif;background:#f7f7f0;color:#182f43}
+  html.ak-android body.android-notes-page .crumb{display:none}
+  html.ak-android body.android-notes-page #main{display:flex;flex-direction:column;gap:16px;width:100%;max-width:640px;margin:0 auto;padding:12px 20px 24px}
+  html.ak-android body.android-notes-page #main > section:not(.pagehead){margin:0;padding:0;background:none!important;border:0!important}
+  html.ak-android body.android-notes-page .wrap,
+  html.ak-android body.android-notes-page .pagehead .wrap{width:100%;max-width:none;margin:0;padding:0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html.ak-android body.android-notes-page #main > section.pagehead{margin:0;padding:18px!important;border:0!important;border-radius:18px;background:#194a35!important;color:#fff;overflow:hidden;box-shadow:none;text-align:left}
+  html.ak-android body.android-notes-page .pagehead::before,html.ak-android body.android-notes-page .pagehead::after,html.ak-android body.android-notes-page .pagehead .mark{display:none}
+  html.ak-android body.android-notes-page .pagehead .eyebrow{display:block!important;margin:0 0 6px;color:#e9b957;font:700 11px/15px 'AK Home Label',Georgia,serif;letter-spacing:.04em;text-transform:uppercase}
+  html.ak-android body.android-notes-page .pagehead h1{margin:0 0 8px;padding:0;background:none!important;border:0!important;border-radius:0!important;color:#fff;font:700 clamp(24px,7.2vw,28px)/1.18 'AK Home Sans',Arial,sans-serif;letter-spacing:0;text-align:left}
+  html.ak-android body.android-notes-page .pagehead h1 em{font-style:normal;color:#e9b957}
+  html.ak-android body.android-notes-page .pagehead p.lede{margin:0;padding:0;background:none!important;border:0!important;border-radius:0!important;max-width:none;color:#edf1e7!important;font:400 13px/18px var(--android-serif)!important;text-align:left}
+
+  html.ak-android body.android-notes-page .android-notes-jumps{display:flex!important;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+  html.ak-android body.android-notes-page .android-notes-jump{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font:600 12px/15px var(--android-ui);text-decoration:none;box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+  html.ak-android body.android-notes-page .android-notes-jump.is-active{background:#194a35;border-color:#123828;border-bottom-color:#0b2319;color:#fff}
+
+  html.ak-android body.android-notes-page #main > section:not(.pagehead) > .wrap{padding:14px;border:1px solid #d4dfd0;border-radius:20px;background:#edf1e7}
+  html.ak-android body.android-notes-page #main > section:not(.pagehead) h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 4px;padding:0;border:0;background:none;color:#194a35;font:700 19px/25px var(--android-serif);letter-spacing:0}
+  html.ak-android body.android-notes-page #british-literature h2::after{content:'20 ages';color:#17685e;font:600 12px/16px var(--android-ui);white-space:nowrap}
+  html.ak-android body.android-notes-page #american-literature h2::after{content:'5 ages';color:#17685e;font:600 12px/16px var(--android-ui);white-space:nowrap}
+  html.ak-android body.android-notes-page #indian-english-literature h2::after{content:'6 parts';color:#17685e;font:600 12px/16px var(--android-ui);white-space:nowrap}
+  html.ak-android body.android-notes-page #main > section:not(.pagehead) > .wrap > p{margin:0 0 12px;color:#5d6f72;font:400 12px/17px var(--android-ui)!important}
+
+  html.ak-android body.android-notes-page .age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+  html.ak-android body.android-notes-page #british-literature .age-grid{counter-reset:ak-age}
+  html.ak-android body.android-notes-page .age-tile{counter-increment:ak-age;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:5px;min-width:0;min-height:128px;height:100%;padding:11px;border-radius:14px;border:1px solid var(--tile-line,#adcac1);border-bottom-width:3px;background:linear-gradient(135deg,var(--tile,#ddeee7),var(--tile-end,#f1f7f2));color:#182f43;text-align:left;text-decoration:none;box-shadow:0 3px 6px rgba(24,47,67,.09);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+  html.ak-android body.android-notes-page .age-tile:nth-child(6n+1){--tile:#dfebf4;--tile-end:#f2f6f7;--tile-line:#b0c4d1}
+  html.ak-android body.android-notes-page .age-tile:nth-child(6n+2){--tile:#f6e8d9;--tile-end:#faf5ed;--tile-line:#dbc1ad}
+  html.ak-android body.android-notes-page .age-tile:nth-child(6n+3){--tile:#ddeee7;--tile-end:#f1f7f2;--tile-line:#adcac1}
+  html.ak-android body.android-notes-page .age-tile:nth-child(6n+4){--tile:#f4eacf;--tile-end:#f9f6ea;--tile-line:#d6c5a1}
+  html.ak-android body.android-notes-page .age-tile:nth-child(6n+5){--tile:#f2e4eb;--tile-end:#f9f4f3;--tile-line:#d2bbc5}
+  html.ak-android body.android-notes-page .age-tile:nth-child(6n+6){--tile:#ece3f2;--tile-end:#f6f3f6;--tile-line:#c8bbd3}
+  html.ak-android body.android-notes-page .age-tile .thumb{display:none}
+  html.ak-android body.android-notes-page .age-tile .era{order:1;display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0;color:#17685e;font:600 11px/14px var(--android-ui);white-space:nowrap}
+  html.ak-android body.android-notes-page #british-literature .age-tile .era::after{content:'#' counter(ak-age);color:#5d6f72;font-weight:600}
+  html.ak-android body.android-notes-page .age-tile h3{order:2;margin:2px 0 0;color:#182f43;font:700 15px/19px var(--android-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html.ak-android body.android-notes-page .age-tile .who{order:3;margin:0;color:#5d6f72;font:500 11px/15px var(--android-ui);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  html.ak-android body.android-notes-page .age-tile::after{content:'Read Notes \2192';order:4;margin-top:auto;padding-top:4px;color:#17685e;font:600 12px/16px var(--android-ui)}
+  html.ak-android body.android-notes-page .age-tile:hover{transform:none;border-color:#17685e}
+  html.ak-android body.android-notes-page #american-literature .age-tile:last-child:nth-child(odd){grid-column:1/-1;min-height:112px}
+
+  html.ak-android body.android-notes-page .android-notes-next .grid.g3{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+  html.ak-android body.android-notes-page .android-notes-next .card{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #c1d5cc;border-bottom:3px solid #9dbbb1;border-radius:14px;background:linear-gradient(100deg,#e3eee7,#f5f8f5);color:#182f43;box-shadow:0 3px 6px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.android-notes-page .android-notes-next .card .meta{margin:0;color:#17685e;font:700 10px/14px var(--android-ui);text-transform:uppercase;letter-spacing:.04em}
+  html.ak-android body.android-notes-page .android-notes-next .card h3{margin:0;color:#182f43;font:700 16px/20px var(--android-serif)}
+  html.ak-android body.android-notes-page .android-notes-next .card p:not(.meta){margin:0;color:#5d6f72;font:400 12px/16px var(--android-ui)}
+
+  html.ak-android body.android-notes-page .android-notes-pager{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;margin:0;padding:2px 0 4px}
+  html.ak-android body.android-notes-page .android-notes-pager-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:54px;padding:8px 10px;border-radius:16px;text-decoration:none;text-align:center;box-shadow:0 3px 6px rgba(24,47,67,.12);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.android-notes-page .android-notes-pager-btn.is-prev{background:#fff;border:1px solid #adcac1;border-bottom:3px solid #89b0a5;color:#17685e}
+  html.ak-android body.android-notes-page .android-notes-pager-btn.is-next{background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43}
+  html.ak-android body.android-notes-page .android-notes-pager-kicker{font:600 10px/12px var(--android-ui);opacity:.82;text-transform:uppercase;letter-spacing:.03em}
+  html.ak-android body.android-notes-page .android-notes-pager-label{font:700 13px/16px var(--android-ui);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  html.ak-android body.android-notes-page .age-tile:active,
+  html.ak-android body.android-notes-page .android-notes-jump:active,
+  html.ak-android body.android-notes-page .android-notes-next .card:active,
+  html.ak-android body.android-notes-page .android-notes-pager-btn:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
+}
+@media(max-width:1023px) and (prefers-reduced-motion:reduce){
+  html.ak-android body.android-notes-page .age-tile,
+  html.ak-android body.android-notes-page .android-notes-jump,
+  html.ak-android body.android-notes-page .android-notes-next .card,
+  html.ak-android body.android-notes-page .android-notes-pager-btn{transition:none}
+  html.ak-android body.android-notes-page .age-tile:active,
+  html.ak-android body.android-notes-page .android-notes-jump:active,
+  html.ak-android body.android-notes-page .android-notes-next .card:active,
+  html.ak-android body.android-notes-page .android-notes-pager-btn:active{transform:none}
 }
 @media(max-width:359px){
   html.ak-android body .site-header{gap:5px;padding:6px 8px}
@@ -176,4 +248,9 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body .homebar-login{min-width:59px;padding:8px 9px}
   html.ak-android body .burger{width:22px;min-width:22px}
   html.ak-android .android-subject{padding:7px 10px;font-size:13px}
+  html.ak-android body.android-notes-page #main{padding:10px 14px 22px}
+  html.ak-android body.android-notes-page .age-grid{gap:8px}
+  html.ak-android body.android-notes-page .age-tile{padding:9px;min-height:122px}
+  html.ak-android body.android-notes-page .age-tile h3{font-size:14px;line-height:18px}
+  html.ak-android body.android-notes-page .android-notes-pager-label{font-size:12px}
 }
