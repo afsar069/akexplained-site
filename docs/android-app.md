@@ -1,6 +1,6 @@
 # The Android app — plan and handover
 
-## Age Set List (`/quizzes/mcq/<age>/`, Figma 3B) — 2026-12-14 (branch `android-age-set-list`, awaiting approval)
+## Age Set List (`/quizzes/mcq/<age>/`, Figma 3B) — 2026-12-14 (publication approved)
 
 - Implemented the minimal `3B · Set List (Age Hub)` Figma design with 3D
   tactile buttons across all `/quizzes/mcq/<age>/` pages strictly for
@@ -10,8 +10,9 @@
   (`All`, `Easy`, `Medium`, `Hard`), minimal Set Cards (`Set N · Title`,
   1-line summary, left-aligned 3D `Start` / `Carry on` / lock / `Get Access`
   buttons, hiding redundant badges/tags/ready-bar clutter), compact Build CTA,
-  and flush 3D reading links. Browser/PWA views remain unchanged. Not merged
-  to `main` yet.
+  and flush 3D reading links. Browser/PWA views remain unchanged. Owner approved
+  merging `android-age-set-list` to `main` on 2026-12-14. Next: CBT (`4A/4B`)
+  or Daily Quiz (`5`).
 
 ## MCQ Hub (`/quizzes/mcq/...`, Figma 3A) — 2026-12-13 (publication approved)
 

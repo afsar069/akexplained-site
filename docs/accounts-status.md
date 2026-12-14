@@ -4,9 +4,9 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-14 (Android 3B Age Set List Figma design — awaiting owner review)_
+_Last updated: 2026-12-14 (Android 3B Age Set List Figma design — publication approved)_
 
-## Android 3B Age Set List (Figma 3B) — 2026-12-14 (built & tested on `android-age-set-list`)
+## Android 3B Age Set List (Figma 3B) — 2026-12-14 (publication approved)
 
 - Implemented the **Figma `3B · Set List (Age Hub)`** design
   (`xhFsoitAFaPQFARiR4T2hB`) across all `/quizzes/mcq/<age>/` pages
@@ -31,8 +31,9 @@ _Last updated: 2026-12-14 (Android 3B Age Set List Figma design — awaiting own
   across `/quizzes/mcq/elizabethan/`, `/quizzes/mcq/old-english/`, and
   `/quizzes/mcq/american-colonial/` verified (`0` broken); headless Chrome
   verified TWA (`320`, `360`, `390`, `768px` — `0` overflow, `3px` 3D borders)
-  and Web (`390`, `1280px` — original `1px` borders unchanged). Awaiting owner
-  approval to merge `android-age-set-list` to `main`.
+  and Web (`390`, `1280px` — original `1px` borders unchanged). Owner approved
+  merging `android-age-set-list` to `main` on 2026-12-14. Next: CBT Active
+  Test (`4A`), Scoreboard (`4B`), Daily Quiz (`5`), or Dashboard (`6`).
 
 ## Android MCQ Hub (Figma 3A) — 2026-12-13 (publication approved)
 
