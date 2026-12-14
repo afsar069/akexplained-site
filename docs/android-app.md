@@ -1,5 +1,40 @@
 # The Android app — plan and handover
 
+## CBT Scoreboard & Review (`/quizzes/mcq/.../set-<n>/` submitted & `/review/`, Figma 4B) — 2026-12-14 (publication approved)
+
+- **Scope & Isolation**: Scoped exclusively inside `html.ak-android` (`<=1023px`) in `assets/android-home.css`; Chrome web, standalone Chrome PWA, shared header, bottom 5-tab bar, and `assets/cbt.js` scoring/review/saved-result behavior remain completely untouched.
+- **Design**:
+  - **Hero Score Card**: Hides `.pagehead` on Scoreboard/Review/Flashcard views (`#main.cbt:has(.cbt-bar,.cbt-top,.cbt-revtop,.cbt-fc) > section.pagehead{display:none!important}`), displaying the `#194a35` forest-green `.cbt-cheer` card with compact `84px` cup, `#123828` dark ring center + `#e9b957` gold progress fill, and gold status pill.
+  - **KPI Grid & 3D Actions**: `.cbt-stats` inside `#edf1e7` sage container with pastel `.cbt-num` tiles (`ok`, `no`, `is-skip`, `is-acc`); `.cbt-after` 2-col grid with full-width `#194a35` `Review all questions` (`.is-lead`), full-width `#e9b957` `Back to ...` (`.is-gold`), full-width `Take a new test`, and side-by-side white 3D action pills (`Review incorrect only`, `Download result (PDF)`), plus rounded `18px` `.cbt-card`/`.cbt-pace`/`.cbt-hist`/`.cbt-journey` cards, 3D `.cbt-qcell` question map badges, and `prefers-reduced-motion: reduce` resets.
+  - **Review View**: Forest-green `.cbt-revtop` summary card with white 3D `Back to the score board` pill, 3D `.cbt-filters` (`All`, `Incorrect`, `Unanswered`, `Correct`), crisp white `.cbt-review` question cards, `.is-right` / `.is-yours` option rows, and `#edf5ee` `.cbt-why` callout with `4px` `#17685e` left bar.
+- **Verification**: `npx eleventy` clean (`1668 files`), headless Chrome CDP verified TWA `320px`, `360px`, `390px`, `768px` (`overflowX: 0`) and Chrome Web `390px`/`1280px` unchanged. Next: **5 · Daily Quiz** or **6 · Student Dashboard**.
+
+## CBT Active Test (`/quizzes/mcq/.../set-<n>/`, Figma 4A) — 2026-12-14 (publication approved)
+
+- Implemented the `4A · CBT Active Test` Figma design with 3D tactile buttons
+  across all CBT test screens (`html.ak-android`, `<=1023px`) in
+  `assets/android-home.css`: pre-test `.cbt-start` 3D pills + Gold `Begin`,
+  sticky `#194a35` sub-bar (`.cbt-bar`, hiding `.pagehead` during active test),
+  3D option cards (`.cbt-opt`), 2×2 3D navigation buttons (`Mark for review`,
+  `Clear answer`, `← Previous`, `Next →`), flush `#edf1e7` sage question
+  palette with 3D tiles, Gold 3D `Submit the test` button, and 3D modal
+  buttons. Preserves all `cbt.js` logic and leaves browser/PWA + `4B`
+  Scoreboard unchanged. Owner authorized merging to `main`. Next: `4B`.
+
+## Age Set List (`/quizzes/mcq/<age>/`, Figma 3B) — 2026-12-14 (publication approved)
+
+- Implemented the minimal `3B · Set List (Age Hub)` Figma design with 3D
+  tactile buttons across all `/quizzes/mcq/<age>/` pages strictly for
+  `html.ak-android` (`<=1023px`) in `assets/android-home.css`: forest-green hero
+  + compact Gold 3D `Read the notes first →`, `#edf1e7` 4-tile progress strip
+  (`Answered`, `Right`, `To redo`, `Still to see`), compact 3D difficulty pills
+  (`All`, `Easy`, `Medium`, `Hard`), minimal Set Cards (`Set N · Title`,
+  1-line summary, left-aligned 3D `Start` / `Carry on` / lock / `Get Access`
+  buttons, hiding redundant badges/tags/ready-bar clutter), compact Build CTA,
+  and flush 3D reading links. Browser/PWA views remain unchanged. Owner approved
+  merging `android-age-set-list` to `main` on 2026-12-14. Next: CBT (`4A/4B`)
+  or Daily Quiz (`5`).
+
 ## MCQ Hub (`/quizzes/mcq/...`, Figma 3A) — 2026-12-13 (publication approved)
 
 - Implemented the `3A · MCQ Hub` Figma design strictly for `html.ak-android`

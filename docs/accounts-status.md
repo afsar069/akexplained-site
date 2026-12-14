@@ -1,6 +1,8 @@
 # Accounts / database / auth — where things stand
 
-**December 14, 13:09 IST. Single-account pilot live.** The owner approved production deployment and activation for one admin. [Activation evidence](adaptive-tracking-phase11.md#december-14-approved-single-account-activation). Live Pages `33a28712-1cb1-488a-9b4d-fb7ebdfae2c1` serves the approved opt-in build `a1861d5`. Edge v3 admits only the verified admin, certified writes enabled, receipts and admin actions off. Normal links keep legacy behavior. Preserve the compatible pilot deployment on further releases. An automatic main build can replace it. [Owner quiz verification](adaptive-tracking-phase11.md#december-14-owner-quiz-verification) passed for save, database retry, second-tab resume, completion, score, history and all 128 leaderboard cases. Reopening the completed result on a separate physical device remains pending. Use the after-write pause if needed. Keep PR #398 draft and unmerged. All earlier access and approval holds below are historical.
+**December 14, 17:21 IST. Pilot writes paused during site recovery.** The automatic Pages build of main `7c0a6cf` replaced the opt-in site. One completed two-answer owner attempt is intact. Preserve Android 3B, 4A and 4B, the existing allowlist, master, freeze and initial activation. Restore the compatible build before owner verification. Keep PR #398 unmerged.
+
+**Earlier December 14, 13:09 IST. Single-account activation.** The owner approved production deployment and activation for one admin. [Activation evidence](adaptive-tracking-phase11.md#december-14-approved-single-account-activation). Live Pages `33a28712-1cb1-488a-9b4d-fb7ebdfae2c1` serves the approved opt-in build `a1861d5`. Edge v3 admits only the verified admin, certified writes enabled, receipts and admin actions off. Normal links keep legacy behavior. Preserve the compatible pilot deployment on further releases. An automatic main build can replace it. [Owner quiz verification](adaptive-tracking-phase11.md#december-14-owner-quiz-verification) passed for save, database retry, second-tab resume, completion, score, history and all 128 leaderboard cases. Reopening the completed result on a separate physical device remains pending. Use the after-write pause if needed. Keep PR #398 draft and unmerged. All earlier access and approval holds below are historical.
 
 A dated snapshot so a new session (or a different AI) can pick up without re-reading the chat history.
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
@@ -34,7 +36,70 @@ Owner agreed to start the scoped plan. The first Android CBT implementation and 
 
 [Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
-_Last updated: 2026-12-13 (Android MCQ Hub Figma 3A — publication approved)_
+_Last updated: 2026-12-14 (Android 4B CBT Scoreboard & Review Figma design — publication approved)_
+
+## Android 4B CBT Scoreboard & Review (Figma 4B) — 2026-12-14 (publication approved)
+
+- **Owner instruction**: Implement Figma `4B · CBT Scoreboard & Review` with tactile 3D buttons in the Android TWA app only (`html.ak-android`, up to `1023px`) while keeping Chrome Desktop/Mobile Web, standalone Chrome PWA, and all `assets/cbt.js` scoring/review logic unchanged.
+- **Branch & files changed**: `android-cbt-scoreboard` (merged to `main`), modifying `assets/android-home.css`.
+- **Verified**: `npx eleventy` clean build (`1668 files`), plus headless Chrome CDP (`verify-cbt-scoreboard.mjs`) across TWA widths `320px`, `360px`, `390px`, `768px` (`overflowX: 0`, `.cbt-cheer` and `.cbt-revtop` dark forest `#194a35`, `.cbt-after .is-lead`, `.cbt-filter`, and `.cbt-review` 3D `3px` depth verified) and Chrome Web `390px`/`1280px` untouched (`hasAkAndroid: false`).
+- **Next**: **5 · Daily Quiz** or **6 · Student Dashboard** (per owner's choice).
+
+## Android 4A CBT Active Test (Figma 4A) — 2026-12-14 (publication approved)
+
+- Implemented the **Figma `4A · CBT Active Test`** design (`xhFsoitAFaPQFARiR4T2hB`)
+  with 3D tactile buttons across all CBT test pages (`body:has(.cbt-body)`
+  covering MCQ set tests, custom `build/` tests, NET PYQs, UP PGT, and mock
+  CBT engines) strictly for `html.ak-android` (up to 1023px) in
+  `assets/android-home.css`, leaving Chrome website, standalone PWA, `cbt.js`
+  scoring/submission logic, and `4B` Scoreboard untouched:
+  - Pre-test `.cbt-start` screen: forest-green hero card, sage `.cbt-facts`
+    tiles, 3D `Level` / `Negative marking` pills, and full-width Gold 3D
+    `Begin the test` button.
+  - Active test (`#main.cbt:has(.cbt-bar)`): hides `.pagehead` once active so
+    the sticky `#194a35` forest-green `.cbt-bar` (white set title, gold meta,
+    question count, and `.cbt-clock`) sits cleanly under the floating header.
+  - Crisp `#fff` question card with 3D option rows (`.cbt-opt` and `.is-picked`
+    soft teal highlight), 2×2 3D pill navigation (`Mark for review`, `Clear
+    answer`, `← Previous`, forest-green `Next →`), flush `#edf1e7` sage
+    palette grid (3D numbered cells), Gold 3D `Submit the test` button, and
+    3D confirmation modal buttons.
+- Checks: `npx eleventy` clean (`1,668` files written); headless Chrome verified
+  start + live active test flow on `/quizzes/mcq/elizabethan/set-1/` across
+  `320`, `360`, `390`, `768px` TWA (`0` overflow, flush `sideWidth == qcardWidth`,
+  `3px` 3D borders) and Web (`390`, `1280px` — original `rgb(246, 235, 203)` /
+  `rgb(17, 49, 47)` bars and hero untouched). Owner authorized implanting `4A`
+  into the Android app (`main`, 2026-12-14). Next: Scoreboard (`4B`), Daily
+  Quiz (`5`), or Dashboard (`6`).
+
+## Android 3B Age Set List (Figma 3B) — 2026-12-14 (publication approved)
+
+- Implemented the **Figma `3B · Set List (Age Hub)`** design
+  (`xhFsoitAFaPQFARiR4T2hB`) across all `/quizzes/mcq/<age>/` pages
+  (`body.mcq-sec-page:has(.agehub-body:not(.mcqb))`) strictly for
+  `html.ak-android` (up to 1023px) in `assets/android-home.css`, leaving Chrome
+  website and standalone PWA untouched:
+  - Forest-green `#194a35` hero card with gold eyebrow, age heading, short sub,
+    and compact Gold 3D pill `Read the notes first →`.
+  - `#edf1e7` sage 4-tile progress strip (`Answered`, `Right`, `To redo`,
+    `Still to see`, plus `#ageFresh` sage strip when empty).
+  - Compact left-aligned 3D difficulty pills (`All`, `Easy`, `Medium`, `Hard`)
+    without extra topic/label/paragraph clutter (`.agehub-ready`, topic
+    dropdown, count/intro text, number badges, and tag chips hidden cleanly in
+    TWA mode to match the minimal Figma `3B` frame).
+  - Clean minimal Set Cards (`Set N · Title`, single-line clamped summary, and
+    compact left-aligned 3D pill CTA: `#194a35` for `Start` / `Do it again`,
+    Gold `#e9b957` for `Carry on` / Lock / `Get Access` on warm gold
+    `#f4eacf` cards).
+  - Compact `Build your own test` (`Build a test →` 3D pill) and flush
+    `Read before you practise` / `Other ages` horizontal 3D button rows.
+- Checks: `npx eleventy` clean (`1,668` files written); `306` internal links
+  across `/quizzes/mcq/elizabethan/`, `/quizzes/mcq/old-english/`, and
+  `/quizzes/mcq/american-colonial/` verified (`0` broken); headless Chrome
+  verified TWA (`320`, `360`, `390`, `768px` — `0` overflow, `3px` 3D borders)
+  and Web (`390`, `1280px` — original `1px` borders unchanged). Owner approved
+  merging `android-age-set-list` to `main` on 2026-12-14. Next: CBT Active
+  Test (`4A`), Scoreboard (`4B`), Daily Quiz (`5`), or Dashboard (`6`).
 
 ## Android MCQ Hub (Figma 3A) — 2026-12-13 (publication approved)
 
