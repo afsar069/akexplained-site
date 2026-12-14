@@ -87,12 +87,15 @@ export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern
  // Only production may admit other authenticated students. Never expand preview,
  // admin, analytics or revision privileges through the account saving switch.
  const students = requireReleaseSchema && ref===PRODUCTION_REF && origin==="https://akexplained.com" &&
-   (studentMode==="read" || studentMode==="save");
+   ["read","save","learn"].includes(studentMode);
  const readActions=new Set(["history","legacyHistory","sourceMetadata","resume","review","instantResume"]);
  const saveActions=new Set(["startSelection","save","submit","finish","instantStart","instantAnswer","instantFinish"]);
+ const learningActions=new Set(["studentOverview","studentDetail","notebookReference","notebook","notebookLegacy",
+   "notebookPreview","notebookSet","notebookRetry","startPriority","revisionOptions","startRevision","revisionImprovement"]);
  const handler=createHandler({enabled:true,origin,...deps,
  authorizeAction:(user,action)=>allowed.has(user) || (students &&
-   (readActions.has(action) || (studentMode==="save" && saveActions.has(action)))),
+   (readActions.has(action) || (studentMode!=="read" && saveActions.has(action)) ||
+    (studentMode==="learn" && learningActions.has(action)))),
  authenticate:async token=>{
   const u=await deps.authenticate(token);return allowed.has(u)||students?u:null;
  },preparePublicBank,publicExamMap:()=>examMap,historyEnabled:true,selectionEnabled:true,notebookEnabled:true,revisionEnabled:true,instantEnabled:true,analyticsEnabled:true,adminAnalyticsEnabled:adminEnabled,rankingEnabled});

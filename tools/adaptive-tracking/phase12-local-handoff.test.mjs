@@ -220,9 +220,38 @@ const studentClient = createAttemptClient({ownerId:foreign.id,endpoint,
   session:async()=>({userId:foreign.id,accessToken:foreign.token}),
   fetcher:(_endpoint,options)=>open(new Request(endpoint,{...options,headers:{...options.headers,origin}}))});
 await studentClient.resume(run.id);
-const finished = await studentClient.save(slots,{submit:true});
+const finished = await studentClient.save([slots[0],{...slots[0],answer:2}],{submit:true});
 assert.equal(finished.score_milli,1000);
 assert.ok(finished.completed_at);
+
+// Real non-allowlisted account using the production learning protocol.
+const learn = studentEdge('learn');
+const learning = createAttemptClient({ownerId:foreign.id,endpoint,
+  session:async()=>({userId:foreign.id,accessToken:foreign.token}),
+  fetcher:(_endpoint,options)=>learn(new Request(endpoint,{...options,headers:{...options.headers,origin}}))});
+for(const action of [{action:'adminOverview',mode:'exam'},{action:'rankingPreview'},{action:'resume',attemptId:completed.id}])
+  assert.equal((await studentSend(action,foreign,learn)).status,403);
+assert.equal((await learning.studentOverview()).notebook.unresolved,1);
+assert.equal((await learning.studentDetail('exam')).mode,'exam');
+assert.ok(Array.isArray((await learning.notebookReference()).taxonomy));
+const mistakes = await learning.notebook();
+assert.equal(mistakes.items.length,1);
+const wrong = mistakes.items[0].stable_id;
+assert.equal((await learning.notebookPreview(wrong)).stable_id,wrong);
+await learning.notebookSet(wrong,'remove');
+assert.equal((await learning.notebook()).items.length,0);
+await learning.notebookSet(wrong,'restore');
+const retry = await learning.notebookRetry(crypto.randomUUID(),[wrong]);
+assert.equal((await learning.resume(retry.id)).questions.length,1);
+const practice = await learning.startPriority(crypto.randomUUID(),20,true);
+assert.equal((await learning.resume(practice.id)).questions.length,1);
+assert.equal((await learning.revisionOptions(run.id)).wrong,1);
+const linked = await learning.startRevision(run.id,crypto.randomUUID(),'wrong');
+await learning.resume(linked.id);
+await learning.save([slots[0]],{submit:true});
+assert.equal((await learning.revisionImprovement(linked.id)).corrected_wrong,1);
+assert.equal((await learning.studentOverview()).mode_totals.revision.completed_attempts,1);
+console.log('PHASE12_STUDENT_NOTEBOOK_PRIORITY_REVISION_ANALYTICS_OK');
 pause();
 const studentHistory=(await (await studentSend(history,foreign,readOnly)).json()).data.items;
 assert.equal(studentHistory.length,1);

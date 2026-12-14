@@ -1309,20 +1309,69 @@
     el.setAttribute('aria-label', 'My Account — ' + name);
   }
 
+  function practiceLinks(view) {
+    var links = [
+      ['notebook', 'Mistake Notebook', 'Review and retry missed questions'],
+      ['revision', 'Personalised Revision', 'Practise your most frequent mistakes first'],
+      ['analytics', 'Advanced Analytics', 'See strengths, accuracy and timing']
+    ];
+    return '<nav class="dash-practice" aria-label="Saved practice">' + links.map(function (link) {
+      return '<a href="/dashboard/?view=' + link[0] + '"' + (view === link[0] ? ' aria-current="page"' : '') +
+        '><strong>' + link[1] + ' <span aria-hidden="true">→</span></strong><span>' + link[2] + '</span></a>';
+    }).join('') + '</nav>';
+  }
+
+  async function openPractice(root, view, client, gate, isCurrent) {
+    root.innerHTML = backLink() + practiceLinks(view) +
+      '<p class="dashnote">Choose <b>Save progress to my account</b> before a Daily Quiz or test. Complete it to see your results here.</p>' +
+      '<div id="dashPracticePanel" class="acctcard dashcard"><p role="status">Loading…</p></div>';
+    var panel = root.querySelector('#dashPracticePanel');
+    try {
+      if (view === 'analytics') {
+        var analytics = await import('/assets/adaptive-release/phase8-dashboard-ui.mjs');
+        if (!isCurrent()) return;
+        panel.replaceChildren();
+        panel.className = '';
+        return analytics.mountStudentAnalytics({root:panel,gate:gate,isCurrent:isCurrent,loadNames:function(ids){
+          var map = Object.create(null);
+          ids.forEach(function (id) { map[id] = 1; });
+          return loadTopicNames(client, map);
+        }});
+      }
+      var notebook = await import('/assets/adaptive-release/phase6-notebook-ui.mjs');
+      if (!isCurrent()) return;
+      if (view === 'revision') {
+        panel.insertAdjacentHTML('afterend', '<section class="acctcard dashcard"><h2>Revision history</h2>' +
+          '<p>Resume a session or review your answers.</p><div class="dashactions">' +
+          '<a class="btn" href="/dashboard/revision/priority/">Personalised practice</a>' +
+          '<a class="btn" href="/dashboard/revision/notebook/">Notebook retries</a>' +
+          '<a class="btn" href="/dashboard/revision/attempt/">Test revisions</a></div></section>');
+      }
+      return await notebook.mountNotebook({root:panel,gate:gate,priorityOnly:view === 'revision',
+        revisionPath:'/dashboard/revision/notebook/',priorityPath:view === 'revision' ? '/dashboard/revision/priority/' : null});
+    } catch (_) {
+      if (isCurrent()) panel.textContent = 'Could not open saved practice. Reload to try again.';
+    }
+  }
+
   function start(client, uid, root, user, auth) {
     var view = root.getAttribute('data-view') || 'main';
-    // Explicit isolated host opt-in only; production pages keep the original dashboard.
+    var release = view === 'main' && !user.is_anonymous && window.akAdaptiveRelease?.(null, accountChanged);
+    var practice = new URLSearchParams(location.search).get('view');
     var staged = view === 'main' && root.hasAttribute('data-adaptive-dashboard-staging') &&
       window.akDashboardStaging && window.akDashboardStaging.enabled === true;
     var rankingStaged = view === 'main' && root.hasAttribute('data-adaptive-ranking-staging') &&
       window.akRankingStaging && window.akRankingStaging.enabled === true;
     var changed = false, analytics = null, rankingClient = null;
-    if (staged || rankingStaged) {
+    if (release || staged || rankingStaged) {
       if (!auth.client.auth || typeof auth.client.auth.onAuthStateChange !== 'function') {
         root.textContent = 'Could not verify your account. Reload to try again.'; return;
       }
       auth.client.auth.onAuthStateChange(function (event, next) {
-        if (next && next.user && next.user.id === uid) return;
+        if (!next || !next.user || next.user.id !== uid) accountChanged();
+      });
+    }
+    function accountChanged() {
         if (changed) return;
         changed = true;
         if (analytics) analytics.invalidate();
@@ -1332,7 +1381,14 @@
         if (quote) { quote.hidden = true; quote.replaceChildren(); }
         var profile = document.getElementById('dashUser');
         if (profile) { profile.textContent = 'Log in'; profile.href = '/login/'; profile.removeAttribute('aria-label'); }
+    }
+    if (release && ['notebook','revision','analytics'].includes(practice)) {
+      fillUserButton(auth.nameFrom(user, ''), '', '');
+      openPractice(root, practice, client, release, function () { return !changed; }).then(function (panel) {
+        if (changed) panel?.invalidate();
+        else analytics = panel;
       });
+      return;
     }
     root.innerHTML = '<p class="dashloading">Loading your progress…</p>';
     var ctx = {
@@ -1391,6 +1447,10 @@
       try { ctx.world = computeBritish(ctx.rows, ctx.syllabusWorld); } catch (e) { ctx.world = null; }
       try { ctx.currentAge = currentAge(ctx.rows, ctx.british); } catch (e) { ctx.currentAge = ''; }
       root.innerHTML = renderAll(ctx, view);
+      if (release) {
+        var welcome = root.querySelector('.dashhero');
+        (welcome || root).insertAdjacentHTML(welcome ? 'afterend' : 'afterbegin', practiceLinks());
+      }
       if (rankingStaged && ctx.board) {
         var rankSection = root.querySelector('[data-section="rank"]');
         if (rankSection) {
