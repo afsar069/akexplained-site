@@ -89,8 +89,16 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("docs/**");
   eleventyConfig.ignores.add("design-qa.md");
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addGlobalData("revisionKinds", adaptiveRelease ? [
+    {id:"notebook", title:"Mistake Notebook"},
+    {id:"priority", title:"Personalised Revision"},
+    {id:"attempt", title:"Test Revision"}
+  ] : []);
   eleventyConfig.addTransform("adaptiveReleaseEntry", function (content) {
-    if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html") || !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
+    if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html")) return content;
+    if (this.page.url === "/dashboard/") {
+      content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css"></head>');
+    } else if (!/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
     return content.replace("</head>", '<script src="/assets/adaptive-release.js" defer></script></head>');
   });
   eleventyConfig.addPassthroughCopy("404.html");
@@ -275,7 +283,8 @@ module.exports = function (eleventyConfig) {
     const releaseClient = path.resolve(dir.output, "assets", "adaptive-release");
     if (adaptiveRelease) {
       fs.mkdirSync(releaseClient, { recursive: true });
-      for (const file of ["phase5-client.mjs", "phase5-staging-auth.mjs", "phase7-instant-ui.mjs"]) {
+      for (const file of ["phase5-client.mjs", "phase5-staging-auth.mjs", "phase7-instant-ui.mjs",
+        "phase6-notebook-ui.mjs", "phase6-notebook.css", "phase8-dashboard-ui.mjs"]) {
         fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking", file), path.join(releaseClient, file));
       }
     } else fs.rmSync(releaseClient, { recursive: true, force: true });

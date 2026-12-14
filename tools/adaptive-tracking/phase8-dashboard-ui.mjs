@@ -1,4 +1,4 @@
-// Staging-only student analytics. Read-only, no writes to legacy progress/rank.
+// Student analytics. Read-only, no writes to legacy progress/rank.
 const num=n=>Number(n).toLocaleString("en-IN");
 const pct=n=>n===null?"Not available":num(n)+"%";
 const labels={exam:"Exam",revision:"Revision",daily:"Daily Quiz"};
@@ -16,7 +16,7 @@ function selectControl(label,values,selected,onchange){
 }
 export function mountStudentAnalytics({root,gate,loadNames,isCurrent=()=>true}){
  const panel=el("section",undefined,"acctcard dashcard p8-analytics");panel.id="p8StudentAnalytics";panel.setAttribute("aria-labelledby","p8AnalyticsTitle");
- const h=el("h2","Learning analytics");h.id="p8AnalyticsTitle";panel.append(h,note("Saved completed attempts. Separate from your existing progress and rank."));
+ const h=el("h2","Advanced Analytics");h.id="p8AnalyticsTitle";panel.append(h,note("Saved completed attempts. Separate from your existing progress and rank."));
  const status=el("p","Loading learning analytics…");status.setAttribute("role","status");
  const summary=el("div"),detail=el("div");panel.append(status,summary,detail);root.append(panel);
  let client=null,invalid=false,epoch=0,overview=null,mode="exam",dimension="topic",data=null,names=new Map(),loading=false;

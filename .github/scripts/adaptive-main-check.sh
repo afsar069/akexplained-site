@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Run both suites on the actual candidate. Review and integrate any new main
 # on the feature branch before updating this pin. CI cannot resolve conflicts.
-reviewed=f1aecf323991ff6789b3bb9be2d22d6c0a53295e
+reviewed=4c3453fd952b2b7eaad9aae210a1fabf6a440f1f
 git fetch --no-tags origin refs/heads/main
 main=$(git rev-parse FETCH_HEAD)
 echo "PHASE10_FEATURE_SHA $(git rev-parse HEAD)"

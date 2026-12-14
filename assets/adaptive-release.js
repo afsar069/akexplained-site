@@ -57,7 +57,10 @@
       document.addEventListener('DOMContentLoaded', offer, {once:true});
     } else offer();
   }
-  if (params.get('account-practice') !== '1') {
+  // These routes have no local quiz to import or overwrite.
+  var dashboard = location.pathname === '/dashboard/';
+  var revision = /^\/dashboard\/revision\/(notebook|priority|attempt)\/$/.test(location.pathname);
+  if (!dashboard && !revision && params.get('account-practice') !== '1') {
     if (!params.has('attempt')) window.akOfferAccountPractice = accountLink;
     return;
   }
@@ -69,7 +72,7 @@
   }
 
   window.akAdaptiveRelease = function (storageKey, onAccountChange) {
-    if (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey))) return null;
+    if (!dashboard && !revision && (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey)))) return null;
     return {
       enabled: true, attempt: attempt, remember: remember,
       async createClient() {

@@ -1,6 +1,6 @@
-// Staging-only notebook UI. No production template imports it.
+// Account-bound notebook and personalised practice.
 // Uses metadata and optional current-access stem preview; full questions via checked CBT resume.
-export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath="/notebook-test/",priorityPath=null,navigate=url=>location.assign(url)}){
+export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath="/notebook-test/",priorityPath=null,priorityOnly=false,navigate=url=>location.assign(url)}){
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
  const button=(text,fn)=>{const b=el("button",text,"cbt-btn");b.type="button";b.addEventListener("click",fn);return b;};
  const message=text=>{root.replaceChildren(el("p",text,"cbt-start"));};
@@ -16,10 +16,11 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  const reset=()=>{rows=[];selected.clear();cursor=null;};
  const invalidate=()=>{invalid=true;client.invalidate();reset();pending=null;message("Your account changed. Log in again.");};
  root.addEventListener("notebook-account-change",invalidate);
- if(!taxonomy.length&&!exams.length){
+ if(!priorityOnly&&!taxonomy.length&&!exams.length){
    try{const refs=await client.notebookReference();if(invalid)return;if(!Array.isArray(refs?.taxonomy)||!Array.isArray(refs?.exams))throw Error("bad reference");taxonomy=refs.taxonomy;exams=refs.exams;}
    catch(e){if(!invalid){if(e?.status===401||client.snapshot().invalidated)invalidate();else message("Could not load notebook filters. Reload to try again.");}return;}
  }
+ if(priorityOnly&&!priorityTarget)throw Error("missing priority route");
  const names=new Map([...taxonomy,...exams].map(x=>[x.id,x.name]));
  const label=id=>names.get(id)||id||"Not tagged";
  const panel=el("section",null,"nb-panel"),controls=el("div",null,"nb-filters"),actions=el("div",null,"nb-actions");
@@ -110,7 +111,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    if(!pending)pending={priority:true,requestId:crypto.randomUUID(),count:20,includeUnanswered:skips.checked};
    busy=true;sync();status.textContent="Starting personalised practice…";
    try{const a=await client.startPriority(pending.requestId,pending.count,pending.includeUnanswered);if(invalid)return;pending=null;priorityTarget.searchParams.set("attempt",a.id);navigate(priorityTarget.pathname+priorityTarget.search);}
-   catch(e){if([400,401,403,409].includes(e?.status))pending=null;if(!invalid){if(e?.status===401)invalidate();else if(e?.status===400)status.textContent="No eligible practice questions are available right now.";else{fail(e);if(pending)status.textContent="Start not confirmed. Retry the same request to avoid duplicate attempts.";}}}
+   catch(e){if([400,401,403,409].includes(e?.status))pending=null;if(!invalid){if(e?.status===401)invalidate();else if(e?.status===400)status.textContent="No questions need revision right now. Try a new quiz with account saving on.";else{fail(e);if(pending)status.textContent="Start not confirmed. Retry the same request to avoid duplicate attempts.";}}}
    finally{busy=false;if(!invalid)render();}
  }
  async function start(ids){
@@ -125,5 +126,11 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
      if(!invalid){fail(e);if(pending&&!invalid)status.textContent="Start not confirmed. Retry the same request to avoid duplicate attempts.";}
    }finally{busy=false;if(!invalid)render();}
  }
- await load(false);return {invalidate};
+ if(priorityOnly){
+   heading.textContent="Personalised Revision";
+   info.textContent="Practise up to 20 questions. Repeated mistakes come first, followed by other mistakes and any unanswered questions you include.";
+   panel.replaceChildren(skipsLabel,smart,status,retryPending);
+   sync();
+ }else await load(false);
+ return {invalidate};
 }

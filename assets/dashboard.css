@@ -412,3 +412,25 @@
 .student-dashboard .p8-neutral {background:#89968e}
 @media(max-width:740px){.student-dashboard .p8-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.student-dashboard .p8-metric{padding:10px}.student-dashboard .p8-metric strong{font-size:1.45rem}.student-dashboard .p8-row{gap:8px;font-size:.88rem}}
 @media(max-width:340px){.student-dashboard .p8-controls{flex-direction:column}.student-dashboard .p8-select{flex-basis:auto}}
+
+/* Signed-in practice shortcuts */
+.student-dashboard .dash-practice {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0;
+}
+.student-dashboard .dash-practice a {
+  display:grid;align-content:start;gap:4px;padding:16px 18px;border-radius:14px;
+  background:#fffdf8;border:1px solid var(--dash-line);color:var(--dash-muted);
+  font: .95rem/1.4 var(--sans);text-decoration:none;
+}
+.student-dashboard .dash-practice strong {color:var(--dash-ink);font-size:1.08rem}
+.student-dashboard .dash-practice strong span {float:right}
+.student-dashboard .dash-practice a:is(:hover,:focus-visible,[aria-current]) {border-color:var(--teal);background:var(--teal-soft)}
+.student-dashboard #dashPracticePanel .nb-panel {margin-bottom:0}
+.student-dashboard #dashPracticePanel .nb-panel > button {justify-self:start;white-space:normal}
+.student-dashboard #dashPracticePanel .nb-panel > [hidden] {display:none}
+.student-dashboard #dashPracticePanel .nb-status:empty {display:none}
+@media(max-width:760px){
+  .student-dashboard .dash-practice {grid-template-columns:1fr;gap:8px}
+  .student-dashboard .dash-practice a {padding:12px 14px}
+  .student-dashboard .dashback + .dash-practice a > span {display:none}
+}

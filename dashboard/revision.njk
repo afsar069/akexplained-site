@@ -1,0 +1,22 @@
+---
+pagination:
+  data: revisionKinds
+  size: 1
+  alias: kind
+permalink: "/dashboard/revision/{{ kind.id }}/index.html"
+eleventyExcludeFromCollections: true
+---
+{% extends "mcq-page.njk" %}
+{% set pageTitle = kind.title + " | AK Explained" %}
+{% set pageDescription = "Resume a saved revision or review your results." %}
+{% set canonical = "https://akexplained.com/dashboard/revision/" + kind.id + "/" %}
+{% set robots = "noindex,nofollow" %}
+{% set mainClass = "cbt" %}
+{% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% set crumbs = [{t:'My Dashboard',h:'/dashboard/'},{t:'Revision',h:'/dashboard/?view=revision'},{t:kind.title}] %}
+{% block main %}
+<div class="wrap cbt-body" data-cbt data-{{ kind.id }}-revision data-set="{{ kind.id }}-revision"
+     data-back="/dashboard/?view=revision">
+  <p role="status">Opening {{ kind.title }}…</p>
+</div>
+{% endblock %}

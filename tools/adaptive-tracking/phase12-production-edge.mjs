@@ -24,7 +24,7 @@ export function createProductionEdge(env, catalogue, fetcher = fetch) {
   const studentMode = env.ADAPTIVE_RELEASE_STUDENTS ?? 'off';
   const flags = [env.ADAPTIVE_RELEASE_RECEIPTS, env.ADAPTIVE_RELEASE_ADMIN];
   if (env.SUPABASE_URL !== `https://${productionRef}.supabase.co` || typeof deployment !== 'string' ||
-      !['off','read','save'].includes(studentMode) ||
+      !['off','read','save','learn'].includes(studentMode) ||
       !deployment.startsWith(`${productionRef}_`) || users.length < 1 || users.length > 20 ||
       !users.every(user => uuid.test(user)) || new Set(users).size !== users.length ||
       flags.some(flag => flag !== undefined && flag !== 'true' && flag !== 'false') ||

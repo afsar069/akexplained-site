@@ -2915,7 +2915,7 @@
       });
       if (!data.items.length) list.textContent = 'No saved attempts yet.';
       if (data.next_cursor) { var moreButton = document.createElement('button'); moreButton.textContent = 'Older attempts'; moreButton.className = 'cbt-btn'; moreButton.onclick = function () { adaptiveHistory(data.next_cursor); }; list.appendChild(moreButton); }
-      if(ATTEMPT_REVISION||PRIORITY_REVISION){var back=document.createElement('a');back.className='cbt-btn';back.textContent='Back to practice';back.href=root.getAttribute('data-back')||'/quizzes/mcq/';list.appendChild(back);return;}
+      if(ATTEMPT_REVISION||PRIORITY_REVISION||NOTEBOOK_REVISION){var back=document.createElement('a');back.className='cbt-btn';back.textContent='Back to practice';back.href=root.getAttribute('data-back')||'/quizzes/mcq/';list.appendChild(back);return;}
       var oldButton=document.createElement('button'); oldButton.type='button'; oldButton.className='cbt-btn'; oldButton.textContent='Older saved test summaries'; oldButton.onclick=function(){adaptiveLegacyHistory();}; list.appendChild(oldButton);
       var fresh = document.createElement('a'); fresh.className = 'cbt-btn'; fresh.textContent = 'Start a new test'; var url = new URL(location.href); url.searchParams.delete('attempt'); url.searchParams.delete('saved'); url.searchParams.delete('only'); fresh.href = CUSTOM && !cfgFromUrl() ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/') : (root.getAttribute('data-mode')==='review' ? (root.getAttribute('data-back') || url.pathname.replace(/review\/$/,'')) : url.pathname) + url.search; list.appendChild(fresh);
     } catch (e) { if(adaptiveAccountChanged)return; adaptiveMessage('Could not load history. Your saved attempts have not been deleted.'); adaptiveHistoryButton(); }
@@ -3011,7 +3011,7 @@
     var note=document.createElement('p');note.className='small muted';note.textContent='Revision is separate from your original test score.';panel.appendChild(note);
     var status=document.createElement('p');status.setAttribute('role','status');status.textContent='Checking available questions…';panel.appendChild(status);
     var options=document.createElement('div');options.className='cbt-actions';panel.appendChild(options);
-    var historyLink=document.createElement('a');historyLink.className='cbt-btn';historyLink.textContent='View revision history';historyLink.href='/attempt-revision-test/';panel.appendChild(historyLink);
+    var historyLink=document.createElement('a');historyLink.className='cbt-btn';historyLink.textContent='View revision history';historyLink.href=releaseGate?'/dashboard/revision/attempt/':'/attempt-revision-test/';panel.appendChild(historyLink);
     root.appendChild(panel);
     function active(){return !adaptiveAccountChanged && panel.isConnected && adaptiveRun && adaptiveRun.id===a.id && !adaptive.snapshot().invalidated;}
     function locked(on){root.querySelectorAll('button').forEach(function(b){if(!panel.contains(b))b.disabled=on;});}
@@ -3042,7 +3042,7 @@
         var result=await adaptive.startRevision(revisionPending.attemptId,revisionPending.requestId,revisionPending.criteria);
         if(!active())return;
         revisionPending=null;
-        var target=new URL('/attempt-revision-test/',location.origin);target.searchParams.set('attempt',result.id);location.assign(target.pathname+target.search);
+        var target=new URL(historyLink.href);target.searchParams.set('attempt',result.id);location.assign(target.pathname+target.search);
       }catch(e){
         if(e.status===401){adaptiveClearAccount();return;}
         if(!active())return;
@@ -3144,18 +3144,22 @@
     // Account switch invalidates every explicitly staged CBT, including result actions.
     if(root.hasAttribute('data-adaptive-staging'))root.addEventListener('notebook-account-change',adaptiveClearAccount);
     // Dedicated revision routes must never fall through to legacy mode.
-    if (NOTEBOOK_REVISION || ATTEMPT_REVISION) {
-      if (!root.hasAttribute('data-adaptive-staging') || !gate || gate.enabled !== true) {
+    if (releaseGate) REVISION_UI = true;
+    if (NOTEBOOK_REVISION || ATTEMPT_REVISION || PRIORITY_REVISION) {
+      if ((!releaseGate && !root.hasAttribute('data-adaptive-staging')) || !gate || gate.enabled !== true) {
         adaptiveMessage(NOTEBOOK_REVISION?'Mistake Notebook is unavailable.':'Revision is unavailable.'); return;
       }
       try {
         adaptive = await gate.createClient();
         if(adaptiveAccountChanged){if(adaptive)adaptive.invalidate();return;}
         var retryId = new URLSearchParams(location.search).get('attempt');
-        if (!adaptive) { adaptiveMessage(NOTEBOOK_REVISION?'Log in and start a revision from your Mistake Notebook.':'Log in to open your revision.'); return; }
-        if(!retryId){if(ATTEMPT_REVISION||PRIORITY_REVISION){await adaptiveHistory();return;}adaptiveMessage('Log in and start a revision from your Mistake Notebook.');return;}
+        if (!adaptive || adaptive.snapshot().invalidated) { adaptiveMessage(NOTEBOOK_REVISION?'Log in and start a revision from your Mistake Notebook.':'Log in to open your revision.'); return; }
+        if(!retryId){if(releaseGate||ATTEMPT_REVISION||PRIORITY_REVISION){await adaptiveHistory();return;}adaptiveMessage('Log in and start a revision from your Mistake Notebook.');return;}
         await adaptiveOpen(retryId); return;
-      } catch(e) { adaptiveMessage('Could not open this revision.'); return; }
+      } catch(e) {
+        if (!adaptiveAccountChanged) adaptiveMessage('Could not open this revision. Check your login and try again.');
+        return;
+      }
     }
     if ((releaseGate || root.hasAttribute('data-adaptive-staging')) && gate && gate.enabled === true) {
       try {
