@@ -430,13 +430,10 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .pagehead .eyebrow{display:block!important;margin:0 0 6px;color:#e9b957;font:700 11px/15px 'AK Home Label',Georgia,serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:none!important}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .pagehead h1{margin:0 0 6px;padding:0;max-width:none;background:none!important;border:0!important;border-radius:0!important;color:#fff!important;font:700 clamp(22px,6.8vw,27px)/1.18 'AK Home Sans',Arial,sans-serif;letter-spacing:0;text-shadow:none!important}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .pagehead p.agehead-sub{margin:0;padding:0;max-width:none;background:none!important;border:0!important;border-radius:0!important;color:#edf1e7!important;font:400 13.5px/19px var(--android-serif);text-shadow:none!important}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .pagehead .agehead-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:12px;padding:9px 16px;border-radius:100px;background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43;font:700 13.5px/16px var(--android-ui);text-decoration:none;box-shadow:0 3px 6px rgba(10,32,22,.22);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .pagehead .agehead-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:40px;margin-top:14px;padding:9px 20px;border-radius:100px;background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43;font:700 13.5px/16px var(--android-ui);text-decoration:none;box-shadow:0 3px 6px rgba(10,32,22,.22);transition:transform .12s ease,box-shadow .12s ease}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-body{display:flex;flex-direction:column;gap:14px;padding:0}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-ready{margin:0;padding:11px 12px;gap:10px;background:#182f43;border:1px solid #10202e;border-bottom:4px solid #09131c;border-radius:16px;box-shadow:0 3px 8px rgba(10,32,22,.14);transition:transform .12s ease,box-shadow .12s ease}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-ready .ic{width:36px;height:36px;border-radius:10px;background:rgba(233,185,87,.18);color:#e9b957}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-ready strong{font:700 14.5px/19px var(--android-serif);color:#fff}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-ready .go{padding:7px 13px;border-radius:100px;background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43;box-shadow:0 2px 4px rgba(10,32,22,.2)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-fresh{margin:0;padding:12px 14px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:16px;color:#5d6f72;font:400 12.5px/18px var(--android-ui)}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-ready{display:none!important}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-fresh{margin:0;padding:11px 14px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:16px;color:#5d6f72;font:400 12px/17px var(--android-ui)}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-fresh b{color:#194a35}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:10px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:16px}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 4px;border:1px solid #d4dfd0;border-radius:10px;background:#fff;text-align:center}
@@ -445,46 +442,45 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-stat b{margin:0;font:700 19px/22px var(--android-serif);color:#194a35}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-stat.is-redo b{color:#8f3f1d}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-stat span{font:600 10px/13px var(--android-ui);letter-spacing:.03em;color:#5d6f72}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-grid{display:flex;flex-direction:column;gap:14px}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-filters{gap:10px;margin:0 0 10px}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-grid{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-grid > *{width:100%;min-width:0;max-width:100%}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-filters{display:block;margin:0 0 12px}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-field:has(#ageTopic),
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-field > label,
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-field > .lbl{margin:0 0 6px;color:#194a35;font:700 12px/15px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-select select{padding:9px 38px 9px 14px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#182f43;font:600 13.5px/18px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-levels .agehub-level{min-height:38px;padding:7px 4px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font:700 12.5px/15px var(--android-ui);box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-field > .lbl,
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-count,
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-grid .seclede,
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-actions{display:none!important}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-levels{display:flex;flex-wrap:wrap;gap:8px}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-levels .agehub-level{flex:none;min-height:36px;padding:7px 15px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font:700 12.5px/15px var(--android-ui);box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-levels .agehub-level:hover{transform:none}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-levels .agehub-level[aria-pressed="true"]{background:#194a35;border-color:#123828;border-bottom-color:#0b2319;color:#fff}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-count{margin:0 0 6px;color:#194a35;font:700 13px/18px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-clear{color:#17685e;font:700 12.5px/16px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-grid .seclede{margin:0 0 12px;color:#5d6f72;font:400 12.5px/18px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-sets{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:0;background:none;border:0;border-radius:0;overflow:visible}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px 11px;align-items:start;padding:13px 14px;background:#fff;border:1px solid #d4dfd0;border-bottom:3px solid #b5c6b0;border-radius:16px;box-shadow:0 2px 6px rgba(24,47,67,.07)}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-sets{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;margin:0 0 14px;padding:0;background:none;border:0;border-radius:0;overflow:visible}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;min-width:0;max-width:100%;padding:15px 16px;background:#fff;border:1px solid #d4dfd0;border-bottom:3px solid #b5c6b0;border-radius:16px;box-shadow:0 2px 6px rgba(24,47,67,.07)}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set:has([data-pass-getaccess]:not([hidden])),
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set:has(.agehub-go-lock:not([hidden])){background:#faf3df;border-color:#d8c493;border-bottom-color:#b89e64}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-badge{width:32px;height:32px;margin-top:1px;font:700 13px/1 var(--android-ui);background:#edf1e7;color:#194a35;border:1px solid #bfd6ce}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set.is-open .agehub-badge{background:#17685e;border-color:#12524a;color:#fff}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set.is-done .agehub-badge{background:#ddeee7;border-color:#adcac1;color:#194a35}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-settitle{margin:0 0 3px;color:#182f43;font:700 15px/19px var(--android-serif)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-setmeta{color:#5d6f72;font:500 12px/16px var(--android-ui);white-space:normal;overflow:visible}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;overflow:visible}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-tag{padding:2px 8px;background:#edf5ee;border:1px solid #c7dad0;color:#17685e;font:600 11px/15px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set .mcq-bar{max-width:none;margin:8px 0 0}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set:has(.agehub-go-lock:not([hidden])){background:#f4eacf;border-color:#d6c5a1;border-bottom-color:#bda678}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-badge,
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-tags{display:none!important}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-setbody{width:100%;min-width:0;max-width:100%;overflow:hidden}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-settitle{margin:0 0 3px;color:#182f43;font:700 15.5px/20px var(--android-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-setmeta{color:#5d6f72;font:500 12px/16px var(--android-ui);white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-set .mcq-bar{max-width:none;margin:7px 0 0}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-go[hidden],
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-soon[hidden]{display:none!important}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-go:not([hidden]){grid-column:1 / -1;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:0;padding:8px 16px;border-radius:100px;background:#17685e;border:1px solid #12524a;border-bottom:3px solid #0b3832;color:#fff;font:700 13px/16px var(--android-ui);text-decoration:none;box-shadow:0 2px 5px rgba(10,32,22,.16);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-go:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:128px;min-height:38px;margin:3px 0 0;padding:8px 20px;border-radius:100px;background:#194a35;border:1px solid #123828;border-bottom:3px solid #0b2319;color:#fff;font:700 13px/16px var(--android-ui);text-decoration:none;box-shadow:0 2px 5px rgba(10,32,22,.16);transition:transform .12s ease,box-shadow .12s ease}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-go.is-solid:not([hidden]),
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) a.agehub-go[data-pass-getaccess]:not([hidden]),
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) a.agehub-go.agehub-go-lock:not([hidden]){background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-go:hover{transform:none}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-soon:not([hidden]){grid-column:1 / -1;display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:6px 14px;border-radius:100px;background:#f7f7f0;border:1px dashed #b8c7be;color:#6f7d86;font:700 11.5px/14px var(--android-ui);letter-spacing:.06em}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build{margin:0;padding:14px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:16px}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build h2{margin:0 0 4px;color:#194a35;font:700 16px/21px var(--android-serif)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build .agehub-buildgo{margin:0}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build .agehub-start{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border-radius:100px;background:#17685e;border:1px solid #12524a;border-bottom:3px solid #0b3832;color:#fff;font:700 13px/16px var(--android-ui);text-decoration:none;box-shadow:0 2px 5px rgba(10,32,22,.16);transition:transform .12s ease,box-shadow .12s ease}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-actions{margin:10px 0 0}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-soon:not([hidden]){display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:32px;margin:3px 0 0;padding:5px 14px;border-radius:100px;background:#f7f7f0;border:1px dashed #b8c7be;color:#6f7d86;font:700 11px/14px var(--android-ui);letter-spacing:.06em}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;margin:0;padding:12px 14px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:16px}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build h2{flex:1;min-width:0;margin:0;color:#194a35;font:700 15px/20px var(--android-serif)}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build .agehub-buildgo{flex:none;margin:0}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-build .agehub-start{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 16px;border-radius:100px;background:#194a35;border:1px solid #123828;border-bottom:3px solid #0b2319;color:#fff;font:700 13px/16px var(--android-ui);text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(10,32,22,.16);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-card .sub{display:none}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-action{border-radius:100px;background:#f7f7f0;border:1px dashed #c4ced6;color:#7a8794;font:600 12px/16px var(--android-ui)}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-side{display:flex;flex-direction:column;gap:14px}
-  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-card{margin:0;padding:14px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:18px;box-shadow:none}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-side{display:flex;flex-direction:column;gap:14px;width:100%}
+  html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-card{width:100%;margin:0;padding:14px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:18px;box-shadow:none}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-card h2{margin:0 0 4px;color:#194a35;font:700 17px/22px var(--android-serif)}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-card .sub{margin:0 0 10px;color:#5d6f72;font:400 12.5px/17px var(--android-ui)}
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-read{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;box-shadow:0 2px 5px rgba(24,47,67,.07);transition:transform .12s ease,box-shadow .12s ease}

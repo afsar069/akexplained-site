@@ -13,20 +13,20 @@ _Last updated: 2026-12-14 (Android 3B Age Set List Figma design — awaiting own
   (`body.mcq-sec-page:has(.agehub-body:not(.mcqb))`) strictly for
   `html.ak-android` (up to 1023px) in `assets/android-home.css`, leaving Chrome
   website and standalone PWA untouched:
-  - Forest-green `#194a35` hero card with gold eyebrow, age title, sage sub,
-    and full-width Gold 3D `Read the notes first →` button.
-  - Dark `#182f43` 3D `Twenty-five questions are ready now` bar with Gold 3D
-    `→` button.
+  - Forest-green `#194a35` hero card with gold eyebrow, age heading, short sub,
+    and compact Gold 3D pill `Read the notes first →`.
   - `#edf1e7` sage 4-tile progress strip (`Answered`, `Right`, `To redo`,
     `Still to see`, plus `#ageFresh` sage strip when empty).
-  - 3D topic select pill and 4 uniform 3D difficulty pills (`All`, `Easy`,
-    `Medium`, `Hard`).
-  - Distinct rounded Set Cards (`#fff` for open sets with Teal 3D `Start` /
-    Gold `Carry on` buttons; warm gold `#faf3df` for login/pass sets with
-    Gold 3D lock / `Get Access` buttons; crisp dashed `Coming soon` chips).
-  - `#edf1e7` `Build your own test` sage card (`Build a test →` 3D pill) and
-    `Read before you practise` / `Other ages` containers with horizontal 3D
-    button links.
+  - Compact left-aligned 3D difficulty pills (`All`, `Easy`, `Medium`, `Hard`)
+    without extra topic/label/paragraph clutter (`.agehub-ready`, topic
+    dropdown, count/intro text, number badges, and tag chips hidden cleanly in
+    TWA mode to match the minimal Figma `3B` frame).
+  - Clean minimal Set Cards (`Set N · Title`, single-line clamped summary, and
+    compact left-aligned 3D pill CTA: `#194a35` for `Start` / `Do it again`,
+    Gold `#e9b957` for `Carry on` / Lock / `Get Access` on warm gold
+    `#f4eacf` cards).
+  - Compact `Build your own test` (`Build a test →` 3D pill) and flush
+    `Read before you practise` / `Other ages` horizontal 3D button rows.
 - Checks: `npx eleventy` clean (`1,668` files written); `306` internal links
   across `/quizzes/mcq/elizabethan/`, `/quizzes/mcq/old-english/`, and
   `/quizzes/mcq/american-colonial/` verified (`0` broken); headless Chrome
