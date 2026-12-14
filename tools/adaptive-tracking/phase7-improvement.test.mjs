@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
+import {createAttemptClient} from "./phase5-client.mjs";
+const u="73000000-0000-0000-0000-000000000001",v="73000000-0000-0000-0000-000000000002",id="73000000-0000-0000-0000-000000000003";
+const origin="https://staging.example.test",token="synthetic.valid.token";
+const metric={attempt_id:id,parent_attempt_id:v,criteria:"both",comparable:true,matched_questions:2,before_correct:0,after_correct:1,baseline_wrong:1,baseline_unanswered:1,corrected_wrong:1,attempted_previous_skips:0,corrected_previous_skips:0,remaining_wrong:0,remaining_unanswered:1,regressed_correct:0,before_accuracy_pct:0,after_accuracy_pct:50,accuracy_gain_pp:50};
+const zero={completed_attempts:0,question_opportunities:0,answered:0,correct:0,wrong:0,unanswered:0,accuracy_pct:null},totals={exam:{completed_attempts:1,question_opportunities:3,answered:2,correct:1,wrong:1,unanswered:1,accuracy_pct:33.33},revision:{completed_attempts:1,question_opportunities:2,answered:1,correct:1,wrong:0,unanswered:1,accuracy_pct:50},daily:zero};
+let calls=[],who=u,denied=false;
+const opts={enabled:true,origin,revisionEnabled:true,selectionEnabled:true,historyEnabled:true,authenticate:async t=>t===token?who:null,rpc:async(fn,p)=>{calls.push({fn,p});if(denied||p.p_user!==u)return {error:{code:"42501"}};return {data:fn==="adaptive_revision_improvement"?metric:totals};}};
+const handler=createHandler(opts);
+const req=body=>new Request(origin+"/api",{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json",origin},body:JSON.stringify(body)});
+for(const [payload,status,h] of [[{action:"revisionImprovement",attemptId:id,p_user:v},400,handler],[{action:"learningTotals",userId:v},400,handler],[{action:"revisionImprovement",attemptId:"bad"},400,handler],[{action:"learningTotals"},503,createHandler({...opts,revisionEnabled:false})]])assert.equal((await h(req(payload))).status,status);
+assert.equal(calls.length,0);
+const r=await handler(req({action:"revisionImprovement",attemptId:id}));assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.deepEqual((await r.json()).data,metric);assert.deepEqual(calls.at(-1),{fn:"adaptive_revision_improvement",p:{p_user:u,p_id:id}});
+who=v;assert.equal((await handler(req({action:"revisionImprovement",attemptId:id}))).status,403);who=u;
+assert.equal((await handler(req({action:"learningTotals"}))).status,200);assert.deepEqual(calls.at(-1),{fn:"adaptive_learning_totals",p:{p_user:u}});
+let mode="ok";
+const client=createAttemptClient({ownerId:u,session:async()=>({userId:who,accessToken:token}),endpoint:origin+"/api",fetcher:async(url,options)=>{
+ const p=JSON.parse(options.body);
+ if(mode==="bad")return Response.json({data:{...metric,after_correct:2}});
+ if(mode==="switch")who=v;
+ if(mode==="noBaseline")return Response.json({data:{attempt_id:id,comparable:false,reason:"no_linked_baseline"}});
+ return Response.json({data:p.action==="learningTotals"?totals:metric});
+}});
+assert.deepEqual(await client.revisionImprovement(id),metric);assert.deepEqual(await client.learningTotals(),totals);
+mode="noBaseline";assert.equal((await client.revisionImprovement(id)).comparable,false);
+mode="bad";await assert.rejects(()=>client.revisionImprovement(id),e=>e.status===0);
+mode="switch";await assert.rejects(()=>client.revisionImprovement(id),e=>e.status===401);
+const sent=[];const deps=supabaseDependencies({url:"https://synthetic.supabase.example",anonKey:"anon-test",serviceKey:"service-test",fetcher:async(url,opts)=>{sent.push(url);return Response.json({ok:true});}});
+for(const fn of ["adaptive_revision_improvement","adaptive_learning_totals"]){await deps.rpc(fn,{p_user:u});assert.ok(sent.at(-1).endsWith("/rpc/"+fn));}
+console.log("PHASE7_IMPROVEMENT_AUTH_CLIENT_OK");

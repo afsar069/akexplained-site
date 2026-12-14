@@ -1,0 +1,527 @@
+name: Adaptive tracking free local Supabase
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - '.github/scripts/adaptive-main-check.sh'
+      - 'tools/adaptive-tracking/local-supabase*'
+      - 'tools/adaptive-tracking/phase3-schema.sql'
+      - 'tools/adaptive-tracking/phase3-publishing.sql'
+      - 'tools/adaptive-tracking/phase3-api.mjs'
+      - 'tools/adaptive-tracking/phase4-**'
+      - 'tools/adaptive-tracking/phase5-**'
+      - 'tools/adaptive-tracking/phase6-**'
+      - 'tools/adaptive-tracking/phase7-**'
+      - 'tools/adaptive-tracking/phase8-**'
+      - 'tools/adaptive-tracking/phase9-**'
+      - 'tools/adaptive-tracking/phase10-**'
+      - 'tools/adaptive-tracking/phase11-**'
+      - 'tools/adaptive-tracking/phase12-**'
+      - 'assets/adaptive-release.js'
+      - 'assets/admin.js'
+      - 'assets/dashboard.js'
+      - 'assets/instant.js'
+      - 'assets/cbt.js'
+      - 'sw.js'
+      - 'tools/adaptive-tracking/public-bank-resolver.mjs'
+      - 'supabase/migrations/*_adaptive_*_candidate.sql'
+      - '.github/workflows/adaptive-tracking-local.yml'
+concurrency:
+  group: adaptive-local-supabase
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify reviewed main is included in this exact checkout
+        run: bash .github/scripts/adaptive-main-check.sh
+      - name: Install local CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/adaptive-bin"
+          curl -fsSL https://github.com/supabase/cli/releases/download/v2.79.0/supabase_linux_amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/adaptive-bin" supabase
+          echo "$RUNNER_TEMP/adaptive-bin" >> "$GITHUB_PATH"
+      - name: Initialize disposable project
+        run: |
+          mkdir -p "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          supabase --version
+          supabase init --help
+          supabase init
+          # Distinct project and local ports, without touching other stacks.
+          python3 - <<'PY'
+          import os, re, socket
+          from pathlib import Path
+          p=Path("supabase/config.toml")
+          s=p.read_text()
+          s=re.sub(r'(?m)^project_id\s*=.*$', 'project_id = "adaptive-' + os.environ["GITHUB_RUN_ID"] + '-' + os.environ["GITHUB_RUN_ATTEMPT"] + '"', s)
+          sockets=[]
+          def port(m):
+              sock=socket.socket()
+              sock.bind(("127.0.0.1",0))
+              sockets.append(sock)
+              return m.group(1)+str(sock.getsockname()[1])
+          s=re.sub(r'(?m)^([ \t]*(?:port|shadow_port|smtp_port|pop3_port|inspector_port|db_port)[ \t]*=[ \t]*)\d+',port,s)
+          s=re.sub(r'(?m)(^\[inbucket\][ \t]*\n[ \t]*enabled[ \t]*=[ \t]*)true',r'\g<1>false',s)
+          p.write_text(s)
+          for sock in sockets: sock.close()
+          PY
+          supabase start --help
+          supabase start -x studio,imgproxy,inbucket,storage-api,realtime,edge-runtime,logflare,vector,supavisor
+          supabase status --help
+          supabase status -o env > "$RUNNER_TEMP/adaptive-local.env"
+      - name: Apply synthetic fixture and schema
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          supabase migration new --help
+          supabase migration new synthetic_entitlements
+          cp "$repo/tools/adaptive-tracking/local-supabase-fixture.sql" "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
+          cat "$repo/tools/adaptive-tracking/local-supabase-legacy-fixture.sql" >> "$(find supabase/migrations -name '*_synthetic_entitlements.sql')"
+          # Replay the exact checked-in candidates, not synthetic substitutes.
+          cmp "$repo/tools/adaptive-tracking/phase3-schema.sql" "$repo/supabase/migrations/20261209083417_adaptive_tracking_candidate.sql"
+          cmp "$repo/tools/adaptive-tracking/phase3-publishing.sql" "$repo/supabase/migrations/20261209083418_adaptive_publishing_candidate.sql"
+          # The synthetic prerequisite must sort before the packaged versions.
+          mv "$(find supabase/migrations -name '*_synthetic_entitlements.sql')" supabase/migrations/20261209083415_synthetic_entitlements.sql
+          cp "$repo/supabase/migrations/20261209083417_adaptive_tracking_candidate.sql" supabase/migrations/
+          cp "$repo/supabase/migrations/20261209083418_adaptive_publishing_candidate.sql" supabase/migrations/
+          # Candidate packaging: once checked in, require exact equality to tested source.
+          cat "$repo/tools/adaptive-tracking/phase4-backfill.sql" "$repo/tools/adaptive-tracking/phase4-catalogue.sql" "$repo/tools/adaptive-tracking/phase4-batch.sql" > "$RUNNER_TEMP/phase4-candidate.sql"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_legacy_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_legacy_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_legacy_candidate.sql')"
+            cp "$RUNNER_TEMP/phase4-candidate.sql" "$candidate"
+            echo "PHASE4_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase4-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE4_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple legacy candidates"; exit 1
+          fi
+          supabase migration up --help
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE3_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO adaptive_private.source_registry VALUES ('local-free','free',true),('local-paid','paid',true),('local-short','free',true);
+          INSERT INTO public.mcq_papers VALUES ('local-paid','medium','paid','live');
+          SELECT public.adaptive_register_bank('local-free','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q1","source_set":"local-free","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}},{"stable_id":"local-q2","source_set":"local-free","version":1,"correct_slot":2,"body":{"options":["A","B","C","D"]}}]');
+          SELECT public.adaptive_register_bank('local-paid','medium',1,'standard',600,1000,250,'[{"stable_id":"local-q3","source_set":"local-paid","version":1,"correct_slot":3,"body":{"options":["A","B","C","D"]}}]');
+          SELECT public.adaptive_register_bank('local-short','medium',1,'standard',1,1000,250,'[{"stable_id":"local-short-q1","source_set":"local-short","version":1,"correct_slot":1,"body":{"options":["A","B","C","D"]}}]');
+          NOTIFY pgrst, 'reload schema';
+          SQL
+          sleep 3
+          node tools/adaptive-tracking/local-supabase.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-publishing.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-recovery.test.sql
+          echo "PHASE4_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE b jsonb;
+          BEGIN
+            b:=adaptive_private.legacy_batch(NULL,50,true);
+            IF b->>'dry_run'<>'true' OR jsonb_array_length(b->'accounts')<>2 THEN RAISE EXCEPTION 'real Supabase preview failed'; END IF;
+            b:=adaptive_private.legacy_batch(NULL,50,false);
+            IF EXISTS(SELECT 1 FROM jsonb_array_elements(b->'accounts') x WHERE x->>'status'<>'applied' OR x->'added'->>'answers_added'<>'0') THEN RAISE EXCEPTION 'real Supabase idempotency failed'; END IF;
+          END $$;
+          SELECT 'PHASE4_LOCAL_BATCH_OK' AS result;
+          SQL
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-recovery.test.mjs
+          node tools/adaptive-tracking/local-supabase-coverage.test.mjs
+          # Package and replay P5 after the previous phase's historical tests.
+          cat tools/adaptive-tracking/phase5-history.sql tools/adaptive-tracking/phase5-selection.sql tools/adaptive-tracking/phase5-secure-actions.sql tools/adaptive-tracking/phase5-passages.sql tools/adaptive-tracking/phase5-metadata.sql tools/adaptive-tracking/phase5-legacy-history.sql > "$RUNNER_TEMP/phase5-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          candidates=("$repo"/supabase/migrations/*_adaptive_history_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_history_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_history_candidate.sql')"
+            cp "$RUNNER_TEMP/phase5-candidate.sql" "$candidate"
+            echo "PHASE5_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase5-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE5_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple history candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE5_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-history.test.mjs
+          node tools/adaptive-tracking/local-supabase-selection.test.mjs
+          node tools/adaptive-tracking/local-supabase-secure-actions.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-passages.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE item record; synced integer:=0; blocked integer:=0;
+          BEGIN
+            FOR item IN SELECT set_id,level FROM public.mcq_papers WHERE status='live' AND access IN ('paid','login') ORDER BY set_id,level LOOP
+              BEGIN
+                PERFORM public.adaptive_sync_gated_bank(item.set_id,item.level);
+                synced:=synced+1;
+              EXCEPTION WHEN invalid_parameter_value OR insufficient_privilege OR SQLSTATE 'PT409' THEN blocked:=blocked+1;
+              END;
+            END LOOP;
+            IF synced=0 OR blocked=0 THEN RAISE EXCEPTION 'expected both supported and blocked synthetic gated sources'; END IF;
+            RAISE NOTICE 'PHASE4_GATED_COVERAGE synced=% blocked=%',synced,blocked;
+          END $$;
+          SELECT 'PHASE4_GATED_COVERAGE_OK' AS result;
+          SQL
+
+      - name: Real built CBT browser test (isolated Auth and REST)
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          npm install --no-save --package-lock=false playwright@1.52.0
+          npx playwright install --with-deps chromium
+          npm run build
+          python3 tools/adaptive-tracking/phase10-link-check.py
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-phase5-edge.test.sql
+          node tools/adaptive-tracking/local-supabase-cbt-browser.test.mjs
+      - name: Phase 6 local reference and candidate migration replay
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase6-local-reference-fixture.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "\\copy public.topics(id,name,kind,parent_id,area) FROM 'supabase/data/taxonomy-master-reference.csv' WITH (FORMAT csv, HEADER true)"
+          cat tools/adaptive-tracking/phase6-notebook.sql tools/adaptive-tracking/phase6-learning.sql tools/adaptive-tracking/phase6-retry.sql tools/adaptive-tracking/phase6-api.sql tools/adaptive-tracking/phase6-preview.sql > "$RUNNER_TEMP/phase6-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_notebook_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_notebook_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_notebook_candidate.sql')"
+            cp "$RUNNER_TEMP/phase6-candidate.sql" "$candidate"
+            echo "PHASE6_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase6-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE6_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple notebook candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE6_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-notebook.test.mjs
+      - name: Phase 7 local revision and instant candidate migration replay
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          cat tools/adaptive-tracking/phase7-attempt-revision.sql tools/adaptive-tracking/phase7-improvement.sql tools/adaptive-tracking/phase7-priority.sql tools/adaptive-tracking/phase7-instant.sql > "$RUNNER_TEMP/phase7-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_revision_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_revision_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_revision_candidate.sql')"
+            cp "$RUNNER_TEMP/phase7-candidate.sql" "$candidate"
+            echo "PHASE7_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase7-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE7_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple revision candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE7_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          echo "PHASE7_SECURITY_BOUNDARY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/local-supabase-phase7.test.mjs
+      - name: Phase 8 local analytics candidate migration replay
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          # Disposable fixture reproduces the existing production allowlist ACL.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE public.paper_admins(user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,added_at timestamptz NOT NULL DEFAULT now());
+          ALTER TABLE public.paper_admins ENABLE ROW LEVEL SECURITY;
+          REVOKE ALL ON public.paper_admins FROM PUBLIC,anon,authenticated,service_role;
+          GRANT SELECT ON public.paper_admins TO authenticated;
+          CREATE POLICY paper_admins_read_own ON public.paper_admins FOR SELECT TO authenticated USING (user_id=auth.uid());
+          SQL
+          cat tools/adaptive-tracking/phase8-student-overview.sql tools/adaptive-tracking/phase8-student-detail.sql tools/adaptive-tracking/phase8-admin-overview.sql > "$RUNNER_TEMP/phase8-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_analytics_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_analytics_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_analytics_candidate.sql')"
+            cp "$RUNNER_TEMP/phase8-candidate.sql" "$candidate"
+            echo "PHASE8_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase8-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE8_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple analytics candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE8_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 <<'SQL'
+          DO $p8_acl$
+          BEGIN
+            IF NOT has_column_privilege('service_role','public.paper_admins','user_id','SELECT')
+              OR has_column_privilege('service_role','public.paper_admins','added_at','SELECT')
+              OR has_table_privilege('service_role','public.paper_admins','INSERT,UPDATE,DELETE,TRUNCATE')
+              OR has_table_privilege('authenticated','public.paper_admins','INSERT,UPDATE,DELETE,TRUNCATE')
+              OR has_table_privilege('anon','public.paper_admins','SELECT') THEN
+              RAISE EXCEPTION 'incorrect allowlist ACL';
+            END IF;
+          END $p8_acl$;
+          NOTIFY pgrst, 'reload schema';
+          SQL
+          echo "PHASE8_SECURITY_BOUNDARY_OK"
+          sleep 3
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {execFileSync} from "node:child_process";
+          import {createHandler,supabaseDependencies} from "./tools/adaptive-tracking/phase3-api.mjs";
+          const {API_URL,DB_URL,ANON_KEY,SERVICE_ROLE_KEY}=process.env;
+          const api=new URL(API_URL),db=new URL(DB_URL);
+          assert.ok(api.protocol==="http:"&&["127.0.0.1","localhost"].includes(api.hostname)&&["127.0.0.1","localhost"].includes(db.hostname));
+          const root=api.origin;
+          const service={apikey:SERVICE_ROLE_KEY,authorization:"Bearer "+SERVICE_ROLE_KEY,"content-type":"application/json"};
+          async function request(path,headers,body){
+            const r=await fetch(root+path,{method:"POST",headers,body:JSON.stringify(body)});
+            return {status:r.status,data:await r.json(),ok:r.ok};
+          }
+          async function login(email,password,create=false){
+            if(create)assert.ok((await request("/auth/v1/admin/users",service,{email,password,email_confirm:true})).ok);
+            const r=await request("/auth/v1/token?grant_type=password",{apikey:ANON_KEY,"content-type":"application/json"},{email,password});
+            assert.ok(r.ok);
+            assert.match(r.data.user.id,/^[0-9a-f-]{36}$/);
+            return {id:r.data.user.id,token:r.data.access_token};
+          }
+          const learner=await login("synthetic-p7-1@example.test","SyntheticP7-2026-Only!");
+          const empty=await login("synthetic-p8-empty@example.test","SyntheticP8-2026-Only!",true);
+          const admin=await login("synthetic-p8-admin@example.test","SyntheticP8-2026-Only!",true);
+          const deps=supabaseDependencies({url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY});
+          const flags={enabled:true,historyEnabled:true,revisionEnabled:true,notebookEnabled:true,analyticsEnabled:true,adminAnalyticsEnabled:true,...deps};
+          const handler=createHandler(flags);
+          async function invoke(account,body,status=200,h=handler){
+            const r=await h(new Request(root+"/api",{method:"POST",headers:{"content-type":"application/json",...(account?{authorization:"Bearer "+account.token}:{})},body:JSON.stringify(body)}));
+            const j=await r.json();
+            assert.equal(r.status,status,body.action+": "+JSON.stringify(j));
+            return j.data;
+          }
+          const sql=s=>execFileSync("psql",[DB_URL,"-X","-v","ON_ERROR_STOP=1","-At","-c",s],{encoding:"utf8",stdio:["ignore","pipe","pipe"]});
+          const overview={action:"studentOverview"},detail={action:"studentDetail",mode:"daily"},aggregate={action:"adminOverview",mode:"daily"};
+          const populated=await invoke(learner,overview),blank=await invoke(empty,overview);
+          assert.ok(populated.historical_unique.unique_answered>0);
+          assert.equal(blank.historical_unique.unique_answered,0);
+          assert.equal((await invoke(learner,detail)).schema_version,1);
+          assert.equal((await invoke(empty,detail)).schema_version,1);
+          await invoke(learner,{...overview,userId:empty.id},400);
+          await invoke(learner,aggregate,403);
+          await invoke(admin,aggregate,403);
+          await invoke(learner,overview,503,createHandler({...flags,analyticsEnabled:false}));
+          const browserHeaders={apikey:ANON_KEY,authorization:"Bearer "+learner.token,"content-type":"application/json"};
+          for(const [fn,args] of [["adaptive_student_overview",{p_user:empty.id}],["adaptive_student_detail",{p_user:learner.id,p_mode:"daily"}],["adaptive_admin_overview",{p_user:admin.id,p_mode:"daily"}]]){
+            assert.equal((await request("/rest/v1/rpc/"+fn,browserHeaders,args)).ok,false,fn+" browser RPC exposed");
+          }
+          sql("INSERT INTO public.paper_admins(user_id) VALUES ('"+admin.id+"')");
+          try{
+            const data=await invoke(admin,aggregate);
+            assert.equal(data.schema_version,1);
+            assert.equal(data.mode,"daily");
+            assert.ok(data.activity.tracked_learners>=1);
+            await invoke(admin,{...aggregate,mode:"invalid"},400);
+          }finally{
+            sql("DELETE FROM public.paper_admins WHERE user_id='"+admin.id+"'");
+          }
+          await invoke(admin,aggregate,403);
+          console.log("PHASE8_REAL_AUTH_REST_SECURITY_OK");
+          JS
+          node tools/adaptive-tracking/local-supabase-phase8-browser.test.mjs
+      - name: Phase 9 actual schema inventory and matched storage baseline
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase9-local-baseline.sql
+      - name: Phase 9 actual mixed runtime growth and SQL latency
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase9-local-growth.sql
+      - name: Phase 9 real local API latency and logical payload bytes
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          node tools/adaptive-tracking/phase9-local-api-benchmark.mjs
+      - name: Phase 9 database-confirmed public bank receipt candidate A/B
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          cp tools/adaptive-tracking/phase9-public-bank-receipt.sql "$RUNNER_TEMP/phase9-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_receipt_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_receipt_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_receipt_candidate.sql')"
+            cp "$RUNNER_TEMP/phase9-candidate.sql" "$candidate"
+            echo "PHASE9_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase9-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE9_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple receipt candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE9_LOCAL_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/phase9-local-receipt.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+      - name: Phase 10 integrated staged runtime and rollback switch
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase10-local-ranking-fixture.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/phase10-local-runtime.test.mjs
+          PHASE10_INTEGRATED_BROWSER=1 node tools/adaptive-tracking/local-supabase-cbt-browser.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+      - name: Phase 10 frozen legacy and certified ranking transition
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          repo="$PWD"
+          cp tools/adaptive-tracking/phase10-ranking-preview.sql "$RUNNER_TEMP/phase10-candidate.sql"
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          shopt -s nullglob
+          candidates=("$repo"/supabase/migrations/*_adaptive_ranking_candidate.sql)
+          if [ "${#candidates[@]}" -eq 0 ]; then
+            supabase migration new adaptive_ranking_candidate
+            candidate="$(find supabase/migrations -name '*_adaptive_ranking_candidate.sql')"
+            cp "$RUNNER_TEMP/phase10-candidate.sql" "$candidate"
+            echo "PHASE10_GENERATED_MIGRATION $(basename "$candidate")"
+          elif [ "${#candidates[@]}" -eq 1 ]; then
+            cmp "$RUNNER_TEMP/phase10-candidate.sql" "${candidates[0]}"
+            cp "${candidates[0]}" supabase/migrations/
+            echo "PHASE10_PACKAGED_MIGRATION $(basename "${candidates[0]}")"
+          else
+            echo "multiple ranking candidates"; exit 1
+          fi
+          supabase migration up --local
+          supabase migration list --local
+          supabase migration up --local
+          cd "$repo"
+          echo "PHASE10_LOCAL_RANKING_MIGRATION_REPLAY_OK"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase10-local-ranking-transition.test.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema'"
+          sleep 3
+          node tools/adaptive-tracking/phase10-local-ranking-api.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/phase10-local-ranking-benchmark.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+      - name: Phase 10 final integrated entitlement and expiry matrix
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          case "$DB_URL" in *127.0.0.1:*|*localhost:*) ;; *) exit 1;; esac
+          node tools/adaptive-tracking/phase10-local-entitlement.test.mjs
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+      - name: Phase 10 actual service worker cache boundary
+        run: node tools/adaptive-tracking/phase10-local-sw.test.mjs
+      - name: Phase 11 isolated encrypted backup and restore rehearsal
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          bash tools/adaptive-tracking/phase11-local-backup-restore.test.sh
+      - name: Phase 12 production transport on disposable Auth and REST, writer handoff and rollback
+        run: |
+          set -a
+          source "$RUNNER_TEMP/adaptive-local.env"
+          set +a
+          node tools/adaptive-tracking/phase12-local-handoff.test.mjs supabase/migrations/20261212150142_adaptive_handoff_candidate.sql
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f tools/adaptive-tracking/local-supabase-security.test.sql
+          node tools/adaptive-tracking/phase12-package.mjs "$RUNNER_TEMP/phase12-edge"
+          CF_PAGES=1 CF_PAGES_BRANCH=main AK_ADAPTIVE_RELEASE_UI=true npm run build
+          node tools/adaptive-tracking/phase12-pilot-browser.test.mjs
+      - name: Run provider security and performance advisors
+        run: |
+          cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # Separate pinned advisor CLI: keep the proven stack CLI unchanged.
+          npx --yes supabase@2.109.0 --version
+          npx --yes supabase@2.109.0 db advisors --help
+          npx --yes supabase@2.109.0 db advisors --local --level info --fail-on error
+          echo "PHASE3_PROVIDER_ADVISORS_OK"
+          echo "PHASE6_PROVIDER_ADVISORS_OK"
+          echo "PHASE7_PROVIDER_ADVISORS_OK"
+          echo "PHASE8_PROVIDER_ADVISORS_OK"
+          echo "PHASE9_PROVIDER_ADVISORS_OK"
+          echo "PHASE10_PROVIDER_ADVISORS_OK"
+      - name: Stop disposable project
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/supabase" ]; then
+            cd "$RUNNER_TEMP/adaptive-local-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            supabase stop --no-backup
+          fi

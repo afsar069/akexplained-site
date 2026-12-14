@@ -1,0 +1,25 @@
+name: Adaptive staging CORS diagnosis
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - '.github/workflows/adaptive-tracking-cors-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read-only staging CORS and activation probe
+        run: |
+          node --input-type=module <<'JS'
+          const endpoint="https://zxzdcrteovjcixpluuyc.supabase.co/functions/v1/adaptive-staging-smoke";
+          const origin="https://feature-adaptive-tracking-en.akexplained.pages.dev";
+          for(const method of ["OPTIONS","POST"]){
+            const r=await fetch(endpoint,{method,redirect:"error",signal:AbortSignal.timeout(15000),headers:{origin,...(method==="OPTIONS"?{"access-control-request-method":"POST","access-control-request-headers":"content-type,authorization"}:{"content-type":"application/json"})},...(method==="POST"?{body:JSON.stringify({action:"studentOverview"})}:{})});
+            const raw=await r.text();let error;try{error=JSON.parse(raw).error}catch{}
+            const known=["staging disabled","preview disabled","preview configuration invalid","not allowed","authentication required","unauthorized","invalid token"];
+            console.log("STAGE_CORS_DIAGNOSTIC",JSON.stringify({method,status:r.status,allowedOrigin:r.headers.get("access-control-allow-origin"),allowedHeaders:r.headers.get("access-control-allow-headers"),error:known.includes(error)?error:"other or empty"}));
+          }
+          JS

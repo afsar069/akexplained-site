@@ -1,0 +1,20 @@
+AK Explained - Phase 12 - production migration 4 only
+
+Use once after the provider review of file 4. This changes the production
+database. The pilot stays off. Use only in the verified release window.
+
+1. Mount the existing encrypted V drive. Extract this ZIP into a new folder on V.
+2. Open Apply migration 4.cmd on the same Windows PC. Type APPLY 4 and press Enter.
+3. Enter the existing Supabase database password at the masked password prompt.
+   The verified Session pooler address is already set. No URI paste is needed.
+   Press Enter and let the program finish without closing the window.
+4. Share only the line beginning with AK_PHASE12_. Keep credentials, screenshots
+   and the private fetched history on the encrypted volume.
+
+The expected stop is ADVISOR_REVIEW after file 4. Do not retry if the tool stops,
+the connection fails or you lose the result. A change may already be committed.
+Check the live state and provider advisors before staging another file.
+
+This adds history and resume functions and an empty private selection table.
+It does not run the historical copy or start any test. There are six explicit
+transactions. If interrupted, inspect actual state before any retry.

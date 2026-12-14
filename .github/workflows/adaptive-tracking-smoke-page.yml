@@ -1,0 +1,95 @@
+name: Adaptive staging browser page isolation
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/phase11-browser-smoke.html'
+      - 'tools/adaptive-tracking/phase11-google-smoke.html'
+      - 'tools/adaptive-tracking/phase11-google-adaptive.test.mjs'
+      - 'tools/adaptive-tracking/phase11-android-cbt*.mjs'
+      - 'tools/adaptive-tracking/phase5-staging-auth.mjs'
+      - 'tools/adaptive-tracking/phase5-client.mjs'
+      - 'assets/cbt.js'
+      - 'eleventy.config.js'
+      - '_headers'
+      - '.github/workflows/adaptive-tracking-smoke-page.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Verify preview-only build and exact raw file
+        run: |
+          CF_PAGES=1 CF_PAGES_BRANCH=feature/adaptive-tracking-engine npm run build
+          cmp tools/adaptive-tracking/phase11-browser-smoke.html _site/staging-smoke/index.html
+          cmp tools/adaptive-tracking/phase11-google-smoke.html _site/staging-smoke/google/index.html
+          cmp tools/adaptive-tracking/android-staging-twa/preview-assetlinks.json _site/.well-known/assetlinks.json
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const a=JSON.parse(readFileSync("_site/.well-known/assetlinks.json")); assert.equal(a.length,1); assert.equal(a[0].target.package_name,"com.akexplained.stagingtest"); assert.deepEqual(a[0].target.sha256_cert_fingerprints,["CF:00:15:C8:57:25:F6:8F:37:07:F8:85:D1:0B:BC:B4:A0:B6:68:C6:3A:BF:8D:1C:92:B6:80:16:93:C9:9D:E7"]);'
+          grep -q 'Cache-Control: private, no-store' _site/_headers
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const html=readFileSync('_site/staging-smoke/index.html','utf8');
+          assert.ok(html.includes("connect-src https://zxzdcrteovjcixpluuyc.supabase.co"));
+          assert.ok(html.includes("https://feature-adaptive-tracking-en.akexplained.pages.dev"));
+          assert.ok(!/almlqoxcyzwieuwrgwry|service_role|sb_secret_|localStorage|sessionStorage|<script[^>]+src=/.test(html));
+          assert.ok(html.includes("navigator.serviceWorker.controller"));
+          const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+          new Function(script);
+          const google=readFileSync('_site/staging-smoke/google/index.html','utf8');
+          assert.ok(google.includes("connect-src https://zxzdcrteovjcixpluuyc.supabase.co"));
+          assert.ok(google.includes("https://feature-adaptive-tracking-en.akexplained.pages.dev/staging-smoke/google/"));
+          assert.ok(!/almlqoxcyzwieuwrgwry|service_role|sb_secret_/.test(google));
+          assert.ok(google.includes('flowType:"pkce"')&&google.includes('exchangeCodeForSession')&&google.includes('getUser()'));
+          assert.ok(google.includes("navigator.serviceWorker.controller"));
+          new Function(google.match(/<script>([\s\S]*?)<\/script>/)[1]);
+          JS
+          node tools/adaptive-tracking/phase11-google-adaptive.test.mjs
+          node tools/adaptive-tracking/phase11-android-cbt.test.mjs
+          CF_PAGES=1 CF_PAGES_BRANCH=main npm run build
+          test ! -f _site/staging-smoke/index.html
+          test ! -f _site/staging-smoke/google/index.html
+          test ! -e _site/staging-smoke/android-cbt
+          cmp .well-known/assetlinks.json _site/.well-known/assetlinks.json
+          echo PHASE11_ANDROID_PREVIEW_ASSOCIATION_BUILD_ISOLATION_OK
+          echo PHASE11_STAGING_BROWSER_PAGE_ISOLATION_OK
+      - name: Confirm exact hosted Android test and disabled staging API
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          import {setTimeout as delay} from 'node:timers/promises';
+          const origin = 'https://feature-adaptive-tracking-en.akexplained.pages.dev';
+          const files = new Map([
+            ['/staging-smoke/google/', 'tools/adaptive-tracking/phase11-google-smoke.html'],
+            ['/assets/cbt.js', 'assets/cbt.js'],
+            ...['phase11-android-cbt.mjs', 'phase5-staging-auth.mjs', 'phase5-client.mjs'].map(name =>
+              ['/staging-smoke/android-cbt/' + name, 'tools/adaptive-tracking/' + name]),
+          ]);
+          for (let round = 0; ; round++) {
+            try {
+              await Promise.all([...files].map(async ([path, source]) => {
+                const response = await fetch(origin + path, {redirect:'error', signal:AbortSignal.timeout(10000)});
+                assert.equal(response.status, 200, path);
+                if (path.startsWith('/staging-smoke/')) assert.match(response.headers.get('cache-control') ?? '', /no-store/i);
+                assert.ok(Buffer.from(await response.arrayBuffer()).equals(await readFile(source)), path + ' differs from candidate');
+              }));
+              break;
+            } catch (error) {
+              if (round === 19) throw error;
+              await delay(8000);
+            }
+          }
+          const endpoint = 'https://zxzdcrteovjcixpluuyc.supabase.co/functions/v1/adaptive-staging-smoke';
+          const probe = await fetch(endpoint, {method:'POST', redirect:'error', signal:AbortSignal.timeout(10000),
+            headers:{'content-type':'application/json',origin}, body:JSON.stringify({action:'studentOverview'})});
+          assert.equal(probe.status, 503);
+          assert.deepEqual(await probe.json(), {error:'staging disabled'});
+          console.log('PHASE11_ANDROID_CBT_HOSTED_READY_AND_DISABLED_OK');
+          JS

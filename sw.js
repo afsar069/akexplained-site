@@ -38,7 +38,7 @@
  * Raise VERSION below whenever this file changes, so old copies are dropped.
  */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = 'ak-pages-' + VERSION;
 const ASSETS = 'ak-assets-' + VERSION;
 const KEEP = [PAGES, ASSETS];
@@ -48,13 +48,14 @@ const OFFLINE = '/offline.html';
 // Question data: checked with the server every time, so a correction is never missed.
 const DATA = ['/assets/questions/', '/assets/instant/'];
 
-// Never saved: the owner's tools, and the big syllabus PDFs (one-off downloads).
-const SKIP = ['/admin/', '/assets/downloads/'];
+// Never saved: owner tools, one-off downloads, and future same-origin private APIs.
+const SKIP = ['/admin/', '/assets/downloads/', '/api/'];
 
 const startsWithAny = (path, list) => list.some((p) => path.startsWith(p));
 
 // Only a plain, whole, same-origin answer is worth saving.
-const keepable = (res) => res && res.ok && res.type === 'basic';
+const keepable = (res) => res && res.ok && res.type === 'basic' &&
+  !/(?:^|,)\s*(?:private|no-store)\b/i.test(res.headers.get('cache-control') || '');
 
 /* The request this worker actually sends.
  *
@@ -102,7 +103,9 @@ self.addEventListener('fetch', (event) => {
   // Rule 1: same origin only. Supabase, Google Fonts and YouTube are untouched.
   if (url.origin !== self.location.origin) return;
   // Rule 2.
-  if (startsWithAny(url.pathname, SKIP)) return;
+  if (startsWithAny(url.pathname, SKIP) || url.pathname === '/api' ||
+      url.pathname === '/admin' || url.pathname === '/adaptive-test-api' ||
+      req.headers.has('authorization') || req.cache === 'no-store') return;
 
   if (req.mode === 'navigate') {            // a page
     event.respondWith(fromNetwork(event, { store: PAGES, page: true, offline: true }));
@@ -129,6 +132,8 @@ async function fromNetwork(event, opt) {
       event.waitUntil(
         caches.open(opt.store).then((c) => c.put(req, copy)).catch(() => {})
       );
+    } else if (res && /(?:^|,)\s*(?:private|no-store)\b/i.test(res.headers.get('cache-control') || '')) {
+      event.waitUntil(caches.open(opt.store).then((c) => c.delete(req)).catch(() => {}));
     }
     return res;
   } catch (err) {
@@ -150,7 +155,9 @@ async function fromSavedThenUpdate(event) {
 
   const live = fetch(req)
     .then((res) => {
-      if (keepable(res)) cache.put(req, res.clone()).catch(() => {});
+      if (keepable(res)) event.waitUntil(cache.put(req, res.clone()).catch(() => {}));
+      else if (res && /(?:^|,)\s*(?:private|no-store)\b/i.test(res.headers.get('cache-control') || ''))
+        event.waitUntil(cache.delete(req).catch(() => {}));
       return res;
     })
     .catch(() => null);

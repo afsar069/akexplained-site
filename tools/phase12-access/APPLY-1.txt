@@ -1,0 +1,19 @@
+AK Explained - Phase 12 - production migration 1 only
+
+This changes the production database. Use once, only for the approved preparation
+after AK_PHASE12_DRY_RUN_OK with history=38 and applied=0. Keep the pilot off.
+Do not use the package after a release change or if the current state is unknown.
+
+1. Mount the private encrypted V drive. Extract this ZIP to a new folder on V.
+   Use the same Windows PC, Node and Supabase CLI as the successful access check.
+2. Open Apply migration 1.cmd. Type APPLY 1 and press Enter to run it.
+3. Paste the Session pooler URI with its password placeholder. Press Enter.
+4. Enter your existing Supabase database password at the masked prompt.
+   Press Enter. Leave the window open until the result appears.
+5. Share only the AK_PHASE12_ result line. Keep the password, URI, screenshots
+   and all fetched migration files private. Keep the private folders on V.
+
+Success ends with stop=ADVISOR_REVIEW. This is the planned stop after one file.
+On any error or interruption, do not run again. The change might have committed.
+Have production history, schema, permissions, site and advisors checked before
+any further action. This package cannot apply migration 2 or activate the pilot.

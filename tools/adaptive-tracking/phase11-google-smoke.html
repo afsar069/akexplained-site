@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zxzdcrteovjcixpluuyc.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>Isolated Google Auth verification</title><link rel="stylesheet" href="/assets/site.css"><style>body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172234;padding:22px}#google-controls{max-width:640px;margin:auto;background:white;padding:24px;border-radius:16px}#google-controls button{font:inherit;padding:12px;margin:8px 0;width:100%;background:#164e63;color:white;border:0;border-radius:8px}button:disabled{opacity:.45}pre{white-space:pre-wrap;background:#eef2f7;padding:14px}</style></head>
+<body><main id="google-controls"><p><strong>STAGING ONLY</strong></p><h1>Google authentication verification</h1><p>Use only an owner-controlled Google test account authorized in the separate staging OAuth client. Do not use a student's account. Identity-only login/logout needs no adaptive activation. The optional adaptive test requires the owner to enable staging temporarily and allowlist the four designated test identities. Use the same private tab for both Google accounts. Only a synthetic attempt identifier is retained across the two sign-ins; tokens remain in memory.</p><button id="login" disabled>Sign in with Google (staging)</button><button id="android-cbt" disabled>Open Android tracking test</button><button id="adaptive" disabled>Run Google adaptive tracking test</button><label for="existing">Existing synthetic attempt references (two comma-separated UUIDs, supplied privately)</label><input id="existing" autocomplete="off" spellcheck="false" disabled style="box-sizing:border-box;width:100%;padding:10px"><button id="isolation" disabled>Verify existing attempts: account isolation only</button><button id="logout" disabled>Verify logout</button><pre id="status" role="status" aria-live="polite">Checking isolation…</pre></main>
+<section id="android-panel" class="cbt wrap" hidden><h2 id="cbtTitle">Android tracking test</h2><button type="button" class="cbt-btn" disabled>Drop next submit reply once</button><p role="status"></p></section>
+<script src="/assets/supabase-2.118.0.js"></script>
+<script>
+"use strict";
+const ROOT="https://zxzdcrteovjcixpluuyc.supabase.co";
+const REDIRECT="https://feature-adaptive-tracking-en.akexplained.pages.dev/staging-smoke/google/";
+const KEY="sb_publishable_PjHTcfsXAJ831D7rHM8-Ag_F1w4fkgG";
+const $=id=>document.getElementById(id);
+const say=s=>{$("status").textContent=s;};
+const safe=()=>location.origin+location.pathname===REDIRECT&&!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+const storageKey="ak-p11-google-smoke";
+const verifierKey=storageKey+"-code-verifier";
+const priorKey=storageKey+"-synthetic-attempt";
+const ephemeral=new Map();
+// Only the PKCE verifier survives the full-page redirect. Sessions/tokens
+// stay in memory; no localStorage, no token display or logging.
+const storage={
+ getItem(k){return k===verifierKey?sessionStorage.getItem(k):ephemeral.get(k)??null;},
+ setItem(k,v){if(k===verifierKey)sessionStorage.setItem(k,v);else ephemeral.set(k,v);},
+ removeItem(k){if(k===verifierKey)sessionStorage.removeItem(k);else ephemeral.delete(k);}
+};
+async function adaptiveCall(body,token,expected=200){
+ if(!safe())throw Error("Preview isolation blocked");
+ const r=await fetch(ROOT+"/functions/v1/adaptive-staging-smoke",{method:"POST",redirect:"error",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(20000),headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});
+ if(r.status!==expected||!/no-store/i.test(r.headers.get("cache-control")??""))throw Error(body.action+" expected "+expected+", received "+r.status);
+ return (await r.json()).data;
+}
+async function runAdaptive(client){
+ const log=s=>{$("status").textContent+="\nPASS: "+s;};
+ const check=(ok,s)=>{if(!ok)throw Error(s);log(s);};
+ $("adaptive").disabled=true;$("logout").disabled=true;$("login").disabled=true;
+ say("Testing Google-authenticated isolated staging…");
+ try{
+  const {data,error}=await client.auth.getSession();
+  const token=data?.session?.access_token;
+  const user=await client.auth.getUser();
+  if(error||!token||user.error||!user.data?.user?.identities?.some(i=>i.provider==="google")||user.data.user.id!==data.session.user.id)throw Error("Google session unavailable");
+  const previous=sessionStorage.getItem(priorKey);
+  if(previous&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(previous))throw Error("Invalid local synthetic attempt marker");
+  await adaptiveCall({action:"studentOverview"},null,401);log("Guest denied");
+  await adaptiveCall({action:"studentOverview"},token);log("Google-authenticated student overview");
+  await adaptiveCall({action:"rankingPreview"},token,503);log("Ranking disabled");
+  if(previous){await adaptiveCall({action:"resume",attemptId:previous},token,403);await adaptiveCall({action:"review",attemptId:previous},token,403);log("First account's attempt and review denied to second account");}
+  const start={action:"start",requestId:crypto.randomUUID(),setId:"p11-hosted-smoke",level:"all",mode:"exam"};
+  const x=await adaptiveCall(start,token),same=await adaptiveCall(start,token);
+  check(x?.id&&same?.id===x.id&&x.question_count===2,"Synthetic exam started; duplicate start returns same attempt");
+  const r=await adaptiveCall({action:"resume",attemptId:x.id},token);
+  check(r.questions?.length===2&&r.questions.every(q=>!Object.hasOwn(q,"correct_slot")&&!Object.hasOwn(q,"correct_option_id")&&!Object.hasOwn(q,"explanation")),"Owner can resume; answer keys hidden");
+  const save={action:"save",attemptId:x.id,expected:x.state_version,answers:"10",timingHex:"00000001ffffffff",marked:"00",seen:"10"};
+  const saved=await adaptiveCall(save,token);
+  check(saved.state_version===x.state_version+1,"Owner save acknowledged");
+  const submit={...save,action:"submit",expected:saved.state_version};
+  const done=await adaptiveCall(submit,token),duplicate=await adaptiveCall(submit,token);
+  check(done.id===x.id&&done.answered===1&&done.correct===1&&done.score_milli===1000&&duplicate.id===done.id&&duplicate.score_milli===done.score_milli,"Certified server score and duplicate submission protection");
+  check(Boolean(await adaptiveCall({action:"review",attemptId:x.id},token)),"Owner review");
+  const direct=await fetch(ROOT+"/rest/v1/rpc/adaptive_review",{method:"POST",redirect:"error",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",headers:{apikey:KEY,authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({p_user:user.data.user.id,p_id:x.id})});
+  check([401,403,404].includes(direct.status),"Direct privileged review RPC denied");
+  const logout=await client.auth.signOut({scope:"local"});
+  const current=await client.auth.getSession();
+  check(!logout.error&&!current.data?.session,"Google session logged out");
+  await adaptiveCall({action:"studentOverview"},token,401);log("Revoked Google session denied");
+  ephemeral.clear();sessionStorage.removeItem(verifierKey);
+  if(previous){sessionStorage.removeItem(priorKey);$("status").textContent+="\nPHASE11_HOSTED_GOOGLE_ADAPTIVE_BROWSER_OK";}
+  else{sessionStorage.setItem(priorKey,x.id);$("status").textContent+="\nPHASE11_GOOGLE_ADAPTIVE_FIRST_OK\nSign in with the second Google test account in this same tab, then run this test again.";}
+  $("login").disabled=false;
+ }catch(e){
+  // Never print responses, tokens, identities or passwords.
+  try{await client.auth.signOut({scope:"local"});}catch{}
+  ephemeral.clear();sessionStorage.removeItem(verifierKey);
+  $("status").textContent+="\nFAILED: "+(e instanceof Error&&/^(?:Preview isolation blocked|Google session unavailable|Invalid local synthetic attempt marker|[A-Za-z]+ expected \d+, received \d+|Synthetic exam started|Owner can resume|Owner save acknowledged|Certified server score|Owner review|Direct privileged review RPC denied|Google session logged out)$/.test(e.message)?e.message:"Check staging settings or network; no tokens displayed.");
+  $("login").disabled=false;
+ }
+}
+// Focused read-only check: reuse the two completed synthetic attempts.
+async function runIsolation(client){
+ const ids=$("existing").value.trim().split(",").map(x=>x.trim().toLowerCase());
+ $("existing").value="";
+ if(ids.length!==2||new Set(ids).size!==2||ids.some(x=>!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x))){say("Enter the two distinct synthetic attempt references.");return;}
+ for(const id of ["existing","isolation","adaptive","logout","login"])$(id).disabled=true;
+ say("Checking existing attempts only. No new exam or scoring.");
+ const log=s=>{$("status").textContent+="\nPASS: "+s;};
+ try{
+  const {data,error}=await client.auth.getSession();
+  const token=data?.session?.access_token;
+  const u=await client.auth.getUser();
+  if(error||!token||u.error||u.data?.user?.id!==data.session.user.id||!u.data.user.identities?.some(i=>i.provider==="google"))throw Error("Google session unavailable");
+  await adaptiveCall({action:"studentOverview"},token);
+  const history=await adaptiveCall({action:"history",limit:20,beforeTime:null,beforeId:null,setId:"p11-hosted-smoke"},token);
+  const owned=ids.filter(id=>history.items?.some(a=>a.id===id&&a.completed_at&&a.question_count===2));
+  if(owned.length!==1)throw Error("Expected exactly one own completed synthetic attempt");
+  const foreign=ids.find(id=>id!==owned[0]);
+  const review=await adaptiveCall({action:"review",attemptId:owned[0]},token);
+  if(!Array.isArray(review)||review.length!==2)throw Error("Own review unavailable");
+  log("Own existing attempt visible and review allowed ("+(ids.indexOf(owned[0])+1)+")");
+  await adaptiveCall({action:"resume",attemptId:foreign},token,403);
+  await adaptiveCall({action:"review",attemptId:foreign},token,403);
+  log("Other account resume and review both denied");
+  const logout=await client.auth.signOut({scope:"local"});
+  const current=await client.auth.getSession();
+  if(logout.error||current.data?.session)throw Error("Logout failed");
+  await adaptiveCall({action:"studentOverview"},token,401);
+  log("Revoked Google session denied");
+  ephemeral.clear();sessionStorage.removeItem(verifierKey);sessionStorage.removeItem(priorKey);
+  $("status").textContent+="\nPHASE11_GOOGLE_EXISTING_ATTEMPT_ISOLATION_OK";
+ }catch{
+  try{await client.auth.signOut({scope:"local"});}catch{}
+  ephemeral.clear();sessionStorage.removeItem(verifierKey);
+  $("status").textContent+="\nFAILED: Existing attempt access or staging configuration check. No identity or token displayed.";
+ }
+ $("login").disabled=false;
+}
+async function init(){
+ if(!safe()||!window.supabase?.createClient){say("BLOCKED: wrong preview origin, client missing, or service worker active. Use a fresh private window.");return;}
+ const params=new URLSearchParams(location.search);
+ const code=params.get("code");
+ const error=params.has("error")||params.has("error_description")||Boolean(location.hash);
+ if(location.search||location.hash)history.replaceState(null,"",REDIRECT);
+ const client=window.supabase.createClient(ROOT,KEY,{auth:{flowType:"pkce",storageKey,storage,persistSession:true,autoRefreshToken:false,detectSessionInUrl:false}});
+ const fail=async()=>{sessionStorage.removeItem(verifierKey);try{await client.auth.signOut({scope:"local"});}catch{}ephemeral.clear();$("logout").disabled=true;$("login").disabled=false;say("FAILED: staging Google authentication or session verification. Check provider configuration and exact redirect URL. No tokens displayed.");};
+ if(error){await fail();return;}
+ $("login").onclick=async()=>{
+  $("login").disabled=true;
+  try{
+   sessionStorage.removeItem(verifierKey);
+   const {data,error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:REDIRECT,skipBrowserRedirect:true,queryParams:{prompt:"select_account"}}});
+   if(error||!data?.url)throw Error("oauth");
+   const target=new URL(data.url);
+   if(target.origin!==ROOT||target.pathname!=="/auth/v1/authorize"||target.searchParams.get("provider")!=="google"||target.searchParams.get("redirect_to")!==REDIRECT||!target.searchParams.get("code_challenge")||target.searchParams.get("code_challenge_method")?.toLowerCase()!=="s256")throw Error("redirect");
+   location.assign(target.href);
+  }catch{await fail();}
+ };
+ $("android-cbt").onclick=async()=>{
+  $("android-cbt").disabled=true;
+  try{
+   const {openAndroidCbt}=await import("/staging-smoke/android-cbt/phase11-android-cbt.mjs");
+   await openAndroidCbt(client,$("android-panel"));
+   $("adaptive").disabled=true;
+   $("isolation").disabled=true;
+   $("existing").disabled=true;
+   $("android-panel").scrollIntoView();
+  }catch{
+   say("The Android test could not open. Check that staging tracking is enabled and try again.");
+   $("android-cbt").disabled=false;
+  }
+ };
+ $("adaptive").onclick=()=>{$("existing").disabled=true;$("isolation").disabled=true;return runAdaptive(client);};
+ $("isolation").onclick=()=>runIsolation(client);
+ $("logout").onclick=async()=>{
+  $("android-cbt").disabled=true;
+  $("android-panel").hidden=true;
+  $("adaptive").disabled=true;
+  $("existing").disabled=true;$("isolation").disabled=true;$("existing").value="";
+  $("logout").disabled=true;
+  try{
+   const {error}=await client.auth.signOut({scope:"local"});
+   const {data}=await client.auth.getSession();
+   if(error||data?.session)throw Error("logout");
+   ephemeral.clear();sessionStorage.removeItem(verifierKey);
+   say("PASS: Google identity verified by staging Auth\nPASS: Local session logged out\nPHASE11_HOSTED_GOOGLE_AUTH_SMOKE_OK");
+   $("login").disabled=false;
+  }catch{await fail();}
+ };
+ if(!code){say("Ready. Staging Google provider must be enabled by owner. No production requests.");$("login").disabled=false;return;}
+ try{
+  if(!sessionStorage.getItem(verifierKey))throw Error("verifier");
+  const {data,error}=await client.auth.exchangeCodeForSession(code);
+  if(error||!data?.session?.access_token)throw Error("exchange");
+  const user=await client.auth.getUser();
+  if(user.error||!user.data?.user?.id||!user.data.user.identities?.some(i=>i.provider==="google")||user.data.user.id!==data.session.user.id)throw Error("identity");
+  sessionStorage.removeItem(verifierKey);
+  say("PASS: Google identity verified by staging Auth\nClick Verify logout to finish the smoke test.");
+  $("logout").disabled=false;
+  $("android-cbt").disabled=false;
+  $("adaptive").disabled=false;
+  $("existing").disabled=false;$("isolation").disabled=false;
+ }catch{await fail();}
+}
+init().catch(()=>say("BLOCKED: staging client initialization failed."));
+</script></body></html>

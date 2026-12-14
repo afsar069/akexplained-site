@@ -1,8 +1,42 @@
 # Accounts / database / auth — where things stand
 
+**December 14, 2026. Owner-only pilot verification complete.** Production Pages `2ad180c5-b63a-45ce-bca3-410337bba986` serves [66013af](https://github.com/afsar069/akexplained-site/commit/66013afcb01d4b3b24d1b7bfce416a92d0c208ec) with Android changes through main `c1cd952`. The owner reopened the saved result on a separate phone after signing in. Read-only checks confirmed the original completed attempt, two answers, the same score and no duplicate. [Mobile verification](adaptive-tracking-phase11.md#december-14-mobile-result-verification). All 128 ranking comparisons passed at recovery. [Recovery checks and current boundaries](adaptive-tracking-phase11.md#december-14-pilot-recovery-after-android-publication). Coordinate before publishing main because automatic builds can remove the opt-in client again. PR #398 stays draft. No student rollout.
+
+**Earlier December 14, 17:21 IST. Pilot writes paused during site recovery.** The automatic Pages build of main `7c0a6cf` replaced the opt-in site. One completed two-answer owner attempt is intact. Preserve Android 3B, 4A and 4B, the existing allowlist, master, freeze and initial activation. Restore the compatible build before owner verification. Keep PR #398 unmerged.
+
+**Earlier December 14, 13:09 IST. Single-account activation.** The owner approved production deployment and activation for one admin. [Activation evidence](adaptive-tracking-phase11.md#december-14-approved-single-account-activation). Live Pages `33a28712-1cb1-488a-9b4d-fb7ebdfae2c1` serves the approved opt-in build `a1861d5`. Edge v3 admits only the verified admin, certified writes enabled, receipts and admin actions off. Normal links keep legacy behavior. Preserve the compatible pilot deployment on further releases. An automatic main build can replace it. [Owner quiz verification](adaptive-tracking-phase11.md#december-14-owner-quiz-verification) passed for save, database retry, second-tab resume, completion, score, history and all 128 leaderboard cases. Reopening the completed result on a separate physical device remains pending. Use the after-write pause if needed. Keep PR #398 draft and unmerged. All earlier access and approval holds below are historical.
+
 A dated snapshot so a new session (or a different AI) can pick up without re-reading the chat history.
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
+
+## Earlier Phase 12 pilot preflight — 2026-12-14
+
+One-administrator pilot authorized. Activation stopped before any production change. Management API token rejected (HTTP 401), Edge still returns disabled 503, writes paused, no adaptive attempts. All 128 board comparisons matched. Read-only reconciliation and preview found 484 late answers, 8 runs and 6 newer results with zero conflicts. Retain all six older versions. Refresh only the scoped Edge credential, then recheck and catch up before deployment. Do not refreeze. PR #398 remains draft and unmerged. [December 14 checks](adaptive-tracking-phase11.md#phase-12-one-account-pilot-preflight-december-14)
+
+## Phase 12 release checks passed — 2026-12-13
+
+[Draft PR #398](https://github.com/afsar069/akexplained-site/pull/398) includes reviewed main `b964276` on the feature branch. Both GitHub workflows passed on [bbe4ed8](https://github.com/afsar069/akexplained-site/commit/bbe4ed8fa693776e05216de91664deab420bad4d). Local builds retained Quote Wall, passed link checks and reproduced the pilot output. Canonical Pages serves main with the pilot flag absent. The frozen count, ledger, catalogue, paused writer, disabled 503 and all 128 board comparisons matched at the release check. Next is explicit pilot approval and fresh cutover checks. Merge requires separate approval. [Latest release checks](adaptive-tracking-phase11.md#phase-12-android-article-update-and-release-build).
+
+## Phase 12 paused baseline complete — 2026-12-13
+
+All ten approved production migrations passed independent review. The ledger has 48 entries, original history intact. The secure connected operator completed the historical procedure without another Windows command. All 17,813 answers, 326 runs and 20 results reconcile with zero missing or conflicts. A fresh catch-up sweep added zero rows. The baseline froze at 19:58 IST with 17,813 marked answers. All 128 same-snapshot leaderboard comparisons and the actual public RPC matched. Accounts, profiles and passes retained their checked counts.
+
+Adaptive writes remain paused, activation time is null and there are zero adaptive attempts. Edge release flags remain unset and POST/OPTIONS returned disabled HTTP 503 at 19:59 IST. No adaptive advisor warnings or health issues. Main and canonical Pages remain at `9b75ff4`. Keep the pilot off and PR #398 draft and unmerged. [Completed evidence and remaining activation work](adaptive-tracking-phase11.md#phase-12-historical-reconciliation-and-paused-baseline-freeze).
+
+## Adaptive disabled production endpoint — 2026-12-13
+
+PR #398's disabled-endpoint milestone is verified. Saved-token Management API access succeeded; `adaptive-tracking` version 1 was deployed from feature `3f748f2` with all release flags unset (default-off). Credential-free POST and OPTIONS both returned HTTP 503, `adaptive tracking disabled`, and private/no-store at 10:27 IST. Seven existing functions remain unchanged. No migration, pilot activation or main merge occurred; the legacy Pages deployment still serves production. Next is the pinned additive migration/reconciliation sequence with the endpoint disabled. [Deployment evidence, scoped credential limitation and exact next action](adaptive-tracking-phase11.md#phase-12-disabled-production-endpoint-verified--2026-12-13).
+
+## Adaptive release scope review — 2026-12-12
+
+Handoff candidate added on the feature branch. Default-off production Edge, opt-in account pilot, shared leaderboard, and after-save pause are reviewed separately from the disabled hosted staging endpoint. A paused account attempt remains readable and legacy writing keeps its existing behavior. See [verification and next action](adaptive-tracking-phase11.md#production-transport-writer-handoff-and-recovery-candidate--2026-12-12). Production activation requires explicit owner approval.
+
+Current continuation: staging disabled by independent HTTP 503 probe. Physical Android accepted in observed scope with two completed results, three unchanged legacy fixture answer rows and no legacy runs. Production catalogue compatible in the new read-only snapshot. No production adaptive schema. The feature candidate and [Phase 12 runbook](adaptive-tracking-phase12-runbook.md) are for review. Production routing, old-writer transition and safe after-write rollback remain open. See [latest evidence](adaptive-tracking-phase11.md#remaining-acceptance-review--2026-12-12). No production writes or additional spend.
+
+Owner agreed to start the scoped plan. The first Android CBT implementation and local mock-browser checks are complete. Hosted build/isolation and the physical device gate are pending. See the latest [Phase 11 checkpoint](adaptive-tracking-phase11.md) for evidence and next action. The paragraph below is the earlier review snapshot.
+
+[Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
 _Last updated: 2026-12-14 (Android 4B CBT Scoreboard & Review — Figma header & 3-square filters publication approved)_
 

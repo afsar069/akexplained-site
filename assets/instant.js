@@ -41,6 +41,7 @@
   var root = document.querySelector('[data-iq]');
   if (!root) return;
 
+  function legacyBoot(){
   var BANK = root.getAttribute('data-bank');
   var SRC = root.getAttribute('data-src');
   var BACK = root.getAttribute('data-back') || '/quizzes/daily/';
@@ -491,4 +492,27 @@
   window.scrollTo(0, 0);
   offerResume();
   loadBanks().then(paintInfo).catch(function () { /* the Start button reports it when pressed */ });
+  }
+  // The optional account pilot and isolated staging are the only opt-in paths.
+  var releaseGate=window.akAdaptiveRelease?.('akd:' + root.getAttribute('data-bank') + ':run:v1', function(){
+    root.dispatchEvent(new Event('instant-account-change'));
+  });
+  var gate=releaseGate||window.akInstantStaging;
+  if((!releaseGate&&!root.hasAttribute('data-adaptive-instant-staging'))||!gate||gate.enabled!==true){legacyBoot();return;}
+  // The legacy markup renders before account setup finishes. Block clicks
+  // until the chosen engine owns Start and can handle the first request.
+  var stagedStart = root.querySelector('#iqStart');
+  stagedStart.disabled = true;
+  var changed=false;
+  root.addEventListener('instant-account-change',function(){changed=true;root.textContent='Your account changed. Log in again.';});
+  (async function(){
+    try{
+      var client=await gate.createClient();
+      if(changed){if(client)client.invalidate();return;}
+      if(!client){legacyBoot();stagedStart.disabled=false;return;}
+      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs':'/phase7-instant-ui.mjs');
+      if(changed){client.invalidate();return;}
+      await module.mountInstant({root:root,client:client,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
+    }catch(e){if(!changed)root.textContent='Could not open account quiz. Reload to try again.';}
+  })();
 })();

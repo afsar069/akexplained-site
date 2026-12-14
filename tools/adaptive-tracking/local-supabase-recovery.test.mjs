@@ -1,0 +1,28 @@
+// Actual disposable Supabase RPC transport and trusted public catalogue.
+import assert from "node:assert/strict";
+import {localRecoveryCatalogue} from "./phase4-catalogue.mjs";
+import {publicCatalogue} from "./public-bank-resolver.mjs";
+const {API_URL,ANON_KEY,SERVICE_ROLE_KEY}=process.env;
+const root=new URL(API_URL).origin;
+assert.ok(["127.0.0.1","localhost"].includes(new URL(root).hostname));
+const login=await fetch(root+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:ANON_KEY,"content-type":"application/json"},body:JSON.stringify({email:"synthetic-2@example.test",password:"SyntheticTest-2026-Only!"})});
+assert.ok(login.ok);
+const auth=await login.json(), owner=auth.user.id;
+const bank=publicCatalogue().get("up-pgt-mock-test-1|all").body;
+const row={user_id:owner,set_id:bank.setId,ended_at:1234,state:{done:true,setId:bank.setId,level:bank.level,rev:bank.rev,endedAt:1234,count:2,questionIds:[bank.questions[1].id,bank.questions[0].id],pick:{"0":0},spent:{"0":7}}};
+const adapter=localRecoveryCatalogue({url:root,serviceKey:SERVICE_ROLE_KEY});
+const recovered=await adapter.recover(owner,row);
+assert.equal(recovered.status,"recoverable_reported_result");
+assert.equal(recovered.slots[0].questionId,bank.questions[1].id);
+assert.equal(recovered.slots[0].selectedOption,0);
+assert.equal(recovered.slots[1].elapsedSeconds,null);
+assert.equal(recovered.serverScored,false);
+assert.equal((await adapter.recover(crypto.randomUUID(),row)).status,"denied");
+assert.equal((await adapter.recover(owner,{...row,state:{...row.state,rev:bank.rev+1000}})).status,"partial");
+assert.ok(!JSON.stringify(recovered).includes("correct_option_id"));
+const denied=await fetch(root+"/rest/v1/rpc/adaptive_legacy_manifest",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+auth.access_token,"content-type":"application/json"},body:JSON.stringify({p_user:owner,p_set:bank.setId,p_level:bank.level,p_source_rev:bank.rev,p_public_current:[]})});
+assert.ok(!denied.ok);
+const matches=await adapter.matches(owner,[]);
+assert.equal(matches.length,1);
+assert.equal(matches[0].match_status,"unavailable");
+console.log("PHASE4_REAL_CATALOGUE_RECOVERY_OK");

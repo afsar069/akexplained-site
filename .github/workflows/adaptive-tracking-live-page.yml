@@ -1,0 +1,21 @@
+name: Adaptive live staging isolation
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/phase11-live-page.test.mjs'
+      - '.github/workflows/adaptive-tracking-live-page.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node tools/adaptive-tracking/phase11-live-page.test.mjs
+      - run: grep -q 'Run updated public catalogue test' tools/adaptive-tracking/phase11-browser-smoke.html
+
+      - run: grep -q 'Run paid-course access test' tools/adaptive-tracking/phase11-browser-smoke.html
+
+      - run: grep -q 'Run ranking system test' tools/adaptive-tracking/phase11-browser-smoke.html

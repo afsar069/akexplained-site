@@ -1,0 +1,64 @@
+// Disposable local Supabase only: independent login sessions simulate two devices.
+import assert from "node:assert/strict";
+import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
+import {localPublicPublisher,publicCatalogue} from "./public-bank-resolver.mjs";
+const {API_URL,ANON_KEY,SERVICE_ROLE_KEY}=process.env,root=new URL(API_URL).origin;
+assert.ok(["127.0.0.1","localhost"].includes(new URL(root).hostname));
+async function login(n){
+ const r=await fetch(root+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:ANON_KEY,"content-type":"application/json"},body:JSON.stringify({email:"synthetic-"+n+"@example.test",password:"SyntheticTest-2026-Only!"})});
+ assert.ok(r.ok);return (await r.json()).access_token;
+}
+const device1=await login(2),device2=await login(2),foreign=await login(1);
+assert.notEqual(device1,device2);
+const deps=supabaseDependencies({url:root,anonKey:ANON_KEY,serviceKey:SERVICE_ROLE_KEY});
+const preparePublicBank=localPublicPublisher({url:root,serviceKey:SERVICE_ROLE_KEY});
+const opts={enabled:true,origin:"https://staging.example.test",...deps,preparePublicBank};
+const handler=createHandler({...opts,historyEnabled:true});
+async function invoke(token,body,status=200,h=handler){
+ const r=await h(new Request(root+"/adaptive",{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify(body)}));
+ assert.equal(r.status,status,"history/resume HTTP mismatch "+await r.clone().text());
+ assert.equal(r.headers.get("cache-control"),"no-store");
+ return (await r.json()).data;
+}
+const setId="up-pgt-mock-test-1",level="all",bank=publicCatalogue().get(setId+"|"+level).body;
+const request={action:"start",requestId:crypto.randomUUID(),setId,level,mode:"exam"};
+const a=await invoke(device1,request),n=a.question_count;
+assert.equal((await invoke(device2,request)).id,a.id);
+const resume={action:"resume",attemptId:a.id};
+await invoke(device1,resume,503,createHandler(opts));
+const initial=await invoke(device2,resume);
+assert.equal(initial.attempt.answers,"0".repeat(n));
+assert.deepEqual(initial.questions.map(q=>q.id),bank.questions.map(q=>q.id));
+assert.ok(initial.questions.every(q=>Object.keys(q).sort().join(",")==="id,options,question"));
+assert.equal(initial.attempt.deadline,a.deadline);
+const save={action:"save",attemptId:a.id,expected:0,answers:"1"+"0".repeat(n-1),timingHex:"00000007"+"ffffffff".repeat(n-1),marked:"1"+"0".repeat(n-1),seen:"1"+"0".repeat(n-1)};
+await invoke(device1,save);
+const restored=await invoke(device2,resume);
+assert.equal(restored.attempt.answers,save.answers);
+assert.equal(restored.attempt.state_version,1);
+assert.equal(restored.attempt.marked,save.marked);
+assert.equal(restored.attempt.deadline,a.deadline);
+await invoke(device2,{...save,answers:"2"+"0".repeat(n-1)},409);
+await invoke(foreign,resume,403);
+await invoke(device1,{...resume,p_public_current:[a.bank_version_id]},400);
+const removed=createHandler({...opts,historyEnabled:true,preparePublicBank:async()=>null});
+await invoke(device2,resume,403,removed);
+const done=await invoke(device2,{action:"finish",attemptId:a.id,expected:1});
+const completed=await invoke(device1,resume);
+assert.equal(completed.status,"completed");assert.equal(completed.attempt.score_milli,done.score_milli);
+const fresh=await invoke(device1,{...request,requestId:crypto.randomUUID()});
+assert.notEqual(fresh.id,a.id);assert.equal(fresh.answers,"0".repeat(n));
+assert.equal((await invoke(device2,resume)).attempt.answers,save.answers);
+const query={action:"history",limit:1,beforeTime:null,beforeId:null,setId};
+const first=await invoke(device2,query);
+assert.equal(first.items[0].id,fresh.id);assert.ok(first.next_cursor);
+assert.ok(!("answers" in first.items[0]));
+const next=await invoke(device1,{...query,beforeTime:first.next_cursor.started_at,beforeId:first.next_cursor.id});
+assert.equal(next.items[0].id,a.id);assert.equal(next.items[0].status,"completed");
+assert.ok(!(await invoke(foreign,{...query,limit:50})).items.some(x=>x.id===a.id||x.id===fresh.id));
+await invoke(device1,{...query,limit:51},400);
+await invoke(device1,{...query,beforeId:a.id},400);
+await invoke(device1,{...query,userId:a.user_id},400);
+const denied=await fetch(root+"/rest/v1/rpc/adaptive_resume",{method:"POST",headers:{apikey:ANON_KEY,authorization:"Bearer "+device1,"content-type":"application/json"},body:JSON.stringify({p_user:a.user_id,p_id:a.id,p_public_current:[a.bank_version_id]})});
+assert.ok(!denied.ok);
+console.log("PHASE5_STANDARD_HISTORY_RESUME_OK");

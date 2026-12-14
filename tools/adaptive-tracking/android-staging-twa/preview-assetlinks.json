@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.akexplained.stagingtest",
+      "sha256_cert_fingerprints": [
+        "CF:00:15:C8:57:25:F6:8F:37:07:F8:85:D1:0B:BC:B4:A0:B6:68:C6:3A:BF:8D:1C:92:B6:80:16:93:C9:9D:E7"
+      ]
+    }
+  }
+]

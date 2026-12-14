@@ -1,0 +1,167 @@
+name: Adaptive tracking isolated benchmark
+on:
+  push:
+    branches: [feature/adaptive-tracking-engine]
+    paths:
+      - 'tools/adaptive-tracking/**'
+      - 'assets/cbt.js'
+      - 'assets/instant.js'
+      - 'assets/dashboard.js'
+      - 'assets/admin.js'
+      - 'admin/students/index.html'
+      - 'assets/dashboard.css'
+      - 'dashboard/index.html'
+      - '.github/workflows/adaptive-tracking-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: benchmark
+          POSTGRES_PASSWORD: synthetic-only
+          POSTGRES_DB: benchmark
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U benchmark -d benchmark"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Codec assertions
+        run: node tools/adaptive-tracking/codec.test.cjs
+      - name: Physical benchmark (isolated service only)
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/physical-benchmark.sql
+      - name: Phase 3 SQL foundation (isolated service only)
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase3.test.sql
+      - name: Phase 3 authenticated API adapter
+        run: node tools/adaptive-tracking/phase3-api.test.mjs
+      - name: Phase 4 legacy evidence and recovery boundaries
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase4.test.sql
+      - name: Phase 4 saved result recovery classifier
+        run: node tools/adaptive-tracking/phase4-saved-result.test.mjs
+      - name: Phase 4 bounded legacy batch recovery
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase4-batch.test.sql
+      - name: Phase 5 client acknowledgement and retry
+        run: node tools/adaptive-tracking/phase5-client.test.mjs
+      - name: Phase 6 notebook foundation (isolated service only)
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase6-notebook.test.sql
+      - name: Phase 6 taxonomy and mastery (isolated service only)
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase6-learning.test.sql
+      - name: Phase 6 trusted public exam mapping
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from "node:assert/strict";
+          import {publicCatalogue,notebookPublicExamMap} from "./tools/adaptive-tracking/public-bank-resolver.mjs";
+          const catalogue=publicCatalogue(), map=notebookPublicExamMap(catalogue);
+          assert.equal(map["up-pgt-mock-test-1"],"pgt");
+          assert.equal(map["augustan-age-set-1"],null);
+          assert.equal(map["up-tgt-mock-test-1"],"tgt");
+          assert.ok(Object.values(map).includes("ugc-net"));
+          assert.ok(!Object.hasOwn(map,"up-pgt-mock-test-6"));
+          console.log("PHASE6_PUBLIC_EXAM_MAP_OK",Object.keys(map).length);
+          JS
+      - name: Phase 6 exam and secure retry (isolated service only)
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase6-retry.test.sql
+      - name: Phase 6 owner-bound source lookup and legacy evidence
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase6-api.test.sql
+      - name: Phase 6 authenticated notebook adapter
+        run: node tools/adaptive-tracking/phase6-api.test.mjs
+      - name: Phase 7 immutable completed-attempt revision
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase7-attempt-revision.test.sql
+      - name: Phase 7 authenticated revision adapter
+        run: node tools/adaptive-tracking/phase7-api.test.mjs
+      - name: Phase 7 revision client assertions
+        run: node tools/adaptive-tracking/phase7-client.test.mjs
+      - name: Phase 7 same-version improvement metrics
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase7-improvement.test.sql
+      - name: Phase 7 authenticated improvement and client contracts
+        run: node tools/adaptive-tracking/phase7-improvement.test.mjs
+      - name: Phase 7 deterministic priority revision
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase7-priority.test.sql
+      - name: Phase 7 priority authenticated client
+        run: node tools/adaptive-tracking/phase7-priority.test.mjs
+      - name: Phase 7 instant quiz persistence and revision
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase7-instant.test.sql
+      - name: Phase 7 canonical instant catalogue and client
+        run: node tools/adaptive-tracking/phase7-instant.test.mjs
+      - name: Phase 8 certified student overview
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-student-overview.test.sql
+      - name: Phase 8 authenticated student analytics
+        run: node tools/adaptive-tracking/phase8-student-overview.test.mjs
+      - name: Phase 8 detailed learning analytics
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-student-detail.test.sql
+      - name: Phase 8 analytics client validation
+        run: node tools/adaptive-tracking/phase8-student-detail.test.mjs
+      - name: Phase 8 admin aggregates and membership
+        env:
+          PGPASSWORD: synthetic-only
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U benchmark -d benchmark -f tools/adaptive-tracking/phase8-admin-overview.test.sql
+      - name: Phase 8 admin analytics client validation
+        run: node tools/adaptive-tracking/phase8-admin-overview.test.mjs
+      - name: Build actual Eleventy dashboard for staged browser acceptance
+        run: |
+          npm install --no-save --package-lock=false playwright@1.52.0
+          npm run build
+      - name: Phase 6 real Chromium notebook UI (synthetic Auth and RPC)
+        run: |
+          npx playwright install --with-deps chromium
+          node tools/adaptive-tracking/phase6-notebook-browser.test.mjs
+
+      - name: Phase 7 real Chromium completed-result revision UI (synthetic Auth and RPC)
+        run: node tools/adaptive-tracking/phase7-revision-browser.test.mjs
+      - name: Phase 7 real Chromium instant quiz integration (synthetic Auth and RPC)
+        run: node tools/adaptive-tracking/phase7-instant-browser.test.mjs
+      - name: Phase 8 actual built student dashboard (synthetic Auth and RPC)
+        run: node tools/adaptive-tracking/phase8-dashboard-browser.test.mjs
+      - name: Phase 8 actual built admin Students dashboard (synthetic Auth and RPC)
+        run: node tools/adaptive-tracking/phase8-admin-browser.test.mjs

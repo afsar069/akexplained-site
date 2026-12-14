@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {createHandler,supabaseDependencies} from "./phase3-api.mjs";
+import {createAttemptClient} from "./phase5-client.mjs";
+const u="84000000-0000-0000-0000-000000000001",v="84000000-0000-0000-0000-000000000002",origin="https://staging.example.test",token="synthetic.valid.token";
+const z={completed_attempts:0,question_opportunities:0,answered:0,correct:0,wrong:0,unanswered:0,accuracy_pct:null};
+const data={schema_version:1,window_days:30,mode:"exam",activity:{tracked_learners:3,active_7d:3,active_30d:3},mode_totals:{exam:{completed_attempts:4,question_opportunities:20,answered:17,correct:10,wrong:7,unanswered:3,accuracy_pct:50},revision:z,daily:z},difficulty:{groups:[{group_id:"synthetic-topic",name:"Synthetic Topic",learners:3,samples:12,correct:7,accuracy_pct:58.33}],eligible_group_count:1,repeated_wrong_pairs:1},min_learners:3,min_samples:10,linked_limit:100,revision:{linked_considered:0,comparable_attempts:0,matched_opportunities:0,corrected_wrong:0,corrected_unanswered:0,selected_subset_accuracy_pct:null}};
+let who=u,member=true,calls=[],override=null,switchDuring=false;
+const flags={enabled:true,origin,analyticsEnabled:true,adminAnalyticsEnabled:true,historyEnabled:true,revisionEnabled:true,notebookEnabled:true,authenticate:async t=>t===token?who:null,rpc:async(fn,p)=>{calls.push({fn,p});return p.p_user===u&&member?{data:{...data,mode:p.p_mode}}:{error:{code:"42501",message:"private membership detail"}};}};
+const h=createHandler(flags),req=(body,t=token)=>new Request(origin+"/api",{method:"POST",headers:{authorization:"Bearer "+t,"content-type":"application/json",origin},body:JSON.stringify(body)});
+for(const b of [{action:"adminOverview",mode:"all"},{action:"adminOverview",mode:"exam",userId:v},{action:"adminOverview",mode:"exam",role:"admin"},{action:"adminOverview",mode:"exam",days:7},{action:"adminOverview",mode:"exam",p_user:u}])assert.equal((await h(req(b))).status,400);
+for(const flag of ["adminAnalyticsEnabled","analyticsEnabled","historyEnabled","revisionEnabled","notebookEnabled"])assert.equal((await createHandler({...flags,[flag]:false})(req({action:"adminOverview",mode:"exam"}))).status,503);
+assert.equal(calls.length,0);
+assert.equal((await h(req({action:"adminOverview",mode:"exam"},"synthetic.invalid.token"))).status,401);
+const client=createAttemptClient({ownerId:u,session:async()=>({userId:who,accessToken:token}),endpoint:origin+"/api",fetcher:async(url,o)=>{const r=override?Response.json({data:override}):await h(req(JSON.parse(o.body)));if(switchDuring)who=v;return r;}});
+assert.deepEqual(await client.adminOverview(),data);assert.deepEqual(calls.at(-1),{fn:"adaptive_admin_overview",p:{p_user:u,p_mode:"exam"}});
+assert.equal((await h(req({action:"adminOverview",mode:"daily"}))).headers.get("cache-control"),"no-store");
+who=v;let denied=await h(req({action:"adminOverview",mode:"exam"}));assert.equal(denied.status,403);assert.ok(!(await denied.text()).includes("private membership"));who=u;
+member=false;await assert.rejects(()=>client.adminOverview(),e=>e.status===403);member=true;
+for(const bad of [{...data,activity:{...data.activity,active_7d:4}},{...data,difficulty:{...data.difficulty,groups:[{...data.difficulty.groups[0],learners:2}]}},{...data,revision:{...data.revision,linked_considered:101}},{...data,mode:"daily"}]){override=bad;await assert.rejects(()=>client.adminOverview(),e=>e.status===0);}
+override=null;switchDuring=true;await assert.rejects(()=>client.adminOverview(),e=>e.status===401);
+const transport=supabaseDependencies({url:"https://synthetic.supabase.example",anonKey:"anon-test",serviceKey:"service-test",fetcher:async(url,o)=>{assert.ok(url.endsWith("/rpc/adaptive_admin_overview"));return Response.json(data);}});
+await transport.rpc("adaptive_admin_overview",{p_user:u,p_mode:"exam"});
+console.log("PHASE8_ADMIN_OVERVIEW_API_CLIENT_OK");
