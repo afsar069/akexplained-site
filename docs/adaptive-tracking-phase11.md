@@ -800,7 +800,7 @@ A guarded operator transaction rechecked release state, baseline, current invent
 
 After completion, an independent calculation used live legacy answers with frozen fallback, completed certified answers from immutable question versions, and certified precedence for the same account and question. All 128 full leaderboard comparisons in one snapshot matched, including the signed-out case. This check allows legitimate score and rank changes after completion. Exact legacy comparisons found zero differences for 18,297 answers, 334 runs and 20 current results. All 26 result versions remain, including six older versions. Account, profile and pass counts remained 132, 132 and 74 respectively.
 
-**Remaining owner check.** Open the existing result URL privately on a second physical device signed in to the same account. The address must include the existing attempt parameter. Confirm the same completed result opens without starting another quiz. A second tab only verifies same-device resume. Keep admission restricted to the owner and leave PR #398 unmerged.
+**Owner check pending at that checkpoint (completed below).** Open the existing result URL privately on a second physical device signed in to the same account. The address must include the existing attempt parameter. Confirm the same completed result opens without starting another quiz. A second tab only verifies same-device resume. Keep admission restricted to the owner and leave PR #398 unmerged.
 
 **Recovery after the first write.** Keep the current compatible build, master and single-account read access. If an incident requires a pause, use the database write pause in the [runbook](adaptive-tracking-phase12-runbook.md#deployment-and-fail-safe-recovery). Preserve the attempt, activation timestamp and frozen history. Never use the pre-write site as a rollback after this checkpoint.
 
@@ -829,4 +829,12 @@ Clean pilot and control builds each wrote 1,668 files. The link checks covered 1
 
 **Deployment boundary.** Git auto-deploy is still enabled. The pilot build switch was used for this direct upload only. A future ordinary main build can remove the opt-in site again. Coordinate any site release with the compatible client, verify the explicit saved attempt path and retain the after-write pause procedure. PR #398 remains draft. No student rollout or change to other accounts was approved.
 
-**Independent session evidence.** On the exact candidate, the isolated Daily browser test used separate sign-ins for the same synthetic user, answered at 375 px and resumed and finished at 1280 px. The disposable production transport test retrieved the same completed score and history using a second authenticated session. Owner verification in another production browser remains separate. No separate physical device check was claimed.
+**Independent session evidence.** On the exact candidate, the isolated Daily browser test used separate sign-ins for the same synthetic user, answered at 375 px and resumed and finished at 1280 px. The disposable production transport test retrieved the same completed score and history using a second authenticated session. The physical-device check was still pending at recovery.
+
+#### December 14 mobile result verification
+
+**Passed for the approved one-account pilot.** The owner reported signing in on a separate mobile phone and opening the original result link. The same result appeared as on the first device. This completes the live cross-device result check. The earlier second-tab test covered resuming an unfinished quiz.
+
+A read-only production check found exactly one adaptive attempt. It was the original completed Daily Quiz for the sole admin. Both saved answers and the score matched the restored result. The single history entry pointed to the same attempt. Scoring against the recorded question versions matched. The ranking stream still had two certified answer events. No duplicate attempt or additional ranking event appeared. The original activation, 48 migration entries and 17,813 frozen answers remained intact.
+
+The canonical Pages deployment remained `2ad180c5-b63a-45ce-bca3-410337bba986` on `66013af`. The live Daily page included the opt-in client. No production settings or data changed during this check. The owner-only pilot stays live. A wider release and a merge of PR #398 require separate approval. Coordinate any future main publication to preserve saved result access.
