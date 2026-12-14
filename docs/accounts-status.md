@@ -36,13 +36,13 @@ Owner agreed to start the scoped plan. The first Android CBT implementation and 
 
 [Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
-_Last updated: 2026-12-14 (Android 4B CBT Scoreboard & Review Figma design — publication approved)_
+_Last updated: 2026-12-14 (Android 4B CBT Scoreboard & Review — Figma header & 3-square filters publication approved)_
 
-## Android 4B CBT Scoreboard & Review (Figma 4B) — 2026-12-14 (publication approved)
+## Android 4B CBT Scoreboard & Review (Figma 4B + Review Polish) — 2026-12-14 (publication approved)
 
-- **Owner instruction**: Implement Figma `4B · CBT Scoreboard & Review` with tactile 3D buttons in the Android TWA app only (`html.ak-android`, up to `1023px`) while keeping Chrome Desktop/Mobile Web, standalone Chrome PWA, and all `assets/cbt.js` scoring/review logic unchanged.
-- **Branch & files changed**: `android-cbt-scoreboard` (merged to `main`), modifying `assets/android-home.css`.
-- **Verified**: `npx eleventy` clean build (`1668 files`), plus headless Chrome CDP (`verify-cbt-scoreboard.mjs`) across TWA widths `320px`, `360px`, `390px`, `768px` (`overflowX: 0`, `.cbt-cheer` and `.cbt-revtop` dark forest `#194a35`, `.cbt-after .is-lead`, `.cbt-filter`, and `.cbt-review` 3D `3px` depth verified) and Chrome Web `390px`/`1280px` untouched (`hasAkAndroid: false`).
+- **Owner instruction**: Implement Figma `4B · CBT Scoreboard & Review` with tactile 3D buttons in the Android TWA app only (`html.ak-android`, up to `1023px`), including the Figma green review header card (`SCOREBOARD - SET ...`, score + percentage, `Time · Right · Wrong · Skipped`, `Retry Wrong (X)` + `Download PDF`) and a single-row 3-column softly-rounded square (`10px`) filter indicator strip (`All`, `Incorrect`, `Correct`), while keeping Chrome Desktop/Mobile Web, standalone Chrome PWA, and all scoring/review logic unchanged.
+- **Branches & files changed**: `android-cbt-scoreboard` (`7c0a6cf`) and `android-cbt-review-filters` (merged to `main`), modifying `assets/android-home.css` and `assets/cbt.js` (`isTwa` guard only).
+- **Verified**: `npx eleventy` clean build (`1668 files`), plus headless Chrome CDP (`verify-cbt-scoreboard.mjs`) across TWA widths `320px`, `360px`, `390px`, `768px` (`overflowX: 0`, `.cbt-cheer` and `.cbt-revtop` dark forest `#194a35`, `.cbt-revkicker` `SCOREBOARD - SET 1`, `#cbtCards` + `#cbtRevPdf`, `visibleFilters: 3` on a single Y-row with `10px` radius and `3px` 3D depth) and Chrome Web `390px`/`1280px` untouched (`hasAkAndroid: false`, `filterBottom: 1px`).
 - **Next**: **5 · Daily Quiz** or **6 · Student Dashboard** (per owner's choice).
 
 ## Android 4A CBT Active Test (Figma 4A) — 2026-12-14 (publication approved)

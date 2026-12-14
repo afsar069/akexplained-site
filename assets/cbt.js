@@ -2676,16 +2676,41 @@
         ? 'Only the questions that went the wrong way, with the reason behind each right answer.'
         : 'Every question from ' + thisSet() + ', with your answer beside the right one.');
 
+    var t = tally();
+    var isTwa = document.documentElement.classList.contains('ak-android') && window.innerWidth <= 1023;
+    var used = (st.startedAt && st.endedAt)
+      ? Math.max(1, Math.round((st.endedAt - st.startedAt) / 1000)) : 0;
+    var cm = Math.floor(used / 60), cr = used % 60;
+    var shortTime = used ? (cm ? cm + 'm ' + cr + 's' : cr + 's') : '';
+    var revKicker = (!PYQ && !MCQEXAM && !EXAM_DAY && !EXAM_MOCK && !CUSTOM && paper.setNumber)
+      ? ('SCOREBOARD - SET ' + paper.setNumber)
+      : ('SCOREBOARD - ' + testName().toUpperCase());
+    var revBackUrl = restored ? window.akSavedResult.link(restored.test_url, restored.state)
+      : (root.getAttribute('data-back') || '/quizzes/mcq/');
+
     root.innerHTML =
-      '<div class="cbt-revtop">' +
-        '<p class="cbt-revscore"><b>' + right + '/' + Q.length + '</b>' +
-          '<span>' + right + ' right · ' + wrong + ' wrong · ' + skipped + ' unanswered</span></p>' +
-        '<div class="cbt-revacts">' +
-          (wrong ? '<button type="button" class="cbt-btn is-lead" id="cbtCards">Take them one at a time</button>' : '') +
-          '<a class="cbt-btn" href="' + esc(restored ? window.akSavedResult.link(restored.test_url, restored.state) : root.getAttribute('data-back') || '/quizzes/mcq/') +
-            '">Back to the score board</a>' +
-        '</div>' +
-      '</div>' +
+      (isTwa
+        ? '<div class="cbt-revtop is-twa">' +
+            '<p class="cbt-revkicker">' + esc(revKicker) + '</p>' +
+            '<p class="cbt-revscore"><b>' + (t.neg ? t.net : right) + ' / ' + Q.length +
+              ' <span class="cbt-revpct">(' + t.pc + '%)</span></b>' +
+              '<span>' + (shortTime ? 'Time: ' + shortTime + ' · ' : '') +
+                'Right: ' + right + ' · Wrong: ' + wrong + ' · Skipped: ' + skipped + '</span></p>' +
+            '<div class="cbt-revacts">' +
+              (wrong
+                ? '<button type="button" class="cbt-btn is-lead" id="cbtCards">Retry Wrong (' + wrong + ')</button>'
+                : '<a class="cbt-btn is-lead" href="' + esc(revBackUrl) + '">Score board</a>') +
+              '<button type="button" class="cbt-btn" id="cbtRevPdf">Download PDF</button>' +
+            '</div>' +
+          '</div>'
+        : '<div class="cbt-revtop">' +
+            '<p class="cbt-revscore"><b>' + right + '/' + Q.length + '</b>' +
+              '<span>' + right + ' right · ' + wrong + ' wrong · ' + skipped + ' unanswered</span></p>' +
+            '<div class="cbt-revacts">' +
+              (wrong ? '<button type="button" class="cbt-btn is-lead" id="cbtCards">Take them one at a time</button>' : '') +
+              '<a class="cbt-btn" href="' + esc(revBackUrl) + '">Back to the score board</a>' +
+            '</div>' +
+          '</div>') +
 
       '<div class="cbt-filters" role="group" aria-label="Which questions to show">' +
         '<button type="button" class="cbt-filter" data-show="all" aria-pressed="' +
@@ -2721,6 +2746,9 @@
       });
       cards.addEventListener('click', function () { flashcards(wrongIdx); });
     }
+
+    var revPdf = $('#cbtRevPdf');
+    if (revPdf) revPdf.addEventListener('click', function () { downloadResult(t); });
 
     /* Score board ki ginti se seedha #q17 par aaye hain to wahin le jao. */
     var m = /^#q(\d+)$/.exec(location.hash);

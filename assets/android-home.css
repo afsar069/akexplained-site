@@ -630,14 +630,18 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body:has(.cbt-body) .cbt-qcell.q-right{background:#17685e;border-color:#12524a;border-bottom-color:#0b3832}
   html.ak-android body:has(.cbt-body) .cbt-qcell.q-wrong{background:#b91c1c;border-color:#991b1b;border-bottom-color:#7f1d1d}
   html.ak-android body:has(.cbt-body) .cbt-lockbox .cbt-begin{background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43}
-  html.ak-android body:has(.cbt-body) .cbt-revtop{flex-direction:column;align-items:stretch;gap:12px;margin:0 0 14px;padding:16px 15px;border:0;border-radius:18px;background:#194a35;color:#fff}
-  html.ak-android body:has(.cbt-body) .cbt-revscore b{color:#fff;font-family:var(--android-serif)}
-  html.ak-android body:has(.cbt-body) .cbt-revscore span{display:block;margin-top:2px;color:#dbe7df;font-size:13px}
-  html.ak-android body:has(.cbt-body) .cbt-revacts{display:flex;flex-wrap:wrap;gap:8px;margin:0;width:100%}
-  html.ak-android body:has(.cbt-body) .cbt-revacts .cbt-btn{flex:1 1 auto;text-decoration:none}
+  html.ak-android body:has(.cbt-body) .cbt-revtop{flex-direction:column;align-items:stretch;gap:10px;margin:0 0 14px;padding:18px 16px;border:0;border-radius:18px;background:#194a35;color:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-revkicker{margin:0;color:#e9b957;font:700 11px/15px 'AK Home Label',Georgia,serif;letter-spacing:.04em;text-transform:uppercase}
+  html.ak-android body:has(.cbt-body) .cbt-revscore{margin:0}
+  html.ak-android body:has(.cbt-body) .cbt-revscore b{display:flex;align-items:baseline;gap:6px;color:#fff;font:700 24px/1.18 'AK Home Sans',Arial,sans-serif;letter-spacing:0}
+  html.ak-android body:has(.cbt-body) .cbt-revpct{font:700 20px/1.18 'AK Home Sans',Arial,sans-serif;color:#dbe7df}
+  html.ak-android body:has(.cbt-body) .cbt-revscore > span{display:block;margin-top:6px;color:#dbe7df;font:400 12.5px/17px var(--android-ui)}
+  html.ak-android body:has(.cbt-body) .cbt-revacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 0;width:100%}
+  html.ak-android body:has(.cbt-body) .cbt-revacts .cbt-btn{width:100%;min-height:42px;padding:9px 10px;font-size:13px;text-decoration:none}
   html.ak-android body:has(.cbt-body) .cbt-revacts .cbt-btn.is-lead{background:#e9b957;border-color:#c79634;border-bottom-color:#9f6f18;color:#182f43}
-  html.ak-android body:has(.cbt-body) .cbt-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
-  html.ak-android body:has(.cbt-body) .cbt-filter{min-height:36px;padding:7px 14px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font:700 12.5px/15px var(--android-ui);box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body:has(.cbt-body) .cbt-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+  html.ak-android body:has(.cbt-body) .cbt-filter[data-show="skip"]{display:none}
+  html.ak-android body:has(.cbt-body) .cbt-filter{width:100%;min-height:46px;padding:8px 6px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#194a35;font:700 12.5px/15px var(--android-ui);box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
   html.ak-android body:has(.cbt-body) .cbt-filter[aria-pressed="true"]{background:#194a35;border-color:#123828;border-bottom-color:#0b2319;color:#fff}
   html.ak-android body:has(.cbt-body) .cbt-review{padding:15px 14px;margin-bottom:12px;background:#fff;border:1px solid #d4dfd0;border-bottom:3px solid #b5c6b0;border-radius:18px;box-shadow:0 2px 5px rgba(24,47,67,.06)}
   html.ak-android body:has(.cbt-body) .cbt-ropt{border-radius:12px;border:1px solid #d4dfd0;padding:10px 12px}
@@ -740,4 +744,6 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body.android-article-page #main{padding:10px 14px 22px}
   html.ak-android body.android-article-page .article{padding:14px 13px;font-size:16px}
   html.ak-android body.android-article-page .sn .ttl{font-size:12px}
+  html.ak-android body:has(.cbt-body) .cbt-filter{font-size:11.5px;padding:7px 4px}
+  html.ak-android body:has(.cbt-body) .cbt-revacts .cbt-btn{font-size:12px;padding:8px 6px}
 }
