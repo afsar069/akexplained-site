@@ -1,5 +1,17 @@
 # Adaptive tracking — Phase 8: student dashboard and admin analytics
 
+## December 14 admin release
+
+The owner requested completion of Advanced Admin Analytics following the student release. [PR #401](https://github.com/afsar069/akexplained-site/pull/401) merged [the tested feature branch](https://github.com/afsar069/akexplained-site/commit/38a639c13d2bce469c69dd092bb1154089349164) from `feature/adaptive-tracking-engine` into [main](https://github.com/afsar069/akexplained-site/commit/dbf89d75786543c4712faf905e0912b3f04c6692). Production Pages `07ea46d7-94f2-4f00-8346-0d6f574b8391` served the release. Earlier holds below describe the original testing stage.
+
+- `eleventy.config.js`, `assets/adaptive-release.js` and `assets/admin.js` load `tools/adaptive-tracking/phase8-admin-ui.mjs` and `phase8-admin.css` on [Admin → Students](https://akexplained.com/admin/students/). The report loads independently of roster pagination. Account changes and denied refreshes clear both views.
+- The report shows learner activity, 30-day results, repeated mistakes, eligible topics and outcomes from up to 100 recent linked revisions. Only completed practice saved to an account counts. No topic met both minimums during verification. Leave suppression in place until enough evidence accumulates.
+- Enabled only `ADAPTIVE_RELEASE_ADMIN=true` on Edge v8. Bundle digest unchanged. The release owner list remained unchanged. Access requires a valid session, an approved owner and a current admin record. A repeat comparison of the owner setting with membership and a full export of the report for testing were blocked by automated review. The earlier checks used in-database comparisons and the browser tests used synthetic data. No migration, new service, student setting, rank change or test write to production.
+- [Compatibility](https://github.com/afsar069/akexplained-site/actions/runs/49352403256), [browser isolation](https://github.com/afsar069/akexplained-site/actions/runs/49352403375), [benchmark](https://github.com/afsar069/akexplained-site/actions/runs/49352403202), [local Supabase](https://github.com/afsar069/akexplained-site/actions/runs/49352403246) and the Pages preview passed. The production build passed 156,205 internal link checks. `phase12-local-handoff.test.mjs` covers disabled access, membership, student denial, three report modes and revocation on disposable Auth and REST. `phase12-pilot-browser.test.mjs` covers the protected release page, activity switching, sparse data and clearing the view on denial.
+- Compared 27 public resources with the build. Replayed the published interface with synthetic sessions and responses. Live checks covered rejected requests, private cache headers, database grants, aggregate-only output and counts for all three modes. No real owner session was used. Verify the view on the next signed-in phone visit and monitor normal report availability. See [operating instructions](adaptive-tracking-phase12-runbook.md#operating-admin-analytics).
+
+## Original non-production checks
+
 Started 2026-12-09. Status DONE (non-production acceptance 2026-12-10; see final closure below). P7 verified non-production complete (CI 48358491170, job 148498183158, technical report fe4e6c104a51ab704ad904e16ad80de1193c9c0e). No hosted migration, activation, runtime merge, student-data change or additional paid service.
 
 ## Existing contract audit (source baseline)

@@ -1,8 +1,18 @@
 # Adaptive Tracking Phase 12 release runbook
 
+**December 14, 2026. Advanced Admin Analytics is live.** [PR #401](https://github.com/afsar069/akexplained-site/pull/401) added a read-only report above the [Students list](https://akexplained.com/admin/students/). Only the approved owner with current admin membership can read it. It covers completed account practice. Saving is still optional. [Release checks](adaptive-tracking-phase8.md#december-14-admin-release) · [Operating instructions](adaptive-tracking-phase12-runbook.md#operating-admin-analytics).
+
 **December 14, 2026. Student learning tools are live.** [PR #400](https://github.com/afsar069/akexplained-site/pull/400) adds [Mistake Notebook](https://akexplained.com/dashboard/?view=notebook), [Personalised Revision](https://akexplained.com/dashboard/?view=revision) and [Advanced Analytics](https://akexplained.com/dashboard/?view=analytics) to the signed-in dashboard. Choose **Save progress to my account** before starting a Daily Quiz or CBT. Completed account attempts supply the new tools. Earlier records stay separate. The server now uses `ADAPTIVE_RELEASE_STUDENTS=learn`. [Release evidence](adaptive-tracking-phase11.md#december-14-student-learning-tools) · [Operation and containment](adaptive-tracking-phase12-runbook.md#operating-the-student-release).
 
 **Earlier December 14, 2026. Optional account saving is live for signed-in students.** The owner approved the persistent Pages build setting, [PR #398](https://github.com/afsar069/akexplained-site/pull/398) and, after tests passed, publication of student saving in [PR #399](https://github.com/afsar069/akexplained-site/pull/399). Both merged. Use **Save progress to my account** on the Daily Quiz or CBT setup screen. Regular starts, guests, existing local work and paid entitlements continue as before. [Release evidence and limits](adaptive-tracking-phase11.md#december-14-student-account-saving). This supersedes older pilot and approval holds for this scope only.
+
+## Operating admin analytics
+
+Use **Admin → Students** on the production site. **Refresh analytics** requests current figures. The activity selector changes topic difficulty and repeated mistakes. Overall performance covers all three modes. The older student list counts different records. A topic needs at least three learners and ten distinct learner and question-version pairs in the selected mode over 30 days.
+
+Keep the existing master, owner list, production UI and student mode. The independent `ADAPTIVE_RELEASE_ADMIN=true` setting allows the approved owner to request reports. Every request also requires a valid signed-in session and a matching `paper_admins` row. Never widen student permissions or grant browser roles access to the reporting function.
+
+For an analytics-only issue set `ADAPTIVE_RELEASE_ADMIN=false` and check that the report is unavailable on refresh, the roster remains usable, and student history and learning still work. Leave account saving enabled. Before restoring reports verify the owner list, membership, restricted function grants, aggregate counts, denial tests and the admin browser flow.
 
 ## Operating the student release
 
