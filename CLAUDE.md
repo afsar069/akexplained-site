@@ -1484,6 +1484,8 @@ This supersedes any earlier numerical storage-saving target in historical plans 
 
 ### Current adaptive tracking handover (2026-12-14)
 
+**December 14, 2026. Student learning tools are live.** [PR #400](https://github.com/afsar069/akexplained-site/pull/400) adds [Mistake Notebook](https://akexplained.com/dashboard/?view=notebook), [Personalised Revision](https://akexplained.com/dashboard/?view=revision) and [Advanced Analytics](https://akexplained.com/dashboard/?view=analytics) to the signed-in dashboard. Choose **Save progress to my account** before starting a Daily Quiz or CBT. Completed account attempts supply the new tools. Earlier records stay separate. The server now uses `ADAPTIVE_RELEASE_STUDENTS=learn`. [Release evidence](adaptive-tracking-phase11.md#december-14-student-learning-tools) · [Operation and containment](adaptive-tracking-phase12-runbook.md#operating-the-student-release).
+
 Signed-in students can choose account saving on Daily Quiz and CBT setup screens. Both [PR #398](https://github.com/afsar069/akexplained-site/pull/398) and [PR #399](https://github.com/afsar069/akexplained-site/pull/399) merged. Preserve regular practice, saved links, the production build flag, session checks and entitlements. Read the [release evidence](docs/adaptive-tracking-phase11.md#december-14-student-account-saving) and [operating instructions](docs/adaptive-tracking-phase12-runbook.md#operating-the-student-release). The initial migrations and baseline freeze are complete.
 
 ### Historical adaptive tracking handover (2026-12-12)
