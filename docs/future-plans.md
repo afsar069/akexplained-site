@@ -1,6 +1,6 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-**December 14 access update.** A newer Cloud configuration exists. The running instance still uses the prior version and receives 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
+**December 14 access update.** Cloud network settings applied. The live website check passed. The active Supabase API credential still returns HTTP 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
 
 **Phase 12 pilot preflight — December 14, 2026.** One-administrator pilot authorized. Activation stopped before any production change. Management API token rejected (HTTP 401), Edge still returns disabled 503, writes paused, no adaptive attempts. All 128 board comparisons matched. Read-only reconciliation and preview found 484 late answers, 8 runs and 6 newer results with zero conflicts. Retain all six older versions. Refresh only the scoped Edge credential, then recheck and catch up before deployment. Do not refreeze. PR #398 remains draft and unmerged. [December 14 checks](adaptive-tracking-phase11.md#phase-12-one-account-pilot-preflight-december-14)
 

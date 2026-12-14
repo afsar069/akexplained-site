@@ -1,6 +1,6 @@
 # Adaptive Tracking Phase 12 release runbook
 
-**December 14 access update.** A newer Cloud configuration exists. The running instance still uses the prior version and receives 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
+**December 14 access update.** Cloud network settings applied. The live website check passed. The active Supabase API credential still returns HTTP 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
 
 **December 14 operator checkpoint.** One-account activation is authorized, merge is not. Stop before any production changes until the project-scoped Management API credential works again. Reuse the existing secure binding. Limit permissions to Edge Functions read and Edge function secrets read/write for the one production project. Verify the expected service version and release flag names without printing secret values. The 503 probe alone cannot attest to the individual settings.
 

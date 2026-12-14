@@ -1,6 +1,6 @@
 # Accounts / database / auth — where things stand
 
-**December 14 access update.** A newer Cloud configuration exists. The running instance still uses the prior version and receives 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
+**December 14 access update.** Cloud network settings applied. The live website check passed. The active Supabase API credential still returns HTTP 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
 
 A dated snapshot so a new session (or a different AI) can pick up without re-reading the chat history.
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
