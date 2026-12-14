@@ -4,7 +4,34 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-14 (Android 3B Age Set List Figma design — publication approved)_
+_Last updated: 2026-12-14 (Android 4A CBT Active Test Figma design — publication approved)_
+
+## Android 4A CBT Active Test (Figma 4A) — 2026-12-14 (publication approved)
+
+- Implemented the **Figma `4A · CBT Active Test`** design (`xhFsoitAFaPQFARiR4T2hB`)
+  with 3D tactile buttons across all CBT test pages (`body:has(.cbt-body)`
+  covering MCQ set tests, custom `build/` tests, NET PYQs, UP PGT, and mock
+  CBT engines) strictly for `html.ak-android` (up to 1023px) in
+  `assets/android-home.css`, leaving Chrome website, standalone PWA, `cbt.js`
+  scoring/submission logic, and `4B` Scoreboard untouched:
+  - Pre-test `.cbt-start` screen: forest-green hero card, sage `.cbt-facts`
+    tiles, 3D `Level` / `Negative marking` pills, and full-width Gold 3D
+    `Begin the test` button.
+  - Active test (`#main.cbt:has(.cbt-bar)`): hides `.pagehead` once active so
+    the sticky `#194a35` forest-green `.cbt-bar` (white set title, gold meta,
+    question count, and `.cbt-clock`) sits cleanly under the floating header.
+  - Crisp `#fff` question card with 3D option rows (`.cbt-opt` and `.is-picked`
+    soft teal highlight), 2×2 3D pill navigation (`Mark for review`, `Clear
+    answer`, `← Previous`, forest-green `Next →`), flush `#edf1e7` sage
+    palette grid (3D numbered cells), Gold 3D `Submit the test` button, and
+    3D confirmation modal buttons.
+- Checks: `npx eleventy` clean (`1,668` files written); headless Chrome verified
+  start + live active test flow on `/quizzes/mcq/elizabethan/set-1/` across
+  `320`, `360`, `390`, `768px` TWA (`0` overflow, flush `sideWidth == qcardWidth`,
+  `3px` 3D borders) and Web (`390`, `1280px` — original `rgb(246, 235, 203)` /
+  `rgb(17, 49, 47)` bars and hero untouched). Owner authorized implanting `4A`
+  into the Android app (`main`, 2026-12-14). Next: Scoreboard (`4B`), Daily
+  Quiz (`5`), or Dashboard (`6`).
 
 ## Android 3B Age Set List (Figma 3B) — 2026-12-14 (publication approved)
 

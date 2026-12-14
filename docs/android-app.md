@@ -1,5 +1,17 @@
 # The Android app — plan and handover
 
+## CBT Active Test (`/quizzes/mcq/.../set-<n>/`, Figma 4A) — 2026-12-14 (publication approved)
+
+- Implemented the `4A · CBT Active Test` Figma design with 3D tactile buttons
+  across all CBT test screens (`html.ak-android`, `<=1023px`) in
+  `assets/android-home.css`: pre-test `.cbt-start` 3D pills + Gold `Begin`,
+  sticky `#194a35` sub-bar (`.cbt-bar`, hiding `.pagehead` during active test),
+  3D option cards (`.cbt-opt`), 2×2 3D navigation buttons (`Mark for review`,
+  `Clear answer`, `← Previous`, `Next →`), flush `#edf1e7` sage question
+  palette with 3D tiles, Gold 3D `Submit the test` button, and 3D modal
+  buttons. Preserves all `cbt.js` logic and leaves browser/PWA + `4B`
+  Scoreboard unchanged. Owner authorized merging to `main`. Next: `4B`.
+
 ## Age Set List (`/quizzes/mcq/<age>/`, Figma 3B) — 2026-12-14 (publication approved)
 
 - Implemented the minimal `3B · Set List (Age Hub)` Figma design with 3D
