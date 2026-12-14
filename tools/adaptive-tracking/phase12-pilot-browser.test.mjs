@@ -170,4 +170,59 @@ try {
   assert.deepEqual(calls,['notebookReference','notebook','notebookPreview','notebookRetry','resume',
     'startPriority','resume','history','studentOverview','studentDetail']);
   console.log('PHASE12_PUBLIC_LEARNING_BROWSER_OK');
+  // Actual release page, module URLs and account transport. No staging opt-in.
+  const students = site + '/admin/students/';
+  const admin = await context.newPage();
+  const adminCalls = [];
+  let revoked = false;
+  await admin.route('**/assets/auth.js*',r=>r.fulfill({contentType:'text/javascript',body:`
+    const from=table=>{
+      const data=table==='paper_admins'?{user_id:'${user}'}:[];
+      const q={select:()=>q,maybeSingle:()=>q,range:()=>q,
+        then:(ok,fail)=>Promise.resolve({data,error:null}).then(ok,fail)};
+      return q;
+    };
+    window.akAuth={configured:true,session:async()=>({user:{id:'${user}'},access_token:'synthetic-preview-token'}),
+      pictureUrl:()=>'/assets/logo.png',avatarUrl:()=>'/assets/logo.png',nameFrom:()=>'Test Admin',
+      client:{from,auth:{onAuthStateChange(){}}}};
+  `}));
+  await admin.route(edge,r=>{
+    const request=r.request();
+    const headers={'access-control-allow-origin':site,'access-control-allow-headers':'content-type,authorization',
+      'access-control-allow-methods':'POST, OPTIONS','cache-control':'private, no-store'};
+    if(request.method()==='OPTIONS')return r.fulfill({status:204,headers});
+    assert.equal(request.headers().authorization,'Bearer synthetic-preview-token');
+    const {mode}=request.postDataJSON();
+    assert.deepEqual(request.postDataJSON(),{action:'adminOverview',mode});
+    adminCalls.push(mode);
+    if(revoked)return r.fulfill({headers,status:403,json:{error:'not allowed'}});
+    return r.fulfill({headers,json:{data:{mode,schema_version:1,window_days:30,min_learners:3,min_samples:10,
+      linked_limit:100,activity:{tracked_learners:1,active_7d:1,active_30d:1},mode_totals:overview.mode_totals,
+      difficulty:{repeated_wrong_pairs:0,eligible_group_count:0,groups:[]},
+      revision:{linked_considered:0,comparable_attempts:0,matched_opportunities:0,corrected_wrong:0,
+        corrected_unanswered:0,selected_subset_accuracy_pct:null}}}});
+  });
+  await guest.goto(students);
+  await guest.getByText('You are not allowed to use this page.',{exact:true}).waitFor();
+  assert.equal(await guest.locator('#analytics').count(),0);
+  // The synthetic student client returns an empty array for membership. Fail closed.
+  await p.goto(students);
+  await p.getByText('You are not allowed to use this page.',{exact:true}).waitFor();
+  await admin.goto(students);
+  const report=admin.locator('#p8AdminAnalytics');
+  await report.getByText('Advanced Admin Analytics').waitFor();
+  await report.getByText('Not enough tracked evidence to show topic difficulty.').waitFor();
+  await admin.locator('.admtable').waitFor();
+  assert.ok(await report.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await report.getByLabel('Topic difficulty by activity').selectOption('revision');
+  await report.getByText(/Topic difficulty · Revision/).waitFor();
+  await report.getByLabel('Topic difficulty by activity').selectOption('daily');
+  await report.getByText(/Topic difficulty · Daily Quiz/).waitFor();
+  assert.equal(await report.locator('.p8a-columns').evaluate(e=>getComputedStyle(e).display),'grid');
+  revoked=true;
+  await report.getByRole('button',{name:'Refresh analytics'}).click();
+  await admin.getByText('Admin access is no longer available. Log in again.').waitFor();
+  assert.equal(await admin.locator('#p8AdminAnalytics, .admtable').count(),0);
+  assert.deepEqual(adminCalls,['exam','revision','daily','daily']);
+  console.log('PHASE12_RELEASE_ADMIN_BROWSER_OK');
 } finally { await browser.close(); }

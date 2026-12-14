@@ -94,7 +94,7 @@
         if (!s || !s.user) return null;
         return auth.client.from('paper_admins').select('user_id').maybeSingle()
           .then(function (res) {
-            if (res.error || !res.data) return null;
+            if (res.error || !s.user.id || res.data?.user_id !== s.user.id) return null;
             return { client: auth.client, uid: s.user.id, auth: auth };
           });
       });
@@ -285,21 +285,43 @@
     if (!box) return;
     var staged = box.hasAttribute('data-adaptive-admin-staging') && window.akAdminAnalyticsStaging &&
       window.akAdminAnalyticsStaging.enabled === true;
-    var changed = false, analytics = null;
+    var release = window.akAdaptiveRelease?.(null, revokeView);
+    var analyticsGate = release || (staged && window.akAdminAnalyticsStaging);
+    var changed = false, analytics = null, report = null;
     function revokeView() {
       if (changed) return;
       changed = true;
       if (analytics) analytics.invalidate();
+      if (report) report.remove();
       box.replaceChildren();
       var body = el('adminBody'), nav = el('adminNav'), notice = el('adminNotice');
       hide(body); hide(nav);
       if (notice) { notice.textContent = 'Admin access is no longer available. Log in again.'; show(notice); }
     }
-    if (staged) {
+    if (analyticsGate) {
       if (!ctx.auth.client.auth || typeof ctx.auth.client.auth.onAuthStateChange !== 'function') { revokeView(); return; }
       ctx.auth.client.auth.onAuthStateChange(function (event, next) {
         if (!next || !next.user || next.user.id !== ctx.uid) revokeView();
       });
+      // Load the report independently of the paged student list.
+      report = document.createElement('div');
+      report.id = 'analytics';
+      box.before(report);
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) { revokeView(); location.reload(); }
+      });
+      (async function () {
+        try {
+          var s = await ctx.auth.session();
+          if (changed || s?.user?.id !== ctx.uid || s.user.is_anonymous) { revokeView(); return; }
+          var m = await import(release ? '/admin/students/phase8-admin-ui.mjs' : '/phase8-admin-ui.mjs');
+          if (changed) return;
+          analytics = m.mountAdminAnalytics({root:report, gate:analyticsGate,
+            isCurrent:function () { return !changed; }, onDenied:revokeView});
+        } catch (e) {
+          if (!changed) report.textContent = 'Could not open analytics. Reload the page to try again.';
+        }
+      })();
     }
     box.innerHTML = '<p class="small">Loading students…</p>';
 
@@ -370,19 +392,6 @@
         '<p class="small admnote">This is what the quiz records show. It does not include email addresses. "Last active" is the last time the student answered a question or finished a quiz. "Remove photo" takes down an uploaded photo and shows the student\'s ready-made picture instead; do it only for an unsuitable photo.</p>';
 
       wirePhotoRemoval(ctx, box);
-      if (staged) {
-        (async function () {
-          try {
-            var s = await ctx.auth.session();
-            if (changed || !s || !s.user || s.user.id !== ctx.uid) { revokeView(); return; }
-            var m = await import('/phase8-admin-ui.mjs');
-            if (changed) return;
-            analytics = m.mountAdminAnalytics({root:box,gate:window.akAdminAnalyticsStaging,isCurrent:function(){return !changed;},onDenied:revokeView});
-          } catch (e) {
-            if (!changed) { var msg=document.createElement('p');msg.className='small';msg.textContent='Learning analytics could not be opened.';box.appendChild(msg); }
-          }
-        })();
-      }
     }).catch(function (e) {
       if (changed) return;
       box.innerHTML = '<p class="admerr">Could not load students: ' + esc(e && e.message ? e.message : 'unknown error') + '</p>';

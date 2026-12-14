@@ -58,9 +58,9 @@
     } else offer();
   }
   // These routes have no local quiz to import or overwrite.
-  var dashboard = location.pathname === '/dashboard/';
+  var accountPage = location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
   var revision = /^\/dashboard\/revision\/(notebook|priority|attempt)\/$/.test(location.pathname);
-  if (!dashboard && !revision && params.get('account-practice') !== '1') {
+  if (!accountPage && !revision && params.get('account-practice') !== '1') {
     if (!params.has('attempt')) window.akOfferAccountPractice = accountLink;
     return;
   }
@@ -72,7 +72,7 @@
   }
 
   window.akAdaptiveRelease = function (storageKey, onAccountChange) {
-    if (!dashboard && !revision && (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey)))) return null;
+    if (!accountPage && !revision && (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey)))) return null;
     return {
       enabled: true, attempt: attempt, remember: remember,
       async createClient() {
