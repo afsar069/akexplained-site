@@ -260,3 +260,30 @@ assert.equal((await studentSend({action:'resume',attemptId:run.id},foreign,readO
 assert.equal((await studentSend({action:'review',attemptId:run.id},otherDevice)).status,403);
 assert.equal((await studentSend({action:'instantStart',requestId:crypto.randomUUID(),setId:'iq-synthetic',level:'easy',count:10},foreign,readOnly)).status,403);
 console.log('PHASE12_STUDENT_SCOPE_HISTORY_AND_PAUSE_OK');
+
+// This entire suite runs against a disposable stack. Require both the release
+// allowlist and live paper_admins membership, even when learn is enabled.
+const report = {action:'adminOverview',mode:'exam'};
+const adminEdge = createProductionEdge({...env,ADAPTIVE_RELEASE_STUDENTS:'learn',
+  ADAPTIVE_RELEASE_ADMIN:'true'},catalogue,transport);
+assert.equal((await send(report,learner,origin,learn)).status,503);
+assert.equal((await send(report,learner,origin,adminEdge)).status,403);
+assert.equal((await send(report,foreign,origin,adminEdge)).status,403);
+sql(`INSERT INTO public.paper_admins(user_id) VALUES ('${learner.id}')`);
+try {
+  const adminClient = createAttemptClient({ownerId:learner.id,endpoint,
+    session:async()=>({userId:learner.id,accessToken:learner.token}),
+    fetcher:(_endpoint,options)=>adminEdge(new Request(endpoint,{...options,headers:{...options.headers,origin}}))});
+  for(const mode of ['exam','daily','revision']){
+    const aggregate=await adminClient.adminOverview(mode);
+    assert.equal(aggregate.mode,mode);
+    assert.ok(aggregate.activity.tracked_learners>=2);
+    assert.doesNotMatch(JSON.stringify(aggregate),/"(user_id|display_name|photo_path|email|answers|correct_slot)":/);
+  }
+  assert.equal((await send(report,foreign,origin,adminEdge)).status,403);
+  assert.equal((await send({action:'studentOverview'},foreign,origin,adminEdge)).status,200);
+} finally {
+  sql(`DELETE FROM public.paper_admins WHERE user_id='${learner.id}'`);
+}
+assert.equal((await send(report,learner,origin,adminEdge)).status,403);
+console.log('PHASE12_ADMIN_RELEASE_MEMBERSHIP_AND_REVOCATION_OK');

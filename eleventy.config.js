@@ -98,7 +98,7 @@ module.exports = function (eleventyConfig) {
     if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html")) return content;
     if (this.page.url === "/dashboard/") {
       content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css"></head>');
-    } else if (!/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
+    } else if (this.page.url !== "/admin/students/" && !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
     return content.replace("</head>", '<script src="/assets/adaptive-release.js" defer></script></head>');
   });
   eleventyConfig.addPassthroughCopy("404.html");
@@ -288,6 +288,12 @@ module.exports = function (eleventyConfig) {
         fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking", file), path.join(releaseClient, file));
       }
     } else fs.rmSync(releaseClient, { recursive: true, force: true });
+    // Keep owner UI under /admin/ so the service worker always skips it.
+    for (const file of ["phase8-admin-ui.mjs", "phase8-admin.css"]) {
+      const dest = path.resolve(dir.output, "admin", "students", file);
+      if (adaptiveRelease) fs.copyFileSync(path.join(__dirname, "tools/adaptive-tracking", file), dest);
+      else fs.rmSync(dest, {force:true});
+    }
     const association = path.resolve(dir.output, ".well-known", "assetlinks.json");
     fs.mkdirSync(path.dirname(association), { recursive: true });
     // Only the exact feature preview trusts the disposable test APK. Never add its key to the production origin.
