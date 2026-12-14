@@ -722,3 +722,32 @@ The same production-shaped settings and clean build procedure above gave the fol
 A second isolated pilot build reproduced every byte. The [runbook verifier](adaptive-tracking-phase12-runbook.md) accepted both pilot copies and the control against their own pins. It rejected the pilot when deliberately given the control digest. The browser handoff and mocked disabled CBT and Daily start/resume probes passed again. No changes to Edge, migrations, account logic or catalogue since the service checks above. Reused those results. [Current-main CI 49129356701](https://github.com/afsar069/akexplained-site/actions/runs/49129356701) passed all seven steps.
 
 [Disposable Supabase CI 49129356676](https://github.com/afsar069/akexplained-site/actions/runs/49129356676) passed all 24 steps, including isolated recovery, transport and writer handoff, browser and rollback checks, advisors and cleanup. Both runs tested `bbe4ed8`. The subsequent handover is documentation only. PR #398 remains a draft. No pilot deployment, activation, production database writes, additional expenditure or merge to main during release verification. The approval boundary and cutover checks above still apply.
+
+#### Phase 12 one-account pilot preflight December 14
+
+The owner asked to proceed in direct response to the one-account activation question. Scope is one previously designated production administrator, opt-in CBT and Daily Quiz, with the shared leaderboard rules. No merge, general rollout, admin actions or receipts. [Draft PR #398](https://github.com/afsar069/akexplained-site/pull/398) on `feature/adaptive-tracking-engine`.
+
+**Stop before production changes.** The saved Management API token returned HTTP 401 on the Edge function and secret-name inventory, including an invalid-token response on a second inventory read. The Cloud binding was present and restricted to the expected API host. The connected Supabase integration can inspect the database and function metadata but cannot manage Edge secrets. Flag inventory could not be verified. Restore only project-scoped Edge function read and Edge secret read/write in the existing secure binding. Never share credentials or identity details in the repository or chat.
+
+At 12:09 IST POST and OPTIONS both returned the exact disabled 503 response and private/no-store, request IDs `01a27346-ca15-766f-b125-9a4584d311e8` and `01a27346-cb17-7044-9f39-c5abdfd9680d`. Connected Edge metadata confirmed v1, gateway JWT verification false and unchanged bundle `6ef4b49703001298b38897362bff04146a988d17bfaeeb29949eae329aadf066`. All six package files matched. The public 127-bank, 7,441-slot digest and gated 286-bank fingerprint matched the approved values.
+
+**Read-only data checks.** The 48-version ledger, 69 adaptive functions, board definition and post-freeze schema/privilege checks matched. One eligible verified administrator, 132 accounts, 132 profiles and 74 passes. The frozen baseline remains 17,813, writes paused, activation time null and zero adaptive attempts. The same-snapshot comparison matched all 128 cases. The full payload comparison that had been deferred on December 13 ran successfully before cutover.
+
+| Stream | Live source | Retained | Awaiting copy | Conflicts |
+| --- | ---: | ---: | ---: | ---: |
+| Answers | 18,297 | 17,813 | 484 | 0 |
+| Runs | 334 | 326 | 8 | 0 |
+| Latest results | 20 | 20 | 6 | 0 |
+
+Exactly six retained results have a newer source result for the same account. No absent or reverted source was found. Preserve those older versions. A read-only `legacy_batch` preview from null in pages of 50 and 21 accounts returned the same gaps and zero conflicts. No apply, refreeze, schema change, deployment of a production pilot, release-secret change, writer activation, PR merge or extra expenditure occurred. New legacy activity can change these numbers.
+
+**Current site.** [53a6a0c](https://github.com/afsar069/akexplained-site/commit/53a6a0c) brought reviewed main `ed1236230024bc985e242b42ab020f62d97e3acc` into the feature branch and preserved both status sections. [Candidate a1861d5](https://github.com/afsar069/akexplained-site/commit/a1861d554468b14b7bb97892226f67aa11ceb641), tree `e548e52c4c4de13d288d9ebb69d9b0308a622065`, updates the reviewed main check. The only changes to site code since the previous candidate are the approved Android MCQ Hub CSS and announcement JS. Both matched main byte for byte. Canonical Pages fallback `fc2c3bb0-1db3-4d81-b139-889bd1622e51` succeeded on that main. Quote Wall is enabled, the pilot flag absent, GitHub auto-deployment enabled. A project-scoped Pages Direct Upload access check succeeded. No upload or production deployment was attempted. Check deployment continuity before the first write since an automatic main build could replace a separately deployed pilot.
+
+| Local build | Files | Links checked on 1,667 pages | Broken | Manifest SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| Default | 3,803 | 154,544 | 0 | `e6d20657781e853b805acaed05cae213ef14246b5362406f5656ff4d33829295` |
+| Pilot | 3,806 | 155,941 | 0 | `6ea35bcb05f86a23b3e0e2dd23edfb04046497870ebec6933839fa6b8aa8ff33` |
+
+All current-main paths and 1,665 Quote Wall markers remained. Only three opt-in modules and 1,397 eligible script references differed between the control and pilot. Production Android association matched, staging was absent, the handoff and mocked disabled CBT and Daily browser probes passed, and all 12 operator tests passed. Reused previous recovery and physical-device evidence.
+
+[Current-main check 49228716343](https://github.com/afsar069/akexplained-site/actions/runs/49228716343) passed 7/7 steps. [Disposable Supabase check 49228716267](https://github.com/afsar069/akexplained-site/actions/runs/49228716267) passed 24/24 including writer handoff, rollback, security checks and cleanup. Both tested `a1861d5`. The following documentation commit has no runtime changes. Resume at the [operator checkpoint](adaptive-tracking-phase12-runbook.md) after the scoped credential is refreshed.

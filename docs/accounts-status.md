@@ -4,6 +4,10 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
+## Phase 12 pilot preflight — 2026-12-14
+
+One-administrator pilot authorized. Activation stopped before any production change. Management API token rejected (HTTP 401), Edge still returns disabled 503, writes paused, no adaptive attempts. All 128 board comparisons matched. Read-only reconciliation and preview found 484 late answers, 8 runs and 6 newer results with zero conflicts. Retain all six older versions. Refresh only the scoped Edge credential, then recheck and catch up before deployment. Do not refreeze. PR #398 remains draft and unmerged. [December 14 checks](adaptive-tracking-phase11.md#phase-12-one-account-pilot-preflight-december-14)
+
 ## Phase 12 release checks passed — 2026-12-13
 
 [Draft PR #398](https://github.com/afsar069/akexplained-site/pull/398) includes reviewed main `b964276` on the feature branch. Both GitHub workflows passed on [bbe4ed8](https://github.com/afsar069/akexplained-site/commit/bbe4ed8fa693776e05216de91664deab420bad4d). Local builds retained Quote Wall, passed link checks and reproduced the pilot output. Canonical Pages serves main with the pilot flag absent. The frozen count, ledger, catalogue, paused writer, disabled 503 and all 128 board comparisons matched at the release check. Next is explicit pilot approval and fresh cutover checks. Merge requires separate approval. [Latest release checks](adaptive-tracking-phase11.md#phase-12-android-article-update-and-release-build).
