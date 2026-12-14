@@ -214,7 +214,7 @@
     return e;
   }
 
-  function gatedPaper(sid, lv) {
+  function gatedPaper(sid, lv, metadataOnly) {
     var a = null, uid = null;
     return whenAuth().then(function (auth) {
       a = auth;
@@ -227,11 +227,11 @@
         throw ge;
       }
       uid = s.user.id;
-      return a.client.from('mcq_papers').select('body, access').eq('set_id', sid).eq('level', lv).maybeSingle();
+      return a.client.from('mcq_papers').select(metadataOnly ? 'access' : 'body, access').eq('set_id', sid).eq('level', lv).maybeSingle();
     }).then(function (res) {
       if (res.error) throw new Error(res.error.message || 'could not read the questions');
       var data = res.data && res.data.body;
-      if (!data || !Array.isArray(data.questions) || !data.questions.length) {
+      if (!res.data || (!metadataOnly && (!data || !Array.isArray(data.questions) || !data.questions.length))) {
         /* Row nahi mila: paid paper hai aur pass nahi? Catalog se poochho. */
         return a.client.from('paper_catalog').select('access').eq('set_id', sid).maybeSingle()
           .then(function (c) {
@@ -247,7 +247,7 @@
             .then(function () {}, function () {});
         } catch (e) {}
       }
-      return withPassages(data);
+      return metadataOnly ? null : withPassages(data);
     });
   }
 
@@ -893,6 +893,11 @@
       b.addEventListener('click', function () { switchLevel(b.getAttribute('data-level')); });
     });
 
+    if (!adaptive && !restored && (CUSTOM || SET_ID)) {
+      window.akOfferAccountPractice?.($('#cbtBegin'), key, function () {
+        return PLAN_CHOICE ? {level: level, n: mp.n, t: mp.minutes} : {};
+      });
+    }
     if (adaptive) { adaptiveHistoryButton(); var hint=document.createElement('p'); hint.className='small muted'; hint.textContent='Your progress is saved to your account. Wait for the saved confirmation before leaving.'; root.appendChild(hint); }
     $('#cbtBegin').addEventListener('click', function () {
       if (adaptive) { adaptiveStart(p); return; }
@@ -2869,6 +2874,9 @@
   // Phase 5 staged bridge: existing question UI, server-authoritative completion.
   // Never calls legacy recordMany/recordRun/persistFullResult for adaptive attempts.
   async function adaptivePaperMetadata(sid, lv) {
+    // Keep the existing paper-open record for the pass refund rule. Only
+    // access metadata is needed here. The server checks entitlement again.
+    if (releaseGate && isGated(sid)) await gatedPaper(sid, lv, true);
     var m=await adaptive.sourceMetadata(sid,lv);
     if(!m||m.setId!==sid||m.level!==lv||!Number.isInteger(m.count)||m.count<1||m.count>10000)throw Error('invalid source metadata');
     // Count-only placeholders let existing plan UI compute limits. They never

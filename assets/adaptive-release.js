@@ -1,10 +1,10 @@
-/* Included only in an explicitly enabled production build for the account pilot. */
+/* Production-only account practice. Ordinary links always use the original engine. */
 (function () {
   'use strict';
   var origin = 'https://akexplained.com';
   var endpoint = 'https://almlqoxcyzwieuwrgwry.supabase.co/functions/v1/adaptive-tracking';
   var params = new URLSearchParams(location.search);
-  if (location.origin !== origin || params.get('account-practice') !== '1' || params.has('saved') || params.has('only')) return;
+  if (location.origin !== origin || params.has('saved') || params.has('only')) return;
   var attempt = params.get('attempt');
   var invalidAttempt = params.has('attempt') && !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(attempt);
 
@@ -15,6 +15,51 @@
       var value = localStorage.getItem(storageKey);
       return value !== null && JSON.parse(value)?.done !== true;
     } catch (_) { return true; }
+  }
+
+  // Offer a separate link only at setup. A normal start never calls the
+  // account API, requires login or transfers local work to another account.
+  function accountLink(anchor, key, settings) {
+    if (!anchor || !key || hasLegacyAttempt(key)) return;
+    async function offer() {
+      try {
+        var auth = window.akAuth;
+        if (!auth?.configured) return;
+        var session = await auth.session();
+        if (!session?.user?.id || session.user.is_anonymous || !anchor.isConnected ||
+            hasLegacyAttempt(key) || anchor.parentElement.querySelector('[data-account-option]')) return;
+        var note = document.createElement('p');
+        note.className = 'small muted';
+        note.dataset.accountOption = '';
+        var link = document.createElement('a');
+        link.textContent = 'Save progress to my account';
+        function update() {
+          var url = new URL(location.href);
+          url.hash = '';
+          url.searchParams.set('account-practice','1');
+          for (var [name, value] of Object.entries(settings())) {
+            if (value) url.searchParams.set(name, value);
+          }
+          link.href = url.href;
+        }
+        update();
+        link.addEventListener('click', function (event) {
+          if (hasLegacyAttempt(key)) {
+            event.preventDefault();
+            note.textContent = 'Finish the quiz already open on this device first.';
+          } else update();
+        });
+        note.append(link, ' · Optional. Continue on another device when signed in.');
+        anchor.after(note);
+      } catch (_) { /* Unavailable session leaves ordinary practice unchanged. */ }
+    }
+    if (document.readyState === 'loading' || !window.akAuth) {
+      document.addEventListener('DOMContentLoaded', offer, {once:true});
+    } else offer();
+  }
+  if (params.get('account-practice') !== '1') {
+    if (!params.has('attempt')) window.akOfferAccountPractice = accountLink;
+    return;
   }
 
   function remember(id) {

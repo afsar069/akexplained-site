@@ -104,7 +104,7 @@ async function body(req){
  const reader=req.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});let bytes=0,s="";
  try{while(true){const r=await reader.read();if(r.done)break;bytes+=r.value.byteLength;if(bytes>MAX_BODY){await reader.cancel();throw new ApiError(413,"payload too large");}s+=decoder.decode(r.value,{stream:true});}s+=decoder.decode();return JSON.parse(s);}catch(e){if(e instanceof ApiError)throw e;invalid();}
 }
-export function createHandler({enabled=false,origin,authenticate,rpc,preparePublicBank,historyEnabled=false,selectionEnabled=false,notebookEnabled=false,revisionEnabled=false,instantEnabled=false,analyticsEnabled=false,adminAnalyticsEnabled=false,rankingEnabled=false,publicExamMap}){
+export function createHandler({enabled=false,origin,authenticate,authorizeAction,rpc,preparePublicBank,historyEnabled=false,selectionEnabled=false,notebookEnabled=false,revisionEnabled=false,instantEnabled=false,analyticsEnabled=false,adminAnalyticsEnabled=false,rankingEnabled=false,publicExamMap}){
  if(typeof authenticate!=="function"||typeof rpc!=="function")throw Error("missing server dependencies");
  return async req=>{
   const requestOrigin=req.headers.get("origin");
@@ -121,7 +121,9 @@ export function createHandler({enabled=false,origin,authenticate,rpc,preparePubl
     const user=await authenticate(auth.slice(7));
     if(typeof user!=="string"||!uuid.test(user))return res(401,{error:"authentication required"});
     if(!(req.headers.get("content-type")||"").toLowerCase().startsWith("application/json"))return res(415,{error:"JSON required"});
-    let [fn,params]=prepare(await body(req),user);
+    const input=await body(req);
+    let [fn,params]=prepare(input,user);
+    if(authorizeAction && authorizeAction(user,input.action)!==true)return res(403,{error:"not allowed"});
     if(["adaptive_history","adaptive_resume","adaptive_legacy_history"].includes(fn)&&!historyEnabled)return res(503,{error:"history disabled"});
     const proof=async (sources,max=24)=>{
       if(!Array.isArray(sources)||sources.length<1||sources.length>max)throw Error("invalid trusted source list");

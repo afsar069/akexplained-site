@@ -20,8 +20,11 @@ export function createProductionEdge(env, catalogue, fetcher = fetch) {
   if (env.ADAPTIVE_RELEASE_ENABLED !== 'true') return async () => error(503, 'adaptive tracking disabled');
   const deployment = env.DENO_DEPLOYMENT_ID;
   const users = typeof env.ADAPTIVE_RELEASE_USERS === 'string' ? env.ADAPTIVE_RELEASE_USERS.split(',') : [];
+  // Missing student admission retains the original, separately verified pilot.
+  const studentMode = env.ADAPTIVE_RELEASE_STUDENTS ?? 'off';
   const flags = [env.ADAPTIVE_RELEASE_RECEIPTS, env.ADAPTIVE_RELEASE_ADMIN];
   if (env.SUPABASE_URL !== `https://${productionRef}.supabase.co` || typeof deployment !== 'string' ||
+      !['off','read','save'].includes(studentMode) ||
       !deployment.startsWith(`${productionRef}_`) || users.length < 1 || users.length > 20 ||
       !users.every(user => uuid.test(user)) || new Set(users).size !== users.length ||
       flags.some(flag => flag !== undefined && flag !== 'true' && flag !== 'false') ||
@@ -37,7 +40,7 @@ export function createProductionEdge(env, catalogue, fetcher = fetch) {
     return async () => error(503, 'invalid release configuration');
   }
   const handler = createBoundAdaptiveRuntime({ref: productionRef, origin, anonKey, serviceKey, modern, users,
-    catalogue, fetcher, rankingEnabled: true, requireReleaseSchema: true, useReceipts: env.ADAPTIVE_RELEASE_RECEIPTS === 'true',
+    catalogue, fetcher, studentMode, rankingEnabled: true, requireReleaseSchema: true, useReceipts: env.ADAPTIVE_RELEASE_RECEIPTS === 'true',
     adminEnabled: env.ADAPTIVE_RELEASE_ADMIN === 'true'});
   return async request => {
     const url = new URL(request.url);
