@@ -1,12 +1,12 @@
 # Accounts / database / auth — where things stand
 
-**December 14 access update.** Cloud network settings applied. The live website check passed. The active Supabase API credential still returns HTTP 401. Check the [credential refresh handover](adaptive-tracking-phase11.md#december-14-credential-refresh-handover) before resuming. The one-account pilot remains off.
+**December 14 catch-up complete.** Scoped access restored. All late records copied and reconciled, 18,297 answers, 334 runs, 26 retained result versions, zero gaps or conflicts. All 128 leaderboard comparisons matched. No change to the frozen baseline. Pages assets ready, production deployment held by automatic approval review. Edge off and writes paused. Wait for explicit production approval. [Evidence and decision](adaptive-tracking-phase11.md#december-14-catch-up-and-pages-preparation).
 
 A dated snapshot so a new session (or a different AI) can pick up without re-reading the chat history.
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-## Phase 12 pilot preflight — 2026-12-14
+## Earlier Phase 12 pilot preflight — 2026-12-14
 
 One-administrator pilot authorized. Activation stopped before any production change. Management API token rejected (HTTP 401), Edge still returns disabled 503, writes paused, no adaptive attempts. All 128 board comparisons matched. Read-only reconciliation and preview found 484 late answers, 8 runs and 6 newer results with zero conflicts. Retain all six older versions. Refresh only the scoped Edge credential, then recheck and catch up before deployment. Do not refreeze. PR #398 remains draft and unmerged. [December 14 checks](adaptive-tracking-phase11.md#phase-12-one-account-pilot-preflight-december-14)
 
