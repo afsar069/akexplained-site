@@ -4,7 +4,35 @@ A dated snapshot so a new session (or a different AI) can pick up without re-rea
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
 Keep it updated when the state changes.
 
-_Last updated: 2026-12-13 (Android MCQ Hub Figma 3A — publication approved)_
+_Last updated: 2026-12-14 (Android 3B Age Set List Figma design — awaiting owner review)_
+
+## Android 3B Age Set List (Figma 3B) — 2026-12-14 (built & tested on `android-age-set-list`)
+
+- Implemented the **Figma `3B · Set List (Age Hub)`** design
+  (`xhFsoitAFaPQFARiR4T2hB`) across all `/quizzes/mcq/<age>/` pages
+  (`body.mcq-sec-page:has(.agehub-body:not(.mcqb))`) strictly for
+  `html.ak-android` (up to 1023px) in `assets/android-home.css`, leaving Chrome
+  website and standalone PWA untouched:
+  - Forest-green `#194a35` hero card with gold eyebrow, age title, sage sub,
+    and full-width Gold 3D `Read the notes first →` button.
+  - Dark `#182f43` 3D `Twenty-five questions are ready now` bar with Gold 3D
+    `→` button.
+  - `#edf1e7` sage 4-tile progress strip (`Answered`, `Right`, `To redo`,
+    `Still to see`, plus `#ageFresh` sage strip when empty).
+  - 3D topic select pill and 4 uniform 3D difficulty pills (`All`, `Easy`,
+    `Medium`, `Hard`).
+  - Distinct rounded Set Cards (`#fff` for open sets with Teal 3D `Start` /
+    Gold `Carry on` buttons; warm gold `#faf3df` for login/pass sets with
+    Gold 3D lock / `Get Access` buttons; crisp dashed `Coming soon` chips).
+  - `#edf1e7` `Build your own test` sage card (`Build a test →` 3D pill) and
+    `Read before you practise` / `Other ages` containers with horizontal 3D
+    button links.
+- Checks: `npx eleventy` clean (`1,668` files written); `306` internal links
+  across `/quizzes/mcq/elizabethan/`, `/quizzes/mcq/old-english/`, and
+  `/quizzes/mcq/american-colonial/` verified (`0` broken); headless Chrome
+  verified TWA (`320`, `360`, `390`, `768px` — `0` overflow, `3px` 3D borders)
+  and Web (`390`, `1280px` — original `1px` borders unchanged). Awaiting owner
+  approval to merge `android-age-set-list` to `main`.
 
 ## Android MCQ Hub (Figma 3A) — 2026-12-13 (publication approved)
 

@@ -1,5 +1,16 @@
 # The Android app — plan and handover
 
+## Age Set List (`/quizzes/mcq/<age>/`, Figma 3B) — 2026-12-14 (branch `android-age-set-list`, awaiting approval)
+
+- Implemented the `3B · Set List (Age Hub)` Figma design with 3D tactile
+  buttons across all `/quizzes/mcq/<age>/` pages strictly for
+  `html.ak-android` (`<=1023px`) in `assets/android-home.css`: forest-green hero
+  + Gold 3D `Read the notes first →`, dark 3D Quick Quiz bar, `#edf1e7` 4-tile
+  progress strip (`Answered`, `Right`, `To redo`, `Still to see`), 3D filter
+  select and difficulty pills, rounded Set Cards with 3D `Start` / `Carry on`
+  / lock / `Get Access` buttons, Build CTA, and horizontal 3D reading links.
+  Browser/PWA views remain unchanged. Not merged to `main` yet.
+
 ## MCQ Hub (`/quizzes/mcq/...`, Figma 3A) — 2026-12-13 (publication approved)
 
 - Implemented the `3A · MCQ Hub` Figma design strictly for `html.ak-android`
