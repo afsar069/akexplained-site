@@ -1,6 +1,6 @@
 # Accounts / database / auth — where things stand
 
-**December 14 catch-up complete.** Scoped access restored. All late records copied and reconciled, 18,297 answers, 334 runs, 26 retained result versions, zero gaps or conflicts. All 128 leaderboard comparisons matched. No change to the frozen baseline. Pages assets ready, production deployment held by automatic approval review. Edge off and writes paused. Wait for explicit production approval. [Evidence and decision](adaptive-tracking-phase11.md#december-14-catch-up-and-pages-preparation).
+**December 14, 13:09 IST. Single-account pilot live.** The owner approved production deployment and activation for one admin. [Activation evidence and outstanding checks](adaptive-tracking-phase11.md#december-14-approved-single-account-activation). Live Pages `33a28712-1cb1-488a-9b4d-fb7ebdfae2c1` serves the approved opt-in build `a1861d5`. Edge v3 admits only the verified admin, certified writes enabled, receipts and admin actions off. Normal links keep legacy behavior. Preserve the compatible pilot deployment on further releases. An automatic main build can replace it. Verify owner save, retry, cross-device reopen and result. Use the after-write pause if needed. Keep PR #398 draft and unmerged. All earlier access and approval holds below are historical.
 
 A dated snapshot so a new session (or a different AI) can pick up without re-reading the chat history.
 The **rules** live in `CLAUDE.md` (rules 9–14); this file is only *current state + what is pending*.
