@@ -28,7 +28,35 @@ Owner agreed to start the scoped plan. The first Android CBT implementation and 
 
 [Phase 11 / Phase 12 review](phase11-phase12-release-scope-review.md) is a proposal awaiting owner approval, not a change to mandatory acceptance or permission to release. Review branch `review/phase11-phase12-scope`, source feature `6f7a3fb`, main `4609f5f`. Reused actual restore, backup readback, Google/TWA and unchanged successful integrated regression. Current merged-tree build/link audit passed (1,667 pages, zero failed references); 127 public banks/7,441 slots and read-only live gated 286 banks/18,381 slots passed checked compatibility/collision rules. Staging adaptive privilege boundaries passed; two advisor warnings remain for explicit disposition. Canonical production remains one public file behind main. No production changes or additional expenditure. P11 OPEN; P12 BLOCKED. Next: owner scope decision; narrowly isolated actual Android CBT UI interruption/reconnect/duplicate-submit, data/ranking/cutover and non-destructive rollback acceptance, then separate final release approval. No routine repeat restore, physical-copy expansion, Windows audit or unrelated tuning.
 
-_Last updated: 2026-12-13 (Android Article Reading polish — publication approved)_
+_Last updated: 2026-12-13 (Android MCQ Hub Figma 3A — publication approved)_
+
+## Android MCQ Hub (Figma 3A) — 2026-12-13 (publication approved)
+
+- Implemented the **Figma `3A · MCQ Hub`** design (`xhFsoitAFaPQFARiR4T2hB`) across
+  `/quizzes/mcq/` and sibling MCQ category hubs (`body.mcq-sec-page:has(.mcq-modes)`)
+  strictly for `html.ak-android` (up to 1023px) in `assets/android-home.css`,
+  leaving Chrome website and standalone PWA untouched:
+  - Forest-green `#194a35` hero card with gold eyebrow, `MCQ Practice` title,
+    clean sage lede, and single-row 3D mode pills (`Daily Quiz`, gold active
+    `MCQs`, `PYQs`, `Mock Tests`).
+  - Dark `#182f43` 3D `Not Sure Where To Begin?` card with gold 3D `→` button.
+  - `#edf1e7` sage container (`20px` radius) holding compact horizontal pastel
+    category rows with 3D bottom borders, press animations, and right-aligned
+    3D `Open` (`#194a35`) / `View plan` (`#fff`) pills.
+  - Matching `#edf1e7` Practice Zone / Topic containers with 3D clickable
+    cards and 3D `← All MCQ categories` / age cards on category hubs.
+  - Single-line top announcement/trial green bar (`.site-ann-offer`) inside
+    `html.ak-android` (`assets/announce-bar.js` + `assets/android-home.css`):
+    wraps the entire announcement text in one full-width clickable link
+    (`.site-ann-full-link` → `/login/`) on a single `28px`-tall row (`320`–
+    `768px`, `0` truncation) across every Android app page.
+- Checks: `npx eleventy` clean (`1,668` files written); `237` internal links
+  across `/quizzes/mcq/` and `/quizzes/mcq/british-literature/` verified (`0`
+  broken); headless Chrome verified TWA (`320`, `360`, `390`, `768px` — `0`
+  overflow, `3px` 3D borders, `annHeight: 26–30px`, `annHref: /login/`,
+  `annTruncated: false`, full-width link) and Web (`390`, `1280px` — original
+  layout and `1px` borders unchanged). Owner approved merging `android-mcq-hub`
+  to `main` on 2026-12-13. Next: Age Set List (`3B`) or Daily Quiz (`5`).
 
 ## Android Article Reading polish — 2026-12-13 (publication approved)
 
