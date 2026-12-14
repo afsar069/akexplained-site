@@ -25,6 +25,14 @@ try {
       if (request.method() === 'OPTIONS') return route.fulfill({status:204,headers});
       const body = request.postDataJSON(); trace.push(body.action);
       assert.equal(request.headers().authorization,'Bearer synthetic-preview-token');
+      if(body.action==='history'){
+        assert.equal(body.setId,'iq-anglo-saxon');
+        return route.fulfill({headers,json:{data:{items:[{...attempt,status:'completed'}]}}});
+      }
+      if(body.action==='sourceMetadata'){
+        assert.equal(body.setId,'american-colonial-set-1');
+        return route.fulfill({headers,json:{data:{setId:body.setId,level:body.level,count:50,durationSeconds:1980}}});
+      }
       assert.deepEqual(body,{action:'instantResume',attemptId:id});
       return route.fulfill({headers,json:{data:{attempt,questions,level:'easy',status:'completed',
         feedback:[{index:1,selected_slot:1,correct_slot:1,explanation:''}]}}});
@@ -39,6 +47,40 @@ try {
     try { return route.fulfill({contentType:type,body:await readFile(resolve('_site','.'+path))}); }
     catch(error) { if(error.code!=='ENOENT')throw error; return route.fulfill({status:404,body:'missing fixture'}); }
   });
+  context.setDefaultTimeout(10000);
+  const option = '[data-account-option] a';
+  const student = await context.newPage();
+  await student.goto(site + daily);
+  await student.locator(option).waitFor();
+  assert.deepEqual(trace,[]);
+  await student.locator('input[value="hard"]').check({force:true});
+  await student.locator('#iqCount').fill('15');
+  await student.locator(option).click();
+  await student.getByText('Recent quiz results').click();
+  assert.equal(await student.locator('#iqCount').inputValue(),'15');
+  assert.equal(await student.locator('input[name="iqLevel"]:checked').inputValue(),'hard');
+  assert.deepEqual(trace,['history']);
+  await student.getByRole('link',{name:/View result/}).click();
+  await student.getByText('Saved quiz restored.',{exact:true}).waitFor();
+  assert.deepEqual(trace,['history','instantResume']);
+  const cbt=site+'/quizzes/mcq/american-colonial/set-1/';
+  await student.goto(cbt);
+  await student.locator(option).waitFor();
+  assert.deepEqual(trace,['history','instantResume']);
+  await student.locator('#cbtPlanN').fill('20');
+  await student.locator(option).click();
+  await student.getByText(/Your progress is saved to your account/).waitFor();
+  assert.equal(await student.locator('#cbtPlanN').inputValue(),'20');
+  assert.equal(trace.at(-1),'sourceMetadata');
+  trace.length=0;
+  const guest=await context.newPage();
+  await guest.route('**/assets/auth.js*', r=>r.fulfill({contentType:'text/javascript',body:'window.akAuth={configured:true,session:async()=>null};'}));
+  for(const page of [site+daily,cbt]){
+    await guest.goto(page);
+    await guest.locator('#iqStart, #cbtBegin').waitFor();
+    assert.equal(await guest.locator(option).count(),0);
+  }
+  assert.deepEqual(trace,[]);
   const old = await context.newPage();
   await old.goto(site + daily);
   await old.locator('#iqStart').click();
@@ -48,6 +90,7 @@ try {
   await old.goto(site + daily + '?account-practice=1');
   assert.ok(await old.evaluate(key=>typeof window.akAdaptiveRelease === 'function' && window.akAdaptiveRelease(key,()=>{})===null,legacyKey));
   await old.locator('#iqResume').waitFor();
+  assert.equal(await old.locator(option).count(),0);
   assert.deepEqual(trace,[]);
   const reopened = await context.newPage();
   await reopened.goto(site + daily + '?account-practice=1&attempt=' + id);

@@ -491,9 +491,12 @@
   show('setup');
   window.scrollTo(0, 0);
   offerResume();
+  window.akOfferAccountPractice?.(el.start.closest('.iq-startrow') || el.start, RUN, function () {
+    return {level: currentLevel(), n: clampN(el.count.value)};
+  });
   loadBanks().then(paintInfo).catch(function () { /* the Start button reports it when pressed */ });
   }
-  // The optional account pilot and isolated staging are the only opt-in paths.
+  // Account practice requires explicit opt-in. Staging remains isolated.
   var releaseGate=window.akAdaptiveRelease?.('akd:' + root.getAttribute('data-bank') + ':run:v1', function(){
     root.dispatchEvent(new Event('instant-account-change'));
   });

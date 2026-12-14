@@ -40,7 +40,7 @@ export function createPreviewRuntime({env={},catalogue,fetcher=fetch,providerBou
 
 // Server-only shared transport. Callers authenticate their deployment and validate config first.
 export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern,users,catalogue,fetcher,
- useReceipts=false,rankingEnabled=false,adminEnabled=false,requireReleaseSchema=false}){
+ useReceipts=false,rankingEnabled=false,adminEnabled=false,requireReleaseSchema=false,studentMode="off"}){
  const root="https://"+ref+".supabase.co",allowed=new Set(users),receipts=new Map();
  // Snapshot trusted server-built public catalogue; never accept an upstream
  // URL, bank body or service key from a request.
@@ -84,8 +84,17 @@ export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern
   if(!Number.isSafeInteger(result?.bank_id)||result.bank_id<1||!(/^[0-9a-f]{64}$/).test(result.fingerprint))throw Error("invalid receipt");
   receipts.set(key,result);return result.bank_id;
  }
- const handler=createHandler({enabled:true,origin,...deps,authenticate:async token=>{
-  const u=await deps.authenticate(token);return allowed.has(u)?u:null;
+ // Only production may admit other authenticated students. Never expand preview,
+ // admin, analytics or revision privileges through the account saving switch.
+ const students = requireReleaseSchema && ref===PRODUCTION_REF && origin==="https://akexplained.com" &&
+   (studentMode==="read" || studentMode==="save");
+ const readActions=new Set(["history","legacyHistory","sourceMetadata","resume","review","instantResume"]);
+ const saveActions=new Set(["startSelection","save","submit","finish","instantStart","instantAnswer","instantFinish"]);
+ const handler=createHandler({enabled:true,origin,...deps,
+ authorizeAction:(user,action)=>allowed.has(user) || (students &&
+   (readActions.has(action) || (studentMode==="save" && saveActions.has(action)))),
+ authenticate:async token=>{
+  const u=await deps.authenticate(token);return allowed.has(u)||students?u:null;
  },preparePublicBank,publicExamMap:()=>examMap,historyEnabled:true,selectionEnabled:true,notebookEnabled:true,revisionEnabled:true,instantEnabled:true,analyticsEnabled:true,adminAnalyticsEnabled:adminEnabled,rankingEnabled});
  return async req=>{
   const url=new URL(req.url);

@@ -191,3 +191,43 @@ assert.deepEqual((await oldBoard()).you,ranked.you);
 assert.equal(sql(`SELECT count(*) FROM public.adaptive_attempts WHERE set_id='${sid}' AND user_id='${learner.id}' AND completed_at IS NOT NULL`),'1');
 assert.equal(sql(`SELECT count(*) FROM public.quiz_runs WHERE user_id='${learner.id}'`),'1');
 console.log('PHASE12_HANDOFF_PAUSE_AND_CREDIT_OK');
+
+// The legacy pilot denies the second user. Public opt-in admits an authenticated
+// student only for the saving protocol and still binds every action to its owner.
+const studentEdge = mode => createProductionEdge({...env,ADAPTIVE_RELEASE_STUDENTS:mode},catalogue,transport);
+const open = studentEdge('save'), readOnly = studentEdge('read');
+const studentSend = (body, actor=foreign, service=open) => send(body,actor,origin,service);
+const history = {action:'history',setId:sid,limit:20,beforeId:null,beforeTime:null};
+assert.equal((await studentSend(history,foreign,studentEdge('true'))).status,503);
+assert.equal((await studentSend(history,foreign,studentEdge('off'))).status,401);
+assert.equal((await studentSend(history,{token:'not-a-valid-user'})).status,401);
+assert.equal((await studentSend({action:'adminOverview',mode:'exam'})).status,403);
+assert.equal((await studentSend({action:'studentOverview'})).status,403);
+assert.equal((await studentSend({action:'resume',attemptId:completed.id})).status,403);
+assert.deepEqual((await (await studentSend(history)).json()).data.items,[]);
+const plan = {action:'startSelection',requestId:crypto.randomUUID(),setId:sid,level:'all',layout:'selected',
+  sources:[{setId:sid,level:'all'}],primaryCount:1,count:2,minutes:5,negativeMilli:0};
+assert.equal((await studentSend(plan,foreign,readOnly)).status,403);
+assert.equal((await studentSend(plan)).status,503);
+unpause();
+const started = await studentSend(plan);
+assert.equal(started.status,200);
+const run = (await started.json()).data;
+assert.equal(run.user_id,foreign.id);
+assert.equal((await (await studentSend(plan)).json()).data.id,run.id);
+assert.equal((await studentSend({action:'resume',attemptId:run.id},learner)).status,403);
+const studentClient = createAttemptClient({ownerId:foreign.id,endpoint,
+  session:async()=>({userId:foreign.id,accessToken:foreign.token}),
+  fetcher:(_endpoint,options)=>open(new Request(endpoint,{...options,headers:{...options.headers,origin}}))});
+await studentClient.resume(run.id);
+const finished = await studentClient.save(slots,{submit:true});
+assert.equal(finished.score_milli,1000);
+assert.ok(finished.completed_at);
+pause();
+const studentHistory=(await (await studentSend(history,foreign,readOnly)).json()).data.items;
+assert.equal(studentHistory.length,1);
+assert.equal(studentHistory[0].id,finished.id);
+assert.equal((await studentSend({action:'resume',attemptId:run.id},foreign,readOnly)).status,200);
+assert.equal((await studentSend({action:'review',attemptId:run.id},otherDevice)).status,403);
+assert.equal((await studentSend({action:'instantStart',requestId:crypto.randomUUID(),setId:'iq-synthetic',level:'easy',count:10},foreign,readOnly)).status,403);
+console.log('PHASE12_STUDENT_SCOPE_HISTORY_AND_PAUSE_OK');

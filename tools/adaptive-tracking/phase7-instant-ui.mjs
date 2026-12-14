@@ -1,4 +1,4 @@
-// Staging-only adapter for existing data-iq markup. No legacy writes or storage.
+// Account adapter for data-iq markup. No legacy writes or storage.
 // Every displayed option maps to an immutable canonical slot (1..4).
 export function instantPermutation(attemptId,q){
  const opts=q.options;if(!Array.isArray(opts)||(opts.length<2||opts.length>4))throw Error("unsupported options");
@@ -80,6 +80,22 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  }
  e.iqStart.onclick=()=>start();e.iqAgain.onclick=()=>start(last?.level,last?.count);e.iqChange.onclick=setup;
  document.addEventListener("keydown",event=>{if(!live()||busy||pending||e.iqPlay.hidden||event.ctrlKey||event.metaKey||event.altKey||/INPUT|SELECT|TEXTAREA/.test(event.target?.tagName||""))return;let k="1234".indexOf(event.key);if(k<0)k="abcd".indexOf(event.key.toLowerCase());if(k>=0)e.iqOpts.querySelector('[data-k="'+k+'"]')?.click();});
+ if (remember && !attemptId) {
+   const options=new URLSearchParams(location.search);
+   for (const input of root.querySelectorAll('input[name="iqLevel"]')) {
+     if (input.value===options.get('level')) input.checked=true;
+   }
+   if (/^\d{1,2}$/.test(options.get('n'))) e.iqCount.value=options.get('n');
+   const hint=document.createElement('p');
+   hint.className='iq-sum';
+   hint.append('Account saving is on. Wait for the save confirmation before leaving. ');
+   const ordinary=document.createElement('a'), url=new URL(location.href);
+   url.searchParams.delete('account-practice');
+   ordinary.href=url.href;
+   ordinary.textContent='Use regular practice';
+   hint.append(ordinary);
+   e.iqSetup.prepend(hint);
+ }
  setup();e.iqResume.hidden=true;busy=true;sync();
  if(attemptId){
    try{await restore(attemptId);if(live())status.textContent="Saved quiz restored.";}
@@ -87,7 +103,24 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
    finally{busy=false;if(live())sync();}
    return {invalidate};
  }
- try{const h=await client.history({setId:bank,limit:20});if(!live())return;const item=h.items?.find(x=>x.mode==="daily"&&x.status!=="completed");if(item){e.iqResume.hidden=false;e.iqResumeTxt.textContent="You have a saved quiz in progress.";e.iqResumeGo.onclick=async()=>{if(!live()||busy||pending)return;busy=true;sync();try{await restore(item.id);if(live())status.textContent="Saved quiz restored.";}catch(error){if(live())err(error);}finally{busy=false;if(live())sync();}};e.iqResumeDrop.onclick=()=>{e.iqResume.hidden=true;};}}
+ try{const h=await client.history({setId:bank,limit:20});if(!live())return;
+   if(remember){
+     const results=h.items.filter(x=>x.mode==="daily"&&x.status==="completed");
+     if(results.length){
+       const list=document.createElement('details'), title=document.createElement('summary');
+       title.textContent='Recent quiz results';
+       list.append(title);
+       for(const result of results){
+         const row=document.createElement('p'),link=document.createElement('a'),url=new URL(location.href);
+         url.searchParams.set('attempt',result.id);
+         link.href=url.href;
+         link.textContent='View result · '+new Date(result.completed_at).toLocaleString();
+         row.append(link);list.append(row);
+       }
+       e.iqSetup.append(list);
+     }
+   }
+   const item=h.items?.find(x=>x.mode==="daily"&&x.status!=="completed");if(item){e.iqResume.hidden=false;e.iqResumeTxt.textContent="You have a saved quiz in progress.";e.iqResumeGo.onclick=async()=>{if(!live()||busy||pending)return;busy=true;sync();try{await restore(item.id);if(live())status.textContent="Saved quiz restored.";}catch(error){if(live())err(error);}finally{busy=false;if(live())sync();}};e.iqResumeDrop.onclick=()=>{e.iqResume.hidden=true;};}}
  catch(error){if(error?.status===401)invalidate();else if(live())status.textContent="Could not load saved quizzes. Reload to try again.";}
  finally{busy=false;if(live())sync();}
  return {invalidate};
