@@ -1,5 +1,14 @@
 # The Android app — plan and handover
 
+## CBT Scoreboard & Review (`/quizzes/mcq/.../set-<n>/` submitted & `/review/`, Figma 4B) — 2026-12-14 (publication approved)
+
+- **Scope & Isolation**: Scoped exclusively inside `html.ak-android` (`<=1023px`) in `assets/android-home.css`; Chrome web, standalone Chrome PWA, shared header, bottom 5-tab bar, and `assets/cbt.js` scoring/review/saved-result behavior remain completely untouched.
+- **Design**:
+  - **Hero Score Card**: Hides `.pagehead` on Scoreboard/Review/Flashcard views (`#main.cbt:has(.cbt-bar,.cbt-top,.cbt-revtop,.cbt-fc) > section.pagehead{display:none!important}`), displaying the `#194a35` forest-green `.cbt-cheer` card with compact `84px` cup, `#123828` dark ring center + `#e9b957` gold progress fill, and gold status pill.
+  - **KPI Grid & 3D Actions**: `.cbt-stats` inside `#edf1e7` sage container with pastel `.cbt-num` tiles (`ok`, `no`, `is-skip`, `is-acc`); `.cbt-after` 2-col grid with full-width `#194a35` `Review all questions` (`.is-lead`), full-width `#e9b957` `Back to ...` (`.is-gold`), full-width `Take a new test`, and side-by-side white 3D action pills (`Review incorrect only`, `Download result (PDF)`), plus rounded `18px` `.cbt-card`/`.cbt-pace`/`.cbt-hist`/`.cbt-journey` cards, 3D `.cbt-qcell` question map badges, and `prefers-reduced-motion: reduce` resets.
+  - **Review View**: Forest-green `.cbt-revtop` summary card with white 3D `Back to the score board` pill, 3D `.cbt-filters` (`All`, `Incorrect`, `Unanswered`, `Correct`), crisp white `.cbt-review` question cards, `.is-right` / `.is-yours` option rows, and `#edf5ee` `.cbt-why` callout with `4px` `#17685e` left bar.
+- **Verification**: `npx eleventy` clean (`1668 files`), headless Chrome CDP verified TWA `320px`, `360px`, `390px`, `768px` (`overflowX: 0`) and Chrome Web `390px`/`1280px` unchanged. Next: **5 · Daily Quiz** or **6 · Student Dashboard**.
+
 ## CBT Active Test (`/quizzes/mcq/.../set-<n>/`, Figma 4A) — 2026-12-14 (publication approved)
 
 - Implemented the `4A · CBT Active Test` Figma design with 3D tactile buttons

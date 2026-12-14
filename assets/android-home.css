@@ -502,7 +502,7 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body:has(.cbt-body) .crumb{display:none}
   html.ak-android body:has(.cbt-body) #main.cbt{width:100%;max-width:640px;margin:0 auto;padding:12px 20px 24px}
   html.ak-android body:has(.cbt-body) #main.cbt > .wrap{width:100%;max-width:none;margin:0;padding:0}
-  html.ak-android body:has(.cbt-body) #main.cbt:has(.cbt-bar) > section.pagehead{display:none!important}
+  html.ak-android body:has(.cbt-body) #main.cbt:has(.cbt-bar,.cbt-top,.cbt-revtop,.cbt-fc) > section.pagehead{display:none!important}
   html.ak-android body:has(.cbt-body) #main.cbt > section.pagehead.pagehead-practice{min-height:0!important;margin:0 0 14px!important;padding:18px 16px!important;border:0!important;border-radius:18px;background:#194a35!important;color:#fff;box-shadow:none;text-align:left}
   html.ak-android body:has(.cbt-body) .pagehead::before,
   html.ak-android body:has(.cbt-body) .pagehead::after,
@@ -571,6 +571,86 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body:has(.cbt-body) .cbt-btn:not(:disabled):active,
   html.ak-android body:has(.cbt-body) .cbt-cell:active,
   html.ak-android body:has(.cbt-body) .cbt-submit:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
+
+  /* 4B · CBT Scoreboard & Review (/quizzes/mcq/.../set-<n>/ scoreboard + /review/):
+     Figma 4B design + 3D tactile buttons strictly scoped to ak-android TWA (<=1023px). */
+  html.ak-android body:has(.cbt-body) .cbt-top{display:flex;flex-direction:column;gap:14px;margin:0 0 14px}
+  html.ak-android body:has(.cbt-body) .cbt-cheer{padding:18px 16px;border:0;border-radius:18px;background:#194a35!important;color:#fff;box-shadow:none;text-align:center}
+  html.ak-android body:has(.cbt-body) .cbt-cheertop{justify-content:center;gap:14px;margin-bottom:10px}
+  html.ak-android body:has(.cbt-body) .cbt-cup{width:84px}
+  html.ak-android body:has(.cbt-body) .cbt-ringwrap{width:108px;height:108px;background:radial-gradient(circle closest-side,#123828 74%,transparent 75%)}
+  html.ak-android body:has(.cbt-body) .cbt-ring{width:108px;height:108px}
+  html.ak-android body:has(.cbt-body) .cbt-ring .track{stroke:rgba(255,255,255,.16)}
+  html.ak-android body:has(.cbt-body) .cbt-ring .fill{stroke:#e9b957}
+  html.ak-android body:has(.cbt-body) .cbt-ringtxt em{color:#dbe7df}
+  html.ak-android body:has(.cbt-body) .cbt-ringtxt b{color:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-ringtxt span{color:#e9b957}
+  html.ak-android body:has(.cbt-body) .cbt-who{margin:0 0 6px;color:#e9b957}
+  html.ak-android body:has(.cbt-body) .cbt-badge{margin:0 0 8px;background:rgba(233,185,87,.16);border:1px solid #e9b957;color:#e9b957}
+  html.ak-android body:has(.cbt-body) .cbt-cheermsg{color:#edf1e7;text-align:center}
+  html.ak-android body:has(.cbt-body) .cbt-cheermsg strong{color:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-negnote{color:#dbe7df;border-left-color:#e9b957}
+  html.ak-android body:has(.cbt-body) .cbt-best{justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#edf1e7}
+  html.ak-android body:has(.cbt-body) .cbt-best b{color:#e9b957}
+  html.ak-android body:has(.cbt-body) .cbt-stats{display:flex;flex-direction:column;gap:8px;padding:10px;background:#edf1e7;border:1px solid #d4dfd0;border-radius:18px}
+  html.ak-android body:has(.cbt-body) .cbt-nums{gap:8px;margin:0}
+  html.ak-android body:has(.cbt-body) .cbt-num{padding:11px 12px;border:1px solid #d4dfd0;border-radius:14px;background:#fff;gap:10px}
+  html.ak-android body:has(.cbt-body) .cbt-num.ok{background:#ddeee7;border-color:#adcac1}
+  html.ak-android body:has(.cbt-body) .cbt-num.ok b{color:#194a35}
+  html.ak-android body:has(.cbt-body) .cbt-num.ok .cbt-numic{background:#fff;color:#17685e}
+  html.ak-android body:has(.cbt-body) .cbt-num.no{background:#f2e4eb;border-color:#d2bbc5}
+  html.ak-android body:has(.cbt-body) .cbt-num.no .cbt-numic{background:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-num.is-skip{background:#f4eacf;border-color:#d6c5a1}
+  html.ak-android body:has(.cbt-body) .cbt-num.is-skip b{color:#8a5d10}
+  html.ak-android body:has(.cbt-body) .cbt-num.is-skip .cbt-numic{background:#fff;color:#8a5d10}
+  html.ak-android body:has(.cbt-body) .cbt-num.is-acc{background:#dfebf4;border-color:#b0c4d1}
+  html.ak-android body:has(.cbt-body) .cbt-num.is-acc .cbt-numic{background:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-num b{font:700 20px/1.1 var(--android-serif)}
+  html.ak-android body:has(.cbt-body) .cbt-num > .cbt-numtxt > span{font:700 10.5px/13px var(--android-ui);color:#5d6f72}
+  html.ak-android body:has(.cbt-body) .cbt-after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}
+  html.ak-android body:has(.cbt-body) .cbt-after .cbt-btn{width:100%;min-height:42px;padding:9px 12px;text-decoration:none}
+  html.ak-android body:has(.cbt-body) .cbt-after .cbt-btn.is-lead{grid-column:1 / -1;background:#194a35;border-color:#123828;border-bottom-color:#0b2319;color:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-after .cbt-btn.is-gold{grid-column:1 / -1;background:#e9b957;border-color:#c79634;border-bottom-color:#9f6f18;color:#182f43}
+  html.ak-android body:has(.cbt-body) .cbt-after #cbtAgain{grid-column:1 / -1}
+  html.ak-android body:has(.cbt-body) .cbt-cta{margin:0 0 14px}
+  html.ak-android body:has(.cbt-body) .cbt-ctalink{padding:14px;background:#f4eacf;border:1px solid #d6c5a1;border-bottom:3px solid #bda678;border-radius:16px;box-shadow:0 2px 6px rgba(24,47,67,.08)}
+  html.ak-android body:has(.cbt-body) .cbt-ctalink:hover{transform:none}
+  html.ak-android body:has(.cbt-body) .cbt-ctatxt b{color:#182f43;font:700 15.5px/20px var(--android-serif)}
+  html.ak-android body:has(.cbt-body) .cbt-ctatxt em{color:#5d6f72}
+  html.ak-android body:has(.cbt-body) .cbt-ctago{padding:9px 18px;background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43}
+  html.ak-android body:has(.cbt-body) .cbt-pace,
+  html.ak-android body:has(.cbt-body) .cbt-hist,
+  html.ak-android body:has(.cbt-body) .cbt-journey,
+  html.ak-android body:has(.cbt-body) .cbt-card{margin-bottom:14px;border-radius:18px;border:1px solid #d4dfd0;background:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-card h2,
+  html.ak-android body:has(.cbt-body) .cbt-hist h2,
+  html.ak-android body:has(.cbt-body) .cbt-jhead h2{color:#194a35;font-family:var(--android-serif)}
+  html.ak-android body:has(.cbt-body) .cbt-qcell{border-bottom-width:3px;transition:transform .1s ease}
+  html.ak-android body:has(.cbt-body) .cbt-qcell:hover{transform:none}
+  html.ak-android body:has(.cbt-body) .cbt-qcell.q-right{background:#17685e;border-color:#12524a;border-bottom-color:#0b3832}
+  html.ak-android body:has(.cbt-body) .cbt-qcell.q-wrong{background:#b91c1c;border-color:#991b1b;border-bottom-color:#7f1d1d}
+  html.ak-android body:has(.cbt-body) .cbt-lockbox .cbt-begin{background:#e9b957;border:1px solid #c79634;border-bottom:3px solid #9f6f18;color:#182f43}
+  html.ak-android body:has(.cbt-body) .cbt-revtop{flex-direction:column;align-items:stretch;gap:12px;margin:0 0 14px;padding:16px 15px;border:0;border-radius:18px;background:#194a35;color:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-revscore b{color:#fff;font-family:var(--android-serif)}
+  html.ak-android body:has(.cbt-body) .cbt-revscore span{display:block;margin-top:2px;color:#dbe7df;font-size:13px}
+  html.ak-android body:has(.cbt-body) .cbt-revacts{display:flex;flex-wrap:wrap;gap:8px;margin:0;width:100%}
+  html.ak-android body:has(.cbt-body) .cbt-revacts .cbt-btn{flex:1 1 auto;text-decoration:none}
+  html.ak-android body:has(.cbt-body) .cbt-revacts .cbt-btn.is-lead{background:#e9b957;border-color:#c79634;border-bottom-color:#9f6f18;color:#182f43}
+  html.ak-android body:has(.cbt-body) .cbt-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+  html.ak-android body:has(.cbt-body) .cbt-filter{min-height:36px;padding:7px 14px;border-radius:100px;background:#fff;border:1px solid #bfd6ce;border-bottom:3px solid #9dbbb1;color:#17685e;font:700 12.5px/15px var(--android-ui);box-shadow:0 2px 4px rgba(24,47,67,.08);transition:transform .12s ease,box-shadow .12s ease}
+  html.ak-android body:has(.cbt-body) .cbt-filter[aria-pressed="true"]{background:#194a35;border-color:#123828;border-bottom-color:#0b2319;color:#fff}
+  html.ak-android body:has(.cbt-body) .cbt-review{padding:15px 14px;margin-bottom:12px;background:#fff;border:1px solid #d4dfd0;border-bottom:3px solid #b5c6b0;border-radius:18px;box-shadow:0 2px 5px rgba(24,47,67,.06)}
+  html.ak-android body:has(.cbt-body) .cbt-ropt{border-radius:12px;border:1px solid #d4dfd0;padding:10px 12px}
+  html.ak-android body:has(.cbt-body) .cbt-ropt.is-right{background:#ddeee7;border:1.5px solid #17685e}
+  html.ak-android body:has(.cbt-body) .cbt-ropt.is-right .key{background:#194a35;border-color:#123828}
+  html.ak-android body:has(.cbt-body) .cbt-ropt.is-yours{background:#fdf1f1;border:1.5px solid #b91c1c}
+  html.ak-android body:has(.cbt-body) .cbt-why{background:#edf5ee;border:1px solid #c7dad0;border-left:4px solid #17685e;border-radius:12px;padding:11px 13px;color:#182f43}
+  html.ak-android body:has(.cbt-body) .cbt-why a{color:#17685e;font-weight:700}
+  html.ak-android body:has(.cbt-body) .cbt-fccard{background:#fff;border:1px solid #d4dfd0;border-radius:18px;padding:18px 15px}
+  html.ak-android body:has(.cbt-body) .cbt-fcnav .cbt-btn.is-lead{background:#e9b957;border-color:#c79634;border-bottom-color:#9f6f18;color:#182f43}
+  html.ak-android body:has(.cbt-body) .cbt-ctalink:active,
+  html.ak-android body:has(.cbt-body) .cbt-qcell:active,
+  html.ak-android body:has(.cbt-body) .cbt-filter:active{transform:translateY(2px) scale(.985);box-shadow:0 1px 2px rgba(24,47,67,.08)}
 }
 @media(max-width:349px){
   html.ak-android body.mcq-sec-page:has(.agehub-body:not(.mcqb)) .agehub-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -605,7 +685,10 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body:has(.cbt-body) .cbt-opt,
   html.ak-android body:has(.cbt-body) .cbt-btn,
   html.ak-android body:has(.cbt-body) .cbt-cell,
-  html.ak-android body:has(.cbt-body) .cbt-submit{transition:none}
+  html.ak-android body:has(.cbt-body) .cbt-submit,
+  html.ak-android body:has(.cbt-body) .cbt-ctalink,
+  html.ak-android body:has(.cbt-body) .cbt-qcell,
+  html.ak-android body:has(.cbt-body) .cbt-filter{transition:none}
   html.ak-android body.android-notes-page .age-tile:active,
   html.ak-android body.android-notes-page .android-notes-jump:active,
   html.ak-android body.android-notes-page .android-notes-next .card:active,
@@ -635,7 +718,10 @@ html.ak-android .android-guest-icon{display:none}
   html.ak-android body:has(.cbt-body) .cbt-opt:active,
   html.ak-android body:has(.cbt-body) .cbt-btn:not(:disabled):active,
   html.ak-android body:has(.cbt-body) .cbt-cell:active,
-  html.ak-android body:has(.cbt-body) .cbt-submit:active{transform:none}
+  html.ak-android body:has(.cbt-body) .cbt-submit:active,
+  html.ak-android body:has(.cbt-body) .cbt-ctalink:active,
+  html.ak-android body:has(.cbt-body) .cbt-qcell:active,
+  html.ak-android body:has(.cbt-body) .cbt-filter:active{transform:none}
 }
 @media(max-width:359px){
   html.ak-android body .site-header{gap:5px;padding:6px 8px}
