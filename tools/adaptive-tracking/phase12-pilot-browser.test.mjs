@@ -191,7 +191,8 @@ try {
   await p.goto(dashboard);
   await p.locator('.dash-practice').getByText(/Mistake Notebook/).click();
   await p.locator('.nb-card').first().scrollIntoViewIfNeeded();
-  await p.locator('.nb-question').getByText('Synthetic preview',{exact:true}).waitFor();
+  await p.locator('.nb-question').waitFor();
+  assert.equal(await p.locator('.nb-question').textContent(),'Synthetic preview');
   assert.equal(await p.getByRole('button',{name:'Preview',exact:true}).count(),0);
   assert.equal(await p.locator('.nb-paper h2').textContent(),'My Mistake Notebook');
   assert.equal(await p.locator('.nb-paper').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(247, 241, 227)');
