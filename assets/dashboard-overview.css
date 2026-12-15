@@ -224,31 +224,46 @@ html:not(.ak-android) #dashSections {
   --tone: #ffdc81;
   --period: 9s;
   --phase: -1s;
+  --tilt: -22deg;
   position: absolute;
-  width: 100%;
+  width: 94%;
   aspect-ratio: 3.75;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--tone) 52%, transparent);
-  box-shadow:
-    0 0 6px #ffeca129,
-    inset 0 1px 6px #fff2b515;
-  transform: rotate(-22deg);
 }
 .study-track:nth-child(2) {
   --tone: #90ffed;
   --period: 12s;
   --phase: -5.6s;
-  transform: rotate(23deg);
-  width: 94%;
+  --tilt: 23deg;
+  width: 88%;
   aspect-ratio: 3.45;
 }
 .study-track:nth-child(3) {
   --period: 14s;
   --phase: -7.9s;
-  width: 84%;
+  --tilt: -4deg;
+  --intensity: 0.8;
+  width: 79%;
   aspect-ratio: 2.45;
-  transform: rotate(-4deg);
-  opacity: 0.8;
+}
+/* Keep the fine lines behind the portrait and only the moving lights above it. */
+.study-track::before,
+.study-satellites {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--tilt));
+  opacity: var(--intensity, 1);
+}
+.study-track::before {
+  content: '';
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--tone) 52%, transparent);
+  box-shadow:
+    0 0 6px #ffeca129,
+    inset 0 1px 6px #fff2b515;
+}
+.study-satellites {
+  z-index: 1;
+  pointer-events: none;
 }
 .study-track i {
   position: absolute;
@@ -744,14 +759,6 @@ html:not(.ak-android) #dashSections {
 #dashSections:has(.study-hero) .dashcard .acctcard-head h2 {
   font-family: var(--serif);
   letter-spacing: -0.35px;
-}
-#dashSections .dashcard .dashwelcome-trophy {
-  position: absolute;
-  right: 20px;
-  top: 3px;
-  width: 63px;
-  height: 63px;
-  margin: 0;
 }
 #dashSections:has(.study-hero) [data-section='rank'] .dashkpi {
   background: #fff6df;
