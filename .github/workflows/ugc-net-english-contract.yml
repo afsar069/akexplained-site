@@ -27,3 +27,10 @@ jobs:
         run: |
           python3 tools/mcq-skill/validate_mcq.py --help >/dev/null
           python3 tools/pyq/check_upload_file.py --help >/dev/null
+
+      - name: Upload validated taxonomy snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ugc-net-english-taxonomy-snapshot
+          path: supabase/data/taxonomy-master-reference.csv
+          retention-days: 7
