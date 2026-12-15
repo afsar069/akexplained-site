@@ -42,7 +42,7 @@
             .ak-account-choice .ak-choice-title{margin:0;text-align:center;font-size:1.12rem;font-weight:700}
             .ak-account-choice .ak-choice-save,.ak-account-choice button.ak-choice-local{
               box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;
-              width:100%;min-height:76px;padding:14px 12px;margin:0;border:0;border-radius:12px;
+              width:100%;min-height:88px;padding:14px 12px;margin:0;border:0;border-radius:12px;
               font:inherit;font-size:1rem;font-weight:700;line-height:1.35;text-align:center;
               text-decoration:none;color:#fff;background:#247448;cursor:pointer;
               transition:filter .15s,transform .15s}
@@ -56,7 +56,7 @@
               font-size:.78rem;font-weight:400;line-height:1.4;color:#fff;display:block;margin-top:3px}
             .ak-account-choice button.ak-choice-local::before{content:"▶";font-size:.9rem}
             .ak-account-choice button.ak-choice-local::after{content:"Quick practice without account tracking"}
-            .ak-account-choice button.ak-choice-local:disabled::after{content:none}
+            .ak-account-choice button.ak-choice-local:disabled::before,.ak-account-choice button.ak-choice-local:disabled::after{content:none}
             .ak-account-choice button.ak-choice-local[hidden]{display:none}
             .ak-account-choice .ak-choice-benefits{list-style:none;padding:0 4px;margin:0;display:grid;gap:6px;
               font-size:.9rem;color:var(--ink,#263a30)}
