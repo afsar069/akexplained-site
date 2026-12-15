@@ -1994,10 +1994,17 @@ a.agehub-action:hover{border-color:var(--teal);color:var(--teal-dark)}
 
 /* Device par rakha hisaab mitane wala button */
 .agehub-wipe{
-  font:inherit;font-size:.86rem;font-weight:600;color:var(--body);
-  background:none;border:0;padding:0;margin-top:14px;cursor:pointer;text-decoration:underline;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;
+  box-sizing:border-box;font:inherit;font-size:.9rem;font-weight:700;color:#fff;
+  background:#B84640;border:1px solid #B84640;border-radius:8px;padding:10px 14px;
+  margin-top:14px;cursor:pointer;text-decoration:none;transition:background .15s,transform .12s;
 }
-.agehub-wipe:hover{color:var(--accent)}
+.agehub-wipe[hidden]{display:none!important}
+.agehub-wipe svg{flex:none}
+.agehub-wipe:hover{background:#A33B35;border-color:#A33B35;color:#fff}
+.agehub-wipe:active{transform:scale(.98)}
+.agehub-wipe:focus-visible{outline:2px solid #94352F;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.agehub-wipe{transition:none}.agehub-wipe:active{transform:none}}
 
 /* Device ki yaad ke bare me chhoti saaf baat */
 .agehub-note{
