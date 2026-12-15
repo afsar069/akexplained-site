@@ -2,6 +2,8 @@
 
 ## My Publisher local preview
 
+Short stories now require 2,000–4,000 words for an estimated 10–20 minute read. Local commit `3458511` passed build, browser, API and Quote Wall rules checks. Review remains mandatory. No production changes.
+
 Branch `feature/my-publisher-community` through `eda8523` builds the shared mobile and desktop literary feed, consent-based guest reads, a private story queue, reviewed GitHub pages and guest story discussion. [Audit, evidence and release checks](quote-wall/MY-PUBLISHER.md). The local production build, internal links, isolated database, API and browser checks passed. No hosted resources, production migration, push, merge or new CI run. Next, review the offline screens with the owner before connected staging and release decisions.
 
 **December 15, 2026: Solid red Clear Progress button.** Owner approved design 2, white trash icon and bold label on solid #B84640 red. Shared MCQ age-hub aside uses a full-width 44px minimum button with hover, press and keyboard focus treatment. Existing `ageWipe` handler, hidden-until-local-progress behavior, confirmation and current-age localStorage-only reset remain unchanged. No Supabase data, ranking or entitlement changes. Production-mode regression checks visibility, cancellation, reset scope and preservation of other ages. Branch `feature/solid-red-clear-progress`; verification and release approval pending.
