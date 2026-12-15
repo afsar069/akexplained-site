@@ -1,5 +1,11 @@
 # The Android app — plan and handover
 
+## Quiz sounds for the website and Android app
+
+The owner approved the six original WAV files in `assets/audio/quiz/v2/` for future use. Local commit `d125ce3` on `work` preserves the approved pack. It includes the louder incorrect answer and a separate celebration with a main beat at 0.8 seconds. The pack uses synthesized sounds with no external samples.
+
+Eleventy built successfully. All six output files matched the approved ZIP byte for byte. Local Chromium fetched each file with HTTP 200 and decoded non-silent audio. No playback code or live change was made. When integration is requested, start audio from a student interaction, provide a mute option and test timing on a phone. Only play answer cues when the quiz already reveals correctness.
+
 ## CBT Scoreboard & Review (`/quizzes/mcq/.../set-<n>/` submitted & `/review/`, Figma 4B) — 2026-12-14 (publication approved)
 
 - **Scope & Isolation**: Scoped exclusively to `html.ak-android` (`<=1023px`) in `assets/android-home.css` and guarded `isTwa` branch in `showReview()` inside `assets/cbt.js`; Chrome web, standalone Chrome PWA, shared header, bottom 5-tab bar, and scoring/review/saved-result behavior remain completely untouched.
