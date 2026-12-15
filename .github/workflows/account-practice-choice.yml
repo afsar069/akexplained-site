@@ -5,6 +5,10 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'assets/announce-bar.js'
+      - 'assets/site.css'
+      - 'assets/android-home.css'
+      - 'tools/announcement-bar-browser.test.mjs'
       - 'assets/adaptive-release.js'
       - 'assets/instant.js'
       - 'assets/cbt.js'
@@ -31,6 +35,8 @@ jobs:
           python3 tools/adaptive-tracking/phase10-link-check.py
       - name: Syntax and isolated browser checks
         run: |
+          node --check assets/announce-bar.js
+          node tools/announcement-bar-browser.test.mjs
           node --check assets/adaptive-release.js
           node --check assets/instant.js
           node tools/adaptive-tracking/phase12-pilot-browser.test.mjs

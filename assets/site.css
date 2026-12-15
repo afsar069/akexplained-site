@@ -4289,14 +4289,7 @@ a.net-pyq-go[data-pass-getaccess]:focus-visible,
 .trial-banner p strong{color:#fff}
 /* Site-wide top bar (owner, 2026-11-29): a trial student's days-left countdown, or the admin's live announcement. Injected on every page by announce-bar.js. */
 .site-ann{background:linear-gradient(90deg,#0F766E,#16847A);color:#fff}
-.site-ann-in{display:flex;align-items:center;gap:.5rem .85rem;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:.5rem 16px}
-.site-ann-badge{flex:none;background:#fff;color:#0B5B55;font-weight:700;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px}
-.site-ann-days{font-weight:700}
-.site-ann-days b{font-size:1.05em}
-.site-ann-msg{opacity:.97;font-size:.92rem}
-.site-ann-msg-wide{flex:1 1 auto;min-width:200px}
-.site-ann-link{margin-left:auto;color:#fff;font-weight:600;text-decoration:underline;white-space:nowrap}
-.site-ann-upgrade .site-ann-in{display:block;max-width:none;padding:0}
+.site-ann-in{display:block;max-width:none;padding:0}
 .site-ann-upgrade-link{
   display:block;padding:2px 0;color:#fff;text-align:center;font-weight:700;line-height:1.3;
 }
@@ -4326,7 +4319,6 @@ body:has(.dashtop) .site-ann-upgrade-window{width:min(calc(var(--maxw) - 44px), 
 .trial-welcome-link:hover{color:var(--ink)}
 .trial-welcome-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:1.4rem;line-height:1;color:var(--body);cursor:pointer;padding:2px 8px}
 .trial-welcome-x:hover{color:var(--ink)}
-@media(max-width:560px){.site-ann-msg{flex-basis:100%;order:4}.site-ann-link{margin-left:0}}
 /* UP PGT PYQs (rule 23): small disclaimer line at the foot of the hub and the test pages. */
 .pgt-pyq-disclaimer{margin:18px 0 0;font-size:.86rem;line-height:1.5;font-style:italic;color:var(--body);max-width:none}
 
