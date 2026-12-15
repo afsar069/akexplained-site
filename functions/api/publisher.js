@@ -142,7 +142,7 @@ export async function onRequest({request,env}){
    }
    const w=await one("update works set state='publishing',published=coalesce(published,?) where id=? and state in ('pending','publishing') returning manuscript,published",now,id);
    if(!w)fail(409);
-   const record={...validate(JSON.parse(w.manuscript)),id,published:w.published};
+   const record={approved:true,...validate(JSON.parse(w.manuscript)),id,published:w.published};
    await commit(env,id,record);
    const {body,cover,...metadata}=record;
    const card={...metadata,excerpt:body.slice(0,220),hasCover:!!cover};

@@ -28,7 +28,7 @@ export function feedback(text){
  error.scrollIntoView({block:'nearest'});
 }
 export async function api(action,args={},member=true){
- const session=member?await window.akAuth?.session():null;
+ const session=member?await window.akAuth?.session?.():null;
  const r=await fetch('/api/publisher',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',...(session?.access_token?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify({action,...args})});
  const d=await r.json().catch(()=>null);
  if(!r.ok||!d)throw Error(d?.error||'The library is temporarily unavailable.');

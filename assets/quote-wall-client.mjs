@@ -14,7 +14,7 @@ const say=s=>{status.textContent=s;};
 const show=(id,yes)=>{el(id).hidden=!yes;};
 function element(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
 async function call(action,args={}){
- const current=await window.akAuth?.session();
+ const current=await window.akAuth?.session?.();
  if(current?.user?.id!==session?.user?.id){location.reload();throw Error('Account changed.');}
  session=current;
  if(!signedIn()){
@@ -381,7 +381,7 @@ creditField.addEventListener('input',()=>{
  paintComposerByline();
 });
 async function start(){
- session=await window.akAuth?.session();
+ session=await window.akAuth?.session?.();
  const d=signedIn()?await call('status'):{admin:false};
  joined=!!d.profile&&!d.profile.is_suspended&&d.profile.terms_version===d.termsVersion;
  if(!signedIn()){
@@ -451,7 +451,7 @@ function boot(){
  start().catch(e=>say(e.message||'Quote Wall is not available yet.'));
  // Do not retain a previous account's private activity or draft after a sign-out/account switch.
  if(window.akAuth?.configured)window.akAuth.client.auth.onAuthStateChange((event,next)=>{
-   if(event==='SIGNED_OUT'||(event==='SIGNED_IN'&&next?.user?.id!==session.user.id))location.reload();
+   if(event==='SIGNED_OUT'||(event==='SIGNED_IN'&&next?.user?.id!==session?.user?.id))location.reload();
  });
 }
 if(document.readyState==='complete'||window.akAuth)boot();else window.addEventListener('DOMContentLoaded',boot,{once:true});

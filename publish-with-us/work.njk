@@ -1,0 +1,38 @@
+---
+pagination:
+  data: literaryWorks
+  size: 1
+  alias: work
+permalink: "/publish-with-us/read/{{ work.id }}/index.html"
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ work.title | escape }} by {{ work.author | escape }} | My Publisher</title>
+<meta name="description" content="{{ work.type }} by {{ work.author | escape }}. {{ work.body | truncate(110) | escape }}">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/publisher.css">
+</head><body>
+<header class="site-header"></header>
+<main id="main" class="mp mp-reader" data-id="{{work.id}}" data-kind="{{work.kind}}">
+<a href="/publish-with-us/">← Back to My Publisher</a>
+<article class="mp-work" dir="auto">
+<p>{{work.type}} · {{work.language | escape}}</p>
+<h1>{{work.title | escape}}</h1>
+{% if work.subtitle %}<p>{{work.subtitle | escape}}</p>{% endif %}
+{% if work.dedication %}<strong class="mp-dedication">Dedicated to {{work.dedication | escape}}</strong>{% endif %}
+<p class="mp-by">By {{ work.author | escape }}{% if work.place %} · {{work.place | escape}}{% endif %}</p>
+<p>{{work.date}} · {{work.duration}}</p>
+{% if work.cover %}<img src="{{work.cover | escape}}" alt="">{% endif %}
+<div class="mp-body">{{work.body | escape}}</div>
+</article>
+<div class="mp-social" id="mp-social"></div>
+<p id="mp-error" role="status"></p>
+<section id="comments"><h2>Comments</h2><div id="mp-thread"></div>
+<form id="mp-comment"><label>Write a comment<textarea required rows="4" maxlength="1800"></textarea></label>
+<p>Up to 100 words. We review comments before they appear publicly.</p>
+<button class="mp-primary">Send for review</button></form></section>
+<a href="/contact/">Report a concern or request removal</a>
+</main><footer class="site-footer"></footer>
+<script type="module" src="/assets/publisher-reader.mjs"></script>
+</body></html>
