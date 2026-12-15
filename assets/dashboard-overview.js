@@ -1,4 +1,4 @@
-// Read-only presentation for the web dashboard. All totals belong to dashboard.js.
+// Read-only presentation for the web dashboard. Detailed stats and the full-history fallback share the same answer rules.
 window.akDashboardOverview = (function () {
   'use strict';
   function icon(path) {
@@ -14,7 +14,7 @@ window.akDashboardOverview = (function () {
     'M3 11A9 9 0 1 1 5 18M3 4v7h7m-1 1 2.5 2.5L16 10',
     'M3 3v18h18M8 16v-5m5 5V5m5 11V9',
   ];
-  function welcome({ name, fresh, primary, href, action, stats, failed, esc }) {
+  function welcome({ name, fresh, primary, href, action, picture, fallback, stats, failed, esc }) {
     const today = stats && stats.today;
     const message = failed
       ? 'Explore a quiz while your progress is unavailable.'
@@ -49,8 +49,11 @@ window.akDashboardOverview = (function () {
       <div class="study-stack"><img class="study-books" src="/assets/dash/library.webp" alt=""><img class="study-cap" src="/assets/dash/cap.webp" alt=""></div>
     </div>
     <div class="study-copy">
-      <p class="study-path">${icon('M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7')}${esc(primary ? primary.name : 'My learning journey')}</p>
+      <div class="study-greeting">
+        <a href="/account/" class="study-portrait" aria-label="My profile"><img src="${esc(picture)}" data-fallback="${esc(fallback)}" alt="" width="88" height="88"></a>
+        <div><p class="study-path">${icon('M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7')}${esc(primary ? primary.name : 'My learning journey')}</p>
       <h2 id="dashWelcomeTitle">${fresh ? 'Welcome' : 'Welcome back'}, <span>${esc(name)}!</span>${fresh ? '' : ' <i aria-hidden="true">🙏</i>'}</h2>
+      </div></div>
       <p class="study-line">${esc(message)}</p>
       <div class="study-actions">
         <a href="${esc(href)}">${esc(action)} ${arrow}</a>
@@ -65,7 +68,7 @@ window.akDashboardOverview = (function () {
     return `<div class="study-hub">
       <section class="activity-card" aria-labelledby="activity-title">
         <div class="study-head"><h2 id="activity-title">Study activity</h2>
-          <select aria-label="Activity period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="weeks">Last 8 weeks</option></select>
+          <select aria-label="Activity period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time</option></select>
         </div>
         <div class="activity-summary"></div><div class="activity-plot"></div>
         <div class="activity-detail" role="status"></div>
@@ -73,8 +76,26 @@ window.akDashboardOverview = (function () {
     </div>`;
   }
 
+  function applyHistory(ctx, history, dayKey) {
+    ctx.history = history;
+    const s = ctx.stats;
+    s.total = s.correct = s.unique = s.marks = 0;
+    for (const row of history) {
+      s.total += row.n;
+      s.correct += row.ok;
+      s.unique += row.questions;
+      s.marks += row.marks;
+      const d = new Date(row.day + 'T00:00:00');
+      s.days[dayKey(d)] = true;
+      if (dayKey(d) === dayKey(ctx.now)) {
+        s.today = row.n;
+        s.todayCorrect = row.ok;
+      }
+    }
+  }
+
   function mountChart(card, ctx, helpers) {
-    const { dayKey, weeklyTrend, stamp, pct, fmt } = helpers;
+    const { stamp, pct, fmt } = helpers;
     const select = card.querySelector('select'),
       plot = card.querySelector('.activity-plot');
     const summary = card.querySelector('.activity-summary'),
@@ -83,24 +104,48 @@ window.akDashboardOverview = (function () {
       buckets = [];
     const dates = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
     const weekdays = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
-    function days(count) {
-      const series = Array.from({ length: count }, (_, i) => ({
-        start: new Date(ctx.now.getFullYear(), ctx.now.getMonth(), ctx.now.getDate() - count + 1 + i),
+    // Integer calendar days avoid DST gaps and duplicate local midnights.
+    const day = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+    const date = (n) => {
+      const d = new Date(n * 86400000);
+      return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    };
+    const end = day(ctx.now);
+    const rows = ctx.history
+      ? ctx.history.map((r) => ({ day: day(new Date(r.day + 'T00:00:00')), n: r.n, ok: r.ok }))
+      : ctx.rows.map((r) => ({
+          day: day(new Date(stamp(r.answered_at))),
+          n: 1,
+          ok: Number(r.is_correct === true),
+        }));
+    const first = rows.reduce((n, r) => (Number.isFinite(r.day) ? Math.min(n, r.day) : n), end);
+    function periods() {
+      const all = select.value === 'all';
+      const start = all ? first : end - Number(select.value) + 1;
+      const length = end - start + 1;
+      const size = all ? Math.ceil(length / 10) : select.value === '30' ? 3 : 1;
+      const series = Array.from({ length: Math.ceil(length / size) }, (_, i) => ({
+        start: date(start + i * size),
+        end: date(Math.min(end, start + (i + 1) * size - 1)),
         n: 0,
         ok: 0,
       }));
-      const map = new Map(series.map((b) => [dayKey(b.start), b]));
-      for (const row of ctx.rows) {
-        const bin = map.get(dayKey(new Date(stamp(row.answered_at))));
-        if (bin) {
-          bin.n++;
-          if (row.is_correct === true) bin.ok++;
+      for (const r of rows) {
+        const bin = series[Math.floor((r.day - start) / size)];
+        if (bin && r.day <= end) {
+          bin.n += r.n;
+          bin.ok += r.ok;
         }
       }
       return series;
     }
     function label(b) {
-      return (select.value === 'weeks' ? 'Week of ' : '') + dates.format(b.start);
+      const format = (d) =>
+        dates.format(d) +
+        (select.value === 'all' && date(first).getFullYear() !== ctx.now.getFullYear()
+          ? ' ' + d.getFullYear()
+          : '');
+      return format(b.start) + (b.start.getTime() !== b.end.getTime() ? ' – ' + format(b.end) : '');
     }
     function description(b) {
       return b.n
@@ -109,13 +154,25 @@ window.akDashboardOverview = (function () {
     }
     function inspect(i) {
       const b = buckets[i];
+      if (!b) return;
       if (plot.dataset.active === String(i)) return;
       plot.dataset.active = i;
       detail.textContent = label(b) + '  ·  ' + description(b);
       plot.querySelectorAll('button').forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)));
     }
     function draw() {
-      buckets = select.value === 'weeks' ? weeklyTrend(ctx.rows, ctx.now, 8) : days(Number(select.value));
+      if (
+        ctx.truncated &&
+        !ctx.history &&
+        (select.value === 'all' || first >= end - Number(select.value) + 1)
+      ) {
+        summary.textContent = 'Full history unavailable';
+        plot.replaceChildren();
+        detail.textContent = 'Refresh to load this period.';
+        buckets = [];
+        return;
+      }
+      buckets = periods();
       chosen = buckets.length - 1;
       const n = buckets.reduce((sum, b) => sum + b.n, 0),
         ok = buckets.reduce((sum, b) => sum + b.ok, 0);
@@ -173,7 +230,7 @@ window.akDashboardOverview = (function () {
             const day =
               select.value === '7'
                 ? weekdays.format(b.start)
-                : select.value === '14'
+                : select.value === '30'
                   ? b.start.getDate()
                   : dates.format(b.start);
             return (
@@ -317,6 +374,22 @@ window.akDashboardOverview = (function () {
   function mount(root, ctx, helpers) {
     const hero = root.querySelector('.study-hero');
     if (!hero) return;
+    // Small light and shadow facets follow the original five-point star outline.
+    root
+      .querySelectorAll('.dashstar.on')
+      .forEach((star) =>
+        star.insertAdjacentHTML(
+          'beforeend',
+          '<path stroke="none" fill="#fff4ad" d="M12 2.6V12L9.1 8.8ZM2.5 9.6 12 12 7.4 14.2ZM12 12 21.5 9.6 14.9 8.8Z"/>' +
+            '<path stroke="none" fill="#e9890d" d="M12 12 17.9 20.9 12 17.6ZM12 12 6.1 20.9 7.4 14.2ZM12 12 16.6 14.2 21.5 9.6Z"/>',
+        ),
+      );
+    const portrait = hero.querySelector('.study-portrait img');
+    const fallback = () => {
+      if (portrait.getAttribute('src') !== portrait.dataset.fallback) portrait.src = portrait.dataset.fallback;
+    };
+    portrait.addEventListener('error', fallback, { once: true });
+    if (portrait.complete && !portrait.naturalWidth) fallback();
     const hub = root.querySelector('.study-hub'),
       links = root.querySelector('.dash-practice');
     if (links) {
@@ -338,6 +411,13 @@ window.akDashboardOverview = (function () {
         'beforeend',
         '<div class="dashwelcome-trophy" aria-hidden="true"><img alt="" src="/assets/animations/dashboard-trophy-turn.webp"><span class="dashwelcome-trophy-player"></span></div>',
       );
+    const tabs = root.querySelectorAll('.study-periods button');
+    tabs.forEach((btn, i) =>
+      btn.addEventListener('click', () => {
+        tabs.forEach((other, j) => other.setAttribute('aria-pressed', String(i === j)));
+        root.querySelectorAll('.study-board').forEach((panel, j) => (panel.hidden = i !== j));
+      }),
+    );
     const english = root.querySelector('[data-section="level"]'),
       world = root.querySelector('[data-section="level-world"]');
     if (english && world) {
@@ -371,5 +451,90 @@ window.akDashboardOverview = (function () {
       hero.style.removeProperty('--lift');
     });
   }
-  return { welcome, activity, mount };
+  function ranks(ctx, { fmt, ordinal }) {
+    function place(b, title) {
+      const you = b?.you;
+      const ranked = you?.eligible && you.rank;
+      const score = you?.score != null ? fmt(you.score) + (you.score === 1 ? ' mark' : ' marks') : '';
+      const accuracy = you?.accuracy != null ? fmt(you.accuracy) + '% correct' : '';
+      return `<div><span>${title}</span><strong>${ranked ? ordinal(Number(you.rank)) : '—'}</strong>
+        ${ranked ? '<small> of ' + fmt(b.total_ranked) + ' students</small>' : ''}
+        <p>${!you ? 'Rank unavailable' : ranked ? [score, accuracy].filter(Boolean).join(' · ') : 'Answer a question to join'}</p></div>`;
+    }
+    return (
+      '<div class="study-ranks">' + place(ctx.weekly, 'Last 7 days') + place(ctx.board, 'All time') + '</div>'
+    );
+  }
+
+  function leaders(ctx, render) {
+    if (!ctx.weekly && !ctx.board) return '<p class="small">Rankings are temporarily unavailable.</p>';
+    const weekly = !!ctx.weekly;
+    const panel = (board, id, hidden) =>
+      `<div id="students-${id}" class="study-board" ${hidden ? 'hidden' : ''}>${render(board)}</div>`;
+    return `<div class="study-periods" role="group" aria-label="Top students period">
+      <button type="button" aria-controls="students-week" aria-pressed="${weekly}" ${weekly ? '' : 'disabled'}>Last 7 days</button>
+      <button type="button" aria-controls="students-all" aria-pressed="${!weekly}" ${ctx.board ? '' : 'disabled'}>All time</button></div>
+      <p class="study-rule">${!weekly ? 'Weekly ranking unavailable.' : !ctx.board ? 'All-time ranking unavailable.' : 'Weekly ranks include today and the previous six days, India time.'}</p>
+      ${panel(ctx.weekly, 'week', !weekly)}${panel(ctx.board, 'all', weekly)}`;
+  }
+
+  function streak(k, fmt) {
+    const flame =
+      '<svg aria-hidden="true" viewBox="0 0 54 65"><path fill="#e85a25" d="M28 1C36 16 47 16 43 31Q50 28 49 21C65 57 37 65 27 65S-8 54 5 21Q7 31 14 30C11 18 28 12 28 1Z"/><path fill="#ff9e18" d="M27 8C24 20 13 22 17 37Q9 36 7 31C2 49 13 61 27 61S52 52 48 32Q43 39 37 38C44 24 30 19 27 8Z"/><path fill="#ffe68a" d="M27 23Q25 33 13 42C6 57 20 62 27 62S46 57 42 43Q40 40 37 39Q39 44 35 45C34 36 30 33 27 23Z"/></svg>';
+    const days = k.week
+      .map((d, i) => {
+        const state = d.active ? 'on' : d.future ? 'future' : d.today ? 'today' : 'missed';
+        const label = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i];
+        const status = d.active
+          ? 'Answered'
+          : d.future
+            ? 'Upcoming'
+            : d.today
+              ? 'Today, no answer yet'
+              : 'Missed';
+        return `<span class="burn-${state}" title="${label} · ${status}" ${d.today ? 'aria-current="date"' : ''}>${flame}<b>${label}</b><i class="sr-only"> ${status}</i></span>`;
+      })
+      .join('');
+    return `<div class="study-streak">
+      <div class="run-total"><img src="/assets/dash/streak.webp" alt=""><div><strong>${fmt(k.run)} ${k.run === 1 ? 'day' : 'days'}</strong>In a row</div></div>
+      <div class="run-week">${icon('M4 5h16v16H4zM8 3v5m8-5v5M4 11h16m-11 5 2 2 4-4')}<div><strong>${k.weekDone} / 7</strong>Days this week</div></div>
+      <div class="study-flames">${days}</div></div>
+      <div class="streak-key"><span>Answered</span><span>Missed</span><span>Still to come</span></div>`;
+  }
+
+  function shortcuts(extra, links, esc) {
+    const groups = [
+      ['Practise', [links[2], links[1], links[3], links[4], ...extra]],
+      [
+        'Study',
+        [links[0], links[6], { href: '/world-literature/', label: 'World Literature' }, links[5], links[7]],
+      ],
+      [
+        'My progress',
+        [
+          { href: '/dashboard/last-result/', label: 'Last Result' },
+          { href: '/dashboard/ages/', label: 'British Ages' },
+          { href: '/dashboard/topics/', label: 'All Topics' },
+          { href: '/account/', label: 'My Account' },
+        ],
+      ],
+    ];
+    return (
+      '<h2>Go straight to</h2><div class="study-links">' +
+      groups
+        .map(
+          ([title, items], i) =>
+            '<section><h3>' +
+            icon(paths[i]) +
+            title +
+            '</h3>' +
+            items.map((l) => '<a href="' + esc(l.href) + '">' + esc(l.label) + arrow + '</a>').join('') +
+            '</section>',
+        )
+        .join('') +
+      '</div>'
+    );
+  }
+
+  return { welcome, activity, mount, ranks, leaders, streak, shortcuts, applyHistory };
 })();
