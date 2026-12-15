@@ -229,6 +229,7 @@ try {
   await p.getByRole('button',{name:'Submit test',exact:true}).click();
   await p.getByText('Result saved to your account.',{exact:true}).waitFor();
   const backToNotebook=()=>p.getByRole('link',{name:'Back to Mistake Notebook',exact:true});
+  await p.locator('.ak-result-view #notebookReturn').waitFor();
   await backToNotebook().waitFor();
   assert.equal(await backToNotebook().getAttribute('href'),'/dashboard/?view=notebook');
   assert.equal(completedRetries,1);
