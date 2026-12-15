@@ -1,0 +1,873 @@
+{
+  "setId": "american-renaissance-set-3",
+  "rev": 1,
+  "age": "american-renaissance",
+  "ageName": "The American Renaissance",
+  "setNumber": 3,
+  "setName": "Hawthorne, Melville and Poe: romance and the Gothic",
+  "notes": "/notes/american-renaissance/",
+  "notesTitle": "The American Renaissance — the full notes",
+  "topics": {
+    "scarlet-letter": "The Scarlet Letter",
+    "seven-gables": "Seven Gables & Romance",
+    "moby-dick": "Moby-Dick",
+    "bartleby-budd": "Bartleby & Billy Budd",
+    "poe-gothic": "Poe: Usher, Raven & Gothic"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Plot architecture, symbolism, romance conventions, and Gothic craft across Hawthorne, Melville, and Poe.",
+  "questions": [
+    {
+      "id": "american-renaissance-set-3-m-01",
+      "question": "In the introductory essay to The Scarlet Letter, what framing device does Hawthorne use to present the origin of Hester Prynne's story?",
+      "options": [
+        "Finding an embroidered crimson cloth emblem and old documents in the Salem Custom House",
+        "Discovering a Puritan minister's confession diary in a Boston church vault",
+        "Inheriting an ancestral portrait and family chronicle from a Salem magistrate",
+        "Uncovering colonial trial records in the archives of Bowdoin College"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 'The Custom-House', Hawthorne describes his service as an official at the Salem Custom House and his supposed discovery of a scarlet cloth letter along with documents relating Hester's story.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-02",
+      "question": "What disguise does Hester Prynne's estranged husband adopt after arriving in Boston and taking the name Roger Chillingworth?",
+      "options": [
+        "A colonial magistrate",
+        "A skilled physician",
+        "A travelling bookseller",
+        "A Puritan schoolmaster"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Concealing his true identity and making Hester swear secrecy, Chillingworth assumes the character of a physician in order to uncover and torment her secret lover.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-03",
+      "question": "What occupation allows Hester Prynne to support herself and Pearl while living on the outskirts of Puritan Boston?",
+      "options": [
+        "Weaving coarse woollen cloth",
+        "Teaching young children to read",
+        "Doing elegant embroidery",
+        "Preparing herbal medicines"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Living apart from the community, Hester supports herself and her daughter through fine needlework and embroidery, which Boston's citizens eagerly buy even while shunning her.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-04",
+      "question": "What natural object growing right beside the heavily timbered prison door in Chapter 1 of The Scarlet Letter symbolizes Hester's beauty and endurance?",
+      "options": [
+        "A weeping willow",
+        "An ancient oak tree",
+        "A clump of burdock",
+        "A wild rose-bush"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Rooted almost at the threshold of the grim prison portal, the June-blooming wild rose-bush stands for Hester's vitality and survival amid harsh Puritan judgment.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-05",
+      "question": "Which heraldic motto engraved on the shared headstone of Hester Prynne and Arthur Dimmesdale forms the final line of Hawthorne's 1850 Puritan romance?",
+      "options": [
+        "ON A FIELD, SABLE, THE LETTER A, GULES",
+        "BE TRUE, BE TRUE, SHOW FREELY TO THE WORLD",
+        "HERE LIES ONE WHOSE NAME WAS WRIT IN SCARLET",
+        "THROUGH SIN AND SORROW UNTO MERCY"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The novel closes with the heraldic inscription 'ON A FIELD, SABLE, THE LETTER A, GULES' (a red letter A on a black shield), linking Hester and Dimmesdale in death.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-06",
+      "question": "Who originally pronounced the ancestral curse upon the Pyncheon family in Nathaniel Hawthorne's The House of the Seven Gables?",
+      "options": [
+        "Judge Jaffrey Pyncheon",
+        "Wizard Maule",
+        "Colonel Gervayse Pyncheon",
+        "Matthew Endicott"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The ancestral Salem mansion of the Pyncheons was cursed by Wizard Maule after the original Colonel Pyncheon despoiled him of his property and wealth.",
+      "topic": "seven-gables",
+      "topicId": "the-house-of-the-seven-gables",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-07",
+      "question": "How does the impoverished spinster Hepzibah Pyncheon try to earn a living inside the dilapidated mansion in The House of the Seven Gables?",
+      "options": [
+        "By teaching music to Salem children",
+        "By letting rooms to visiting sailors",
+        "By operating a cent-shop",
+        "By selling family portraits"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Reduced to poverty while her hypocritical cousin Judge Jaffrey owns the house, Hepzibah opens a humble cent-shop in the mansion to support herself and her brother Clifford.",
+      "topic": "seven-gables",
+      "topicId": "the-house-of-the-seven-gables",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-08",
+      "question": "What modern profession is practised by Holgrave, the single young lodger in The House of the Seven Gables who eventually marries Phoebe?",
+      "options": [
+        "Apothecary",
+        "Surveyor",
+        "Bookbinder",
+        "Daguerreotypist"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Holgrave is a young daguerreotypist lodging at the House of the Seven Gables who falls in love with the country relative Phoebe and later reveals himself as the last of the Maules.",
+      "topic": "seven-gables",
+      "topicId": "the-house-of-the-seven-gables",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-09",
+      "question": "Why had Hepzibah's brother Clifford Pyncheon just been released from a thirty-year prison term in The House of the Seven Gables?",
+      "options": [
+        "He had been convicted for the supposed murder of a rich uncle",
+        "He had been imprisoned for forging colonial land deeds",
+        "He had been accused of burning a Salem custom warehouse",
+        "He had been jailed for unpaid maritime debts"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Clifford, ill and feeble-minded, returns after thirty years in prison for the supposed murder of a wealthy uncle—an arrest engineered by his cousin Judge Jaffrey Pyncheon.",
+      "topic": "seven-gables",
+      "topicId": "the-house-of-the-seven-gables",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-10",
+      "question": "Under what shorter title was Herman Melville's Moby-Dick first published in Britain in 1851, slightly before its New York edition?",
+      "options": [
+        "The White Leviathan",
+        "The Whale",
+        "The Pequod",
+        "Mocha Dick"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Like most of Melville's books, the novel appeared first in Britain under the title The Whale before being issued slightly later in New York as Moby-Dick; or, The Whale.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-11",
+      "question": "To which fellow American Renaissance writer and Berkshire neighbour did Herman Melville dedicate Moby-Dick (1851)?",
+      "options": [
+        "Ralph Waldo Emerson",
+        "Edgar Allan Poe",
+        "Nathaniel Hawthorne",
+        "Washington Irving"
+      ],
+      "correct_option_id": 2,
+      "explanation": "While living on his Massachusetts farm, Melville formed a close friendship with his neighbour Hawthorne and dedicated Moby-Dick to him.",
+      "topic": "moby-dick",
+      "topicId": "nathaniel-hawthorne",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-12",
+      "question": "What object does Captain Ahab nail to the Pequod's mast as a reward for the sailor who first sights the white whale?",
+      "options": [
+        "A silver compass",
+        "An ivory harpoon",
+        "A brass spyglass",
+        "A gold doubloon"
+      ],
+      "correct_option_id": 3,
+      "explanation": "After emerging from below deck to announce his monomaniacal quest, Ahab posts a doubloon on the mast as the prize for the man who first spots Moby-Dick.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-13",
+      "question": "Which passing whaling vessel rescues Ishmael after he survives the sinking of the Pequod buoyed up on Queequeg's coffin?",
+      "options": [
+        "The Rachel",
+        "The Town-Ho",
+        "The Acushnet",
+        "The Grampus"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After Moby-Dick destroys the Pequod on the third day of the chase, Ishmael is kept afloat by Queequeg's coffin and picked up by another whaler, the Rachel.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-14",
+      "question": "From which book of the Bible does Ishmael quote the epilogue line 'And only I am escaped alone to tell thee' at the end of Moby-Dick?",
+      "options": [
+        "The Book of Jonah",
+        "The Book of Job",
+        "The Book of Ecclesiastes",
+        "The Book of Isaiah"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ishmael opens the epilogue of Moby-Dick by citing the Book of Job to frame his solitary survival after the destruction of the Pequod.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-15",
+      "question": "What is the subtitle of Herman Melville's allegorical tale 'Bartleby, the Scrivener', first published anonymously in Putnam's Magazine in 1853?",
+      "options": [
+        "A Tale of the Dead Letter Office",
+        "A Sketch of New York Clerks",
+        "A Story of Wall Street",
+        "A Chronicle of Legal Chambers"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Melville's tale carries the full title 'Bartleby the Scrivener: A Story of Wall Street', reflecting its setting in a Wall Street lawyer's office.",
+      "topic": "bartleby-budd",
+      "topicId": "bartleby-the-scrivener",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-16",
+      "question": "How does the Wall Street lawyer finally try to rid himself of Bartleby after the scrivener stops working and uses the chambers as his living quarters?",
+      "options": [
+        "He pays Bartleby's passage to Boston",
+        "He obtains a court order for his eviction",
+        "He transfers Bartleby to a rival firm",
+        "He moves his legal practice to another building"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Unable to bring himself to discharge Bartleby forcibly, the lawyer relocates to another building, leaving the new tenant to have Bartleby arrested.",
+      "topic": "bartleby-budd",
+      "topicId": "bartleby-the-scrivener",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-17",
+      "question": "After Bartleby dies in prison, what rumour about his earlier employment reaches the narrator in Melville's 'Bartleby, the Scrivener'?",
+      "options": [
+        "He had formerly been a clerk in the Dead Letter Office",
+        "He had once served as a sailor aboard a Pacific whaler",
+        "He had previously been a bankrupt Wall Street banker",
+        "He had earlier worked as a customs inspector in Boston"
+      ],
+      "correct_option_id": 0,
+      "explanation": "At the close of the story, the lawyer hears that Bartleby had previously worked in the Dead Letter Office, whose atmosphere seemed to shape his despairing outlook.",
+      "topic": "bartleby-budd",
+      "topicId": "bartleby-the-scrivener",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-18",
+      "question": "What physical impediment prevents Billy Budd from defending himself verbally when Claggart falsely accuses him of plotting mutiny?",
+      "options": [
+        "Severe deafness",
+        "A stammer",
+        "Sudden blindness",
+        "A throat wound"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Unable to speak because of his stammer when confronted with Claggart's fabricated charge before Captain Vere, Billy responds with a single fatal blow.",
+      "topic": "bartleby-budd",
+      "topicId": "billy-budd",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-19",
+      "question": "What are Billy Budd's final words right before he is hanged in Herman Melville's Billy Budd, Foretopman?",
+      "options": [
+        "Forgive them, for they know not",
+        "I die an innocent sailor",
+        "God bless Captain Vere!",
+        "Remember the Handsome Sailor!"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Though Captain Vere has condemned him under naval law despite recognizing his essential innocence, Billy meets execution crying 'God bless Captain Vere!'.",
+      "topic": "bartleby-budd",
+      "topicId": "billy-budd",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-20",
+      "question": "Which allegorical poem by Edgar Allan Poe—first printed in the Baltimore Museum in 1839—is embedded inside 'The Fall of the House of Usher' as one of Roderick's improvisations?",
+      "options": [
+        "The Conqueror Worm",
+        "The City in the Sea",
+        "Ulalume",
+        "The Haunted Palace"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'The Haunted Palace' appears in 'The Fall of the House of Usher' as one of Roderick Usher's rhymed verbal improvisations, allegorizing the collapse of a decaying mind.",
+      "topic": "poe-gothic",
+      "topicId": "the-fall-of-the-house-of-usher",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-21",
+      "question": "In which Philadelphia periodical, co-edited by Poe from 1839 to 1840, did 'The Fall of the House of Usher' first appear?",
+      "options": [
+        "Burton's Gentleman's Magazine",
+        "Southern Literary Messenger",
+        "Godey's Lady's Book",
+        "The Pioneer"
+      ],
+      "correct_option_id": 0,
+      "explanation": "As co-editor of Burton's Gentleman's Magazine in Philadelphia, Poe contributed 'The Fall of the House of Usher' alongside 'William Wilson' and 'Morella'.",
+      "topic": "poe-gothic",
+      "topicId": "the-fall-of-the-house-of-usher",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-22",
+      "question": "What happens to the ancestral mansion at the climax of Edgar Allan Poe's 'The Fall of the House of Usher' after Roderick and Madeline fall dead together?",
+      "options": [
+        "It is consumed by lightning and fire",
+        "It splits asunder and sinks into the tarn",
+        "It collapses inward upon the family vault",
+        "It is abandoned and left standing in ruins"
+      ],
+      "correct_option_id": 1,
+      "explanation": "As the narrator flees the house and looks back in the moonlight, the entire House of Usher splits apart and sinks into the gloomy tarn beside which it stood.",
+      "topic": "poe-gothic",
+      "topicId": "the-fall-of-the-house-of-usher",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-23",
+      "question": "What is the name of the lost beloved whose death torments the weary student in Edgar Allan Poe's 'The Raven' (1845)?",
+      "options": [
+        "Annabel Lee",
+        "Ligeia",
+        "Lenore",
+        "Berenice"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 'The Raven', the grieving student questions the bird about whether he will ever meet his lost beloved, Lenore, in another world, receiving only 'Nevermore'.",
+      "topic": "poe-gothic",
+      "topicId": "the-raven",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-24",
+      "question": "What stanza structure does Edgar Allan Poe employ throughout 'The Raven'?",
+      "options": [
+        "Twelve quatrains of iambic pentameter",
+        "Fourteen five-line stanzas of anapaestic trimeter",
+        "Sixteen eight-line stanzas of ballad metre",
+        "Eighteen six-line stanzas of trochaic metre"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'The Raven' is built of 18 six-line stanzas—five lines of trochaic octameter followed by a sixth line of trochaic tetrameter—rhyming abcbbb around the refrain 'Nevermore'.",
+      "topic": "poe-gothic",
+      "topicId": "the-raven",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-25",
+      "question": "Which French poet admired Edgar Allan Poe deeply and translated many of his works, helping establish his lasting influence on the French Symbolists?",
+      "options": [
+        "Charles Baudelaire",
+        "Paul Verlaine",
+        "Arthur Rimbaud",
+        "Victor Hugo"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Baudelaire's admiration and translations of Poe's tales and poems were central to Poe's immense posthumous stature in France and across Europe.",
+      "topic": "poe-gothic",
+      "topicId": "edgar-allan-poe",
+      "periodId": "american-renaissance",
+      "qtype": "direct",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-26",
+      "question": "Consider the following statements regarding Nathaniel Hawthorne's The Scarlet Letter:\nI. The introductory essay 'The Custom-House' is narrated in the first person, whereas the main narrative uses third-person omniscient narration.\nII. Hester Prynne's husband arrives in Boston after being delayed for two years following capture by Indians.\nIII. Arthur Dimmesdale agrees to Hester's plan to flee to Europe and dies aboard ship during the crossing.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements I and II are accurate. Statement III is false because Dimmesdale rejects fleeing to Europe as a temptation of the Evil One, confesses publicly on the scaffold, and dies in Hester's arms in Boston.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-27",
+      "question": "Given below are two statements:\nStatement I: In The Scarlet Letter, Governor Bellingham, Mistress Hibbins, and Reverend John Wilson are all based on real historical figures of seventeenth-century Massachusetts.\nStatement II: In Chapter 24, every eyewitness agrees unanimously that a glowing letter 'A' had been miraculously branded onto Dimmesdale's chest from within.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is true, but Statement II is false",
+        "Statement I is false, but Statement II is true",
+        "Both Statement I and Statement II are false"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statement I is true: Bellingham, Ann Hibbins (executed for witchcraft in 1656), and John Wilson were historical figures. Statement II is false because the narrator reports conflicting accounts, including witnesses who swore there was nothing on Dimmesdale's chest at all.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-28",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): In The Scarlet Letter, Dimmesdale tells Hester that Roger Chillingworth's sin is blacker than their own transgression.\nReason (R): Chillingworth violated in cold blood the sanctity of a human heart through malicious revenge, whereas Hester and Dimmesdale's act was a sin of passion rather than principle or malice.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true, but (R) is NOT the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both statements are true and (R) directly explains (A): in Chapter 17 Dimmesdale explicitly contrasts Chillingworth's cold-blooded violation of the human heart with his and Hester's sin of passion.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-29",
+      "question": "Match each character or symbol from The Scarlet Letter with its specific significance in the narrative:\nList I\n(a) Pearl\n(b) The scaffold\n(c) Roger Chillingworth\n(d) The scarlet 'A'\nList II\n(i) Appears at the beginning, exact middle, and end as the site of ignominy and confession\n(ii) Alludes to the New Testament parable of the priceless gem bought at great cost\n(iii) Shifts in public meaning from Adulteress to Able and Angel through Hester's mercy\n(iv) Dies within a year of Dimmesdale's confession, leaving Pearl a great fortune\nChoose the correct option:",
+      "options": [
+        "a-i, b-ii, c-iii, d-iv",
+        "a-ii, b-iii, c-iv, d-i",
+        "a-iv, b-i, c-ii, d-iii",
+        "a-ii, b-i, c-iv, d-iii"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Pearl alludes to the Gospel of Matthew's pearl of great price; the scaffold structures the novel in three scenes; Chillingworth dies within a year leaving Pearl wealthy; and the scarlet 'A' evolves in meaning through Hester's charitable life.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-30",
+      "question": "Consider the following statements about Hester Prynne's later life and legacy in The Scarlet Letter:\nI. After Chillingworth's death, Hester and Pearl leave Boston for Europe.\nII. Hester eventually returns to Boston years later, voluntarily resumes wearing the scarlet letter, and spends her remaining years helping others.\nIII. Hester is buried in a separate parish cemetery far away from Dimmesdale's grave.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements I and II are correct. Statement III is false because Hester is buried beside Dimmesdale beneath a single shared headstone engraved with the letter A.",
+      "topic": "scarlet-letter",
+      "topicId": "the-scarlet-letter",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-31",
+      "question": "Consider the following statements about Nathaniel Hawthorne's distinction between a 'romance' and a 'novel':\nI. A novel must adhere with strict fidelity to the probable and ordinary course of human experience.\nII. A romance must still present the truth of the human heart, while allowing the writer latitude in managing circumstances and atmosphere.\nIII. Hawthorne argued that a romance writer should abandon psychological truth in favour of literal historical reporting.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Hawthorne defines the novel by strict fidelity to ordinary probability and the romance by latitude in atmosphere combined with 'the truth of the human heart'. Statement III reverses his principle.",
+      "topic": "seven-gables",
+      "topicId": "romance-genre",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-32",
+      "question": "Given below are two statements regarding The House of the Seven Gables:\nStatement I: Judge Jaffrey Pyncheon harasses Clifford in order to locate the missing deeds to their rich uncle's property and threatens to confine him in an insane asylum.\nStatement II: At the conclusion of the romance, Holgrave destroys the missing deeds and burns the House of the Seven Gables to break Wizard Maule's curse.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true, but Statement II is false",
+        "Statement I is false, but Statement II is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statement I is true. Statement II is false because Judge Jaffrey's sudden death frees Clifford and Hepzibah as his heirs, and Holgrave reveals the location of the deeds, marries Phoebe, and leaves the freed house to Hepzibah and Clifford.",
+      "topic": "seven-gables",
+      "topicId": "the-house-of-the-seven-gables",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-33",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Nathaniel Hawthorne added the letter 'w' to his ancestral surname 'Hathorne'.\nReason (R): He wished to distance himself from his forebear John Hathorne, a judge at the Salem witchcraft trials who also inspired the accursed founder in The House of the Seven Gables.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true, but (R) is NOT the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true",
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both (A) and (R) are true and connected: Hawthorne altered the spelling of 'Hathorne' to avoid the infamous association with his Salem witchcraft judge ancestor.",
+      "topic": "seven-gables",
+      "topicId": "nathaniel-hawthorne",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — The Scarlet Letter"
+    },
+    {
+      "id": "american-renaissance-set-3-m-34",
+      "question": "Arrange the following works by Nathaniel Hawthorne in the correct chronological order of publication:\n1. The Marble Faun\n2. Fanshawe\n3. The House of the Seven Gables\n4. Mosses from an Old Manse\nChoose the correct sequence:",
+      "options": [
+        "2, 4, 3, 1",
+        "2, 3, 4, 1",
+        "4, 2, 3, 1",
+        "2, 4, 1, 3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Fanshawe appeared in 1828, Mosses from an Old Manse in 1846, The House of the Seven Gables in 1851, and The Marble Faun in 1860.",
+      "topic": "seven-gables",
+      "topicId": "nathaniel-hawthorne",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-35",
+      "question": "Consider the following statements regarding Herman Melville's Moby-Dick (1851):\nI. The novel comprises 135 chapters mixing sailors' slang, biblical prophecy, and Shakespearean rant.\nII. The Pequod departs from Nantucket on Christmas Day after Ishmael hears a symbolic sermon by Father Mapple in New Bedford.\nIII. Moby-Dick achieved immediate commercial success in America before falling out of fashion in the 1920s.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements I and II are accurate. Statement III is false: Moby-Dick received only limited initial appreciation (chiefly in Britain) and was widely recognized as a masterpiece only from the 1920s onward.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-36",
+      "question": "Given below are two statements about the three-day final chase in Moby-Dick:\nStatement I: On the first day Moby-Dick smashes a whaleboat, and on the second day another boat is swamped and Captain Ahab's ivory leg is snapped off.\nStatement II: On the third day Ahab is fouled in the harpoon line and pinioned to the white whale, which bears down on and sinks the Pequod.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Statement I is true, but Statement II is false",
+        "Statement I is false, but Statement II is true",
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both statements accurately trace the three-day climax of the chase in Moby-Dick: smashed boat on day one, snapped ivory leg on day two, and Ahab's entanglement and the Pequod's sinking on day three.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-37",
+      "question": "Match each character or chapter element in Moby-Dick with its role in the novel:\nList I\n(a) Queequeg\n(b) Father Mapple\n(c) 'Cetology'\n(d) Pip\nList II\n(i) Delivers a symbolic sermon on the Leviathan before the voyage\n(ii) Polynesian prince and harpooner who becomes Ishmael's comrade\n(iii) Cabin boy and Ahab's favourite who is driven prophetically mad\n(iv) A formal dissertation interrupting the narrative to classify whales\nChoose the correct option:",
+      "options": [
+        "a-ii, b-iv, c-i, d-iii",
+        "a-i, b-ii, c-iv, d-iii",
+        "a-iii, b-i, c-iv, d-ii",
+        "a-ii, b-i, c-iv, d-iii"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Queequeg is the Polynesian prince and harpooner; Father Mapple preaches on the Leviathan; 'Cetology' is Melville's dissertation on whales; and Pip is the cabin boy driven mad.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-38",
+      "question": "Given below are two statements regarding the background of Herman Melville's Moby-Dick:\nStatement I: An 1839 Knickerbocker Magazine account by J. N. Reynolds about a fierce white whale named Mocha Dick may have partly suggested Melville's novel.\nStatement II: Melville's own eighteen-month South Seas voyage aboard the whaler Acushnet starting in January 1841 provided a factual basis for the whaling life in Moby-Dick.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is true, but Statement II is false",
+        "Statement I is false, but Statement II is true",
+        "Both Statement I and Statement II are false"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are supported: J. N. Reynolds's 1839 article on Mocha Dick and Melville's 1841–42 voyage on the whaler Acushnet both fed into Moby-Dick.",
+      "topic": "moby-dick",
+      "topicId": "moby-dick",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-39",
+      "question": "Arrange the following works by Herman Melville in the correct chronological order of publication:\n1. Moby-Dick\n2. Typee\n3. The Confidence-Man\n4. White-Jacket\nChoose the correct sequence:",
+      "options": [
+        "2, 1, 4, 3",
+        "2, 4, 1, 3",
+        "4, 2, 1, 3",
+        "2, 4, 3, 1"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Typee was published in 1846, White-Jacket in 1850, Moby-Dick in 1851, and The Confidence-Man in 1857.",
+      "topic": "moby-dick",
+      "topicId": "herman-melville",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-40",
+      "question": "Consider the following statements regarding Herman Melville's 'Bartleby, the Scrivener':\nI. It was written when Melville felt a deep sense of futility over the public neglect of his novels and was producing magazine pieces for income.\nII. Bartleby readily mingles with the lawyer's other clerks while refusing only to proofread documents.\nIII. When visited in prison by the lawyer, Bartleby remains silent and refuses favours before dying.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statements I and III are correct. Statement II is false because Bartleby refuses to mingle with the other employees and declines every task beyond copying until he ceases working altogether.",
+      "topic": "bartleby-budd",
+      "topicId": "bartleby-the-scrivener",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-41",
+      "question": "Consider the following statements regarding Herman Melville's Billy Budd, Foretopman:\nI. It was written shortly before Melville's death in 1891 and remained in manuscript until its publication in 1924.\nII. Its plot draws on Melville's meditations on the 1797 Spithead mutiny and a family story involving his older brother presiding over a naval court martial.\nIII. Captain Vere despises Billy Budd from the outset and eagerly orders his execution out of personal malice.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I, II and III",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements I and II are accurate. Statement III is false because Captain Vere sympathizes with Billy and recognizes his essential innocence, condemning him reluctantly under martial necessity.",
+      "topic": "bartleby-budd",
+      "topicId": "billy-budd",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-42",
+      "question": "Given below are two statements about the ending and afterlife of Melville's Billy Budd:\nStatement I: At Billy's execution, the sky is described in Christ-like imagery as 'shot through with a soft glory as of the fleece of the Lamb of God', and Billy lives on as a legend among sailors.\nStatement II: In 1951, Benjamin Britten composed an acclaimed opera based on Billy Budd with a libretto by E. M. Forster.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is true, but Statement II is false",
+        "Statement I is false, but Statement II is true",
+        "Both Statement I and Statement II are false"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true: Melville closes Billy's execution with Lamb-of-God imagery and sailor legend, and Benjamin Britten's 1951 opera featured a libretto by E. M. Forster.",
+      "topic": "bartleby-budd",
+      "topicId": "billy-budd",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-43",
+      "question": "Match each short work or late prose piece by Herman Melville with its distinguishing feature:\nList I\n(a) 'Bartleby, the Scrivener'\n(b) 'Benito Cereno'\n(c) 'The Encantadas'\n(d) Billy Budd\nList II\n(i) Ten sketches of the uninhabited Galapagos Islands published under the pseudonym Salvator R. Tarnmoor\n(ii) Wall Street allegory first printed anonymously in Putnam's Magazine in 1853\n(iii) Sea tale based on a chapter in Amasa Delano's Voyages and Travels about a slave mutiny led by Babo\n(iv) Posthumous novelette contrasting the innocent Handsome Sailor with the master-at-arms Claggart\nChoose the correct option:",
+      "options": [
+        "a-iii, b-ii, c-i, d-iv",
+        "a-ii, b-iii, c-i, d-iv",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-iv, b-iii, c-i, d-ii"
+      ],
+      "correct_option_id": 1,
+      "explanation": "'Bartleby' appeared in Putnam's in 1853; 'Benito Cereno' adapts Amasa Delano's narrative; 'The Encantadas' depicts the Galapagos under the Tarnmoor pseudonym; and Billy Budd pits the Handsome Sailor against Claggart.",
+      "topic": "bartleby-budd",
+      "topicId": "herman-melville",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-44",
+      "question": "Arrange the following works by Herman Melville in the correct chronological order of first publication:\n1. Billy Budd\n2. The Piazza Tales\n3. Clarel\n4. Pierre\nChoose the correct sequence:",
+      "options": [
+        "4, 3, 2, 1",
+        "2, 4, 3, 1",
+        "4, 2, 3, 1",
+        "4, 2, 1, 3"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Pierre appeared in 1852, The Piazza Tales in 1856, Clarel in 1876, and Billy Budd posthumously in 1924.",
+      "topic": "bartleby-budd",
+      "topicId": "herman-melville",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-45",
+      "question": "Consider the following statements regarding Edgar Allan Poe's 'The Fall of the House of Usher':\nI. Both Roderick Usher and his twin sister Madeline suffer from severe physical and nervous maladies.\nII. Madeline is placed in the family vault while in a cataleptic trance, mistaken for dead.\nIII. During a storm, the narrator reads aloud from a medieval romance whose horrifying episodes coincide with strange sounds outside the room.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three statements accurately summarize key elements of Poe's Gothic tale: the twins' maladies, Madeline's cataleptic live burial in the vault, and the storm-night reading of a medieval romance.",
+      "topic": "poe-gothic",
+      "topicId": "the-fall-of-the-house-of-usher",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-46",
+      "question": "Given below are two statements regarding the metrical and thematic craftsmanship of Poe's 'The Raven':\nStatement I: Its metre shows the influence of Elizabeth Barrett Browning's 'Lady Geraldine's Courtship' and Thomas Holley Chivers's 'Isadore'.\nStatement II: Its refrain 'Nevermore' relies on the sonorous sounds of 'o' and 'r' while merging grief for a dead woman with despair over the denial of personal immortality.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is true, but Statement II is false",
+        "Statement I is false, but Statement II is true",
+        "Both Statement I and Statement II are false"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true: 'The Raven' drew metrically on Mrs Browning and Chivers, and its refrain 'Nevermore' combines the sonorous 'o' and 'r' sounds with grief and metaphysical despair.",
+      "topic": "poe-gothic",
+      "topicId": "the-raven",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-47",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): In his posthumously published lecture 'The Poetic Principle' (1850), Edgar Allan Poe condemned what he termed 'the heresy of the Didactic'.\nReason (R): Poe held that the proper mood for teaching a truth is completely opposed to the poetic mood, defining the poetry of words as 'The Rhythmical Creation of Beauty' whose sole arbiter is Taste.\nIn light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true, but (R) is NOT the correct explanation of (A)",
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both (A) and (R) are true and (R) explains (A): Poe rejected didacticism because he saw instruction as antithetical to poetic elevation, insisting on a poem 'written solely for the poem's sake'.",
+      "topic": "poe-gothic",
+      "topicId": "edgar-allan-poe",
+      "periodId": "american-renaissance",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-48",
+      "question": "Match each critical verdict on Edgar Allan Poe with the writer who delivered it:\nList I\n(a) 'the jingle man'\n(b) 'three-fifths genius and two-fifths sheer fudge'\n(c) 'always and for all lands a great lyric poet'\n(d) Translated Poe's works into French and championed his genius\nList II\n(i) James Russell Lowell\n(ii) Ralph Waldo Emerson\n(iii) Charles Baudelaire\n(iv) W. B. Yeats\nChoose the correct option:",
+      "options": [
+        "a-i, b-ii, c-iv, d-iii",
+        "a-ii, b-iv, c-i, d-iii",
+        "a-ii, b-i, c-iv, d-iii",
+        "a-iv, b-i, c-ii, d-iii"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Emerson dismissed Poe as 'the jingle man'; Lowell called him 'three-fifths genius and two-fifths sheer fudge'; Yeats praised him as 'always and for all lands a great lyric poet'; and Baudelaire translated him into French.",
+      "topic": "poe-gothic",
+      "topicId": "edgar-allan-poe",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-49",
+      "question": "Match each tale by Edgar Allan Poe with its distinctive plot or generic feature:\nList I\n(a) 'Ligeia'\n(b) 'The Murders in the Rue Morgue'\n(c) 'The Cask of Amontillado'\n(d) 'MS. Found in a Bottle'\nList II\n(i) Early detective story featuring Dupin and ratiocination\n(ii) Contest-winning sea horror tale ending in a fearful whirlpool\n(iii) Motiveless revenge story associated by later critics with existentialism\n(iv) Tale of a dead wife's will triumphing through Lady Rowena's body, later incorporating 'The Conqueror Worm'\nChoose the correct option:",
+      "options": [
+        "a-iv, b-iii, c-i, d-ii",
+        "a-ii, b-i, c-iii, d-iv",
+        "a-iv, b-ii, c-iii, d-i",
+        "a-iv, b-i, c-iii, d-ii"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'Ligeia' centres on Ligeia's return through Rowena (and added 'The Conqueror Worm' in 1845); 'The Murders in the Rue Morgue' features Dupin; 'The Cask of Amontillado' explores motiveless obsession; and 'MS. Found in a Bottle' ends in a whirlpool.",
+      "topic": "poe-gothic",
+      "topicId": "edgar-allan-poe",
+      "periodId": "american-renaissance",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-renaissance-set-3-m-50",
+      "question": "Arrange the following works by Edgar Allan Poe in the correct chronological order of first publication:\n1. 'The Cask of Amontillado'\n2. 'Ligeia'\n3. 'The Murders in the Rue Morgue'\n4. 'Annabel Lee'\nChoose the correct sequence:",
+      "options": [
+        "2, 3, 1, 4",
+        "3, 2, 1, 4",
+        "2, 1, 3, 4",
+        "2, 3, 4, 1"
+      ],
+      "correct_option_id": 0,
+      "explanation": "'Ligeia' appeared in 1838, 'The Murders in the Rue Morgue' in 1841, 'The Cask of Amontillado' in 1846, and 'Annabel Lee' in 1849.",
+      "topic": "poe-gothic",
+      "topicId": "edgar-allan-poe",
+      "periodId": "american-renaissance",
+      "qtype": "chrono",
+      "src": "user-supplied: Drabble, The Oxford Companion to English Literature (6th ed.)"
+    }
+  ]
+}
