@@ -5154,3 +5154,16 @@ a.upc-opt:focus-visible{outline:3px solid #16304A;outline-offset:2px}
   .homebar-name{max-width:7ch}
   .homebar-login,.homebar-signup{padding-left:12px;padding-right:12px}
 }
+
+/* Result V3 uses the shared side navigation. Only its own view expands. */
+@font-face{font-family:AKResultInter;src:url(/assets/fonts/android-home/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:AKResultLiterata;src:url(/assets/fonts/net/literata-latin-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+[data-cbt]:has(> .ak-result-view){width:100%;max-width:none;padding:0 0 36px}
+body:has(.ak-result-view) .homebar,body:has(.ak-result-view) .crumb,body:has(.ak-result-view) .pagehead{display:none}
+body:has(.ak-result-view[data-open]){overflow:hidden}
+.ak-result-view ~ *{max-width:1136px;margin-inline:auto}
+@media screen and (min-width:1024px) and (max-width:1550px) and (hover:hover) and (pointer:fine){
+  body:has(.ak-result-view) .desktop-whatsapp{right:5px;width:45px;height:45px}
+  body:has(.ak-result-view) .desktop-whatsapp svg{width:42px;height:42px}
+  .ak-result-view{margin-right:34px}
+}

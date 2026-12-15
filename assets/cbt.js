@@ -1403,6 +1403,56 @@
   /* ---------------------------------------------------------
      Parda 3 — result
      --------------------------------------------------------- */
+  // Keep installed Android layouts and the no-enhancement fallback intact.
+  function webResults() {
+    return window.akTestResult && Element.prototype.attachShadow &&
+      !(document.documentElement.classList.contains('ak-android') && window.innerWidth <= 1023);
+  }
+
+  function webGrade(pc) {
+    if (pc > 60) return {name:'Outstanding work', art:'trophy', sound:'celebration'};
+    if (pc > 45) return {name:'Good work', art:'medal', sound:'high-score'};
+    return {name:'Very Poor! Try again', art:'broken', sound:'low-score'};
+  }
+
+  function mountResult(options) {
+    var host = document.createElement('div');
+    host.className = 'ak-result-view';
+    options.esc = esc;
+    options.grade = webGrade;
+    options.clock = clock;
+    options.name = whoAmI();
+    options.back = root.getAttribute('data-back') || '/quizzes/mcq/';
+    options.backLabel = root.getAttribute('data-back-label') || paper.ageName || 'MCQs';
+    options.labels = options.account && !paper.ageName
+      ? [root.getAttribute('data-back-label'), paper.setName || setTag(), paper.level]
+      : [paper.ageName, testName(), levelLabel()];
+    try {
+      var view = window.akTestResult(host, options);
+      root.replaceChildren(host);
+      paintAuthBits(view);
+      return true;
+    } catch (error) {
+      console.warn('Using standard result screen.', error.name);
+      return false;
+    }
+  }
+
+  function showWebResult(t) {
+    // Use the unrounded marks for band boundaries. Keep tally and tracking unchanged.
+    var summary = Object.assign({}, t, {pc: +(t.net * 100 / Q.length).toFixed(2)});
+    return mountResult({
+      Q: Q, paper: paper, st: st, t: summary, fresh: freshlyFinished && !restored,
+      past: history(t.right), suggestions: suggestRow(t), passage: passageHtml, note: noteHtml,
+      retry: retakeResult,
+      pdf: function () { downloadResult(summary); },
+      review: async function (wrong) {
+        if (savingResult && !await savingResult) return;
+        location.href = reviewUrl(wrong ? 'only=wrong' : '');
+      }
+    });
+  }
+
   function showResult() {
     var t = tally();
 
@@ -1413,6 +1463,11 @@
       'You have completed the test. Here is your detailed performance analysis.');
     var topBand = document.querySelector('.pagehead');
     if (topBand) topBand.style.display = 'none';
+
+    if (webResults() && showWebResult(t)) {
+      if (freshlyFinished && !restored) persistFullResult();
+      return;
+    }
 
     /* Malik (2026-11-04): score board saaf kar diya. Guest ko sirf iss paper
        ka apna hisaab dikhta hai, aur ek patti jo login ki taraf le jati hai.
@@ -2287,6 +2342,9 @@
     var list = [];
     try { list = JSON.parse(localStorage.getItem(hkey) || '[]'); } catch (e) {}
     if (!Array.isArray(list)) list = [];
+    list = list.filter(function (a) {
+      return a && Number.isFinite(a.at) && Number.isFinite(a.score) && Number.isFinite(a.total);
+    });
 
     /* Ek hi attempt do baar darj na ho — result page dobara khul sakta hai. */
     var stamp = st.endedAt || Date.now();
@@ -2296,7 +2354,7 @@
       try { localStorage.setItem(hkey, JSON.stringify(list)); } catch (e) {}
     }
 
-    if (list.length < 2) return { banner: '', chart: '' };
+    if (list.length < 2) return { banner: '', chart: '', entries: list };
 
     var best = list.reduce(function (a, b) { return b.score > a.score ? b : a; });
     var prev = list[list.length - 2];
@@ -2326,7 +2384,7 @@
       }).join('') +
       '</div></section>';
 
-    return { banner: banner, chart: chart };
+    return { banner: banner, chart: chart, entries: list };
   }
 
   /* Salah sirf usi par jo is paper me asal me hua. */
@@ -2469,7 +2527,7 @@
     text(M + 18, y + 24, 'YOUR SCORE', 9, true, GREY);
     text(M + 18, y + 66, score, 36, true, TEAL);
     text(M + 24 + width(score, 36, true), y + 66, t.pc + '%', 18, true, INK);
-    var gName = resultLabel(grade(t.pc));
+    var gName = webResults() ? webGrade(t.pc).name : resultLabel(grade(t.pc));
     wrap(gName, 13, true, 250).slice(0, 2).forEach(function (ln, i) {
       text(W - M - 18 - 250, y + 38 + i * 17, ln, 13, true, INK, 'right', 250);
     });
@@ -2623,21 +2681,21 @@
     if (pr) pr.addEventListener('click', function () { downloadResult(t); });
 
     var again = $('#cbtAgain');
-    if (again) {
-      again.addEventListener('click', async function () {
-        if (savingResult && !await savingResult) return;
-        if (restored && !CUSTOM) {
-          var url = new URL(restored.test_url, location.origin);
-          url.searchParams.delete('saved'); url.searchParams.delete('only');
-          url.searchParams.set('fresh', '1');
-          location.href = url.pathname + url.search;
-          return;
-        }
-        if (!restored) { try { localStorage.removeItem(key); } catch (e) {} }
-        location.href = CUSTOM ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/')
-                               : location.pathname;
-      });
+    if (again) again.addEventListener('click', retakeResult);
+  }
+
+  async function retakeResult() {
+    if (savingResult && !await savingResult) return;
+    if (restored && !CUSTOM) {
+      var url = new URL(restored.test_url, location.origin);
+      url.searchParams.delete('saved'); url.searchParams.delete('only');
+      url.searchParams.set('fresh', '1');
+      location.href = url.pathname + url.search;
+      return;
     }
+    if (!restored) { try { localStorage.removeItem(key); } catch (e) {} }
+    location.href = CUSTOM ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/')
+                           : location.pathname;
   }
 
   /* ---------------------------------------------------------
@@ -2947,7 +3005,7 @@
     if (!data || !data.attempt || data.attempt.set_id !== adaptiveGroup() || ((NOTEBOOK_REVISION || ATTEMPT_REVISION || PRIORITY_REVISION) && data.attempt.mode !== 'revision') || !Array.isArray(data.questions) || data.questions.length !== data.slots.length) throw Error('wrong test');
     adaptiveRun=data.attempt; Q=data.questions; adaptiveFailed=false; adaptiveExpired=false;
     if (releaseGate) releaseGate.remember(adaptiveRun.id);
-    st={pick:{},marked:{},seen:{},spent:{},at:0,done:data.status==='completed',count:Q.length,neg:data.wrong_milli/1000,startedAt:Date.parse(adaptiveRun.started_at),endsAt:Date.now()+data.remaining_seconds*1000};
+    st={correctMilli:data.correct_milli,pick:{},marked:{},seen:{},spent:{},at:0,done:data.status==='completed',count:Q.length,neg:data.wrong_milli/1000,startedAt:Date.parse(adaptiveRun.started_at),endsAt:Date.now()+data.remaining_seconds*1000};
     data.slots.forEach(function (slot,i) { if(slot.answer)st.pick[i]=slot.answer-1; if(slot.marked)st.marked[i]=1; if(slot.seen)st.seen[i]=1; if(slot.elapsedMs!==null)st.spent[i]=slot.elapsedMs/1000; });
     if (!paper) paper={setId:adaptiveRun.set_id,setName:NOTEBOOK_REVISION?'Mistake revision':PRIORITY_REVISION?'Personalised revision':ATTEMPT_REVISION?'Test revision':adaptiveRun.set_id,level:data.level,questions:Q};
     if (st.done) { adaptiveResult(adaptiveRun); return; }
@@ -2982,7 +3040,7 @@
   }
   async function adaptiveRetry() {
     if(adaptiveBusy)return; adaptiveBusy=true; adaptiveStatus('Retrying…');
-    try{var a=await adaptive.retry();adaptiveRun=a;adaptiveBusy=false;adaptiveFailed=false;if(a.completed_at)adaptiveResult(a);else if(adaptiveExpired||Date.now()>=st.endsAt)adaptiveFinish(true);else{adaptiveStatus('Saved to your account.');startClock();}}
+    try{var a=await adaptive.retry();adaptiveRun=a;adaptiveBusy=false;adaptiveFailed=false;if(a.completed_at)adaptiveResult(a,true);else if(adaptiveExpired||Date.now()>=st.endsAt)adaptiveFinish(true);else{adaptiveStatus('Saved to your account.');startClock();}}
     catch(e){adaptiveFailure(e);}
   }
   async function adaptiveSave() {
@@ -2996,7 +3054,7 @@
     closeConfirm(); stopClock(); if(expired)adaptiveExpired=true;
     if(adaptiveBusy||adaptiveFailed||!adaptiveRun||st.done)return;
     bank(); arrived=0; adaptiveBusy=true; adaptiveStatus('Submitting…');
-    try{var a=expired?await adaptive.finish():await adaptive.save(adaptiveSlots(),{submit:true});adaptiveRun=a;adaptiveBusy=false;adaptiveResult(a);}
+    try{var a=expired?await adaptive.finish():await adaptive.save(adaptiveSlots(),{submit:true});adaptiveRun=a;adaptiveBusy=false;adaptiveResult(a,true);}
     catch(e){adaptiveFailure(e);}
   }
   // Only explicit staging pages expose the new completed-result actions.
@@ -3069,12 +3127,37 @@
       var note=document.createElement('p');note.className='small muted';note.textContent='Same questions only; not a change in your overall exam score or rank.';panel.appendChild(note);
     }catch(e){if(e.status===401){adaptiveClearAccount();return;}if(!adaptiveAccountChanged&&panel.isConnected)status.textContent='Improvement comparison is unavailable. Your result remains saved.';}
   }
-  function adaptiveResult(a) {
+  // No correct choices or explanations are fetched until the student requests review.
+  function showAccountResult(a, fresh) {
+    var max = a.question_count * st.correctMilli / 1000;
+    if (!(max > 0) || !a.completed_at || a.score_milli == null) return false;
+    var net = a.score_milli / 1000;
+    var revision = a.mode === 'revision';
+    var summary = {
+      net: net, pc: +(net * 100 / max).toFixed(2), answered: a.answered, right: a.correct,
+      skipped: a.question_count - a.answered, wrong: a.answered - a.correct,
+      acc: a.answered ? Math.round(a.correct * 100 / a.answered) : 0
+    };
+    var state = Object.assign({}, st, {endedAt: Date.parse(a.completed_at), endsAt: Date.parse(a.deadline) || st.endsAt});
+    var review = $('#cbtAdaptiveReview', root);
+    if (!mountResult({
+      account: true, title: revision ? 'Revision result' : 'Test result', fresh: fresh,
+      st: state, Q: Q, paper: paper, max: max, t: summary,
+      review: function () { review.click(); }
+    })) return false;
+    // Keep the existing lock, account checks and review handler on the original button.
+    review.hidden = true;
+    root.appendChild(review);
+    return true;
+  }
+
+  function adaptiveResult(a, fresh) {
     if(adaptiveAccountChanged)return;
     stopClock(); document.removeEventListener('keydown',keys); st.done=true; adaptiveRun=a;
     st.pick={}; for(var i=0;i<a.answers.length;i++)if(a.answers[i]!=='0')st.pick[i]=Number(a.answers[i])-1;
     root.innerHTML='<div class="cbt-start"><h1>'+ (a.mode==='revision'?'Your Revision Score Board':'Your Final Score Board') +'</h1><p role="status">Result saved to your account.</p><p><b>'+esc(a.score_milli/1000)+'</b> marks · '+esc(a.correct)+' correct · '+esc(a.answered)+' answered</p><button class="cbt-btn" type="button" id="cbtAdaptiveReview">Review answers</button></div>';
     $('#cbtAdaptiveReview').onclick=async function(){if(adaptiveBusy||revisionPending||adaptiveAccountChanged)return;adaptiveBusy=true;try{var rows=await adaptive.review(a.id);if(adaptiveAccountChanged)return;if(!Array.isArray(rows)||rows.length!==a.question_count)throw Error('invalid review');Q=rows.map(function(x){return Object.assign({},x.body,{id:x.stable_id,correct_option_id:x.correct_slot-1});});root.innerHTML='<div class="cbt-start"><h1>Review your answers</h1></div><div id="cbtReview">'+Q.map(card).join('')+'</div>';adaptiveHistoryButton();}catch(e){if(!adaptiveAccountChanged){adaptiveMessage('Review is unavailable. Your result remains saved.');adaptiveHistoryButton();}}finally{adaptiveBusy=false;}};
+    if (webResults() && showAccountResult(a, fresh) && fresh) window.scrollTo(0, 0);
     adaptiveHistoryButton();
     adaptiveRevisionActions(a);
     adaptiveImprovementPanel(a);
