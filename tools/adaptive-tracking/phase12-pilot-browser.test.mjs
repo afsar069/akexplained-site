@@ -62,7 +62,7 @@ try {
     assert.equal(await blue.evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(66, 103, 169)');
     const a=await green.boundingBox(), b=await blue.boundingBox();
     assert.ok(a && b && a.y < b.y && Math.abs(a.width-b.width)<2 && a.width>200);
-    assert.ok(a.height>=68 && b.height>=68 && a.height<=84 && b.height<=84);
+    assert.ok(a.height>=68 && b.height>=68 && a.height<=84 && b.height<=84, JSON.stringify({green:a.height,blue:b.height}));
     assert.equal(await panel.locator('.ak-choice-benefits li').count(),4);
     assert.ok((await green.getAttribute('href')).includes('account-practice=1'));
   }
@@ -83,6 +83,18 @@ try {
   const cbt=site+'/quizzes/mcq/american-colonial/set-1/';
   await student.goto(cbt);
   await checkAccountChoices(student, '#cbtBegin');
+  async function checkTestHeader(page) {
+    const head = page.locator('main.cbt .pagehead-practice');
+    await head.waitFor();
+    assert.equal(await head.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),'none');
+    assert.equal(await head.evaluate(el=>getComputedStyle(el,'::before').display),'none');
+    assert.equal(await head.evaluate(el=>getComputedStyle(el).minHeight),'0px');
+    assert.ok(await head.locator('h1').isVisible());
+  }
+  await checkTestHeader(student);
+  await student.setViewportSize({width:1280,height:900});
+  await checkTestHeader(student);
+  await student.setViewportSize({width:390,height:820});
   assert.deepEqual(trace,['history','instantResume']);
   await student.locator('#cbtPlanN').fill('20');
   await student.locator(option).click();
