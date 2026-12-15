@@ -61,6 +61,15 @@ async function fixture(page, options = {}) {
           then(resolve, reject) {
             window.__queries.push(query);
             let data = [];
+            if (table === 'attempts' && options.history) {
+              const now = new Date();
+              data = [0, 0, 6, 8].map((days, index) => ({
+                id: 4 - index,
+                question_id: 'sample-' + index,
+                answered_at: new Date(now.getFullYear(), now.getMonth(), now.getDate() - days).toISOString(),
+                is_correct: index !== 1
+              }));
+            }
             if (table === 'quiz_runs') {
               data = window.__runs.filter(row => query.filters.every(([k, v]) => row[k] === v));
               data.sort((a, b) => {
@@ -109,6 +118,24 @@ async function fixture(page, options = {}) {
     const errors = [];
     context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
     let page = await context.newPage();
+    await fixture(page, { history: true });
+    await page.goto(origin + '/dashboard/');
+    const tiles = page.locator('.dashkpis-6 button');
+    await tiles.first().waitFor();
+    assert.equal(await tiles.count(), 6);
+    await tiles.nth(2).click();
+    assert.match(await page.locator('.study-dialog strong').innerText(), /^3 .*Marks/);
+    await page.keyboard.press('Escape');
+    const period = page.getByRole('combobox', { name: 'Activity period' });
+    for (const [value, count, total, right] of [['7', 7, '3', '2'], ['14', 14, '4', '3'], ['weeks', 8, '4', '3']]) {
+      await period.selectOption(value);
+      assert.equal(await page.locator('.study-lines button').count(), count);
+      assert.deepEqual(await page.locator('.activity-summary b').allTextContents(), [total, right]);
+      await page.locator('.study-lines button').first().click();
+      assert.equal(await page.locator('.activity-plot').getAttribute('data-active'), '0');
+    }
+    await page.close();
+    page = await context.newPage();
     await fixture(page);
     await page.goto(origin + '/dashboard/');
     const button = page.getByRole('link', { name: 'Last Result' });

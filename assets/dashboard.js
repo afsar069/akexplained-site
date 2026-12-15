@@ -14,10 +14,11 @@
    THE LAYOUT (owner's, updated 2026-11-27)
      1  Welcome header
      2  six tiles in one line  (courses, questions, marks, average, streak, progress)
+        Web overview adds the activity chart and saved practice shortcuts here.
      3  Your rank  |  Today's activity            (two cards, two tiles each)
      4  Your daily streak      (two tiles + the week line)
      5  Top students
-     6  Your level in English literature (five stages)
+     6  English and World literature levels (five stages per journey)
      7  Progress by British age  |  Progress by topic   (five rows each, links open the full page)
      8  Your strengths  |  Areas to improve            (five rows each)
      9  Performance trend  |  Your next goal
@@ -500,11 +501,17 @@
      When a PNG is ready, put it in /assets/dash/ and name it here, for
      example: courses: 'courses.png'. Nothing else needs to change. Keep the
      pictures square and small (about 96x96), with a see-through background. */
+  var overview = !document.documentElement.classList.contains('ak-android') && window.akDashboardOverview;
   var ART_DIR = '/assets/dash/';
   var KPI_ART = {
     courses: '', questions: '', correct: '', average: '', streak: '', progress: '',
     rank: '', rankacc: '', today: '', todayok: '', week: '', trend: '', goal: ''
   };
+
+  if (overview) Object.assign(KPI_ART, {
+    courses: 'courses.webp', questions: 'questions.webp', correct: 'marks.webp',
+    average: 'average.webp', streak: 'streak.webp', progress: 'progress.webp'
+  });
 
   function art(key, fallback) {
     var file = KPI_ART[key];
@@ -685,6 +692,11 @@
         '</div>' +
         (ctx.truncated ? '<p class="small dashnote">These figures use your latest ' + fmt(MAX_ROWS) + ' answers.</p>' : '');
     }
+  });
+
+  addSection({
+    id: 'activity', order: 15, title: '', needs: 'attempts', bare: true,
+    render: function () { return overview ? overview.activity() : ''; }
   });
 
   // Row 3, left — your rank on the all-ages ranking (leaderboard RPC).
@@ -1126,6 +1138,8 @@
     var next = !ctx.attemptsError && ctx.british && ctx.british.ages.filter(function (a) { return !a.cleared; })[0];
     var href = next && !fresh ? '/quizzes/daily/' + next.slug + '/' : '/quizzes/daily/';
     var action = next && !fresh ? 'Practise ' + next.name : fresh ? 'Start a Daily Quiz' : 'Explore Daily Quizzes';
+    if (overview) return overview.welcome({name: name, fresh: fresh, primary: primary, href: href, action: action,
+      stats: ctx.stats, failed: ctx.attemptsError, esc: esc});
     var avatar = picUrl(ctx.photo, ctx.avatar);
     var avatarFallback = avaUrl(ctx.avatar);
     return '<section class="dashhero" aria-labelledby="dashWelcomeTitle">' +
@@ -1459,7 +1473,10 @@
           rankSection.appendChild(rankNote);
         }
       }
-      if (view === 'main') enhanceDashboard(root);
+      if (view === 'main') {
+        if (overview) overview.mount(root, ctx, {weeklyTrend: weeklyTrend, dayKey: dayKey, stamp: stamp, pct: pct, fmt: fmt});
+        enhanceDashboard(root);
+      }
       if (staged) {
         (async function () {
           try {
