@@ -185,44 +185,185 @@ html:not(.ak-android) #dashSections {
 .study-scene {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 46%;
+  width: 44%;
   pointer-events: none;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
 }
-.study-stack {
-  position: absolute;
-  inset: 0 0 0 8%;
-  max-height: 310px;
-  margin-block: auto;
-  transition: transform 0.35s ease-out;
-  transform: translate(var(--drift, 0), var(--lift, 0));
-}
-.study-stack img {
-  position: absolute;
-  height: 99%;
-  width: auto;
-  max-width: none;
-  left: 50%;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 9px 6px #00181f66);
-}
-.study-books {
-  top: 7%;
-}
-.study-cap {
-  top: -13%;
-}
-.study-stack:before {
-  content: '';
-  position: absolute;
-  inset: 80% 10% 0;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #011c24ad, transparent 65%);
-  filter: blur(5px);
-}
-.study-sky,
-.study-orbits {
+.study-sky {
   position: absolute;
   inset: 0;
+}
+.study-atom {
+  width: min(91%, 440px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform: translate(var(--drift, 0), var(--lift, 0));
+  transition: transform 0.4s ease-out;
+}
+.study-atom::before {
+  content: '';
+  position: absolute;
+  width: 80%;
+  height: 155%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffdf8299 0%, #3be3be50 45%, transparent 71%);
+}
+.study-atom::after {
+  content: '';
+  width: 45%;
+  position: absolute;
+  height: 12%;
+  bottom: -12%;
+  background: radial-gradient(ellipse, #031e24b8, transparent 70%);
+  filter: blur(4px);
+}
+.study-track {
+  --tone: #ffdc81;
+  --period: 9s;
+  --phase: -1s;
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 3.75;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--tone) 52%, transparent);
+  box-shadow:
+    0 0 6px #ffeca129,
+    inset 0 1px 6px #fff2b515;
+  transform: rotate(-22deg);
+}
+.study-track:nth-child(2) {
+  --tone: #90ffed;
+  --period: 12s;
+  --phase: -5.6s;
+  transform: rotate(23deg);
+  width: 94%;
+  aspect-ratio: 3.45;
+}
+.study-track:nth-child(3) {
+  --period: 14s;
+  --phase: -7.9s;
+  width: 84%;
+  aspect-ratio: 2.45;
+  transform: rotate(-4deg);
+  opacity: 0.8;
+}
+.study-track i {
+  position: absolute;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-distance: 5%;
+  offset-rotate: 0deg;
+  width: 18px;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 4px var(--tone)) drop-shadow(0 0 8px var(--tone));
+}
+.study-track i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(white 15%, var(--tone) 57%);
+  clip-path: polygon(
+    50% 0,
+    61% 36%,
+    73% 43%,
+    100% 50%,
+    67% 59%,
+    58% 70%,
+    50% 100%,
+    40% 67%,
+    31% 59%,
+    0 50%,
+    37% 40%
+  );
+}
+.study-track i + i {
+  offset-distance: 55%;
+  width: 10px;
+}
+.study-track i + i::before {
+  clip-path: none;
+  border-radius: 50%;
+}
+.study-portrait {
+  display: block;
+  width: 41%;
+  position: relative;
+  pointer-events: auto;
+  border-radius: 50%;
+  padding: clamp(4px, 0.6cqw, 7px);
+  background: conic-gradient(
+    from -25deg,
+    #fff8cd,
+    #dea044 14%,
+    #fff2a7 29%,
+    #fff8df 34%,
+    #ae6216 48%,
+    #f0b348 60%,
+    #fff8bb 77%,
+    #e8a844 90%,
+    #fff8cd
+  );
+  box-shadow:
+    0 1px 0 1px #fff4bf,
+    inset 0 0 0 2px #fff7c775,
+    0 5px 0 #94511c,
+    0 11px 21px #00252699,
+    0 0 0 12px #ffefae12;
+  transition: transform 0.25s;
+}
+.study-portrait:hover {
+  transform: translateY(-3px) scale(1.025);
+}
+.study-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid #123c3d;
+  object-fit: cover;
+  background: #fff4d8;
+}
+.study-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 5px 9px #fffffc55,
+    inset 0 -6px 12px #4f23022e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-track i {
+    animation: study-revolve var(--period) linear var(--phase) infinite;
+  }
+  .study-track i + i {
+    animation-delay: calc(var(--phase) - var(--period) / 2);
+  }
+  .study-track:nth-child(2) i {
+    animation-direction: reverse;
+  }
+}
+@keyframes study-revolve {
+  0% {
+    offset-distance: 0%;
+    scale: 1;
+  }
+  25% {
+    scale: 1.28;
+  }
+  50% {
+    scale: 1;
+  }
+  75% {
+    scale: 0.62;
+  }
+  100% {
+    offset-distance: 100%;
+    scale: 1;
+  }
 }
 .study-sky i {
   position: absolute;
@@ -236,42 +377,6 @@ html:not(.ak-android) #dashSections {
 .study-sky i:nth-child(5n + 1) {
   opacity: 1;
   clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 61%, 50% 100%, 37% 62%, 0 50%, 37% 38%);
-}
-.study-orbits i {
-  position: absolute;
-  left: 10%;
-  right: 2%;
-  top: 28%;
-  height: 52%;
-  border: 1px solid #fdd68569;
-  border-radius: 50%;
-  transform: rotate(-17deg);
-}
-.study-orbits i:nth-child(2) {
-  transform: rotate(-26deg);
-  border-color: #acfff558;
-  inset: 20% 9% 17% 18%;
-  height: auto;
-}
-.study-orbits i:nth-child(3) {
-  transform: rotate(18deg);
-  height: 58%;
-  border-color: #b8ead633;
-}
-.study-orbits i:before {
-  position: absolute;
-  content: '';
-  top: 11%;
-  left: 17%;
-  width: 7px;
-  height: 7px;
-  background: #ffe7a8;
-  box-shadow: 0 0 12px #ffd975;
-  border-radius: 50%;
-}
-.study-orbits i:nth-child(2):before {
-  left: auto;
-  right: 16%;
 }
 .student-dashboard #dashSections:has(.study-hero) .dashkpis-6 {
   display: grid;
@@ -669,9 +774,6 @@ html:not(.ak-android) #dashSections {
   margin-top: 29px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .study-cap {
-    animation: study-float 4s ease-in-out infinite;
-  }
   .study-sky i {
     animation: study-twinkle 2.8s var(--d) infinite ease-in-out;
   }
@@ -688,15 +790,6 @@ html:not(.ak-android) #dashSections {
   }
   .dashkpis-6 button:nth-child(even) {
     animation-delay: 0.085s;
-  }
-}
-@keyframes study-float {
-  0%,
-  100% {
-    transform: translate(-50%, 1%);
-  }
-  50% {
-    transform: translate(-50%, -3%) rotate(2deg);
   }
 }
 @keyframes study-twinkle {
@@ -749,15 +842,6 @@ html:not(.ak-android) #dashSections {
   .study-actions a:last-child {
     padding-left: 0;
   }
-  .study-stack img {
-    height: min(100%, 28cqw);
-  }
-  .study-stack {
-    height: 28cqw;
-    top: 50%;
-    margin-block: 0;
-    translate: 0 -50%;
-  }
 }
 @container (max-width:760px) {
   .study-hub {
@@ -771,12 +855,6 @@ html:not(.ak-android) #dashSections {
   }
   .student-dashboard .dashpair {
     grid-template-columns: 1fr;
-  }
-  .study-stack {
-    height: 34cqw;
-  }
-  .study-stack img {
-    height: 100%;
   }
   .student-dashboard .dashkpis-6 button.dashkpi .dashkpi-ic {
     height: 39px;
@@ -805,10 +883,8 @@ html:not(.ak-android) #dashSections {
     height: 145px;
     position: relative;
   }
-  .study-stack {
-    height: 158px;
-    left: 0;
-    top: 44%;
+  .study-atom {
+    width: min(92%, 272px);
   }
   .study-copy {
     width: 100%;
@@ -970,7 +1046,7 @@ html:not(.ak-android) #dashSections {
   }
   .student-dashboard:has(.study-hero.is-orbit-paused) .dashtop-ava:after,
   .study-hero.is-orbit-paused .study-sky i,
-  .study-hero.is-orbit-paused .study-cap {
+  .study-hero.is-orbit-paused .study-track i {
     animation-play-state: paused;
   }
   .study-hero h2 span {
@@ -991,44 +1067,6 @@ html:not(.ak-android) #dashSections {
   }
 }
 
-/* Personal welcome and comparable totals */
-.study-greeting {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.study-greeting > div {
-  min-width: 0;
-}
-.study-portrait {
-  flex: none;
-  width: clamp(72px, 8.5cqw, 95px);
-  border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, #fff6cc, #bf8e34 54%, #ffe59a);
-  box-shadow:
-    0 6px 20px #00272388,
-    0 0 0 6px #e4ffd116;
-  transition: transform 0.25s;
-}
-.study-portrait:hover {
-  transform: scale(1.05);
-}
-.study-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff7e8;
-  object-fit: cover;
-}
-.study-greeting .study-path {
-  margin-bottom: 5px;
-}
-.study-hero .study-greeting h2 {
-  font-size: clamp(28px, 3.58cqw, 42px);
-}
 .student-dashboard .dashkpis-6 button .dashkpi-sub {
   display: block;
   font: 480 11px/1.4 var(--sans);
@@ -1474,26 +1512,8 @@ html:not(.ak-android) #dashSections {
   .study-links {
     grid-template-columns: 1fr;
   }
-  .study-greeting {
-    gap: 12px;
-  }
-  .study-portrait {
-    width: 62px;
-  }
 }
 @container (max-width:570px) {
-  .study-hero .study-greeting h2 {
-    font-size: clamp(23px, 6.45cqw, 29px);
-  }
-  .study-greeting {
-    display: block;
-  }
-  .study-greeting .study-portrait {
-    position: absolute;
-    top: -118px;
-    left: 2px;
-    width: 65px;
-  }
   .study-flames {
     gap: 3px;
   }
@@ -1570,11 +1590,6 @@ html:not(.ak-android) #dashSections {
 }
 
 @container (max-width:370px) {
-  .study-greeting .study-portrait {
-    left: -6px;
-    width: 53px;
-    top: -114px;
-  }
   .study-flames b {
     font-size: 9px;
   }

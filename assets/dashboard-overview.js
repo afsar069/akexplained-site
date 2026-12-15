@@ -44,16 +44,18 @@ window.akDashboardOverview = (function () {
       );
     }).join('');
     return `<section class="dashhero study-hero" aria-labelledby="dashWelcomeTitle">
-    <div class="study-scene" aria-hidden="true"><div class="study-sky">${stars}</div>
-      <div class="study-orbits"><i></i><i></i><i></i></div>
-      <div class="study-stack"><img class="study-books" src="/assets/dash/library.webp" alt=""><img class="study-cap" src="/assets/dash/cap.webp" alt=""></div>
+    <div class="study-scene">
+      <div class="study-sky" aria-hidden="true">${stars}</div>
+      <div class="study-atom">
+        ${'<span class="study-track" aria-hidden="true"><i></i><i></i></span>'.repeat(3)}
+        <a href="/account/" class="study-portrait" aria-label="My profile">
+          <img src="${esc(picture)}" data-fallback="${esc(fallback)}" alt="" width="180" height="180">
+        </a>
+      </div>
     </div>
     <div class="study-copy">
-      <div class="study-greeting">
-        <a href="/account/" class="study-portrait" aria-label="My profile"><img src="${esc(picture)}" data-fallback="${esc(fallback)}" alt="" width="88" height="88"></a>
-        <div><p class="study-path">${icon('M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7')}${esc(primary ? primary.name : 'My learning journey')}</p>
+      <p class="study-path">${icon('M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7')}${esc(primary ? primary.name : 'My learning journey')}</p>
       <h2 id="dashWelcomeTitle">${fresh ? 'Welcome' : 'Welcome back'}, <span>${esc(name)}!</span>${fresh ? '' : ' <i aria-hidden="true">🙏</i>'}</h2>
-      </div></div>
       <p class="study-line">${esc(message)}</p>
       <div class="study-actions">
         <a href="${esc(href)}">${esc(action)} ${arrow}</a>

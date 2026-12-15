@@ -1,7 +1,12 @@
 -- Web dashboard. Keep leaderboard() and the staged adaptive ranking independent.
 -- Seven calendar dates including today in India, shared by all participants.
 -- Return the same public fields as leaderboard() and only the caller's own placement.
-create or replace function public.dashboard_weekly_leaderboard()
+-- Keep the cross-student query outside the exposed schema. No input selects another caller.
+create schema if not exists dashboard_private;
+revoke all on schema dashboard_private from public, anon;
+grant usage on schema dashboard_private to authenticated;
+
+create or replace function dashboard_private.weekly_leaderboard()
 returns jsonb language sql stable security definer set search_path = ''
 as $$
   with recent as (
@@ -52,6 +57,12 @@ as $$
     ), '{"rank":null,"questions":0,"score":0,"accuracy":null,"eligible":false,"needed":1}'::jsonb)
   );
 $$;
+revoke execute on function dashboard_private.weekly_leaderboard() from public, anon;
+grant execute on function dashboard_private.weekly_leaderboard() to authenticated;
+
+create or replace function public.dashboard_weekly_leaderboard()
+returns jsonb language sql stable security invoker set search_path = ''
+as $$ select dashboard_private.weekly_leaderboard(); $$;
 revoke execute on function public.dashboard_weekly_leaderboard() from public, anon;
 grant execute on function public.dashboard_weekly_leaderboard() to authenticated;
 

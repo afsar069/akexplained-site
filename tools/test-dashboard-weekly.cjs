@@ -27,9 +27,15 @@ const assert = require('node:assert/strict');
       insert into public.attempts(user_id,question_id,is_correct,answered_at)
         select i,'q',true,now() from generate_series(2,14) i;
     `);
-    await db.exec(readFileSync('supabase/migrations/20261215085000_dashboard_weekly.sql', 'utf8'));
+    const migration = readFileSync('supabase/migrations/20261215083651_dashboard_weekly.sql', 'utf8');
+    await db.exec(migration);
+    await db.exec(migration);
     const scalar = async (expression) => (await db.query('select ' + expression + ' as result')).rows[0].result;
-    for (const fn of ['dashboard_weekly_leaderboard()', 'dashboard_activity_history(text)'])
+    for (const fn of [
+      'dashboard_private.weekly_leaderboard()',
+      'dashboard_weekly_leaderboard()',
+      'dashboard_activity_history(text)',
+    ])
       assert.equal(await scalar("has_function_privilege('anon','" + fn + "','execute')"), false);
     await db.exec("set role authenticated; set test.student = '1'");
     const board = () => scalar('dashboard_weekly_leaderboard()');
