@@ -724,3 +724,8 @@ An earlier session wrote a first version of this plan on 2026-11-19 and the owne
 `claude/sharp-fermat-64qt7v`, commit `2fbd378`. This file replaces it.
 
 Step 1 was built and merged on 2026-12-02/03 (branch `claude/pwa-android-step-1`, PR #321).
+
+
+## December 15 announcement strip
+
+**December 15, 2026: unified top announcement strip.** Owner approved the existing thin, bold, right-moving upgrade design for guest and signed-in announcements, trials and expired trials. [PR #406](https://github.com/afsar069/akexplained-site/pull/406) reuses the ticker renderer in `assets/announce-bar.js`, common CSS in `assets/site.css` and removes conflicting guest-only Android CSS. Same gradient, 2px padding, 700 weight, 12s mobile/18s desktop timing; existing audience selection, own-pass/trial lookup, expiry and safe links retained. Plain messages stay non-clickable. Existing Android home visibility and reduced-motion behavior remain unchanged. Mocked state/style tests in `tools/announcement-bar-browser.test.mjs` are included in production-mode browser CI; merge/deployment pending successful verification. No database or paid resource changes. Earlier [PR #405](https://github.com/afsar069/akexplained-site/pull/405) passed [CI](https://github.com/afsar069/akexplained-site/actions/runs/49484188218) and deployed as `8bec90f` (Cloudflare deployment `3b82c9a0-60dc-426a-842a-a04f7270c444`).
