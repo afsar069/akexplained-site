@@ -1,5 +1,17 @@
 # Accounts / database / auth — where things stand
 
+## Web dashboard preview
+
+December 15, 2026. Built and tested locally on `feature/dashboard-v3`, commit `9f71bf8` based on [8bec90f](https://github.com/afsar069/akexplained-site/commit/8bec90f). No push, PR, CI run, staging deployment or production release for this change.
+
+- `dashboard/index.html` loads `assets/dashboard-overview.css` and `assets/dashboard-overview.js`. The web main view in `assets/dashboard.js` uses eight local WebP illustrations in `assets/dash/`. The existing sidebar, account and notification controls, Android view, result page and shared navigation remain intact.
+- Six buttons explain the student's current totals. The 7 and 14 day chart counts answers by local day, including repeats. The 8 week chart reuses Monday-based weekly buckets. Neither changes marks or rank. The original weekly accuracy chart remains available. A switch appears when both English and World levels have data. World still requires live questions. The original practice links keep their release and account checks. No database, API, access, saving or scoring changes.
+- Production-mode Eleventy build with `CF_PAGES=1 CF_PAGES_BRANCH=main AK_ADAPTIVE_RELEASE_UI=true` wrote 1,671 files. A local scan of 1,670 HTML pages found zero missing internal targets among 2,119. `node tools/test-last-result.cjs` passed, including the new dashboard marks and period checks. `git diff --check` passed.
+- Additional local Chromium checks with simulated accounts covered all six dialogs, pause/resume and reduced motion, all chart periods, both levels, guest, empty history, failed history, sign-out and 15 widths from 320 to 1,490 px. The review HTML includes sample data, including a World catalog entry. Notebook preview, keeping, filtering, retry, starting personalised practice, analytics filters and detailed topics/ages worked in the simulation. No real sign-in or account writes were exercised. No known failing checks.
+- Next action is owner review of the local preview. With approval, reconcile current main, rerun checks, open a PR, verify CI and deployment, then verify the signed-in dashboard with permitted test data. Keep the separate celebration overlay and mobile app out of this release.
+
+## Earlier account updates
+
 **December 15, 2026.** [Web test results V3](android-app.md#web-test-results-v3) passed local production-mode and browser checks on `feature/result-v3`. The owner requested publication. Account saving, exam access and the Android layout remain separate.
 
 **December 14, 2026. Advanced Admin Analytics is live.** [PR #401](https://github.com/afsar069/akexplained-site/pull/401) added a read-only report above the [Students list](https://akexplained.com/admin/students/). Only the approved owner with current admin membership can read it. It covers completed account practice. Saving is still optional. [Release checks](adaptive-tracking-phase8.md#december-14-admin-release) · [Operating instructions](adaptive-tracking-phase12-runbook.md#operating-admin-analytics).
