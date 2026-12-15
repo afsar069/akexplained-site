@@ -1,5 +1,19 @@
 # The Android app — plan and handover
 
+## Web test results V3
+
+The owner approved the web result design for publication. [Implementation 1a14d10](https://github.com/afsar069/akexplained-site/commit/1a14d1050328e41950f4e9c8d31ca0be62ebba00) on `feature/result-v3` connects `assets/cbt.js` and `_includes/mcq-page.njk` to `assets/result-v3/`. The regular web result includes question filters, an answer chart, topic review, local practice, flashcards and the original review, retake and PDF actions. Account mode uses the saved server score and the existing review and revision controls. The shared sidebar, installed Android layout, Daily Quiz and database are unchanged.
+
+Above 60% earns the trophy. Above 45% through 60% earns the medal. At 45% or below the shield breaks. The new 2.52-second cue is `assets/audio/quiz/v3/low-score.wav`. A fresh result attempts playback, subject to browser rules. Reopened results stay silent until replay. The sound control remembers mute on this browser. Answer sounds play during local revision only after an answer is revealed.
+
+Verification on December 15 used `CF_PAGES=1 CF_PAGES_BRANCH=main AK_ADAPTIVE_RELEASE_UI=true npx eleventy` (1,671 files), a scan of 2,117 local targets with zero missing, and `node tools/test-last-result.cjs`. Serve `_site` on 127.0.0.1 port 3047 and run `python tools/test-result-v3.py` with Playwright and Chromium. Passed 16 widths, boundary and fractional scores, delayed audio and mute, PDF, review, flashcards, local revision and retake. Account tests use simulated responses. Physical phone playback and a real account write were not tested. Verify the script versions and WAV on akexplained.com after Cloudflare publishes main.
+
+## Quiz sounds for the website and Android app
+
+The owner approved the six original WAV files in `assets/audio/quiz/v2/` for future use. Local commit `d125ce3` on `work` preserves the approved pack. It includes the louder incorrect answer and a separate celebration with a main beat at 0.8 seconds. The pack uses synthesized sounds with no external samples.
+
+Eleventy built successfully. All six output files matched the approved ZIP byte for byte. Local Chromium fetched each file with HTTP 200 and decoded non-silent audio. The original pack was saved without playback. Web integration is described above. Test timing on a phone before Android integration. Only play answer cues when the quiz already reveals correctness.
+
 ## CBT Scoreboard & Review (`/quizzes/mcq/.../set-<n>/` submitted & `/review/`, Figma 4B) — 2026-12-14 (publication approved)
 
 - **Scope & Isolation**: Scoped exclusively to `html.ak-android` (`<=1023px`) in `assets/android-home.css` and guarded `isTwa` branch in `showReview()` inside `assets/cbt.js`; Chrome web, standalone Chrome PWA, shared header, bottom 5-tab bar, and scoring/review/saved-result behavior remain completely untouched.

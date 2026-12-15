@@ -38,6 +38,7 @@
 
 <footer class="site-footer"></footer>
 <script src="/assets/saved-result.js" defer></script>
-{% for s in scripts %}<script src="{{ s }}" defer></script>
+{% for s in scripts %}{% if s == "/assets/cbt.js" %}<script src="/assets/result-v3/result.js" defer></script>
+{% endif %}<script src="{{ s }}" defer></script>
 {% endfor %}</body>
 </html>
