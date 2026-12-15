@@ -63,12 +63,60 @@ async function pictureReply(body:Record<string,unknown>,status=200){
   }
   return reply(body,status);
 }
+// Only the rate-limited Pages gateway can enter here. Never reuse pictureReply,
+// publicPost or qw_social_counts: those include account-specific data.
+async function guest(b:Record<string,unknown>){
+  const action=b.action;
+  const handle=typeof b.handle==="string"?b.handle.toLowerCase():"";
+  if((action==="profile"||action==="writer_posts")&&!/^[a-z0-9_]{3,30}$/.test(handle))fail(404,"Writer unavailable.");
+  if(action==="profile"){
+    const writer=ok(await db!.from("qw_public_writers").select("handle,display_name,bio").eq("handle",handle).maybeSingle());
+    if(!writer)fail(404,"Writer unavailable.");
+    return reply({writer});
+  }
+  const offset=b.offset??0;
+  if(typeof offset!=="number"||!Number.isInteger(offset)||offset<0||offset>3000)return fail(400,"Invalid page.");
+  if(action==="find_writers"){
+    const query=typeof b.query==="string"?b.query.trim().replace(/^@/,""):"";
+    if(!/^[a-z0-9_]{2,30}$/i.test(query))fail(400,"Enter at least two letters of the handle.");
+    const rows=ok(await db!.from("qw_public_writers").select("display_name,handle").ilike("handle","%"+query.replaceAll("_","\\_")+"%").order("handle").range(offset,offset+20));
+    return reply({items:rows.slice(0,20),next:rows.length>20?offset+20:null});
+  }
+  if(action==="critiques"){
+    const rows=ok(await db!.from("qw_public_discussion").select("id,parent_id,display_name,body").eq("post_id",validId(b.id)).order("created_at").order("id").range(offset,offset+20));
+    return reply({items:rows.slice(0,20),next:rows.length>20?offset+20:null});
+  }
+  if(action!=="feed"&&action!=="writer_posts"&&action!=="get_post")fail(403,"Please sign in.");
+  const c=b.cursor as {at:string,id:string}|null;
+  if(c!=null&&(typeof c.at!=="string"||!Number.isFinite(Date.parse(c.at))))fail(400,"Invalid page.");
+  const rows=ok(await db!.rpc("qw_guest_page",{
+    p_category:b.category==="quote"||b.category==="poem"?b.category:null,
+    p_handle:action==="writer_posts"?handle:null,p_id:action==="get_post"?validId(b.id):null,
+    p_before:c?.at??null,p_before_id:c?validId(c.id):null
+  })) as (Post & {social:{stars:number,reposts:number,views:number,critiques:number}})[];
+  const page=rows.slice(0,10),last=page.at(-1);
+  const items=await Promise.all(page.map(async p=>{
+    const {stars,reposts,views,critiques}=p.social;
+    const {text,author_credit}=await loadContent(p);
+    return {id:p.id,handle:p.handle,display_name:p.display_name,category:p.category,theme:p.theme,
+      approved_at:p.approved_at,text,author_credit,social:{stars,reposts,views,critiques}};
+  }));
+  if(action==="get_post"){
+    if(!items.length)fail(404,"This post is not public.");
+    return reply({post:items[0]});
+  }
+  return reply({items,next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
+}
 Deno.serve(async(req:Request)=>{
   if(req.headers.get("origin")&&req.headers.get("origin")!==ORIGIN)return reply({error:"Origin not allowed."},403);
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:HEADERS});
   if(req.method!=="POST")return reply({error:"Method not allowed."},405);
   if(!db||!ENABLED)return reply({error:"Quote Wall is not available yet."},503);
   try{
+    const gateway=Deno.env.get("PUBLISHER_GATEWAY");
+    if(gateway&&gateway.length>=32&&!req.headers.has("authorization")&&req.headers.get("x-publisher-gateway")===gateway){
+      return await guest(await readBody(req));
+    }
     const token=req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
     if(!token)fail(401,"Please sign in.");
     const verified=await db.auth.getUser(token!);
@@ -77,7 +125,7 @@ Deno.serve(async(req:Request)=>{
     if(!ok(await db.rpc("qw_take_request",{p_user:uid})))fail(429,"Please try again later.");
     const profile=ok(await db.from("qw_profile_details").select("user_id,handle,display_name,bio,terms_version,is_suspended").eq("user_id",uid).maybeSingle());
     const isAdmin=!!ok(await db.from("paper_admins").select("user_id").eq("user_id",uid).maybeSingle());
-    if(action==="status")return reply({profile:profile?.handle?profile:null,suspended:profile?.is_suspended??false,admin:isAdmin,termsVersion:TERMS});
+    if(action==="status")return reply({userId:uid,profile:profile?.handle?profile:null,suspended:profile?.is_suspended??false,admin:isAdmin,termsVersion:TERMS});
     if(action==="join"||action==="update_profile"){
       const joining=action==="join";
       if(profile?.is_suspended)fail(403,"Your Quote Wall account is suspended.");
@@ -192,6 +240,17 @@ Deno.serve(async(req:Request)=>{
       const result=await db.rpc("qw_ensure_reader",{p_user:uid});
       if(result.error?.code==="42501")fail(403,"Your Quote Wall account is unavailable.");
       ok(result);
+    }
+    if(action==="public_consent"){
+      if(!profile?.handle||typeof b.enabled!=="boolean")fail(403,"Create a literary profile first.");
+      const name=typeof b.name==="string"?b.name.trim():"";
+      if(b.enabled&&(!name||name.length>80||b.accepted!==true))fail(400,"Confirm your public name and permission.");
+      ok(await db.from("qw_profiles").update({public_pen_name:b.enabled?name:null}).eq("user_id",uid).eq("is_suspended",false));
+      return reply({ok:true});
+    }
+    if(action==="public_settings"){
+      const row=ok(await db.from("qw_profiles").select("public_pen_name").eq("user_id",uid).maybeSingle());
+      return reply({name:row?.public_pen_name??null});
     }
     const visiblePost=async(id:string)=>{
       if(!ok(await db.rpc("qw_post_visible",{p_viewer:uid,p_post:id})))fail(404,"Post not available.");
@@ -390,7 +449,9 @@ Deno.serve(async(req:Request)=>{
         if(!c||typeof c!=="object"||typeof c.at!=="string"||!Number.isFinite(Date.parse(c.at)))fail(400,"Invalid feed cursor.");
         before=c.at as string;beforeId=validId(c.id);
       }
-      const rows=ok(await db.rpc("qw_feed",{p_user:uid,p_before:before,p_before_id:beforeId,p_mode:mode})) as Post[];
+      const rows=ok(b.category==="poem"||b.category==="quote"
+        ?await db.rpc("qw_category_page",{p_user:uid,p_category:b.category,p_before:before,p_before_id:beforeId})
+        :await db.rpc("qw_feed",{p_user:uid,p_before:before,p_before_id:beforeId,p_mode:mode})) as Post[];
       const page=rows.slice(0,10), last=page.at(-1);
       const items=await Promise.all(page.map(async p=>({...publicPost(p,await loadContent(p)),social:await counts(p.id)})));
       return pictureReply({items,next:rows.length>10&&last?{at:last.approved_at,id:last.id}:null});
