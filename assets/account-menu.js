@@ -102,16 +102,19 @@
     return (typeof p === 'string' && /^\/[^/]/.test(p)) ? p : '';
   }
 
-  async function quoteWallActivity(session) {
+  async function quoteWallActivity(session, through) {
     var config = window.AK_SUPABASE;
     if (!quoteWallEnabled || !config?.url || !config?.publishableKey) return null;
     try {
       var response = await fetch(config.url.replace(/\/+$/, '') + '/functions/v1/quote-wall', {
         method: 'POST', cache: 'no-store',
         headers: { Authorization: 'Bearer ' + session.access_token, apikey: config.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'activity_summary' })
+        keepalive: !!through,
+        body: JSON.stringify(through ? { action: 'mark_activity', through: through } : { action: 'activity' })
       });
-      return response.ok ? await response.json() : null;
+      if (!response.ok) return null;
+      var result = await response.json();
+      return through ? result : {unread:result.unread,through:result.through,hasActivity:!!result.items?.length};
     } catch (error) { return null; }
   }
 
@@ -122,7 +125,7 @@
     Promise.allSettled([
       client.from('notifications').select('id, title, body, link, created_at')
         .order('created_at', { ascending: false }).limit(50),
-      client.from('notification_reads').select('notification_id')
+      client.from('notification_reads').select('notification_id').eq('user_id',session.user.id)
     ]).then(function (results) {
       var notifs = results[0].value?.data || [];
       var read = new Set((results[1].value?.data || []).map(function (row) { return row.notification_id; }));
@@ -155,6 +158,43 @@
     panel.querySelector('.dashbell-list').prepend(literaryItem);
     var literary = null;
     var locallyUpdated = false;
+    var saving = false, marking = false;
+    var retry = document.createElement('small');
+    retry.setAttribute('role', 'status');
+    panel.appendChild(retry);
+    async function markShown() {
+      if (!panel.hidden && unread.length && !saving) {
+        saving = true;
+        var rows = unread.map(function (notice) { return { user_id: uid, notification_id: notice.id }; });
+        try {
+          var result = await client.from('notification_reads').upsert(rows, {
+            onConflict: 'user_id,notification_id', ignoreDuplicates: true
+          });
+          if (result.error) throw result.error;
+          unread = [];
+          panel.querySelectorAll('.dashbell-item.is-unread').forEach(function (item) {
+            if (item !== literaryItem) item.classList.remove('is-unread');
+          });
+          updateIndicator();
+        } catch (_) { retry.textContent = 'Could not save. Reopen notifications to retry.'; }
+        finally { saving = false; }
+      }
+      if (!panel.hidden && literary?.unread && literary.through && !marking) {
+        marking = true;
+        var shown = literary;
+        try {
+          var current = await window.akAuth.session();
+          if (current?.user?.id !== uid) return;
+          var saved = await quoteWallActivity(current, shown.through);
+          if (!saved?.ok) throw Error();
+          if (literary === shown) {
+            literary = { unread: 0, hasActivity: true };
+            updateIndicator();
+          }
+        } catch (_) { retry.textContent = 'Could not save. Reopen notifications to retry.'; }
+        finally { marking = false; }
+      }
+    }
 
     function updateIndicator() {
       var literaryUnread = literary?.unread || 0;
@@ -179,6 +219,7 @@
       if (locallyUpdated) return;
       literary = activity;
       updateIndicator();
+      if (!panel.hidden) markShown();
     });
     document.addEventListener('ak:quote-wall-activity', function (event) {
       if (!quoteWallEnabled) return;
@@ -193,12 +234,9 @@
       var open = panel.hidden;
       panel.hidden = !open;
       bell.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open && unread.length) {
-        var rows = unread.map(function (notice) { return { user_id: uid, notification_id: notice.id }; });
-        client.from('notification_reads').insert(rows).then(function () {}, function () {});
-        unread = [];
-        panel.querySelectorAll('.dashbell-item.is-unread').forEach(function (item) { item.classList.remove('is-unread'); });
-        updateIndicator();
+      if (open) {
+        retry.textContent = '';
+        markShown();
       }
     });
     document.addEventListener('click', function (ev) {
