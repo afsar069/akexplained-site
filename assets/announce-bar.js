@@ -46,14 +46,21 @@
     return bar;
   }
 
+  // All audiences use the approved thin, bold upgrade ticker. Duplicate the
+  // message for a seamless loop; expose it to assistive technology only once.
+  function tickerInner(message, href) {
+    var tag = href ? 'a' : 'span';
+    return '<' + tag + ' class="site-ann-upgrade-link"' +
+      (href ? ' href="' + esc(href) + '"' : '') + '>' +
+      '<span class="site-ann-upgrade-window"><span class="site-ann-upgrade-track"><span>' + message + '</span>' +
+      '<span aria-hidden="true">' + message + '</span></span></span></' + tag + '>';
+  }
   function daysInner(n) {
     return '<b>' + n + '</b> ' + (n === 1 ? 'day' : 'days') + ' left';
   }
   function trialInner(n) {
-    return '<span class="site-ann-badge">Free trial</span>' +
-      '<span class="site-ann-days">' + daysInner(n) + '</span>' +
-      '<span class="site-ann-msg">Every paid test is open to you.</span>' +
-      '<a class="site-ann-link" href="/quizzes/mock-tests/">Browse tests</a>';
+    return tickerInner('Free trial · <span class="site-ann-days">' + daysInner(n) +
+      '</span> · Every paid test is open to you. · Browse tests', '/quizzes/mock-tests/');
   }
   function watchTrial(end, onEnd) {
     var bar, timer, displayedDays;
@@ -68,8 +75,8 @@
         return;
       }
       var days = Math.ceil(remaining / DAY_MS);
-      if (!bar) bar = insertBar(trialInner(days));
-      else if (days !== displayedDays) bar.querySelector('.site-ann-days').innerHTML = daysInner(days);
+      if (!bar) bar = insertBar(trialInner(days), 'site-ann-trial');
+      else if (days !== displayedDays) bar.querySelectorAll('.site-ann-days').forEach(function (node) { node.innerHTML = daysInner(days); });
       displayedDays = days;
       // Wake when the displayed day changes, including at the exact expiry.
       timer = setTimeout(tick, remaining - (days - 1) * DAY_MS);
@@ -81,21 +88,14 @@
   }
   function annInner(a) {
     var hasLink = !!(a.link_url && safePath(a.link_url));
-    if (document.documentElement.classList.contains('ak-android') && hasLink) {
-      var msg = String(a.message || '');
-      var lbl = String(a.link_label || '').trim();
-      var suffix = (lbl && msg.toLowerCase().indexOf(lbl.toLowerCase()) === -1)
-        ? ' \u00b7 <span class="site-ann-cta">' + esc(lbl) + '</span>' : '';
-      return '<a class="site-ann-link site-ann-full-link" href="' + esc(a.link_url) + '">' + esc(msg) + suffix + '</a>';
-    }
-    var link = (hasLink && a.link_label)
-      ? '<a class="site-ann-link" href="' + esc(a.link_url) + '">' + esc(a.link_label) + '</a>' : '';
-    return '<span class="site-ann-msg site-ann-msg-wide">' + esc(a.message) + '</span>' + link;
+    var msg = String(a.message || '');
+    var lbl = String(a.link_label || '').trim();
+    var suffix = hasLink && lbl && msg.toLowerCase().indexOf(lbl.toLowerCase()) === -1
+      ? ' · ' + esc(lbl) : '';
+    return tickerInner(esc(msg) + suffix, hasLink ? a.link_url : null);
   }
   function showUpgrade() {
-    insertBar('<a class="site-ann-upgrade-link" href="' + UPGRADE_PATH + '">' +
-      '<span class="site-ann-upgrade-window"><span class="site-ann-upgrade-track"><span>' + UPGRADE_MESSAGE + '</span>' +
-      '<span aria-hidden="true">' + UPGRADE_MESSAGE + '</span></span></span></a>', 'site-ann-upgrade');
+    insertBar(tickerInner(UPGRADE_MESSAGE, UPGRADE_PATH), 'site-ann-upgrade');
   }
 
   function showAfterTrial(client, userId, showAnnouncement) {
