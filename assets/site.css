@@ -1480,6 +1480,17 @@ summary.ptbtn::-webkit-details-marker{display:none}
   .pagehead-practice h1{max-width:calc(var(--head-w) * .44)}
 }
 @media print{.pagehead-practice::before{display:none}}
+
+/* Test setup only: keep titles, remove the decorative painting and its reserved height.
+   Hub pages, Daily Quiz, article artwork and dedicated review routes are unchanged. */
+main.cbt:has([data-cbt]:not([data-mode="review"]):is([data-set],[data-custom])) .pagehead-practice{
+  --head-pic:none;min-height:0;background-image:none;
+}
+main.cbt:has([data-cbt]:not([data-mode="review"]):is([data-set],[data-custom])) .pagehead-practice::before{
+  content:none;background:none;display:none;
+}
+main.cbt:has([data-cbt]:not([data-mode="review"]):is([data-set],[data-custom])) .pagehead-practice :is(h1,.lede){max-width:none}
+
 .pagehead-daily .eyebrow{color:var(--body);letter-spacing:.24em}
 .pagehead-daily h1{
   font-size:clamp(2.5rem,6.2vw,4.3rem);line-height:1.04;font-weight:700;
