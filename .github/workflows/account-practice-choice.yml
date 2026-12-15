@@ -10,6 +10,8 @@ on:
       - 'tools/adaptive-tracking/notebook-paper-browser.test.mjs'
       - 'assets/announce-bar.js'
       - 'assets/site.css'
+      - '_includes/mcq-aside.njk'
+      - 'tools/clear-progress-browser.test.mjs'
       - 'assets/android-home.css'
       - 'tools/announcement-bar-browser.test.mjs'
       - 'assets/adaptive-release.js'
@@ -40,6 +42,7 @@ jobs:
         run: |
           node --check tools/adaptive-tracking/phase6-notebook-ui.mjs
           node tools/adaptive-tracking/notebook-paper-browser.test.mjs
+          node tools/clear-progress-browser.test.mjs
           node --check assets/announce-bar.js
           node tools/announcement-bar-browser.test.mjs
           node --check assets/adaptive-release.js
