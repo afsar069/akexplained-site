@@ -14,10 +14,11 @@
    THE LAYOUT (owner's, updated 2026-11-27)
      1  Welcome header
      2  six tiles in one line  (courses, questions, marks, average, streak, progress)
+        Web overview adds the activity chart and saved practice shortcuts here.
      3  Your rank  |  Today's activity            (two cards, two tiles each)
      4  Your daily streak      (two tiles + the week line)
      5  Top students
-     6  Your level in English literature (five stages)
+     6  English and World literature levels (five stages per journey)
      7  Progress by British age  |  Progress by topic   (five rows each, links open the full page)
      8  Your strengths  |  Areas to improve            (five rows each)
      9  Performance trend  |  Your next goal
@@ -118,7 +119,7 @@
         if (page.length) minId = page[page.length - 1].id;
         var all = total >= 0 && rows.length >= total;
         if (!page.length || all || rows.length >= MAX_ROWS) {
-          return { rows: rows, truncated: total >= 0 && rows.length < total };
+          return { rows: rows, truncated: total >= 0 ? rows.length < total : rows.length >= MAX_ROWS };
         }
         return next();
       });
@@ -156,11 +157,11 @@
       });
   }
 
-  // The ranking: top students and where the caller stands. One RPC (public.leaderboard,
-  // SECURITY DEFINER — the only cross-student read there is). null if it is not available
-  // (migration not run, or the call failed), and then the rank/top-student cards stay hidden.
-  function loadBoard(client) {
-    return client.rpc('leaderboard').then(function (res) {
+  // The ranking: top students and where the caller stands. All-time RPC (public.leaderboard,
+  // SECURITY DEFINER — the weekly function follows the same restricted response shape). null if it is not available
+  // (migration not run, or the call failed). The web dashboard can still show the other period.
+  function loadBoard(client, weekly) {
+    return client.rpc(weekly ? 'dashboard_weekly_leaderboard' : 'leaderboard').then(function (res) {
       if (res && !res.error && res.data) return res.data;
       return null;
     }, function () { return null; });
@@ -500,11 +501,17 @@
      When a PNG is ready, put it in /assets/dash/ and name it here, for
      example: courses: 'courses.png'. Nothing else needs to change. Keep the
      pictures square and small (about 96x96), with a see-through background. */
+  var overview = !document.documentElement.classList.contains('ak-android') && window.akDashboardOverview;
   var ART_DIR = '/assets/dash/';
   var KPI_ART = {
     courses: '', questions: '', correct: '', average: '', streak: '', progress: '',
     rank: '', rankacc: '', today: '', todayok: '', week: '', trend: '', goal: ''
   };
+
+  if (overview) Object.assign(KPI_ART, {
+    courses: 'courses.webp', questions: 'questions.webp', correct: 'marks.webp',
+    average: 'average.webp', streak: 'streak.webp', progress: 'progress.webp'
+  });
 
   function art(key, fallback) {
     var file = KPI_ART[key];
@@ -676,21 +683,27 @@
         kpi('is-ink', art('courses', icon(IC_BOOKS)), fmt((ctx.exams || []).length), 'Enrolled courses',
           main ? 'Main: ' + main.name : 'Pick a path on My Account') +
         quizTile +
-        kpi('is-ok', art('correct', icon(IC_CHECK)), fmt(s.marks), 'Marks', 'One mark for each question you got right') +
+        kpi('is-ok', art('correct', icon(IC_CHECK)), fmt(s.marks), 'Marks', overview ? 'Out of ' + fmt(s.unique) + (s.unique === 1 ? ' question' : ' questions') : 'One mark for each question you got right') +
         kpi('is-gold', art('average', icon(IC_TARGET)), acc + '%', 'Average score', accSub) +
         kpi('is-gold', art('streak', icon(IC_FLAME)), fmt(k.run), 'Day streak',
           k.run ? 'Days in a row' : 'Answer one question today') +
         kpi('is-ok', art('progress', icon(IC_UP)), (B ? B.pct + '%' : '—'), 'Overall progress',
           B ? B.cleared + ' of ' + B.total + ' ages cleared' : 'We could not load the syllabus') +
         '</div>' +
-        (ctx.truncated ? '<p class="small dashnote">These figures use your latest ' + fmt(MAX_ROWS) + ' answers.</p>' : '');
+        (ctx.truncated ? '<p class="small dashnote">' + (ctx.history ? 'Topic, level and weekly score details use your latest ' : 'These figures use your latest ') + fmt(MAX_ROWS) + ' answers.</p>' : '');
     }
+  });
+
+  addSection({
+    id: 'activity', order: 15, title: '', needs: 'attempts', bare: true,
+    render: function () { return overview ? overview.activity() : ''; }
   });
 
   // Row 3, left — your rank on the all-ages ranking (leaderboard RPC).
   addSection({
     id: 'rank', order: 20, title: 'Your rank', needs: 'attempts', col: 'half',
     render: function (ctx) {
+      if (ctx.periodRanks) return overview.ranks(ctx, {ordinal: ordinal, fmt: fmt});
       var b = ctx.board;
       if (!b || !b.you) return '';            // RPC not available: hide quietly
       var you = b.you, min = (b.min_questions != null ? b.min_questions : 1);
@@ -736,6 +749,7 @@
     id: 'streak', order: 30, title: 'Your daily streak', needs: 'attempts',
     render: function (ctx) {
       var k = computeStreak(ctx.stats.days, ctx.now);
+      if (overview) return overview.streak(k, fmt);
       var names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
       var full = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
       var grid = '<div class="dashweek">' +
@@ -917,7 +931,12 @@
   addSection({
     id: 'board', order: 35, title: 'Top students', needs: 'attempts',
     render: function (ctx) {
-      var b = ctx.board;
+      if (ctx.periodRanks) return overview.leaders(ctx, renderLeaders);
+      return renderLeaders(ctx.board);
+    }
+  });
+
+  function renderLeaders(b) {
       if (!b) return '';                                  // RPC not available: hide quietly
       var board = b.board || [];
       var min = (b.min_questions != null ? b.min_questions : 1);
@@ -954,8 +973,7 @@
           ? '<b>You are ' + esc(ordinal(you.rank)) + ' of ' + fmt(b.total_ranked || you.rank) + '</b>' : '') +
         '</div>';
       return cards + foot;
-    }
-  });
+  }
 
   // Row 9, left — how your accuracy has moved, week by week. Real weekly
   // buckets from your answers; nothing is smoothed or guessed.
@@ -1088,6 +1106,7 @@
         : '';
       var extra = [];
       picked.forEach(function (e) { (PATH_LINKS[e.id] || []).forEach(function (l) { extra.push(l); }); });
+      if (overview) return '<div class="dashstrip study-shortcuts">' + pathRow + overview.shortcuts(extra, QUICK_LINKS, esc) + '</div>';
       var quickRow = '<div class="dashstrip-row">' +
         '<span class="dashstrip-lbl">Go straight to</span>' +
         '<span class="dashstrip-items">' + extra.concat(QUICK_LINKS).map(function (l) {
@@ -1126,6 +1145,8 @@
     var next = !ctx.attemptsError && ctx.british && ctx.british.ages.filter(function (a) { return !a.cleared; })[0];
     var href = next && !fresh ? '/quizzes/daily/' + next.slug + '/' : '/quizzes/daily/';
     var action = next && !fresh ? 'Practise ' + next.name : fresh ? 'Start a Daily Quiz' : 'Explore Daily Quizzes';
+    if (overview) return overview.welcome({name: name, fresh: fresh, primary: primary, href: href, action: action,
+      picture: picUrl(ctx.photo, ctx.avatar), fallback: avaUrl(ctx.avatar), stats: ctx.stats, failed: ctx.attemptsError, esc: esc});
     var avatar = picUrl(ctx.photo, ctx.avatar);
     var avatarFallback = avaUrl(ctx.avatar);
     return '<section class="dashhero" aria-labelledby="dashWelcomeTitle">' +
@@ -1182,7 +1203,7 @@
     // Work out every card first, so an empty one never leaves a hole in a pair.
     var made = [];
     sections.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (def) {
-      if (def.needs === 'attempts' && !hasAttempts && !(ctx.board && ctx.board.schema_version === 1 && (def.id === 'rank' || def.id === 'board'))) return;
+      if (def.needs === 'attempts' && !hasAttempts && !((ctx.periodRanks || (ctx.board && ctx.board.schema_version === 1)) && (def.id === 'rank' || def.id === 'board'))) return;
       var body = '';
       try { body = def.render(ctx) || ''; } catch (e) { body = ''; }    // one broken section never breaks the page
       if (!body) return;
@@ -1363,7 +1384,7 @@
     var rankingStaged = view === 'main' && root.hasAttribute('data-adaptive-ranking-staging') &&
       window.akRankingStaging && window.akRankingStaging.enabled === true;
     var changed = false, analytics = null, rankingClient = null;
-    if (release || staged || rankingStaged) {
+    if (release || staged || rankingStaged || (overview && view === 'main')) {
       if (!auth.client.auth || typeof auth.client.auth.onAuthStateChange !== 'function') {
         root.textContent = 'Could not verify your account. Reload to try again.'; return;
       }
@@ -1411,6 +1432,10 @@
       }
     }, function () { /* keep the quick name */ });
 
+    ctx.periodRanks = !!(overview && view === 'main' && !rankingStaged && !user.is_anonymous);
+    var pWeekly = ctx.periodRanks ? loadBoard(client, true).then(function (b) {
+      if (!changed && b && b.you && Array.isArray(b.board)) ctx.weekly = b;
+    }) : null;
     var pBoard = (rankingStaged ? (async function () {
       rankingClient = await window.akRankingStaging.createClient();
       if (changed || !rankingClient) { if (rankingClient) rankingClient.invalidate(); return null; }
@@ -1441,7 +1466,16 @@
       function () { ctx.exams = []; }
     );
 
-    Promise.all([pAttempts, pExams, pName, pBoard, pSyl, pRuns]).then(function () {
+    var pHistory = pAttempts.then(function () {
+      if (changed || !overview || !ctx.truncated || view !== 'main') return;
+      return client.rpc('dashboard_activity_history', {p_zone: Intl.DateTimeFormat().resolvedOptions().timeZone})
+        .then(function (res) {
+          if (!changed && !res.error && Array.isArray(res.data) && res.data.length)
+            overview.applyHistory(ctx, res.data, dayKey);
+        });
+    }).catch(function () { /* Retain the explicit latest-answers notice and hide incomplete periods. */ });
+
+    Promise.all([pHistory, pExams, pName, pBoard, pWeekly, pSyl, pRuns]).then(function () {
       if (changed) return;
       try { ctx.british = computeBritish(ctx.rows, ctx.syllabus); } catch (e) { ctx.british = null; }
       try { ctx.world = computeBritish(ctx.rows, ctx.syllabusWorld); } catch (e) { ctx.world = null; }
@@ -1459,7 +1493,10 @@
           rankSection.appendChild(rankNote);
         }
       }
-      if (view === 'main') enhanceDashboard(root);
+      if (view === 'main') {
+        if (overview) overview.mount(root, ctx, {stamp: stamp, pct: pct, fmt: fmt});
+        enhanceDashboard(root);
+      }
       if (staged) {
         (async function () {
           try {
