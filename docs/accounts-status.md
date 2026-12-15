@@ -1,5 +1,11 @@
 # Accounts / database / auth — where things stand
 
+## Web dashboard orbit update
+
+December 15, 2026. [PR #409](https://github.com/afsar069/akexplained-site/pull/409) from `feature/dashboard-v3` at `764947e` merged as [e512521](https://github.com/afsar069/akexplained-site/commit/e512521771efdc18dddaea0da20ab29eeb184416). Cloudflare confirmed this production deployment on akexplained.com and www.akexplained.com. In `assets/dashboard-overview.css` and `assets/dashboard-overview.js`, the six lights pass in front of the portrait on roughly 6% narrower orbits. The lines remain behind the photo. Top students no longer mounts the animated trophy. Ranking and account data are unchanged.
+
+The production build, 157,586 internal reference checks, `tools/test-last-result.cjs` and Cloudflare preview passed. Local Chromium with a sample profile verified complete orbits, foreground crossings, the clickable profile, pause, both standings and no trophy requests at 320, 390, 1024 and 1490 px. No real account was used. No further deployment step or pending CI for this update.
+
 ## Web dashboard release
 
 December 15, 2026. The owner approved publication of V4 with the welcome portrait moved to the right. The `feature/dashboard-v3` branch includes [#406](https://github.com/afsar069/akexplained-site/pull/406). [49157d8](https://github.com/afsar069/akexplained-site/commit/49157d83d2277f7debe62bc95c36be6f604a22a2) updates `assets/dashboard-overview.js` and `assets/dashboard-overview.css` with the original left greeting, a linked student photo or avatar, three sparkling orbits, pause support and a reduced-motion layout.
