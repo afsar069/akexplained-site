@@ -3,9 +3,9 @@ const el=id=>document.getElementById(id),status=el('qw-service-status');
 let session=null,cursor=null,requestId=null,requestSignature=null,loading=false,joined=false,joinTerms=null,mode='all',discussionPost=null,parentId=null,critiqueOffset=null,critiqueRetry=null;
 let publisher=null;
 const signedIn=()=>!!session?.access_token;
-function askLogin(id){
+function askLogin(id,workPath){
  const dialog=el('qw-signin');
- const url=new URL(location.href);
+ const url=new URL(workPath||location.href,location.origin);
  if(id){url.searchParams.set('post',id);}
  el('qw-signin-link').href='/login/?next='+encodeURIComponent(url.pathname+url.search);
  if(!dialog.open)dialog.showModal();
@@ -54,6 +54,7 @@ function picture(person,small=false){
  const image=element('img',undefined,small?'qw-mini-avatar':'qw-avatar');
  image.alt='';image.decoding='async';
  const auth=window.akAuth;
+ if(!auth?.avatarUrl||!auth?.pictureUrl){image.src='/assets/logo.png';return image;}
  const fallback=auth.avatarUrl(person.avatar_id);
  image.src=auth.pictureUrl(person.photo_path,person.avatar_id);
  image.addEventListener('error',()=>{image.src=fallback;},{once:true});
@@ -78,7 +79,7 @@ function socialBar(p){
  const share=railButton('share','Share or download',null,()=>openShare(p));
  row.append(star,comment,repost,share);return row;
 }
-function authorBar(p){const a=element('div',undefined,'qw-author-bar'),who=actionButton('',()=>openWriter(p.author_id,p.author_id?null:p.handle));who.className='qw-writer-button';who.append(picture(p),element('span',p.display_name,'qw-writer-name'));a.append(who);if(!signedIn()||p.author_id!==session.user.id){let following=!!p.social?.following;const f=actionButton(following?'Following':'+ Follow',async b=>{const d=await call('follow',{userId:p.author_id,enabled:!following});following=d.following;b.textContent=following?'Following':'+ Follow';});f.className='qw-follow';a.append(f);}const more=actionButton('⋯',async()=>{if(!signedIn())return askLogin(p.id);const choice=window.prompt('Type report or block','report');if(choice==='report')await report('post',p.id);else if(choice==='block'&&p.author_id!==session?.user?.id&&window.confirm('Block this writer?')){await call('block',{userId:p.author_id,enabled:true});closeWriter();show('qw-single-post',false);show('qw-discussion',false);discussionPost=null;await loadFeed(true);}});more.className='qw-post-more';more.setAttribute('aria-label','Report or block');a.append(more);return a;}
+function authorBar(p){const a=element('div',undefined,'qw-author-bar'),who=actionButton('',()=>openWriter(p.author_id,p.author_id?null:p.handle));who.className='qw-writer-button';who.append(picture(p),element('span',p.display_name,'qw-writer-name'));a.append(who);if(!signedIn()||p.author_id!==session.user.id){let following=!!p.social?.following;const f=actionButton(following?'Following':'+ Follow',async b=>{if(!signedIn())return askLogin(p.id);const d=await call('follow',{userId:p.author_id,enabled:!following});following=d.following;b.textContent=following?'Following':'+ Follow';});f.className='qw-follow';a.append(f);}const more=actionButton('⋯',async()=>{if(!signedIn())return askLogin(p.id);const choice=window.prompt('Type report or block','report');if(choice==='report')await report('post',p.id);else if(choice==='block'&&p.author_id!==session?.user?.id&&window.confirm('Block this writer?')){await call('block',{userId:p.author_id,enabled:true});closeWriter();show('qw-single-post',false);show('qw-discussion',false);discussionPost=null;await loadFeed(true);}});more.className='qw-post-more';more.setAttribute('aria-label','Report or block');a.append(more);return a;}
 function paintDiscussion(){
  const input=el('qw-critique-text'),n=countWords(input.value);
  el('qw-discussion-label').textContent=parentId?'Write a reply':'Write a comment';
@@ -399,8 +400,9 @@ async function start(){
  if(d.suspended||(d.profile&&!joined)){say('This Quote Wall account is unavailable.');return;}
  el('qw-submit').disabled=!joined;el('qw-new').disabled=false;el('qw-menu').disabled=false;
  if(el('mp-wall')){
+  if(publisher){publisher.updateProfile(d,joined);return;}
   const {setup}=await import('./publisher.mjs');
-  publisher=setup({call,postCard,session,joined,status:d,askLogin,openToolSheet,loadActivity,loadMine,loadProfile,openWriter,say,viewer});
+  publisher=setup({call,postCard,session,joined,status:d,iconNode,askLogin,openToolSheet,loadActivity,loadMine,loadProfile,openWriter,say,viewer});
  }
  show('qw-feed-panel',true);say('');document.body.classList.add('qw-ready');await loadFeed(true);
  const params=new URLSearchParams(location.search);
@@ -421,7 +423,7 @@ el('qw-submit').onclick=()=>run(el('qw-submit'),async()=>{
  const d=await call('submit',{category,text:v.text,theme,authorCredit:credit.name,id:requestId});
  say(d.status==='approved'?'Published.':'Post unavailable.');
  requestId=null;requestSignature=null;creditField.value='';paintComposerByline();
- el('qw-text').value='';el('qw-text').dispatchEvent(new Event('input'));show('qw-compose',false);await loadFeed(true);
+ el('qw-text').value='';el('qw-text').dispatchEvent(new Event('input'));show('qw-compose',false);if(publisher)publisher.published();else await loadFeed(true);
 });
 el('qw-more').onclick=()=>run(el('qw-more'),()=>loadFeed(false));el('qw-refresh').onclick=()=>run(el('qw-refresh'),loadMine);el('qw-review-refresh').onclick=()=>run(el('qw-review-refresh'),async()=>{await Promise.all([loadAdmin(true),loadQueue(),loadSocialQueue()]);});
 el('qw-clean-storage').onclick=()=>run(el('qw-clean-storage'),async()=>{

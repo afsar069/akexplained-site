@@ -110,6 +110,7 @@ module.exports = function (eleventyConfig) {
   // only allowed to look after part of the site.
   eleventyConfig.addPassthroughCopy("manifest.webmanifest");
   eleventyConfig.addPassthroughCopy("sw.js");
+  eleventyConfig.addPassthroughCopy("_routes.json");
   eleventyConfig.addPassthroughCopy("offline.html");
   // The Play Store app (owner, 2026-12-03): assetlinks.json proves the app and
   // the website belong to the same owner, so the app opens with no browser bar.

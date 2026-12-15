@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/publisher", "/publish-with-us/read/*"],
+  "exclude": []
+}

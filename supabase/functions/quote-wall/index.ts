@@ -9,7 +9,7 @@ const ENABLED = Deno.env.get("QUOTE_WALL_ENABLED") === "true";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HEADERS = {"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin"};
 class HttpError extends Error { constructor(public status:number,message:string){super(message);} }
-const fail=(status:number,message:string):never=>{throw new HttpError(status,message);};
+function fail(status:number,message:string):never {throw new HttpError(status,message);}
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...HEADERS,"Content-Type":"application/json; charset=utf-8"}});
 function validId(v:unknown):string { if(typeof v!=="string"||!UUID.test(v))fail(400,"Invalid ID.");return v as string; }
 async function readBody(req:Request):Promise<Record<string,unknown>>{
@@ -79,11 +79,11 @@ async function guest(b:Record<string,unknown>){
   if(action==="find_writers"){
     const query=typeof b.query==="string"?b.query.trim().replace(/^@/,""):"";
     if(!/^[a-z0-9_]{2,30}$/i.test(query))fail(400,"Enter at least two letters of the handle.");
-    const rows=ok(await db!.from("qw_public_writers").select("display_name,handle").ilike("handle","%"+query.replaceAll("_","\\_")+"%").order("handle").range(offset,offset+20));
+    const rows=ok(await db!.from("qw_public_writers").select("display_name,handle").ilike("handle","%"+query.replaceAll("_","\\_")+"%").order("handle").range(offset,offset+20))??[];
     return reply({items:rows.slice(0,20),next:rows.length>20?offset+20:null});
   }
   if(action==="critiques"){
-    const rows=ok(await db!.from("qw_public_discussion").select("id,parent_id,display_name,body").eq("post_id",validId(b.id)).order("created_at").order("id").range(offset,offset+20));
+    const rows=ok(await db!.from("qw_public_discussion").select("id,parent_id,display_name,body").eq("post_id",validId(b.id)).order("created_at").order("id").range(offset,offset+20))??[];
     return reply({items:rows.slice(0,20),next:rows.length>20?offset+20:null});
   }
   if(action!=="feed"&&action!=="writer_posts"&&action!=="get_post")fail(403,"Please sign in.");
@@ -159,10 +159,10 @@ Deno.serve(async(req:Request)=>{
           return {...row,...writer,...content};
         }));
       }else if(kind==="critique"){
-        items=ok(await db.from("qw_critiques").select("id,post_id,author_id,parent_id,body,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20));
+        items=ok(await db.from("qw_critiques").select("id,post_id,author_id,parent_id,body,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("id").range(offset,offset+20))??[];
         items=await Promise.all(items.map(async (row:any)=>({...row,...ok(await db.from("qw_profile_details").select("display_name,handle").eq("user_id",row.author_id).maybeSingle())})));
       }else if(kind==="repost"){
-        items=ok(await db.from("qw_reposts").select("post_id,user_id,thoughts,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("post_id").order("user_id").range(offset,offset+20));
+        items=ok(await db.from("qw_reposts").select("post_id,user_id,thoughts,status,created_at").in("status",["approved","pending"]).order("created_at",{ascending:false}).order("post_id").order("user_id").range(offset,offset+20))??[];
       }else fail(400,"Invalid content type.");
       return reply({items:items.slice(0,20),next:items.length>20?offset+20:null});
     }
@@ -296,7 +296,7 @@ Deno.serve(async(req:Request)=>{
       if(r.error?.code==="P0001")fail(429,"Daily critique and reply limit reached.");
       if(r.error?.code==="23505")fail(409,"Submission ID already used.");
       if(r.error?.code==="42501")fail(404,"Discussion is unavailable.");
-      ok(r);const saved=ok(await db.from("qw_critiques").select("status").eq("id",id).eq("author_id",uid).single());return pictureReply({id,status:saved.status,social:await counts(post)},201);
+      ok(r);const saved=ok(await db.from("qw_critiques").select("status").eq("id",id).eq("author_id",uid).single());if(!saved)fail(503,"Comment unavailable.");return pictureReply({id,status:saved.status,social:await counts(post)},201);
     }
     if(action==="critique_star"){
       const id=validId(b.id),on=enabled();
@@ -375,7 +375,7 @@ Deno.serve(async(req:Request)=>{
     }
     if(action==="wall_reposts"){
       const target=b.userId==null?uid:validId(b.userId);await visibleUser(target);
-      const rows=ok(await db.from("qw_reposts").select("post_id,thoughts,status,created_at").eq("user_id",target).in("status",target===uid?["approved","pending"]:["approved"]).order("created_at",{ascending:false}).limit(20));
+      const rows=ok(await db.from("qw_reposts").select("post_id,thoughts,status,created_at").eq("user_id",target).in("status",target===uid?["approved","pending"]:["approved"]).order("created_at",{ascending:false}).limit(20))??[];
       const items=[];
       for(const r of rows){
         if(!ok(await db.rpc("qw_post_visible",{p_viewer:uid,p_post:r.post_id})))continue;
