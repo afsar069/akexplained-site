@@ -95,6 +95,20 @@ try {
   await student.setViewportSize({width:1280,height:900});
   await checkTestHeader(student);
   await student.setViewportSize({width:390,height:820});
+  // Inspect built PYQ/mock headers without starting tests or calling any API.
+  const headerPage = await context.newPage();
+  await headerPage.route('**/*',r=>r.request().resourceType()==='script'?r.abort():r.fallback());
+  for(const url of ['/exams/net/english-pyqs/2013-june-paper-ii/','/exams/up-tgt/mock-tests/test-1/']){
+    await headerPage.goto(site+url);
+    await checkTestHeader(headerPage);
+    await headerPage.setViewportSize({width:1280,height:900});
+    await checkTestHeader(headerPage);
+    await headerPage.setViewportSize({width:390,height:820});
+  }
+  await headerPage.setViewportSize({width:1280,height:900});
+  await headerPage.goto(site+'/quizzes/mcq/');
+  assert.ok((await headerPage.locator('.pagehead-practice').first().evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).includes('daily-header'));
+  await headerPage.close();
   assert.deepEqual(trace,['history','instantResume']);
   await student.locator('#cbtPlanN').fill('20');
   await student.locator(option).click();
