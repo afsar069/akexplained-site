@@ -1,6 +1,6 @@
 # Accounts / database / auth — where things stand
 
-**December 15, 2026.** [Quiz sound pack v2](android-app.md#quiz-sounds-for-the-website-and-android-app) is saved on the local work branch. Live quizzes, scoring and account data are unchanged.
+**December 15, 2026.** [Web test results V3](android-app.md#web-test-results-v3) passed local production-mode and browser checks on `feature/result-v3`. The owner requested publication. Account saving, exam access and the Android layout remain separate.
 
 **December 14, 2026. Advanced Admin Analytics is live.** [PR #401](https://github.com/afsar069/akexplained-site/pull/401) added a read-only report above the [Students list](https://akexplained.com/admin/students/). Only the approved owner with current admin membership can read it. It covers completed account practice. Saving is still optional. [Release checks](adaptive-tracking-phase8.md#december-14-admin-release) · [Operating instructions](adaptive-tracking-phase12-runbook.md#operating-admin-analytics).
 

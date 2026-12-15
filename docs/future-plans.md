@@ -1,6 +1,6 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-**Quiz audio** — [Six approved sounds for web and Android](android-app.md#quiz-sounds-for-the-website-and-android-app) are saved and browser-tested locally. Playback and deployment are pending.
+**December 15, 2026.** [Web test results V3](android-app.md#web-test-results-v3) passed local production-mode and browser checks on `feature/result-v3`. The owner requested publication. Account saving, exam access and the Android layout remain separate.
 
 **December 14, 2026. Advanced Admin Analytics is live.** [PR #401](https://github.com/afsar069/akexplained-site/pull/401) added a read-only report above the [Students list](https://akexplained.com/admin/students/). Only the approved owner with current admin membership can read it. It covers completed account practice. Saving is still optional. [Release checks](adaptive-tracking-phase8.md#december-14-admin-release) · [Operating instructions](adaptive-tracking-phase12-runbook.md#operating-admin-analytics).
 
