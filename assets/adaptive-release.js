@@ -41,7 +41,7 @@
               border-radius:16px;text-align:left}
             .ak-account-choice .ak-choice-title{margin:0;text-align:center;font-size:1.12rem;font-weight:700}
             .ak-account-choice .ak-choice-save,.ak-account-choice button.ak-choice-local{
-              box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;
+              box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
               width:100%;min-height:72px;padding:9px 12px;margin:0;border:0;border-radius:12px;
               font:inherit;font-size:1rem;font-weight:700;line-height:1.35;text-align:center;
               text-decoration:none;color:#fff;background:#247448;cursor:pointer;
