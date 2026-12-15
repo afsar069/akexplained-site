@@ -47,7 +47,7 @@ window.akDashboardOverview = (function () {
     <div class="study-scene">
       <div class="study-sky" aria-hidden="true">${stars}</div>
       <div class="study-atom">
-        ${'<span class="study-track" aria-hidden="true"><i></i><i></i></span>'.repeat(3)}
+        ${'<span class="study-track" aria-hidden="true"><span class="study-satellites"><i></i><i></i></span></span>'.repeat(3)}
         <a href="/account/" class="study-portrait" aria-label="My profile">
           <img src="${esc(picture)}" data-fallback="${esc(fallback)}" alt="" width="180" height="180">
         </a>
@@ -407,12 +407,6 @@ window.akDashboardOverview = (function () {
       else hero.after(panel);
     }
     if (hub) mountChart(hub.querySelector('.activity-card'), ctx, helpers);
-    const board = root.querySelector('[data-section="board"] .acctcard-head');
-    if (board)
-      board.insertAdjacentHTML(
-        'beforeend',
-        '<div class="dashwelcome-trophy" aria-hidden="true"><img alt="" src="/assets/animations/dashboard-trophy-turn.webp"><span class="dashwelcome-trophy-player"></span></div>',
-      );
     const tabs = root.querySelectorAll('.study-periods button');
     tabs.forEach((btn, i) =>
       btn.addEventListener('click', () => {
