@@ -1,5 +1,13 @@
 # Accounts / database / auth — where things stand
 
+## Web dashboard release
+
+December 15, 2026. The owner approved publication of V4 with the welcome portrait moved to the right. The `feature/dashboard-v3` branch includes [#406](https://github.com/afsar069/akexplained-site/pull/406). [49157d8](https://github.com/afsar069/akexplained-site/commit/49157d83d2277f7debe62bc95c36be6f604a22a2) updates `assets/dashboard-overview.js` and `assets/dashboard-overview.css` with the original left greeting, a linked student photo or avatar, three sparkling orbits, pause support and a reduced-motion layout.
+
+- Supabase migration `20261215083651_dashboard_weekly.sql` was applied after two local passes in one disposable PostgreSQL database. The two public functions run as the caller. The cross-student query runs in `dashboard_private.weekly_leaderboard()` with fixed output and no user parameter. Readback confirmed authenticated execution, no anonymous grants and array results for both authenticated-role calls. The advisor check found no new issue. No student data was edited.
+- Production build with the student tools and Quote Wall flags enabled wrote 1,671 files. `tools/adaptive-tracking/phase10-link-check.py` found no broken references across 1,670 pages. `tools/test-dashboard-weekly.cjs`, `tools/test-last-result.cjs` and `tools/announcement-bar-browser.test.mjs` passed. Local Chromium checks with sample data covered the picture and avatar fallback, motion, narrow and desktop layouts, 10,040 answers, standings, failed reads, study tools, account changes and quick links. No real student account was used.
+- At this checkpoint the database is ready. Merge the tested version and confirm the production Pages deployment for [My Dashboard](https://akexplained.com/dashboard/). The V4 and V3 notes below record the earlier previews.
+
 ## Web dashboard V4
 
 December 15, 2026. Local `feature/dashboard-v3`, commit `83be602` after the V3 preview, based on [#405](https://github.com/afsar069/akexplained-site/pull/405). The owner requested revisions before publishing. No remote push, PR, CI run, database change or deployment was made for this preview.
