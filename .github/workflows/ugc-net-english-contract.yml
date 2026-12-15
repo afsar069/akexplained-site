@@ -32,5 +32,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ugc-net-english-taxonomy-snapshot
-          path: supabase/data/taxonomy-master-reference.csv
+          path: |
+            supabase/data/taxonomy-master-reference.csv
+            tools/mcq-skill/validate_mcq.py
+            tools/pyq/check_upload_file.py
+            _data/mcqSpec.json
+            assets/questions/romantic-age-set-1-medium.json
+            assets/questions/ugc-net-english-2012-dec-paper-ii.json
+            notes/romantic-age/index.md
           retention-days: 7
