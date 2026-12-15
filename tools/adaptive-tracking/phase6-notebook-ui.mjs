@@ -133,9 +133,14 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    count.textContent=rows.length+" question"+(rows.length===1?"":"s");
    cover.querySelector(".nb-page").textContent="Page "+String(Math.max(1,Math.ceil(rows.length/20))).padStart(2,"0");
    if(!rows.length)list.append(el("p",legacy?"No matched historical claims.":"No mistakes match these filters.","nb-empty"));
-   if(typeof IntersectionObserver==="function")observer=new IntersectionObserver(entries=>{
-     for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);enqueuePreview(entry.target.dataset.questionId);}
-   },{rootMargin:"120px"});
+   if(typeof IntersectionObserver==="function"){
+     const version=generation;
+     const currentObserver=new IntersectionObserver(entries=>{
+       if(invalid||version!==generation||observer!==currentObserver)return;
+       for(const entry of entries)if(entry.isIntersecting){currentObserver.unobserve(entry.target);enqueuePreview(entry.target.dataset.questionId);}
+     },{rootMargin:"120px"});
+     observer=currentObserver;
+   }
    for(const [i,x] of rows.entries()){
      const card=el("article",null,"nb-card"),gutter=el("div",null,"nb-gutter"),content=el("div",null,"nb-entry");
      gutter.append(el("span","Q."+(i+1),"nb-number"));
