@@ -1,5 +1,5 @@
 // Account-bound notebook and personalised practice.
-// Uses metadata and optional current-access stem preview; full questions via checked CBT resume.
+// Uses metadata and automatic, viewport-scoped current-access stem previews; full questions via checked CBT resume.
 export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath="/notebook-test/",priorityPath=null,priorityOnly=false,navigate=url=>location.assign(url)}){
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x;};
  const button=(text,fn)=>{const b=el("button",text,"cbt-btn");b.type="button";b.addEventListener("click",fn);return b;};
@@ -13,7 +13,10 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  if(!client){message("Log in to open your Mistake Notebook.");return;}
  let invalid=false,busy=false,rows=[],selected=new Set(),cursor=null,legacy=false,pending=null;
  let filter={state:"active",exam:null,period:null,writer:null,topic:null,untagged:false};
- const reset=()=>{rows=[];selected.clear();cursor=null;};
+ // Question stems stay in memory only for this mounted account/view. Never persist them.
+ const previews=new Map(), questionNodes=new Map(), queue=[];
+ let generation=0, activePreviews=0, observer=null;
+ const reset=()=>{generation++;observer?.disconnect();queue.length=0;previews.clear();questionNodes.clear();rows=[];selected.clear();cursor=null;};
  const invalidate=()=>{invalid=true;client.invalidate();reset();pending=null;message("Your account changed. Log in again.");};
  root.addEventListener("notebook-account-change",invalidate);
  if(!priorityOnly&&!taxonomy.length&&!exams.length){
@@ -27,7 +30,20 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  const heading=el("h2","Your mistake notebook");const status=el("p","","nb-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const list=el("div",null,"nb-list");const navigation=el("div",null,"nb-actions");
  const info=el("p","Mistakes are collected from verified completed attempts. Choose questions to practise again.");
- root.replaceChildren(heading,info,panel);panel.append(controls,actions,status,list,navigation);
+ const paper=el("section",null,"nb-paper"),cover=el("header",null,"nb-cover"),coverText=el("div");
+ const mark=el("span",null,"nb-cover-icon");
+ mark.setAttribute("aria-hidden","true");
+ mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="15" height="18" rx="2"/><path d="M8 1v4M15 1v4M8 9h7M8 13h5M8 17h4"/></svg>';
+ heading.textContent="My Mistake Notebook";
+ coverText.append(heading,el("p","Learn. Revise. Remember.","nb-subtitle"));
+ cover.append(mark,coverText,el("span","Page 01","nb-page"));
+ const pageLine=el("div",null,"nb-page-line"),count=el("span","0 questions");
+ pageLine.append(el("span","My revision questions"),count);
+ const footer=el("div",null,"nb-footer"),selectionCount=el("span","0 questions selected");
+ footer.append(selectionCount);
+ paper.append(cover,pageLine,list,footer);
+ if(priorityOnly){root.replaceChildren(heading,info,panel);panel.append(controls,actions,status,navigation);}
+ else{root.replaceChildren(info,panel);panel.append(controls,actions,status,paper,navigation);}
  // Account listener installed before loading reference data.
  const selects=[];
  function select(field,title,options){
@@ -51,7 +67,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
  const skipsLabel=el("label",null,"nb-check");skipsLabel.append(skips,el("span","Include unanswered questions"));
  if(priorityTarget){panel.insertBefore(el("p","Practise up to 20 of your most important unresolved questions."),controls);panel.insertBefore(skipsLabel,controls);panel.insertBefore(smart,controls);}
  const next=button("Load more",()=>load(true));
- actions.append(toggle,selectPage,clear,retry,retryPending);navigation.append(next);
+ actions.append(toggle,selectPage,retry,retryPending);footer.append(clear);navigation.append(next);
  function sync(){
    const locked=busy||!!pending;
    for(const s of selects)s.disabled=locked||legacy;
@@ -61,25 +77,91 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    selectPage.disabled=locked;clear.disabled=locked||!selected.size;retry.disabled=locked||!selected.size;
    retry.textContent="Retry selected ("+selected.size+")";retryPending.hidden=!pending;retryPending.disabled=busy;
    next.hidden=!cursor;next.disabled=locked;
+   selectionCount.textContent=selected.size+" question"+(selected.size===1?"":"s")+" selected";
    list.querySelectorAll("button,input").forEach(b=>b.disabled=locked);
  }
+ // Only request stems near the viewport, at most two concurrent checked calls.
+ function paintQuestion(id){
+   const node=questionNodes.get(id), state=previews.get(id);
+   if(!node)return;
+   node.replaceChildren();
+   if(state?.text!==undefined){node.append(el("h3",state.text,"nb-question"));return;}
+   const hint=state?.error===403?"This question or source is no longer accessible.":state?.error?"Question could not be loaded.":"Loading question…";
+   node.append(el("p",hint,"nb-question-state"));
+   if(state?.error&&state.error!==403){
+     const retryPreview=button("Load question",()=>{previews.delete(id);enqueuePreview(id);});
+     retryPreview.classList.add("nb-preview-retry");retryPreview.disabled=busy||!!pending;node.append(retryPreview);
+   }
+ }
+ function enqueuePreview(id){
+   if(invalid||legacy||previews.has(id)||!root.isConnected)return;
+   previews.set(id,{loading:true});queue.push({id,version:generation});paintQuestion(id);pumpPreviews();
+ }
+ function pumpPreviews(){
+   while(!invalid&&root.isConnected&&activePreviews<2&&queue.length){
+     const {id,version}=queue.shift();
+     if(version!==generation)continue;
+     activePreviews++;
+     (async()=>{
+       try{
+         const data=await client.notebookPreview(id);
+         if(invalid||version!==generation||!root.isConnected)return;
+         if(data?.stable_id!==id||typeof data.question!=="string")throw Error("invalid preview");
+         previews.set(id,{text:data.question});paintQuestion(id);
+       }catch(e){
+         if(invalid)return;
+         if(e?.status===401||client.snapshot().invalidated){invalidate();return;}
+         if(version!==generation||!root.isConnected)return;
+         previews.set(id,{error:e?.status||500});paintQuestion(id);
+       }finally{activePreviews--;pumpPreviews();}
+     })();
+   }
+ }
+ const icons={
+   retry:'<path d="M3 12a9 9 0 1 1 3 7M3 4v8h8"/>',
+   keep:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+   remove:'<path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>'
+ };
+ function action(text,kind,fn){
+   const b=button(text,fn);b.classList.add("nb-"+kind);
+   const icon=el("span",null,"nb-action-icon");icon.setAttribute("aria-hidden","true");
+   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[kind]+'</svg>';
+   b.prepend(icon);return b;
+ }
  function render(){
-   list.replaceChildren();
+   observer?.disconnect();questionNodes.clear();list.replaceChildren();
+   count.textContent=rows.length+" question"+(rows.length===1?"":"s");
+   cover.querySelector(".nb-page").textContent="Page "+String(Math.max(1,Math.ceil(rows.length/20))).padStart(2,"0");
    if(!rows.length)list.append(el("p",legacy?"No matched historical claims.":"No mistakes match these filters.","nb-empty"));
-   for(const x of rows){
-     const card=el("article",null,"nb-card");const top=el("div",null,"nb-row");
+   if(typeof IntersectionObserver==="function")observer=new IntersectionObserver(entries=>{
+     for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);enqueuePreview(entry.target.dataset.questionId);}
+   },{rootMargin:"120px"});
+   for(const [i,x] of rows.entries()){
+     const card=el("article",null,"nb-card"),gutter=el("div",null,"nb-gutter"),content=el("div",null,"nb-entry");
+     gutter.append(el("span","Q."+(i+1),"nb-number"));
      if(!legacy&&x.disposition!=="removed"){
-       const check=el("input");check.type="checkbox";check.checked=selected.has(x.stable_id);check.setAttribute("aria-label","Select "+x.stable_id);
-       check.onchange=()=>{if(check.checked&&selected.size<50)selected.add(x.stable_id);else selected.delete(x.stable_id);render();};top.append(check);
+       const check=el("input");check.type="checkbox";check.checked=selected.has(x.stable_id);check.setAttribute("aria-label","Select question "+(i+1));
+       check.onchange=()=>{if(check.checked&&selected.size<50)selected.add(x.stable_id);else selected.delete(x.stable_id);check.checked=selected.has(x.stable_id);sync();};gutter.append(check);
      }
-     const title=el("div");title.append(el("strong",legacy?x.stable_id:label(x.taxonomy?.topic_id)||x.stable_id),el("p",x.source_set+" · "+x.stable_id,"nb-meta"));top.append(title);card.append(top);
-     if(legacy){card.append(el("p",x.legacy_wrong_claims+" historical incorrect claim(s) · Not server verified"+(x.also_certified?" · Also in verified notebook":"")));list.append(card);continue;}
-     card.append(el("p",x.wrong_count+" wrong · "+(x.mastered?"Mastered":Math.min(2,x.revision_correct_count||0)+"/2 correct revisions")+(x.disposition==="keep"?" · Kept":x.disposition==="removed"?" · Removed":"")));
-     const labels=[x.exam_id,x.taxonomy?.period_id,x.taxonomy?.writer_id].filter(Boolean).map(label);if(labels.length)card.append(el("p",labels.join(" · "),"nb-meta"));
-     const row=el("div",null,"nb-actions");
+     card.append(gutter,content);
+     if(legacy){content.append(el("p","Historical mistake evidence","nb-meta"),el("p",x.legacy_wrong_claims+" historical incorrect claim(s) · Not server verified"+(x.also_certified?" · Also in verified notebook":"")));list.append(card);continue;}
+     const labels=[x.taxonomy?.period_id,x.taxonomy?.writer_id,x.taxonomy?.topic_id,x.exam_id].filter(Boolean).map(label);
+     const meta=el("div",null,"nb-question-meta");meta.append(el("span",[...new Set(labels)].join(" · ")||"Not tagged","nb-meta"),el("span","Wrong × "+x.wrong_count,"nb-wrong"));content.append(meta);
+     const question=el("div",null,"nb-question-slot");questionNodes.set(x.stable_id,question);content.append(question);
+     if(x.disposition==="removed")question.append(el("p","Removed question. Restore to practise again.","nb-question-state"));
+     else paintQuestion(x.stable_id);
+     const progress=el("div",null,"nb-mastery"),ticks=el("span",null,"nb-ticks");
+     const n=x.mastered?2:Math.max(0,Math.min(2,x.revision_correct_count||0));
+     for(let j=0;j<2;j++){const tick=el("span",j<n?"✓":"",j<n?"nb-tick done":"nb-tick");tick.setAttribute("aria-hidden","true");ticks.append(tick);}
+     ticks.append(el("span",n+"/2"));progress.append(el("span","Mastery progress"),ticks);content.append(progress);
+     const row=el("div",null,"nb-actions nb-card-actions");
      if(x.disposition==="removed")row.append(button("Restore",()=>mutate(x.stable_id,"restore")));
-     else{row.append(button("Preview",()=>preview(x.stable_id,card)),button("Retry",()=>start([x.stable_id])),button(x.disposition==="keep"?"Unkeep":"Keep",()=>mutate(x.stable_id,x.disposition==="keep"?"restore":"keep")),button("Remove",()=>mutate(x.stable_id,"remove")));}
-     card.append(row);list.append(card);
+     else{row.append(action("Retry","retry",()=>start([x.stable_id])),action(x.disposition==="keep"?"Unkeep":"Keep","keep",()=>mutate(x.stable_id,x.disposition==="keep"?"restore":"keep")),action("Remove","remove",()=>mutate(x.stable_id,"remove")));}
+     content.append(row);list.append(card);
+     if(x.disposition!=="removed"&&!previews.has(x.stable_id)){
+       card.dataset.questionId=x.stable_id;
+       if(observer)observer.observe(card);else enqueuePreview(x.stable_id);
+     }
    }
    sync();
  }
@@ -94,12 +176,6 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
      cursor=data.next_cursor||null;
      status.textContent=legacy?data.reported_wrong_claims+" historical incorrect claim(s); "+data.unresolved_wrong_claims+" unresolved. Read only; not included in mastery.":rows.length+" question(s) shown.";
    }catch(e){if(!invalid)fail(e);}finally{busy=false;if(!invalid)render();}
- }
- async function preview(id,card){
-   if(invalid||busy||pending)return;busy=true;sync();status.textContent="Checking access…";
-   card.querySelector(".nb-preview")?.remove();
-   try{const data=await client.notebookPreview(id);if(invalid)return;if(data?.stable_id!==id||typeof data.question!=="string")throw Error("invalid preview");card.append(el("p",data.question,"nb-preview"));status.textContent="Question preview";}
-   catch(e){if(!invalid)fail(e);}finally{busy=false;if(!invalid)sync();}
  }
  async function mutate(id,op){
    if(invalid||busy||pending)return;busy=true;sync();status.textContent="Saving…";
