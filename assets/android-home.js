@@ -52,12 +52,14 @@
     var dots = carousel.querySelector('.android-review-dots');
     var cards = [], current = 0, timer = null;
     var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var canHover = window.matchMedia('(hover: hover)');
     function stop() { if (timer) window.clearInterval(timer); timer = null; }
     function start() {
       stop();
       if (cards.length > 1 && active && !motion.matches && !document.hidden &&
-          !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
-        timer = window.setInterval(function () { show((current + 1) % cards.length); }, 7000);
+          (!canHover.matches || !carousel.matches(':hover')) && !carousel.contains(document.activeElement) &&
+          !carousel.querySelector('.android-review:not([hidden]) .android-review-copy.expanded')) {
+        timer = window.setInterval(function () { show((current + 1) % cards.length); }, 4000);
       }
     }
     function show(index) {
@@ -135,8 +137,8 @@
     }
     new MutationObserver(render).observe(source, { childList: true });
     if (source.children.length) render();
-    carousel.addEventListener('mouseenter', stop);
-    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('mouseenter', function () { if (canHover.matches) stop(); });
+    carousel.addEventListener('mouseleave', function () { if (canHover.matches) start(); });
     carousel.addEventListener('focusin', stop);
     carousel.addEventListener('focusout', function () { window.setTimeout(start, 0); });
     document.addEventListener('visibilitychange', start);
