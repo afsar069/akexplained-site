@@ -17,7 +17,7 @@ const sample = {
   author: 'Preview Writer',
   place: 'Mussoorie',
   dedication: 'the keepers of old letters',
-  words: 55,
+  words: 2000,
   language: 'English',
   published: 1797292800000,
   excerpt:
@@ -159,7 +159,10 @@ const origin = 'https://preview.invalid';
     await p.fill('#mp-panel input[name=title]', sample.title);
     await p.fill('#mp-panel input[name=author]', sample.author);
     await p.fill('#mp-panel input[name=language]', sample.language);
-    await p.fill('#mp-panel textarea', sample.excerpt);
+    await p.fill('#mp-panel textarea', 'word '.repeat(2000));
+    assert.match(await p.locator('#mp-panel output').textContent(), /2000 words · 10 min read/);
+    await p.locator('#mp-panel output').scrollIntoViewIfNeeded();
+    await capture(p,'story-limit');
     await p.check('#mp-panel input[type=checkbox]');
     await p.click('#mp-panel .mp-primary');
     await p.waitForSelector('#mp-panel .mp-work');

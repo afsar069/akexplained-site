@@ -67,7 +67,7 @@ const work = {
   language: 'Hindi',
   title: 'Test',
   author: 'Test',
-  body: 'कहानी',
+  body: 'कहानी '.repeat(2000).trim(),
   dedication: 'Test',
   secret: 'never',
 };
@@ -77,7 +77,10 @@ await api('wall', { query: { action: 'feed' } }, 403, 'expired');
 await api('mine', {}, 401, 'expired');
 await api('submit', { work }, 400);
 await api('submit', { work: { ...work, kind: 'essay' }, consent: true }, 401);
-await api('submit', { work: { ...work, body: 'a '.repeat(5001) }, consent: true }, 400);
+for (const n of [1999, 4001]) {
+  await api('submit', { work: { ...work, body: 'a '.repeat(n) }, consent: true }, 400);
+}
+await api('submit', { work: { ...work, body: 'a '.repeat(4000) }, consent: true }, 201);
 const { id } = await api('submit', { work, consent: true }, 201);
 const page = () => read({ params: { id }, env, next: async () => new Response('Page') });
 assert.equal((await page()).status, 404);
@@ -99,7 +102,7 @@ assert.equal((await api('list', { kind: 'all' })).items.length, 0);
 env.ASSETS = { fetch: async () => new Response(null, { headers: { 'Content-Type': 'text/html' } }) };
 assert.equal((await api('list', { kind: 'all' })).items.length, 1);
 assert.equal((await page()).status, 200);
-assert.equal(db.prepare('select manuscript from works').get().manuscript, null);
+assert.equal(db.prepare('select manuscript from works where id=?').get(id).manuscript, null);
 const file = JSON.parse(Buffer.from([...remote.values()][0], 'base64').toString());
 assert.equal(file.body, work.body);
 assert.equal(file.approved, true);

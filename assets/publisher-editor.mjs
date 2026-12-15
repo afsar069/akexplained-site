@@ -1,4 +1,4 @@
-import { limits, kinds, validate, words } from './publisher-rules.mjs';
+import { readTime, storyMin, limits, kinds, validate, words } from './publisher-rules.mjs';
 import { by, node, api, button, panel, preview, feedback } from './publisher-common.mjs';
 async function compress(file) {
   if (!file?.size) return '';
@@ -48,9 +48,13 @@ function editor(kind, signedIn) {
     form = node('form');
   form.innerHTML =
     '<label>Title<input name="title" maxlength="160" required></label><label>Subtitle (optional)<input name="subtitle" maxlength="240"></label><label>Writer’s name<input name="author" maxlength="80" required></label><label>Place (optional)<input name="place" maxlength="100"></label><details><summary>+ Add a dedication</summary><label>Dedicated to<input name="dedication" maxlength="180"></label></details><label>Language<input name="language" required maxlength="40"></label><label>Cover (optional)<input type="file" name="cover" accept="image/webp,image/png,image/jpeg"></label><label>Your writing<textarea name="body" dir="auto" rows="10" maxlength="120000" required></textarea></label><output></output><label><input name="consent" type="checkbox" required> This is my original work. I agree to the community rules and to publication on the public website and GitHub after review. Search engines may index it. Git history may keep copies even after removal.</label><button class="mp-primary">Preview</button>';
-  const count = () =>
-    (form.querySelector('output').textContent =
-      words(form.elements.body.value) + ' / ' + limits[kind] + ' words');
+  const count = () => {
+    const n = words(form.elements.body.value);
+    const range = kind === 'story'
+      ? 'Short story · 10–20 minutes (' + storyMin + '–' + limits.story + ' words)'
+      : 'Maximum ' + limits[kind] + ' words';
+    form.querySelector('output').textContent = range + ' · ' + n + ' words' + (n ? ' · ' + readTime(n) : '');
+  };
   form.oninput = count;
   count();
   content.append(form);

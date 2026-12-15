@@ -1,4 +1,6 @@
-export const limits = { story: 5000, essay: 3000, criticism: 3000 };
+const wordsPerMinute = 200;
+export const storyMin = 10 * wordsPerMinute;
+export const limits = { story: 20 * wordsPerMinute, essay: 3000, criticism: 3000 };
 export const kinds = {
   quote: 'Quote',
   poem: 'Short Poem',
@@ -9,7 +11,7 @@ export const kinds = {
 export const words = (text) => text.trim().split(/\s+/u).filter(Boolean).length;
 export const date = (t) =>
   new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-export const readTime = (n) => Math.max(1, Math.round(n / 200)) + ' min read';
+export const readTime = (n) => Math.max(1, Math.round(n / wordsPerMinute)) + ' min read';
 export function validate(work) {
   if (!work || !Object.hasOwn(limits, work.kind)) throw Error('Choose a type of writing.');
   const result = { kind: work.kind };
@@ -32,6 +34,8 @@ export function validate(work) {
     result[key] = value.trim();
   }
   result.words = words(result.body);
+  if (result.kind === 'story' && result.words < storyMin)
+    throw Error('A short story needs at least ' + storyMin + ' words for a 10-minute read.');
   if (result.words > limits[result.kind]) throw Error('Maximum ' + limits[result.kind] + ' words.');
   if (work.cover) {
     if (
