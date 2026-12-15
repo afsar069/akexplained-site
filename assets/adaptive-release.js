@@ -28,11 +28,79 @@
         var session = await auth.session();
         if (!session?.user?.id || session.user.is_anonymous || !anchor.isConnected ||
             hasLegacyAttempt(key) || anchor.parentElement.querySelector('[data-account-option]')) return;
-        var note = document.createElement('p');
-        note.className = 'small muted';
+        // Keep the existing Start button and its listener. Only present a
+        // larger, explicit account choice on a fresh authenticated setup.
+        var start = anchor.matches('button') ? anchor : anchor.querySelector('#iqStart');
+        if (!start || start.closest('[data-account-option]')) return;
+        if (!document.getElementById('ak-account-choice-style')) {
+          var style = document.createElement('style');
+          style.id = 'ak-account-choice-style';
+          style.textContent = `
+            .ak-account-choice{box-sizing:border-box;width:100%;flex:1 0 100%;min-width:0;
+              display:grid;gap:12px;margin:16px 0 0;padding:16px;border:1px solid var(--mcq-line,#d7dfd8);
+              border-radius:16px;text-align:left}
+            .ak-account-choice .ak-choice-title{margin:0;text-align:center;font-size:1.12rem;font-weight:700}
+            .ak-account-choice .ak-choice-save,.ak-account-choice button.ak-choice-local{
+              box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;
+              width:100%;min-height:88px;padding:14px 12px;margin:0;border:0;border-radius:12px;
+              font:inherit;font-size:1rem;font-weight:700;line-height:1.35;text-align:center;
+              text-decoration:none;color:#fff;background:#247448;cursor:pointer;
+              transition:filter .15s,transform .15s}
+            .ak-account-choice button.ak-choice-local{background:#4267a9}
+            .ak-account-choice .ak-choice-save:hover,.ak-account-choice button.ak-choice-local:hover{
+              color:#fff;filter:brightness(.94);transform:none;text-decoration:none}
+            .ak-account-choice .ak-choice-save:active,.ak-account-choice button.ak-choice-local:active{transform:scale(.985)}
+            .ak-account-choice .ak-choice-save:focus-visible,.ak-account-choice button.ak-choice-local:focus-visible{
+              outline:3px solid currentColor;outline-offset:-6px;box-shadow:0 0 0 3px #4267a9}
+            .ak-account-choice .ak-choice-caption,.ak-account-choice button.ak-choice-local::after{
+              font-size:.78rem;font-weight:400;line-height:1.4;color:#fff;display:block;margin-top:3px}
+            .ak-account-choice button.ak-choice-local::before{content:"▶";font-size:.9rem}
+            .ak-account-choice button.ak-choice-local::after{content:"Quick practice without account tracking"}
+            .ak-account-choice button.ak-choice-local:disabled::before,.ak-account-choice button.ak-choice-local:disabled::after{content:none}
+            .ak-account-choice button.ak-choice-local[hidden]{display:none}
+            .ak-account-choice .ak-choice-benefits{list-style:none;padding:0 4px;margin:0;display:grid;gap:6px;
+              font-size:.9rem;color:var(--ink,#263a30)}
+            .ak-account-choice .ak-choice-benefits li::before{content:"✓";color:#247448;font-weight:700;margin-right:8px}
+            .ak-account-choice .ak-choice-or{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;color:var(--ink,#263a30)}
+            .ak-account-choice .ak-choice-or::before,.ak-account-choice .ak-choice-or::after{
+              content:"";height:1px;flex:1;background:var(--mcq-line,#d7dfd8)}
+            .ak-account-choice .ak-choice-status{margin:0;font-size:.85rem}
+            .ak-account-choice .ak-choice-status[hidden]{display:none}
+            @media(prefers-reduced-motion:reduce){.ak-account-choice .ak-choice-save,.ak-account-choice button.ak-choice-local{transition:none;transform:none}}
+          `;
+          document.head.appendChild(style);
+        }
+        var note = document.createElement('section');
+        note.className = 'ak-account-choice';
         note.dataset.accountOption = '';
+        note.setAttribute('aria-label', 'Choose how to practise');
+        var heading = document.createElement('p');
+        heading.className = 'ak-choice-title';
+        heading.textContent = 'Ready to begin?';
         var link = document.createElement('a');
-        link.textContent = 'Save progress to my account';
+        link.className = 'ak-choice-save';
+        var label = document.createElement('span');
+        label.textContent = '☁ Start & Save Progress';
+        var caption = document.createElement('span');
+        caption.className = 'ak-choice-caption';
+        caption.textContent = 'Recommended for better preparation';
+        link.setAttribute('aria-label', 'Start & Save Progress');
+        link.append(label, caption);
+        var benefits = document.createElement('ul');
+        benefits.className = 'ak-choice-benefits';
+        for (var feature of ['Smart Mistake Notebook', 'Personalised Revision', 'Advanced Performance Analytics', 'Cross-device Progress Saving']) {
+          var item = document.createElement('li');
+          item.textContent = feature;
+          benefits.appendChild(item);
+        }
+        var separator = document.createElement('span');
+        separator.className = 'ak-choice-or';
+        separator.textContent = 'OR';
+        separator.setAttribute('aria-hidden', 'true');
+        var status = document.createElement('p');
+        status.className = 'ak-choice-status';
+        status.setAttribute('role', 'status');
+        status.hidden = true;
         function update() {
           var url = new URL(location.href);
           url.hash = '';
@@ -46,14 +114,17 @@
         link.addEventListener('click', function (event) {
           if (hasLegacyAttempt(key)) {
             event.preventDefault();
-            note.textContent = 'Finish the quiz already open on this device first.';
+            status.textContent = 'Finish the quiz already open on this device first.';
+            status.hidden = false;
           } else update();
         });
-        note.append(link, ' · Optional. Continue on another device when signed in.');
-        anchor.after(note);
+        start.before(note);
+        start.classList.add('ak-choice-local');
+        start.textContent = 'Continue Without Saving';
+        note.append(heading, link, benefits, separator, start, status);
       } catch (_) { /* Unavailable session leaves ordinary practice unchanged. */ }
     }
-    if (document.readyState === 'loading' || !window.akAuth) {
+    if (document.readyState === 'loading' || (document.readyState === 'interactive' && !window.akAuth)) {
       document.addEventListener('DOMContentLoaded', offer, {once:true});
     } else offer();
   }

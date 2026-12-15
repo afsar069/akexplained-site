@@ -51,9 +51,24 @@ try {
   });
   context.setDefaultTimeout(10000);
   const option = '[data-account-option] a';
+  async function checkAccountChoices(page, startId) {
+    const panel = page.locator('[data-account-option]');
+    await panel.waitFor();
+    assert.equal(await panel.count(), 1);
+    const green = panel.locator('a.ak-choice-save'), blue = panel.locator(startId);
+    assert.equal(await green.getAttribute('aria-label'), 'Start & Save Progress');
+    assert.equal((await blue.textContent()).trim(), 'Continue Without Saving');
+    assert.equal(await green.evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(36, 116, 72)');
+    assert.equal(await blue.evaluate(el=>getComputedStyle(el).backgroundColor), 'rgb(66, 103, 169)');
+    const a=await green.boundingBox(), b=await blue.boundingBox();
+    assert.ok(a && b && a.y < b.y && Math.abs(a.width-b.width)<2 && a.width>200);
+    assert.ok(a.height>=76 && b.height>=76);
+    assert.equal(await panel.locator('.ak-choice-benefits li').count(),4);
+    assert.ok((await green.getAttribute('href')).includes('account-practice=1'));
+  }
   const student = await context.newPage();
   await student.goto(site + daily);
-  await student.locator(option).waitFor();
+  await checkAccountChoices(student, '#iqStart');
   assert.deepEqual(trace,[]);
   await student.locator('input[value="hard"]').check({force:true});
   await student.locator('#iqCount').fill('15');
@@ -67,7 +82,7 @@ try {
   assert.deepEqual(trace,['history','instantResume']);
   const cbt=site+'/quizzes/mcq/american-colonial/set-1/';
   await student.goto(cbt);
-  await student.locator(option).waitFor();
+  await checkAccountChoices(student, '#cbtBegin');
   assert.deepEqual(trace,['history','instantResume']);
   await student.locator('#cbtPlanN').fill('20');
   await student.locator(option).click();
@@ -85,6 +100,7 @@ try {
   assert.deepEqual(trace,[]);
   const old = await context.newPage();
   await old.goto(site + daily);
+  await checkAccountChoices(old, '#iqStart');
   await old.locator('#iqStart').click();
   await old.locator('.iq-opt').first().click();
   const legacySnapshot = await old.evaluate(key=>JSON.parse(localStorage.getItem(key)),legacyKey);

@@ -248,7 +248,7 @@
     el.start.textContent = 'Loading…';
     loadBanks().then(function () {
       el.start.disabled = false;
-      el.start.textContent = 'Start Quiz →';
+      el.start.textContent = el.start.classList.contains('ak-choice-local') ? 'Continue Without Saving' : 'Start Quiz →';
       var size = Math.min(n, banks[level].questions.length);
       last = { level: level, n: n };
       run = { level: level, n: size, rev: banks[level].rev, items: choose(level, size), picks: {}, i: 0 };
@@ -258,7 +258,7 @@
       paint();
     }).catch(function () {
       el.start.disabled = false;
-      el.start.textContent = 'Start Quiz →';
+      el.start.textContent = el.start.classList.contains('ak-choice-local') ? 'Continue Without Saving' : 'Start Quiz →';
       el.loadErr.hidden = false;
     });
   }
