@@ -45,7 +45,7 @@ globalThis.fetch = async (input, options) => {
     return Response.json({ message: 'Invalid session' }, { status: 401 });
   throw Error('Unexpected provider call');
 };
-await import('../../supabase/functions/quote-wall/index.ts');
+await import('../../supabase/functions/publisher-reading/index.ts');
 async function call(body, status = 200, headers = { 'x-publisher-gateway': gateway }) {
   const res = await handler(
     new Request('https://example.invalid/', { method: 'POST', headers, body: JSON.stringify(body) }),

@@ -26,6 +26,12 @@ async function call(action,args={}){
   if(!response.ok||!data)throw Error(data?.error||'Public reading is temporarily unavailable.');
   return data;
  }
+ if(action==='public_settings'||action==='public_consent'||(action==='feed'&&['quote','poem'].includes(args.category))){
+  const response=await fetch('/api/publisher',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'writer',query:{action,...args}}),cache:'no-store'});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data)throw Error(data?.error||'Reading is temporarily unavailable.');
+  return data;
+ }
  const cfg=window.AK_SUPABASE;
  const r=await fetch(cfg.url.replace(/\/+$/,'')+'/functions/v1/quote-wall',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({action,...args}),cache:'no-store'});
  let data;try{data=await r.json();}catch{throw Error('Quote Wall is not available yet.');}
@@ -211,6 +217,7 @@ async function loadActivity(){
   list.append(row);
  }
  if(!d.items.length)list.append(element('p','No recent activity.'));
+ if(activityThrough&&!markingActivity&&!el('qw-activity').hidden)await markReadButton.onclick();
 }
 el('qw-writer-close').onclick=closeWriter;
 el('qw-single-close').onclick=()=>show('qw-single-post',false);

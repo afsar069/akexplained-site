@@ -42,41 +42,14 @@ async function digest(key, value) {
     b.toString(16).padStart(2, '0'),
   ).join('');
 }
-function toBase64(s) {
-  const bytes = encoder.encode(s);
-  let result = '';
-  for (let i = 0; i < bytes.length; i += 4096) result += String.fromCharCode(...bytes.subarray(i, i + 4096));
-  return btoa(result);
-}
-async function commit(env, id, record) {
-  if (env.PUBLISHER_RELEASE !== 'enabled' || !env.PUBLISHER_REPO_TOKEN)
-    fail(503, 'GitHub publishing is disabled.');
-  const url =
-    'https://api.github.com/repos/afsar069/akexplained-site/contents/literature/' + checkId(id) + '.json';
-  const headers = {
-    Authorization: 'Bearer ' + env.PUBLISHER_REPO_TOKEN,
-    'User-Agent': 'AK-Publisher',
-    'Content-Type': 'application/json',
-  };
-  const existing = await fetch(url + '?ref=main', { headers });
-  if (existing.status !== 404 && !existing.ok) fail(502, 'Could not check GitHub.');
-  const prior = existing.ok ? await existing.json() : null;
-  const content = record ? toBase64(JSON.stringify(record)) : null;
-  if (record && prior) {
-    if (prior.content?.replace(/\s/g, '') === content) return;
-    fail(409, 'This address is already in use.');
-  }
-  if (!record && !prior) return;
-  const response = await fetch(url, {
-    method: record ? 'PUT' : 'DELETE',
-    headers,
-    body: JSON.stringify({
-      message: (record ? 'Publish' : 'Withdraw') + ' reviewed literary work ' + id,
-      branch: 'main',
-      ...(record ? { content } : { sha: prior.sha }),
-    }),
+async function commit(env,auth,id,record) {
+  const endpoint=new URL('publisher-commit',env.PUBLISHER_WALL_URL);
+  const response=await fetch(endpoint.href,{
+    method:'POST',
+    headers:{'Content-Type':'application/json',Authorization:auth,'x-publisher-gateway':env.PUBLISHER_GATEWAY},
+    body:JSON.stringify({id,record}),
   });
-  if (!response.ok) fail(502, 'GitHub could not finish. Retry from the review queue.');
+  if(!response.ok||!(await response.json()).ok)fail(502,'GitHub could not finish. Retry from the review queue.');
 }
 export async function onRequest({ request, env }) {
   const url = new URL(request.url),
@@ -115,11 +88,12 @@ export async function onRequest({ request, env }) {
       auth = request.headers.get('authorization');
     async function wall(payload, guest = false) {
       if (!env.PUBLISHER_WALL_URL) fail(503);
-      const result = await fetch(env.PUBLISHER_WALL_URL, {
+      const result = await fetch(new URL('publisher-reading',env.PUBLISHER_WALL_URL).href, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(guest ? { 'x-publisher-gateway': key } : { Authorization: auth }),
+          'x-publisher-gateway': key,
+          ...(guest ? {} : { Authorization: auth }),
         },
         body: JSON.stringify(payload),
       });
@@ -129,6 +103,10 @@ export async function onRequest({ request, env }) {
           result.status === 404 ? 'This post is unavailable.' : 'Quote Wall is unavailable.',
         );
       return result.json();
+    }
+    if (action === 'writer') {
+      if (!auth || !['public_settings','public_consent','feed'].includes(b.query?.action)) fail(403);
+      return reply(await wall(b.query));
     }
     if (action === 'wall') {
       if (
@@ -300,7 +278,7 @@ export async function onRequest({ request, env }) {
       if (
         url.origin !== 'https://akexplained.com' ||
         env.PUBLISHER_RELEASE !== 'enabled' ||
-        !env.PUBLISHER_REPO_TOKEN ||
+        !env.PUBLISHER_WALL_URL ||
         b.confirm !== true
       )
         fail(403, 'Publishing is disabled.');
@@ -312,7 +290,7 @@ export async function onRequest({ request, env }) {
           ))
         )
           fail(409);
-        await commit(env, id, null);
+        await commit(env, auth, id, null);
         await run("update works set state='removed',card=null where id=?", id);
         return reply({ state: 'removed' });
       }
@@ -323,7 +301,7 @@ export async function onRequest({ request, env }) {
       );
       if (!w) fail(409);
       const record = { approved: true, ...validate(JSON.parse(w.manuscript)), id, published: w.published };
-      await commit(env, id, record);
+      await commit(env, auth, id, record);
       const { body, cover, ...metadata } = record;
       const card = { ...metadata, excerpt: body.slice(0, 220), hasCover: !!cover };
       await run(

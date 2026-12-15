@@ -28,10 +28,19 @@ const env = {
   PUBLISHER_RELEASE: 'enabled',
   PUBLISHER_REPO_TOKEN: crypto.randomUUID(),
 };
+import {commit} from '../../supabase/functions/publisher-commit/github.mjs';
 const remote = new Map();
 global.fetch = async (url, opts) => {
-  if (url === env.PUBLISHER_WALL_URL) {
-    if (opts.headers['x-publisher-gateway']) return Response.json({ items: [] });
+  if(url==='https://wall.invalid/publisher-commit'){
+    assert.equal(opts.headers.Authorization,'Bearer admin');
+    assert.equal(opts.headers['x-publisher-gateway'],env.PUBLISHER_GATEWAY);
+    const {id,record}=JSON.parse(opts.body);
+    await commit(env.PUBLISHER_REPO_TOKEN,id,record);
+    return Response.json({ok:true});
+  }
+  if (url === 'https://wall.invalid/publisher-reading') {
+    assert.equal(opts.headers['x-publisher-gateway'],env.PUBLISHER_GATEWAY);
+    if (!opts.headers.Authorization) return Response.json({ items: [] });
     if (opts.headers.Authorization === 'Bearer expired') return Response.json({}, { status: 401 });
     return Response.json({ admin: opts.headers.Authorization === 'Bearer admin', userId: 'test' });
   }
