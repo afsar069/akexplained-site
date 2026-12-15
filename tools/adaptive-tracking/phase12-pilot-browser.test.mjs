@@ -158,7 +158,7 @@ try {
       nameFrom:()=> 'Test Student',pictureUrl:()=> '/assets/logo.png',avatarUrl:()=> '/assets/logo.png',client:{from:()=>query,rpc:async()=>({data:null}),
       auth:{onAuthStateChange:cb=>watchers.push(cb)}}};`}));
   const calls=[];
-  let current;
+  let current, completedRetries=0;
   await p.route(edge, r=>{
     const request=r.request();
     const headers={'access-control-allow-origin':site,'access-control-allow-headers':'content-type,authorization',
@@ -178,13 +178,30 @@ try {
       case 'notebookRetry':
       case 'startPriority':
         current={id:randomUUID(),user_id:user,request_id:body.requestId,mode:'revision',question_count:1,
-          state_version:0,answers:'0',timing:'ffffffff',marked:'0',seen:'0',started_at:new Date().toISOString(),
+          state_version:0,answers:'0',timing:'ffffffff',marked:'0',seen:'0',started_at:new Date().toISOString(),completed_at:null,
           set_id:body.action==='startPriority'?'priority-revision':'notebook-revision'};
         return ok(current);
       case 'resume':
         assert.equal(body.attemptId,current.id);
         return ok({attempt:current,questions:questions.slice(0,1),level:'all',remaining_seconds:120,
-          wrong_milli:0,correct_milli:1000,status:'in_progress'});
+          wrong_milli:0,correct_milli:1000,status:current.completed_at?'completed':'in_progress'});
+      case 'save':
+      case 'submit':
+        assert.equal(body.attemptId,current.id);
+        assert.equal(body.expected,current.state_version);
+        current={...current,state_version:current.state_version+1,answers:body.answers,timing:body.timingHex,marked:body.marked,seen:body.seen};
+        if(body.action==='submit'){
+          completedRetries++;
+          current={...current,completed_at:new Date().toISOString(),correct:1,answered:1,score_milli:1000};
+        }
+        return ok(current);
+      case 'review':
+        assert.equal(body.attemptId,current.id);
+        return ok([{stable_id:'q-0',body:{question:'Synthetic question 0',options:['A','B','C','D']},correct_slot:1}]);
+      case 'revisionOptions':
+        return ok({attempt_id:current.id,wrong:0,unanswered:0,both:0,max_questions:50});
+      case 'revisionImprovement':
+        return ok({attempt_id:current.id,comparable:false});
       default: throw Error('Unexpected dashboard action '+body.action);
     }
   });
@@ -204,7 +221,38 @@ try {
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.getByRole('button',{name:'Retry',exact:true}).click();
   await p.locator('#cbtQ').waitFor();
-  assert.equal(p.url(),dashboard+'revision/notebook/?attempt='+current.id);
+  const retryUrl=dashboard+'revision/notebook/?attempt='+current.id;
+  assert.equal(p.url(),retryUrl);
+  await p.locator('#cbtOpts label.cbt-opt').first().click();
+  await p.getByText('Saved to your account.',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Submit the test'}).click();
+  await p.getByRole('button',{name:'Submit test',exact:true}).click();
+  await p.getByText('Result saved to your account.',{exact:true}).waitFor();
+  const backToNotebook=()=>p.getByRole('link',{name:'Back to Mistake Notebook',exact:true});
+  await p.locator('.ak-result-view #notebookReturn').waitFor();
+  await backToNotebook().waitFor();
+  assert.equal(await backToNotebook().getAttribute('href'),'/dashboard/?view=notebook');
+  assert.equal(completedRetries,1);
+  await backToNotebook().click();
+  await p.waitForURL(dashboard+'?view=notebook');
+  await p.locator('.nb-card').first().scrollIntoViewIfNeeded();
+  await p.locator('.nb-question').waitFor();
+  assert.ok(await p.getByRole('button',{name:'Retry',exact:true}).isEnabled());
+  // Reopening a completed retry must retain the same return destination.
+  await p.goto(retryUrl);
+  await backToNotebook().waitFor();
+  await p.getByRole('button',{name:'Review answers',exact:true}).click();
+  await p.locator('#cbtReview').waitFor();
+  await backToNotebook().click();
+  await p.waitForURL(dashboard+'?view=notebook');
+  // Exercise the standard/Android-style fallback result with the web renderer unavailable.
+  await p.route('**/assets/result-v3/result.js*',r=>r.abort());
+  await p.goto(retryUrl);
+  await p.locator('#cbtNotebookReturn').waitFor();
+  await p.locator('#cbtNotebookReturn').click();
+  await p.waitForURL(dashboard+'?view=notebook');
+  await p.unroute('**/assets/result-v3/result.js*');
+  assert.equal(completedRetries,1);
   await p.goto(dashboard+'?view=revision');
   await p.getByRole('button',{name:'Start personalised practice'}).click();
   await p.locator('#cbtQ').waitFor();
@@ -218,8 +266,11 @@ try {
   await p.evaluate(()=>window.signOut());
   await p.getByText('Your account changed. Log in again.').waitFor();
   assert.equal(await p.locator('#p8StudentAnalytics').count(),0);
-  assert.deepEqual(calls,['notebookReference','notebook','notebookPreview','notebookRetry','resume',
-    'startPriority','resume','history','studentOverview','studentDetail']);
+  assert.equal(calls.filter(x=>x==='submit').length,1);
+  assert.equal(calls.filter(x=>x==='notebookRetry').length,1);
+  assert.ok(calls.includes('review')&&calls.includes('startPriority')&&calls.includes('studentDetail'));
+  assert.deepEqual(calls.slice(-3),['history','studentOverview','studentDetail']);
+  console.log('NOTEBOOK_RESULT_RETURN_OK');
   console.log('PHASE12_PUBLIC_LEARNING_BROWSER_OK');
   // Actual release page, module URLs and account transport. No staging opt-in.
   const students = site + '/admin/students/';

@@ -934,6 +934,14 @@ window.akTestResult = function (host, options) {
       $$('.panels,.practice,.account,.bottom').forEach((el) => el.remove());
       $('#all').onclick = options.review;
       $('#all').textContent = 'Review answers';
+      if (options.notebookReturn) {
+        const link = document.createElement('a');
+        link.id = 'notebookReturn';
+        link.href = options.back;
+        link.textContent = 'Back to Mistake Notebook';
+        $('.heroActions').classList.add('notebookActions');
+        $('.heroActions').prepend(link);
+      }
     } else {
       $('#attempts').hidden = !past.banner;
       $('#attempts').innerHTML = past.banner;
