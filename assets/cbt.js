@@ -2954,6 +2954,13 @@
     if (retry) { var b = document.createElement('button'); b.type = 'button'; b.className = 'cbt-btn'; b.textContent = retry.label; b.addEventListener('click', retry.run); box.appendChild(b); }
     var layout = $('.cbt-layout', root); if (layout) layout.inert = adaptiveBusy || adaptiveFailed;
   }
+  // Dedicated notebook retries return to the notebook, never a generic quiz hub.
+  function notebookReturnLink() {
+    var back=document.createElement('a');back.className='cbt-btn is-gold';
+    back.textContent='Back to Mistake Notebook';
+    back.href=root.getAttribute('data-back')||'/dashboard/?view=notebook';
+    back.id='cbtNotebookReturn';return back;
+  }
   function adaptiveHistoryButton() {
     var button = document.createElement('button'); button.className = 'cbt-btn'; button.type = 'button'; button.textContent = 'My test history';
     button.addEventListener('click', function () { adaptiveHistory(); }); root.appendChild(button);
@@ -2973,7 +2980,7 @@
       });
       if (!data.items.length) list.textContent = 'No saved attempts yet.';
       if (data.next_cursor) { var moreButton = document.createElement('button'); moreButton.textContent = 'Older attempts'; moreButton.className = 'cbt-btn'; moreButton.onclick = function () { adaptiveHistory(data.next_cursor); }; list.appendChild(moreButton); }
-      if(ATTEMPT_REVISION||PRIORITY_REVISION||NOTEBOOK_REVISION){var back=document.createElement('a');back.className='cbt-btn';back.textContent='Back to practice';back.href=root.getAttribute('data-back')||'/quizzes/mcq/';list.appendChild(back);return;}
+      if(ATTEMPT_REVISION||PRIORITY_REVISION||NOTEBOOK_REVISION){var back=document.createElement('a');back.className='cbt-btn';back.textContent=NOTEBOOK_REVISION?'Back to Mistake Notebook':'Back to practice';back.href=root.getAttribute('data-back')||'/quizzes/mcq/';list.appendChild(back);return;}
       var oldButton=document.createElement('button'); oldButton.type='button'; oldButton.className='cbt-btn'; oldButton.textContent='Older saved test summaries'; oldButton.onclick=function(){adaptiveLegacyHistory();}; list.appendChild(oldButton);
       var fresh = document.createElement('a'); fresh.className = 'cbt-btn'; fresh.textContent = 'Start a new test'; var url = new URL(location.href); url.searchParams.delete('attempt'); url.searchParams.delete('saved'); url.searchParams.delete('only'); fresh.href = CUSTOM && !cfgFromUrl() ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/') : (root.getAttribute('data-mode')==='review' ? (root.getAttribute('data-back') || url.pathname.replace(/review\/$/,'')) : url.pathname) + url.search; list.appendChild(fresh);
     } catch (e) { if(adaptiveAccountChanged)return; adaptiveMessage('Could not load history. Your saved attempts have not been deleted.'); adaptiveHistoryButton(); }
@@ -3143,6 +3150,7 @@
     if (!mountResult({
       account: true, title: revision ? 'Revision result' : 'Test result', fresh: fresh,
       st: state, Q: Q, paper: paper, max: max, t: summary,
+      notebookReturn: NOTEBOOK_REVISION,
       review: function () { review.click(); }
     })) return false;
     // Keep the existing lock, account checks and review handler on the original button.
@@ -3156,7 +3164,8 @@
     stopClock(); document.removeEventListener('keydown',keys); st.done=true; adaptiveRun=a;
     st.pick={}; for(var i=0;i<a.answers.length;i++)if(a.answers[i]!=='0')st.pick[i]=Number(a.answers[i])-1;
     root.innerHTML='<div class="cbt-start"><h1>'+ (a.mode==='revision'?'Your Revision Score Board':'Your Final Score Board') +'</h1><p role="status">Result saved to your account.</p><p><b>'+esc(a.score_milli/1000)+'</b> marks · '+esc(a.correct)+' correct · '+esc(a.answered)+' answered</p><button class="cbt-btn" type="button" id="cbtAdaptiveReview">Review answers</button></div>';
-    $('#cbtAdaptiveReview').onclick=async function(){if(adaptiveBusy||revisionPending||adaptiveAccountChanged)return;adaptiveBusy=true;try{var rows=await adaptive.review(a.id);if(adaptiveAccountChanged)return;if(!Array.isArray(rows)||rows.length!==a.question_count)throw Error('invalid review');Q=rows.map(function(x){return Object.assign({},x.body,{id:x.stable_id,correct_option_id:x.correct_slot-1});});root.innerHTML='<div class="cbt-start"><h1>Review your answers</h1></div><div id="cbtReview">'+Q.map(card).join('')+'</div>';adaptiveHistoryButton();}catch(e){if(!adaptiveAccountChanged){adaptiveMessage('Review is unavailable. Your result remains saved.');adaptiveHistoryButton();}}finally{adaptiveBusy=false;}};
+    if(NOTEBOOK_REVISION)root.querySelector('.cbt-start').insertBefore(notebookReturnLink(),$('#cbtAdaptiveReview'));
+    $('#cbtAdaptiveReview').onclick=async function(){if(adaptiveBusy||revisionPending||adaptiveAccountChanged)return;adaptiveBusy=true;try{var rows=await adaptive.review(a.id);if(adaptiveAccountChanged)return;if(!Array.isArray(rows)||rows.length!==a.question_count)throw Error('invalid review');Q=rows.map(function(x){return Object.assign({},x.body,{id:x.stable_id,correct_option_id:x.correct_slot-1});});root.innerHTML='<div class="cbt-start"><h1>Review your answers</h1></div><div id="cbtReview">'+Q.map(card).join('')+'</div>';if(NOTEBOOK_REVISION)root.querySelector('.cbt-start').appendChild(notebookReturnLink());adaptiveHistoryButton();}catch(e){if(!adaptiveAccountChanged){adaptiveMessage('Review is unavailable. Your result remains saved.');if(NOTEBOOK_REVISION)root.querySelector('.cbt-start').appendChild(notebookReturnLink());adaptiveHistoryButton();}}finally{adaptiveBusy=false;}};
     if (webResults() && showAccountResult(a, fresh) && fresh) window.scrollTo(0, 0);
     adaptiveHistoryButton();
     adaptiveRevisionActions(a);
