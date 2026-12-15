@@ -1,5 +1,9 @@
 # Accounts / database / auth — where things stand
 
+## My Publisher local preview
+
+Branch `feature/my-publisher-community` through `eda8523` builds the shared mobile and desktop literary feed, consent-based guest reads, a private story queue, reviewed GitHub pages and guest story discussion. [Audit, evidence and release checks](quote-wall/MY-PUBLISHER.md). The local production build, internal links, isolated database, API and browser checks passed. No hosted resources, production migration, push, merge or new CI run. Next, review the offline screens with the owner before connected staging and release decisions.
+
 ## Web dashboard orbit update
 
 December 15, 2026. [PR #409](https://github.com/afsar069/akexplained-site/pull/409) from `feature/dashboard-v3` at `764947e` merged as [e512521](https://github.com/afsar069/akexplained-site/commit/e512521771efdc18dddaea0da20ab29eeb184416). Cloudflare confirmed this production deployment on akexplained.com and www.akexplained.com. In `assets/dashboard-overview.css` and `assets/dashboard-overview.js`, the six lights pass in front of the portrait on roughly 6% narrower orbits. The lines remain behind the photo. Top students no longer mounts the animated trophy. Ranking and account data are unchanged.
