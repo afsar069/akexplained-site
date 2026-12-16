@@ -146,6 +146,21 @@ const origin = 'https://preview.invalid';
         assert.ok(Math.abs(b.bottom-bounds[1].bottom)<=1,JSON.stringify(bounds));
       }
       assert.equal(await page.locator('.mp-personal [data-mp=activity]').count(),0);
+      const controls = await page.evaluate(() => {
+        const visible = e => !!e.getClientRects().length;
+        return ['.mp-explore','.mp-personal'].map(sel=>{
+          const panel=document.querySelector(sel),r=panel.getBoundingClientRect();
+          const last=panel.querySelector(sel==='.mp-explore'?'a[href="#guidelines"]':'.mp-library-link');
+          const padding=parseFloat(getComputedStyle(panel).paddingBottom);
+          return {bottomGap:r.bottom-last.getBoundingClientRect().bottom-padding,
+            buttons:[...panel.querySelectorAll('button,a:not(.mp-primary)')].filter(visible).map(b=>({height:b.getBoundingClientRect().height,border:getComputedStyle(b).borderTopWidth,width:b.getBoundingClientRect().width,available:panel.clientWidth-parseFloat(getComputedStyle(panel).paddingLeft)-parseFloat(getComputedStyle(panel).paddingRight)}))};
+        });
+      });
+      for(const panel of controls) {
+        assert.ok(Math.abs(panel.bottomGap)<=3,JSON.stringify(panel));
+        assert.ok(panel.buttons.every(b=>b.height>=32 && b.border==='1px' && Math.abs(b.width-b.available)<=2),JSON.stringify(panel));
+      }
+      console.log('PUBLISHER_FULL_HEIGHT_BUTTONS_OK');
     }
     async function shelves(page) {
       for (const kind of ['story', 'poem', 'prose'])

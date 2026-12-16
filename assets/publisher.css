@@ -421,6 +421,83 @@
     margin-bottom: 4px;
     padding-bottom: 4px;
   }
+  /* Distribute the existing controls across the full sidebar height. */
+  .mp-layout > .mp-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mp-layout .mp-explore h2 {
+    flex: none;
+  }
+  .mp-layout #mp-filters,
+  .mp-layout #mp-account {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    gap: 6px;
+    min-height: 0;
+  }
+  .mp-layout #mp-account details[open] {
+    display: flex;
+    flex-direction: column;
+    flex: 4 0 auto;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .mp-layout #mp-account details[open] summary {
+    flex: none;
+    margin-bottom: 0;
+  }
+  .mp-layout #mp-account details:not([open]) {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .mp-layout #mp-filters button,
+  .mp-layout #mp-account button,
+  .mp-layout #mp-account a:not(.mp-primary),
+  .mp-layout #mp-receipts button,
+  .mp-layout > .mp-box a[href='#guidelines'],
+  .mp-layout > .mp-box .mp-library-link {
+    display: flex;
+    align-items: center;
+    flex: 1 0 32px;
+    width: 100%;
+    min-height: 32px;
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--tint);
+    color: var(--teal-dark);
+    text-align: left;
+    line-height: 1.25;
+    transition: background .15s, border-color .15s;
+  }
+  .mp-layout > .mp-box a[href='#guidelines'],
+  .mp-layout > .mp-box .mp-library-link {
+    flex: none;
+    min-height: 38px;
+    margin-top: 2px;
+  }
+  .mp-layout #mp-filters button[aria-pressed='true'] {
+    background: #dcebe4;
+    border-color: var(--teal-dark);
+  }
+  .mp-layout > .mp-box :is(button, a:not(.mp-primary)):hover {
+    background: #dcebe4;
+    border-color: var(--teal-dark);
+  }
+  .mp-layout .mp-personal #mp-guest {
+    flex: 1 0 auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mp-layout > .mp-box :is(button, a) { transition: none; }
+  }
   /* Standalone expanded reading is not the normal snap-feed viewport. */
   .mp-layout:has(#mp-wall .mp-single) > .mp-box {
     height: auto;
