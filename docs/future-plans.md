@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## One click practice and resume
+
+Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Production still uses the earlier start flow. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).
+
 ### My Publisher desktop alignment — 2026-12-16
 
 Owner approved matching Explore and My Profile to the existing central feed viewport and removing the redundant sidebar Notifications button (existing account bell remains). On desktop, the same clamped viewport height governs all three panels; compact sidebar spacing and internal overflow preserve access to every button on shorter screens. Mobile stacking, expanded reading view, feed actions, data and backend remain unchanged. Branch `feature/publisher-equal-panels`; added layout and notification-bell regression checks to browser CI. Review and explicit main-merge approval remain pending.
