@@ -122,7 +122,7 @@
       '<a class="agehub-go agehub-go-lock" data-guest-only hidden href="/login/?next=' + encodeURIComponent(url) + '" ' +
         'aria-label="' + esc(name) + ' needs a login. Log in to open it." title="' + esc('Log in to open ' + name) + '">' +
         LOCK_SVG + '</a>' +
-      '<a class="agehub-go is-solid" data-auth-only' + (row.access === 'paid' ? ' data-pass-start' : '') +
+      '<a class="agehub-go is-solid" data-practice-id="' + esc(row.set_id) + '" data-auth-only' + (row.access === 'paid' ? ' data-pass-start' : '') +
         ' hidden href="' + esc(url) + '">Start</a>' +
       '</div>';
   }

@@ -281,13 +281,13 @@
       var right = answered - (d.wrongCount || 0);
       box.innerHTML = '<p><b>Your last test</b> · ' + right + ' of ' + d.count + ' right. ' +
         'Building a new one replaces it.</p>' +
-        '<p class="mcqb-links"><a href="' + CUSTOM_URL + '">See the result</a>' +
+        '<p class="mcqb-links"><a data-practice-id="' + AGE + '-custom" href="' + CUSTOM_URL + '">View result</a>' +
         '<a href="' + CUSTOM_URL + 'review/">Review the answers</a></p>';
       box.hidden = false;
     } else if (d.endsAt > Date.now()) {
       box.innerHTML = '<p><b>A test is in progress</b> · ' + answered + ' of ' + d.count + ' answered. ' +
         'Beginning a new one replaces it.</p>' +
-        '<p class="mcqb-links"><a href="' + CUSTOM_URL + '">Carry on</a></p>';
+        '<p class="mcqb-links"><a data-practice-id="' + AGE + '-custom" href="' + CUSTOM_URL + '">Resume</a></p>';
       box.hidden = false;
     }
   }

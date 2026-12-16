@@ -94,6 +94,18 @@ module.exports = function (eleventyConfig) {
     {id:"priority", title:"Personalised Revision"},
     {id:"attempt", title:"Test Revision"}
   ] : []);
+  eleventyConfig.addTransform("studyTools", function(content) {
+    if (!this.page?.outputPath?.endsWith(".html")) return content;
+    const tests = /src="\/assets\/(cbt|instant)\.js"/.test(content);
+    const hub = /src="\/assets\/(mcq-build|mcq-age|paper-list|net-paper1-mcq-live|pyq-progress)\.js"/.test(content)
+      || content.includes('data-practice-id=');
+    if (!tests && !hub && this.page.url !== '/dashboard/') return content;
+    let tags = '<link rel="stylesheet" href="/assets/study.css">';
+    if (hub || tests) tags += '<script src="/assets/test-progress.js" defer></script>';
+    if (!hub) tags += '<script src="/assets/study-tools.js" defer></script>';
+    if (hub && !content.includes('/assets/pyq-progress.js')) tags += '<script src="/assets/pyq-progress.js" defer></script>';
+    return content.replace('</head>', tags + '</head>');
+  });
   eleventyConfig.addTransform("adaptiveReleaseEntry", function (content) {
     if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html")) return content;
     if (this.page.url === "/dashboard/") {

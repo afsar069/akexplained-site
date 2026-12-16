@@ -19,7 +19,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  const count=()=>Math.max(10,Math.min(max,Math.trunc(Number(e.iqCount.value)||10)));
  const show=x=>["iqSetup","iqPlay","iqResult"].forEach(k=>e[k].hidden=k!==x);
  const live=()=>!invalid&&!client.snapshot().invalidated;
- const sync=()=>{const locked=busy||!!pending;root.querySelectorAll("button,input").forEach(b=>{if(b!==retry)b.disabled=locked||b.dataset.permanentDisabled==='true';});retry.hidden=!pending||busy;retry.disabled=busy;};
+ const sync=()=>{const locked=busy||!!pending;root.querySelectorAll("button,input").forEach(b=>{if(b!==retry&&!b.closest(".study-tools"))b.disabled=locked||b.dataset.permanentDisabled==='true';});retry.hidden=!pending||busy;retry.disabled=busy;};
  function invalidate(){if(invalid)return;invalid=true;client.invalidate();a=null;questions=[];feedback.clear();pending=null;root.textContent="Your account changed. Log in again.";}
  root.addEventListener("instant-account-change",invalidate);
  function setup(){e.iqCount.value=count();e.iqHint.textContent="Choose any number from 10 to "+max+".";e.iqSum.textContent=level()+" · "+count()+" questions";show("iqSetup");}
@@ -36,7 +36,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
        await restore(started.id);
      }else if(p.kind==="answer"){
        const r=await client.instantAnswer(p.id,p.expected,p.index,p.slot);
-       if(!live())return;a=r.attempt;feedback.set(r.index,r);paint();
+       if(!live())return;a=r.attempt;feedback.set(r.index,r);window.akStudy?.tone(r.selected_slot===r.correct_slot?"right":"wrong");paint();
      }else if(p.kind==="revision"){
        const r=await client.startRevision(p.id,p.requestId,"both");if(!live())return;navigate("/attempt-revision-test/?attempt="+encodeURIComponent(r.id));
      }else if(p.kind==="finish"){
@@ -60,6 +60,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  }
  function paint(){
    const q=questions[i],perm=instantPermutation(a.id,q),f=feedback.get(i+1);
+   window.akStudy?.question(q,{set:a.set_id,level:last?.level,index:i,label:"Daily Quiz · "+a.set_id});
    e.iqMeta.textContent=(last?.level||"")+" · Question "+(i+1)+" of "+questions.length;
    e.iqScore.textContent="Right so far: "+[...feedback.values()].filter(x=>x.selected_slot===x.correct_slot).length;
    e.iqBar.style.width=Math.round(100*feedback.size/questions.length)+"%";e.iqQ.textContent=q.question;

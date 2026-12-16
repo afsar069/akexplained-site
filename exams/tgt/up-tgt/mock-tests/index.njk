@@ -30,7 +30,7 @@ pgt_resources: true
             <strong>Mock Test {% if test.number < 10 %}0{% endif %}{{ test.number }}</strong>
             {% if test.live %}<span>{{ test.questionCount }} questions &middot; Free &middot; No login</span>{% else %}<span>Free &middot; Coming soon</span>{% endif %}
           </span>
-          {% if test.live %}<a class="agehub-go is-solid" href="{{ test.url }}" aria-label="Start Mock Test {{ test.number }}">Start</a>{% endif %}
+          {% if test.live %}<a class="agehub-go is-solid" data-practice-id="up-tgt-mock-test-{{ test.number }}" href="{{ test.url }}" aria-label="Start Mock Test {{ test.number }}">Start</a>{% endif %}
         </div>
         {% endfor %}
       </div>
