@@ -2,7 +2,7 @@
 
 ## One click practice and resume
 
-Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Production still uses the earlier start flow. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).
+Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Owner approved release for web and Android. The Android app uses the shared site scripts. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).
 
 ### Full-height Publisher sidebar buttons — 2026-12-16
 

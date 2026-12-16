@@ -522,7 +522,7 @@
       var client=await gate.createClient();
       if(changed){if(client)client.invalidate();return;}
       if(!client){legacyBoot();stagedStart.disabled=false;return;}
-      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs':'/phase7-instant-ui.mjs');
+      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs?v=direct-start-1':'/phase7-instant-ui.mjs');
       if(changed){client.invalidate();return;}
       await module.mountInstant({root:root,client:client,directStart:directStart,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
     }catch(e){if(!changed)root.textContent='Could not open account quiz. Reload to try again.';}

@@ -19,6 +19,10 @@ const questions = Array.from({length:10},(_,i)=>({id:`q-${i}`,question:`Syntheti
 const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
 try {
   const context = await browser.newContext({viewport:{width:390,height:820},serviceWorkers:'block'});
+  const android = process.env.AK_ANDROID_PRACTICE === '1';
+  if (android) await context.addInitScript(() => {
+    if (!location.pathname.startsWith('/dashboard/')) sessionStorage.setItem('ak:android-package','com.akexplained.app');
+  });
   await context.route('**/*',async route=>{
     const request = route.request(), url = new URL(request.url());
     if (url.href === edge) {
@@ -70,6 +74,7 @@ try {
   context.setDefaultTimeout(10000);
   const option = '[data-account-option] .ak-choice-save';
   async function checkAccountChoices(page, startId) {
+    assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('ak-android')),android);
     const panel = page.locator('[data-account-option]');
     await panel.waitFor();
     assert.equal(await panel.count(), 1);
@@ -206,7 +211,7 @@ try {
   assert.equal(await reopened.locator('#iqRRight').textContent(),'1');
   assert.deepEqual(await old.evaluate(key=>JSON.parse(localStorage.getItem(key)),legacyKey),legacySnapshot);
   assert.deepEqual(trace,['instantResume']);
-  console.log('PHASE12_PILOT_BROWSER_HANDOFF_OK');
+  console.log('PHASE12_PILOT_BROWSER_HANDOFF_OK',android?'Android app mode':'Web');
   // Exercise the dashboard and dedicated revision routes on a production build.
   // Serve only built files. Account details and API responses are synthetic.
   const dashboard = site + '/dashboard/';
