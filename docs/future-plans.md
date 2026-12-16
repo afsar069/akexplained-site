@@ -4,6 +4,10 @@
 
 Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Production still uses the earlier start flow. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).
 
+### Full-height Publisher sidebar buttons — 2026-12-16
+
+Owner requested full-width visible buttons distributed over the entire equal-height desktop side panels. Scoped CSS adds subtle existing-theme backgrounds, complete borders, rounded corners and flexible button heights, with guidelines and library links anchored at the bottom. Existing controls, mobile stacking, central feed, notification bell and data remain unchanged. Added assertions for bordered full-width controls and bottom spacing. Branch `feature/publisher-full-height-buttons`; browser verification and owner merge approval pending.
+
 ### My Publisher desktop alignment — 2026-12-16
 
 Owner approved matching Explore and My Profile to the existing central feed viewport and removing the redundant sidebar Notifications button (existing account bell remains). On desktop, the same clamped viewport height governs all three panels; compact sidebar spacing and internal overflow preserve access to every button on shorter screens. Mobile stacking, expanded reading view, feed actions, data and backend remain unchanged. Branch `feature/publisher-equal-panels`; added layout and notification-bell regression checks to browser CI. Review and explicit main-merge approval remain pending.
