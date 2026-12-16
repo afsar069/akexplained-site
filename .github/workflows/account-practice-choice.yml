@@ -10,6 +10,10 @@ on:
       - 'tools/adaptive-tracking/notebook-paper-browser.test.mjs'
       - 'assets/announce-bar.js'
       - 'assets/site.css'
+      - 'assets/publisher.css'
+      - 'publish-with-us/index.html'
+      - 'tools/publisher/test-browser.cjs'
+      - 'tools/publisher/test-bell.cjs'
       - '_includes/mcq-aside.njk'
       - 'tools/clear-progress-browser.test.mjs'
       - 'assets/android-home.css'
@@ -48,3 +52,8 @@ jobs:
           node --check assets/adaptive-release.js
           node --check assets/instant.js
           node tools/adaptive-tracking/phase12-pilot-browser.test.mjs
+      - name: My Publisher layout and notification bell
+        run: |
+          export CHROMIUM_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          node tools/publisher/test-browser.cjs
+          node tools/publisher/test-bell.cjs
