@@ -26,6 +26,8 @@ try{
  await page.evaluate(({key,otherKey,rev})=>{localStorage.setItem(key,JSON.stringify({rev,count:10,pick:{0:1},wrongCount:0}));localStorage.setItem(otherKey,'preserve');},{key,otherKey,rev});
  await page.reload();
  await button.waitFor({state:'visible'});
+ assert.equal(await page.locator('#agePerfList').innerText(),'');
+ assert.equal(await page.locator('#ageRedo').isVisible(),false);
  assert.equal(await button.innerText(),'Clear Progress');
  assert.equal(await button.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(184, 70, 64)');
  assert.equal(await button.locator('svg').count(),1);

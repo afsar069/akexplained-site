@@ -334,7 +334,15 @@
     if (!card || !list) return;
 
     var tried = sets.filter(function (s) { return s.done && s.answered > 0; });
-    if (!tried.length) return;
+    if (!tried.length) {
+      // Clear Progress shares this panel. Leave it available before grading.
+      if (sets.some(s => s.answered > 0 || s.open || s.done)) {
+        card.hidden = false;
+        const note = $('.sub', card);
+        if (note) note.textContent = 'Scores appear after you submit a test with answers.';
+      }
+      return;
+    }
 
     tried.sort(function (a, b) {
       return (a.answered - a.wrong) / a.answered - (b.answered - b.wrong) / b.answered;
@@ -515,7 +523,7 @@
     var btn = $('#ageWipe');
     if (!btn) return;
 
-    var any = sets.some(function (s) { return s.answered > 0; });
+    var any = sets.some(function (s) { return s.answered > 0 || s.open || s.done; });
     if (!any) return;
     btn.hidden = false;
 
