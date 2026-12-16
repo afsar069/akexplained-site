@@ -543,7 +543,10 @@
     Q = questionsFor(p.n, more);
 
     var old = read();
-    if (old && (old.more || '') !== more) old = null;     /* alag mel ka attempt — ye wala nahi */
+    // The plain hub link may omit the extra level used by a saved selection.
+    if (old && old.more && papers[old.more]) more = old.more;
+    if (old && !old.more) more = '';
+    if (old && (old.more || '') !== more) old = null;
     /* Reader ne jitne sawal chune the (old.count), attempt unhi pehle sawalo ka
        hai. Resume ke liye Q ko usi ginti par le aao, warna (Q poora set/paper
        hone se) adhoora/poora test pakad me nahi aata. Custom me sawal record ki
@@ -555,6 +558,11 @@
     if (old && !old.done && old.endsAt > Date.now() && old.count === Q.length) {
       st = old;
       runTest();              /* adhoora test chhoda tha — wahin se */
+      return;
+    }
+    if (old && !old.done && old.endsAt > 0 && old.endsAt <= Date.now() && old.count === Q.length) {
+      st = old;
+      closeExpired();
       return;
     }
     if (old && old.done && old.count === Q.length) {
@@ -846,6 +854,11 @@
 
   function showStart(p) {
     if (PLAN_CHOICE) planChoiceInit(p);
+    if (adaptive && releaseGate?.takeStart?.()) {
+      try { negRate = parseFloat(localStorage.getItem(NEG_KEY)) || 0; } catch (_) { negRate = 0; }
+      continueAccountTest(p);
+      return;
+    }
 
     root.innerHTML =
       '<div class="cbt-start">' +
@@ -1172,6 +1185,9 @@
     if (i < 0 || i >= Q.length) return;
     bank();
     st.at = i;
+    if (adaptive && adaptiveRun) {
+      try { localStorage.setItem('ak:position:' + adaptiveRun.id, String(i)); } catch (_) {}
+    }
     st.seen[i] = 1;
     save();
     paintQ();
@@ -3016,6 +3032,10 @@
     data.slots.forEach(function (slot,i) { if(slot.answer)st.pick[i]=slot.answer-1; if(slot.marked)st.marked[i]=1; if(slot.seen)st.seen[i]=1; if(slot.elapsedMs!==null)st.spent[i]=slot.elapsedMs/1000; });
     if (!paper) paper={setId:adaptiveRun.set_id,setName:NOTEBOOK_REVISION?'Mistake revision':PRIORITY_REVISION?'Personalised revision':ATTEMPT_REVISION?'Test revision':adaptiveRun.set_id,level:data.level,questions:Q};
     if (st.done) { adaptiveResult(adaptiveRun); return; }
+    var position;
+    try { position = parseInt(localStorage.getItem('ak:position:' + adaptiveRun.id),10); } catch (_) {}
+    var unanswered = data.slots.findIndex(function (slot) { return !slot.answer; });
+    st.at = position >= 0 && position < Q.length ? position : Math.max(0, unanswered);
     if (data.status==='expired') { adaptiveExpired=true; adaptiveFinish(true); return; }
     runTest();
   }
@@ -3024,6 +3044,36 @@
     adaptiveBusy=true;
     try { var data=await adaptive.resume(id); adaptiveBusy=false; if(adaptiveAccountChanged)return; adaptiveRestore(data); }
     catch(e){adaptiveBusy=false; if(adaptiveAccountChanged)return; adaptiveMessage('This attempt could not be opened. Check your account and access.'); adaptiveHistoryButton();}
+  }
+  // Custom tests share one group per age. Match the exact selection on this
+  // device instead of resuming a different combination of sets.
+  function customAttemptKey() { return 'ak:custom-run:' + cfg.sig; }
+  async function continueAccountTest(p) {
+    if (adaptiveBusy || adaptiveAccountChanged) return;
+    adaptiveBusy = true;
+    adaptiveMessage('Checking for a saved test…');
+    try {
+      var customId;
+      if (CUSTOM) {
+        try { customId = localStorage.getItem(customAttemptKey()); } catch (_) {}
+      }
+      var history = await adaptive.history({setId: adaptiveGroup(), limit: 50});
+      if (adaptiveAccountChanged) return;
+      var active = history.items.find(function (item) {
+        return item.mode === 'exam' && item.status === 'in_progress' &&
+          item.set_id === adaptiveGroup() && (CUSTOM ? item.id === customId : item.level === paper.level);
+      });
+      adaptiveBusy = false;
+      if (active) { await adaptiveOpen(active.id); return; }
+      adaptiveMessage('Starting your test…');
+      await adaptiveStart(p);
+    } catch (_) {
+      adaptiveBusy = false;
+      if (adaptiveAccountChanged) return;
+      adaptiveMessage('Could not check your saved tests.');
+      adaptiveStatus('Check your connection and try again.', {label:'Retry',run:function(){continueAccountTest(p);}});
+      adaptiveHistoryButton();
+    }
   }
   async function adaptiveStart(p) {
     if (adaptiveBusy) return;
@@ -3034,9 +3084,31 @@
     var planBody={action:'startSelection',setId:adaptiveGroup(),level:lv,layout:CUSTOM?'custom':'selected',sources:sources,primaryCount:primary.length,count:n,minutes:minutes,negativeMilli:Math.round(negRate*1000)};
     if (!adaptivePlan) adaptivePlan=Object.assign({requestId:crypto.randomUUID()},planBody);
     // Ambiguous start must retry the exact logical plan, not create a duplicate.
-    adaptiveBusy=true; $('#cbtBegin').disabled=true;
-    try { var a=await adaptive.start(adaptivePlan); adaptiveRun=a; var data=await adaptive.resume(a.id); adaptivePlan=null; adaptiveBusy=false; adaptiveRestore(data); }
-    catch(e){adaptiveBusy=false; if(e.status===400||e.status===403||e.status===409)adaptivePlan=null; var beginButton=$('#cbtBegin'); if(beginButton)beginButton.disabled=false; adaptiveStatus('Could not open the test. Retry to recover the same request.');}
+    adaptiveBusy=true;
+    var beginButton=$('#cbtBegin');
+    if (beginButton) beginButton.disabled=true;
+    try {
+      var a=await adaptive.start(adaptivePlan);
+      if (adaptiveAccountChanged) return;
+      adaptiveRun=a;
+      if (CUSTOM && releaseGate) {
+        try { localStorage.setItem(customAttemptKey(),a.id); } catch (_) {}
+      }
+      if (releaseGate) releaseGate.remember(a.id);
+      var data=await adaptive.resume(a.id);
+      adaptivePlan=null; adaptiveBusy=false;
+      if (!adaptiveAccountChanged) adaptiveRestore(data);
+    }
+    catch(e){
+      adaptiveBusy=false;
+      if (adaptiveAccountChanged) return;
+      if(e.status===400||e.status===403||e.status===409)adaptivePlan=null;
+      if (beginButton) beginButton.disabled=false;
+      else adaptiveMessage('Could not open the test.');
+      adaptiveStatus('Retry to recover the same request.',beginButton ? null :
+        {label:'Retry',run:function(){adaptiveStart(p);}});
+      if (!beginButton) adaptiveHistoryButton();
+    }
   }
   function adaptiveFailure(e) {
     adaptiveBusy=false; adaptiveFailed=true; stopClock();
@@ -3161,6 +3233,7 @@
 
   function adaptiveResult(a, fresh) {
     if(adaptiveAccountChanged)return;
+    try { localStorage.removeItem('ak:position:' + a.id); } catch (_) {}
     stopClock(); document.removeEventListener('keydown',keys); st.done=true; adaptiveRun=a;
     st.pick={}; for(var i=0;i<a.answers.length;i++)if(a.answers[i]!=='0')st.pick[i]=Number(a.answers[i])-1;
     root.innerHTML='<div class="cbt-start"><h1>'+ (a.mode==='revision'?'Your Revision Score Board':'Your Final Score Board') +'</h1><p role="status">Result saved to your account.</p><p><b>'+esc(a.score_milli/1000)+'</b> marks · '+esc(a.correct)+' correct · '+esc(a.answered)+' answered</p><button class="cbt-btn" type="button" id="cbtAdaptiveReview">Review answers</button></div>';

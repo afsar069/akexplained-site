@@ -457,6 +457,7 @@
     setLevel(last.level); setCount(last.n); paintSum(); show('setup');
   });
   el.start.addEventListener('click', function () {
+    if (!el.resume.hidden && el.resumeGo.onclick) { el.resumeGo.click(); return; }
     var n = clampN(el.count.value);
     el.count.value = n;
     begin(currentLevel(), n);
@@ -470,18 +471,24 @@
     el.resumeTxt.textContent = 'You have a quiz in progress: ' + LEVEL_NAME[saved.level] + ', ' +
       done + ' of ' + saved.n + ' answered.';
     el.resume.hidden = false;
+    var startLabel = el.start.textContent;
+    el.start.textContent = 'Continue quiz';
+    function clearOffer() {
+      el.resume.hidden = true;
+      el.start.textContent = startLabel;
+    }
     el.resumeGo.onclick = function () {
       loadBanks().then(function () {
         var s = read(RUN);
-        if (!s || !banks[s.level] || s.rev !== banks[s.level].rev) { el.resume.hidden = true; return; }
+        if (!s || !banks[s.level] || s.rev !== banks[s.level].rev) { clearOffer(); return; }
         run = s;
         last = { level: s.level, n: s.n };
-        el.resume.hidden = true;
+        clearOffer();
         show('play');
         paint();
       }).catch(function () { el.loadErr.hidden = false; });
     };
-    el.resumeDrop.onclick = function () { drop(RUN); el.resume.hidden = true; };
+    el.resumeDrop.onclick = function () { drop(RUN); clearOffer(); };
   }
 
   /* ---------- go ---------- */
@@ -506,6 +513,8 @@
   // until the chosen engine owns Start and can handle the first request.
   var stagedStart = root.querySelector('#iqStart');
   stagedStart.disabled = true;
+  var directStart = releaseGate?.takeStart?.() || false;
+  if (directStart) root.querySelector('#iqSetup').hidden = true;
   var changed=false;
   root.addEventListener('instant-account-change',function(){changed=true;root.textContent='Your account changed. Log in again.';});
   (async function(){
@@ -515,7 +524,7 @@
       if(!client){legacyBoot();stagedStart.disabled=false;return;}
       var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs':'/phase7-instant-ui.mjs');
       if(changed){client.invalidate();return;}
-      await module.mountInstant({root:root,client:client,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
+      await module.mountInstant({root:root,client:client,directStart:directStart,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
     }catch(e){if(!changed)root.textContent='Could not open account quiz. Reload to try again.';}
   })();
 })();

@@ -10,7 +10,7 @@ const site = 'https://akexplained.com';
 const edge = 'https://almlqoxcyzwieuwrgwry.supabase.co/functions/v1/adaptive-tracking';
 const daily = '/quizzes/daily/anglo-saxon/';
 const id = randomUUID(), user = randomUUID();
-const trace = [];
+const trace = [], runs = new Map();
 const legacyKey = 'akd:anglo-saxon:run:v1';
 const attempt = {id,user_id:user,set_id:'iq-anglo-saxon',mode:'daily',question_count:10,state_version:2,
   started_at:'2026-12-12T12:00:00Z',completed_at:'2026-12-12T12:01:00Z',correct:1,answered:1,score_milli:1000,
@@ -28,12 +28,30 @@ try {
       const body = request.postDataJSON(); trace.push(body.action);
       assert.equal(request.headers().authorization,'Bearer synthetic-preview-token');
       if(body.action==='history'){
-        assert.equal(body.setId,'iq-anglo-saxon');
-        return route.fulfill({headers,json:{data:{items:[{...attempt,status:'completed'}]}}});
+        const items=[...runs.values()].filter(x=>x.set_id===body.setId);
+        if(body.setId===attempt.set_id)items.push({...attempt,status:'completed'});
+        return route.fulfill({headers,json:{data:{items}}});
       }
       if(body.action==='sourceMetadata'){
-        assert.equal(body.setId,'american-colonial-set-1');
+
         return route.fulfill({headers,json:{data:{setId:body.setId,level:body.level,count:50,durationSeconds:1980}}});
+      }
+      if(['instantStart','startSelection'].includes(body.action)){
+        const n=body.count;
+        const run={id:randomUUID(),user_id:user,set_id:body.setId,level:body.level,mode:body.action==='instantStart'?'daily':'exam',
+          request_id:body.requestId,status:'in_progress',started_at:new Date().toISOString(),completed_at:null,
+          state_version:0,question_count:n,answers:'0'.repeat(n),timing:'ffffffff'.repeat(n),seen:'0'.repeat(n),marked:'0'.repeat(n)};
+        runs.set(run.id,run);
+        return route.fulfill({headers,json:{data:run}});
+      }
+      const run=runs.get(body.attemptId);
+      if(run&&body.action==='save'){
+        Object.assign(run,{state_version:run.state_version+1,answers:body.answers,seen:body.seen,marked:body.marked,timing:body.timingHex});
+        return route.fulfill({headers,json:{data:run}});
+      }
+      if(run&&['instantResume','resume'].includes(body.action)){
+        return route.fulfill({headers,json:{data:{attempt:run,level:run.level,remaining_seconds:1000,wrong_milli:0,correct_milli:1000,
+          status:'in_progress',feedback:[],questions:Array.from({length:run.question_count},(_,i)=>({...questions[0],id:'q-'+i}))}}});
       }
       assert.deepEqual(body,{action:'instantResume',attemptId:id});
       return route.fulfill({headers,json:{data:{attempt,questions,level:'easy',status:'completed',
@@ -50,7 +68,7 @@ try {
     catch(error) { if(error.code!=='ENOENT')throw error; return route.fulfill({status:404,body:'missing fixture'}); }
   });
   context.setDefaultTimeout(10000);
-  const option = '[data-account-option] a';
+  const option = '[data-account-option] .ak-choice-save';
   async function checkAccountChoices(page, startId) {
     const panel = page.locator('[data-account-option]');
     await panel.waitFor();
@@ -73,6 +91,17 @@ try {
   await student.locator('input[value="hard"]').check({force:true});
   await student.locator('#iqCount').fill('15');
   await student.locator(option).click();
+  await student.locator('#iqPlay').waitFor();
+  assert.deepEqual(trace,['history','instantStart','instantResume']);
+  await student.goto(site+daily);
+  await student.locator('input[value="hard"]').check({force:true});
+  await student.locator(option).click();
+  await student.locator('#iqPlay').waitFor();
+  assert.deepEqual(trace.splice(0),['history','instantStart','instantResume','history','instantResume']);
+  await student.goto(site+daily);
+  await student.locator('input[value="hard"]').check({force:true});
+  await student.locator('#iqCount').fill('15');
+  await student.getByText('Saved attempts and results').click();
   await student.getByText('Recent quiz results').click();
   assert.equal(await student.locator('#iqCount').inputValue(),'15');
   assert.equal(await student.locator('input[name="iqLevel"]:checked').inputValue(),'hard');
@@ -112,9 +141,27 @@ try {
   assert.deepEqual(trace,['history','instantResume']);
   await student.locator('#cbtPlanN').fill('20');
   await student.locator(option).click();
-  await student.getByText(/Your progress is saved to your account/).waitFor();
-  assert.equal(await student.locator('#cbtPlanN').inputValue(),'20');
-  assert.equal(trace.at(-1),'sourceMetadata');
+  await student.locator('#cbtQ').waitFor();
+  assert.equal(await student.locator('#cbtBegin').count(),0);
+  assert.match(await student.locator('#cbtQNum').textContent(),/1 of 20/);
+  assert.deepEqual(trace.slice(-4),['sourceMetadata','history','startSelection','resume']);
+  const savedURL=student.url();
+  await student.locator('.cbt-cell[data-i="4"]').click();
+  await student.getByText('Saved to your account.',{exact:true}).waitFor();
+  await student.goto(cbt);
+  await student.locator(option).click();
+  await student.locator('#cbtQ').waitFor();
+  assert.equal(student.url().split('attempt=')[1],savedURL.split('attempt=')[1]);
+  assert.match(await student.locator('#cbtQNum').textContent(),/5 of 20/);
+  await student.reload();
+  await student.locator('#cbtQ').waitFor();
+  assert.equal(trace.filter(x=>x==='startSelection').length,1);
+  for(const path of ['/exams/net/english-pyqs/2012-june-paper-ii/','/exams/up-tgt/mock-tests/test-1/']){
+    await student.goto(site+path);
+    await student.locator(option).click();
+    await student.locator('#cbtQ').waitFor();
+    assert.deepEqual(trace.slice(-4),['sourceMetadata','history','startSelection','resume']);
+  }
   trace.length=0;
   const guest=await context.newPage();
   await guest.route('**/assets/auth.js*', r=>r.fulfill({contentType:'text/javascript',body:'window.akAuth={configured:true,session:async()=>null};'}));
@@ -124,6 +171,20 @@ try {
     assert.equal(await guest.locator(option).count(),0);
   }
   assert.deepEqual(trace,[]);
+  await guest.locator('#cbtBegin').click();
+  await guest.locator('.cbt-cell[data-i="3"]').click();
+  await guest.reload();
+  await guest.locator('#cbtQ').waitFor();
+  assert.match(await guest.locator('#cbtQNum').textContent(),/4 of /);
+  const localKey='akq:american-colonial-set-1:v1';
+  await guest.evaluate(key=>{
+    const state=JSON.parse(localStorage.getItem(key));
+    state.endsAt=Date.now()-1;
+    localStorage.setItem(key,JSON.stringify(state));
+  },localKey);
+  await guest.reload();
+  await guest.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).done,localKey);
+  assert.equal(await guest.locator('#cbtBegin').count(),0);
   const old = await context.newPage();
   await old.goto(site + daily);
   await checkAccountChoices(old, '#iqStart');
@@ -135,6 +196,9 @@ try {
   assert.ok(await old.evaluate(key=>typeof window.akAdaptiveRelease === 'function' && window.akAdaptiveRelease(key,()=>{})===null,legacyKey));
   await old.locator('#iqResume').waitFor();
   assert.equal(await old.locator(option).count(),0);
+  await old.locator('#iqStart').click();
+  await old.locator('#iqPlay').waitFor();
+  assert.deepEqual(await old.evaluate(key=>JSON.parse(localStorage.getItem(key)),legacyKey),legacySnapshot);
   assert.deepEqual(trace,[]);
   const reopened = await context.newPage();
   await reopened.goto(site + daily + '?account-practice=1&attempt=' + id);
