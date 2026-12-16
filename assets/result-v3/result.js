@@ -924,14 +924,14 @@ window.akTestResult = function (host, options) {
         ' marks.'
       : '';
 
-    if (account) {
+    if (account && !options.detailed) {
       $('h1').textContent = options.title;
       $('#marks').textContent = t.net + ' / ' + options.max + ' marks';
       $('#feedback').textContent = 'Result saved to your account.';
       $('#note').hidden = true;
       $('#missed').hidden = true;
       $('.actions').remove();
-      $$('.panels,.practice,.account,.bottom').forEach((el) => el.remove());
+      $$('.panels,.practice,.bottom').forEach((el) => el.remove());
       $('#all').onclick = options.review;
       $('#all').textContent = 'Review answers';
       if (options.notebookReturn) {
@@ -972,6 +972,15 @@ window.akTestResult = function (host, options) {
 
       drawGrid();
       drawTopics();
+      if (options.detailed) {
+        $('#marks').textContent = t.net + ' / ' + options.max + ' marks';
+        $('#feedback').textContent = 'Result saved to your account.';
+        $('#all').onclick = () => review(indices('all'));
+        $('#missed').onclick = () => review(indices(t.wrong ? 'wrong' : 'skip'));
+        $('#saved').onclick = options.history;
+        // Saved revision is created by the account controller, never scored locally.
+        $$('[data-start]').forEach(button => button.remove());
+      }
     }
     $('#scale').innerHTML =
       '<div class="track"><i style="width:' +
@@ -1315,7 +1324,7 @@ window.akTestResult = function (host, options) {
           Q.length +
           ' questions.'
         : msg[k];
-    if (!account && names[k] && indices(k).length) {
+    if ((!account || options.detailed) && names[k] && indices(k).length) {
       const link = document.createElement('button');
       link.textContent = 'Review ' + names[k].toLowerCase() + ' →';
       link.onclick = () => review(indices(k));
