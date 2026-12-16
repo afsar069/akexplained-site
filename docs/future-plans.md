@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+### My Publisher desktop alignment — 2026-12-16
+
+Owner approved matching Explore and My Profile to the existing central feed viewport and removing the redundant sidebar Notifications button (existing account bell remains). On desktop, the same clamped viewport height governs all three panels; compact sidebar spacing and internal overflow preserve access to every button on shorter screens. Mobile stacking, expanded reading view, feed actions, data and backend remain unchanged. Branch `feature/publisher-equal-panels`; added layout and notification-bell regression checks to browser CI. Review and explicit main-merge approval remain pending.
+
 ## My Publisher local preview
 
 Short stories now require 2,000–4,000 words for an estimated 10–20 minute read. Local commit `3458511` passed build, browser, API and Quote Wall rules checks. Review remains mandatory. No production changes.
