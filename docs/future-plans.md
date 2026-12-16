@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Smart test actions and device notebook
+
+[PR #419](https://github.com/afsar069/akexplained-site/pull/419) on `feature/smart-practice` follows the deployed repeat-practice fix in #418. Local production build and simulated browser checks passed. [Test and release notes](adaptive-tracking-phase12-runbook.md#smart-test-actions). Await owner approval before production. Keep the proposed result redesign, automatic personal mistake collection, smart daily scheduling and new weak-topic analysis separate.
+
 ## Repeat missed questions
 
 [PR #417](https://github.com/afsar069/akexplained-site/pull/417) released full exam results. Follow-up branch `fix/repeat-missed-questions` extends the same result to practice rounds. [Implementation and verification](adaptive-tracking-phase12-runbook.md#repeat-missed-questions).
