@@ -1428,7 +1428,7 @@
   // Regular exams share the full result on web and in the installed app.
   function webResults() {
     return window.akTestResult && Element.prototype.attachShadow &&
-      !(adaptiveRun?.mode === 'revision' && document.documentElement.classList.contains('ak-android') && window.innerWidth <= 1023);
+      !(adaptiveRun?.mode === 'revision' && !ATTEMPT_REVISION && document.documentElement.classList.contains('ak-android') && window.innerWidth <= 1023);
   }
 
   function webGrade(pc) {
@@ -1449,6 +1449,10 @@
     options.labels = options.account && !paper.ageName
       ? [root.getAttribute('data-back-label'), paper.setName || setTag(), paper.level]
       : [paper.ageName, testName(), levelLabel()];
+    if (options.practiceRound) {
+      options.labels = ['Practice', options.Q.length + (options.Q.length === 1 ? ' question' : ' questions')];
+      options.backLabel = ATTEMPT_REVISION ? 'Revision' : options.backLabel;
+    }
     try {
       var view = window.akTestResult(host, options);
       root.replaceChildren(host);
@@ -1460,12 +1464,14 @@
     }
   }
 
+  var localRevisions = [];
   function showWebResult(t) {
     // Use the unrounded marks for band boundaries. Keep tally and tracking unchanged.
     var summary = Object.assign({}, t, {pc: +(t.net * 100 / Q.length).toFixed(2)});
     return mountResult({
       Q: Q, paper: paper, st: st, t: summary, fresh: freshlyFinished && !restored,
       past: history(t.right), suggestions: suggestRow(t), passage: passageHtml, note: noteHtml,
+      finishPractice: showLocalPracticeResult, revisions: localRevisions,
       retry: retakeResult,
       pdf: function () { downloadResult(summary); },
       review: async function (wrong) {
@@ -1473,6 +1479,32 @@
         location.href = reviewUrl(wrong ? 'only=wrong' : '');
       }
     });
+  }
+
+  // Revision is an independent round. Never replace the original test record,
+  // score, PDF inputs or history with the subset being practised.
+  function showLocalPracticeResult(questions, picks, startedAt) {
+    var endedAt = Date.now();
+    var round = {pick:picks, seen:{}, marked:{}, spent:{}, neg:0, done:true,
+      startedAt:startedAt, endedAt:endedAt, endsAt:endedAt, count:questions.length};
+    var summary = tally(questions, round);
+    summary.pc = +(summary.net * 100 / questions.length).toFixed(2);
+    var mounted = mountResult({
+      practiceRound:true, fresh:true, Q:questions, paper:paper, st:round, t:summary,
+      past:{banner:''}, suggestions:'', passage:passageHtml, note:noteHtml,
+      finishPractice:showLocalPracticeResult,
+      original:function () {
+        freshlyFinished = false;
+        showResult();
+        window.scrollTo(0, 0);
+      },
+      pdf:function () { downloadResult(summary, questions, round); }
+    });
+    if (mounted) {
+      localRevisions.unshift({msg:summary.right + ' / ' + questions.length + ' correct'});
+      localRevisions.splice(10);
+      window.scrollTo(0, 0);
+    }
   }
 
   function showResult() {
@@ -1677,20 +1709,20 @@
   /* ---------------------------------------------------------
      Sab ginti ek jagah
      --------------------------------------------------------- */
-  function tally() {
+  function tally(questions = Q, attempt = st) {
     var right = 0, wrong = 0, skipped = 0, byTopic = {};
 
-    Q.forEach(function (q, i) {
+    questions.forEach(function (q, i) {
       var k = q.topic || 'other';
       var o = byTopic[k] || (byTopic[k] = { key: k, right: 0, total: 0,
         read: (paper.topicRead && paper.topicRead[k]) || q.read });
       o.total++;
-      if (st.pick[i] === undefined) skipped++;
-      else if (st.pick[i] === q.correct_option_id) { right++; o.right++; }
+      if (attempt.pick[i] === undefined) skipped++;
+      else if (attempt.pick[i] === q.correct_option_id) { right++; o.right++; }
       else wrong++;
     });
 
-    var neg = st.neg || 0;
+    var neg = attempt.neg || 0;
     var net = Math.max(0, right - wrong * neg);
 
     return {
@@ -1698,7 +1730,7 @@
       answered: right + wrong,
       acc: (right + wrong) ? Math.round(right / (right + wrong) * 100) : 0,
       neg: neg, lost: +(wrong * neg).toFixed(2), net: +net.toFixed(2),
-      pc: Math.round(net / Q.length * 100),
+      pc: Math.round(net / questions.length * 100),
       topics: Object.keys(byTopic).map(function (k) {
         var o = byTopic[k];
         o.pc = Math.round(o.right / o.total * 100);
@@ -2455,7 +2487,7 @@
     return d.textContent || '';
   }
 
-  function makeResultPdf(t) {
+  function makeResultPdf(t, questions = Q, attempt = st) {
     var W = 595, H = 842, M = 40;                 // A4 (pt), margin
     var pages = [], ops = [], y = 0;
     var TEAL = [0.03, 0.47, 0.43], RED = [0.725, 0.11, 0.11], GREY = [0.35, 0.35, 0.35],
@@ -2539,12 +2571,12 @@
       text(M, y, ln, 12, false, GREY); y += 16;
     });
     var when = '';
-    try { when = new Date(st.endedAt || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+    try { when = new Date(attempt.endedAt || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
     text(M, y, plainText(whoAmI()) + (when ? '  -  ' + when : ''), 10.5, false, GREY);
     y += 26;
 
     /* ---- score ka dabba ---- */
-    var score = t.max ? t.net + '/' + t.max : t.neg ? t.net + '/' + Q.length : t.right + '/' + Q.length;
+    var score = t.max ? t.net + '/' + t.max : t.neg ? t.net + '/' + questions.length : t.right + '/' + questions.length;
     rect(M, y, W - 2 * M, 92, [0.96, 0.98, 0.97], TEAL);
     text(M + 18, y + 24, 'YOUR SCORE', 9, true, GREY);
     text(M + 18, y + 66, score, 36, true, TEAL);
@@ -2557,15 +2589,15 @@
     y += 92 + 18;
 
     /* ---- chhe ginti ---- */
-    var used = (st.startedAt && st.endedAt) ? Math.max(1, Math.round((st.endedAt - st.startedAt) / 1000)) : 0;
-    var allowed = (st.endsAt && st.startedAt) ? Math.round((st.endsAt - st.startedAt) / 1000) : 0;
+    var used = (attempt.startedAt && attempt.endedAt) ? Math.max(1, Math.round((attempt.endedAt - attempt.startedAt) / 1000)) : 0;
+    var allowed = (attempt.endsAt && attempt.startedAt) ? Math.round((attempt.endsAt - attempt.startedAt) / 1000) : 0;
     var cells = [
       ['Correct', String(t.right), TEAL],
       ['Incorrect', String(t.wrong), RED],
       ['Unanswered', String(t.skipped), GREY],
       ['Accuracy', t.acc + '%', INK],
       ['Time taken', used ? clock(used) : '-', INK],
-      ['Questions', String(Q.length), INK]
+      ['Questions', String(questions.length), INK]
     ];
     var cw = (W - 2 * M - 10 * 2) / 3, chh = 52;
     cells.forEach(function (c, i) {
@@ -2585,17 +2617,17 @@
     text(M, y, 'Question-wise summary', 13, true, INK); y += 8;
     hline(y, SAND, 1); y += 18;
     var per = 15, gap = 4, sz = (W - 2 * M - gap * (per - 1)) / per;
-    var gridRows = Math.ceil(Q.length / per);
-    Q.forEach(function (q, i) {
+    var gridRows = Math.ceil(questions.length / per);
+    questions.forEach(function (q, i) {
       var r = Math.floor(i / per);
       if (i % per === 0) need(sz + gap + 4);
-      var state = st.pick[i] === undefined ? 'skip' : st.pick[i] === q.correct_option_id ? 'right' : 'wrong';
+      var state = attempt.pick[i] === undefined ? 'skip' : attempt.pick[i] === q.correct_option_id ? 'right' : 'wrong';
       var gx = M + (i % per) * (sz + gap);
       rect(gx, y, sz, sz,
         state === 'right' ? [0.85, 0.93, 0.91] : state === 'wrong' ? [0.97, 0.87, 0.87] : [0.93, 0.91, 0.87],
         state === 'right' ? TEAL : state === 'wrong' ? RED : [0.55, 0.53, 0.48]);
       text(gx, y + sz / 2 + 3, String(i + 1), 8, false, INK, 'center', sz);
-      if (i % per === per - 1 || i === Q.length - 1) y += sz + gap;
+      if (i % per === per - 1 || i === questions.length - 1) y += sz + gap;
     });
     y += 16;
     need(24);
@@ -2653,9 +2685,9 @@
     return new Blob([bytes], { type: 'application/pdf' });
   }
 
-  function downloadResult(t) {
+  function downloadResult(t, questions, attempt) {
     try {
-      var blob = makeResultPdf(t);
+      var blob = makeResultPdf(t, questions, attempt);
       var name = plainText((paper.ageName ? paper.ageName + ' ' : '') + testName())
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       var a = document.createElement('a');
@@ -3180,12 +3212,19 @@
         return;
       }
       [['wrong','Practise Wrong Questions'],['unanswered','Practise Unanswered Questions'],['both','Practise Both']].forEach(function(pair){
-        var count=data[pair[0]],b=button(pair[1]+' ('+count+')',function(){start(pair[0]);});
+        var count=data[pair[0]];
+        if (ATTEMPT_REVISION && (!count || (pair[0] === 'both' && (!data.wrong || !data.unanswered)))) return;
+        var b=button(pair[1]+' ('+count+')',function(){start(pair[0]);});
         b.disabled=adaptiveBusy||count===0||count>data.max_questions;
       });
-      if (flash) options.appendChild(flash);
+      if (flash && (!ATTEMPT_REVISION || data.wrong)) options.appendChild(flash);
     }
     async function load(){
+      if (ATTEMPT_REVISION && a.correct === a.question_count) {
+        status.textContent='All questions correct. Practice complete.';
+        options.replaceChildren();
+        return;
+      }
       status.textContent='Checking available questions…';options.replaceChildren();
       try{data=await adaptive.revisionOptions(a.id);if(!active())return;status.textContent=data.both===0?'No wrong or unanswered questions.':data.both>data.max_questions?'Choose an available revision category. Large revisions are limited.':'Choose questions to practise.';render();}
       catch(e){if(e.status===401){adaptiveClearAccount();return;}if(!active())return;status.textContent=e.status===503?'Revision is unavailable.':e.status===403?'This result is no longer eligible for revision.':'Could not load revision choices.';if(e.status!==503&&e.status!==403)button('Retry loading choices',load);}
@@ -3273,7 +3312,8 @@
       st: state, Q: Q, paper: paper, max: max, t: summary,
       notebookReturn: NOTEBOOK_REVISION, detailed: detailed,
       passage: passageHtml, note: noteHtml, past: {banner:''},
-      suggestions: detailed ? suggestRow(summary) : '',
+      practiceRound: ATTEMPT_REVISION,
+      suggestions: detailed && !revision ? suggestRow(summary) : '',
       retry: retakeAccountTest, history: function(){ adaptiveHistory(); },
       pdf: function(){ downloadResult(summary); },
       review: function () { review.click(); }
@@ -3302,7 +3342,7 @@
     stopClock(); document.removeEventListener('keydown',keys); st.done=true; adaptiveRun=a;
     st.pick={}; for(var i=0;i<a.answers.length;i++)if(a.answers[i]!=='0')st.pick[i]=Number(a.answers[i])-1;
     var detailed = false;
-    if (a.mode === 'exam' && a.completed_at && webResults() && releaseGate) {
+    if ((a.mode === 'exam' || ATTEMPT_REVISION) && a.completed_at && webResults() && releaseGate) {
       adaptiveMessage('Result saved. Loading your question summary…');
       try {
         var questions = await completedQuestions(a);
@@ -3328,7 +3368,7 @@
     var view = enhanced && detailed && root.querySelector('.ak-result-view').shadowRoot;
     if (!view) adaptiveHistoryButton();
     adaptiveRevisionActions(a, view);
-    adaptiveImprovementPanel(a);
+    if (!ATTEMPT_REVISION || !view) adaptiveImprovementPanel(a);
     if (root.hasAttribute('data-adaptive-ranking-staging') && window.akRankingStaging && window.akRankingStaging.enabled === true && a.mode==='exam') {
       var holder=document.createElement('div');holder.innerHTML=boardCard();root.appendChild(holder);
       adaptive.rankingPreview().then(function (r) {

@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Repeat missed questions
+
+[PR #417](https://github.com/afsar069/akexplained-site/pull/417) released full exam results. Follow-up branch `fix/repeat-missed-questions` extends the same result to practice rounds. [Implementation and verification](adaptive-tracking-phase12-runbook.md#repeat-missed-questions).
+
 ## Full CBT results and PYQ progress
 
 [PR #416](https://github.com/afsar069/akexplained-site/pull/416) released direct start and resume. The follow-up on `fix/cbt-full-results` adds the question grid, PDF, retake, revision and dashboard to completed account exams, removes the extra CBT setup link and updates PYQ cards. [Verification and remaining work](adaptive-tracking-phase12-runbook.md#full-cbt-results-and-pyq-progress).

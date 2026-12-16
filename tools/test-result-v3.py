@@ -106,10 +106,14 @@ with sync_playwright() as pw:
     click('.exit')
     click('[data-start=skip]')
     for i in range(3):
-        click('[data-opt]')
+        answer = paper['questions'][47+i]['correct_option_id']
+        click(f'[data-opt="{answer}"]')
         click('#practiceNext')
-    click('#cancel')
-    assert text('#score') == '84%' and '3 correct' in text('#improvement')
+    p.wait_for_function("document.querySelector('.ak-result-view').shadowRoot.querySelector('#score').textContent === '100%'")
+    assert text('#score') == '100%' and p.locator('.cell').count() == 3
+    assert not p.locator('[data-start]').count()
+    click('#saved')
+    assert text('#score') == '84%'
     click('#saved')
     assert 'Attempt history' in text('#dialogTitle')
     click('.exit')
