@@ -275,6 +275,7 @@
 
   function paint() {
     var item = run.items[run.i], q = itemQ(item);
+    window.akStudy?.question(q,{set:BANK,level:run.level,index:run.i,label:'Daily Quiz · '+BANK});
     var answered = run.picks[item.id] !== undefined;
     el.meta.textContent = LEVEL_NAME[run.level] + ' · Question ' + (run.i + 1) + ' of ' + run.n;
     el.score.textContent = 'Right so far: ' + rightSoFar();
@@ -354,6 +355,7 @@
     stats.seen[item.id] = { r: prev.r + (ok ? 1 : 0), w: prev.w + (ok ? 0 : 1), l: ok ? 1 : 0, t: Date.now() };
     write(KEY, stats);
     write(RUN, run);
+    window.akStudy?.tone(ok?'right':'wrong');
     markAnswer(item, k, true);
     // Logged-in users: record this answer in the DB (fire-and-forget).
     // question_id = q.id (stable, never index-based). Guests: localStorage only.
@@ -522,7 +524,7 @@
       var client=await gate.createClient();
       if(changed){if(client)client.invalidate();return;}
       if(!client){legacyBoot();stagedStart.disabled=false;return;}
-      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs?v=direct-start-1':'/phase7-instant-ui.mjs');
+      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs?v=study-2':'/phase7-instant-ui.mjs');
       if(changed){client.invalidate();return;}
       await module.mountInstant({root:root,client:client,directStart:directStart,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
     }catch(e){if(!changed)root.textContent='Could not open account quiz. Reload to try again.';}

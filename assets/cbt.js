@@ -710,6 +710,10 @@
       var qs = questionsOfRecord(rec);
       if (qs.length && qs.length === rec.count) {
         st = rec; Q = qs; more = rec.more || '';
+        if (st.done && new URLSearchParams(location.search).has('retake')) {
+          showStart({n:st.count,minutes:Math.max(1, Math.round((st.endsAt-st.startedAt)/60000)),more:more});
+          return;
+        }
         if (st.done) { showResult(); return; }
         if (st.endsAt > Date.now()) { runTest(); return; }
         closeExpired();                                 /* waqt khatam, page band tha */
@@ -1137,6 +1141,7 @@
         '</aside>' +
       '</div>';
 
+    window.akStudy?.mount($('#cbtQNum'));
     $('#cbtPrev').addEventListener('click', function () { go(st.at - 1); });
     $('#cbtNext').addEventListener('click', function () { go(st.at + 1); });
     $('#cbtClear').addEventListener('click', function () {
@@ -1202,6 +1207,10 @@
 
   function paintQ() {
     var i = st.at, q = Q[i];
+    const source=CUSTOM && q.ref ? q.ref[0] : SET_ID || paper.setId;
+    const sourceLevel=CUSTOM && q.ref ? q.ref[1] : more && i>=paper.questions.length ? more : level;
+    window.akStudy?.question(q,{set:source,level:sourceLevel,index:i,attempt:adaptiveRun?.id,
+      locked:isGated(source),label:paper.setName || setTag()});
     $('#cbtQNum').textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
     $('#cbtCount').textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
     $('#cbtPassage').innerHTML = passageHtml(q);
@@ -1219,7 +1228,7 @@
         '<span class="key" aria-hidden="true">' + LETTERS[k] + '</span>' +
         '<span class="txt">' + esc(opt) + '</span>';
       lab.querySelector('input').addEventListener('change', function () {
-        st.pick[i] = k; save(); paintQ(); paintPal();
+        window.akStudy?.tone('pick'); st.pick[i] = k; save(); paintQ(); paintPal();
       });
       box.appendChild(lab);
     });
@@ -1264,7 +1273,7 @@
 
     var n = parseInt(e.key, 10);
     if (n >= 1 && n <= Q[st.at].options.length) {
-      st.pick[st.at] = n - 1; save(); paintQ(); paintPal(); e.preventDefault(); return;
+      window.akStudy?.tone('pick'); st.pick[st.at] = n - 1; save(); paintQ(); paintPal(); e.preventDefault(); return;
     }
     if (e.key === 'ArrowRight') { go(st.at + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { go(st.at - 1); e.preventDefault(); }
@@ -1290,6 +1299,20 @@
 
     var m = Math.floor(left / 60), s = left % 60;
     out.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    if (left > 0 && left <= 300 && st.endsAt-st.startedAt > 300000 && !st.warned) {
+      st.warned=true;
+      const warningKey='ak:warn:'+(adaptiveRun?.id || key);
+      let warned=false;
+      try { warned=sessionStorage.getItem(warningKey)===String(st.startedAt); sessionStorage.setItem(warningKey,String(st.startedAt)); } catch {}
+      if(!warned) {
+        const alert=document.createElement('div');
+        alert.className='study-warning'; alert.setAttribute('role','alert');
+        alert.textContent=left===300?'5 minutes left':'Less than 5 minutes left';
+        (document.querySelector('dialog.study-book[open]') || document.body).append(alert);
+        window.akStudy?.tone('warning');
+        setTimeout(()=>alert.remove(),6000);
+      }
+    }
     box.className = 'cbt-clock' + (left <= 60 ? ' is-out' : left <= 300 ? ' is-low' : '');
     box.setAttribute('aria-label', 'Time left: ' + m + ' minutes ' + s + ' seconds');
 
@@ -1464,6 +1487,29 @@
     }
   }
 
+  // Only offsets into this immutable original attempt are stored. Never write
+  // practice picks into the original test or its account result.
+  function remaining() {
+    return st.remaining || Q.map((q,i)=>i).filter(i=>st.pick[i]!==Q[i].correct_option_id);
+  }
+  function practiceIntent() {
+    const url=new URL(location.href);
+    if(restored || !url.searchParams.has('practice'))return;
+    url.searchParams.delete('practice');
+    window.history.replaceState(null,'',url);
+    const ids=remaining();
+    if(st.round)return st.round;
+    if(ids.length)return {ids,pick:{},pos:0,startedAt:Date.now()};
+  }
+  function checkpointPractice(items,round) {
+    if(restored || !key.startsWith('akq:') || read()?.startedAt!==st.startedAt)return;
+    const ids=round.ids.map(i=>Q.indexOf(items[i]));
+    if(ids.some(i=>i<0))return;
+    const pick={};
+    ids.forEach((idx,i)=>{if(round.pick[round.ids[i]]!==undefined)pick[idx]=round.pick[round.ids[i]];});
+    st.round={ids,pick,pos:round.pos,startedAt:round.startedAt};
+    save();
+  }
   var localRevisions = [];
   function showWebResult(t) {
     // Use the unrounded marks for band boundaries. Keep tally and tracking unchanged.
@@ -1472,6 +1518,7 @@
       Q: Q, paper: paper, st: st, t: summary, fresh: freshlyFinished && !restored,
       past: history(t.right), suggestions: suggestRow(t), passage: passageHtml, note: noteHtml,
       finishPractice: showLocalPracticeResult, revisions: localRevisions,
+      resumePractice: practiceIntent(), checkpoint: checkpointPractice,
       retry: retakeResult,
       pdf: function () { downloadResult(summary); },
       review: async function (wrong) {
@@ -1487,12 +1534,25 @@
     var endedAt = Date.now();
     var round = {pick:picks, seen:{}, marked:{}, spent:{}, neg:0, done:true,
       startedAt:startedAt, endedAt:endedAt, endsAt:endedAt, count:questions.length};
+    if(!restored && key.startsWith('akq:') && read()?.startedAt===st.startedAt) {
+      const pending=new Set(remaining());
+      const skipped=new Set(st.skippedIds || remaining().filter(i=>st.pick[i]===undefined));
+      questions.forEach((q,i)=>{
+        const index=Q.indexOf(q);
+        if(index<0)return;
+        if(picks[i]===q.correct_option_id)pending.delete(index);
+        else pending.add(index);
+        if(picks[i]===undefined)skipped.add(index); else skipped.delete(index);
+      });
+      st.remaining=[...pending]; st.skippedIds=[...skipped]; delete st.round;
+      save();
+    }
     var summary = tally(questions, round);
     summary.pc = +(summary.net * 100 / questions.length).toFixed(2);
     var mounted = mountResult({
       practiceRound:true, fresh:true, Q:questions, paper:paper, st:round, t:summary,
       past:{banner:''}, suggestions:'', passage:passageHtml, note:noteHtml,
-      finishPractice:showLocalPracticeResult,
+      finishPractice:showLocalPracticeResult, checkpoint:checkpointPractice,
       original:function () {
         freshlyFinished = false;
         showResult();
@@ -1549,6 +1609,7 @@
     var message = $('span', box), retry = $('button', box);
     // This is answer state and question ids only, never question text or explanations.
     var record = JSON.parse(JSON.stringify(st));
+    delete record.warned;
     function send() {
       retry.hidden = true;
       message.textContent = 'Saving your full result…';
@@ -3165,7 +3226,7 @@
     if (!adaptiveRun || adaptiveBusy || adaptiveFailed || st.done) return;
     if(Date.now()>=st.endsAt){adaptiveFinish(true);return;}
     adaptiveBusy=true;adaptiveStatus('Saving…');
-    try{adaptiveRun=await adaptive.save(adaptiveSlots());adaptiveBusy=false;adaptiveStatus('Saved to your account.');if(adaptiveExpired)adaptiveFinish(true);}
+    try{adaptiveRun=await adaptive.save(adaptiveSlots());rememberPaper(adaptiveRun);adaptiveBusy=false;adaptiveStatus('Saved to your account.');if(adaptiveExpired)adaptiveFinish(true);}
     catch(e){adaptiveFailure(e);}
   }
   async function adaptiveFinish(expired) {
@@ -3237,6 +3298,7 @@
       try{
         var result=await adaptive.startRevision(revisionPending.attemptId,revisionPending.requestId,revisionPending.criteria);
         if(!active())return;
+        if(releaseGate)window.akProgress?.link(a.user_id,a,criteria,result);
         revisionPending=null;
         var target=new URL(historyLink.href);target.searchParams.set('attempt',result.id);location.assign(target.pathname+target.search);
       }catch(e){
@@ -3325,15 +3387,7 @@
   }
 
   function rememberPaper(a) {
-    if (!PYQ || !releaseGate || !a.user_id || a.mode !== 'exam') return;
-    try {
-      var key = 'ak:paper:' + a.user_id + ':' + a.set_id;
-      var previous = JSON.parse(localStorage.getItem(key));
-      if (!previous || Date.parse(previous.started_at) <= Date.parse(a.started_at)) {
-        localStorage.setItem(key, JSON.stringify({id:a.id, started_at:a.started_at, deadline:a.deadline,
-          status:a.completed_at ? 'completed' : 'in_progress'}));
-      }
-    } catch (_) {}
+    if(releaseGate && !adaptiveAccountChanged)window.akProgress?.remember(a);
   }
   async function adaptiveResult(a, fresh) {
     if(adaptiveAccountChanged)return;

@@ -147,6 +147,24 @@
       document.addEventListener('DOMContentLoaded', offer, {once:true});
     } else offer();
   }
+  // A separate read client never replaces the active CBT attempt.
+  async function accountClient(auth, onAccountChange) {
+    const {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs');
+    return stagingGate({auth, endpoint:'/account-adaptive', onAccountChange,
+      fetcher(path, options) {
+        if(path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');
+        return fetch(endpoint,Object.assign({},options,{credentials:'omit',referrerPolicy:'no-referrer'}));
+      }
+    }).createClient();
+  }
+  let notebookClient;
+  window.akNotebookClient = async function () {
+    notebookClient ||= await accountClient(window.akAuth, () => {
+      notebookClient = null;
+      document.querySelector('dialog.study-book')?.close();
+    });
+    return notebookClient;
+  };
   // These routes have no local quiz to import or overwrite.
   var accountPage = !!document.querySelector('script[src*="/assets/pyq-progress.js"]') || location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
   var revision = /^\/dashboard\/revision\/(notebook|priority|attempt)\/$/.test(location.pathname);
@@ -192,7 +210,6 @@
         }
         var auth = window.akAuth;
         if (!auth?.configured) throw Error('Account service unavailable');
-        var {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs');
         var boundAuth = launch ? {
           configured: true, client: auth.client,
           session: async function () {
@@ -201,12 +218,7 @@
             return current;
           }
         } : auth;
-        var client = await stagingGate({auth: boundAuth, endpoint: '/account-adaptive', onAccountChange: onAccountChange,
-          fetcher: function (path, options) {
-            if (path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');
-            return fetch(endpoint, Object.assign({}, options, {credentials: 'omit', referrerPolicy: 'no-referrer'}));
-          }
-        }).createClient();
+        var client = await accountClient(boundAuth,onAccountChange);
         if (!client) throw Error('Sign in to open account practice');
         return client;
       }

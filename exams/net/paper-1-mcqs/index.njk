@@ -39,7 +39,7 @@ eyebrow: Topic-wise multiple-choice practice
           <ol class="net-pyq-grid" data-p1m-grid>
             {% for set in unit.sets %}
             <li data-p1m-set="{{ set.number }}">
-              <a class="net-pyq-card" href="{{ set.href }}" aria-label="Start {{ set.title }}">
+              <a class="net-pyq-card" data-practice-id="{{ set.setId }}" href="{{ set.href }}" aria-label="Start {{ set.title }}">
                 <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>
                 <span class="net-pyq-card-copy">
                   <strong>Set {{ set.number }}</strong>

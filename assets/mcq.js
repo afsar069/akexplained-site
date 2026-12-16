@@ -211,6 +211,7 @@
         total: typeof data.count === 'number' ? data.count : 0,
         done: data.done === true,
         wrong: countWrong(data),
+        remaining: data.remaining?.length ?? (countWrong(data) + data.count - picks),
         at: typeof data.endedAt === 'number' ? data.endedAt : 0,
         started: typeof data.startedAt === 'number' ? data.startedAt : 0,
         endsAt: typeof data.endsAt === 'number' ? data.endsAt : 0
@@ -287,7 +288,7 @@
       o.answered += a.answered;
       o.wrong += a.wrong;
       o.sets += 1;
-      if (!a.done && a.answered > 0 && a.answered < a.total) o.open = a;
+      if (!a.done && a.total > 0) o.open = a;
     });
 
     $$('.mcq-agecard').forEach(function (card) {
@@ -331,7 +332,7 @@
       if (fill && total) fill.style.width = pc + '%';
 
       if (state) {
-        if (total && o.answered >= total) {
+        if (total && !o.open && o.answered >= total) {
           state.textContent = 'All ' + total + ' done';
           state.className = 'mcq-state is-done';
           if (fill) fill.className = 'is-done';
@@ -353,7 +354,7 @@
      Each row opens the exact page where the quiz engine will pick the
      saved attempt up (it reads the same key), never a list page:
        Continue        -> /quizzes/mcq/<age>/<set-n>/?n=<count>   resumes the running test
-       N You Got Wrong -> /quizzes/mcq/<age>/<set-n>/?only=wrong  that set's missed questions
+       N You Got Wrong -> /quizzes/mcq/<age>/<set-n>/?practice=1  that set's missed questions
      A row is shown only when its page can really do that, so no row is a
      dead end: an attempt whose clock has run out cannot be resumed (the
      engine shows a fresh start screen), and only a finished attempt holds
@@ -369,14 +370,14 @@
     /* the most recently started test that can still be resumed */
     var open = attempts.filter(function (a) {
       return a.part && ageName(a.age) &&
-        !a.done && a.answered > 0 && a.total > 0 && a.answered < a.total && a.endsAt > now;
+        !a.done && a.total > 0 && a.endsAt > now;
     }).sort(function (a, b) { return (b.started || b.endsAt) - (a.started || a.endsAt); })[0];
 
     /* the finished test with the most wrong answers (one test, because the
        review opens one test at a time) */
     var worst = attempts.filter(function (a) {
-      return a.part && ageName(a.age) && a.done && a.wrong > 0;
-    }).sort(function (a, b) { return b.wrong - a.wrong; })[0];
+      return a.part && ageName(a.age) && a.done && a.remaining > 0;
+    }).sort(function (a, b) { return b.remaining - a.remaining; })[0];
 
     var rows = [];
 
@@ -399,21 +400,21 @@
             '<span>' + open.answered + ' of ' + open.total + ' answered</span>' +
             '<span class="mcq-carry-bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span>' +
           '</span>' +
-          '<span class="mcq-start-go">Continue</span>' +
+          '<span class="mcq-start-go">Resume</span>' +
         '</a>'
       );
     }
 
     if (worst) {
       rows.push(
-        '<a class="mcq-carry-row" href="/quizzes/mcq/' + esc(worst.age) + '/' + esc(worst.part) + '/?only=wrong">' +
+        '<a class="mcq-carry-row" href="/quizzes/mcq/' + esc(worst.age) + '/' + esc(worst.part) + '/?practice=1">' +
           '<span class="mcq-start-ic" aria-hidden="true">' +
             '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" ' +
             'stroke-width="2" stroke-linecap="round"><path d="M20 11.5A8 8 0 1 1 17.7 6"/>' +
             '<path d="M20 4v4.5h-4.5"/></svg>' +
           '</span>' +
           '<span class="mcq-start-txt">' +
-            '<strong>' + worst.wrong + ' You Got Wrong</strong>' +
+            '<strong>' + worst.remaining + ' left to practise</strong>' +
             '<span>From ' + esc(whereText(worst)) + '. Go over them again.</span>' +
           '</span>' +
           '<span class="mcq-start-go">Practise these</span>' +

@@ -43,7 +43,7 @@ extra_css: /assets/pgt.css
         {% if test.access == 'free' and test.live %}
         <div class="pgt-practice-card">
           <span class="pgt-practice-card-copy"><strong>Mock Test {{ test.label }}</strong><span>{{ test.questionCount }} questions &middot; Free &middot; No login</span></span>
-          <a class="agehub-go is-solid" href="{{ test.url }}" aria-label="Start Mock Test {{ test.number }}">Start</a>
+          <a class="agehub-go is-solid" data-practice-id="ugc-net-english-mock-test-{{ test.number }}" href="{{ test.url }}" aria-label="Start Mock Test {{ test.number }}">Start</a>
         </div>
         {% elif test.access == 'free' %}
         {#- A free slot with no file yet: a plain box, no link and no arrow (there is nothing to open). -#}
@@ -54,7 +54,7 @@ extra_css: /assets/pgt.css
         <div class="pgt-practice-card" data-paper-slot="{{ test.number }}" data-slot-state="live" data-slot-copy="{% if test.questionCount %}{{ test.questionCount }} questions{% endif %}">
           <span class="pgt-practice-card-copy"><strong>Mock Test {{ test.label }}</strong>{% if test.questionCount %}<span>{{ test.questionCount }} questions</span>{% endif %}</span>
           <a class="agehub-go agehub-go-lock" data-guest-only hidden href="/login/?next={{ test.url | urlencode }}" aria-label="Mock Test {{ test.number }} needs a login. Log in to open it." title="Log in to open Mock Test {{ test.number }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
-          <a class="agehub-go is-solid" data-auth-only data-pass-start hidden href="{{ test.url }}">Start</a>
+          <a class="agehub-go is-solid" data-practice-id="ugc-net-english-mock-test-{{ test.number }}" data-auth-only data-pass-start hidden href="{{ test.url }}">Start</a>
         </div>
         {% else %}
         <a class="pgt-practice-card" data-paper-slot="{{ test.number }}" data-slot-state="soon" data-slot-copy="" href="{{ test.url }}" aria-label="Mock Test {{ test.number }} — coming soon">

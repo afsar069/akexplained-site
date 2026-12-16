@@ -1357,6 +1357,7 @@ window.akTestResult = function (host, options) {
   };
   $('#flash').onclick = () => review(indices('wrong'), 0, false, true);
   function practiceCard() {
+    options.checkpoint?.(Q,practising);
     const { ids, pos, pick } = practising,
       i = ids[pos],
       q = Q[i],
@@ -1511,5 +1512,9 @@ window.akTestResult = function (host, options) {
   }
 
   render();
+  if (options.resumePractice) {
+    practising=options.resumePractice;
+    queueMicrotask(practiceCard);
+  }
   return view;
 };
