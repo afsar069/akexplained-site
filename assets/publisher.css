@@ -153,7 +153,7 @@
   display: none !important;
 }
 #mp-wall .qw-feed {
-  height: clamp(430px, 62svh, 595px);
+  height: var(--mp-feed-height, clamp(430px, 62svh, 595px));
   overscroll-behavior: auto;
   border-radius: 18px;
   background: var(--teal-soft);
@@ -389,6 +389,43 @@
 }
 .mp .mp-compact .qw-post-text {
   font-size: 1.18rem;
+}
+/* Match both desktop sidebars to the existing feed viewport, not to their content. */
+@media (min-width: 1024px) {
+  .mp-layout {
+    --mp-feed-height: clamp(430px, 62svh, 595px);
+  }
+  .mp-layout > .mp-box {
+    box-sizing: border-box;
+    height: var(--mp-feed-height);
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 16px 18px;
+  }
+  .mp-layout > .mp-box :is(h2, summary) {
+    margin-bottom: 6px;
+  }
+  .mp-layout > .mp-box button,
+  .mp-layout > .mp-box a:not(.mp-primary) {
+    padding: 6px 10px;
+    min-height: 36px;
+    line-height: 1.4;
+  }
+  .mp-layout > .mp-box a[href='#guidelines'],
+  .mp-layout > .mp-box .mp-library-link {
+    margin-top: 8px;
+    padding: 10px 0 0;
+  }
+  .mp-layout .mp-personal details {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+  /* Standalone expanded reading is not the normal snap-feed viewport. */
+  .mp-layout:has(#mp-wall .mp-single) > .mp-box {
+    height: auto;
+    min-height: var(--mp-feed-height);
+  }
 }
 @media (max-width: 1023px) {
   .mp {
