@@ -47,7 +47,7 @@ const origin = 'https://preview.invalid';
 (async () => {
   const browser = await chromium.launch({
     headless: true,
-    executablePath: process.env.CHROMIUM_PATH || undefined,
+    executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
   });
   try {
     const errors = [],
