@@ -138,7 +138,9 @@
         historyLink.textContent = 'Saved attempts and results';
         historyLink.href = link.href;
         historyLink.addEventListener('click', function () { update(); historyLink.href = link.href; });
-        note.append(heading, link, benefits, separator, start, historyLink, status);
+        note.append(heading, link, benefits, separator, start);
+        if (start.id === 'iqStart') note.append(historyLink);
+        note.append(status);
       } catch (_) { /* Unavailable session leaves ordinary practice unchanged. */ }
     }
     if (document.readyState === 'loading' || (document.readyState === 'interactive' && !window.akAuth)) {
@@ -146,7 +148,7 @@
     } else offer();
   }
   // These routes have no local quiz to import or overwrite.
-  var accountPage = location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
+  var accountPage = !!document.querySelector('script[src*="/assets/pyq-progress.js"]') || location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
   var revision = /^\/dashboard\/revision\/(notebook|priority|attempt)\/$/.test(location.pathname);
   if (!accountPage && !revision && params.get('account-practice') !== '1') {
     if (!params.has('attempt')) window.akOfferAccountPractice = accountLink;

@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Full CBT results and PYQ progress
+
+[PR #416](https://github.com/afsar069/akexplained-site/pull/416) released direct start and resume. The follow-up on `fix/cbt-full-results` adds the question grid, PDF, retake, revision and dashboard to completed account exams, removes the extra CBT setup link and updates PYQ cards. [Verification and remaining work](adaptive-tracking-phase12-runbook.md#full-cbt-results-and-pyq-progress).
+
 ## One click practice and resume
 
 Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Owner approved release for web and Android. The Android app uses the shared site scripts. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).

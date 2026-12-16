@@ -98,7 +98,7 @@ module.exports = function (eleventyConfig) {
     if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html")) return content;
     if (this.page.url === "/dashboard/") {
       content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css"></head>');
-    } else if (this.page.url !== "/admin/students/" && !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
+    } else if (this.page.url !== "/admin/students/" && !content.includes("/assets/pyq-progress.js") && !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
     return content.replace("</head>", '<script src="/assets/adaptive-release.js" defer></script></head>');
   });
   eleventyConfig.addPassthroughCopy("404.html");
