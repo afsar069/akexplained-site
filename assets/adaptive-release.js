@@ -116,12 +116,29 @@
             event.preventDefault();
             status.textContent = 'Finish the quiz already open on this device first.';
             status.hidden = false;
-          } else update();
+            return;
+          }
+          update();
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+          // Only a deliberate click in this tab can start the timer. A bookmark,
+          // reload or shared account link still opens the ordinary setup.
+          var token = crypto.randomUUID();
+          try {
+            sessionStorage.setItem('ak:launch', JSON.stringify({
+              token: token, href: link.href, owner: session.user.id, key: key, time: Date.now()
+            }));
+          } catch (_) { return; }
+          event.preventDefault();
+          location.assign(link.href + '#launch-' + token);
         });
         start.before(note);
         start.classList.add('ak-choice-local');
         start.textContent = 'Continue Without Saving';
-        note.append(heading, link, benefits, separator, start, status);
+        var historyLink = document.createElement('a');
+        historyLink.textContent = 'Saved attempts and results';
+        historyLink.href = link.href;
+        historyLink.addEventListener('click', function () { update(); historyLink.href = link.href; });
+        note.append(heading, link, benefits, separator, start, historyLink, status);
       } catch (_) { /* Unavailable session leaves ordinary practice unchanged. */ }
     }
     if (document.readyState === 'loading' || (document.readyState === 'interactive' && !window.akAuth)) {
@@ -144,7 +161,19 @@
 
   window.akAdaptiveRelease = function (storageKey, onAccountChange) {
     if (!accountPage && !revision && (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey)))) return null;
+    var launch = null;
+    if (!accountPage && !revision && !params.has('attempt') && location.hash.startsWith('#launch-')) {
+      var token = location.hash.slice(8);
+      history.replaceState(null, '', location.pathname + location.search);
+      try {
+        var intent = JSON.parse(sessionStorage.getItem('ak:launch'));
+        sessionStorage.removeItem('ak:launch');
+        if (intent && intent.token === token && intent.href === location.href &&
+            intent.key === storageKey && Date.now() - intent.time < 120000) launch = intent;
+      } catch (_) { /* Normal setup remains available. */ }
+    }
     return {
+      takeStart: function () { var ready = !!launch; launch = null; return ready; },
       enabled: true, attempt: attempt, remember: remember,
       async createClient() {
         if (invalidAttempt) throw Error('Invalid attempt link');
@@ -162,7 +191,15 @@
         var auth = window.akAuth;
         if (!auth?.configured) throw Error('Account service unavailable');
         var {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs');
-        var client = await stagingGate({auth: auth, endpoint: '/account-adaptive', onAccountChange: onAccountChange,
+        var boundAuth = launch ? {
+          configured: true, client: auth.client,
+          session: async function () {
+            var current = await auth.session();
+            if (current?.user?.id !== intent.owner) throw Error('Account changed');
+            return current;
+          }
+        } : auth;
+        var client = await stagingGate({auth: boundAuth, endpoint: '/account-adaptive', onAccountChange: onAccountChange,
           fetcher: function (path, options) {
             if (path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');
             return fetch(endpoint, Object.assign({}, options, {credentials: 'omit', referrerPolicy: 'no-referrer'}));

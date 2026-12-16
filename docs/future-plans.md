@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## One click practice and resume
+
+Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Owner approved release for web and Android. The Android app uses the shared site scripts. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).
+
 ### Full-height Publisher sidebar buttons — 2026-12-16
 
 Owner requested full-width visible buttons distributed over the entire equal-height desktop side panels. Scoped CSS adds subtle existing-theme backgrounds, complete borders, rounded corners and flexible button heights, with guidelines and library links anchored at the bottom. Existing controls, mobile stacking, central feed, notification bell and data remain unchanged. Added assertions for bordered full-width controls and bottom spacing. Branch `feature/publisher-full-height-buttons`; browser verification and owner merge approval pending.
