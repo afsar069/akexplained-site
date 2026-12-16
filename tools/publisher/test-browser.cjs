@@ -47,7 +47,7 @@ const origin = 'https://preview.invalid';
 (async () => {
   const browser = await chromium.launch({
     headless: true,
-    executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
+    executablePath: process.env.CHROMIUM_PATH || undefined,
   });
   try {
     const errors = [],
@@ -135,6 +135,18 @@ const origin = 'https://preview.invalid';
       assert.ok(overflow <= 1, 'overflow ' + width + ' ' + overflow);
       return p;
     }
+    async function aligned(page) {
+      await page.locator('#qw-feed').waitFor({state:'visible'});
+      const bounds = await page.evaluate(() => {
+        const rect = s => {const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height};};
+        return ['.mp-explore','#qw-feed','.mp-personal'].map(rect);
+      });
+      for (const b of [bounds[0],bounds[2]]) {
+        assert.ok(Math.abs(b.top-bounds[1].top)<=1,JSON.stringify(bounds));
+        assert.ok(Math.abs(b.bottom-bounds[1].bottom)<=1,JSON.stringify(bounds));
+      }
+      assert.equal(await page.locator('.mp-personal [data-mp=activity]').count(),0);
+    }
     async function shelves(page) {
       for (const kind of ['story', 'poem', 'prose'])
         await page.locator('[data-shelf=' + kind + ']').scrollIntoViewIfNeeded();
@@ -143,6 +155,7 @@ const origin = 'https://preview.invalid';
     }
     const p = await open(false);
     await p.locator('#qw-feed .qw-feed-card').first().waitFor();
+    await aligned(p);
     await capture(p, 'desktop');
     await shelves(p);
     await capture(p, 'library', { fullPage: true });
@@ -192,7 +205,12 @@ const origin = 'https://preview.invalid';
     await signedWall.click('#qw-submit');
     await signedWall.waitForSelector('#qw-compose', { state: 'hidden' });
     const a = await open(true);
+    await a.locator('#mp-account').waitFor({state:'visible'});
+    await aligned(a);
     await capture(a, 'member');
+    const narrowDesktop = await open(true, 1024);
+    await aligned(narrowDesktop);
+    console.log('PUBLISHER_EQUAL_PANELS_OK');
     await a.locator('#qw-feed [data-action=star]').first().click();
     await a.waitForSelector('[data-action=star][aria-pressed=true]');
     await a.click('#mp-start');
