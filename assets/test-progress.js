@@ -99,5 +99,33 @@
       }
     } catch {}
   }
-  window.akProgress = { read, paperKey, group, link, remember };
+  // The auth script is deferred after the quiz scripts. Bind this page to
+  // one storage namespace before any list, launch or resume reads local work.
+  // Old keys have no verifiable owner. Leave them in the guest namespace.
+  async function localScope() {
+    if (!window.akAuth && document.readyState !== 'complete') {
+      await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+    }
+    const auth = window.akAuth;
+    const owner = session => session?.user?.id || '';
+    let id;
+    try {
+      id = owner(await auth?.session?.());
+    } catch {
+      // Never guess who owns an attempt when the session check fails.
+      id = 'unverified-' + crypto.randomUUID();
+    }
+    const prefix = id ? 'ak-local:' + id + ':' : '';
+    auth?.client?.auth?.onAuthStateChange?.((event, session) => {
+      if ((event === 'SIGNED_IN' || event === 'SIGNED_OUT') && owner(session) !== id) {
+        document.querySelector('dialog.study-book[open]')?.close();
+        location.reload();
+      }
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) location.reload();
+    });
+    return key => prefix + key;
+  }
+  window.akProgress = { scope: localScope(), read, paperKey, group, link, remember };
 })();

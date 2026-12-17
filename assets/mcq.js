@@ -20,8 +20,9 @@
      key   akq:<setId>:v1     (<setId> = <age>-set-<n> or <age>-custom)
      value { setId, count, pick:{}, done, startedAt, endsAt, wrongCount, ... }
    ========================================================= */
-(function () {
+(async function () {
   'use strict';
+  const localKey = await window.akProgress.scope;
 
   /* ---------------------------------------------------------
      1. WHICH AGES ARE READY
@@ -190,7 +191,7 @@
     for (var i = 0; i < store.length; i++) {
       var key;
       try { key = store.key(i); } catch (e) { continue; }
-      if (!key || key.indexOf('akq:') !== 0) continue;
+      if (!key || !key.startsWith(localKey('akq:'))) continue;
 
       var raw, data;
       try { raw = store.getItem(key); data = JSON.parse(raw); } catch (e) { continue; }
@@ -198,7 +199,7 @@
 
       /* The key is built by the quiz engine from the page it runs on, so the key
          (not the saved setId) tells us which page the attempt belongs to. */
-      var setId = key.slice(4).replace(/:v\d+$/, '');
+      var setId = key.slice(localKey('akq:').length).replace(/:v\d+$/, '');
       var where = pageOf(setId);
       var picks = (data.pick && typeof data.pick === 'object') ? Object.keys(data.pick).length : 0;
 

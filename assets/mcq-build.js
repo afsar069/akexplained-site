@@ -16,8 +16,9 @@
    ki hadd 100 minute. Reader waqt badalta hai to raftaar (second per
    sawal) yaad rakhi jati hai, minute nahi.
    ========================================================= */
-(function () {
+(async function () {
   'use strict';
+  const localKey = await window.akProgress.scope;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) {
@@ -31,7 +32,7 @@
   var LEVELS = (page.getAttribute('data-levels') || 'easy,medium').split(',')
     .map(function (x) { return x.trim(); }).filter(Boolean);
   var SAVE_KEY = 'ak:agebuild2:' + AGE;
-  var CUSTOM_KEY = 'akq:' + AGE + '-custom:v1';
+  var CUSTOM_KEY = localKey('akq:' + AGE + '-custom:v1');
   var CUSTOM_URL = '/quizzes/mcq/' + AGE + '/custom/';
 
   var COUNT_MIN = 10, COUNT_MAX = 100, COUNT_DEFAULT = 50;

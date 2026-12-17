@@ -134,7 +134,7 @@
   var tick = null;
   var restored = null;         /* account's latest finished test; never overwrites a running local test */
   var freshlyFinished = false;
-  var savingResult = null;
+  var localKey, lastLocal;
   var savedToken = new URLSearchParams(location.search).get('saved');
   // Isolated staging or an explicitly enabled account pilot can supply a client.
   var adaptive = null, adaptiveRun = null, adaptiveBusy = false, adaptiveFailed = false;
@@ -357,7 +357,7 @@
     if (!other || papers[other]) return Promise.resolve();
     if (adaptive) { var n = parseInt(new URLSearchParams(location.search).get('n'), 10); return n > paper.questions.length ? fetchPaper(other).catch(function () {}) : Promise.resolve(); }
     var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem(localKey(key)) || 'null'); } catch (e) {}
     if (restored) saved = restored.state;
     if (saved && saved.more === other) return fetchPaper(other);
     var n = parseInt(new URLSearchParams(location.search).get('n'), 10);
@@ -392,7 +392,7 @@
     if (!LEVELS.length) return '';
     if (adaptive) { var asked = new URLSearchParams(location.search).get('level'); return LEVELS.indexOf(asked) >= 0 ? asked : DEFAULT_LEVEL; }
     var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem(localKey(key)) || 'null'); } catch (e) {}
     if (restored) saved = restored.state;
     if (saved && LEVELS.indexOf(saved.level) > -1) return saved.level;
     var asked = new URLSearchParams(location.search).get('level');
@@ -531,13 +531,9 @@
     if (adaptive) { if (new URLSearchParams(location.search).get('only') === 'wrong') { adaptiveMessage('Wrong-only practice will be available through the new revision engine.'); return; } var ap=plan(); more=ap.more; Q=Array.from({length:ap.n},function(){return {};}); showStart(ap); return; }
     if (restored) { showSaved(); return; }
     var address = new URL(location.href);
-    if (address.searchParams.get('retake') === '1') {
-      var clean = new URL(address);
-      clean.searchParams.delete('retake');
-      window.history.replaceState(null, '', clean.pathname + clean.search);
-    }
-    if (address.searchParams.get('fresh') === '1') {
-      try { localStorage.removeItem(key); } catch (e) {}
+    const retake = address.searchParams.get('retake') === '1' || address.searchParams.get('fresh') === '1';
+    if (retake) {
+      address.searchParams.delete('retake');
       address.searchParams.delete('fresh');
       window.history.replaceState(null, '', address.pathname + address.search);
     }
@@ -548,7 +544,7 @@
     Q = questionsFor(p.n, more);
 
     var old = read();
-    if (old && old.done && address.searchParams.get('retake') === '1') old = null;
+    if (old?.done && retake) old = null;
     // The plain hub link may omit the extra level used by a saved selection.
     if (old && old.more && papers[old.more]) more = old.more;
     if (old && !old.more) more = '';
@@ -625,7 +621,7 @@
   function loadCustom() {
     key = 'akq:' + AGE + '-custom:v1';
     var saved = null;
-    if (!adaptive) { try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
+    if (!adaptive) { try { saved = JSON.parse(localStorage.getItem(localKey(key)) || 'null'); } catch (e) {} }
     if (restored) saved = restored.state;
     if (!saved || !saved.custom || !Array.isArray(saved.custom.sets)) saved = null;
 
@@ -736,7 +732,7 @@
     st.wrongCount = Q.reduce(function (n, q, i) {
       return n + (st.pick[i] !== undefined && st.pick[i] !== q.correct_option_id ? 1 : 0);
     }, 0);
-    save();
+    if (save() === false) return;
     showResult();
   }
 
@@ -757,7 +753,7 @@
     var again = (root.getAttribute('data-new') || '') +
       (q.get('sets') ? '?' + q.toString() : '');
     var other = null;
-    if (!adaptive) { try { other = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
+    if (!adaptive) { try { other = JSON.parse(localStorage.getItem(localKey(key)) || 'null'); } catch (e) {} }
     var busy = other && other.custom && !other.done && other.endsAt > Date.now() &&
                (!cfg || other.custom.sig !== cfg.sig);
 
@@ -788,7 +784,7 @@
      --------------------------------------------------------- */
   function beginWrongOnly() {
     var main = null;
-    try { main = JSON.parse(localStorage.getItem(CUSTOM ? 'akq:' + AGE + '-custom:v1' : 'akq:' + paper.setId + ':v1') || 'null'); } catch (e) {}
+    try { main = JSON.parse(localStorage.getItem(localKey(CUSTOM ? 'akq:' + AGE + '-custom:v1' : 'akq:' + paper.setId + ':v1')) || 'null'); } catch (e) {}
     if (!validFor(main)) main = null;      /* purane sawalo ka record yahan kaam nahi aata */
 
     var wrong = [];
@@ -836,7 +832,7 @@
     $('#cbtBegin').addEventListener('click', function () {
       st = { pick: {}, marked: {}, seen: {}, spent: {}, at: 0, done: false, count: Q.length,
              startedAt: Date.now(), endsAt: Date.now() + minutes * 60000 };
-      save();
+      if (save() === false) return;
       runTest();
     });
   }
@@ -917,7 +913,7 @@
     });
 
     if (!adaptive && !restored && (CUSTOM || SET_ID)) {
-      window.akOfferAccountPractice?.($('#cbtBegin'), key, function () {
+      window.akOfferAccountPractice?.($('#cbtBegin'), localKey(key), function () {
         return PLAN_CHOICE ? {level: level, n: mp.n, t: mp.minutes} : {};
       });
     }
@@ -938,7 +934,7 @@
         st.custom = { sig: cfg.sig, sets: cfg.sets, level: cfg.level, more: more,
                       refs: Q.map(function (q) { return q.ref; }) };
       }
-      save();
+      if (save() === false) return;
       runTest();
     });
   }
@@ -1200,7 +1196,7 @@
       try { localStorage.setItem('ak:position:' + adaptiveRun.id, String(i)); } catch (_) {}
     }
     st.seen[i] = 1;
-    save();
+    if (save() === false) return;
     paintQ();
     paintPal();
   }
@@ -1391,6 +1387,7 @@
   }
 
   function finish(ranOut) {
+    if (ranOut) document.querySelector('dialog.study-book[open]')?.close();
     if (adaptive) { adaptiveFinish(ranOut); return; }
     closeConfirm();
     bank();
@@ -1406,41 +1403,8 @@
     st.wrongCount = Q.reduce(function (n, q, i) {
       return n + (st.pick[i] !== undefined && st.pick[i] !== q.correct_option_id ? 1 : 0);
     }, 0);
-    save();
-    // Logged-in users: record one attempt per answered question (fire-and-forget).
-    // question_id = q.id (stable, assigned per question; never the array index).
-    try {
-      if (window.akTrack) {
-        var rows = [];
-        Q.forEach(function (q, i) {
-          if (st.pick[i] === undefined) return;        // unanswered: skip
-          if (!q || !q.id) return;                     // need a stable id
-          rows.push({
-            questionId: q.id,
-            topicId: q.topicId || null,
-            periodId: q.periodId || null,
-            isCorrect: st.pick[i] === q.correct_option_id,
-            source: 'cbt'
-          });
-        });
-        window.akTrack.recordMany(rows);
-      }
-    } catch (e) { /* never break the quiz */ }
-    // Ek poora hua test = ek gini (dashboard ka "Quizzes taken"). Jawab diya hi na ho to kuch nahi likhta.
-    try {
-      if (window.akTrack && window.akTrack.recordRun) {
-        var nAns = 0, nRight = 0;
-        Q.forEach(function (q, i) {
-          if (st.pick[i] === undefined) return;
-          nAns++;
-          if (st.pick[i] === q.correct_option_id) nRight++;
-        });
-        window.akTrack.recordRun({
-          source: 'cbt', bankId: paper.setId || (CUSTOM ? AGE + '-custom' : ''), level: paper.level || null,
-          totalQuestions: Q.length, answered: nAns, correct: nRight
-        });
-      }
-    } catch (e) { /* never break the quiz */ }
+    if (save() === false) return;
+    // Account attempts are submitted exclusively by adaptiveFinish().
     showResult();
     window.scrollTo(0, 0);
   }
@@ -1480,6 +1444,14 @@
       var view = window.akTestResult(host, options);
       root.replaceChildren(host);
       paintAuthBits(view);
+      if (options.st.ranOut) {
+        const notice = document.createElement('p');
+        notice.setAttribute('role', 'status');
+        notice.tabIndex = -1;
+        notice.textContent = 'Time is up. Your test was submitted automatically.';
+        view.querySelector('.title').after(notice);
+        notice.focus();
+      }
       return true;
     } catch (error) {
       console.warn('Using standard result screen.', error.name);
@@ -1492,37 +1464,46 @@
   function remaining() {
     return st.remaining || Q.map((q,i)=>i).filter(i=>st.pick[i]!==Q[i].correct_option_id);
   }
-  function practiceIntent() {
-    const url=new URL(location.href);
-    if(restored || !url.searchParams.has('practice'))return;
-    url.searchParams.delete('practice');
-    window.history.replaceState(null,'',url);
-    const ids=remaining();
-    if(st.round)return st.round;
-    if(ids.length)return {ids,pick:{},pos:0,startedAt:Date.now()};
+  // Always use indices in the original paper, even on a subset result.
+  function practiceOptions() {
+    const both = remaining();
+    const skipped = new Set(st.skippedIds || both.filter(i => st.pick[i] === undefined));
+    return {
+      questions: Q,
+      both,
+      skip: both.filter(i => skipped.has(i)),
+      wrong: both.filter(i => !skipped.has(i)),
+      get round() { return st.round; }
+    };
   }
-  function checkpointPractice(items,round) {
-    if(restored || !key.startsWith('akq:') || read()?.startedAt!==st.startedAt)return;
-    const ids=round.ids.map(i=>Q.indexOf(items[i]));
-    if(ids.some(i=>i<0))return;
-    const pick={};
-    ids.forEach((idx,i)=>{if(round.pick[round.ids[i]]!==undefined)pick[idx]=round.pick[round.ids[i]];});
-    st.round={ids,pick,pos:round.pos,startedAt:round.startedAt};
-    save();
+  function practiceIntent() {
+    const url = new URL(location.href);
+    if (restored) return;
+    if (url.searchParams.has('practice')) {
+      url.searchParams.delete('practice');
+      window.history.replaceState(null, '', url);
+      const ids = remaining();
+      if (!st.round && ids.length) return { ids, pick: {}, pos: 0, startedAt: Date.now() };
+    }
+    // Refresh and direct links resume the same checkpoint as the test list.
+    return st.round;
+  }
+  function checkpointPractice(round) {
+    st.round = round;
+    if (!restored && key.startsWith('akq:')) return save();
   }
   var localRevisions = [];
   function showWebResult(t) {
-    // Use the unrounded marks for band boundaries. Keep tally and tracking unchanged.
+    // Use the unrounded marks for band boundaries.
     var summary = Object.assign({}, t, {pc: +(t.net * 100 / Q.length).toFixed(2)});
     return mountResult({
       Q: Q, paper: paper, st: st, t: summary, fresh: freshlyFinished && !restored,
       past: history(t.right), suggestions: suggestRow(t), passage: passageHtml, note: noteHtml,
       finishPractice: showLocalPracticeResult, revisions: localRevisions,
-      resumePractice: practiceIntent(), checkpoint: checkpointPractice,
+      practice: practiceOptions(), resumePractice: practiceIntent(), checkpoint: checkpointPractice,
       retry: retakeResult,
       pdf: function () { downloadResult(summary); },
-      review: async function (wrong) {
-        if (savingResult && !await savingResult) return;
+      review: function (wrong) {
         location.href = reviewUrl(wrong ? 'only=wrong' : '');
       }
     });
@@ -1534,25 +1515,26 @@
     var endedAt = Date.now();
     var round = {pick:picks, seen:{}, marked:{}, spent:{}, neg:0, done:true,
       startedAt:startedAt, endedAt:endedAt, endsAt:endedAt, count:questions.length};
-    if(!restored && key.startsWith('akq:') && read()?.startedAt===st.startedAt) {
-      const pending=new Set(remaining());
-      const skipped=new Set(st.skippedIds || remaining().filter(i=>st.pick[i]===undefined));
-      questions.forEach((q,i)=>{
-        const index=Q.indexOf(q);
-        if(index<0)return;
-        if(picks[i]===q.correct_option_id)pending.delete(index);
-        else pending.add(index);
-        if(picks[i]===undefined)skipped.add(index); else skipped.delete(index);
-      });
-      st.remaining=[...pending]; st.skippedIds=[...skipped]; delete st.round;
-      save();
-    }
+    const pending = new Set(remaining());
+    const skipped = new Set(practiceOptions().skip);
+    questions.forEach((q,i) => {
+      const index = Q.indexOf(q);
+      if (index < 0) return;
+      if (picks[i] === q.correct_option_id) pending.delete(index);
+      else pending.add(index);
+      if (picks[i] === undefined) skipped.add(index);
+      else skipped.delete(index);
+    });
+    st.remaining = [...pending];
+    st.skippedIds = [...skipped];
+    delete st.round;
+    if (!restored && key.startsWith('akq:') && save() === false) return;
     var summary = tally(questions, round);
     summary.pc = +(summary.net * 100 / questions.length).toFixed(2);
     var mounted = mountResult({
       practiceRound:true, fresh:true, Q:questions, paper:paper, st:round, t:summary,
       past:{banner:''}, suggestions:'', passage:passageHtml, note:noteHtml,
-      finishPractice:showLocalPracticeResult, checkpoint:checkpointPractice,
+      practice:practiceOptions(), finishPractice:showLocalPracticeResult, checkpoint:checkpointPractice,
       original:function () {
         freshlyFinished = false;
         showResult();
@@ -1579,7 +1561,6 @@
     if (topBand) topBand.style.display = 'none';
 
     if (webResults() && showWebResult(t)) {
-      if (freshlyFinished && !restored) persistFullResult();
       return;
     }
 
@@ -1597,45 +1578,6 @@
     wireResult(t);
     paintAuthBits(root);
     animateResultArt();
-    if (freshlyFinished && !restored) persistFullResult();
-  }
-
-  function persistFullResult() {
-    if (!window.akSavedResult) return;
-    var box = document.createElement('div');
-    box.className = 'authnotice';
-    box.innerHTML = '<span role="status">Saving your full result…</span> <button type="button" class="cbt-btn" hidden>Try saving again</button>';
-    root.appendChild(box);
-    var message = $('span', box), retry = $('button', box);
-    // This is answer state and question ids only, never question text or explanations.
-    var record = JSON.parse(JSON.stringify(st));
-    delete record.warned;
-    function send() {
-      retry.hidden = true;
-      message.textContent = 'Saving your full result…';
-      savingResult = window.akSavedResult.save(location.pathname + location.search, reviewBase(), record)
-        .then(function (signedIn) {
-          box.hidden = !signedIn;
-          if (signedIn) message.textContent = 'Full result saved. Open Last Result on your dashboard to review it again.';
-          return true;
-        }, function () {
-          message.textContent = 'Your result is still here, but we could not save it to your account. Please try saving again.';
-          retry.hidden = false;
-          return false;
-        });
-    }
-    retry.addEventListener('click', send);
-    root.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href]');
-      if (!a || !savingResult || !root.contains(a)) return;
-      var url = new URL(a.href, location.origin);
-      if (url.origin !== location.origin || a.target) return;
-      e.preventDefault();
-      savingResult.then(function (saved) {
-        if (saved || url.pathname !== '/dashboard/') location.href = url.href;
-      });
-    });
-    send();
   }
 
   function savedUnavailable(message) {
@@ -2453,7 +2395,7 @@
 
     /* Easy aur Medium ke score ek chart me milte to "pichhli baar se behtar"
        jhooth bolta. Har level ki apni list, aur rev badalne par nayi. */
-    var hkey = 'akqh:' + paper.setId + ':' + (paper.level || 'all') + (more ? '+' + more : '') + ':r' + (paper.rev || 1);
+    var hkey = localKey('akqh:' + paper.setId + ':' + (paper.level || 'all') + (more ? '+' + more : '') + ':r' + (paper.rev || 1));
     var list = [];
     try { list = JSON.parse(localStorage.getItem(hkey) || '[]'); } catch (e) {}
     if (!Array.isArray(list)) list = [];
@@ -2787,8 +2729,7 @@
         var cell = e.target.closest('[data-go]');
         if (!cell) return;
         var target = reviewBase() + '#q' + (+cell.getAttribute('data-go') + 1);
-        if (savingResult) savingResult.then(function () { location.href = target; });
-        else location.href = target;
+        location.href = target;
       });
     }
 
@@ -2799,18 +2740,16 @@
     if (again) again.addEventListener('click', retakeResult);
   }
 
-  async function retakeResult() {
-    if (savingResult && !await savingResult) return;
-    if (restored && !CUSTOM) {
-      var url = new URL(restored.test_url, location.origin);
-      url.searchParams.delete('saved'); url.searchParams.delete('only');
-      url.searchParams.set('fresh', '1');
-      location.href = url.pathname + url.search;
+  function retakeResult() {
+    if (CUSTOM) {
+      location.assign(root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/');
       return;
     }
-    if (!restored) { try { localStorage.removeItem(key); } catch (e) {} }
-    location.href = CUSTOM ? (root.getAttribute('data-new') || root.getAttribute('data-back') || '/quizzes/mcq/')
-                           : location.pathname;
+    // Keep the paper ID and settings. Only Begin replaces the previous result.
+    const url = new URL(restored?.test_url || location.href, location.origin);
+    for (const param of ['attempt','account-practice','saved','only','fresh','practice']) url.searchParams.delete(param);
+    url.searchParams.set('retake','1');
+    location.assign(url.pathname + url.search);
   }
 
   /* ---------------------------------------------------------
@@ -3045,7 +2984,6 @@
   }
 
   // Phase 5 staged bridge: existing question UI, server-authoritative completion.
-  // Never calls legacy recordMany/recordRun/persistFullResult for adaptive attempts.
   async function adaptivePaperMetadata(sid, lv) {
     // Keep the existing paper-open record for the pass refund rule. Only
     // access metadata is needed here. The server checks entitlement again.
@@ -3147,7 +3085,7 @@
   }
   // Custom tests share one group per age. Match the exact selection on this
   // device instead of resuming a different combination of sets.
-  function customAttemptKey() { return 'ak:custom-run:' + cfg.sig; }
+  function customAttemptKey(sig) { return localKey('ak:custom-run:' + sig); }
   async function continueAccountTest(p) {
     if (adaptiveBusy || adaptiveAccountChanged) return;
     adaptiveBusy = true;
@@ -3155,7 +3093,7 @@
     try {
       var customId;
       if (CUSTOM) {
-        try { customId = localStorage.getItem(customAttemptKey()); } catch (_) {}
+        try { customId = localStorage.getItem(customAttemptKey(cfg.sig)); } catch (_) {}
       }
       var history = await adaptive.history({setId: adaptiveGroup(), limit: 50});
       if (adaptiveAccountChanged) return;
@@ -3192,7 +3130,7 @@
       if (adaptiveAccountChanged) return;
       adaptiveRun=a;
       if (CUSTOM && releaseGate) {
-        try { localStorage.setItem(customAttemptKey(),a.id); } catch (_) {}
+        try { localStorage.setItem(customAttemptKey(cfg.sig),a.id); } catch (_) {}
       }
       if (releaseGate) releaseGate.remember(a.id);
       var data=await adaptive.resume(a.id);
@@ -3230,7 +3168,11 @@
     catch(e){adaptiveFailure(e);}
   }
   async function adaptiveFinish(expired) {
-    closeConfirm(); stopClock(); if(expired)adaptiveExpired=true;
+    closeConfirm(); stopClock();
+    if (expired) {
+      adaptiveExpired = true;
+      document.querySelector('dialog.study-book[open]')?.close();
+    }
     if(adaptiveBusy||adaptiveFailed||!adaptiveRun||st.done)return;
     bank(); arrived=0; adaptiveBusy=true; adaptiveStatus('Submitting…');
     try{var a=expired?await adaptive.finish():await adaptive.save(adaptiveSlots(),{submit:true});adaptiveRun=a;adaptiveBusy=false;adaptiveResult(a,true);}
@@ -3357,7 +3299,7 @@
       skipped: a.question_count - a.answered, wrong: a.answered - a.correct,
       acc: a.answered ? Math.round(a.correct * 100 / a.answered) : 0
     };
-    var state = Object.assign({}, st, {endedAt: Date.parse(a.completed_at), endsAt: Date.parse(a.deadline) || st.endsAt});
+    var state = Object.assign({}, st, {ranOut: adaptiveExpired, endedAt: Date.parse(a.completed_at), endsAt: Date.parse(a.deadline) || st.endsAt});
     if (detailed) {
       st.endedAt = state.endedAt;
       st.endsAt = state.endsAt;
@@ -3443,7 +3385,20 @@
     st.level = paper.level;
     st.rev = paper.rev;
     st.more = more;
-    try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {}
+    try {
+      // Another tab may have submitted, retaken or advanced this test since
+      // our last read. Never put an older snapshot back over its result.
+      const storageKey = localKey(key);
+      if (localStorage.getItem(storageKey) !== lastLocal) {
+        stopClock();
+        document.removeEventListener('keydown', keys);
+        location.reload();
+        return false;
+      }
+      const next = JSON.stringify(st);
+      localStorage.setItem(storageKey, next);
+      lastLocal = next;
+    } catch (e) { /* Private browsing can still run the test in memory. */ }
   }
 
   /* Ye attempt isi file ka hai? Level aur rev dono milne chahiye. Purane
@@ -3458,7 +3413,8 @@
   function read() {
     if (restored) return validFor(restored.state) ? JSON.parse(JSON.stringify(restored.state)) : null;
     try {
-      var raw = localStorage.getItem(key);
+      var raw = localStorage.getItem(localKey(key));
+      lastLocal = raw;
       var d = raw ? JSON.parse(raw) : null;
       if (!validFor(d)) return null;
       d.pick = d.pick || {}; d.marked = d.marked || {}; d.seen = d.seen || {}; d.spent = d.spent || {};
@@ -3503,7 +3459,7 @@
       if (saved?.status !== 'in_progress' || !saved.id ||
           Date.parse(saved.started_at) < local?.startedAt) return false;
       const selection = CUSTOM && cfgFromUrl();
-      if (selection && localStorage.getItem('ak:custom-run:' + selection.sig) !== saved.id) return false;
+      if (selection && localStorage.getItem(customAttemptKey(selection.sig)) !== saved.id) return false;
       url.searchParams.set('account-practice', '1');
       url.searchParams.set('attempt', saved.id);
       location.replace(url.href);
@@ -3512,7 +3468,9 @@
   }
 
   async function startEngine() {
+    localKey = root.hasAttribute('data-adaptive-staging') ? key => key : await window.akProgress.scope;
     var storageKey = CUSTOM ? 'akq:' + AGE + '-custom:v1' : SET_ID && 'akq:' + SET_ID + ':v1';
+    if (storageKey) storageKey = localKey(storageKey);
     if (await resumeFromTestLink(storageKey)) return;
     releaseGate = window.akAdaptiveRelease?.(storageKey, adaptiveClearAccount) || null;
     var gate = releaseGate || window.akAdaptiveStaging;

@@ -168,9 +168,11 @@
   // These routes have no local quiz to import or overwrite.
   var accountPage = !!document.querySelector('script[src*="/assets/pyq-progress.js"]') || location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
   var revision = /^\/dashboard\/revision\/(notebook|priority|attempt)\/$/.test(location.pathname);
-  if (!accountPage && !revision && params.get('account-practice') !== '1') {
+  if (!accountPage && !revision) {
+    // An unfinished local quiz can also take precedence on a save link.
+    // Keep the choice available when the student discards that local quiz.
     if (!params.has('attempt')) window.akOfferAccountPractice = accountLink;
-    return;
+    if (params.get('account-practice') !== '1') return;
   }
 
   function remember(id) {

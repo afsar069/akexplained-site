@@ -11,7 +11,7 @@ const edge = 'https://almlqoxcyzwieuwrgwry.supabase.co/functions/v1/adaptive-tra
 const daily = '/quizzes/daily/anglo-saxon/';
 const id = randomUUID(), user = randomUUID();
 const trace = [], runs = new Map();
-const legacyKey = 'akd:anglo-saxon:run:v1';
+const legacyKey = 'ak-local:' + user + ':akd:anglo-saxon:run:v1';
 const attempt = {id,user_id:user,set_id:'iq-anglo-saxon',mode:'daily',question_count:10,state_version:2,
   started_at:'2026-12-12T12:00:00Z',completed_at:'2026-12-12T12:01:00Z',correct:1,answered:1,score_milli:1000,
   answers:'1000000000',timing:'ffffffff'.repeat(10),seen:'1000000000',marked:'0000000000'};
@@ -214,7 +214,9 @@ try {
   assert.ok(await old.evaluate(key=>typeof window.akAdaptiveRelease === 'function' && window.akAdaptiveRelease(key,()=>{})===null,legacyKey));
   await old.locator('#iqResume').waitFor();
   assert.equal(await old.locator(option).count(),0);
-  await old.locator('#iqStart').click();
+  assert.equal(await old.locator('#iqStart').isVisible(),false);
+  assert.equal(await old.locator('#iqCount').isVisible(),false);
+  await old.locator('#iqResumeGo').click();
   await old.locator('#iqPlay').waitFor();
   assert.deepEqual(await old.evaluate(key=>JSON.parse(localStorage.getItem(key)),legacyKey),legacySnapshot);
   assert.deepEqual(trace,[]);

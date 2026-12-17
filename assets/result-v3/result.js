@@ -3,6 +3,8 @@
 window.akTestResult = function (host, options) {
   'use strict';
   const { Q, st, paper, t, grade, clock, esc, account, past, fresh } = options;
+  const practice = options.practice;
+  const practiceQuestions = practice?.questions || Q;
   const view = host.attachShadow({ mode: 'open' });
   view.innerHTML = `<link rel="stylesheet" href="/assets/result-v3/result.css">
 <div class="wrap" id="result">
@@ -964,7 +966,7 @@ window.akTestResult = function (host, options) {
       $('#flash').disabled = !t.wrong;
       $$('[data-start]').forEach((b) => {
         const k = b.dataset.start,
-          n = k === 'both' ? t.wrong + t.skipped : indices(k).length;
+          n = practice ? practice[k].length : k === 'both' ? t.wrong + t.skipped : indices(k).length;
         b.disabled = !n;
         b.textContent = { wrong: 'Incorrect', skip: 'Unanswered', both: 'Both' }[k] + ' (' + n + ')';
       });
@@ -992,14 +994,18 @@ window.akTestResult = function (host, options) {
       if (!account) {
         $('#saved').textContent = 'Original result';
         $('#saved').onclick = options.original;
+        const { wrong, skip, both } = practice;
         $$('[data-start]').forEach(b => {
-          if (b.dataset.start !== 'wrong' || !t.wrong) b.remove();
-          else b.textContent = 'Practise wrong questions (' + t.wrong + ')';
+          const k = b.dataset.start;
+          if (!practice[k].length || (k === 'both' && (!wrong.length || !skip.length))) b.remove();
+          else if (k === 'wrong') b.textContent = 'Practise wrong questions (' + wrong.length + ')';
+          else if (k === 'skip') b.textContent = 'Practise unanswered (' + skip.length + ')';
         });
-        if (!t.wrong) {
-          $('#flash').remove();
-          $('.practice p').textContent = 'All questions correct. Practice complete.';
-        }
+        if (!t.wrong) $('#flash').remove();
+        $('.practice p').textContent = both.length
+          ? 'Still to practise in this test · ' + wrong.length + ' incorrect · ' + skip.length + ' unanswered'
+          : 'All questions correct. Practice complete.';
+        if (both.length && t.pc === 100) $('#feedback').textContent = 'You got this round right. Keep going with the remaining questions.';
       }
     }
     $('#scale').innerHTML =
@@ -1357,10 +1363,10 @@ window.akTestResult = function (host, options) {
   };
   $('#flash').onclick = () => review(indices('wrong'), 0, false, true);
   function practiceCard() {
-    options.checkpoint?.(Q,practising);
+    if (options.checkpoint?.(practising) === false) return;
     const { ids, pos, pick } = practising,
       i = ids[pos],
-      q = Q[i],
+      q = practiceQuestions[i],
       shown = pick[i] !== undefined;
     const body =
       '<div class="hint">Question ' +
@@ -1420,7 +1426,7 @@ window.akTestResult = function (host, options) {
       pick[i] = +b.dataset.opt;
       if (audible) {
         player?.pause();
-        player = new Audio(sounds[Q[i].correct_option_id === pick[i] ? 'correct' : 'incorrect']);
+        player = new Audio(sounds[practiceQuestions[i].correct_option_id === pick[i] ? 'correct' : 'incorrect']);
         player.volume = 0.72;
         player.play().catch(() => {});
       }
@@ -1440,16 +1446,16 @@ window.akTestResult = function (host, options) {
       practising = null;
       leave();
       player?.pause();
-      options.finishPractice(ids.map(id => Q[id]), answers, startedAt);
+      options.finishPractice(ids.map(id => practiceQuestions[id]), answers, startedAt);
     }
   }
   $$('[data-start]').forEach(
     (btn) =>
       (btn.onclick = () => {
         const k = btn.dataset.start;
-        practising = {
+        practising = practice.round || {
           startedAt: Date.now(),
-          ids: k === 'both' ? indices('all').filter((i) => kind(i) !== 'right') : indices(k),
+          ids: practice[k],
           pick: {},
           pos: 0,
         };
