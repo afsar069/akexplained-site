@@ -1,5 +1,13 @@
 # Accounts / database / auth — where things stand
 
+## Literature levels and writer discovery, December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Writers can opt in to showing English and World Literature levels after starting each subject. My Publisher supports guest username search, and members can open both connection lists from profile counts. Isolated PostgreSQL, Edge, gateway and browser tests passed locally. Production is unchanged. Check the latest PR checks before seeking profile release approval. [Implementation and required migrations](quote-wall/MY-PUBLISHER.md#literature-levels-and-writer-discovery-december-17-2026).
+
+## Unified profiles, December 17, 2026
+
+On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested on synthetic accounts only. The six sections of `account/index.html` keep account editing and writer consent together. Optional college is stored as user-editable `ak_college` in Auth metadata and never used for access. Writer creation remains optional. The public page excludes college, email, exam choices, results and pass details. Existing review, leaderboard and member visibility rules continue. No live profile migration, service deployment or merge. Check PR status and follow the [profile release checklist](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026) after approval.
+
 ## My Publisher local preview
 
 Branch `feature/my-publisher-community` through `eda8523` builds the shared mobile and desktop literary feed, consent-based guest reads, a private story queue, reviewed GitHub pages and guest story discussion. [Audit, evidence and release checks](quote-wall/MY-PUBLISHER.md). The local production build, internal links, isolated database, API and browser checks passed. No hosted resources, production migration, push, merge or new CI run. Next, review the offline screens with the owner before connected staging and release decisions.

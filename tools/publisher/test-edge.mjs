@@ -28,9 +28,38 @@ Deno.env.get = (name) => settings[name];
 Deno.serve = (fn) => {
   handler = fn;
 };
+let sharing = false, blocked = false, updated;
 globalThis.fetch = async (input, options) => {
   const url = new URL(input.url || input);
   assert.equal(url.host, '127.0.0.1:54321');
+  if (url.pathname.endsWith('/qw_public_writers')) {
+    return Response.json([{
+      user_id: author, handle: 'river', display_name: 'Pen', bio: 'Poetry',
+      share_picture: sharing, share_works: sharing, share_levels: sharing,
+    }]);
+  }
+  if (url.pathname.endsWith('/rpc/qw_shared_levels')) {
+    assert.ok(sharing);
+    assert.equal(JSON.parse(options.body).p_user, author);
+    return Response.json({english:'Scholar',world:'Reader',private_score:44});
+  }
+  if (url.pathname.endsWith('/rpc/qw_profile_pictures')) {
+    assert.ok(sharing);
+    assert.deepEqual(JSON.parse(options.body).p_users,[author]);
+    return Response.json([{user_id:author,avatar_id:'a3',photo_path:crypto.randomUUID()+'/123.webp'}]);
+  }
+  if (url.pathname.endsWith('/rpc/qw_take_request')) return Response.json(true);
+  if (url.pathname.endsWith('/rpc/qw_user_visible')) return Response.json(!blocked);
+  if (url.pathname.endsWith('/qw_profile_details'))
+    return Response.json([{handle:'river',bio:'Poetry',terms_version:'quote-wall-v1'}]);
+  if (url.pathname.endsWith('/paper_admins')) return Response.json([]);
+  if (url.pathname.endsWith('/qw_profiles') && options.method === 'PATCH') {
+    assert.equal(url.searchParams.get('user_id'),'eq.' + author);
+    updated = JSON.parse(options.body);
+    return Response.json({handle:'river'});
+  }
+  if (url.pathname.endsWith('/auth/v1/user') && new Headers(options.headers).get('authorization') === 'Bearer valid')
+    return Response.json({id:author});
   if (url.pathname.endsWith('/rpc/qw_guest_page')) {
     const b = JSON.parse(options.body);
     return Response.json(b.p_before_id ? [] : rows);
@@ -76,4 +105,30 @@ assert.equal(feed.items[0].text, 'Sample text');
 assert.ok(!JSON.stringify(feed).includes(author));
 assert.deepEqual((await call({ action: 'feed', cursor: feed.next })).items, []);
 await call({ action: 'feed', cursor: { at: 'invalid' } }, 400);
+const member = {'x-publisher-gateway':gateway,authorization:'Bearer valid'};
+const query = {action:'profile_page',handle:'river',syllabi:{english:{},world:{}}};
+await call(query,401,{});
+const page = await call(query);
+assert.equal(page.workOwner,null);
+assert.deepEqual(page.writer.levels,{});
+assert.equal(page.writer.avatar,'');
+assert.ok(!JSON.stringify(page).includes(author));
+sharing = true;
+const shared = await call(query);
+assert.equal(shared.workOwner,author);
+assert.deepEqual(shared.writer.levels,{english:'Scholar',world:'Reader'});
+const summary=await call({...query,summary:true},200,member);
+assert.equal(summary.workOwner,null);
+assert.equal(summary.writer.avatar,'');
+assert.deepEqual(summary.writer.levels,shared.writer.levels);
+assert.equal(shared.writer.avatar,'a3');
+assert.equal(shared.writer.picture,'');
+blocked = true;
+await call(query,404,member);
+const consent = {action:'public_consent',enabled:true,name:'Pen',picture:true,works:true,levels:true,bio:'My poetry'};
+await call(consent,400,member);
+await call({...consent,accepted:true},200,member);
+assert.deepEqual(updated,{public_pen_name:'Pen',bio:'My poetry',share_picture:true,share_works:true,share_levels:true});
+await call({...consent,enabled:false},200,member);
+assert.deepEqual(updated,{public_pen_name:null,bio:'My poetry',share_picture:false,share_works:false,share_levels:false});
 console.log('Guest projection, private object validation, authorization and cursor checks passed');

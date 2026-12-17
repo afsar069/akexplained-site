@@ -1,4 +1,5 @@
 import { validate, words } from '../../assets/publisher-rules.mjs';
+import syllabi from '../../tools/publisher/syllabi.cjs';
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const encoder = new TextEncoder();
 const fail = (status, message = 'Writing unavailable.') => {
@@ -103,6 +104,35 @@ export async function onRequest({ request, env }) {
           result.status === 404 ? 'This post is unavailable.' : 'Quote Wall is unavailable.',
         );
       return result.json();
+    }
+    if (action === 'profile_page') {
+      if (typeof b.handle !== 'string' || !/^[a-z0-9_]{3,30}$/.test(b.handle)) fail(404);
+      const page = b.page ?? 0;
+      if (!Number.isSafeInteger(page) || page < 0 || page > 10000) fail(400);
+      const {writer, workOwner} = await wall({
+        action, handle:b.handle, more:page > 0, summary:b.summary === true,
+        syllabi:page === 0 ? syllabi : undefined,
+      }, !auth);
+      if (!writer || writer.handle !== b.handle) fail(404);
+      const {handle, display_name, bio, avatar, picture} = writer;
+      const levels = {};
+      for (const [key, syllabus] of Object.entries(syllabi)) {
+        if (syllabus.ladder.includes(writer.levels?.[key])) levels[key] = writer.levels[key];
+      }
+      const items = [];
+      if (workOwner && b.summary !== true) {
+        const owner = await digest(key, 'account:' + checkId(workOwner));
+        const rows = await list(
+          "select card from works where owner=? and state='published' order by published desc,id desc limit 11 offset ?",
+          owner, page * 10,
+        );
+        for (const row of rows) {
+          const {id,kind,title,author,published,excerpt} = JSON.parse(row.card);
+          items.push({id,kind,title,author,published,excerpt});
+        }
+      }
+      return reply({writer:{handle,display_name,bio,avatar,picture,levels},items:items.slice(0,10),
+        next:items.length > 10 ? page + 1 : null});
     }
     if (action === 'writer') {
       if (!auth || !['public_settings','public_consent','feed'].includes(b.query?.action)) fail(403);

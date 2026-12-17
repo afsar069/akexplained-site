@@ -95,8 +95,16 @@ const origin = 'https://preview.invalid';
               return json({ items: ['story', 'all'].includes(d.kind) ? [sample] : [] });
             case 'get_post':
               return json({ post: poem });
+            case 'profile_page':
+              return json({ writer: {...poem,levels:{english:'Critic'}} });
             case 'profile':
-              return json({ writer: poem });
+              return json({ writer: { ...poem, user_id:member?id:undefined }, stats:{followers:2,following:1} });
+            case 'follow':
+              return json({ following:d.enabled });
+            case 'network':
+              return json({items:[{display_name:'Writer on list',handle:'other',user_id:poem.id}]});
+            case 'find_writers':
+              return json({items:[poem]});
             case 'writer_posts':
               return json({ items: [poem] });
             case 'submit':
@@ -172,6 +180,11 @@ const origin = 'https://preview.invalid';
     await p.locator('#qw-feed .qw-feed-card').first().waitFor();
     await aligned(p);
     await capture(p, 'desktop');
+    await p.click('#mp-guest [data-mp=writers]');
+    await p.fill('#qw-search','preview');
+    await p.click('#qw-search-form button');
+    await p.getByRole('button',{name:'View profile'}).waitFor();
+    await p.click('[data-qw-close=qw-explore]');
     await shelves(p);
     await capture(p, 'library', { fullPage: true });
     await p.locator('#qw-feed [data-action=star]').first().click();
@@ -223,6 +236,19 @@ const origin = 'https://preview.invalid';
     await a.locator('#mp-account').waitFor({state:'visible'});
     await aligned(a);
     await capture(a, 'member');
+    await a.locator('#qw-feed .qw-writer-button').first().click();
+    await a.getByText('English Literature · Critic').waitFor();
+    assert.equal(await a.locator('.mp-profile-summary a').getAttribute('href'), '/profile/preview/');
+    await a.locator('#qw-writer-details').getByRole('button',{name:'Follow',exact:true}).click();
+    await a.locator('#qw-writer-details').getByRole('button',{name:'Unfollow',exact:true}).waitFor();
+    assert.equal(await a.locator('#qw-writer-details .qw-stats-grid strong').nth(2).textContent(),'3');
+    await a.click('#qw-writer-close');
+    for(const tab of ['following','followers']){
+      const net=await open(true,390,'/publish-with-us/?handle=preview&view='+tab);
+      await net.waitForSelector('#qw-writer-'+tab+'-tab[aria-pressed=true]');
+      await net.getByText('Writer on list').waitFor();
+      await net.close();
+    }
     const narrowDesktop = await open(true, 1024);
     await aligned(narrowDesktop);
     console.log('PUBLISHER_EQUAL_PANELS_OK');

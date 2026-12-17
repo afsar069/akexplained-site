@@ -37,64 +37,6 @@ function book(w) {
   );
   return box;
 }
-function writerSettings(ctx) {
-  const box = panel('Settings');
-  if (!ctx.joined) {
-    box.append(
-      button('Create my literary profile', () => {
-        by('mp-panel').close();
-        by('qw-new').click();
-      }),
-    );
-    return;
-  }
-  const p = ctx.status.profile;
-  const form = node('form');
-  form.innerHTML =
-    '<label>Handle<input name="handle" required></label><label>Display name<input name="displayName" maxlength="80" required></label><p>This also changes your account display name.</p><button class="mp-primary">Save profile</button>';
-  form.elements.handle.value = p.handle;
-  form.elements.displayName.value = p.display_name;
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await ctx.call('update_profile', Object.fromEntries(new FormData(form)));
-      location.reload();
-    } catch (err) {
-      feedback(err.message);
-    }
-  };
-  box.append(form, node('h3', 'Public reading'));
-  return ctx.call('public_settings').then(({ name }) => {
-    if (!form.isConnected) return;
-    const choice = node('form');
-    choice.innerHTML =
-      '<p>Guests can read your approved quotes, poems, comments and replies, including older ones. They can see your handle, bio, bylines and public name. Blocking applies to signed-in accounts. Anyone can read public work while signed out.</p><label>Public pen name<input name="name" maxlength="80"></label><label><input type="checkbox" name="enabled"> I agree to public reading</label><button class="mp-primary">Save visibility</button>';
-    choice.elements.name.value = name || '';
-    choice.elements.enabled.checked = !!name;
-    choice.onsubmit = async (e) => {
-      e.preventDefault();
-      try {
-        await ctx.call('public_consent', {
-          name: choice.elements.name.value,
-          enabled: choice.elements.enabled.checked,
-          accepted: true,
-        });
-        by('mp-panel').close();
-        ctx.say('Visibility saved.');
-      } catch (err) {
-        feedback(err.message);
-      }
-    };
-    box.append(
-      choice,
-      button('Profile and blocked accounts', async () => {
-        by('mp-panel').close();
-        ctx.openToolSheet('qw-profile-panel');
-        await ctx.loadProfile();
-      }),
-    );
-  });
-}
 export function setup(ctx) {
   const { call, session, askLogin } = ctx,
     feed = by('qw-feed'),
@@ -330,7 +272,7 @@ export function setup(ctx) {
       ctx.say('Following · posts from writers you follow.');
       return;
     }
-    if (action === 'settings') return writerSettings(ctx);
+    if (action === 'settings') return location.assign('/account/#writer');
     if (action === 'submissions') {
       const box = panel('Submissions');
       async function submissions(page) {
