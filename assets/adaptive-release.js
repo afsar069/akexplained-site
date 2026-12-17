@@ -149,7 +149,7 @@
   }
   // A separate read client never replaces the active CBT attempt.
   async function accountClient(auth, onAccountChange) {
-    const {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs');
+    const {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs?v=drill1');
     return stagingGate({auth, endpoint:'/account-adaptive', onAccountChange,
       fetcher(path, options) {
         if(path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');

@@ -242,7 +242,7 @@ try {
       nameFrom:()=> 'Test Student',pictureUrl:()=> '/assets/logo.png',avatarUrl:()=> '/assets/logo.png',client:{from:()=>query,rpc:async()=>({data:null}),
       auth:{onAuthStateChange:cb=>watchers.push(cb)}}};`}));
   const calls=[];
-  let current, completedRetries=0;
+  let current, completedRetries=0, drill=null, dropAck=false;
   await p.route(edge, r=>{
     const request=r.request();
     const headers={'access-control-allow-origin':site,'access-control-allow-headers':'content-type,authorization',
@@ -252,6 +252,27 @@ try {
     const body=request.postDataJSON();
     calls.push(body.action);
     const ok=data=>r.fulfill({headers,json:{data}});
+    if(drill && body.action==='notebook'){
+      const active=drill.filter(q=>!q.mastered);
+      const items=body.state==='mastered'?drill.filter(q=>q.mastered):active;
+      return ok({items,totals:{active:active.length,repeated:active.filter(q=>q.wrong_count>1).length,mastered:drill.length-active.length}});
+    }
+    if(drill && body.action==='notebookPreview')return ok({stable_id:body.stableId,question:'Practice question '+body.stableId});
+    if(drill && body.action==='notebookQuestion'){
+      const q=drill.find(q=>q.stable_id===body.stableId);
+      return ok({stable_id:q.stable_id,version:1,previous:q.previous||null,question:'Practice question '+q.stable_id,options:['Alpha','Beta','Gamma','Delta']});
+    }
+    if(drill && body.action==='notebookAnswer'){
+      const q=drill.find(q=>q.stable_id===body.stableId);
+      if(q.previous!==body.requestId){
+        assert.equal(body.previous,q.previous||null);
+        q.previous=body.requestId;
+        q.mastered=body.slot===1;
+        if(!q.mastered)q.wrong_count++;
+      }
+      if(dropAck){dropAck=false;return r.abort();}
+      return ok({stable_id:q.stable_id,request_id:body.requestId,mastered:q.mastered,correct_slot:1,explanation:'Alpha is correct. <b>Literal text</b>'});
+    }
     switch(body.action){
       case 'notebookReference': return ok({taxonomy:[],exams:[]});
       case 'notebook': return ok({items:[{stable_id:'q-0',source_set:'fixture',wrong_count:2}]});
@@ -355,6 +376,79 @@ try {
   assert.ok(calls.includes('review')&&calls.includes('startPriority')&&calls.includes('studentDetail'));
   assert.deepEqual(calls.slice(-3),['history','studentOverview','studentDetail']);
   console.log('NOTEBOOK_RESULT_RETURN_OK');
+  // The popup-capable service adds counts. Older response coverage above
+  // keeps existing notebook revision URLs usable during rollout.
+  drill=['one','two','three'].map(stable_id=>({stable_id,source_set:'ugc-net-2016',wrong_count:1,mastered:false}));
+  const nb=dashboard+'?view=notebook';
+  if(android)await p.addInitScript(()=>sessionStorage.setItem('ak:android-package','com.akexplained.app'));
+  await p.goto(nb);
+  assert.equal(await p.locator('html').evaluate(el=>el.classList.contains('ak-android')),android);
+  const popup=p.getByRole('dialog',{name:'Practise mistakes'});
+  const retryCard=()=>p.locator('.nb-retry').first().click();
+  const checkWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
+    [...document.querySelectorAll('.nb-drill-body,.nb-choices,.nb-summary')].every(x=>x.scrollWidth<=x.clientWidth+1)));
+  await p.locator('.nb-summary').waitFor();
+  await p.evaluate(()=>{window.tones=[];const current=akStudy.tone;akStudy.tone=k=>{tones.push(k);current(k)};});
+  await checkWidth();
+  await p.locator('.nb-card').first().scrollIntoViewIfNeeded();
+  await p.getByText('Practice question one').waitFor();
+  if(process.env.NB_SCREEN)await p.locator('.nb-paper').screenshot({path:'/tmp/nb-list.png'});
+  await retryCard();
+  await popup.getByText('Practice question one').waitFor();
+  assert.equal(await popup.locator('[role=timer],#cbtClock,#cbtSubmit').count(),0);
+  await popup.getByText('Sound on').click();
+  assert.equal(await p.evaluate(()=>localStorage.getItem('ak:result-sound')),'off');
+  await popup.getByText('Sound off').click();
+  assert.equal(await p.evaluate(()=>localStorage.getItem('ak:result-sound')),'on');
+  await popup.getByText('Beta').click();
+  await popup.getByText(/Incorrect/).waitFor();
+  assert.equal(await popup.locator('.nb-feedback b').count(),0);
+  await popup.getByText('Alpha is correct.',{exact:false}).waitFor();
+  await checkWidth();
+  if(process.env.NB_SCREEN)await popup.screenshot({path:'/tmp/nb-drill.png'});
+  await popup.getByText('Try again').click();
+  dropAck=true;
+  await popup.getByText('Alpha',{exact:true}).click();
+  await popup.getByText('Retry save').click();
+  await popup.getByText(/2\/2 Mastered/).waitFor();
+  assert.equal(p.url(),nb);
+  assert.deepEqual(await p.evaluate(()=>tones),['wrong','right']);
+  await popup.getByText('Next mistake').click();
+  await popup.getByText('Practice question two').waitFor();
+  await popup.getByRole('button',{name:'Close practice'}).click();
+  await p.waitForFunction(()=>document.querySelectorAll('.nb-card').length===2);
+  assert.deepEqual(await p.locator('.nb-summary strong').allTextContents(),['2','0','1']);
+  await p.reload();
+  await p.getByText('Practise all (2)').click();
+  await popup.getByText('Practice question two').waitFor();
+  await popup.getByText('Alpha',{exact:true}).click();
+  await popup.getByText(/2\/2 Mastered/).waitFor();
+  await popup.getByText('Next mistake').click();
+  await popup.getByText('Practice question three').waitFor();
+  await popup.getByText('Delta').click();
+  await popup.getByText('Try again').waitFor();
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(()=>document.querySelectorAll('.nb-card').length===1);
+  assert.deepEqual(await p.locator('.nb-summary strong').allTextContents(),['1','1','2']);
+  await p.locator('.nb-summary').getByText('Mastered').click();
+  await p.waitForFunction(()=>document.querySelectorAll('.nb-card').length===2);
+  await p.setViewportSize({width:1280,height:815});
+  await p.getByText('Select questions',{exact:true}).click();
+  await p.getByText('Select this page').click();
+  await p.getByText('Retry selected (2)').click();
+  await popup.getByText('Practice question one').waitFor();
+  await checkWidth();
+  await popup.getByText('Beta').click();
+  await popup.getByText('Try again').click();
+  await popup.getByText('Alpha',{exact:true}).click();
+  await popup.getByText(/2\/2 Mastered/).waitFor();
+  await popup.getByText('Next mistake').click();
+  await popup.getByText('Practice question two').waitFor();
+  await p.evaluate(()=>window.signOut());
+  await popup.waitFor({state:'hidden'});
+  assert.equal(calls.filter(x=>x==='submit').length,1);
+  assert.equal(calls.filter(x=>x==='notebookRetry').length,1);
+  console.log('NOTEBOOK_POPUP_SAVE_MASTERY_OK');
   console.log('PHASE12_PUBLIC_LEARNING_BROWSER_OK');
   // Actual release page, module URLs and account transport. No staging opt-in.
   const students = site + '/admin/students/';
