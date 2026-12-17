@@ -1,5 +1,15 @@
 # My Publisher review plan
 
+## Writer profiles live on December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) from `feature/unified-profile` merged as [8def5e4](https://github.com/afsar069/akexplained-site/commit/8def5e4aec11f5927193edd7144fddc229a92068) with owner approval. Cloudflare deployed it to production. This supersedes the earlier pre-release notes.
+
+- Applied `supabase/migrations/20261217092000_writer_profile_sharing.sql` and `20261217104000_shared_literature_levels.sql` in that order. Supabase recorded them as `20261217102940` and `20261217102956`. Do not run them again. Readback confirmed default-off sharing, RLS, invoker view and service-only access to the view and level function. The advisor findings matched the pre-release baseline.
+- `supabase/functions/publisher-reading/index.ts` version 2 is active. All three deployed files matched source. [6771658](https://github.com/afsar069/akexplained-site/commit/6771658) uses the existing restricted picture function. No direct access to the profiles table was added. [0779460](https://github.com/afsar069/akexplained-site/commit/0779460) fixed the Pages build by loading the same JSON through `tools/publisher/syllabi.cjs`. Keep the Pages-compatible loader.
+- Isolated Pages handler, Edge handler, Supabase JS, PostgREST and PostgreSQL 17 checks passed with a synthetic authenticated identity, consent on and off, avatar and level. [GitHub run 50109652211](https://github.com/afsar069/akexplained-site/actions/runs/50109652211) passed on `d9d3173` including the current notebook integration, Chromium and PostgreSQL tests. The production-mode build wrote 1,673 files. All 162,345 internal references passed.
+- Cloudflare preview `5c825acc` and production `c56b235b` succeeded. Verified the live account, publisher, privacy and Anglo-Saxon quiz pages, both profile URL forms and five matching assets. An unclaimed handle returned no public record, search succeeded and guest writer settings were denied.
+- No live student account was changed. At verification no writer had opted into public reading. Next check a voluntarily shared profile with its owner when available. Confirm public badges, signed-in lists and withdrawal on the live site. Do not enable sharing on anyone's behalf.
+
 ## Literature levels and writer discovery, December 17, 2026
 
 [PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Local checks passed. No production deployment or profile approval. This supersedes the earlier two-option sharing instructions.

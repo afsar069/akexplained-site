@@ -1,5 +1,11 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Writer profiles live on December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) from `feature/unified-profile` merged as [8def5e4](https://github.com/afsar069/akexplained-site/commit/8def5e4aec11f5927193edd7144fddc229a92068) with owner approval. Cloudflare deployed it to production. This supersedes the earlier pre-release notes.
+
+[My Account](https://akexplained.com/account/) now manages writer visibility and optional literature levels. [My Publisher](https://akexplained.com/publish-with-us/) supports writer search. Both member connection lists open from a shared profile. Deployment checks passed. [Release evidence and next check](quote-wall/MY-PUBLISHER.md#writer-profiles-live-on-december-17-2026).
+
 ## Literature levels and writer discovery, December 17, 2026
 
 [PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Writers can opt in to showing English and World Literature levels after starting each subject. My Publisher supports guest username search, and members can open both connection lists from profile counts. Isolated PostgreSQL, Edge, gateway and browser tests passed locally. Production is unchanged. Check the latest PR checks before seeking profile release approval. [Implementation and required migrations](quote-wall/MY-PUBLISHER.md#literature-levels-and-writer-discovery-december-17-2026).
