@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Direct CBT resume
+
+After the release of #419, branch `fix/direct-test-resume` adds same-browser account recovery from ordinary test links. [Verification and release notes](adaptive-tracking-phase12-runbook.md#direct-cbt-resume). Await owner approval for production.
+
 ## Smart test actions and device notebook
 
 [PR #419](https://github.com/afsar069/akexplained-site/pull/419) on `feature/smart-practice` follows the deployed repeat-practice fix in #418. Local production build and simulated browser checks passed. [Test and release notes](adaptive-tracking-phase12-runbook.md#smart-test-actions). Await owner approval before production. Keep the proposed result redesign, automatic personal mistake collection, smart daily scheduling and new weak-topic analysis separate.

@@ -3482,8 +3482,38 @@
     }).catch(function () { load(); });
   }
 
+  // A normal bookmark has no attempt ID. Reuse the owner's existing attempt
+  // link so the server still validates access, answers and the deadline.
+  async function resumeFromTestLink(storageKey) {
+    const url = new URL(location.href);
+    const progress = window.akProgress;
+    if (!storageKey || !progress ||
+        !(window.akOfferAccountPractice || window.akAdaptiveRelease) ||
+        NOTEBOOK_REVISION || ATTEMPT_REVISION || PRIORITY_REVISION ||
+        root.dataset.mode === 'review' || url.hash.startsWith('#launch-') ||
+        ['attempt','saved','only','fresh','retake','practice'].some(k => url.searchParams.has(k))) return false;
+    const local = progress.read(storageKey);
+    if (local && !local.done) return false;
+    try {
+      const auth = await whenAuth();
+      if (!auth?.configured) return false;
+      const session = await auth.session();
+      if (!session?.user?.id || session.user.is_anonymous) return false;
+      const saved = progress.read(progress.paperKey(session.user.id, adaptiveGroup()));
+      if (saved?.status !== 'in_progress' || !saved.id ||
+          Date.parse(saved.started_at) < local?.startedAt) return false;
+      const selection = CUSTOM && cfgFromUrl();
+      if (selection && localStorage.getItem('ak:custom-run:' + selection.sig) !== saved.id) return false;
+      url.searchParams.set('account-practice', '1');
+      url.searchParams.set('attempt', saved.id);
+      location.replace(url.href);
+      return true;
+    } catch (_) { return false; }
+  }
+
   async function startEngine() {
     var storageKey = CUSTOM ? 'akq:' + AGE + '-custom:v1' : SET_ID && 'akq:' + SET_ID + ':v1';
+    if (await resumeFromTestLink(storageKey)) return;
     releaseGate = window.akAdaptiveRelease?.(storageKey, adaptiveClearAccount) || null;
     var gate = releaseGate || window.akAdaptiveStaging;
     // Account switch invalidates every explicitly staged CBT, including result actions.
