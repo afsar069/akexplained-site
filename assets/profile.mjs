@@ -57,6 +57,18 @@ async function load(first) {
       by('writerHandle').textContent = '@' + handle;
       by('writerBio').textContent = w.bio || '';
       by('writerBio').hidden = !w.bio;
+      const badges = by('writerLevels');
+      for (const [key, label] of [
+        ['english', 'English Literature'],
+        ['world', 'World Literature'],
+      ]) {
+        const level = w.levels?.[key];
+        if (!level) continue;
+        const badge = node('div');
+        badge.append(node('span', label), node('strong', level));
+        badges.append(badge);
+      }
+      badges.hidden = !badges.childElementCount;
       by('writerPicture').src = w.picture?.startsWith('data:image/webp;base64,')
         ? w.picture
         : window.akAvatars.url(w.avatar);
@@ -111,9 +123,17 @@ async function followControl() {
   if (d.writer.handle !== handle) return;
   function stats() {
     if (!d.stats) return;
-    const count = Number(d.stats.followers || 0);
-    by('writerStats').textContent = count + (count === 1 ? ' follower' : ' followers');
-    by('writerStats').hidden = false;
+    const stats = by('writerStats');
+    stats.replaceChildren();
+    for (const kind of ['followers', 'following']) {
+      const count = d.stats[kind];
+      if (!Number.isSafeInteger(count) || count < 0) continue;
+      const a = link('', '/publish-with-us/?handle=' + handle + '&view=' + kind);
+      const label = kind === 'following' ? 'Following' : count === 1 ? 'Follower' : 'Followers';
+      a.append(node('strong', count.toLocaleString('en-IN')), node('span', label));
+      stats.append(a);
+    }
+    stats.hidden = !stats.childElementCount;
   }
   stats();
   if (d.writer.user_id === owner) {
@@ -122,7 +142,7 @@ async function followControl() {
   }
   follow.hidden = false;
   function paint(value) {
-    follow.textContent = value ? 'Following' : 'Follow';
+    follow.textContent = value ? 'Unfollow' : 'Follow';
     follow.setAttribute('aria-pressed', String(value));
   }
   paint(!!d.following);

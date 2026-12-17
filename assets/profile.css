@@ -331,3 +331,40 @@
     flex-wrap: wrap;
   }
 }
+#writerLevels {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+#writerLevels div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: #164f47;
+  background: #edf7f3;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+#writerStats {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+#writerStats a {
+  display: grid;
+  padding: 0 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+#writerStats a + a {
+  border-left: 1px solid var(--card-line);
+}
+#writerStats strong {
+  font-size: 1.15rem;
+}
+#writerStats a:hover span {
+  text-decoration: underline;
+}

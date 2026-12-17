@@ -72,11 +72,17 @@ async function profilePage(b:Record<string,unknown>, viewer?:string) {
   const handle=typeof b.handle==="string"?b.handle.toLowerCase():"";
   if(!/^[a-z0-9_]{3,30}$/.test(handle))fail(404,"Writer unavailable.");
   const row=ok(await db!.from("qw_public_writers")
-    .select("user_id,handle,display_name,bio,share_picture,share_works").eq("handle",handle).maybeSingle());
+    .select("user_id,handle,display_name,bio,share_picture,share_works,share_levels").eq("handle",handle).maybeSingle());
   if(!row)fail(404,"Writer unavailable.");
   if(viewer && !ok(await db!.rpc("qw_user_visible",{p_viewer:viewer,p_target:row.user_id})))fail(404,"Writer unavailable.");
-  const writer={handle:row.handle,display_name:row.display_name,bio:row.bio,avatar:"",picture:""};
-  if(row.share_picture && !b.more) {
+  // Only return stage names. Missing data or a failed calculation means no badge.
+  let levels = {};
+  if(row.share_levels && !b.more && b.syllabi){
+    const {data,error}=await db!.rpc("qw_shared_levels",{p_user:row.user_id,p_syllabi:b.syllabi});
+    if(!error && data)levels={english:data.english,world:data.world};
+  }
+  const writer={levels,handle:row.handle,display_name:row.display_name,bio:row.bio,avatar:"",picture:""};
+  if(row.share_picture && !b.more && !b.summary) {
     const p=ok(await db!.from("profiles").select("avatar_id,photo_path").eq("id",row.user_id).maybeSingle());
     if(p?.avatar_id && /^a(?:10|[1-9])$/.test(p.avatar_id))writer.avatar=p.avatar_id;
     // Return only the small WebP. Storage paths include the account UUID.
@@ -89,7 +95,7 @@ async function profilePage(b:Record<string,unknown>, viewer?:string) {
       }
     }
   }
-  return reply({writer,workOwner:row.share_works?row.user_id:null});
+  return reply({writer,workOwner:row.share_works && !b.summary?row.user_id:null});
 }
 
 async function guest(b:Record<string,unknown>){
@@ -163,13 +169,13 @@ Deno.serve(async(req:Request)=>{
       const bio=validateText("bio",b.bio===undefined?profile.bio:b.bio);
       if(!bio.ok)fail(400,bio.error||"Invalid bio.");
       const changes={public_pen_name:b.enabled?name:null, bio:bio.text,
-        share_picture:b.enabled && b.picture===true,share_works:b.enabled && b.works===true};
+        share_picture:b.enabled && b.picture===true,share_works:b.enabled && b.works===true,share_levels:b.enabled && b.levels===true};
       ok(await db.from("qw_profiles").update(changes).eq("user_id",uid).eq("is_suspended",false).select("handle").single());
       return reply({ok:true});
     }
     if(action==="public_settings"){
-      const row=ok(await db.from("qw_profiles").select("public_pen_name,share_picture,share_works").eq("user_id",uid).maybeSingle());
-      return reply({name:row?.public_pen_name??null,picture:!!row?.share_picture,works:!!row?.share_works});
+      const row=ok(await db.from("qw_profiles").select("public_pen_name,share_picture,share_works,share_levels").eq("user_id",uid).maybeSingle());
+      return reply({name:row?.public_pen_name??null,picture:!!row?.share_picture,works:!!row?.share_works,levels:!!row?.share_levels});
     }
     const counts=async(id:string)=>ok(await db.rpc("qw_social_counts",{p_viewer:uid,p_post:id}));
     if(action==="feed"){

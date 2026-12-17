@@ -3,12 +3,15 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 // Resolve the generated Pages rules instead of assuming the dynamic URL works.
-const routes = fs.readFileSync('_site/_redirects', 'utf8').split('\n')
-  .filter(line => line.startsWith('/profile/'))
-  .map(line => line.trim().split(/\s+/));
+const routes = fs
+  .readFileSync('_site/_redirects', 'utf8')
+  .split('\n')
+  .filter((line) => line.startsWith('/profile/'))
+  .map((line) => line.trim().split(/\s+/));
 function template(path) {
   for (const [rule, target, status] of routes) {
-    if (status === '200' && new RegExp('^' + rule.replace(':handle', '[^/]+') + '$').test(path)) return target;
+    if (status === '200' && new RegExp('^' + rule.replace(':handle', '[^/]+') + '$').test(path))
+      return target;
   }
   return path;
 }
@@ -82,7 +85,12 @@ async function check() {
             joined = true;
             return ok({ ok: true });
           case 'public_settings':
-            return ok({ name: visible ? writer.display_name : null, picture: false, works: false });
+            return ok({
+              name: visible ? writer.display_name : null,
+              picture: false,
+              works: false,
+              levels: false,
+            });
           case 'public_consent':
             visible = q.enabled;
             return ok({ ok: true });
@@ -91,7 +99,7 @@ async function check() {
           case 'profile_page':
             return visible
               ? ok({
-                  writer: { ...writer, avatar: 'a6' },
+                  writer: { ...writer, avatar: 'a6', levels: { english: 'Scholar', world: 'Reader' } },
                   items: [
                     {
                       kind: 'essay',
@@ -108,7 +116,7 @@ async function check() {
             return ok({
               writer: { ...writer, user_id: 'other' },
               following: false,
-              stats: { posts: 1, followers: 3 },
+              stats: { posts: 1, followers: 3, following: 12 },
             });
           case 'follow':
             return ok({ following: q.enabled });
@@ -172,17 +180,31 @@ async function check() {
     assert.equal(await el('#publicLink').isVisible(), false);
     await el('[name=enabled]').check();
     await el('[name=pen]').fill('River Lane');
+    assert.ok(!(await el('[name=levels]').isChecked()));
+    await el('[name=levels]').check();
     await el('[name=works]').check();
     await capture('writer');
     await el('#writerForm button').click();
     await el('#publicLink').waitFor();
     assert.equal(calls.at(-1).picture, false);
     assert.equal(calls.at(-1).works, true);
+    assert.equal(calls.at(-1).levels, true);
     assert.equal(await el('#publicLink').getAttribute('href'), '/profile/river/');
     await el('#publicLink').click();
     await el('#followWriter').click();
-    await page.getByText('Following', { exact: true }).waitFor();
-    assert.equal(await el('#writerStats').textContent(), '4 followers');
+    await page.getByRole('button', { name: 'Unfollow', exact: true }).waitFor();
+    assert.equal(
+      await el('#writerStats strong')
+        .allTextContents()
+        .then((v) => v.join(',')),
+      '4,12',
+    );
+    assert.equal(
+      await el('#writerStats a').last().getAttribute('href'),
+      '/publish-with-us/?handle=river&view=following',
+    );
+    assert.deepEqual(await el('#writerLevels strong').allTextContents(), ['Scholar', 'Reader']);
+    await capture('reader');
     await el('[data-kind=essay]').click();
     assert.equal(await el('#workList article').count(), 1);
     member = false;
@@ -192,6 +214,8 @@ async function check() {
       await el('main').innerText(),
       /Asha|Private College|UGC NET|private@|All Access/,
     );
+    assert.ok(await el('#writerStats').isHidden());
+    assert.ok(await el('#writerLevels').isVisible());
     await capture('public');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(500);
@@ -206,6 +230,7 @@ async function check() {
     await el('#writerForm button').click();
     await page.getByText('Saved. Public reading is off.').waitFor();
     assert.equal(calls.at(-1).works, false);
+    assert.equal(calls.at(-1).levels, false);
     assert.equal(await el('#publicLink').isVisible(), false);
     member = false;
     await page.goto(origin + '/profile/river/');

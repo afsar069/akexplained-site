@@ -1,4 +1,7 @@
 import { validate, words } from '../../assets/publisher-rules.mjs';
+import english from '../../assets/syllabus-british.json' with { type: 'json' };
+import world from '../../assets/syllabus-world.json' with { type: 'json' };
+const syllabi = {english, world};
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const encoder = new TextEncoder();
 const fail = (status, message = 'Writing unavailable.') => {
@@ -108,11 +111,18 @@ export async function onRequest({ request, env }) {
       if (typeof b.handle !== 'string' || !/^[a-z0-9_]{3,30}$/.test(b.handle)) fail(404);
       const page = b.page ?? 0;
       if (!Number.isSafeInteger(page) || page < 0 || page > 10000) fail(400);
-      const {writer, workOwner} = await wall({action, handle:b.handle, more:page > 0}, !auth);
+      const {writer, workOwner} = await wall({
+        action, handle:b.handle, more:page > 0, summary:b.summary === true,
+        syllabi:page === 0 ? syllabi : undefined,
+      }, !auth);
       if (!writer || writer.handle !== b.handle) fail(404);
       const {handle, display_name, bio, avatar, picture} = writer;
+      const levels = {};
+      for (const [key, syllabus] of Object.entries(syllabi)) {
+        if (syllabus.ladder.includes(writer.levels?.[key])) levels[key] = writer.levels[key];
+      }
       const items = [];
-      if (workOwner) {
+      if (workOwner && b.summary !== true) {
         const owner = await digest(key, 'account:' + checkId(workOwner));
         const rows = await list(
           "select card from works where owner=? and state='published' order by published desc,id desc limit 11 offset ?",
@@ -123,7 +133,7 @@ export async function onRequest({ request, env }) {
           items.push({id,kind,title,author,published,excerpt});
         }
       }
-      return reply({writer:{handle,display_name,bio,avatar,picture},items:items.slice(0,10),
+      return reply({writer:{handle,display_name,bio,avatar,picture,levels},items:items.slice(0,10),
         next:items.length > 10 ? page + 1 : null});
     }
     if (action === 'writer') {

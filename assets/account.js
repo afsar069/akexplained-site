@@ -150,10 +150,11 @@
           setHandle(p.handle);
           fields.bio.value = p.bio || '';
           const settings = await request('public_settings', {}, true);
-          if (typeof settings.picture !== 'boolean' || typeof settings.works !== 'boolean') throw Error();
+          if (typeof settings.picture !== 'boolean' || typeof settings.works !== 'boolean' || typeof settings.levels !== 'boolean') throw Error();
           fields.pen.value = settings.name || '';
           fields.enabled.checked = !!settings.name;
           fields.picture.checked = !!settings.picture;
+          fields.levels.checked = !!settings.levels;
           fields.works.checked = !!settings.works;
           by('publicLink').hidden = !settings.name;
           visibility();
@@ -225,8 +226,9 @@
             const bio = validateText('bio',fields.bio.value);
             if (!bio.ok) throw Error(bio.error);
             await request('public_consent',{enabled,name,accepted:true,bio:bio.text,
+              levels:enabled && fields.levels.checked,
               picture:enabled && fields.picture.checked,works:enabled && fields.works.checked},true);
-            if (!enabled) fields.picture.checked = fields.works.checked = false;
+            if (!enabled) fields.levels.checked = fields.picture.checked = fields.works.checked = false;
             by('publicLink').hidden = !enabled;
             result.textContent = enabled ? 'Saved. Public reading is on.' : 'Saved. Public reading is off.';
           }

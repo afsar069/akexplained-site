@@ -151,12 +151,14 @@ function writerName(writer,tag,withHandle=false){
 }
 function writerRow(w){
  const row=element('div',undefined,'qw-review qw-writer-row');row.append(writerName(w,'strong',true));
- if(w.handle)row.append(actionButton('View wall',()=>openWriter(w.user_id,w.user_id?null:w.handle)));
+ if(w.handle)row.append(actionButton(el('mp-wall')?'View profile':'View wall',()=>openWriter(w.user_id,w.user_id?null:w.handle)));
  return row;
 }
-async function openWriter(target,handle){
+async function openWriter(target,handle,tab='posts'){
  if(el('mp-wall')&&!signedIn()&&handle)return location.assign('/profile/'+encodeURIComponent(handle)+'/');
- const generation=++writerGeneration;writerTab='posts';writerPage=null;
+ const generation=++writerGeneration;
+ writerTab=signedIn()&&['followers','following'].includes(tab)?tab:'posts';
+ writerPage=null;
  const d=await call('profile',handle?{handle}:{userId:target});if(generation!==writerGeneration)return;
  target=d.writer.user_id||d.writer.handle;writerTarget=target;
  const detail=el('qw-writer-details');detail.replaceChildren(writerName(d.writer,'h3'),element('p','@'+d.writer.handle),element('p',d.writer.bio||''),formatStats(d.stats||{}));
@@ -164,16 +166,30 @@ async function openWriter(target,handle){
   detail.querySelector('.qw-stats-grid')?.remove();
   detail.append(actionButton('Follow',()=>askLogin()));
  }else if(target!==session?.user?.id){
-  let following=d.following;detail.append(actionButton(following?'Following':'Follow',async b=>{const r=await call('follow',{userId:target,enabled:!following});following=r.following;b.textContent=following?'Following':'Follow';if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}),actionButton('Report writer',()=>report('user',target)),actionButton('Block writer',async()=>{if(!window.confirm('Block this writer?'))return;await call('block',{userId:target,enabled:true});closeWriter();await loadFeed(true);if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}));
+  let following=d.following;detail.append(actionButton(following?'Unfollow':'Follow',async b=>{const r=await call('follow',{userId:target,enabled:!following});if(!b.isConnected||target!==writerTarget)return;
+   if(d.stats&&!!following!==r.following){
+    d.stats.followers=Math.max(0,Number(d.stats.followers||0)+(r.following?1:-1));
+    detail.querySelector('.qw-stats-grid')?.replaceWith(formatStats(d.stats));
+   }
+   following=r.following;b.textContent=following?'Unfollow':'Follow';
+   if(writerTab==='followers')await loadWriterTab(true);
+   if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}),actionButton('Report writer',()=>report('user',target)),actionButton('Block writer',async()=>{if(!window.confirm('Block this writer?'))return;await call('block',{userId:target,enabled:true});closeWriter();await loadFeed(true);if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}));
  }
  // Keep member reporting and blocking here. Link to the public page only after consent.
  if(signedIn()&&el('mp-wall')){
   const handle=d.writer.handle;
-  import('./publisher-common.mjs').then(({api})=>api('wall',{query:{action:'profile',handle}},false))
+  // Tab loads also increment writerGeneration. Tie this reply to its own mounted details.
+  const summary=element('div',undefined,'mp-profile-summary');
+  detail.append(summary);
+  import('./publisher-common.mjs').then(({api})=>api('profile_page',{handle,summary:true}))
    .then(data=>{
-    if(generation!==writerGeneration||data.writer?.handle!==handle)return;
+    if(!summary.isConnected||writerTarget!==target||data.writer?.handle!==handle)return;
+    for(const [key,label] of [['english','English Literature'],['world','World Literature']]){
+     const level=data.writer.levels?.[key];
+     if(level)summary.append(element('span',label+' · '+level));
+    }
     const link=element('a','View public profile');link.href='/profile/'+encodeURIComponent(handle)+'/';
-    detail.append(link);
+    summary.append(link);
    }).catch(()=>{ /* Private or unavailable. Keep the member actions. */ });
  }
  const share=actionButton('Copy wall link',async()=>{
@@ -202,7 +218,10 @@ async function loadWriterTab(reset){
   else if(tab==='reposts'){const row=element('article',undefined,'qw-review');row.append(element('p','Reposted from '+item.post.display_name+(item.status==='pending'?' · Pending':'')),element('p',item.thoughts,'qw-review-text'),element('p',item.post.text,'qw-review-text'),byline(creditName(item.post)),actionButton('Open original',async()=>openSingle(item.post.id)));if(item.status==='approved'&&target!==session?.user?.id)row.append(actionButton('Report repost',()=>report('repost',item.post.id,target)));content.append(row);}
   else content.append(writerRow(item));
  }
- if(!content.childElementCount)content.append(element('p','Nothing here yet.'));
+ if(!content.childElementCount){
+  const empty={followers:'No visible followers yet.',following:'No visible accounts followed yet.'};
+  content.append(element('p',empty[tab]||'Nothing here yet.'));
+ }
  writerPage=d.next??null;show('qw-writer-more',writerPage!==null&&tab!=='reposts');
 }
 async function openSingle(id){const d=await call('get_post',{id});el('qw-single-content').replaceChildren(postCard(d.post));show('qw-single-post',true);el('qw-single-post').scrollIntoView({block:'start'});}
@@ -406,6 +425,7 @@ async function start(){
  const d=signedIn()?await call('status'):{admin:false};
  joined=!!d.profile&&!d.profile.is_suspended&&d.profile.terms_version===d.termsVersion;
  if(!signedIn()){
+  document.querySelector('label[for="qw-search"]').textContent='Writer username';
   for(const tab of ['repost','followers','following'])show('qw-writer-'+tab+'-tab',false);
   el('qw-send-critique').textContent='Sign in to comment';
   el('qw-critique-text').hidden=true;
@@ -427,7 +447,7 @@ async function start(){
  show('qw-feed-panel',true);say('');document.body.classList.add('qw-ready');await loadFeed(true);
  const params=new URLSearchParams(location.search);
  if(signedIn()&&params.has('writer'))await openWriter(params.get('writer'));
- else if(params.has('handle'))await openWriter(null,params.get('handle'));
+ else if(params.has('handle'))await openWriter(null,params.get('handle'),params.get('view'));
  else if(!publisher&&params.has('post'))await openSingle(params.get('post'));
  else if(signedIn()&&params.get('view')==='notifications'){show('qw-activity',true);await loadActivity();}
  else if(params.get('view')==='profile'&&joined){openToolSheet('qw-profile-panel');await loadProfile();}

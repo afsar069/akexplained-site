@@ -44,8 +44,9 @@ global.fetch = async (url, opts) => {
     assert.equal(opts.headers['x-publisher-gateway'],env.PUBLISHER_GATEWAY);
     const payload = JSON.parse(opts.body);
     if (payload.action === 'profile_page') {
+      assert.equal(payload.syllabi.english.ladder[0], 'Beginner');
       return Response.json({
-        writer: { handle: payload.handle, display_name: 'Pen', user_id: authorId, email: 'private' },
+        writer: { handle: payload.handle, display_name: 'Pen', levels:{english:'Reader',world:'private',extra:'private'},user_id: authorId, email: 'private' },
         workOwner: payload.handle === 'river' ? authorId : null,
       });
     }
@@ -151,7 +152,8 @@ for (const [key,state] of [[owner,'published'],[owner,'pending'],[owner,'withdra
   db.prepare('insert into works(id,owner,kind,title,created,state,card,published) values(?,?,?,?,?,?,?,?)')
     .run(wid,key,card.kind,card.title,1,state,JSON.stringify(card),1);
 }
-const profile = await api('profile_page', {handle:'river'});
+const profile = await api('profile_page', {handle:'river',syllabi:{english:{ladder:['private']}}});
+assert.deepEqual(profile.writer.levels,{english:'Reader'});
 assert.equal(profile.items.length,1);
 assert.equal(profile.writer.display_name,'Pen');
 for (const value of ['private',authorId,owner]) assert.ok(!JSON.stringify(profile).includes(value));
