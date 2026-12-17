@@ -37,6 +37,8 @@ async function check() {
       failAfterJoin = false,
       slowSave,
       extraPage = false;
+    const activePass = { starts_at: '2020-01-01', ends_at: '2099-01-01' };
+    let passes = [activePass];
     const page = await browser.newPage({
       viewport: { width: 1366, height: 900 },
       serviceWorkers: 'block',
@@ -52,15 +54,22 @@ async function check() {
       if (path === '/assets/auth.js')
         return js(`
         const session=${member ? JSON.stringify({ access_token: 'fixture', user: { id: user, email: 'private@example.invalid' } }) : 'null'};
+        window.passes=${JSON.stringify(passes)};
         window.AK_SUPABASE={url:location.origin,publishableKey:'test'};
         window.akAuth={configured:true,onRecovery(){},session:async()=>session,nameFrom:(u,v)=>v,cacheName(){},client:{
           auth:{onAuthStateChange(fn){window.changed=fn},async signOut({scope}){window.scope=scope;return{}},
           async updateUser(x){window.meta=x.data;return{}}},
-          from(table){return {select(){return this},eq(){return this},gt(){return this},
+          from(table){return {limit(){return this},select(){return this},eq(k,v){if(k==='user_id')this.owner=v;return this},gt(){return this},
             update(data){window.updated=data;return this},
-            async order(){return {data:[{starts_at:'2026-01-01',ends_at:'2099-01-01'}]}},
+            async order(){
+              if(table!=='passes')return {data:[]};
+              window.passOwner=this.owner;
+              // An unfiltered admin query would also see another account's active pass.
+              if(this.owner!==session.user.id)return {data:[${JSON.stringify(activePass)}]};
+              return window.passes===null ? {error:{message:'offline'}} : {data:window.passes};
+            },
             async maybeSingle(){return {data:{display_name:'Asha Sharma',avatar_id:'a6'}}},
-            then(ok){ok({data:table==='user_exams'?[{exams:{name:'UGC NET English'},is_primary:true}]:[]})}
+            then(ok){return Promise.resolve(ok({data:table==='user_exams'?[{exams:{name:'UGC NET English'},is_primary:true}]:[]}))}
           }}
         }};
       `);
@@ -166,7 +175,22 @@ async function check() {
     await page.goto(origin + '/account/');
     await el('#accountHandle').waitFor();
     assert.equal(await el('#deleteBtn').isVisible(), false);
+    const checkPlan = async (tier, text) => {
+      await el('#accountPlan').getByText(text, { exact: true }).waitFor();
+      assert.equal(await el('#accountPlan').getAttribute('data-plan'), tier);
+      assert.equal(await page.evaluate(() => window.passOwner), user);
+      assert.ok((await el('#accountPlan').boundingBox()).height >= 44);
+      await fit();
+    };
+    await checkPlan('paid', 'Paid Learner Plan');
     await capture('account');
+    await el('#accountPlan').focus();
+    await page.keyboard.press('Enter');
+    await el('#subscription[open] #passStatus').waitFor();
+    assert.equal(new URL(page.url()).hash, '#subscription');
+    await el('#subscription summary').click();
+    await el('#accountPlan').click();
+    await el('#subscription[open] #passStatus').waitFor();
     await el('#editProfile').click();
     await el('#nameInput').fill('Asha');
     await el('#college').fill('Private College');
@@ -242,7 +266,7 @@ async function check() {
     await el('#writerName').waitFor();
     assert.doesNotMatch(
       await el('main').innerText(),
-      /Asha|Private College|UGC NET|private@|All Access/,
+      /Asha|Private College|UGC NET|private@|All Access|Learner Plan|Beginner Plan/,
     );
     assert.ok(await el('#writerStats').isHidden());
     assert.ok(await el('#writerLevels').isVisible());
@@ -327,7 +351,33 @@ async function check() {
     assert.equal(calls.filter((q) => q.action === 'join').length, 1);
     assert.ok(!visible);
     await el('#writer summary').click();
+    await checkPlan('paid', 'Paid Learner Plan');
     await capture('account-mobile');
+    await page.goto(origin + '/pass/');
+    await el('#passMine').waitFor();
+    assert.equal(await page.evaluate(() => window.passOwner), user);
+    passes = [];
+    await page.goto(origin + '/account/');
+    await checkPlan('free', 'Free Beginner Plan');
+    await capture('free-mobile');
+    await el('#accountPlan').click();
+    await el('#subscription[open] #passStatus').getByText(/no active/).waitFor();
+    await el('#subscription summary').click();
+    passes = [
+      { starts_at: '2000-01-01', ends_at: '2001-01-01' },
+      { starts_at: '2095-01-01', ends_at: '2096-01-01' },
+    ];
+    await page.reload();
+    await checkPlan('free', 'Free Beginner Plan');
+    await el('#passStatus').getByText(/next pass starts on .*2095/).waitFor();
+    passes = null;
+    await page.reload();
+    await checkPlan(null, 'Check my plan');
+    await page.evaluate((pass) => { window.passes = [pass]; }, activePass);
+    await el('#retryPlan').click();
+    await checkPlan('paid', 'Paid Learner Plan');
+    assert.ok(await el('#retryPlan').isHidden());
+    await el('#subscription summary').click();
     await page.setViewportSize({ width: 320, height: 700 });
     for (const section of ['profile', 'exams', 'writer', 'subscription', 'settings', 'privacy']) {
       await el('#' + section + ' summary').click();
