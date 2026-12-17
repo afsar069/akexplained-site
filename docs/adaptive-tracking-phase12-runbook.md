@@ -173,6 +173,20 @@ Branch `fix/repeat-missed-questions`, [dab5b23](https://github.com/afsar069/akex
 
 Production build wrote 1,672 files. Internal link check passed 157,686 references. tools/test-result-v3.py passed local score, history, PDF, review, retake and account result checks. tools/test-repeat-practice.py passed 10 to 5 to 0 on simulated mobile web and Android app mode using synthetic questions. No physical phone or paid student session used. Check PR and release status before publishing.
 
+## Student workflow fixes
+
+[PR #421](https://github.com/afsar069/akexplained-site/pull/421) on `fix/student-workflows` follows the merged direct resume update in #420. [Implementation 97ddcc6](https://github.com/afsar069/akexplained-site/commit/97ddcc62c070eca6b47bbb7a54a8bc89208c7051) is on the feature branch. No production merge, database changes or changes to paid access.
+
+- B1–B3. Only explicit account practice uses the account submission path. Local CBT and Daily Quiz skip legacy tracking and result uploads. `assets/test-progress.js` resolves the login before the engines, test lists and builder read local attempts. Signed-in local work uses an account-specific prefix. Older unowned keys stay available to guests because the original owner cannot be verified. The manual notebook stays device-wide. An outdated tab reloads on a conflicting write. This is a browser consistency check, not a server lock.
+- B4–B5. In `assets/cbt.js`, retake preserves the paper ID and keeps the old local record until the new test begins.
+- B6 and B8. `assets/cbt.js` and `assets/result-v3/result.js` use the original question indices for checkpoints, pending subsets and corrections. The original score and review remain intact.
+- B7 and B9. `assets/instant.js` and `assets/adaptive-release.js` hide setup during resume and restore both choices on discard, including when an unfinished local run takes priority over an account launch.
+- B10. Timeout closes the study notebook and announces automatic submission on the result screen.
+
+Local verification used the production build flags with Quote Wall enabled. Eleventy wrote 1,672 files. `tools/adaptive-tracking/phase10-link-check.py` passed 162,292 references. Run `python3 tools/test-student-workflows.py` from the repo root against this build. It intercepts requests, uses synthetic accounts and tests both mobile Chromium and Android app mode. `tools/adaptive-tracking/phase12-pilot-browser.test.mjs` passed in both modes. With the build served on localhost port 3047, `tools/test-smart-study.py`, `tools/test-smart-account.py`, `tools/test-repeat-practice.py` and `tools/test-result-v3.py` passed. Clear Progress also passed. Physical devices and real student accounts were outside these tests.
+
+Check the latest [PR checks](https://github.com/afsar069/akexplained-site/pull/421/checks) before release. Wait for the owner's publication request. Keep the optional I1–I6 improvements separate.
+
 ## Direct CBT resume
 
 Branch `fix/direct-test-resume` follows #419. In `assets/cbt.js`, ordinary test links check the current user's device hint before setup. Local unfinished attempts retain priority. Existing account links validate access and deadlines. Saved results, full retakes, revision routes and explicit fresh starts keep their own paths. Custom selections must match the saved configuration when supplied. Exact position relies on browser storage. Another device can use the existing account resume link and fall back to the first unanswered question.

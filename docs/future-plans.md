@@ -1,8 +1,12 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Student workflow fixes
+
+[PR #421](https://github.com/afsar069/akexplained-site/pull/421) on `fix/student-workflows` covers the ten audit cases. [Implementation and test notes](adaptive-tracking-phase12-runbook.md#student-workflow-fixes). The production-mode local build and browser checks passed. Review the latest PR checks and wait for owner approval before publishing. Keep I1–I6 for a separate phase.
+
 ## Direct CBT resume
 
-After the release of #419, branch `fix/direct-test-resume` adds same-browser account recovery from ordinary test links. [Verification and release notes](adaptive-tracking-phase12-runbook.md#direct-cbt-resume). Await owner approval for production.
+[PR #420](https://github.com/afsar069/akexplained-site/pull/420) merged as `0efbddb`. Ordinary test links can recover saved attempts in the same browser. [Verification and release notes](adaptive-tracking-phase12-runbook.md#direct-cbt-resume).
 
 ## Smart test actions and device notebook
 
