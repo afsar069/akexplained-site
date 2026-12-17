@@ -33,6 +33,10 @@ async function check() {
     let member = true,
       joined = true,
       visible = false;
+    let failAction = '',
+      failAfterJoin = false,
+      slowSave,
+      extraPage = false;
     const page = await browser.newPage({
       viewport: { width: 1366, height: 900 },
       serviceWorkers: 'block',
@@ -74,6 +78,9 @@ async function check() {
         const data = req.postDataJSON(),
           q = data.query || data;
         calls.push(q);
+        if (q.action === failAction) {
+          return route.fulfill({ status: 503, json: { error: 'Temporarily unavailable' } });
+        }
         const ok = (json) => route.fulfill({ json });
         switch (q.action) {
           case 'status':
@@ -83,6 +90,7 @@ async function check() {
             });
           case 'join':
             joined = true;
+            if (failAfterJoin) failAction = 'status';
             return ok({ ok: true });
           case 'public_settings':
             return ok({
@@ -92,6 +100,7 @@ async function check() {
               levels: false,
             });
           case 'public_consent':
+            if (slowSave) await slowSave;
             visible = q.enabled;
             return ok({ ok: true });
           case 'update_profile':
@@ -100,16 +109,18 @@ async function check() {
             return visible
               ? ok({
                   writer: { ...writer, avatar: 'a6', levels: { english: 'Scholar', world: 'Reader' } },
-                  items: [
-                    {
-                      kind: 'essay',
-                      title: 'The river in winter',
-                      id: crypto.randomUUID(),
-                      author: 'River Lane',
-                      published: 1767052800000,
-                      excerpt: 'The river is quiet this morning.',
-                    },
-                  ],
+                  items: q.summary
+                    ? []
+                    : [
+                        {
+                          kind: 'essay',
+                          title: 'The river in winter',
+                          id: crypto.randomUUID(),
+                          author: 'River Lane',
+                          published: 1767052800000,
+                          excerpt: 'The river is quiet this morning.',
+                        },
+                      ],
                 })
               : route.fulfill({ status: 404, json: { error: 'Unavailable' } });
           case 'profile':
@@ -122,6 +133,7 @@ async function check() {
             return ok({ following: q.enabled });
           case 'writer_posts':
             return ok({
+              next: extraPage && !q.cursor ? { at: '2026-12-12', id: crypto.randomUUID() } : null,
               items: [
                 {
                   category: 'poem',
@@ -184,7 +196,22 @@ async function check() {
     await el('[name=levels]').check();
     await el('[name=works]').check();
     await capture('writer');
+    let finishSave;
+    slowSave = new Promise((resolve) => {
+      finishSave = resolve;
+    });
+    const saving = page.waitForRequest(
+      (req) => req.method() === 'POST' && req.postDataJSON().query?.action === 'public_consent',
+    );
     await el('#writerForm button').click();
+    await saving;
+    try {
+      assert.ok(await el('[name=enabled]').isDisabled());
+      assert.ok(await el('[name=bio]').isDisabled());
+    } finally {
+      finishSave();
+      slowSave = null;
+    }
     await el('#publicLink').waitFor();
     assert.equal(calls.at(-1).picture, false);
     assert.equal(calls.at(-1).works, true);
@@ -205,6 +232,9 @@ async function check() {
     );
     assert.deepEqual(await el('#writerLevels strong').allTextContents(), ['Scholar', 'Reader']);
     await capture('reader');
+    await el('#followWriter').click();
+    await page.getByRole('button', { name: 'Follow', exact: true }).waitFor();
+    assert.equal(await el('#writerStats strong').first().textContent(), '3');
     await el('[data-kind=essay]').click();
     assert.equal(await el('#workList article').count(), 1);
     member = false;
@@ -224,9 +254,55 @@ async function check() {
     await el('#followWriter').click();
     await page.waitForURL('**/login/?next=*');
     assert.equal(new URL(page.url()).searchParams.get('next'), '/profile/river/');
+    failAction = 'profile_page';
+    await page.goto(origin + '/profile/river/');
+    await el('#retryProfile').waitFor();
+    assert.ok(await el('#writerName').isHidden());
+    assert.doesNotMatch(await el('#pageStatus').innerText(), /private/);
+    failAction = 'writer_posts';
+    await el('#retryProfile').click();
+    await page.getByText('Retry quotes and poems').waitFor();
+    assert.equal(await el('#writerName').textContent(), writer.display_name);
+    assert.equal(await el('#workList article').count(), 1);
+    failAction = '';
+    extraPage = true;
+    await el('#moreWorks').click();
+    await el('#workList article').nth(1).waitFor();
+    assert.equal(await el('#workList article').count(), 2);
+    // Recheck visibility even when only short posts remain.
+    visible = false;
+    await el('#moreWorks').click();
+    await page.getByText(/private or unavailable/).waitFor();
+    assert.ok(await el('#writerName').isHidden());
+    extraPage = false;
     member = true;
+    visible = true;
     await page.goto(origin + '/account/#writer');
+    await el('#publicLink').waitFor();
+    // Another tab withdrew sharing while this form was open.
+    visible = false;
+    await el('[name=bio]').fill('Another draft');
+    await el('#writerForm button').click();
+    await page.getByText(/Sharing changed elsewhere/).waitFor();
+    assert.ok(!visible && !(await el('[name=enabled]').isChecked()));
+    visible = true;
+    await page.reload();
     await el('[name=enabled]').uncheck();
+    failAction = 'public_consent';
+    await el('#writerForm button').click();
+    await page.getByText(/may still be public/).waitFor();
+    assert.ok(visible);
+    assert.ok(await el('[name=enabled]').isEnabled());
+    failAction = '';
+    await el('[name=bio]').fill('word '.repeat(301));
+    await el('#writerForm button').click();
+    await page.getByText(/edited bio was not saved/).waitFor();
+    assert.ok(!visible);
+    assert.equal(calls.at(-1).bio, undefined);
+    assert.equal(await el('[name=bio]').inputValue(), 'word '.repeat(301));
+    await el('#writerForm button').click();
+    await page.getByText('Maximum 300 words.').waitFor();
+    await el('[name=bio]').fill('A valid member bio');
     await el('#writerForm button').click();
     await page.getByText('Saved. Public reading is off.').waitFor();
     assert.equal(calls.at(-1).works, false);
@@ -241,8 +317,14 @@ async function check() {
     await page.goto(origin + '/account/#writer');
     await el('#joinWriter [name=handle]').fill('river');
     await el('#joinWriter input[type=checkbox]').check();
+    failAfterJoin = true;
     await el('#joinWriter button').click();
+    await el('#retryWriter').waitFor();
+    assert.ok(await el('#joinWriter').isHidden());
+    failAction = '';
+    await el('#retryWriter').click();
     await el('#writerForm').waitFor();
+    assert.equal(calls.filter((q) => q.action === 'join').length, 1);
     assert.ok(!visible);
     await el('#writer summary').click();
     await capture('account-mobile');

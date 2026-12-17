@@ -63,7 +63,9 @@ export async function api(action, args = {}, member = true) {
     body: JSON.stringify({ action, ...args }),
   });
   const d = await r.json().catch(() => null);
-  if (!r.ok || !d) throw Error(d?.error || 'The library is temporarily unavailable.');
+  if (!r.ok || !d) {
+    throw Object.assign(Error(d?.error || 'The library is temporarily unavailable.'), { status: r.status });
+  }
   return d;
 }
 export function heading(work, box) {
