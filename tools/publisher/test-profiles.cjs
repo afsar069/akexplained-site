@@ -2,6 +2,19 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+// Resolve the generated Pages rules instead of assuming the dynamic URL works.
+const routes = fs.readFileSync('_site/_redirects', 'utf8').split('\n')
+  .filter(line => line.startsWith('/profile/'))
+  .map(line => line.trim().split(/\s+/));
+function template(path) {
+  for (const [rule, target, status] of routes) {
+    if (status === '200' && new RegExp('^' + rule.replace(':handle', '[^/]+') + '$').test(path)) return target;
+  }
+  return path;
+}
+assert.equal(template('/profile/river/'), '/profile/');
+assert.equal(template('/profile/river'), '/profile/');
+assert.equal(template('/profile/river/other/'), '/profile/river/other/');
 const origin = 'https://akexplained.com';
 const user = '10000000-0000-4000-8000-000000000001';
 const writer = {
@@ -116,7 +129,7 @@ async function check() {
             return route.abort();
         }
       }
-      let file = '_site' + (path === '/profile/river/' ? '/profile/' : path);
+      let file = '_site' + template(path);
       if (file.endsWith('/')) file += 'index.html';
       if (!fs.existsSync(file)) return route.abort();
       return route.fulfill({

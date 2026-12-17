@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Unified profiles, December 17, 2026
+
+On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested locally. My Account manages private details and optional writer sharing. A public page at `/profile/username/` shows approved work by consent. No profile release or production changes yet. Check the latest PR run, then get owner approval for the database, reading service and site release. [Checks and release order](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026).
+
 ## Daily Quiz start and history
 
 [PR #422](https://github.com/afsar069/akexplained-site/pull/422) on `fix/daily-quiz-start` follows the merged student workflow fixes in #421. Two start choices, separate quiz history and fewer distractions across all 20 Daily topics. [Implementation, checks and release steps](adaptive-tracking-phase12-runbook.md#daily-quiz-start-and-history). Local verification passed. Check the latest PR run and owner approval before publishing.

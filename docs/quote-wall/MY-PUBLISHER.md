@@ -1,5 +1,23 @@
 # My Publisher review plan
 
+## Unified profiles, December 17, 2026
+
+On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built for review. The owner requested the build. Approval for the earlier quiz release applied only to that release. Production is unchanged for profiles.
+
+- `account/index.html`, `assets/account.js` and `assets/profile.css` group profile editing, exam preferences, writing, subscription, account settings and privacy. My Publisher links to `/account/#writer`. Member stats, reposts, reports and blocks remain available. See `privacy/index.html` for visibility and deletion instructions.
+- `_redirects`, `profile/index.html` and `assets/profile.mjs` provide the public page. Existing public reading consent controls the pen name, handle, bio and approved short posts. New sharing choices for pictures and long work start off, including for existing writers. Turning off public reading clears both choices and hides the page. Independently published library items remain published.
+- `supabase/functions/publisher-reading/index.ts` checks the public writer view, signed-in visibility and picture ownership. Only the authenticated Pages gateway receives a work owner ID after opt-in. `functions/api/publisher.js` matches the existing D1 account hash, filters published work and returns only public fields. Guest submissions and matching bylines never establish ownership. No new service, D1 schema or key.
+
+### Verification and release order
+
+Local Eleventy production build wrote 1,673 files. All 162,345 internal references passed. The default build passed the beta-off check separately. Quote Wall rules and phases 2–5 source contracts passed. Chromium with intercepted synthetic requests passed `tools/publisher/test-profiles.cjs` at desktop and phone widths including 320px, consent withdrawal, login return, joining, Follow and generated route mapping. Publisher browser and bell regression tests passed. The local SQLite API test, Deno type check and isolated Edge test passed, including ownership, opt-out and blocked readers. A disposable PGlite database with synthetic tables passed repeat migration, defaults, grant restrictions, suspension, deletion guard and withdrawal. This is separate from a full Supabase stack test. No live records were used.
+
+[Initial GitHub browser run](https://github.com/afsar069/akexplained-site/actions/runs/50028307893) passed for ead6f99. Check the newest head on [PR #423](https://github.com/afsar069/akexplained-site/pull/423), including the routing assertions added after that commit. Full hosted rewrite and real-session integration still require verification.
+
+1. Confirm green checks and obtain specific release approval. Test the combined services against an isolated Supabase setup with synthetic accounts before release.
+2. Apply `supabase/migrations/20261217092000_writer_profile_sharing.sql`, verify the two false defaults, view, grants and security advisors, then deploy only `publisher-reading` with existing gateway settings.
+3. Verify authenticated and guest projections, then merge the site after approval. Check direct links with and without trailing slash, guest read, signed-in follow, account recovery links and opt-out. For rollback, restore the previous site and service together. Leave additive columns and user choices intact.
+
 ## 1. Audit before implementation
 
 Branch feature/my-publisher-community starts at [0ab2e26](https://github.com/afsar069/akexplained-site/commit/0ab2e26cb3dd18900d3236c29078bf6f1a37e731), matching GitHub main at inspection. GitHub reported no push workflow runs on that SHA. Reviewed the owner rules, accounts and roadmap, Quote Wall phase notes through phase 9, foundation SQL, participation, revisits and theme migrations, API and clients. The older draft limits and review notes are superseded by deployed code.
