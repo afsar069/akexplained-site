@@ -30,4 +30,24 @@ mode="ok";await c.resume(id);mode="switch";await assert.rejects(()=>c.save(slots
 who=u;await assert.rejects(()=>c.resume(id),e=>e.status===401);
 assert.throws(()=>encodeSlots([{answer:5,elapsedMs:null,marked:false,seen:false}]));
 assert.throws(()=>decodeSlots({...a,timing:"bad"}));
+// Abort a stalled answer and ensure the exclusive write lock can be acquired again.
+const realTimeout=AbortSignal.timeout;
+const saved=[];
+const notebook=createAttemptClient({ownerId:u,session:async()=>({userId:u,accessToken:"mock"}),endpoint:"/mock",
+ fetcher:async(url,options)=>{
+   saved.push(JSON.parse(options.body));
+   if(saved.length===1)return new Promise((resolve,reject)=>options.signal.addEventListener("abort",()=>reject(options.signal.reason)));
+   return Response.json({data:{request_id:id}});
+ }});
+try{
+ AbortSignal.timeout=ms=>{
+   assert.equal(ms,20000);
+   const control=new AbortController();
+   setTimeout(()=>control.abort(),5);
+   return control.signal;
+ };
+ await assert.rejects(()=>notebook.notebookAnswer("question",1,null,id,1),e=>e.status===0);
+}finally{AbortSignal.timeout=realTimeout;}
+assert.equal((await notebook.notebookAnswer("question",1,null,id,1)).request_id,id);
+assert.deepEqual(saved[0],saved[1]);
 console.log("PHASE5_CLIENT_ACKNOWLEDGEMENT_OK");
