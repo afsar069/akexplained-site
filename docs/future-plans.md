@@ -1,8 +1,14 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Dashboard session changes, December 17, 2026
+
+[PR #428](https://github.com/afsar069/akexplained-site/pull/428) on `fix/dashboard-session-privacy` ([242f9fe4](https://github.com/afsar069/akexplained-site/commit/242f9fe4)) covers the first two dashboard audit findings. Signing out or switching accounts clears the previous student's progress on Ages and Topics (D1) and resets both notification bells (D2). The new account gets its own notifications. Progress follows the main dashboard's existing account-change message until the page reloads.
+
+Local web and Android-mode tests passed. [Test details and first CI run](accounts-status.md#dashboard-session-changes-december-17-2026). Check the latest PR results and await release approval. D3 through D8 remain separate.
+
 ## Dashboard notebook and profile photo
 
-[PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook` moves saved questions into the header before notifications and the account link. The picture fits inside its animated circle. [Checks and release notes](accounts-status.md#dashboard-notebook-and-profile-photo). The website change awaits approval.
+[PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook` moves saved questions into the header before notifications and the account link. The picture fits inside its animated circle. [Checks and release notes](accounts-status.md#dashboard-notebook-and-profile-photo). Merged to `main` as [d00ebcce](https://github.com/afsar069/akexplained-site/commit/d00ebcce).
 
 ## Writer profile bug fixes live on December 17, 2026
 

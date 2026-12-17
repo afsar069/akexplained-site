@@ -1,10 +1,20 @@
 # Accounts / database / auth — where things stand
 
+## Dashboard session changes, December 17, 2026
+
+[PR #428](https://github.com/afsar069/akexplained-site/pull/428) on `fix/dashboard-session-privacy` ([242f9fe4](https://github.com/afsar069/akexplained-site/commit/242f9fe4)) covers the first two dashboard audit findings. Signing out or switching accounts clears the previous student's progress on Ages and Topics (D1) and resets both notification bells (D2). The new account gets its own notifications. Progress follows the main dashboard's existing account-change message until the page reloads.
+
+`assets/dashboard.js` listens before loading the session and invalidates all dashboard views, including cached history entries. The separate Quote Wall widget keeps its DOM elements for its own sign-out handler. `assets/account-menu.js` detaches the panel and listeners, resets the indicators and ignores late loads and read responses. No database migration, native app build or account data change is needed.
+
+Reproduced stale Ages rows on the prior build. The production build, 162,345 internal link references, syntax checks, `tools/test-dashboard-session.mjs`, `tools/test-dashboard-header.mjs`, `tools/publisher/test-bell.cjs` and both modes of `tools/adaptive-tracking/phase12-pilot-browser.test.mjs` passed locally. The new session test in `.github/workflows/account-practice-choice.yml` uses synthetic auth events and delayed responses in Chromium. Android coverage uses app mode. No physical device or production account was used.
+
+Built and tested on the branch. [Initial browser run 50125114226](https://github.com/afsar069/akexplained-site/actions/runs/50125114226) was pending at handover. Check the latest PR head and Cloudflare preview status before requesting a release. Wait for owner approval to publish. D3 through D8 remain open.
+
 ## Dashboard notebook and profile photo
 
 [PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook`, [implementation 16975bf9](https://github.com/afsar069/akexplained-site/commit/16975bf9). The button in `dashboard/index.html` opens the existing device notebook through `assets/study-tools.js`. Desktop shows the label and count. Small screens show an icon with a badge for saved questions. The account Mistake Notebook stays separate. The dashboard styles crop the image while letting the gold ring animate. In `assets/account-menu.js`, Android's app bar and dashboard share one notification panel and read state.
 
-Local production build and link scan passed with 162,345 references. `tools/test-dashboard-header.mjs` uses a simulated account in Chromium at 320–1440 px and in Android app mode. It checks the button order, photo, device notebook and bell. The notification, study control and Mistake Notebook regression tests passed. No physical device or live account changes. The [first browser run](https://github.com/afsar069/akexplained-site/actions/runs/50119600775) was pending when these notes were written. Verify the latest PR checks and obtain approval before publishing. No Supabase update required.
+Local production build and link scan passed with 162,345 references. `tools/test-dashboard-header.mjs` uses a simulated account in Chromium at 320–1440 px and in Android app mode. It checks the button order, photo, device notebook and bell. The notification, study control and Mistake Notebook regression tests passed. No physical device or live account changes. Merged to `main` as [d00ebcce](https://github.com/afsar069/akexplained-site/commit/d00ebcce). No Supabase update required.
 
 ## Writer profile bug fixes live on December 17, 2026
 
