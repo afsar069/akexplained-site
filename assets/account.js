@@ -132,7 +132,30 @@
         by('publicOptions').hidden = !on;
         fields.pen.required = on;
       }
+      let savedSharing;
+      function showSharing(settings) {
+        savedSharing = settings;
+        fields.pen.value = settings.name || '';
+        fields.enabled.checked = !!settings.name;
+        fields.picture.checked = !!settings.picture;
+        fields.levels.checked = !!settings.levels;
+        fields.works.checked = !!settings.works;
+        by('publicLink').hidden = !settings.name;
+        visibility();
+      }
+      async function sharingSettings() {
+        const settings = await request('public_settings', {}, true);
+        if (typeof settings.picture !== 'boolean' || typeof settings.works !== 'boolean' ||
+            typeof settings.levels !== 'boolean' ||
+            !(settings.name === null || typeof settings.name === 'string')) throw Error('Reload writer settings.');
+        return settings;
+      }
       fields.enabled.onchange = visibility;
+      writer.oninput = () => {
+        result.textContent = savedSharing?.name && !fields.enabled.checked
+          ? 'Your profile is still public. Save to turn public reading off.'
+          : 'You have unsaved changes.';
+      };
       async function loadWriter() {
         if (!writerEnabled) {
           by('writerNotice').textContent = 'Writer profiles are unavailable on this version of the site.';
@@ -149,21 +172,20 @@
           if (!p) return;
           setHandle(p.handle);
           fields.bio.value = p.bio || '';
-          const settings = await request('public_settings', {}, true);
-          if (typeof settings.picture !== 'boolean' || typeof settings.works !== 'boolean' || typeof settings.levels !== 'boolean') throw Error();
-          fields.pen.value = settings.name || '';
-          fields.enabled.checked = !!settings.name;
-          fields.picture.checked = !!settings.picture;
-          fields.levels.checked = !!settings.levels;
-          fields.works.checked = !!settings.works;
-          by('publicLink').hidden = !settings.name;
-          visibility();
+          showSharing(await sharingSettings());
           writer.hidden = false;
         } catch {
           by('writerNotice').hidden = false;
-          by('writerNotice').textContent = 'Writer settings are unavailable. Reload to try again.';
+          by('writerNotice').textContent = 'Could not load writer settings.';
+          by('retryWriter').hidden = false;
         }
       }
+      by('retryWriter').onclick = async () => {
+        by('retryWriter').hidden = true;
+        by('writerNotice').textContent = 'Checking your writer profile…';
+        result.textContent = '';
+        await loadWriter();
+      };
       let nameLoaded = false;
       const ready = client.from('profiles').select('display_name').eq('id',user.id).maybeSingle()
         .then(({data,error}) => {
@@ -205,35 +227,64 @@
           box.hidden = false;
         } finally { button.disabled = false; }
       };
+      async function saveWriter() {
+        const enabled = fields.enabled.checked, name = fields.pen.value.trim();
+        if (enabled && !name) throw Error('Enter your public pen name.');
+        // A bad draft or a missing validator must never prevent withdrawal.
+        // Omitting bio keeps the member bio already stored on the server.
+        const withdrawing = !enabled && !!savedSharing.name;
+        let bio;
+        try {
+          const {validateText} = await import('/assets/quote-wall-rules.mjs?v=3');
+          const checked = validateText('bio',fields.bio.value);
+          if (!checked.ok) throw Error(checked.error);
+          bio = checked.text;
+        } catch (err) {
+          if (!withdrawing) throw err;
+        }
+        if (enabled) {
+          // A stale tab must not silently restore sharing revoked on another device.
+          const current = await sharingSettings();
+          if (['name','picture','levels','works'].some(key => current[key] !== savedSharing[key])) {
+            showSharing(current);
+            throw Error('Sharing changed elsewhere. Review the updated choices before saving again.');
+          }
+        }
+        const settings = {name:enabled ? name : null, levels:enabled && fields.levels.checked,
+          picture:enabled && fields.picture.checked, works:enabled && fields.works.checked};
+        const response = await request('public_consent',{enabled,accepted:true,bio,...settings},true);
+        if (!response.ok) throw Error('Could not confirm your changes. Try again.');
+        showSharing(settings);
+        result.textContent = bio === undefined
+          ? 'Public reading is off. Your edited bio was not saved. Check it and try again.'
+          : enabled ? 'Saved. Public reading is on.' : 'Saved. Public reading is off.';
+      }
       for (const f of [join,writer]) f.onsubmit = async event => {
         event.preventDefault();
-        const submit = f.querySelector('button');
-        submit.disabled = true;
+        if (f.hidden || f.querySelector('button').disabled) return;
+        const controls = Array.from(f.elements).filter(control => !control.disabled);
+        controls.forEach(control => control.disabled = true);
         result.textContent = 'Saving…';
         try {
           if (f === join) {
             await ready;
             if (!nameLoaded) throw Error('Reload your account before creating a writer profile.');
-            await request('join',{termsVersion:terms,accepted:true,bio:'',
+            const created = await request('join',{termsVersion:terms,accepted:true,bio:'',
               handle:join.elements.handle.value.trim().replace(/^@/,'').toLowerCase(),
               displayName:by('accountName').textContent});
-            await loadWriter();
+            if (!created.ok) throw Error('Could not confirm your writer profile. Reload to check.');
+            // Creation succeeded even when the subsequent settings request fails.
+            join.hidden = true;
             result.textContent = 'Writer profile created. Public reading is off.';
+            await loadWriter();
           } else {
-            const enabled = fields.enabled.checked, name = fields.pen.value.trim();
-            if (enabled && !name) throw Error('Enter your public pen name.');
-            const {validateText} = await import('/assets/quote-wall-rules.mjs?v=3');
-            const bio = validateText('bio',fields.bio.value);
-            if (!bio.ok) throw Error(bio.error);
-            await request('public_consent',{enabled,name,accepted:true,bio:bio.text,
-              levels:enabled && fields.levels.checked,
-              picture:enabled && fields.picture.checked,works:enabled && fields.works.checked},true);
-            if (!enabled) fields.levels.checked = fields.picture.checked = fields.works.checked = false;
-            by('publicLink').hidden = !enabled;
-            result.textContent = enabled ? 'Saved. Public reading is on.' : 'Saved. Public reading is off.';
+            await saveWriter();
           }
-        } catch (err) { result.textContent = err.message || 'Could not save. Try again.'; }
-        finally { submit.disabled = false; }
+        } catch (err) {
+          result.textContent = f === writer && !fields.enabled.checked && savedSharing?.name
+            ? 'Could not confirm that public reading is off. Your profile may still be public. Try saving again.'
+            : err.message || 'Could not save. Try again.';
+        } finally { controls.forEach(control => control.disabled = false); }
       };
     }
 

@@ -1,4 +1,4 @@
-import { api, by, link, node, signIn, urlOf } from './publisher-common.mjs';
+import { api, by, link, node, signIn, urlOf } from './publisher-common.mjs?v=profile-3';
 import { date, kinds } from './publisher-rules.mjs';
 
 const handle = location.pathname.match(/^\/profile\/([a-z0-9_]{3,30})\/?$/i)?.[1].toLowerCase();
@@ -7,6 +7,7 @@ const works = new Map();
 let filter = 'all',
   cursor = null,
   next = null,
+  postsFailed = false,
   owner;
 const labels = {
   all: 'All',
@@ -35,7 +36,12 @@ function render() {
     item.append(link('Read ' + kinds[w.kind].toLowerCase() + ' →', urlOf(w)));
     list.append(item);
   }
-  by('moreWorks').hidden = !cursor && next == null;
+  by('moreWorks').hidden = !postsFailed && !cursor && next == null;
+  by('moreWorks').textContent = postsFailed ? 'Retry quotes and poems' : 'Load more';
+  if (postsFailed) {
+    by('workNotice').textContent = 'Quotes and poems could not be loaded.';
+    return;
+  }
   by('workNotice').textContent = list.childElementCount
     ? ''
     : by('moreWorks').hidden
@@ -46,13 +52,19 @@ async function load(first) {
   const more = by('moreWorks');
   more.disabled = true;
   try {
+    // Always verify the signed-in viewer can still see the profile, even on
+    // a page containing only short posts. An optional feed failure is separate.
+    const loadWorks = first || (!postsFailed && next != null);
+    const loadPosts = first || postsFailed || !!cursor;
     const [profile, posts] = await Promise.all([
-      first || next != null ? api('profile_page', { handle, page: next ?? 0 }) : null,
-      first || cursor ? api('wall', { query: { action: 'writer_posts', handle, cursor } }, false) : null,
+      api('profile_page', loadWorks ? { handle, page: next ?? 0 } : { handle, summary: true }),
+      loadPosts
+        ? api('wall', { query: { action: 'writer_posts', handle, cursor } }, false).catch(() => null)
+        : null,
     ]);
+    if (profile.writer?.handle !== handle) throw Error('Unexpected writer.');
     if (first) {
       const w = profile.writer;
-      if (w.handle !== handle) throw Error();
       by('writerName').textContent = w.display_name;
       by('writerHandle').textContent = '@' + handle;
       by('writerBio').textContent = w.bio || '';
@@ -87,8 +99,11 @@ async function load(first) {
           excerpt: p.text,
         });
     }
-    cursor = posts?.next ?? null;
-    next = profile?.next ?? null;
+    if (loadPosts) {
+      postsFailed = !Array.isArray(posts?.items);
+      if (!postsFailed) cursor = posts.next ?? null;
+    }
+    if (loadWorks) next = profile.next ?? null;
     render();
   } finally {
     more.disabled = false;
@@ -178,8 +193,20 @@ by('copyProfile').onclick = async () => {
     by('profileMessage').textContent = url;
   }
 };
+function unavailable(error) {
+  const missing = !handle || error?.status === 404;
+  page.hidden = true;
+  document.title = 'Writer Profile | AK Explained';
+  by('pageStatus').hidden = false;
+  by('pageStatus').textContent = missing
+    ? 'This writer profile is private or unavailable.'
+    : 'Could not load the writer profile. Please try again.';
+  by('retryProfile').hidden = missing;
+}
+by('retryProfile').onclick = () => location.reload();
 by('moreWorks').onclick = () =>
-  load(false).catch(() => {
+  load(false).catch((error) => {
+    if ([401, 403, 404].includes(error?.status)) return unavailable(error);
     by('workNotice').textContent = 'Could not load more. Try again.';
   });
 for (const [kind, label] of Object.entries(labels)) {
@@ -209,8 +236,4 @@ async function start() {
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) location.reload();
 });
-document.addEventListener('DOMContentLoaded', () =>
-  start().catch(() => {
-    by('pageStatus').textContent = 'This writer profile is private or unavailable.';
-  }),
-);
+document.addEventListener('DOMContentLoaded', () => start().catch(unavailable));
