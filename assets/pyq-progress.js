@@ -1,6 +1,7 @@
 // Shared by MCQ, PYQ and mock-test lists. The test still checks access.
-(() => {
+(async () => {
   'use strict';
+  const localKey = await window.akProgress.scope;
   const selector = 'a[data-practice-id]';
   const original = new WeakMap(),
     recent = new Map();
@@ -53,7 +54,7 @@
         detail = '',
         more = 0;
       const rev = link.closest('[data-rev]')?.dataset.rev;
-      let local = read('akq:' + id + ':v1');
+      let local = read(localKey('akq:' + id + ':v1'));
       if (rev && String(local?.rev) !== rev) local = null;
       const hint = owner && read(paperKey(owner, id));
       let saved = recent.get(id);
@@ -227,6 +228,7 @@
     paint();
   });
   window.addEventListener('storage', paint);
-  window.addEventListener('pageshow', load);
+  if (document.readyState === 'complete') load();
+  else window.addEventListener('pageshow', load, { once: true });
   paint();
 })();

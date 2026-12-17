@@ -99,10 +99,11 @@ module.exports = function (eleventyConfig) {
     const tests = /src="\/assets\/(cbt|instant)\.js"/.test(content);
     const hub = /src="\/assets\/(mcq-build|mcq-age|paper-list|net-paper1-mcq-live|pyq-progress)\.js"/.test(content)
       || content.includes('data-practice-id=');
-    if (!tests && !hub && this.page.url !== '/dashboard/') return content;
+    const overview = content.includes('src="/assets/mcq.js"');
+    if (!tests && !hub && !overview && this.page.url !== '/dashboard/') return content;
     let tags = '<link rel="stylesheet" href="/assets/study.css">';
-    if (hub || tests) tags += '<script src="/assets/test-progress.js" defer></script>';
-    if (!hub) tags += '<script src="/assets/study-tools.js" defer></script>';
+    if (hub || tests || overview) tags += '<script src="/assets/test-progress.js" defer></script>';
+    if (!hub && !overview) tags += '<script src="/assets/study-tools.js" defer></script>';
     if (hub && !content.includes('/assets/pyq-progress.js')) tags += '<script src="/assets/pyq-progress.js" defer></script>';
     return content.replace('</head>', tags + '</head>');
   });

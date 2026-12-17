@@ -111,7 +111,9 @@ with sync_playwright() as pw:
         click('#practiceNext')
     p.wait_for_function("document.querySelector('.ak-result-view').shadowRoot.querySelector('#score').textContent === '100%'")
     assert text('#score') == '100%' and p.locator('.cell').count() == 3
-    assert not p.locator('[data-start]').count()
+    # This round fixed three skips. The original five mistakes are still pending.
+    assert p.locator('[data-start]').count() == 1
+    assert text('[data-start=wrong]') == 'Practise wrong questions (5)'
     click('#saved')
     assert text('#score') == '84%'
     click('#saved')

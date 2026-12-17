@@ -316,7 +316,7 @@
             body: JSON.stringify({ confirm: 'DELETE' })
           }).then(function (res) {
             if (!res.ok) { fail('We could not delete your account. Please try again in a moment.'); return; }
-            done(client);
+            done(client, r.data.session.user?.id);
           });
         }).catch(function () {
           fail('We could not reach the server. Check your connection and try again.');
@@ -324,14 +324,14 @@
       });
     }
 
-    function done(client) {
+    function done(client, userId) {
       // Account ab server par nahi hai; is browser ka saved data bhi saaf karo.
       var finish = function () {
         try {
           var gone = [];
           for (var i = 0; i < localStorage.length; i++) {
             var k = localStorage.key(i);
-            if (k && (k.indexOf('ak:') === 0 || k.indexOf('akd:') === 0)) gone.push(k);
+            if (k && (k.indexOf('ak:') === 0 || k.indexOf('akd:') === 0 || (userId && k.startsWith('ak-local:' + userId + ':')))) gone.push(k);
           }
           gone.forEach(function (k) { localStorage.removeItem(k); });
         } catch (e) {}

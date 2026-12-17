@@ -20,8 +20,9 @@
      value { setId, count, pick:{}, done, wrongCount|wrongIds, endedAt }
    right = answered - wrong. Naya engine inhi naamo se likhe.
    ========================================================= */
-(function () {
+(async function () {
   'use strict';
+  const localKey = await window.akProgress.scope;
 
   /* ---------------------------------------------------------
      1. KAUN SE SET CHALU HAIN
@@ -83,7 +84,7 @@
     sets.forEach(function (set) {
       if (!set.id) return;
       var raw, data;
-      try { raw = s.getItem('akq:' + set.id + ':v1'); } catch (e) { return; }
+      try { raw = s.getItem(localKey('akq:' + set.id + ':v1')); } catch (e) { return; }
       if (!raw) return;
       try { data = JSON.parse(raw); } catch (e) { return; }
       if (!data || typeof data !== 'object') return;
@@ -537,7 +538,7 @@
           var s = store();
           if (s) {
             sets.forEach(function (set) {
-              try { s.removeItem('akq:' + set.id + ':v1'); } catch (e) {}
+              try { s.removeItem(localKey('akq:' + set.id + ':v1')); } catch (e) {}
             });
           }
           location.reload();
