@@ -76,19 +76,55 @@
           by('securityNotice').textContent = 'Could not sign out other devices. Try again.';
         } finally { this.disabled = false; }
       };
+      const plan = by('accountPlan'), label = by('planLabel'), status = by('passStatus');
+      const retry = by('retryPlan');
+      let checking = false, planTimer;
       async function passStatus() {
-        if (!by('subscription').open) return;
+        if (checking || body.hidden) return;
+        checking = true;
+        clearTimeout(planTimer);
+        retry.disabled = true;
         try {
+          // Admins can read other passes too. Only the signed-in user's pass sets this label.
           const {data,error} = await client.from('passes').select('starts_at, ends_at')
-            .gt('ends_at', new Date().toISOString()).order('ends_at',{ascending:false});
-          if (error) throw error;
-          const active = data.find(p => Date.parse(p.starts_at) <= Date.now());
+            .eq('user_id', user.id).gt('ends_at', new Date().toISOString()).order('ends_at',{ascending:false});
+          if (error || !Array.isArray(data)) throw error;
+          const now = Date.now();
+          let until = 0, next = Infinity;
+          for (const row of data) {
+            const start = Date.parse(row.starts_at), end = Date.parse(row.ends_at);
+            if (!Number.isFinite(start) || !Number.isFinite(end)) throw Error('Invalid pass dates');
+            if (end <= now || end <= start) continue;
+            if (start <= now) until = Math.max(until, end);
+            else next = Math.min(next, start);
+          }
           const date = value => new Date(value).toLocaleDateString('en-GB',{dateStyle:'medium'});
-          by('passStatus').textContent = active ? 'All Access is active until ' + date(active.ends_at) + '.'
-            : data.length ? 'Your next pass starts on ' + date(data.at(-1).starts_at) + '.' : 'You have no active All Access pass.';
-        } catch { by('passStatus').textContent = 'Could not check your pass. Open pass details to try again.'; }
+          plan.dataset.plan = until ? 'paid' : 'free';
+          label.textContent = until ? 'Paid Learner Plan' : 'Free Beginner Plan';
+          status.textContent = until ? 'All Access is active until ' + date(until) + '.'
+            : Number.isFinite(next) ? 'Your next pass starts on ' + date(next) + '.' : 'You have no active All Access pass.';
+          retry.hidden = true;
+          // A pass can start or expire while the account page stays open.
+          const change = until || next;
+          if (Number.isFinite(change)) planTimer = setTimeout(passStatus, Math.min(change - now, 2147483647));
+        } catch {
+          delete plan.dataset.plan;
+          label.textContent = 'Check my plan';
+          status.textContent = 'Could not check your plan. Please try again.';
+          retry.hidden = false;
+        } finally {
+          checking = false;
+          retry.disabled = false;
+        }
       }
-      by('subscription').addEventListener('toggle', passStatus);
+      passStatus();
+      retry.onclick = passStatus;
+      by('subscription').addEventListener('toggle', () => {
+        if (by('subscription').open) passStatus();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) passStatus();
+      });
       client.auth.onAuthStateChange?.((event,next) => {
         if (event === 'SIGNED_OUT' || (next?.user && next.user.id !== user.id)) {
           body.hidden = true;

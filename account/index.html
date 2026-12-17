@@ -27,6 +27,14 @@
       <img id="accountPicture" class="portrait" src="/assets/avatars/default.svg" width="112" height="112" alt="">
       <h2 id="accountName">My profile</h2>
       <p id="accountHandle" hidden></p>
+      <a id="accountPlan" href="#subscription" aria-controls="subscription" title="View My Subscription">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="plan-book" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+          <path class="plan-crown" d="m4 16-2-11 6 5 4-7 4 7 6-5-2 11H4Zm1 4h14"/>
+        </svg>
+        <span id="planLabel">Checking plan…</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
       <a class="btn" id="editProfile" href="#profile">Edit profile</a>
       <a href="/dashboard/">My dashboard →</a>
     </section>
@@ -119,6 +127,7 @@
         <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg><span><strong>My Subscription</strong><small>All Access pass and validity</small></span></summary>
         <div class="profile-fields">
           <p id="passStatus" role="status">Checking your pass…</p>
+          <button id="retryPlan" type="button" class="btn alt" hidden>Retry plan check</button>
           <a href="/pass/">View pass details →</a>
         </div>
       </details>

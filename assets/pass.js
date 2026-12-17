@@ -158,6 +158,7 @@
   function myPass() {
     if (!session) return Promise.resolve(null);
     return auth.client.from('passes').select('starts_at, ends_at')
+      .eq('user_id', session.user.id)
       .gt('ends_at', new Date().toISOString()).order('ends_at', { ascending: false })
       .then(function (res) {
         if (res.error || !res.data || !res.data.length) return null;
