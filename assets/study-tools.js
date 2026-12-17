@@ -273,7 +273,14 @@
       Object.assign(current, { question: q.question, options: q.options, passage: q.passage });
     refresh();
   }
-  window.akStudy = { mount, question, tone };
+  window.akStudy = { mount, question, tone,
+    get sound() { return sound; },
+    toggleSound() {
+      sound = !sound;
+      try { localStorage.setItem('ak:result-sound', sound ? 'on' : 'off'); } catch {}
+      tone('pick');
+    }
+  };
   window.addEventListener('storage', refresh);
   if (document.querySelector('#iqPlay')) mount(document.querySelector('#iqQ'));
   else mount(document.querySelector('#dashNotice'), true);

@@ -1,6 +1,6 @@
 // Explicit staging-only bridge for the existing window.akAuth interface.
 // No production template loads this file. The client endpoint must be same-origin.
-import {createAttemptClient} from "./phase5-client.mjs";
+import {createAttemptClient} from "./phase5-client.mjs?v=drill1";
 export function stagingGate({auth,endpoint,origin=location.origin,onAccountChange,fetcher=fetch}){
  const url=new URL(endpoint,origin);
  if(url.origin!==origin||url.username||url.password||url.hash||!auth?.configured||typeof auth.session!=="function")throw Error("staging auth unavailable");

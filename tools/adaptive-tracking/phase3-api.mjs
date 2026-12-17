@@ -3,7 +3,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const key = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/;
 const MAX_BODY=120000;
-const fields={rankingPreview:["action"],adminOverview:["action","mode"],studentDetail:["action","mode"],studentOverview:["action"],instantStart:["action","requestId","setId","level","count"],instantResume:["action","attemptId"],instantAnswer:["action","attemptId","expected","index","slot"],instantFinish:["action","attemptId","expected"],startPriority:["action","requestId","count","includeUnanswered"],revisionImprovement:["action","attemptId"],learningTotals:["action"],revisionOptions:["action","attemptId"],startRevision:["action","attemptId","requestId","criteria"],notebookReference:["action"],notebookPreview:["action","stableId"],notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
+const fields={notebookQuestion:["action","stableId"],notebookAnswer:["action","stableId","version","previous","requestId","slot"],rankingPreview:["action"],adminOverview:["action","mode"],studentDetail:["action","mode"],studentOverview:["action"],instantStart:["action","requestId","setId","level","count"],instantResume:["action","attemptId"],instantAnswer:["action","attemptId","expected","index","slot"],instantFinish:["action","attemptId","expected"],startPriority:["action","requestId","count","includeUnanswered"],revisionImprovement:["action","attemptId"],learningTotals:["action"],revisionOptions:["action","attemptId"],startRevision:["action","attemptId","requestId","criteria"],notebookReference:["action"],notebookPreview:["action","stableId"],notebook:["action","source","state","after","limit","topic","period","writer","untagged","exam"],notebookSet:["action","stableId","operation"],notebookRetry:["action","requestId","items"],notebookLegacy:["action","after","limit"],start:["action","requestId","setId","level","mode"],save:["action","attemptId","expected","answers","timingHex","marked","seen"],submit:["action","attemptId","expected","answers","timingHex","marked","seen"],finish:["action","attemptId","expected"],review:["action","attemptId"],sourceMetadata:["action","setId","level"],legacyHistory:["action","limit","beforeId","setId"],history:["action","limit","beforeTime","beforeId","setId"],resume:["action","attemptId"],startSelection:["action","requestId","setId","level","layout","sources","primaryCount","count","minutes","negativeMilli"]};
 class ApiError extends Error{constructor(status,message){super(message);this.status=status;}}
 function invalid(){throw new ApiError(400,"invalid request");}
 function requireId(v){if(typeof v!=="string"||!uuid.test(v))invalid();return v;}
@@ -47,6 +47,15 @@ export function prepare(b,user){
  const nullableText=(v,n)=>v===null||(typeof v==="string"&&v.length>=1&&v.length<=n&&!/[\u0000-\u001f\u007f]/.test(v));
  const stable=v=>v!==null&&nullableText(v,300);
  if(b.action==="notebookReference")return ["adaptive_notebook_reference",p];
+ if(b.action==="notebookQuestion"||b.action==="notebookAnswer"){
+   if(!stable(b.stableId))invalid();
+   const answer=b.action==="notebookAnswer";
+   if(answer&&(!Number.isInteger(b.version)||b.version<1||b.version>2147483647||
+     !Number.isInteger(b.slot)||b.slot<1||b.slot>4))invalid();
+   return ["adaptive_notebook_drill",{...p,p_stable:b.stableId,p_version:answer?b.version:null,
+     p_previous:answer&&b.previous!==null?requireId(b.previous):null,
+     p_request:answer?requireId(b.requestId):null,p_slot:answer?b.slot:null}];
+ }
  if(b.action==="notebookPreview"){
    if(!stable(b.stableId))invalid();
    return ["adaptive_notebook_preview",{...p,p_stable:b.stableId}];
@@ -181,8 +190,8 @@ export function createHandler({enabled=false,origin,authenticate,authorizeAction
         if(!map||typeof map!=="object"||Array.isArray(map)||Object.keys(map).length>10000)throw Error("invalid trusted exam catalogue");
         params.p_public_exams=map;
       }
-      if(fn==="adaptive_notebook_retry"||fn==="adaptive_notebook_preview"){
-        const loc=await rpc("adaptive_notebook_sources",fn==="adaptive_notebook_preview"?{p_user:params.p_user,p_request:crypto.randomUUID(),p_items:[params.p_stable]}:params);
+      if(["adaptive_notebook_retry","adaptive_notebook_preview","adaptive_notebook_drill"].includes(fn)){
+        const loc=await rpc("adaptive_notebook_sources",fn!=="adaptive_notebook_retry"?{p_user:params.p_user,p_request:crypto.randomUUID(),p_items:[params.p_stable]}:params);
         if(loc.error){
           const code=loc.error.code;
           const status=code==="42501"?403:code==="PT409"?409:code==="22023"?400:500;
@@ -252,7 +261,7 @@ export function supabaseDependencies({url,anonKey,serviceKey,fetcher=fetch,requi
     return (await session.json())===true?u.id:null;
   },
   rpc:async (fn,p)=>{
-    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy","adaptive_notebook_reference","adaptive_notebook_preview","adaptive_attempt_revision","adaptive_attempt_revision_options","adaptive_revision_improvement","adaptive_learning_totals","adaptive_priority_start","adaptive_priority_sources","adaptive_instant_start","adaptive_instant_resume","adaptive_instant_answer","adaptive_instant_finish","adaptive_student_overview","adaptive_student_detail","adaptive_admin_overview","adaptive_ranking_preview"].includes(fn))throw Error("unapproved RPC");
+    if(!["adaptive_start_registered","adaptive_start_catalogued","adaptive_save","adaptive_submit","adaptive_finish","adaptive_review","adaptive_history","adaptive_attempt_locator","adaptive_resume","adaptive_start_selection","adaptive_checked_action","adaptive_source_metadata","adaptive_legacy_history","adaptive_notebook_filtered","adaptive_notebook_set","adaptive_notebook_retry","adaptive_notebook_sources","adaptive_notebook_legacy","adaptive_notebook_reference","adaptive_notebook_preview","adaptive_notebook_drill","adaptive_attempt_revision","adaptive_attempt_revision_options","adaptive_revision_improvement","adaptive_learning_totals","adaptive_priority_start","adaptive_priority_sources","adaptive_instant_start","adaptive_instant_resume","adaptive_instant_answer","adaptive_instant_finish","adaptive_student_overview","adaptive_student_detail","adaptive_admin_overview","adaptive_ranking_preview"].includes(fn))throw Error("unapproved RPC");
     const r=await fetcher(root+"/rest/v1/rpc/"+fn,{method:"POST",redirect:"error",headers:{apikey:serviceKey,authorization:"Bearer "+serviceKey,"content-type":"application/json"},body:JSON.stringify(p)});
     const data=await r.json();return r.ok?{data}:{error:data};
   }

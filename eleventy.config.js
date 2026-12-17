@@ -110,7 +110,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addTransform("adaptiveReleaseEntry", function (content) {
     if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html")) return content;
     if (this.page.url === "/dashboard/") {
-      content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css"></head>');
+      content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css?v=drill1"></head>');
     } else if (this.page.url !== "/admin/students/" && !content.includes("/assets/pyq-progress.js") && !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
     return content.replace("</head>", '<script src="/assets/adaptive-release.js" defer></script></head>');
   });
