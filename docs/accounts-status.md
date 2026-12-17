@@ -1,5 +1,11 @@
 # Accounts / database / auth — where things stand
 
+## Dashboard notebook and profile photo
+
+[PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook`, [implementation 16975bf9](https://github.com/afsar069/akexplained-site/commit/16975bf9). The button in `dashboard/index.html` opens the existing device notebook through `assets/study-tools.js`. Desktop shows the label and count. Small screens show an icon with a badge for saved questions. The account Mistake Notebook stays separate. The dashboard styles crop the image while letting the gold ring animate. In `assets/account-menu.js`, Android's app bar and dashboard share one notification panel and read state.
+
+Local production build and link scan passed with 162,345 references. `tools/test-dashboard-header.mjs` uses a simulated account in Chromium at 320–1440 px and in Android app mode. It checks the button order, photo, device notebook and bell. The notification, study control and Mistake Notebook regression tests passed. No physical device or live account changes. The [first browser run](https://github.com/afsar069/akexplained-site/actions/runs/50119600775) was pending when these notes were written. Verify the latest PR checks and obtain approval before publishing. No Supabase update required.
+
 ## Writer profile bug fixes live on December 17, 2026
 
 [PR #426](https://github.com/afsar069/akexplained-site/pull/426) from `fix/profile-flow` passed [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/50115578858) on [1bb01bc](https://github.com/afsar069/akexplained-site/commit/1bb01bcdc2cd5c7fea0cebf9915338d61dc88005) and merged with owner approval as [49d4b79](https://github.com/afsar069/akexplained-site/commit/49d4b79a001234e923b75f0dc87a6a92aa5eb456). Cloudflare Pages deployed it to production.
