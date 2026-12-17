@@ -24,13 +24,21 @@
 
 <div class="wrap authwrap">
 
-  <!-- The dashboard's own top bar: the page name in the middle, the bell and
+  <!-- The dashboard's own top bar: the page title, saved questions, bell and
        the profile button on the right. assets/dashboard.js puts the person's
        name in #dashUser once it knows who is logged in. -->
   <div class="dashtop">
     <span class="dashtop-side" aria-hidden="true"></span>
     <h1 class="dashtop-title">My Dashboard</h1>
     <div class="dashtop-tools">
+      <button id="dashNotebook" class="dashtop-book" type="button" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="3" width="16" height="18" rx="2"/>
+          <path d="M3 7h4M3 12h4M3 17h4M11 8h6M11 12h4"/>
+        </svg>
+        <span>Notebook</span>
+      </button>
       <!-- The bell starts disabled with no dot. assets/account-menu.js
            wakes it up only when the student actually has a notification, and
            shows a count only while some are unread. Never show a dot "for

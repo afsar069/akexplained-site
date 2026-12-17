@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Dashboard notebook and profile photo
+
+[PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook` moves saved questions into the header before notifications and the account link. The picture fits inside its animated circle. [Checks and release notes](accounts-status.md#dashboard-notebook-and-profile-photo). The website change awaits approval.
+
 ## Writer profile bug fixes live on December 17, 2026
 
 [PR #426](https://github.com/afsar069/akexplained-site/pull/426) from `fix/profile-flow` passed [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/50115578858) on [1bb01bc](https://github.com/afsar069/akexplained-site/commit/1bb01bcdc2cd5c7fea0cebf9915338d61dc88005) and merged with owner approval as [49d4b79](https://github.com/afsar069/akexplained-site/commit/49d4b79a001234e923b75f0dc87a6a92aa5eb456). Cloudflare Pages deployed it to production.
@@ -22,7 +26,7 @@ On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-
 
 ## Mistake Notebook retry fixes
 
-[PR #425](https://github.com/afsar069/akexplained-site/pull/425) on `fix/notebook-retry` handles network failures on close, stale progress and unavailable questions. [Test and release notes](adaptive-tracking-phase12-runbook.md#notebook-retry-recovery). Verified locally with simulated accounts. The website update awaits approval.
+[PR #425](https://github.com/afsar069/akexplained-site/pull/425) on `fix/notebook-retry` handles network failures on close, stale progress and unavailable questions. [Test and release notes](adaptive-tracking-phase12-runbook.md#notebook-retry-recovery). Published with approval as `7eb0269`. The production files matched the tested build.
 
 ## Mistake Notebook popup
 
