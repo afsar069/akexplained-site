@@ -208,6 +208,10 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      return accept(a);
    });},
    async notebookReference(){return call({action:"notebookReference"});},
+   async notebookQuestion(stableId){return call({action:"notebookQuestion",stableId});},
+   async notebookAnswer(stableId,version,previous,requestId,slot){
+     return exclusive(()=>call({action:"notebookAnswer",stableId,version,previous,requestId,slot}));
+   },
    async notebookPreview(stableId){return call({action:"notebookPreview",stableId});},
    async notebook({source=null,state="active",after=null,limit=20,topic=null,period=null,writer=null,untagged=false,exam=null}={}){return call({action:"notebook",source,state,after,limit,topic,period,writer,untagged,exam});},
    async notebookSet(stableId,operation){return call({action:"notebookSet",stableId,operation});},

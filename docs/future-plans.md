@@ -8,13 +8,17 @@
 
 On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested locally. My Account manages private details and optional writer sharing. A public page at `/profile/username/` shows approved work by consent. No profile release or production changes yet. Check the latest PR run, then get owner approval for the database, reading service and site release. [Checks and release order](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026).
 
+## Mistake Notebook popup
+
+[PR #424](https://github.com/afsar069/akexplained-site/pull/424) on `feature/notebook-popup` adds instant feedback, sound and saved correction inside the notebook. One correct answer earns 2/2 and removes the active mistake. [Implementation, local checks and release order](adaptive-tracking-phase12-runbook.md#mistake-notebook-popup). Web and Android app mode passed locally. The Edge function, database migration and site release await owner approval.
+
 ## Daily Quiz start and history
 
-[PR #422](https://github.com/afsar069/akexplained-site/pull/422) on `fix/daily-quiz-start` follows the merged student workflow fixes in #421. Two start choices, separate quiz history and fewer distractions across all 20 Daily topics. [Implementation, checks and release steps](adaptive-tracking-phase12-runbook.md#daily-quiz-start-and-history). Local verification passed. Check the latest PR run and owner approval before publishing.
+[PR #422](https://github.com/afsar069/akexplained-site/pull/422) on `fix/daily-quiz-start` follows the merged student workflow fixes in #421. Two start choices, separate quiz history and fewer distractions across all 20 Daily topics. [Implementation, checks and release steps](adaptive-tracking-phase12-runbook.md#daily-quiz-start-and-history). Merged as `fc875d9`.
 
 ## Student workflow fixes
 
-[PR #421](https://github.com/afsar069/akexplained-site/pull/421) on `fix/student-workflows` covers the ten audit cases. [Implementation and test notes](adaptive-tracking-phase12-runbook.md#student-workflow-fixes). The production-mode local build and browser checks passed. Review the latest PR checks and wait for owner approval before publishing. Keep I1–I6 for a separate phase.
+[PR #421](https://github.com/afsar069/akexplained-site/pull/421) on `fix/student-workflows` covers the ten audit cases. [Implementation and test notes](adaptive-tracking-phase12-runbook.md#student-workflow-fixes). The production-mode local build and browser checks passed. Merged as `79699ea`. Keep I1–I6 for a separate phase.
 
 ## Direct CBT resume
 
