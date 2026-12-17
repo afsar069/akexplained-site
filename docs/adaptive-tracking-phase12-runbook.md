@@ -173,6 +173,12 @@ Branch `fix/repeat-missed-questions`, [dab5b23](https://github.com/afsar069/akex
 
 Production build wrote 1,672 files. Internal link check passed 157,686 references. tools/test-result-v3.py passed local score, history, PDF, review, retake and account result checks. tools/test-repeat-practice.py passed 10 to 5 to 0 on simulated mobile web and Android app mode using synthetic questions. No physical phone or paid student session used. Check PR and release status before publishing.
 
+## Direct CBT resume
+
+Branch `fix/direct-test-resume` follows #419. In `assets/cbt.js`, ordinary test links check the current user's device hint before setup. Local unfinished attempts retain priority. Existing account links validate access and deadlines. Saved results, full retakes, revision routes and explicit fresh starts keep their own paths. Custom selections must match the saved configuration when supplied. Exact position relies on browser storage. Another device can use the existing account resume link and fall back to the first unanswered question.
+
+The production-mode build and 162,270 link checks passed. `tools/adaptive-tracking/phase12-pilot-browser.test.mjs` passed locally in web and Android modes with simulated accounts, including MCQ answers and time, PYQ and mock direct links, guest reload and expiry. Check the PR before publishing with owner approval. No database change.
+
 ## Smart test actions
 
 [PR #419](https://github.com/afsar069/akexplained-site/pull/419) · branch `feature/smart-practice` · [implementation e31cf31](https://github.com/afsar069/akexplained-site/commit/e31cf312c0b56427bcc9c6c9a2a9407822c39246). Tested locally against the production build. Production remains on #418 pending approval. Check PR status before merging and verify the deployed asset hashes afterwards.

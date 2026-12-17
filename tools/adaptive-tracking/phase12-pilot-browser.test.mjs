@@ -153,11 +153,16 @@ try {
   const savedURL=student.url();
   await student.locator('.cbt-cell[data-i="4"]').click();
   await student.getByText('Saved to your account.',{exact:true}).waitFor();
+  await student.locator('.cbt-opt').nth(1).click();
+  await student.getByText('Saved to your account.',{exact:true}).waitFor();
   await student.goto(cbt);
-  await student.locator(option).click();
   await student.locator('#cbtQ').waitFor();
+  assert.equal(await student.locator('#cbtPlanN,#cbtBegin').count(),0);
+  assert.equal(trace.at(-1),'resume');
   assert.equal(student.url().split('attempt=')[1],savedURL.split('attempt=')[1]);
   assert.match(await student.locator('#cbtQNum').textContent(),/5 of 20/);
+  assert.ok(await student.locator('.cbt-opt input').nth(1).isChecked());
+  assert.match(await student.locator('#cbtTime').textContent(),/^16:[34]/);
   await student.reload();
   await student.locator('#cbtQ').waitFor();
   assert.equal(trace.filter(x=>x==='startSelection').length,1);
@@ -166,6 +171,14 @@ try {
     await student.locator(option).click();
     await student.locator('#cbtQ').waitFor();
     assert.deepEqual(trace.slice(-4),['sourceMetadata','history','startSelection','resume']);
+    const current = student.url();
+    await student.locator('.cbt-cell[data-i="6"]').click();
+    await student.getByText('Saved to your account.',{exact:true}).waitFor();
+    await student.goto(site+path+'?n=10&t=5');
+    await student.locator('#cbtQ').waitFor();
+    assert.equal(new URL(student.url()).searchParams.get('attempt'),new URL(current).searchParams.get('attempt'));
+    assert.match(await student.locator('#cbtQNum').textContent(),/7 of 50/);
+    assert.equal(await student.locator('#cbtBegin,#cbtPlanN').count(),0);
   }
   trace.length=0;
   const guest=await context.newPage();
