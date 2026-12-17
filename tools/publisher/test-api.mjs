@@ -29,6 +29,8 @@ const env = {
   PUBLISHER_REPO_TOKEN: crypto.randomUUID(),
 };
 import {commit} from '../../supabase/functions/publisher-commit/github.mjs';
+import { createHmac } from 'node:crypto';
+const authorId = crypto.randomUUID();
 const remote = new Map();
 global.fetch = async (url, opts) => {
   if(url==='https://wall.invalid/publisher-commit'){
@@ -40,6 +42,13 @@ global.fetch = async (url, opts) => {
   }
   if (url === 'https://wall.invalid/publisher-reading') {
     assert.equal(opts.headers['x-publisher-gateway'],env.PUBLISHER_GATEWAY);
+    const payload = JSON.parse(opts.body);
+    if (payload.action === 'profile_page') {
+      return Response.json({
+        writer: { handle: payload.handle, display_name: 'Pen', user_id: authorId, email: 'private' },
+        workOwner: payload.handle === 'river' ? authorId : null,
+      });
+    }
     if (!opts.headers.Authorization) return Response.json({ items: [] });
     if (opts.headers.Authorization === 'Bearer expired') return Response.json({}, { status: 401 });
     return Response.json({ admin: opts.headers.Authorization === 'Bearer admin', userId: 'test' });
@@ -134,6 +143,22 @@ const rejected = await api('submit', { work, consent: true }, 201);
 await api('reject', { id: rejected.id }, 200, 'admin');
 await api('inspect', { id: rejected.id }, 404, 'admin');
 await api('publish', { id: rejected.id, confirm: true }, 409, 'admin');
+// Only public cards belonging to the verified account. No byline matching.
+const owner = createHmac('sha256',env.PUBLISHER_GATEWAY).update('account:' + authorId).digest('hex');
+for (const [key,state] of [[owner,'published'],[owner,'pending'],[owner,'withdrawn'],['guest','published']]) {
+  const wid = crypto.randomUUID();
+  const card = {id:wid,kind:'story',author:'Pen',title:'Title',published:1,secret:'private'};
+  db.prepare('insert into works(id,owner,kind,title,created,state,card,published) values(?,?,?,?,?,?,?,?)')
+    .run(wid,key,card.kind,card.title,1,state,JSON.stringify(card),1);
+}
+const profile = await api('profile_page', {handle:'river'});
+assert.equal(profile.items.length,1);
+assert.equal(profile.writer.display_name,'Pen');
+for (const value of ['private',authorId,owner]) assert.ok(!JSON.stringify(profile).includes(value));
+assert.deepEqual((await api('profile_page',{handle:'other',workOwner:authorId})).items,[]);
+await api('profile_page',{handle:'bad/name'},404);
+await api('wall',{query:{action:'profile_page',handle:'river'}},403);
+await api('writer',{query:{action:'profile_page',handle:'river'}},403,'admin');
 let code;
 for (let i = 0; i < 65; i++) {
   const request = new Request('https://preview.invalid/api/publisher', {

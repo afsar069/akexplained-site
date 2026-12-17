@@ -80,3 +80,7 @@
 /world-literature/canadian-literature/  /world-literature/#canadian-literature   301
 /world-literature/caribbean-literature   /world-literature/#caribbean-literature   301
 /world-literature/caribbean-literature/  /world-literature/#caribbean-literature   301
+
+# A single public template reads the handle from the original URL.
+/profile/:handle/ /profile/ 200
+/profile/:handle /profile/ 200

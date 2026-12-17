@@ -155,6 +155,7 @@ function writerRow(w){
  return row;
 }
 async function openWriter(target,handle){
+ if(el('mp-wall')&&!signedIn()&&handle)return location.assign('/profile/'+encodeURIComponent(handle)+'/');
  const generation=++writerGeneration;writerTab='posts';writerPage=null;
  const d=await call('profile',handle?{handle}:{userId:target});if(generation!==writerGeneration)return;
  target=d.writer.user_id||d.writer.handle;writerTarget=target;
@@ -165,10 +166,22 @@ async function openWriter(target,handle){
  }else if(target!==session?.user?.id){
   let following=d.following;detail.append(actionButton(following?'Following':'Follow',async b=>{const r=await call('follow',{userId:target,enabled:!following});following=r.following;b.textContent=following?'Following':'Follow';if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}),actionButton('Report writer',()=>report('user',target)),actionButton('Block writer',async()=>{if(!window.confirm('Block this writer?'))return;await call('block',{userId:target,enabled:true});closeWriter();await loadFeed(true);if(joined&&!el('qw-profile-panel').hidden)await loadProfile();}));
  }
+ // Keep member reporting and blocking here. Link to the public page only after consent.
+ if(signedIn()&&el('mp-wall')){
+  const handle=d.writer.handle;
+  import('./publisher-common.mjs').then(({api})=>api('wall',{query:{action:'profile',handle}},false))
+   .then(data=>{
+    if(generation!==writerGeneration||data.writer?.handle!==handle)return;
+    const link=element('a','View public profile');link.href='/profile/'+encodeURIComponent(handle)+'/';
+    detail.append(link);
+   }).catch(()=>{ /* Private or unavailable. Keep the member actions. */ });
+ }
  const share=actionButton('Copy wall link',async()=>{
-  const u=new URL('/quote-wall/',location.origin);
-  u.searchParams.set('handle',d.writer.handle);
-  if(signedIn())u.searchParams.set('writer',target);
+  const u=new URL('/profile/'+encodeURIComponent(d.writer.handle)+'/',location.origin);
+  if(signedIn()){
+   u.pathname='/publish-with-us/';
+   u.searchParams.set('handle',d.writer.handle);
+  }
   await navigator.clipboard.writeText(u.href);say('Wall link copied.');
  });detail.append(share);
  show('qw-writer',true);await loadWriterTab(true);el('qw-writer').scrollIntoView({block:'start'});
@@ -408,7 +421,7 @@ async function start(){
  el('qw-submit').disabled=!joined;el('qw-new').disabled=false;el('qw-menu').disabled=false;
  if(el('mp-wall')){
   if(publisher){publisher.updateProfile(d,joined);return;}
-  const {setup}=await import('./publisher.mjs');
+  const {setup}=await import('./publisher.mjs?v=profile-1');
   publisher=setup({call,postCard,session,joined,status:d,iconNode,askLogin,openToolSheet,loadActivity,loadMine,loadProfile,openWriter,say,viewer});
  }
  show('qw-feed-panel',true);say('');document.body.classList.add('qw-ready');await loadFeed(true);

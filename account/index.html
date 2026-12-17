@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account | AK Explained</title>
-<meta name="description" content="Your AK Explained account: your name, the exams you picked, log out, and delete your account.">
+<meta name="description" content="Your AK Explained account: your profile, study preferences, subscription and privacy.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/profile.css">
 </head>
 <body class="mcq-sec-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,43 +19,40 @@
 <header class="site-header"></header>
 
 <div class="wrap"><p class="crumb"><a href="/">Home</a><span>/</span>My Account</p></div>
-<main id="main">
-
-<section class="pagehead">
-  <span class="mark" aria-hidden="true">A</span>
-  <div class="wrap">
-    <p class="eyebrow">Your account</p>
-    <h1>My Account</h1>
-    <p class="lede">Your name, the paths you picked, log out, and delete your account.</p>
-  </div>
-</section>
-
-<div class="wrap authwrap">
-
-  <div id="acctNotice" class="authnotice" role="status" hidden></div>
-
+<main id="main" class="wrap profile-page">
+  <h1>My Account</h1>
+  <div id="acctNotice" class="authnotice" role="status">Loading your account…</div>
   <div id="acctBody" hidden>
-    <section class="acctcard">
-      <h2>Your name</h2>
+    <section class="profile-card" aria-labelledby="accountName">
+      <img id="accountPicture" class="portrait" src="/assets/avatars/default.svg" width="112" height="112" alt="">
+      <h2 id="accountName">My profile</h2>
+      <p id="accountHandle" hidden></p>
+      <a class="btn" id="editProfile" href="#profile">Edit profile</a>
+      <a href="/dashboard/">My dashboard →</a>
+    </section>
+    <div class="account-sections">
+      <details id="profile" name="account-section">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span><strong>My Profile</strong><small>Name, photo and education</small></span></summary>
+        <div class="profile-fields">
       <form id="nameForm" class="nameform" novalidate>
         <div class="formerror" role="alert" hidden></div>
         <label class="field">
           <span>Display name</span>
-          <input id="nameInput" name="name" type="text" autocomplete="name" required>
+          <input id="nameInput" name="name" type="text" autocomplete="name" required maxlength="80">
         </label>
         <label id="account-quote-handle-field" class="field" hidden>
-          <span>Quote Wall handle</span>
+          <span>Writer username</span>
           <input id="account-quote-handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="account-quote-handle-hint">
           <small id="account-quote-handle-hint">Use 3–30 letters, numbers or underscores.</small>
         </label>
-        <button class="btn alt" type="submit">Save name</button>
-        <a class="btn alt" id="account-quote-profile" href="/quote-wall/?view=profile" hidden>Open my writer profile</a>
+        <label class="field"><span>College or university (optional)</span>
+          <input id="college" autocomplete="organization" maxlength="120">
+          <small>Only you can see this here.</small>
+        </label>
+        <button class="btn alt" type="submit" disabled>Save profile</button>
         <span id="nameSaved" class="savedmsg" hidden>Saved ✓</span>
       </form>
-    </section>
-
-    <section class="acctcard">
-      <h2>Your picture</h2>
+      <h3>Your picture</h3>
       <p class="small">Upload your own photo, or pick a ready-made picture. It saves on its own. If you upload a photo, it shows in place of the ready-made picture.</p>
 
       <div class="photopick">
@@ -75,30 +73,60 @@
       <p class="small photopick-or">Or pick a ready-made picture:</p>
       <div id="avatarGrid" class="avgrid" role="group" aria-label="Choose a ready-made picture"></div>
       <span id="avatarSaved" class="savedmsg" hidden>Saved ✓</span>
-    </section>
-
-    <section class="acctcard">
-      <div class="acctcard-head">
-        <h2>Your paths</h2>
-        <a class="chip" href="/login/?path=1">Change paths</a>
-      </div>
-      <ul id="examList" class="examlist"><li class="small">Loading…</li></ul>
-    </section>
-
-    <section class="acctcard">
-      <div class="acctcard-head">
-        <h2>Your progress</h2>
-        <a class="chip" href="/dashboard/">Open dashboard</a>
-      </div>
-      <p class="small">See how many quiz answers you have given, and how you are doing by period and topic.</p>
-    </section>
-
-    <section class="acctcard">
-      <button class="btn" id="logoutBtn" type="button">Log out</button>
-    </section>
-
-    <section class="acctcard acctdanger" aria-labelledby="delTitle">
-      <h2 id="delTitle">Delete account</h2>
+        </div>
+      </details>
+      <details id="exams" name="account-section">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5L2 8Zm4 2v6q6 5 12 0v-6m4-2v8"/></svg><span><strong>My Exam Preferences</strong><small>Exams and study paths</small></span></summary>
+        <div class="profile-fields">
+          <ul id="examList" class="examlist"><li>Loading…</li></ul>
+          <a class="btn alt" href="/login/?path=1&amp;next=%2Faccount%2F%23exams">Change preferences</a>
+        </div>
+      </details>
+      <details id="writer" name="account-section">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15Z M13 21h8"/></svg><span><strong>My Writer Profile</strong><small>Bio, public name and published work</small></span></summary>
+        <div class="profile-fields">
+          <p id="writerNotice" role="status">Checking your writer profile…</p>
+          <form id="joinWriter" hidden>
+            <p>Writing is optional. You can study without a writer profile.</p>
+            <label class="field"><span>Writer username</span><input name="handle" required maxlength="31" autocomplete="off" autocapitalize="none"><small>Use 3–30 letters, numbers or underscores.</small></label>
+            <p>Other members will see your display name, picture and username. You can change them in My Profile.</p>
+            <label class="option"><input type="checkbox" required><span>I accept the <a href="/publish-with-us/#guidelines" target="_blank" rel="noopener">community rules</a>.</span></label>
+            <button class="btn">Create writer profile</button>
+          </form>
+          <div id="writerDetails" hidden>
+            <form id="writerForm" hidden>
+              <label class="field"><span>Bio (optional, up to 300 words)</span><textarea name="bio" rows="3"></textarea></label>
+              <p>Members can read your bio. Leave out personal contact details.</p>
+              <label class="option"><input type="checkbox" name="enabled" aria-controls="publicOptions"> Allow public reading</label>
+              <div id="publicOptions" hidden>
+                <p>Anyone can see your username, pen name, bio, bylines and approved quotes, poems, comments and replies, including older ones. Blocking applies to signed-in accounts.</p>
+                <label class="field"><span>Public pen name</span><input name="pen" maxlength="80" autocomplete="off"></label>
+                <label class="option"><input type="checkbox" name="picture"> Show my current and future profile pictures</label>
+                <label class="option"><input type="checkbox" name="works"> Link published stories, essays and criticism submitted with this account, including earlier work</label>
+              </div>
+              <p>Turning off public reading hides this public profile. Stories and essays already published in the library remain there.</p>
+              <button class="btn">Save writer settings</button>
+              <a id="publicLink" hidden>View public profile →</a>
+            </form>
+          </div>
+          <div id="writerResult" role="status"></div>
+          <a id="account-quote-profile" hidden href="/quote-wall/?view=profile">Writer stats and blocked accounts →</a>
+        </div>
+      </details>
+      <details id="subscription" name="account-section">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg><span><strong>My Subscription</strong><small>All Access pass and validity</small></span></summary>
+        <div class="profile-fields">
+          <p id="passStatus" role="status">Checking your pass…</p>
+          <a href="/pass/">View pass details →</a>
+        </div>
+      </details>
+      <details id="settings" name="account-section">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 4v4m8 2v4m-7 2v4"/></svg><span><strong>Account Settings</strong><small>Sign-in email and account management</small></span></summary>
+        <div class="profile-fields">
+          <h3>Signed in as</h3>
+          <p id="accountEmail"></p>
+          <div class="acctdanger">
+      <h3 id="delTitle">Delete account</h3>
       <p class="small">This removes your account and everything saved with it. It cannot be undone.</p>
       <button class="btn danger" id="deleteBtn" type="button" aria-expanded="false" aria-controls="deletePanel">Delete my account</button>
 
@@ -120,13 +148,25 @@
           <button class="btn alt" id="delCancel" type="button">Keep my account</button>
         </div>
       </div>
-    </section>
+          </div>
+        </div>
+      </details>
+      <details id="privacy" name="account-section">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q-1 7-9 10-8-3-9-10V6ZM8 12l3 3 5-6"/></svg><span><strong>Privacy &amp; Security</strong><small>Visibility and sign-in controls</small></span></summary>
+        <div class="profile-fields">
+          <p>Your email, college, exam choices, quiz history and pass details stay off your public writer profile.</p>
+          <p>Your display name and picture can appear on the leaderboard, reviews and member posts. Choose an avatar if you prefer.</p>
+          <a href="#writer">Manage public reading</a>
+          <p>Use a shared device? Sign out when you finish.</p>
+          <button id="otherSessions" class="btn alt" type="button">Sign out of other devices</button>
+          <p id="securityNotice" role="status"></p>
+          <a href="/privacy/">Privacy policy →</a>
+        </div>
+      </details>
+      <button class="logout" type="button" id="logoutBtn">Log out</button>
+    </div>
   </div>
-
-</div>
-
 </main>
-
 <footer class="site-footer"></footer>
 
 <script src="/assets/avatars.js" defer></script>

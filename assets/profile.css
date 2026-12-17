@@ -1,0 +1,333 @@
+/* My Account and public writer pages share a masthead, never private fields. */
+.profile-page {
+  max-width: 1040px;
+  margin: 24px auto 64px;
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-wrap: anywhere;
+}
+.profile-page [hidden] {
+  display: none !important;
+}
+.profile-page :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.profile-page :is(h1, h2, h3) {
+  font-family: var(--serif);
+  line-height: 1.3;
+}
+.profile-page > h1 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin-bottom: 24px;
+}
+.profile-page .back {
+  display: inline-block;
+  margin: 0 0 20px;
+}
+.profile-page :is(a, summary, button):focus-visible,
+.profile-page .photopick-up:focus-within {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.profile-page :is(#acctBody, .writer-page) {
+  display: grid;
+  grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.profile-card,
+.account-sections,
+.works {
+  background: white;
+  border: 1px solid var(--card-line);
+  border-radius: 18px;
+  box-shadow: 0 4px 18px #16304a08;
+  min-width: 0;
+}
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  padding: 32px 20px 25px;
+  gap: 10px;
+}
+.profile-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 91px;
+  background:
+    repeating-radial-gradient(
+      ellipse at 0 0,
+      transparent 0 12px,
+      #fff1 13px 14px,
+      transparent 15px 22px
+    ),
+    linear-gradient(115deg, #123c42, #0e7269);
+  border-radius: 17px 17px 0 0;
+}
+.profile-card .portrait {
+  border: 4px solid white;
+  box-shadow: 0 0 0 2px #d6b66b;
+  object-fit: cover;
+  background: #fff8e8;
+  border-radius: 50%;
+  margin: 2px auto 10px;
+}
+.profile-card > * {
+  max-width: 100%;
+}
+.profile-card :is(h1, h2) {
+  font-size: 1.45rem;
+}
+.profile-card p,
+.profile-fields p,
+.profile-fields small,
+.account-sections summary small,
+.work-meta {
+  color: #526275;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.profile-card .btn {
+  margin: 10px 0 4px;
+  min-width: 75%;
+  justify-content: center;
+}
+.profile-page a:not(.btn),
+.profile-page button:not(.btn) {
+  font: 600 0.96rem/1.45 var(--sans);
+  color: var(--teal-dark);
+}
+.profile-page :is(button, summary) {
+  cursor: pointer;
+}
+.profile-page button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.account-sections details {
+  border-bottom: 1px solid var(--card-line);
+  scroll-margin-top: 85px;
+}
+.account-sections summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 22px;
+  list-style: none;
+}
+.account-sections summary::-webkit-details-marker {
+  display: none;
+}
+.account-sections summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin: 0 3px 3px auto;
+  border: solid var(--teal-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.account-sections details[open] summary::after {
+  transform: rotate(225deg);
+  margin-bottom: -4px;
+}
+.account-sections details:first-child summary {
+  border-radius: 17px 17px 0 0;
+}
+.account-sections summary:hover,
+.account-sections details[open] summary {
+  background: #eef8f5;
+}
+.account-sections svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 13px;
+  color: var(--teal-dark);
+  background: #e4f3ef;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.account-sections summary strong {
+  font-size: 1.08rem;
+  display: block;
+  line-height: 1.4;
+}
+.account-sections summary small {
+  display: block;
+  font-size: 0.89rem;
+}
+.profile-page .profile-fields {
+  padding: 20px 24px;
+  line-height: 1.55;
+}
+.profile-fields :is(p, form, .option, .field, .examlist) {
+  margin: 0 0 15px;
+}
+.profile-fields .nameform {
+  display: block;
+}
+.profile-fields h3 {
+  font-size: 1.08rem;
+  margin: 10px 0;
+}
+.profile-fields .acctdanger {
+  margin-top: 22px;
+  border-top: 1px solid #eed0c6;
+  padding-top: 8px;
+}
+.profile-fields textarea {
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  resize: vertical;
+}
+.profile-fields .option {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  cursor: pointer;
+}
+.profile-fields .option input {
+  accent-color: var(--teal-dark);
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.profile-fields .btn {
+  min-height: 44px;
+  white-space: normal;
+  justify-content: center;
+}
+.profile-fields #writerForm {
+  margin-top: 18px;
+}
+.profile-fields #publicOptions {
+  padding: 14px;
+  background: #f5f8f7;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.profile-page #publicLink {
+  display: inline-block;
+  padding: 12px 6px;
+}
+.profile-page #writerResult {
+  font-weight: 600;
+}
+.profile-page button.logout,
+.profile-page .copy-profile {
+  background: none;
+  border: none;
+  min-height: 44px;
+}
+.profile-page button.logout {
+  width: 100%;
+  padding: 18px 22px;
+  text-align: left;
+  color: #98372c;
+}
+.profile-page .works {
+  padding: 24px;
+}
+.profile-page #writerBio {
+  white-space: pre-line;
+  max-height: 18em;
+  overflow: auto;
+}
+.profile-page #workTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0 0;
+}
+.profile-page #workTabs button {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 8px 15px;
+  background: white;
+  min-height: 44px;
+}
+.profile-page #workTabs [aria-pressed='true'] {
+  background: var(--teal-dark);
+  color: white;
+}
+.profile-page article {
+  border-top: 1px solid var(--card-line);
+  padding: 20px 0;
+}
+.profile-page article:first-child {
+  border: none;
+}
+.profile-page article h3 {
+  margin: 8px 0;
+}
+.profile-page article p {
+  white-space: pre-line;
+  margin: 8px 0;
+  font: 1rem/1.7 var(--serif);
+}
+.profile-page #workNotice {
+  margin-top: 14px;
+}
+@media (max-width: 760px), (min-width: 1024px) and (max-width: 1100px) {
+  .profile-page :is(#acctBody, .writer-page) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .profile-page {
+    margin-top: 16px;
+  }
+  .profile-page > h1 {
+    margin-bottom: 14px;
+  }
+  .profile-card {
+    padding: 18px 14px;
+    gap: 6px;
+  }
+  .profile-card::before {
+    height: 61px;
+  }
+  .profile-card .portrait {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 6px;
+  }
+  .profile-card .btn {
+    margin: 6px 0;
+  }
+  .account-sections summary {
+    padding: 14px;
+    gap: 11px;
+  }
+  .account-sections summary strong {
+    font-size: 1rem;
+  }
+  .account-sections summary small {
+    font-size: 0.84rem;
+  }
+  .account-sections svg {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+  .profile-page :is(.profile-fields, .works) {
+    padding: 15px;
+  }
+  .profile-fields .photopick {
+    flex-wrap: wrap;
+  }
+}
