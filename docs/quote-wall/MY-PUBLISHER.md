@@ -1,5 +1,15 @@
 # My Publisher review plan
 
+## Literature levels and writer discovery, December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Local checks passed. No production deployment or profile approval. This supersedes the earlier two-option sharing instructions.
+
+- `assets/quote-wall-client.mjs` and `publish-with-us/index.html` support guest username search and signed-in member search. Public profile links now survive writer tab loads. The signed-in profile shows both connection counts, with direct links to the existing viewer-filtered lists. Guest views omit the social graph. The action changes from Follow to Unfollow.
+- `account/index.html`, `assets/account.js` and `privacy/index.html` add a separate, default-off level choice. Public reading withdrawal clears it. `profile/index.html` and `assets/profile.mjs` show only shared level names. No profile badge before the first matching answer or when a subject has no accessible questions.
+- `functions/api/publisher.js` supplies the site's generated English and World syllabuses to `supabase/functions/publisher-reading/index.ts`. A service-only function reads up to the same 10,000 latest attempts as the dashboard, with the same latest-answer, live catalog and access rules. It returns only stage names. The gateway checks them against the existing ladders. No exam, pass, score or answer data in the public response. No changes to ranking or progress.
+- Production-mode build wrote 1,673 files and passed 162,345 references. `tools/publisher/test-profile-levels.mjs` compared PostgreSQL with the real dashboard functions across all five stages, repeats, trial and paid access, hidden writers, withdrawal and the answer cap. Deno check, isolated Edge, SQLite gateway, Quote Wall contracts, profile and Publisher Chromium tests passed. These used fixtures. Hosted routing and combined Supabase testing remain pending.
+- Check the latest GitHub run on #423. After isolated integration verification and explicit owner approval, apply both profile migrations in order, first `20261217092000_writer_profile_sharing.sql` and then `20261217104000_shared_literature_levels.sql`. Verify default-off flags, grants, service-only access and advisors. Deploy publisher-reading before the site, then verify public and member flows and withdrawal.
+
 ## Unified profiles, December 17, 2026
 
 On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built for review. The owner requested the build. Approval for the earlier quiz release applied only to that release. Production is unchanged for profiles.
@@ -15,7 +25,7 @@ Local Eleventy production build wrote 1,673 files. All 162,345 internal referenc
 [Initial GitHub browser run](https://github.com/afsar069/akexplained-site/actions/runs/50028307893) passed for ead6f99. Check the newest head on [PR #423](https://github.com/afsar069/akexplained-site/pull/423), including the routing assertions added after that commit. Full hosted rewrite and real-session integration still require verification.
 
 1. Confirm green checks and obtain specific release approval. Test the combined services against an isolated Supabase setup with synthetic accounts before release.
-2. Apply `supabase/migrations/20261217092000_writer_profile_sharing.sql`, verify the two false defaults, view, grants and security advisors, then deploy only `publisher-reading` with existing gateway settings.
+2. Apply both profile migrations listed above, verify the three false defaults, view, grants and security advisors, then deploy only `publisher-reading` with existing gateway settings.
 3. Verify authenticated and guest projections, then merge the site after approval. Check direct links with and without trailing slash, guest read, signed-in follow, account recovery links and opt-out. For rollback, restore the previous site and service together. Leave additive columns and user choices intact.
 
 ## 1. Audit before implementation

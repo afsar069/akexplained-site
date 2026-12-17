@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Literature levels and writer discovery, December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Writers can opt in to showing English and World Literature levels after starting each subject. My Publisher supports guest username search, and members can open both connection lists from profile counts. Isolated PostgreSQL, Edge, gateway and browser tests passed locally. Production is unchanged. Check the latest PR checks before seeking profile release approval. [Implementation and required migrations](quote-wall/MY-PUBLISHER.md#literature-levels-and-writer-discovery-december-17-2026).
+
 ## Unified profiles, December 17, 2026
 
 On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested locally. My Account manages private details and optional writer sharing. A public page at `/profile/username/` shows approved work by consent. No profile release or production changes yet. Check the latest PR run, then get owner approval for the database, reading service and site release. [Checks and release order](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026).
