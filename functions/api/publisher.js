@@ -1,7 +1,5 @@
 import { validate, words } from '../../assets/publisher-rules.mjs';
-import english from '../../assets/syllabus-british.json' with { type: 'json' };
-import world from '../../assets/syllabus-world.json' with { type: 'json' };
-const syllabi = {english, world};
+import syllabi from '../../tools/publisher/syllabi.cjs';
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const encoder = new TextEncoder();
 const fail = (status, message = 'Writing unavailable.') => {
