@@ -1375,7 +1375,7 @@
     }
   }
 
-  function start(client, uid, root, user, auth) {
+  function start(client, uid, root, user, auth, signal) {
     var view = root.getAttribute('data-view') || 'main';
     var release = view === 'main' && !user.is_anonymous && window.akAdaptiveRelease?.(null, accountChanged);
     var practice = new URLSearchParams(location.search).get('view');
@@ -1384,14 +1384,7 @@
     var rankingStaged = view === 'main' && root.hasAttribute('data-adaptive-ranking-staging') &&
       window.akRankingStaging && window.akRankingStaging.enabled === true;
     var changed = false, analytics = null, rankingClient = null;
-    if (release || staged || rankingStaged || (overview && view === 'main')) {
-      if (!auth.client.auth || typeof auth.client.auth.onAuthStateChange !== 'function') {
-        root.textContent = 'Could not verify your account. Reload to try again.'; return;
-      }
-      auth.client.auth.onAuthStateChange(function (event, next) {
-        if (!next || !next.user || next.user.id !== uid) accountChanged();
-      });
-    }
+    signal.addEventListener('abort', accountChanged, {once:true});
     function accountChanged() {
         if (changed) return;
         changed = true;
@@ -1399,7 +1392,11 @@
         if (rankingClient) rankingClient.invalidate();
         root.textContent = 'Your account changed. Log in again.';
         var quote = document.getElementById('qw-dashboard');
-        if (quote) { quote.hidden = true; quote.replaceChildren(); }
+        // Keep the elements the independent Quote Wall session listener uses.
+        if (quote) {
+          quote.hidden = true;
+          quote.querySelectorAll('#qw-dashboard-name, #qw-dashboard-stats').forEach(function (el) { el.replaceChildren(); });
+        }
         var profile = document.getElementById('dashUser');
         if (profile) { profile.textContent = 'Log in'; profile.href = '/login/'; profile.removeAttribute('aria-label'); }
     }
@@ -1765,11 +1762,37 @@
         notice.textContent = 'Accounts are not switched on yet. Please check back soon.';
         return;
       }
+      // Watch every view, including Ages and Topics. An event during the
+      // initial lookup takes precedence over the older session snapshot.
+      var pending = true, latest, owner;
+      var view = new AbortController();
+      var canWatch = typeof auth.client?.auth?.onAuthStateChange === 'function';
+      if (canWatch) auth.client.auth.onAuthStateChange(function (event, next) {
+        if (pending) latest = next || null;
+        else if (next?.user?.id !== owner) view.abort();
+      });
+      window.addEventListener('pagehide', function (event) {
+        if (event.persisted) { body.hidden = true; view.abort(); }
+      });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) location.reload();
+      });
       auth.session().then(function (session) {
+        pending = false;
+        if (view.signal.aborted) return;
+        if (latest !== undefined) session = latest;
+        latest = null;
         if (!session || !session.user) { signin.hidden = false; return; }
+        if (!canWatch) {
+          notice.hidden = false;
+          notice.textContent = 'Could not verify your account. Reload to try again.';
+          return;
+        }
+        owner = session.user.id;
         body.hidden = false;
-        start(auth.client, session.user.id, root, session.user, auth);
+        start(auth.client, owner, root, session.user, auth, view.signal);
       }, function () {
+        pending = false;
         notice.hidden = false;
         notice.textContent = 'We could not check your login. Please refresh the page to try again.';
       });

@@ -118,28 +118,39 @@
     } catch (error) { return null; }
   }
 
-  function wireBell(client, session) {
+  function wireBell(client, session, signal) {
     var bell = desktopDashboard ? desktopDashboard.querySelector('.dashtop-bell') : bar.querySelector('.homebar-bell');
     if (!bell) return;
+    // Android keeps the site header above the dashboard. Both bells use the
+    // same panel, unread count and read receipts.
+    var bells = [bell];
+    var dashboardBell = document.querySelector('.student-dashboard .dashtop-bell');
+    if (dashboardBell && dashboardBell !== bell) bells.push(dashboardBell);
+    signal.addEventListener('abort', function () {
+      bells.forEach(function (button) {
+        button.disabled = true;
+        button.title = 'No notifications yet';
+        button.setAttribute('aria-label', button.title);
+        button.setAttribute('aria-expanded', 'false');
+        button.querySelector('.dashbell-dot')?.remove();
+      });
+    }, {once:true});
     var literaryActivity = quoteWallActivity(session);
     Promise.allSettled([
       client.from('notifications').select('id, title, body, link, created_at')
         .order('created_at', { ascending: false }).limit(50),
       client.from('notification_reads').select('notification_id').eq('user_id',session.user.id)
     ]).then(function (results) {
+      if (signal.aborted) return;
       var notifs = results[0].value?.data || [];
       var read = new Set((results[1].value?.data || []).map(function (row) { return row.notification_id; }));
       var unread = notifs.filter(function (notice) { return !read.has(notice.id); });
-      enableBell(bell, notifs, unread, literaryActivity, client, session.user.id);
+      enableBell(bells, notifs, unread, literaryActivity, client, session.user.id, signal);
     });
   }
 
-  function enableBell(bell, notifs, unread, literaryActivity, client, uid) {
-    // Android keeps the site header above the dashboard. Both bells use the
-    // same panel, unread count and read receipts.
-    var bells = [bell];
-    var dashboardBell = document.querySelector('.student-dashboard .dashtop-bell');
-    if (dashboardBell && dashboardBell !== bell) bells.push(dashboardBell);
+  function enableBell(bells, notifs, unread, literaryActivity, client, uid, signal) {
+    var bell = bells[0];
     var panel = document.createElement('div');
     panel.className = desktopDashboard ? 'dashbell-panel' : 'dashbell-panel homebar-bellpanel';
     panel.hidden = true;
@@ -155,6 +166,10 @@
           '</li>';
       }).join('') + '</ul>';
     bell.parentNode.appendChild(panel);
+    signal.addEventListener('abort', function () {
+      panel.hidden = true;
+      panel.remove();
+    }, {once:true});
     var literaryItem = document.createElement('li');
     literaryItem.className = 'dashbell-item';
     var literaryLink = document.createElement('a');
@@ -175,6 +190,7 @@
           var result = await client.from('notification_reads').upsert(rows, {
             onConflict: 'user_id,notification_id', ignoreDuplicates: true
           });
+          if (signal.aborted) return;
           if (result.error) throw result.error;
           unread = [];
           panel.querySelectorAll('.dashbell-item.is-unread').forEach(function (item) {
@@ -189,8 +205,9 @@
         var shown = literary;
         try {
           var current = await window.akAuth.session();
-          if (current?.user?.id !== uid) return;
+          if (signal.aborted || current?.user?.id !== uid) return;
           var saved = await quoteWallActivity(current, shown.through);
+          if (signal.aborted) return;
           if (!saved?.ok) throw Error();
           if (literary === shown) {
             literary = { unread: 0, hasActivity: true };
@@ -223,7 +240,7 @@
     }
     updateIndicator();
     literaryActivity.then(function (activity) {
-      if (locallyUpdated) return;
+      if (signal.aborted || locallyUpdated) return;
       literary = activity;
       updateIndicator();
       if (!panel.hidden) markShown();
@@ -233,7 +250,7 @@
       locallyUpdated = true;
       literary = event.detail;
       updateIndicator();
-    });
+    }, {signal:signal});
     function close() {
       panel.hidden = true;
       bells.forEach(function (button) { button.setAttribute('aria-expanded', 'false'); });
@@ -251,14 +268,14 @@
         button.setAttribute('aria-expanded', 'true');
         retry.textContent = '';
         markShown();
-      });
+      }, {signal:signal});
     });
     document.addEventListener('click', function (ev) {
       if (panel.hidden) return;
       if (panel.contains(ev.target)) return;
       close();
-    });
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+    }, {signal:signal});
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); }, {signal:signal});
   }
 
   /* ---------- go ---------- */
@@ -267,15 +284,54 @@
   waitForAuth(function (auth) {
     if (!auth || !auth.configured) return;       // accounts off: the guest buttons simply stay
     if (!desktopDashboard) wireLogout(auth);
-    auth.session().then(function (session) {
-      if (!session || !session.user) return;     // a guest: nothing to wire, bell stays hidden
-      wireBell(auth.client, session);
-      if (desktopDashboard) return;
-      var name = '', avatar = '', photo = '';
-      try { name = localStorage.getItem('ak:name') || ''; } catch (e) { /* ignore */ }
-      try { avatar = localStorage.getItem('ak:avatar') || ''; } catch (e) { /* ignore */ }
-      try { photo = localStorage.getItem('ak:photo') || ''; } catch (e) { /* ignore */ }
-      fillMenuHead(auth, name, avatar, photo);
-    }, function () { /* could not read the session: leave the guest buttons */ });
+    var active, owner, version = 0, suspended = false;
+    function setSession(session) {
+      var uid = session?.user?.id;
+      if (owner === uid) return;
+      if (active) active.abort();
+      owner = uid;
+      if (!desktopDashboard) {
+        bar.querySelector('.homebar-menu-head')?.replaceChildren();
+        var menu = bar.querySelector('.homebar-menu');
+        if (menu) menu.hidden = true;
+        bar.querySelector('.homebar-user')?.setAttribute('aria-expanded', 'false');
+      }
+      if (!uid) return;
+      active = new AbortController();
+      var signal = active.signal;
+      // Clear immediately, but start queries outside the auth callback.
+      setTimeout(function () {
+        if (signal.aborted) return;
+        wireBell(auth.client, session, signal);
+        if (desktopDashboard) return;
+        var name = '', avatar = '', photo = '';
+        try { name = localStorage.getItem('ak:name') || ''; } catch (e) { /* ignore */ }
+        try { avatar = localStorage.getItem('ak:avatar') || ''; } catch (e) { /* ignore */ }
+        try { photo = localStorage.getItem('ak:photo') || ''; } catch (e) { /* ignore */ }
+        fillMenuHead(auth, name, avatar, photo);
+      }, 0);
+    }
+    function checkSession() {
+      var request = ++version;
+      auth.session().then(function (session) {
+        if (version === request) setSession(session);
+      }, function () { /* leave the guest buttons */ });
+    }
+    auth.client?.auth?.onAuthStateChange?.(function (event, next) {
+      version++;
+      if (!suspended) setSession(next);
+    });
+    window.addEventListener('pagehide', function (event) {
+      if (!event.persisted) return;
+      suspended = true;
+      version++;
+      setSession(null);
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      suspended = false;
+      checkSession();
+    });
+    checkSession();
   });
 })();
