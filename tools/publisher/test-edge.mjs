@@ -43,9 +43,10 @@ globalThis.fetch = async (input, options) => {
     assert.equal(JSON.parse(options.body).p_user, author);
     return Response.json({english:'Scholar',world:'Reader',private_score:44});
   }
-  if (url.pathname.endsWith('/profiles')) {
+  if (url.pathname.endsWith('/rpc/qw_profile_pictures')) {
     assert.ok(sharing);
-    return Response.json([{avatar_id:'a3',photo_path:crypto.randomUUID()+'/123.webp'}]);
+    assert.deepEqual(JSON.parse(options.body).p_users,[author]);
+    return Response.json([{user_id:author,avatar_id:'a3',photo_path:crypto.randomUUID()+'/123.webp'}]);
   }
   if (url.pathname.endsWith('/rpc/qw_take_request')) return Response.json(true);
   if (url.pathname.endsWith('/rpc/qw_user_visible')) return Response.json(!blocked);

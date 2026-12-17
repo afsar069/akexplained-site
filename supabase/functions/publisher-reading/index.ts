@@ -83,7 +83,9 @@ async function profilePage(b:Record<string,unknown>, viewer?:string) {
   }
   const writer={levels,handle:row.handle,display_name:row.display_name,bio:row.bio,avatar:"",picture:""};
   if(row.share_picture && !b.more && !b.summary) {
-    const p=ok(await db!.from("profiles").select("avatar_id,photo_path").eq("id",row.user_id).maybeSingle());
+    // The service can only read picture fields through the existing restricted RPC.
+    const {data:pictures}=await db!.rpc("qw_profile_pictures",{p_users:[row.user_id]});
+    const p=pictures?.find((item:{user_id:string})=>item.user_id===row.user_id);
     if(p?.avatar_id && /^a(?:10|[1-9])$/.test(p.avatar_id))writer.avatar=p.avatar_id;
     // Return only the small WebP. Storage paths include the account UUID.
     if(p?.photo_path?.startsWith(row.user_id+"/") && /^\d+\.webp$/.test(p.photo_path.slice(row.user_id.length+1))){
