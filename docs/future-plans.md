@@ -14,9 +14,13 @@
 
 On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested locally. My Account manages private details and optional writer sharing. A public page at `/profile/username/` shows approved work by consent. No profile release or production changes yet. Check the latest PR run, then get owner approval for the database, reading service and site release. [Checks and release order](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026).
 
+## Mistake Notebook retry fixes
+
+[PR #425](https://github.com/afsar069/akexplained-site/pull/425) on `fix/notebook-retry` handles network failures on close, stale progress and unavailable questions. [Test and release notes](adaptive-tracking-phase12-runbook.md#notebook-retry-recovery). Verified locally with simulated accounts. The website update awaits approval.
+
 ## Mistake Notebook popup
 
-[PR #424](https://github.com/afsar069/akexplained-site/pull/424) on `feature/notebook-popup` adds instant feedback, sound and saved correction inside the notebook. One correct answer earns 2/2 and removes the active mistake. [Implementation, local checks and release order](adaptive-tracking-phase12-runbook.md#mistake-notebook-popup). Web and Android app mode passed locally. The Edge function, database migration and site release await owner approval.
+[PR #424](https://github.com/afsar069/akexplained-site/pull/424) on `feature/notebook-popup` adds instant feedback, sound and saved correction inside the notebook. One correct answer earns 2/2 and removes the active mistake. [Implementation, local checks and release order](adaptive-tracking-phase12-runbook.md#mistake-notebook-popup). Web and Android app mode passed locally. Released with owner approval as `27a587d` on December 17, 2026.
 
 ## Daily Quiz start and history
 

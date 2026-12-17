@@ -1359,7 +1359,7 @@
           return loadTopicNames(client, map);
         }});
       }
-      var notebook = await import('/assets/adaptive-release/phase6-notebook-ui.mjs?v=drill1');
+      var notebook = await import('/assets/adaptive-release/phase6-notebook-ui.mjs?v=drill2');
       if (!isCurrent()) return;
       if (view === 'revision') {
         panel.insertAdjacentHTML('afterend', '<section class="acctcard dashcard"><h2>Revision history</h2>' +

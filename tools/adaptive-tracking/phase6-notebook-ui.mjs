@@ -158,12 +158,14 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
        try{
          const data=await client.notebookPreview(id);
          if(invalid||version!==generation||!root.isConnected)return;
+         if(previews.get(id)?.error===403)return;
          if(data?.stable_id!==id||typeof data.question!=="string")throw Error("invalid preview");
          previews.set(id,{text:data.question});paintQuestion(id);
        }catch(e){
          if(invalid)return;
          if(e?.status===401||client.snapshot().invalidated){invalidate();return;}
          if(version!==generation||!root.isConnected)return;
+         if(previews.get(id)?.error===403)return;
          previews.set(id,{error:e?.status||500});paintQuestion(id);
        }finally{activePreviews--;pumpPreviews();}
      })();
@@ -236,8 +238,13 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
      if(!legacy)setupSummary(data.totals);
      rows=append?[...rows,...data.items.filter(x=>!rows.some(y=>y.stable_id===x.stable_id))]:data.items;
      cursor=data.next_cursor||null;
+     // The server also returns a cursor on an exactly full final page.
+     if(!legacy&&rows.length===totals?.[filter.state])cursor=null;
      status.textContent=legacy?data.reported_wrong_claims+" historical incorrect claim(s); "+data.unresolved_wrong_claims+" unresolved. Read only; not included in mastery.":installed?"":rows.length+" question(s) shown.";
-   }catch(e){if(!invalid)fail(e);}finally{busy=false;if(!invalid)render();}
+   }catch(e){
+     if(!invalid)fail(e);
+     if(!invalid)status.append(" ",button("Try again",()=>load(append)));
+   }finally{busy=false;if(!invalid)render();}
  }
  // A session is just a queue of IDs in memory. Opening or closing it has no scoring side effects.
  function openPractice(first,only=false){
@@ -271,11 +278,43 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    modal.append(head,content);
    modal.setAttribute("aria-label","Practise mistakes");
    root.append(modal);
-   let index=0,saving=false,closed=false,changed=false;
+   let index=0,saving=false,closed=false,changed=false,refresh=false,unconfirmed=null;
+   const mounted=()=>!invalid&&root.isConnected;
+   function refreshList(){
+     if(!mounted())return;
+     busy=false;
+     reset();
+     load(false);
+   }
+   // The server might have committed the pick before the response was lost.
+   // Check its request ID on close. Only a deliberate retry can resubmit it.
+   async function reconcile(retry=false){
+     if(!mounted()||!unconfirmed)return;
+     const {id,version,previous,request,slot}=unconfirmed;
+     status.textContent=retry?"Saving your answer…":"Checking your saved progress…";
+     try{
+       if(retry){
+         const result=await client.notebookAnswer(id,version,previous,request,slot);
+         if(result?.stable_id===id&&result.request_id===request)return refreshList();
+       }else{
+         const latest=await client.notebookQuestion(id);
+         // A newer answer or version also supersedes this retry.
+         if(latest?.stable_id===id&&(latest.previous!==previous||latest.version!==version))return refreshList();
+       }
+     }catch(e){
+       if(e?.status===401||client.snapshot().invalidated){invalidate();return;}
+       if([403,409].includes(e?.status))return refreshList();
+     }
+     if(!mounted())return;
+     const retrySave=button("Retry save",()=>reconcile(true));
+     status.replaceChildren("Save not confirmed. ",retrySave," ",button("Reload notebook",refreshList));
+     retrySave.focus();
+   }
    const active=()=>!invalid&&modal.open&&root.isConnected&&dialog===modal;
    const release=()=>{
      if(invalid||!root.isConnected)return;
-     busy=false;
+     if(refresh&&!unconfirmed)return refreshList();
+     busy=!!unconfirmed;
      if(changed){
        // Prune only after the final answer, including a retry within the Mastered view.
        if(["active","repeated"].includes(filter.state))rows=rows.filter(x=>!x.mastered);
@@ -284,6 +323,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
        render();
        window.scrollTo(0,anchor);
      }else sync();
+     if(unconfirmed)return reconcile();
      if(!rows.length&&cursor)load(true);
    };
    modal.onclose=()=>{
@@ -295,8 +335,21 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    };
    modal.showModal();
    busy=true;sync();
+   function advanceButton(){
+     const more=index+1<queue.length||wrap.length||(!only&&cursor&&index+1!==total);
+     return more?button("Next mistake",nextQuestion):button("Back to notebook",()=>modal.close());
+   }
    function problem(e,retry){
      if(e?.status===401||client.snapshot().invalidated){invalidate();return;}
+     if(!active()&&!saving)return;
+     if(e?.status===409)refresh=true;
+     if(e?.status===403&&queue[index]){
+       // Access may have changed since the preview was fetched.
+       status.textContent="";
+       previews.set(queue[index],{error:403});
+       selected.delete(queue[index]);
+       changed=true;
+     }
      if(!active())return;
      const error=el("p",e?.status===403?"This question is no longer available.":
        e?.status===409?"Your progress changed. Reload this question.":
@@ -304,7 +357,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
      error.setAttribute("role","alert");
      content.replaceChildren(error);
      if(e?.status!==403)content.append(button(e?.status===409?"Reload question":"Try again",e?.status===409?show:retry));
-     if(e?.status===403)content.append(button("Next mistake",nextQuestion));
+     if(e?.status===403)content.append(advanceButton());
    }
    async function show(){
      counter.textContent="Question "+(index+1)+(total!=null?" of "+total:"");
@@ -322,6 +375,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
            rows.push(item);
            if(item.disposition!=="removed")queue.push(item.stable_id);
          }
+         if(rows.length===total)cursor=null;
          changed=true;
        }
        if(index>=queue.length&&wrap.length)queue.push(...wrap.splice(0));
@@ -378,6 +432,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
          if(result?.stable_id!==q.stable_id||result.request_id!==request||
            !Number.isInteger(key)||key<1||key>4||result.mastered!==(key===slot))throw Error("Invalid feedback");
          const ok=key===slot;
+         unconfirmed=null;
          q.previous=request;
          changed=true;
          updateProgress(q.stable_id,ok);
@@ -389,16 +444,16 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
          feedback.replaceChildren(el("strong",ok?"Correct!  ·  2/2 Mastered":"Incorrect  ·  0/2"));
          if(!ok)feedback.append(el("p","Correct answer — "+"ABCD"[key-1]+". "+q.options[key-1]));
          feedback.append(el("h3","Explanation"),el("p",result.explanation||"No explanation is available for this question."));
-         const more=index+1<queue.length||wrap.length||(!only&&cursor&&index+1!==total);
-         const action=ok?button(more?"Next mistake":"Back to notebook",more?nextQuestion:()=>modal.close()):
+         const action=ok?advanceButton():
            button("Try again",()=>draw(q));
          actions.append(action);
          action.focus({preventScroll:true});
          feedback.scrollIntoView({block:"nearest"});
        }catch(e){
          if(e?.status===401||client.snapshot().invalidated){invalidate();return;}
-         if(!active()){status.textContent="Save not confirmed. Reload your notebook to check.";return;}
-         if([403,409].includes(e?.status)){problem(e,show);return;}
+         if([403,409].includes(e?.status)){unconfirmed=null;problem(e,show);return;}
+         unconfirmed={id:q.stable_id,version:q.version,previous:q.previous,request,slot};
+         if(!active())return;
          feedback.textContent="Save not confirmed. Check your connection and retry.";
          actions.append(button("Retry save",()=>answer(slot,request)));
        }finally{
@@ -421,7 +476,7 @@ export async function mountNotebook({root,gate,taxonomy=[],exams=[],revisionPath
    item.mastered=correct;
    item.revision_correct_count=correct?2:0;
    totals.repeated+=Number(!correct&&item.wrong_count>=2)-Number(repeated);
-   selected.delete(id);
+   if(correct||filter.state==="mastered")selected.delete(id);
    status.textContent="";
  }
  async function mutate(id,op){
