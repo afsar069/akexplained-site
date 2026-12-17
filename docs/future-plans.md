@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Daily Quiz start and history
+
+[PR #422](https://github.com/afsar069/akexplained-site/pull/422) on `fix/daily-quiz-start` follows the merged student workflow fixes in #421. Two start choices, separate quiz history and fewer distractions across all 20 Daily topics. [Implementation, checks and release steps](adaptive-tracking-phase12-runbook.md#daily-quiz-start-and-history). Local verification passed. Check the latest PR run and owner approval before publishing.
+
 ## Student workflow fixes
 
 [PR #421](https://github.com/afsar069/akexplained-site/pull/421) on `fix/student-workflows` covers the ten audit cases. [Implementation and test notes](adaptive-tracking-phase12-runbook.md#student-workflow-fixes). The production-mode local build and browser checks passed. Review the latest PR checks and wait for owner approval before publishing. Keep I1–I6 for a separate phase.
