@@ -1,5 +1,14 @@
 # Accounts / database / auth — where things stand
 
+## Current plan in My Account, December 17, 2026
+
+[PR #429](https://github.com/afsar069/akexplained-site/pull/429) on `feature/account-plan-button` ([42f9b71](https://github.com/afsar069/akexplained-site/commit/42f9b7153d04537e0a770fa4c6ede0428df78850)) merged as [5b55136](https://github.com/afsar069/akexplained-site/commit/5b5513608e4d0145cc577a210bbc32c98a85d646) with owner approval. Cloudflare Pages deployed it to production.
+
+- `account/index.html`, `assets/profile.css` and `assets/account.js` put the plan link below the account identity. Only an active personal All Access pass qualifies, including a gifted or promo pass. Admin permissions and global trials do not establish a personal subscription. Upcoming passes show their start in My Subscription. A failed lookup offers a retry.
+- Account and `assets/pass.js` explicitly filter by the signed-in user because admin read policies cover multiple accounts. No changes to pricing, checkout, permissions, literary levels, public profiles or the database. These labels describe a plan and do not certify a payment or academic level.
+- [GitHub run 50126139557](https://github.com/afsar069/akexplained-site/actions/runs/50126139557) passed on `851d5b5` with #428 included. Local production build and 162,345 internal link checks passed. `tools/publisher/test-profiles.cjs` covered keyboard, mobile, pass states, user scoping, public privacy and retry. A separate synthetic Chromium check verified automatic changes at start and expiry. No real account or purchase was used.
+- Cloudflare preview `bff47639` and production `87cbbe4f` succeeded. Verified account, pass, profile and dashboard pages and three matching assets. No blockers. Before introducing a second paid plan, agree the access rules and update the single-pass mapping to distinguish plan IDs.
+
 ## Dashboard session changes, December 17, 2026
 
 [PR #428](https://github.com/afsar069/akexplained-site/pull/428) on `fix/dashboard-session-privacy` ([242f9fe4](https://github.com/afsar069/akexplained-site/commit/242f9fe4)) covers the first two dashboard audit findings. Signing out or switching accounts clears the previous student's progress on Ages and Topics (D1) and resets both notification bells (D2). The new account gets its own notifications. Progress follows the main dashboard's existing account-change message until the page reloads.

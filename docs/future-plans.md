@@ -1,5 +1,11 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Current plan in My Account, December 17, 2026
+
+[PR #429](https://github.com/afsar069/akexplained-site/pull/429) on `feature/account-plan-button` ([42f9b71](https://github.com/afsar069/akexplained-site/commit/42f9b7153d04537e0a770fa4c6ede0428df78850)) merged as [5b55136](https://github.com/afsar069/akexplained-site/commit/5b5513608e4d0145cc577a210bbc32c98a85d646) with owner approval. Cloudflare Pages deployed it to production.
+
+[My Account](https://akexplained.com/account/) opens My Subscription from the grey Free Beginner Plan or gold Paid Learner Plan button. The plan stays private. The future Diamond idea is deferred. Next define its benefits and access rules before introducing another tier. [Release checks](accounts-status.md#current-plan-in-my-account-december-17-2026).
+
 ## Dashboard session changes, December 17, 2026
 
 [PR #428](https://github.com/afsar069/akexplained-site/pull/428) on `fix/dashboard-session-privacy` ([242f9fe4](https://github.com/afsar069/akexplained-site/commit/242f9fe4)) covers the first two dashboard audit findings. Signing out or switching accounts clears the previous student's progress on Ages and Topics (D1) and resets both notification bells (D2). The new account gets its own notifications. Progress follows the main dashboard's existing account-change message until the page reloads.
