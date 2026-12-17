@@ -1,5 +1,11 @@
 # Accounts / database / auth — where things stand
 
+## Writer profile bug fixes live on December 17, 2026
+
+[PR #426](https://github.com/afsar069/akexplained-site/pull/426) from `fix/profile-flow` passed [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/50115578858) on [1bb01bc](https://github.com/afsar069/akexplained-site/commit/1bb01bcdc2cd5c7fea0cebf9915338d61dc88005) and merged with owner approval as [49d4b79](https://github.com/afsar069/akexplained-site/commit/49d4b79a001234e923b75f0dc87a6a92aa5eb456). Cloudflare Pages deployed it to production.
+
+The account form locks during saves and rechecks sharing before publishing from a stale tab. On withdrawal, an invalid bio stays in the editor while the service keeps the saved bio. No database, Edge Function, account or default visibility changes were needed. [Files, verification and remaining live check](quote-wall/MY-PUBLISHER.md#writer-profile-bug-fixes-live-on-december-17-2026).
+
 ## Writer profiles live on December 17, 2026
 
 [PR #423](https://github.com/afsar069/akexplained-site/pull/423) from `feature/unified-profile` merged as [8def5e4](https://github.com/afsar069/akexplained-site/commit/8def5e4aec11f5927193edd7144fddc229a92068) with owner approval. Cloudflare deployed it to production. This supersedes the earlier pre-release notes.

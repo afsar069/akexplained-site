@@ -1,5 +1,15 @@
 # My Publisher review plan
 
+## Writer profile bug fixes live on December 17, 2026
+
+[PR #426](https://github.com/afsar069/akexplained-site/pull/426) from `fix/profile-flow` passed [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/50115578858) on [1bb01bc](https://github.com/afsar069/akexplained-site/commit/1bb01bcdc2cd5c7fea0cebf9915338d61dc88005) and merged with owner approval as [49d4b79](https://github.com/afsar069/akexplained-site/commit/49d4b79a001234e923b75f0dc87a6a92aa5eb456). Cloudflare Pages deployed it to production.
+
+- `account/index.html` and `assets/account.js` handle slow saves, uncertain withdrawals and settings retries after joining. Invalid bio drafts no longer block turning public reading off. The publisher service already preserves the saved bio when the field is omitted. A fresh settings read detects changes before the save request. Concurrent writes during the request still follow the existing server behaviour.
+- `profile/index.html`, `assets/profile.mjs` and `assets/publisher-common.mjs` separate missing profiles from service errors, retry failed short posts independently, and recheck visibility on pagination.
+- `tools/publisher/test-profiles.cjs` simulates failed requests, slow saves, a stale tab, a failed post-join reload, follow and unfollow, and privacy changes during pagination. Chromium mobile and desktop, Publisher API, moderation, notifications, PostgreSQL levels and production-mode build passed. Internal link checks found zero failures in 162,345 references.
+- Cloudflare preview `c5ff1d3b` and production `0e514a18` passed. Checked account, publisher, privacy, Anglo-Saxon quiz, both profile URL forms and six matching assets. Production guest checks confirmed an unclaimed handle returned 404, search returned an empty list and private settings required authentication.
+- No deployment blockers. Signed-in changes used synthetic data. No live account was modified. Next, when a writer volunteers, verify their shared profile, literary levels, member lists and withdrawal with them on the live site.
+
 ## Writer profiles live on December 17, 2026
 
 [PR #423](https://github.com/afsar069/akexplained-site/pull/423) from `feature/unified-profile` merged as [8def5e4](https://github.com/afsar069/akexplained-site/commit/8def5e4aec11f5927193edd7144fddc229a92068) with owner approval. Cloudflare deployed it to production. This supersedes the earlier pre-release notes.
