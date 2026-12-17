@@ -18,6 +18,7 @@ on:
       - 'assets/study-tools.js'
       - 'dashboard/index.html'
       - 'tools/test-dashboard-header.mjs'
+      - 'tools/test-dashboard-session.mjs'
       - 'assets/quote-wall-client.mjs'
       - 'supabase/migrations/20261217104000_shared_literature_levels.sql'
       - 'tools/publisher/test-profile-levels.mjs'
@@ -63,6 +64,7 @@ jobs:
           node --check tools/adaptive-tracking/phase6-notebook-ui.mjs
           node tools/adaptive-tracking/notebook-paper-browser.test.mjs
           node tools/test-dashboard-header.mjs
+          node tools/test-dashboard-session.mjs
           node tools/clear-progress-browser.test.mjs
           node --check assets/announce-bar.js
           node tools/announcement-bar-browser.test.mjs
