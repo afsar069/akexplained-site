@@ -288,7 +288,21 @@ module.exports = function (eleventyConfig) {
     });
   });
 
-  eleventyConfig.on('eleventy.after', ({ dir }) => {
+  eleventyConfig.on('eleventy.after', ({ dir, results }) => {
+    // Use the actual test pages for Last Result, including gated and custom
+    // papers. Only public set identifiers and routes go into this index.
+    const routes = Object.create(null);
+    if (adaptiveRelease) {
+      for (const {url, content} of results) {
+        if (!/^\/(exams|quizzes\/mcq)\//.test(url) || url.endsWith('/review/')) continue;
+        const tag = String(content).match(/<div\b[^>]*\sdata-cbt(?=\s|>)[^>]*>/)?.[0];
+        if (!tag || tag.includes('data-mode="review"')) continue;
+        const age = tag.match(/data-age="([^"]+)"/)?.[1];
+        const key = tag.includes('data-custom') && age ? age + '-custom' : tag.match(/data-set="([^"]+)"/)?.[1];
+        if (key) routes[key] = url;
+      }
+    }
+    fs.writeFileSync(path.resolve(dir.output, 'assets/cbt-routes.json'), JSON.stringify({enabled:adaptiveRelease,routes}));
     require('./tools/build-offline-shell')(__dirname, dir.output, NEW_HEADER);
     // Raw isolated smoke page: no shared layout, Auth glue or PWA scripts.
     // Only this specific Cloudflare feature preview may publish it.
