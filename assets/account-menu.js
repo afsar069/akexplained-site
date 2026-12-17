@@ -135,6 +135,11 @@
   }
 
   function enableBell(bell, notifs, unread, literaryActivity, client, uid) {
+    // Android keeps the site header above the dashboard. Both bells use the
+    // same panel, unread count and read receipts.
+    var bells = [bell];
+    var dashboardBell = document.querySelector('.student-dashboard .dashtop-bell');
+    if (dashboardBell && dashboardBell !== bell) bells.push(dashboardBell);
     var panel = document.createElement('div');
     panel.className = desktopDashboard ? 'dashbell-panel' : 'dashbell-panel homebar-bellpanel';
     panel.hidden = true;
@@ -199,17 +204,19 @@
     function updateIndicator() {
       var literaryUnread = literary?.unread || 0;
       var total = unread.length + literaryUnread;
-      bell.disabled = !notifs.length && !literary?.hasActivity;
-      bell.title = bell.disabled ? 'No notifications yet' : 'Notifications';
-      bell.setAttribute('aria-label', bell.title + (total ? ' (' + total + ' new)' : ''));
-      var dot = bell.querySelector('.dashbell-dot');
-      if (dot) dot.remove();
-      if (total) {
-        dot = document.createElement('span');
-        dot.className = 'dashbell-dot';
-        dot.textContent = total > 9 ? '9+' : String(total);
-        bell.appendChild(dot);
-      }
+      bells.forEach(function (button) {
+        button.disabled = !notifs.length && !literary?.hasActivity;
+        button.title = button.disabled ? 'No notifications yet' : 'Notifications';
+        button.setAttribute('aria-label', button.title + (total ? ' (' + total + ' new)' : ''));
+        var dot = button.querySelector('.dashbell-dot');
+        if (dot) dot.remove();
+        if (total) {
+          dot = document.createElement('span');
+          dot.className = 'dashbell-dot';
+          dot.textContent = total > 9 ? '9+' : String(total);
+          button.appendChild(dot);
+        }
+      });
       literaryItem.hidden = !literary?.hasActivity;
       literaryItem.classList.toggle('is-unread', literaryUnread > 0);
       literaryLink.textContent = 'Quote Wall activity' + (literaryUnread ? ' (' + literaryUnread + ' new)' : '');
@@ -227,21 +234,28 @@
       literary = event.detail;
       updateIndicator();
     });
-    function close() { panel.hidden = true; bell.setAttribute('aria-expanded', 'false'); }
-    bell.setAttribute('aria-expanded', 'false');
-    bell.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      var open = panel.hidden;
-      panel.hidden = !open;
-      bell.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) {
+    function close() {
+      panel.hidden = true;
+      bells.forEach(function (button) { button.setAttribute('aria-expanded', 'false'); });
+    }
+    bells.forEach(function (button) {
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var wasOpen = button.getAttribute('aria-expanded') === 'true';
+        close();
+        if (wasOpen) return;
+        panel.classList.toggle('homebar-bellpanel', button.classList.contains('homebar-bell'));
+        if (panel.parentNode !== button.parentNode) button.parentNode.appendChild(panel);
+        panel.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
         retry.textContent = '';
         markShown();
-      }
+      });
     });
     document.addEventListener('click', function (ev) {
       if (panel.hidden) return;
-      if (ev.target === bell || bell.contains(ev.target) || panel.contains(ev.target)) return;
+      if (panel.contains(ev.target)) return;
       close();
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });

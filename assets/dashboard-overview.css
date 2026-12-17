@@ -25,7 +25,6 @@ html:not(.ak-android) .student-dashboard .dashtop-title {
   letter-spacing: -1.1px;
 }
 html:not(.ak-android) .student-dashboard .dashtop-user {
-  padding-right: 12px;
   background: #fff;
   border-radius: 30px;
 }
@@ -39,6 +38,11 @@ html:not(.ak-android) .student-dashboard .dashtop-bell {
   background: #fff;
   width: 42px;
   height: 42px;
+}
+@media (max-width: 480px) {
+  html:not(.ak-android) .student-dashboard .dashtop-title {
+    font-size: clamp(18px, 5.4vw, 25px);
+  }
 }
 html:not(.ak-android) #dashSections {
   container-type: inline-size;

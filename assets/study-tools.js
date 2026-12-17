@@ -11,7 +11,7 @@
   let size = Math.min(5, Math.max(-2, Number(read('ak:reading-size', 0)) || 0));
   let dark = read('ak:reading-dark') === 'yes';
   let sound = read('ak:result-sound') !== 'off';
-  let context, current, bar, book, save, notice;
+  let context, current, book, save, notice;
   function tone(kind) {
     if (!sound) return;
     try {
@@ -67,18 +67,30 @@
     parent.append(el);
     return el;
   }
+  function updateBookLabel(count) {
+    const label = count == null ? 'Notebook unavailable' : 'Notebook (' + count + ')';
+    if (book.id !== 'dashNotebook') {
+      book.textContent = label;
+      return;
+    }
+    book.querySelector('span').textContent = label;
+    book.title = label;
+    book.setAttribute('aria-label', label);
+    if (count) book.dataset.count = count > 99 ? '99+' : String(count);
+    else delete book.dataset.count;
+  }
   function refresh() {
     if (!book) return;
     try {
       const list = entries(),
         saved = list.some((x) => x.key === current?.key);
-      book.textContent = 'Notebook (' + list.length + ')';
+      updateBookLabel(list.length);
       if (save) {
         save.textContent = saved ? 'Saved ✓' : 'Save question';
         save.setAttribute('aria-pressed', String(saved));
       }
     } catch {
-      book.textContent = 'Notebook unavailable';
+      updateBookLabel(null);
     }
   }
   async function resolve(item) {
@@ -193,63 +205,61 @@
     document.body.append(dialog);
     dialog.showModal();
   }
-  function mount(before, notebookOnly = false) {
+  function mount(before) {
     if (!before) return;
-    bar = document.createElement('div');
+    const bar = document.createElement('div');
     bar.className = 'study-tools';
     before.before(bar);
-    if (!notebookOnly) {
-      const minus = button(bar, 'A−', () => {
-          size--;
-          apply();
-        }),
-        plus = button(bar, 'A+', () => {
-          size++;
-          apply();
-        });
-      minus.setAttribute('aria-label', 'Smaller text');
-      plus.setAttribute('aria-label', 'Larger text');
-      const theme = button(bar, 'Dark mode', () => {
-        dark = !dark;
+    const minus = button(bar, 'A−', () => {
+        size--;
+        apply();
+      }),
+      plus = button(bar, 'A+', () => {
+        size++;
         apply();
       });
-      const audio = button(bar, 'Sound', () => {
-        sound = !sound;
-        apply();
-        tone('pick');
-      });
-      function apply(persist = true) {
-        document.body.classList.toggle('study-dark', dark);
-        document.body.style.setProperty('--study-size', 1 + size * 0.1 + 'rem');
-        minus.disabled = size <= -2;
-        plus.disabled = size >= 5;
-        theme.setAttribute('aria-pressed', String(dark));
-        audio.textContent = sound ? 'Sound on' : 'Sound off';
-        audio.setAttribute('aria-pressed', String(sound));
-        if (persist)
-          try {
-            localStorage.setItem('ak:reading-size', size);
-            localStorage.setItem('ak:reading-dark', dark ? 'yes' : 'no');
-            localStorage.setItem('ak:result-sound', sound ? 'on' : 'off');
-          } catch {}
-      }
-      sound = read('ak:result-sound') !== 'off';
-      apply(false);
-      save = button(bar, 'Save question', () => {
-        if (!current) return;
+    minus.setAttribute('aria-label', 'Smaller text');
+    plus.setAttribute('aria-label', 'Larger text');
+    const theme = button(bar, 'Dark mode', () => {
+      dark = !dark;
+      apply();
+    });
+    const audio = button(bar, 'Sound', () => {
+      sound = !sound;
+      apply();
+      tone('pick');
+    });
+    function apply(persist = true) {
+      document.body.classList.toggle('study-dark', dark);
+      document.body.style.setProperty('--study-size', 1 + size * 0.1 + 'rem');
+      minus.disabled = size <= -2;
+      plus.disabled = size >= 5;
+      theme.setAttribute('aria-pressed', String(dark));
+      audio.textContent = sound ? 'Sound on' : 'Sound off';
+      audio.setAttribute('aria-pressed', String(sound));
+      if (persist)
         try {
-          const list = entries(),
-            next = list.filter((x) => x.key !== current.key);
-          if (next.length === list.length) {
-            const { body, ...ref } = current;
-            next.unshift(ref);
-          }
-          write(next);
-        } catch {
-          notice.textContent = 'Could not save. Check device storage.';
-        }
-      });
+          localStorage.setItem('ak:reading-size', size);
+          localStorage.setItem('ak:reading-dark', dark ? 'yes' : 'no');
+          localStorage.setItem('ak:result-sound', sound ? 'on' : 'off');
+        } catch {}
     }
+    sound = read('ak:result-sound') !== 'off';
+    apply(false);
+    save = button(bar, 'Save question', () => {
+      if (!current) return;
+      try {
+        const list = entries(),
+          next = list.filter((x) => x.key !== current.key);
+        if (next.length === list.length) {
+          const { body, ...ref } = current;
+          next.unshift(ref);
+        }
+        write(next);
+      } catch {
+        notice.textContent = 'Could not save. Check device storage.';
+      }
+    });
     book = button(bar, 'Notebook', openBook);
     notice = document.createElement('span');
     notice.setAttribute('role', 'status');
@@ -283,5 +293,13 @@
   };
   window.addEventListener('storage', refresh);
   if (document.querySelector('#iqPlay')) mount(document.querySelector('#iqQ'));
-  else mount(document.querySelector('#dashNotice'), true);
+  else {
+    const dashboardBook = document.getElementById('dashNotebook');
+    if (dashboardBook) {
+      book = dashboardBook;
+      book.onclick = openBook;
+      refresh();
+      book.hidden = false;
+    }
+  }
 })();
