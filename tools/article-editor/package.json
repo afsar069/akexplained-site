@@ -1,0 +1,23 @@
+{
+  "name": "ak-article-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check.mjs && node browser.cjs"
+  },
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "lucide": "1.94.0",
+    "prosemirror-commands": "1.7.2",
+    "prosemirror-gapcursor": "1.4.1",
+    "prosemirror-history": "1.5.3",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-markdown": "1.14.3",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-schema-list": "1.6.1",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view": "1.44.4"
+  }
+}

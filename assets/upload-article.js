@@ -160,13 +160,48 @@
     out.front.split('\n').forEach(function (line) {
       var m = line.match(/^([A-Za-z_][A-Za-z0-9_]*):[ \t]*(.*)$/);
       if (!m) return;                       // nested lines (list, object) chhod do
-      var v = m[2].trim().replace(/^["']|["']$/g, '');
+      var v = m[2].trim();
+      if (v.charAt(0) === '"') {
+        try { v = JSON.parse(v); } catch (_) { v = v.slice(1, -1); }
+      } else if (v.charAt(0) === "'") v = v.slice(1, -1).replace(/''/g, "'");
       out.fields[m[1]] = v;
     });
     return out;
   }
 
+  var editor = window.articleEditor;
+  var visual = false, dirty = false, pending = false, revision = 0;
+
+  function invalidate() {
+    dirty = pending = true;
+    revision++;
+    hide(el('arGo'));
+    hide(el('arDone'));
+    hide(el('arChecksCard'));
+    hide(el('arPreviewCard'));
+    hide(el('arPicsCard'));
+    el('arButton').disabled = true;
+    el('arImport').open = false;
+  }
+
+  function review(content) {
+    var read = readFront(content);
+    state.content = el('arPaste').value = content;
+    state.front = read.fields;
+    state.body = read.body;
+    state.frontOk = read.ok;
+    pending = false;
+    if (!slug()) el('arSlug').value = slugify(state.front.title);
+    updateUrl();
+    show(el('arWhere'));
+    show(el('arChecksCard'));
+    runChecks();
+    renderPreview();
+  }
+
   function setContent(text, name) {
+    text = text.replace(/\r\n?/g, '\n');
+    pending = false;
     state.name = name || '';
     state.addedLayout = false;
     var read = readFront(text);
@@ -183,6 +218,14 @@
     state.front = read.fields;
     state.body = read.body;
     state.frontOk = read.ok;
+
+    el('arPaste').value = text;
+    visual = !!editor && editor.load(text, read, {
+      review: review, invalidate: invalidate, images: state.images, toWebp: toWebp
+    });
+    el('arImport').open = !visual;
+    if (!visual) fileError('This file cannot be opened visually. Your original text is below.');
+    hide(el('arStart'));
 
     // slug: file ke naam se, warna title se
     var guess = '';
@@ -213,6 +256,26 @@
   }
 
   function wireFile() {
+    window.addEventListener('beforeunload', function (event) {
+      if (dirty) { event.preventDefault(); event.returnValue = ''; }
+    });
+    el('arBack').onclick = function () {
+      (visual ? el('arWriter') : el('arImport')).scrollIntoView({block:'start'});
+    };
+    el('arNew').onclick = function () {
+      setContent('---\nlayout: base.njk\ntitle: ""\ndescription: ""\n---\n\n', '');
+      if (visual) {
+        invalidate();
+        dirty = false;
+        el('arTitle').focus();
+      }
+    };
+    el('arImport').addEventListener('toggle', function () {
+      if (!this.open || !visual || !pending) return;
+      var current = editor.serialize();
+      if (current) el('arPaste').value = current;
+      else this.open = false;
+    });
     var input = el('arFile');
     if (input) {
       input.addEventListener('change', function () {
@@ -224,22 +287,27 @@
           return;
         }
         var reader = new FileReader();
-        reader.onload = function () { setContent(String(reader.result || ''), f.name); };
+        reader.onload = function () {
+          if (dirty && !window.confirm('Replace your unpublished changes with this file?')) return;
+          setContent(String(reader.result || ''), f.name);
+          dirty = true;
+        };
         reader.onerror = function () { fileError('That file could not be read. Please try again.'); };
         reader.readAsText(f);
       });
     }
     var paste = el('arPaste');
     if (paste) {
-      paste.addEventListener('change', function () {
-        var t = paste.value;
-        if (!t.trim()) return;
-        fileError('');
-        setContent(t, '');
+      paste.addEventListener('input', function () {
+        dirty = true;
+        revision++;
+        hide(el('arGo'));
+        hide(el('arPreviewCard'));
+        hide(el('arChecksCard'));
       });
-      paste.addEventListener('blur', function () {
-        var t = paste.value;
-        if (t.trim() && t !== state.content) { fileError(''); setContent(t, ''); }
+      paste.addEventListener('change', function () {
+        fileError('');
+        setContent(paste.value, '');
       });
     }
   }
@@ -272,6 +340,7 @@
   /* Is pate par pehle se article hai? Ye page live site par hi chalta hai,
      isliye seedha us page ko maang kar dekh lete hain. */
   function checkExists() {
+    if (state.editing === pageUrl()) return Promise.resolve(true);
     var s = slug();
     if (!s) return Promise.resolve(false);
     return fetch(pageUrl(), { method: 'GET', cache: 'no-store' })
@@ -310,12 +379,17 @@
   }
 
   function head(path) {
+    if (state.images[path]) return Promise.resolve({path: path, ok:false});
     return fetch(path, { method: 'GET', cache: 'no-store' })
       .then(function (r) { return { path: path, ok: r.ok, status: r.status }; })
       .catch(function () { return { path: path, ok: false, status: 0 }; });
   }
 
   function runChecks() {
+    if (pending) return;
+    var version = ++revision;
+    el('arButton').disabled = true;
+    hide(el('arGo'));
     var list = el('arChecks');
     if (!list) return;
     var out = [];
@@ -332,7 +406,9 @@
       afterChecks();
       return;
     }
-    ok('The heading block was read.');
+    if (!state.body.trim()) bad('Write the article before publishing.');
+    if (Object.keys(state.images).filter(function (path) { return state.body.includes(path); }).length > 10)
+      bad('You can add up to 10 new pictures at a time.');
 
     if (f.title) ok('Title: <strong>' + esc(f.title) + '</strong>');
     else bad('There is no title in the heading block.');
@@ -399,15 +475,16 @@
 
     // Jo cheezein site se poochhni hain (pehle se maujood article, tasveerein, link)
     var r = refs(state.content);
-    var toCheck = r.imgs.concat(r.links).slice(0, MAX_FETCH_CHECKS);
+    var toCheck = r.imgs.concat(r.links.slice(0, MAX_FETCH_CHECKS));
     Promise.all([checkExists()].concat(toCheck.map(head))).then(function (res) {
+      if (version !== revision) return;
       var exists = res[0];
       var found = res.slice(1);
       state.exists = exists;
 
       var extra = [];
       if (exists) {
-        extra.push(row('warn', 'An article is already at this address. Tick the replace box below to put this file in its place.'));
+        extra.push(row('warn', 'An article is already at this address. Check the replace box before publishing.'));
         show(el('arReplaceWrap'));
       } else {
         hide(el('arReplaceWrap'));
@@ -443,8 +520,8 @@
           extra.push(row('ok', 'All ' + r.links.length + ' link' + (r.links.length === 1 ? '' : 's') + ' inside the article open a real page.'));
         }
       }
-      if (toCheck.length === MAX_FETCH_CHECKS) {
-        extra.push(row('warn', 'Only the first ' + MAX_FETCH_CHECKS + ' pictures and links were checked.'));
+      if (r.links.length > MAX_FETCH_CHECKS) {
+        extra.push(row('warn', 'Only the first ' + MAX_FETCH_CHECKS + ' links were checked.'));
       }
 
       list.innerHTML = out.join('') + extra.join('');
@@ -498,10 +575,13 @@
     show(go);
     if (state.blocking) {
       if (btn) btn.disabled = true;
-      if (sum) sum.innerHTML = '<strong>' + state.blocking + ' thing' + (state.blocking === 1 ? '' : 's') + ' above must be fixed first.</strong> Change the file and choose it again.';
+      if (sum) sum.innerHTML = '<strong>' + state.blocking + ' thing' + (state.blocking === 1 ? '' : 's') + ' above must be fixed first.</strong> Edit the article and check the preview again.';
       return;
     }
-    if (btn) btn.disabled = false;
+    if (btn) {
+      btn.textContent = state.exists ? 'Update article' : 'Publish this article';
+      btn.disabled = false;
+    }
     if (sum) {
       sum.innerHTML = state.exists
         ? 'This will <strong>replace</strong> the article at akexplained.com' + esc(pageUrl()) + '.'
@@ -521,7 +601,10 @@
     } else {
       html = '<p>The preview tool did not load, so the text is shown as it is.</p><pre>' + esc(state.body) + '</pre>';
     }
-    box.innerHTML = html;
+    if (editor) {
+      box.innerHTML = editor.clean(html);
+      editor.pictures(box);
+    } else box.textContent = state.body;
     var f = state.front || {};
     el('arPvTitle').textContent = f.title || '';
     el('arPvDesc').textContent = f.description || '';
@@ -529,12 +612,20 @@
     eb.textContent = f.eyebrow || '';
     eb.hidden = !f.eyebrow;
     show(el('arPreviewCard'));
+    box.closest('.arpreview').scrollTop = 0;
     el('arPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------- publishing ---------- */
 
   function publish(auth) {
+    if (pending || state.blocking || el('arButton').disabled) return;
+    if (state.exists && !el('arReplace').checked) {
+      el('arError').textContent = 'Tick the replace box to confirm this update.';
+      show(el('arError'));
+      return;
+    }
+    el('arBody').inert = true;
     var btn = el('arButton');
     var errBox = el('arError');
     hide(errBox);
@@ -564,20 +655,30 @@
         return { ok: res.ok, status: res.status, data: data };
       });
     }).then(function (r) {
-      if (btn) { btn.textContent = 'Publish this article'; btn.disabled = false; }
+      if (btn) { btn.textContent = state.exists ? 'Update article' : 'Publish this article'; btn.disabled = false; }
       if (!r.ok || !r.data.ok) {
         var msg = r.data && r.data.error ? r.data.error : 'The article could not be published (' + r.status + ').';
         if (errBox) { errBox.textContent = msg; show(errBox); }
         done(false, msg);
         return;
       }
+      dirty = false;
+      state.editing = pageUrl();
+      state.exists = true;
+      el('arSlug').readOnly = el('arFolder').disabled = true;
+      el('arReplace').checked = true;
+      hide(el('arGo'));
+      Object.keys(state.images).forEach(function (path) {
+        if (state.content.includes(path)) delete state.images[path];
+      });
+      if (visual) editor.status('Published. The website is rebuilding.');
       done(true, '', r.data);
     }).catch(function (e) {
-      if (btn) { btn.textContent = 'Publish this article'; btn.disabled = false; }
+      if (btn) { btn.textContent = state.exists ? 'Update article' : 'Publish this article'; btn.disabled = false; }
       var msg = (e && e.message) || 'The article could not be published.';
       if (errBox) { errBox.textContent = msg; show(errBox); }
       done(false, msg);
-    });
+    }).finally(function () { el('arBody').inert = false; });
   }
 
   function done(okay, errMsg, data) {
@@ -659,6 +760,7 @@
     var notice = el('arEditing');
     var cfg = window.AK_SUPABASE || {};
     var url = '/notes/' + (folder ? folder + '/' : '') + slug + '/';
+    hide(el('arStart')); hide(el('arImport'));
     if (notice) { notice.textContent = 'Opening ' + url + ' …'; show(notice); }
 
     return auth.session().then(function (s) {
@@ -682,18 +784,19 @@
       var sbox = el('arSlug');
       if (sbox) sbox.value = slug;
       state.editing = url;
+      sbox.readOnly = fsel.disabled = true;
+      show(el('arImport'));
       var paste = el('arPaste');
       if (paste) paste.value = r.data.content;
       setContent(r.data.content, slug + '.md');
       var cb = el('arReplace');
       if (cb) cb.checked = true;
-      afterChecks();
       if (notice) {
         notice.innerHTML = 'You are changing the article at <strong>' + esc(url) + '</strong>. ' +
-          'Its text is in the box below. Change what you need, look at the preview, then publish &mdash; ' +
-          'this will replace what is on the website.';
+          'Review your changes before publishing.';
       }
     }).catch(function (e) {
+      show(el('arStart')); show(el('arImport'));
       if (notice) notice.textContent = (e && e.message) || 'That article could not be opened.';
     });
   }
@@ -721,10 +824,15 @@
           show(el('arBody'));
           wireFile();
           var fsel = el('arFolder');
-          if (fsel) fsel.addEventListener('change', function () { updateUrl(); if (state.content) runChecks(); });
+          if (fsel) fsel.addEventListener('change', function () { el('arReplace').checked = false; updateUrl(); if (state.content) runChecks(); });
           var sbox = el('arSlug');
           if (sbox) {
-            sbox.addEventListener('input', updateUrl);
+            sbox.addEventListener('input', function () {
+              revision++;
+              hide(el('arGo'));
+              el('arReplace').checked = false;
+              updateUrl();
+            });
             sbox.addEventListener('change', function () { if (state.content) runChecks(); });
           }
           var pv = el('arPreviewBtn');

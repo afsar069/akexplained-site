@@ -1,0 +1,62 @@
+/* Only loaded on the owner article form. */
+[data-admin="article"] .pagehead:not(.arpreview-head){padding:24px 0}
+[data-admin="article"] .authwrap{max-width:1020px}
+.writer-start,.writer-head,.writer-foot,#arTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.writer-start{margin:12px 0}
+#arImport summary{cursor:pointer;font-weight:600;color:var(--ink)}
+#arImport{margin:16px 0;padding:15px 20px}
+#arWriter{background:white;border:1px solid var(--card-line);border-radius:15px;overflow:hidden;box-shadow:0 10px 35px #16304a10;margin:14px 0}
+#arWriter:not([hidden]){display:flex;flex-direction:column}
+#arWriter.focused{position:fixed;inset:0;z-index:500;border:0;margin:0;border-radius:0;height:100dvh}
+body:has(#arWriter.focused){overflow:hidden}
+.writer-head,.writer-foot{justify-content:space-between;padding:10px 16px;font:500 14px var(--sans);color:var(--body)}
+.writer-head{background:var(--ink);color:white}
+#arCount{margin-left:auto;font-variant-numeric:tabular-nums}
+#arWriter :is(button,select){cursor:pointer;min-height:36px;font:600 15px var(--sans);border-radius:7px}
+#arWriter :is(button,select):disabled{opacity:.38;cursor:default}
+.writer-head :is(button,select){background:transparent;border:1px solid #ffffff60;color:white;padding:4px 9px;max-width:45%}
+.writer-head option{color:var(--ink);background:white}
+#arTools{padding:7px 12px;gap:3px;border-bottom:1px solid var(--border)}
+#arTools :is(button,select){border:none;padding:6px 8px;color:var(--ink);background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#arTools select{border:1px solid var(--border)}
+#arTools button:not(:disabled):hover,#arTools [aria-pressed="true"]{color:var(--teal-dark);background:var(--teal-soft)}
+#arTools i{height:22px;width:1px;background:var(--border);margin:0 4px}
+.writer-scroll{overflow:auto;background:#f1f4f5;padding:20px;height:clamp(350px,58vh,800px);flex:auto;scroll-padding:24px}
+.writer-sheet{max-width:820px;min-height:100%;background:white;margin:auto;padding:36px 50px 60px;box-shadow:0 2px 10px #16304a12}
+.writer-field{display:block;color:var(--teal-dark);font:600 14px var(--sans);margin-bottom:12px}
+.writer-field textarea{display:block;font:400 18px/1.5 var(--sans);width:100%;color:var(--body);resize:none;overflow:hidden;border:none;background:white;padding:4px 0}
+#arTitle{font:700 32px/1.35 var(--serif);color:var(--ink)}
+#arCanvas{border-top:1px solid var(--border);padding-top:24px}
+#arCanvas .ProseMirror{min-height:220px;outline:none;position:relative;white-space:pre-wrap;white-space:break-spaces;overflow-wrap:anywhere;font-variant-ligatures:none}
+#arCanvas .ProseMirror-selectednode{outline:3px solid var(--teal)}
+#arCanvas .ProseMirror-gapcursor{display:none;pointer-events:none;position:absolute}
+#arCanvas .ProseMirror-focused .ProseMirror-gapcursor{display:block;width:24px;border-top:2px solid var(--ink)}
+#arCanvas .empty:before{content:"Start writing here…";position:absolute;pointer-events:none;color:#687989}
+#arCanvas img{height:auto;max-width:100%}
+#arCanvas img.ProseMirror-separator{display:inline!important;border:none!important;margin:0!important;width:0!important}
+#arCanvas table{white-space:normal}
+#arCanvas li p{margin:0}
+.writer-foot{border-top:1px solid var(--border)}
+#arStatus{flex:1;min-width:120px}
+#arStatus.error,#arInsert [role=alert]{color:#9a3021}
+#arInsert{margin:auto;width:min(440px,92vw);padding:24px;border:0;border-radius:16px;color:var(--ink)}
+#arInsert::backdrop{background:#10243d88}
+#arInsert .field{margin:15px 0}
+#arInsert .writer-start{justify-content:flex-end}
+#arBack{margin-bottom:16px}
+@media(max-width:720px){
+  .writer-scroll{padding:0}
+  .writer-sheet{padding:20px 15px 40px}
+  #arTitle{font-size:25px}
+  #arCanvas .article{font-size:17px}
+  #arTools{gap:1px;padding:5px}
+  #arTools i,#arCount{display:none}
+  .writer-head,.writer-foot{padding:8px}
+  #arWriter .btn{padding:8px 10px}
+  #arTools button span{display:none}
+  #arWriter.focused .writer-scroll{height:auto;min-height:0}
+}
+#arPreviewCard .arpreview{overflow:auto;max-height:62vh;overscroll-behavior:contain}
+#arPreviewCard .article{max-width:760px;overflow-wrap:anywhere}
+#arWriter .writer-scroll{min-height:0}
+#arInsert [hidden]{display:none}
