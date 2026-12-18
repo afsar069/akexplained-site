@@ -1,0 +1,873 @@
+{
+  "setId": "american-realism-set-2",
+  "rev": 1,
+  "age": "american-realism",
+  "ageName": "Realism and Naturalism",
+  "setNumber": 2,
+  "setName": "Realism: Twain, Howells and James",
+  "notes": "/notes/american-realism/",
+  "notesTitle": "Realism and Naturalism — the full notes",
+  "topics": {
+    "twain-huck": "Twain & Huckleberry Finn",
+    "howells-lapham": "Howells & Silas Lapham",
+    "daisy-portrait": "Daisy Miller & Portrait",
+    "screw-ambassadors": "Turn of Screw & Ambassadors",
+    "james-criticism": "James's Craft & Criticism"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core plots, characters, and works of Mark Twain, William Dean Howells, and Henry James.",
+  "questions": [
+    {
+      "id": "american-realism-set-2-e-01",
+      "question": "What does the Mississippi riverboat sounding phrase 'mark twain' literally mean?",
+      "options": [
+        "Safe harbor ahead",
+        "Full steam forward",
+        "Two fathoms deep",
+        "High water rising"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Used in taking depth soundings on Mississippi riverboats, 'mark twain' means 'two fathoms deep,' and had earlier been used as a pen name by pilot Isaiah Sellers.",
+      "topic": "twain-huck",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-02",
+      "question": "Who are the two sisters providing motherly care to Huck at the opening of The Adventures of Huckleberry Finn?",
+      "options": [
+        "Aunt Polly and Aunt Sally",
+        "The Widow Douglas and Miss Watson",
+        "Mrs. Touchett and Madame Merle",
+        "Persis and Penelope Lapham"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Adventures of Huckleberry Finn opens with Huck living under the motherly protection of the Widow Douglas and her sister, Miss Watson.",
+      "topic": "twain-huck",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-03",
+      "question": "To whom does Huck transfer his fortune to keep it out of the hands of his drunken father in Huckleberry Finn?",
+      "options": [
+        "Judge Thatcher",
+        "Judge Driscoll",
+        "Colonel Sellers",
+        "Tom Sawyer"
+      ],
+      "correct_option_id": 0,
+      "explanation": "When Huck's blackguard father returns to demand his fortune, Huck outwits him by transferring the money to Judge Thatcher.",
+      "topic": "twain-huck",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-04",
+      "question": "On which Mississippi island does Huck first encounter Miss Watson's runaway slave, Jim?",
+      "options": [
+        "Orr's Island",
+        "Grand Isle",
+        "Bedloe's Island",
+        "Jackson's Island"
+      ],
+      "correct_option_id": 3,
+      "explanation": "After escaping his father's lonely cabin, Huck flees to Jackson's Island, where he discovers Jim hiding in flight from Miss Watson.",
+      "topic": "twain-huck",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-05",
+      "question": "To whom does the fraudulent 'King' sell Jim in the later chapters of Huckleberry Finn?",
+      "options": [
+        "Peter Wilks's English brothers",
+        "Judge Thatcher of St. Petersburg",
+        "The feuding Grangerford family",
+        "Mrs. Phelps (Aunt Sally)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Huck discovers that the 'King' has sold Jim to Mrs. Phelps—Tom Sawyer's Aunt Sally—prompting Huck to impersonate Tom at the Phelps farm.",
+      "topic": "twain-huck",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-06",
+      "question": "How does Jim actually obtain his legal freedom before the end of The Adventures of Huckleberry Finn?",
+      "options": [
+        "Tom Sawyer wins a court case in St. Petersburg",
+        "Huck purchases his freedom with Judge Thatcher's money",
+        "Miss Watson dies and sets him free in her will",
+        "The Phelps family grants him freedom after Tom is wounded"
+      ],
+      "correct_option_id": 2,
+      "explanation": "While recuperating from a gunshot wound sustained during the elaborate rescue, Tom reveals that Miss Watson has died and freed Jim in her will.",
+      "topic": "twain-huck",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-07",
+      "question": "Where does Huck resolve to go at the close of Huckleberry Finn to avoid being adopted and 'sivilized' by Aunt Sally?",
+      "options": [
+        "The territory ahead of the rest",
+        "Hannibal, Missouri, his hometown",
+        "New Orleans down the Mississippi",
+        "California gold-rush settlements"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Huck closes the novel by declaring, 'I reckon I got to light out for the territory ahead of the rest, because Aunt Sally she's going to adopt me and sivilize me, and I can't stand it.'",
+      "topic": "twain-huck",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-08",
+      "question": "Which 1894 Mark Twain novel set in Dawson's Landing, Missouri, features the slave Roxy switching her infant son with her master's child?",
+      "options": [
+        "Tom Sawyer Abroad",
+        "The Tragedy of Pudd'nhead Wilson",
+        "The American Claimant",
+        "Personal Recollections of Joan of Arc"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In The Tragedy of Pudd'nhead Wilson (1894), Roxy switches her son Chambers with Percy Driscoll's infant son Tom to save her child from being sold down the river.",
+      "topic": "twain-huck",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-09",
+      "question": "Which 1897 travel book records the world lecturing tour Mark Twain undertook to pay off his 1894 bankruptcy debts?",
+      "options": [
+        "Roughing It",
+        "Following the Equator",
+        "A Tramp Abroad",
+        "The Innocents Abroad"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After bad publishing ventures and a failed typesetting machine bankrupted him in 1894, Twain toured the world lecturing and recorded the journey in Following the Equator (1897).",
+      "topic": "twain-huck",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-10",
+      "question": "Who served as Mark Twain's secretary, official biographer, and editor of his posthumously published Autobiography (1924)?",
+      "options": [
+        "Charles Dudley Warner",
+        "William Dean Howells",
+        "Albert Bigelow Paine",
+        "Bret Harte"
+      ],
+      "correct_option_id": 2,
+      "explanation": "From 1906 onward, Twain dictated his autobiography to his secretary A. B. Paine, who published his Letters (1917), authorized biography (1912), and Autobiography (1924).",
+      "topic": "twain-huck",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-11",
+      "question": "What is the name of Colonel Silas Lapham's wife in William Dean Howells's The Rise of Silas Lapham (1885)?",
+      "options": [
+        "Irene",
+        "Annie",
+        "Penelope",
+        "Persis"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In The Rise of Silas Lapham, Silas establishes his wife Persis and their two daughters, Penelope and Irene, in Boston.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-12",
+      "question": "Which of Silas Lapham's two daughters is the older, more intelligent sister whom Tom Corey actually loves?",
+      "options": [
+        "Penelope",
+        "Irene",
+        "Persis",
+        "Mamie"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Although impulsive younger sister Irene mistakenly thinks Tom Corey loves her, Tom is actually in love with the older, more intelligent Penelope.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-13",
+      "question": "What incident at the Coreys' dinner party exposes Silas Lapham as a brash nouveau riche in Boston society?",
+      "options": [
+        "He argues openly with his former partner Rogers",
+        "He walks out before dinner is served",
+        "He gets drunk and boasts unguardedly",
+        "He refuses to speak to Tom Corey's father"
+      ],
+      "correct_option_id": 2,
+      "explanation": "At the Coreys' formal dinner party, Silas Lapham drinks too much and unconsciously reveals himself as a brash, unsophisticated nouveau riche.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-14",
+      "question": "Which 1891 critical volume sums up William Dean Howells's literary credo championing truthful realism?",
+      "options": [
+        "My Literary Passions",
+        "Literary Friends and Acquaintances",
+        "Literature and Life",
+        "Criticism and Fiction"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In Criticism and Fiction (1891), Howells articulated his realist credo advocating the truthful delineation of the motives and impulses shaping actual men and women.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-15",
+      "question": "Which 1890 novel was William Dean Howells's first major work set in New York, reflecting his turn toward industrial and social problems?",
+      "options": [
+        "A Hazard of New Fortunes",
+        "A Modern Instance",
+        "The Quality of Mercy",
+        "The Son of Royal Langbrith"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After moving to New York for Harper's, Howells wrote A Hazard of New Fortunes (1890), depicting magazine editor Basil March and a violent streetcar strike.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-16",
+      "question": "Which recurring Howells character edits the New York magazine financed by millionaire Dryfoos in A Hazard of New Fortunes?",
+      "options": [
+        "Lambert Strether",
+        "Basil March",
+        "Silas Lapham",
+        "Jeff Durgin"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Basil March, first introduced in Their Wedding Journey (1872), becomes editor of Fulkerson's New York magazine in A Hazard of New Fortunes (1890).",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-17",
+      "question": "Which 1894 utopian novel by William Dean Howells examines social and economic injustice through a visitor from an ideal society?",
+      "options": [
+        "Through the Eye of the Needle",
+        "The Leatherwood God",
+        "A Traveler from Altruria",
+        "The Coast of Bohemia"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Howells explored socialist and economic questions through utopian fiction in A Traveler from Altruria (1894) and its sequel Through the Eye of the Needle (1907).",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-18",
+      "question": "In which famous column of Harper's Monthly did William Dean Howells exercise major critical influence?",
+      "options": [
+        "The Contributor's Club",
+        "The New York Ledger",
+        "The Lion's Head",
+        "The Easy Chair"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Through his articles in the 'Easy Chair' of Harper's Monthly and books like Criticism and Fiction, Howells shaped American realist criticism.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-19",
+      "question": "Which 1910 memoir did William Dean Howells publish as an early critical estimate of his longtime friend Samuel Clemens?",
+      "options": [
+        "Literary Friends and Acquaintances",
+        "My Mark Twain: Reminiscences and Criticisms",
+        "Years of My Youth",
+        "Impressions and Experiences"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Howells, who served as Mark Twain's friend and literary adviser, published My Mark Twain: Reminiscences and Criticisms in 1910.",
+      "topic": "howells-lapham",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-20",
+      "question": "In which Swiss resort town does Frederick Winterbourne first meet Daisy Miller and her family in Daisy Miller (1878)?",
+      "options": [
+        "Vevey",
+        "Geneva",
+        "Zurich",
+        "Lucerne"
+      ],
+      "correct_option_id": 0,
+      "explanation": "American expatriate Frederick Winterbourne first encounters newly rich Mrs. Miller, young Randolph, and Daisy at Vevey, Switzerland.",
+      "topic": "daisy-portrait",
+      "topicId": "daisy-miller",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-21",
+      "question": "Which Swiss landmark does Daisy Miller shock Europeanized Americans by visiting alone with Frederick Winterbourne?",
+      "options": [
+        "The Castle of Chillon",
+        "The Roman Colosseum at night",
+        "The shores of Lake Como",
+        "The gardens of the Vatican"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Winterbourne is astonished by Daisy's audacity and her mother's unconcern when Daisy accompanies him unchaperoned to the Castle of Chillon.",
+      "topic": "daisy-portrait",
+      "topicId": "daisy-miller",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-22",
+      "question": "From which New York city do Daisy Miller, her mother, and her mischievous brother Randolph hail?",
+      "options": [
+        "Albany",
+        "Schenectady",
+        "Troy",
+        "Rochester"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The newly rich Miller family comes from Schenectady, New York, knowing little of the strict social codes governing European society.",
+      "topic": "daisy-portrait",
+      "topicId": "daisy-miller",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-23",
+      "question": "What does Giovanelli tell Frederick Winterbourne about Daisy Miller at her funeral in Rome?",
+      "options": [
+        "She regretted leaving Schenectady for Europe",
+        "She had secretly accepted his proposal of marriage several weeks earlier",
+        "She was the most amiable and innocent young lady he had ever known",
+        "She had deliberately defied Winterbourne out of jealousy"
+      ],
+      "correct_option_id": 2,
+      "explanation": "At Daisy's funeral, Giovanelli assures Winterbourne that she was 'the most beautiful young lady I ever saw, and the most amiable ... and the most innocent,' adding he believed she would not have married him.",
+      "topic": "daisy-portrait",
+      "topicId": "daisy-miller",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-24",
+      "question": "Which wealthy English nobleman proposes marriage to Isabel Archer early in The Portrait of a Lady and is refused?",
+      "options": [
+        "Caspar Goodwood",
+        "Ralph Touchett",
+        "Gilbert Osmond",
+        "Lord Warburton"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Isabel Archer refuses the proposal of the Touchetts' wealthy aristocratic neighbor Lord Warburton, winning the Touchetts' admiration for her independence.",
+      "topic": "daisy-portrait",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-25",
+      "question": "Who is the persistent American suitor who follows Isabel Archer to England and insists on renewing his proposal in The Portrait of a Lady?",
+      "options": [
+        "Lambert Strether",
+        "Frederick Winterbourne",
+        "Lord Warburton",
+        "Caspar Goodwood"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Caspar Goodwood, a sincere and persistent American suitor, travels to England to renew his proposal, though Isabel insists on preserving her independence.",
+      "topic": "daisy-portrait",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-26",
+      "question": "In which Italian city does Madame Merle introduce Isabel Archer to Gilbert Osmond in The Portrait of a Lady?",
+      "options": [
+        "Bologna",
+        "Florence",
+        "Syracuse",
+        "Venice"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After inheriting Mr. Touchett's fortune, Isabel travels to Florence with Mrs. Touchett, where Madame Merle introduces her to the dilettante Gilbert Osmond.",
+      "topic": "daisy-portrait",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-27",
+      "question": "What is the name of Gilbert Osmond's frail young daughter, out of sympathy for whom Isabel Archer refuses to abandon her unhappy marriage?",
+      "options": [
+        "Maisie",
+        "Daisy",
+        "Pansy",
+        "Flora"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Isabel stays with Osmond out of pride, moral obligation, and deep sympathy for his frail young daughter Pansy, whom she protects from an unwanted match with Lord Warburton.",
+      "topic": "daisy-portrait",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-28",
+      "question": "What does Isabel Archer ultimately decide to do after comforting dying Ralph Touchett and admitting her affection for Caspar Goodwood?",
+      "options": [
+        "She dismisses Caspar and returns to Italy",
+        "She elopes with Caspar Goodwood back to America",
+        "She marries Lord Warburton in England",
+        "She settles permanently in Paris with Mrs. Touchett"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Driven by conscience and her duty to Pansy, Isabel dismisses Caspar Goodwood and returns to her unhappy marriage in Italy.",
+      "topic": "daisy-portrait",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-29",
+      "question": "In which 1898 two-tale volume by Henry James was 'The Turn of the Screw' originally published?",
+      "options": [
+        "Embarrassments",
+        "The Soft Side",
+        "Terminations",
+        "The Two Magics"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Henry James published 'The Turn of the Screw' in 1898 inside the collection The Two Magics.",
+      "topic": "screw-ambassadors",
+      "topicId": "the-turn-of-the-screw",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-30",
+      "question": "Through what narrative device is the story of the apparitions recounted in Henry James's The Turn of the Screw?",
+      "options": [
+        "Letters written by the children's uncle in London",
+        "An omniscient third-person narrator",
+        "The diary of a former governess at the estate",
+        "The testimony of the estate's kindly housekeeper"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Turn of the Screw is recounted from the diary of a neurotic spinster recalling her youth as governess on a lonely British estate.",
+      "topic": "screw-ambassadors",
+      "topicId": "the-turn-of-the-screw",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-31",
+      "question": "What tragic outcome follows the governess's impassioned final confrontation with young Miles in The Turn of the Screw?",
+      "options": [
+        "Miles dies in the governess's arms",
+        "Miles flees the estate to live with his uncle",
+        "Peter Quint carries Miles away into the lake",
+        "The housekeeper dismisses the governess immediately"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Believing she is saving Miles from a demon, the governess presses him so intensely that he dies in her arms.",
+      "topic": "screw-ambassadors",
+      "topicId": "the-turn-of-the-screw",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-32",
+      "question": "Who is the conscientious American editor sent to Paris by his wealthy fiancée Mrs. Newsome in Henry James's The Ambassadors (1903)?",
+      "options": [
+        "Jim Pocock",
+        "Lambert Strether",
+        "Waymarsh",
+        "Chad Newsome"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Lambert Strether is dispatched from Woollett, Massachusetts, to Paris by his wealthy fiancée Mrs. Newsome to bring home her son Chad.",
+      "topic": "screw-ambassadors",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-33",
+      "question": "Which cultured Frenchwoman has transformed Mrs. Newsome's son Chad in Paris in The Ambassadors?",
+      "options": [
+        "Madame Serena Merle",
+        "Miss Maria Gostrey",
+        "Mrs. Sarah Pocock of Woollett",
+        "Countess de Vionnet"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Strether finds Chad profoundly refined by Paris and by his relationship with the charming, cultured Countess de Vionnet, who turns out to be Chad's mistress.",
+      "topic": "screw-ambassadors",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-34",
+      "question": "From which Massachusetts town is Lambert Strether sent on his mission in The Ambassadors?",
+      "options": [
+        "Woollett",
+        "Concord",
+        "Newport",
+        "Salem"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In Paris, Strether gradually discovers cultural satisfactions unavailable in Woollett, Massachusetts, causing him to question his original mission.",
+      "topic": "screw-ambassadors",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-35",
+      "question": "Who is the sympathetic American expatriate woman in Europe who acts as confidante to Lambert Strether in The Ambassadors?",
+      "options": [
+        "Mrs. Newsome",
+        "Mamie Pocock",
+        "Maria Gostrey",
+        "Sarah Pocock"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Maria Gostrey serves as a quiet, kindly expatriate spectator and confidante throughout Strether's cultural awakening, though his reawakened conscience leads him back to America.",
+      "topic": "screw-ambassadors",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-36",
+      "question": "Who leads the second group of 'ambassadors' sent by Mrs. Newsome to Paris when Strether fails to bring Chad home?",
+      "options": [
+        "Strether's American friend Waymarsh",
+        "Chad's proper sister, Mrs. Pocock",
+        "Mrs. Newsome herself",
+        "Countess de Vionnet's husband"
+      ],
+      "correct_option_id": 1,
+      "explanation": "When Strether stalls, Mrs. Newsome sends a second delegation led by Chad's aggressively proper sister Mrs. Pocock, her husband Jim, and Jim's sister Mamie.",
+      "topic": "screw-ambassadors",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-37",
+      "question": "In what year did Henry James publish The Ambassadors?",
+      "options": [
+        "1902",
+        "1903",
+        "1898",
+        "1904"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Henry James published The Ambassadors in 1903, between The Wings of the Dove (1902) and The Golden Bowl (1904).",
+      "topic": "screw-ambassadors",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-38",
+      "question": "In which 1888 critical collection did Henry James include his celebrated essay 'The Art of Fiction'?",
+      "options": [
+        "Views and Reviews",
+        "French Poets and Novelists",
+        "Partial Portraits",
+        "English Hours"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Henry James collected 'The Art of Fiction' in Partial Portraits (1888), alongside earlier critical studies like French Poets and Novelists (1878) and Hawthorne (1879).",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-39",
+      "question": "Which 1904 novel was Henry James's last completed novel, exhibiting him at the height of his artistry?",
+      "options": [
+        "The Wings of the Dove",
+        "The Ivory Tower",
+        "The Sacred Fount",
+        "The Golden Bowl"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Golden Bowl (1904) was Henry James's final completed novel; The Ivory Tower and The Sense of the Past remained unfinished at his death.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-40",
+      "question": "Which 1897 Henry James novel is narrated entirely through the limited perspective of a young child caught in her divorced parents' world?",
+      "options": [
+        "What Maisie Knew",
+        "The Awkward Age",
+        "The Spoils of Poynton",
+        "In the Cage"
+      ],
+      "correct_option_id": 0,
+      "explanation": "What Maisie Knew (1897) exemplifies James's formal experimentation by filtering the narrative through a little girl's consciousness.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-41",
+      "question": "Which 1888 Henry James novelette tells of a literary critic's scheming attempt to obtain a celebrated poet's private letters?",
+      "options": [
+        "The Aspern Papers",
+        "The Reverberator",
+        "The Figure in the Carpet",
+        "The Lesson of the Master"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Aspern Papers (1888) dramatizes an obsessive critic's efforts to secure the private correspondence of a famous deceased poet.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-42",
+      "question": "Which 1877 novel by Henry James contrasts New World and French standards of conduct, followed by its reverse situation in The Europeans (1878)?",
+      "options": [
+        "The Tragic Muse",
+        "The American",
+        "Confidence",
+        "Washington Square"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The American (1877) contrasts American and French social codes, while The Europeans (1878) reverses the formula by placing Europeans in New England.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-43",
+      "question": "In what year did Henry James become a British citizen to express his allegiance to the Allied cause during World War I?",
+      "options": [
+        "1917",
+        "1907",
+        "1875",
+        "1915"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Deeply agitated by the outbreak of World War I, Henry James became a naturalized British citizen in 1915.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-44",
+      "question": "Which 1897 novel by Henry James turns a bitter family struggle over a household of precious art objects into tragedy?",
+      "options": [
+        "The Tragic Muse",
+        "The Princess Casamassima",
+        "The Spoils of Poynton",
+        "The Sacred Fount"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Spoils of Poynton (1897) is a tragic study of mean passions magnified by the aesthetic excellence of a prized collection of art objects.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-45",
+      "question": "Which 1907 descriptive book did Henry James write after returning for a long journey through the United States?",
+      "options": [
+        "Portraits of Places",
+        "Transatlantic Sketches",
+        "The American Scene",
+        "A Little Tour in France"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After revisiting America at length, Henry James published his critical travel portrait The American Scene in 1907.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-46",
+      "question": "Which statements about Mark Twain's later pessimistic phase are accurate?\n1. Bad publishing ventures and $200,000 invested in an unperfected typesetting machine drove him into bankruptcy in 1894.\n2. He finished paying off his debts by 1898 through world lecturing.\n3. The Man That Corrupted Hadleyburg (1899), What Is Man? (1906), and The Mysterious Stranger (1916) show his late pessimism.\n4. He published all his darkest works immediately without holding any back for posthumous release.",
+      "options": [
+        "1, 2, and 3 only",
+        "1 and 3 only",
+        "2, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2, and 3 are accurate. Statement 4 is false because Twain felt his pessimism was too mordant for immediate publication and instructed that certain works appear posthumously.",
+      "topic": "twain-huck",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-47",
+      "question": "Which statements about Henry James's The Turn of the Screw (1898) are accurate?\n1. The governess wins the kindly housekeeper to her cause, though the housekeeper never sees the ghosts.\n2. The governess harbors an unrealized passion for the children's uncle and fears reporting events to him.\n3. Directly challenging Flora terrifies the girl so deeply that she cannot face the governess again.\n4. The children's uncle visits the estate midway through the story and banishes Peter Quint.",
+      "options": [
+        "1, 2, 3, and 4",
+        "1 and 2 only",
+        "2, 3, and 4 only",
+        "1, 2, and 3 only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements 1, 2, and 3 are true. Statement 4 is false because the governess avoids reporting events to the uncle, who never appears at the estate to intervene.",
+      "topic": "screw-ambassadors",
+      "topicId": "the-turn-of-the-screw",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-48",
+      "question": "Match each Henry James work with its central premise:\nList I:\n(a) In the Cage (1898)\n(b) The Awkward Age (1899)\n(c) The Sacred Fount (1901)\n(d) The Wings of the Dove (1902)\nList II:\n1. Novelette satirizing the typical 'detached observer' of James's fiction\n2. A telegraph clerk observes her aristocratic patrons\n3. Late masterpiece of subtle character portrayal\n4. Portrays a British society girl between adolescence and marriage",
+      "options": [
+        "(a)-2, (b)-4, (c)-3, (d)-1",
+        "(a)-2, (b)-4, (c)-1, (d)-3",
+        "(a)-2, (b)-1, (c)-4, (d)-3",
+        "(a)-4, (b)-2, (c)-1, (d)-3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In the Cage features a telegraph clerk, The Awkward Age portrays a society girl between adolescence and marriage, The Sacred Fount satirizes the detached observer, and The Wings of the Dove is a 1902 masterpiece.",
+      "topic": "james-criticism",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-49",
+      "question": "Match each character with the novel in which they appear:\nList I:\n(a) Lambert Strether\n(b) Basil March\n(c) David 'Pudd'nhead' Wilson\n(d) Caspar Goodwood\nList II:\n1. A Hazard of New Fortunes\n2. The Ambassadors\n3. The Portrait of a Lady\n4. The Tragedy of Pudd'nhead Wilson",
+      "options": [
+        "(a)-1, (b)-2, (c)-4, (d)-3",
+        "(a)-2, (b)-1, (c)-4, (d)-3",
+        "(a)-2, (b)-1, (c)-3, (d)-4",
+        "(a)-2, (b)-4, (c)-1, (d)-3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Lambert Strether appears in The Ambassadors, Basil March in A Hazard of New Fortunes, David Wilson in Pudd'nhead Wilson, and Caspar Goodwood in The Portrait of a Lady.",
+      "topic": "screw-ambassadors",
+      "topicId": "american-realism",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-2-e-50",
+      "question": "Arrange these major works of Twain, Howells, and James in chronological order:\n1. Henry James's The American\n2. Mark Twain's The Adventures of Huckleberry Finn\n3. William Dean Howells's A Hazard of New Fortunes\n4. Henry James's The Ambassadors",
+      "options": [
+        "1, 2, 4, 3",
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 3, 2, 4"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The American appeared in 1877, Huckleberry Finn in 1884, A Hazard of New Fortunes in 1890, and The Ambassadors in 1903.",
+      "topic": "howells-lapham",
+      "topicId": "american-realism",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    }
+  ]
+}
