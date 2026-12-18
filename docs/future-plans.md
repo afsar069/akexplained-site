@@ -1,8 +1,8 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-## Admin article editor • Phase 3
+## Admin article editor • Phase 4
 
-Editing stays inside Admin. A public Edit shortcut is deferred. Visual editing, signed-in updates and image management are built and tested locally on `feature/admin-visual-editor` at `34d6d1f9`. The gallery covers article illustrations and preserves separate source and licence links. No production deployment or live article changes. Next development step is Phase 4 draft autosave and recovery. Release needs separate approval and the matching Phase 2 Edge Function. See [test evidence, release order and remaining phases](admin-article-editor.md).
+Admin-only editing, image management, local draft recovery and read-only article history are built and tested locally on `feature/admin-visual-editor` at `8ce03690`. No deployment or live article changes. Drafts stay in the same browser. Next development step is Phase 5 study blocks. Release requires owner approval and the matching Phase 4 Edge Function. [Verification and release steps](admin-article-editor.md).
 
 ## Current plan in My Account, December 17, 2026
 

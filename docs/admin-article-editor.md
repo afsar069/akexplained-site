@@ -11,7 +11,7 @@ Local branch `feature/admin-visual-editor`, implementation `9d66aa0f5564327d321e
 1. In Admin, choose All articles and Edit. To start from scratch, open the article publishing form and choose New article. Importing a Markdown file remains available.
 2. Edit the title and description directly. The title supplies the only main heading. Use the style menu for section headings. Select text for formatting, lists, quotations and links. Paste inserts plain text. Focus mode expands the writing area. Jump to section navigates long articles.
 3. Use Images to edit an existing illustration or the Image toolbar button to insert one. See Phase 3 below. Table inserts a three-column grid. Tab advances and adds a row at the end. Enter leaves the table.
-4. Choose Check & preview. Check the address, warnings, pictures and preview. Back to editing returns to the document. Update article or Publish this article uses the existing owner-only endpoint. The existing address is locked when opening from All articles. A visual change invalidates the previous checks. Leaving with unpublished edits prompts a browser warning when supported. No automatic draft is saved.
+4. Choose Check & preview. Check the address, warnings, pictures and preview. Back to editing returns to the document. Update article or Publish this article uses the existing owner-only endpoint. The existing address is locked when opening from All articles. A visual change invalidates the previous checks. Leaving with unpublished edits prompts a browser warning when supported. See Phase 4 for local autosave.
 
 ### Implementation
 
@@ -67,8 +67,24 @@ Built on `feature/admin-visual-editor` from `8bd8a121`. Implementation `34d6d1f9
 - The local Eleventy build wrote 1,671 files. All 158,938 root-relative references checked against files and redirects passed. The prior 56-article and 9,404-block regression checks passed.
 - `bash tools/article-editor/integration.sh` now checks that replacement WebP bytes, the edited caption and original reference survive signed-in local save, reopening and a separate site build. A repeat test caught an intermittent edit-position assertion after dialog focus changed. The test now brings each tab forward, verifies the cursor at paragraph start before typing and checks the inserted text before saving. The final run passed, including concurrent update protection. No live credentials were used.
 
+## Phase 4 • Drafts and version recovery
+
+Local implementation `8ce03690bc779de3f586eeedc7cb555df2fc5a52` on `feature/admin-visual-editor` from `b8d381fa`. No production write, hosted CI, PR or deployment. The matched article function must ship with the Admin changes after release approval. Earlier unversioned article functions do not support website history.
+
+### Saving and recovering work
+
+- Write in the Admin editor. Automatic saves run after a one-second pause or about every eight seconds during continued typing. Watch for **Saved in this browser**. **Save draft** or Ctrl/Cmd+S creates a separate manual snapshot. Each tab has its own rolling autosave. An abrupt close before storage completes can lose recent changes.
+- Use **Drafts & history** on the new article form for new work or open the existing article through All articles for that article's copies. Select Restore and confirm. The editor backs up current unpublished work before replacing it. A failed backup blocks restore. Check the preview and confirm replacement before publishing. Restoring alone does not write to the website.
+- Local copies contain Markdown, title and description, address and referenced local images. IndexedDB records are filtered by account and article. They are not encrypted or synced across profiles or devices. Use a trusted browser. Clearing site data or deleting a copy removes it. Delete unneeded manual snapshots to reclaim space. A successful publish clears the active tab's rolling copy and leaves manual versions intact.
+- Website history shows up to 20 commits from the current article path on main. These are file versions, not a record of successful deployments. Image references are restored with the text. A removed historical image may need to be supplied again. The update still checks the version opened in the current tab.
+
+### Files and verification
+
+- `admin/upload-article/index.njk`, `assets/article-editor.css`, `assets/article-drafts.js`, `assets/upload-article.js` provide the Admin-only controls, local records and restore flow. The new asset is separate from the editor bundle. `supabase/functions/publish-article/index.ts` reuses the admin check and validates revision membership in the requested article's history before reading it. No database migration or new hosted service.
+- Local Eleventy build wrote 1,671 files. 158,939 root-relative references checked with no missing targets. The Edge Function passed Deno checking with the npm client substitution described in Phase 2. The full editor npm test suite passed including `drafts.test.cjs` (manual save, autosave, close and reopen a tab, picture recovery, pre-restore backup, deletion and account separation).
+- The isolated signed-in test in `tools/article-editor/integration.cjs` passed with test accounts and a disposable Git repository. It rejected non-admin history access and an unknown revision, restored earlier article text without committing, and retained two-tab conflict handling. The test initially timed out waiting for selection after save. Waiting for the form to be interactive and focus to settle before Ctrl+Home resolved the timing issue. Live GitHub permissions and production history are unverified.
+
 ## Remaining roadmap
 
-4. Add draft autosave, recovery and version restore with explicit confirmation.
 5. Add AK Explained study blocks. A direct Edit shortcut on public article pages is deferred to a separate future decision. Keep that shortcut out of the current rollout.
 6. Expand compatibility checks across devices, large articles, special layouts and the complete update and recovery path.
