@@ -29,7 +29,7 @@ function fixture() {
     const id = session?.user.id;
     const data = {
       attempts:[{id:1, question_id:'as-e-1', is_correct:true, answered_at:new Date().toISOString(), topic_id:'t', period_id:'p'}],
-      profiles:{display_name:id},
+      profiles:{display_name:'Chosen '+id,photo_path:'portrait'},
       notifications:[{id, title:'Message for '+id}]
     };
     if (table === 'notifications') loads.push(id);
@@ -51,8 +51,15 @@ function fixture() {
   };
   window.akAuth = {
     configured:true, session:() => pause('initial', session),
-    nameFrom:user => user.id, pictureUrl:() => '/assets/logo.png', avatarUrl:() => '/assets/logo.png',
-    client:{from, rpc:async () => ({data:null}), auth:{onAuthStateChange:cb => watchers.push(cb)}}
+    nameFrom:(user,name) => name || user.id, pictureUrl:photo => photo ? '/assets/logo.png' : '/assets/avatars/default.svg', avatarUrl:() => '/assets/logo.png',
+    client:{from, rpc:async name => {
+      if (name !== 'dashboard_progress' || !window.coverage) return {data:null};
+      const rows = ['british','world'].flatMap((group,i) =>
+        Array.from({length:coverage[i]},(_,n) => ({question_id:group+n+'-set-1-e-01',
+          priority:1,is_correct:true,answered_at:new Date().toISOString()})));
+      rows.unshift({...rows[0],priority:2,is_correct:false});
+      return {data:{runs:7,rows}};
+    }, auth:{onAuthStateChange:cb => watchers.push(cb)}}
   };
   window.AK_SUPABASE = {url:'https://fixture.invalid', publishableKey:'fixture'};
   const original = window.fetch;
@@ -66,17 +73,26 @@ function fixture() {
   };
 }
 
-async function open(route, android, delay) {
+async function open(route, android, delay, coverage) {
   const page = await browser.newPage({serviceWorkers:'block', viewport:{width:android ? 390 : 1280, height:850}});
   page.setDefaultTimeout(6000);
   page.on('pageerror', e => errors.push(route+' '+e.message));
-  await page.addInitScript(({android,delay}) => {
+  await page.addInitScript(({android,delay,coverage}) => {
+    window.coverage = coverage;
     window.delay = delay;
     if (android) sessionStorage.setItem('ak:android-package','com.akexplained.app');
-  }, {android,delay});
+  }, {android,delay,coverage});
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== site) return route.abort();
+    if (coverage && url.pathname.includes('/assets/syllabus-')) {
+      const group = url.pathname.includes('world') ? 'world' : 'british';
+      const ages = Array.from({length:group === 'world' ? 14 : 20},(_,i) => ({
+        name:group+i,slug:group+i,mcqSlug:group+i,total:1,dailyTotal:0,
+        liveSets:[{id:group+i+'-set-1',access:'free',count:1}]
+      }));
+      return route.fulfill({json:{ages,ladder:['Beginner','Reader','Scholar','Critic','Master']}});
+    }
     if (url.pathname === '/assets/auth.js') return route.fulfill({contentType:'text/javascript', body:'('+fixture+')()'});
     const path = url.pathname.endsWith('/') ? url.pathname+'index.html' : url.pathname;
     return route.fulfill({path:resolve('_site','.'+path)}).catch(() => route.abort());
@@ -97,6 +113,23 @@ async function checkCleared(page) {
   assert.equal(await page.locator('.dashtop-bell:enabled,.homebar-bell:enabled,[aria-expanded=true].dashtop-bell,[aria-expanded=true].homebar-bell').count(), 0);
 }
 try {
+  for (const android of [false,true]) {
+    for (const complete of [false,true]) {
+      const page = await open('',android,null,complete ? [20,14] : [16,13]);
+      const level = page.locator('[data-section="level"]');
+      assert.match(await level.textContent(),complete ? /mastered every age/ : /4 more ages to clear/);
+      assert.match(await page.locator('[data-section="level-world"]').textContent(),
+        complete ? /mastered every region/ : /1 more region to clear/);
+      assert.match(await page.locator('.dashkpis-6').textContent(),/7.*Quizzes taken/);
+      await page.close();
+    }
+    for (const view of ['','?view=notebook','?view=revision','?view=analytics']) {
+      const page = await open(view,android);
+      await page.locator('#dashUser img[src="/assets/logo.png"]').waitFor();
+      assert.match(await page.locator('#dashUser').textContent(),/Chosen first/);
+      await page.close();
+    }
+  }
   for (const route of ['ages/','topics/']) {
     for (const next of [null,'second']) {
       const delay = next && 'first:attempts';
