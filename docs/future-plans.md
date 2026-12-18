@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Admin article editor • Phase 1
+
+The owner wants editing inside Admin only. A site-wide Edit shortcut is deferred. The visual editor is built and tested locally on `feature/admin-visual-editor` at `9d66aa0f`. No deployment or live article update. Next verify the signed-in Admin preview and concurrent edit handling. See the [implementation, checks and remaining phases](admin-article-editor.md).
+
 ## Current plan in My Account, December 17, 2026
 
 [PR #429](https://github.com/afsar069/akexplained-site/pull/429) on `feature/account-plan-button` ([42f9b71](https://github.com/afsar069/akexplained-site/commit/42f9b7153d04537e0a770fa4c6ede0428df78850)) merged as [5b55136](https://github.com/afsar069/akexplained-site/commit/5b5513608e4d0145cc577a210bbc32c98a85d646) with owner approval. Cloudflare Pages deployed it to production.
