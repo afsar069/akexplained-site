@@ -118,6 +118,17 @@
     } catch (error) { return null; }
   }
 
+  // An empty list confirms no receipts. A failed lookup tells us nothing.
+  async function readIds(client, uid) {
+    try {
+      var result = await client.from('notification_reads').select('notification_id').eq('user_id', uid);
+      if (!result.error && Array.isArray(result.data)) {
+        return new Set(result.data.map(function (row) { return row.notification_id; }));
+      }
+    } catch (_) { /* Retry transient failures while this session is active. */ }
+    return null;
+  }
+
   function wireBell(client, session, signal) {
     var bell = desktopDashboard ? desktopDashboard.querySelector('.dashtop-bell') : bar.querySelector('.homebar-bell');
     if (!bell) return;
@@ -139,29 +150,27 @@
     Promise.allSettled([
       client.from('notifications').select('id, title, body, link, created_at')
         .order('created_at', { ascending: false }).limit(50),
-      client.from('notification_reads').select('notification_id').eq('user_id',session.user.id)
+      readIds(client, session.user.id)
     ]).then(function (results) {
       if (signal.aborted) return;
       var notifs = results[0].value?.data || [];
-      var read = new Set((results[1].value?.data || []).map(function (row) { return row.notification_id; }));
-      var unread = notifs.filter(function (notice) { return !read.has(notice.id); });
-      enableBell(bells, notifs, unread, literaryActivity, client, session.user.id, signal);
+      enableBell(bells, notifs, results[1].value, literaryActivity, client, session.user.id, signal);
     });
   }
 
-  function enableBell(bells, notifs, unread, literaryActivity, client, uid, signal) {
+  function enableBell(bells, notifs, read, literaryActivity, client, uid, signal) {
     var bell = bells[0];
     var panel = document.createElement('div');
     panel.className = desktopDashboard ? 'dashbell-panel' : 'dashbell-panel homebar-bellpanel';
     panel.hidden = true;
-    var unreadIds = new Set(unread.map(function (notice) { return notice.id; }));
+    var unread = [];
     panel.innerHTML = '<div class="dashbell-head">Notifications</div>' +
       '<ul class="dashbell-list">' + notifs.map(function (n) {
         var link = safePath(n.link);
         var inner = '<b>' + esc(n.title) + '</b>' +
           (n.body ? '<span>' + esc(n.body) + '</span>' : '') +
           '<i>' + notifDate(n.created_at) + '</i>';
-        return '<li class="dashbell-item' + (unreadIds.has(n.id) ? ' is-unread' : '') + '">' +
+        return '<li class="dashbell-item">' +
           (link ? '<a href="' + esc(link) + '">' + inner + '</a>' : '<div>' + inner + '</div>') +
           '</li>';
       }).join('') + '</ul>';
@@ -170,6 +179,7 @@
       panel.hidden = true;
       panel.remove();
     }, {once:true});
+    var noticeItems = panel.querySelectorAll('.dashbell-item');
     var literaryItem = document.createElement('li');
     literaryItem.className = 'dashbell-item';
     var literaryLink = document.createElement('a');
@@ -182,6 +192,34 @@
     var retry = document.createElement('small');
     retry.setAttribute('role', 'status');
     panel.appendChild(retry);
+    var checking = false, timer, delays = [3000, 10000, 30000];
+    function applyReceipts() {
+      if (!read) {
+        if (notifs.length && delays.length) timer = setTimeout(refreshReceipts, delays.shift());
+        return;
+      }
+      unread = notifs.filter(function (notice, i) {
+        var isNew = !read.has(notice.id);
+        noticeItems[i].classList.toggle('is-unread', isNew);
+        return isNew;
+      });
+    }
+    async function refreshReceipts() {
+      if (signal.aborted || read || checking || !notifs.length) return;
+      checking = true;
+      clearTimeout(timer);
+      read = await readIds(client, uid);
+      checking = false;
+      if (signal.aborted) return;
+      applyReceipts();
+      updateIndicator();
+      if (read && !panel.hidden) markShown();
+    }
+    applyReceipts();
+    if (!read && notifs.length) {
+      signal.addEventListener('abort', function () { clearTimeout(timer); }, {once:true});
+      window.addEventListener('online', refreshReceipts, {signal:signal});
+    }
     async function markShown() {
       if (!panel.hidden && unread.length && !saving) {
         saving = true;
@@ -267,6 +305,7 @@
         panel.hidden = false;
         button.setAttribute('aria-expanded', 'true');
         retry.textContent = '';
+        refreshReceipts();
         markShown();
       }, {signal:signal});
     });

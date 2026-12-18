@@ -49,27 +49,69 @@
       result.hidden = false;
     }
 
+    // The history API lists attempts by start time. Ask for just the latest
+    // completion under the student's own-row policy, without any answer data.
+    function newest(table, fields, userId) {
+      var query = client.from(table).select(fields).eq('user_id', userId).gt('answered', 0);
+      if (table === 'adaptive_attempts') query = query.eq('mode', 'exam').not('completed_at', 'is', null);
+      else query = query.eq('source', 'cbt');
+      return query.order('completed_at', { ascending:false }).order('id', { ascending:false }).limit(1);
+    }
+
+    async function attemptLink(row) {
+      var response = await fetch('/assets/cbt-routes.json', {cache:'no-cache'});
+      if (!response.ok) throw Error('Test list unavailable');
+      var index = await response.json();
+      if (!index.enabled || location.origin !== 'https://akexplained.com') return null;
+      var id = row.set_id;
+      var path = Object.hasOwn(index.routes, id) && index.routes[id];
+      // Paper 1 also supports papers published after the site was built.
+      if (!path && id.length <= 80) {
+        if (/^ugc-net-paper-1-[0-9]{4}-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(-[a-z0-9]+)*$/.test(id))
+          path = '/exams/net/paper-1-pyqs/paper/?id=' + encodeURIComponent(id);
+        else if (/^ugc-net-paper-1-[a-z][a-z0-9]*(-[a-z0-9]+)*-set-[0-9]+$/.test(id))
+          path = '/exams/net/paper-1-mcqs/set/?id=' + encodeURIComponent(id);
+      }
+      if (!path) return null;
+      var url = new URL(window.akSavedResult.route(path), location.origin);
+      url.searchParams.set('account-practice', '1');
+      url.searchParams.set('attempt', row.id);
+      return url.href;
+    }
+
     async function load(userId) {
       uid = userId;
       var request = ++generation;
       reset(userId ? 'Loading your last result…' : '');
       if (!userId) { signin.hidden = false; return; }
       try {
-        var full = await window.akSavedResult.latest();
+        var [full, legacy, attempts] = await Promise.all([
+          window.akSavedResult.latest(),
+          newest('quiz_runs', 'id,bank_id,level,total_questions,answered,correct,completed_at', userId),
+          newest('adaptive_attempts', 'id,set_id,question_count,answered,correct,completed_at', userId)
+        ]);
         if (request !== generation) return;
-        if (full) {
+        if (legacy.error || attempts.error) throw Error('Incomplete result history');
+        var row = legacy.data?.[0];
+        var exam = attempts.data?.[0];
+        var summaryTime = row ? Date.parse(row.completed_at) : -Infinity;
+        var fullTime = full && Object.keys(full.state.pick || {}).length ? Number(full.ended_at) : -Infinity;
+        var examTime = exam ? Date.parse(exam.completed_at) : -Infinity;
+        // Prefer a reviewable result if a summary has the same timestamp.
+        var accountResult = exam && examTime >= Math.max(fullTime, summaryTime);
+        if (accountResult) {
+          var link = await attemptLink(exam);
+          if (request !== generation) return;
+          if (link) { location.replace(link); return; }
+          row = { ...exam, bank_id:exam.set_id, total_questions:exam.question_count };
+        } else if (fullTime > -Infinity && fullTime >= summaryTime) {
           location.replace(window.akSavedResult.link(full.test_url, full.state));
           return;
         }
-        var response = await client.from('quiz_runs')
-          .select('id,bank_id,level,total_questions,answered,correct,completed_at')
-          .eq('user_id', userId).eq('source', 'cbt')
-          .order('completed_at', { ascending: false }).order('id', { ascending: false }).limit(1);
-        if (request !== generation) return;
-        if (response.error) throw response.error;
-        var row = response.data && response.data[0];
         if (!row) { reset(); empty.hidden = false; return; }
         if (!valid(row)) throw new Error('Invalid result');
+        document.getElementById('resultLegacyNote').hidden = !!accountResult;
+        document.getElementById('resultReviewUnavailable').hidden = !accountResult;
         show(row);
         // Self-serve papers can change titles without a site rebuild. A title failure
         // must never hide an otherwise valid saved result.

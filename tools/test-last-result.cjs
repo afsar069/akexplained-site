@@ -61,7 +61,7 @@ async function fixture(page, options = {}) {
           eq(key, value) { query.filters.push([key, value]); return this; },
           order(key, options) { query.order.push([key, options]); return this; },
           limit(n) { query.limit = n; return this; },
-          gt() { return this; }, lte() { return this; }, in() { return this; },
+          not() { return this; }, gt() { return this; }, lte() { return this; }, in() { return this; },
           maybeSingle() { single = true; return this; },
           then(resolve, reject) {
             window.__queries.push(query);

@@ -53,7 +53,7 @@ async function context(browser, uid='student-a', paidOpen=false) {
         const q={table,filters:[]};
         const builder={
           select(){return this;}, eq(k,v){q.filters.push([k,v]);return this;},
-          gt(){return this;},lte(){return this;},in(){return this;},order(){return this;},limit(){return this;},
+          not(){return this;},gt(){return this;},lte(){return this;},in(){return this;},order(){return this;},limit(){return this;},
           maybeSingle(){q.single=true;return this;},single(){q.single=true;return this;},
           insert(v){q.insert=v;return this;},
           then(a,b){return window.fakeDb(q).then(a,b);}
