@@ -32,10 +32,17 @@ function rebuild() {
     fs.mkdirSync(path.dirname(dest),{recursive:true})
     fs.copyFileSync(path.join(root,file),dest)
   }
+  const picture = read(regular).match(/src="(\/assets\/articles\/editor\/[\w-]+\.webp)"/)[1]
+  fs.mkdirSync(path.dirname(path.join(work,picture)),{recursive:true})
+  fs.copyFileSync(path.join(source,picture),path.join(work,picture))
   fs.symlinkSync(path.join(root,'node_modules'),path.join(work,'node_modules'),'dir')
   for (const slug of [regular,age]) fs.writeFileSync(path.join(work,article(slug)),read(slug))
   execFileSync(process.execPath,[path.join(root,'node_modules/@11ty/eleventy/cmd.cjs'),'--quiet'],{cwd:work})
   output=path.join(work,'_site')
+  const bytes = fs.readFileSync(path.join(output,picture))
+  assert(bytes.length <= 200*1024 && bytes.toString('ascii',8,12)==='WEBP')
+  const page = fs.readFileSync(path.join(output,'notes',regular,'index.html'),'utf8')
+  assert(page.includes(picture) && page.includes('Edited caption') && page.includes('Portrait reference'))
   for (const slug of [regular,age]) {
     const html=fs.readFileSync(path.join(output,article(slug).replace('.md','.html')),'utf8')
     assert(html.includes(slug===regular?'Second revision. First revision.':'Age revision.'))
@@ -49,7 +56,7 @@ function commit(message) {
 }
 function github(req, body) {
   const file = new URL(req.url,'http://localhost').pathname.split('/contents/')[1]
-  assert.match(file,/^notes\/(ages\/)?[a-z0-9-]+\/index\.md$/)
+  assert.match(file,/^(notes\/(ages\/)?[a-z0-9-]+\/index\.md|assets\/articles\/editor\/[a-f0-9-]+\.webp)$/)
   const dest = path.join(source,file)
   if (race && req.method==='PUT') {
     race=false
@@ -160,9 +167,17 @@ async function start() {
     await page.waitForSelector('.ProseMirror')
   }
   const change=async (page,text)=>{
-    await page.focus('.ProseMirror')
+    await page.bringToFront()
+    await page.locator('.ProseMirror').focus()
     await page.keyboard.press('Control+Home')
+    // The browser selection can move asynchronously after an image dialog closes.
+    await page.waitForFunction(() => {
+      const sel = window.getSelection()
+      return sel.isCollapsed && sel.anchorOffset === 0 &&
+        document.querySelector('.ProseMirror > p').contains(sel.anchorNode)
+    })
     await page.keyboard.insertText(text)
+    await page.waitForFunction(t => document.querySelector('.ProseMirror > p').textContent.startsWith(t), text.trim())
     await page.click('#arReview')
     await page.waitForSelector('#arPreviewCard')
     assert((await page.innerText('#arPvBody')).includes(text.trim()))
@@ -198,6 +213,20 @@ async function start() {
   assert.equal(await call(page,{...update,action:'publish',replace:false}),409)
   assert.equal(read(regular),original)
   await change(other,'My unsaved edit. ')
+  await page.bringToFront()
+  await page.click('#arManage')
+  await page.locator('#arGrid button').first().click()
+  await page.fill('#arCaption','Edited caption')
+  await page.click('#arApplyPhoto')
+  await page.click('#arManage')
+  await page.locator('#arGrid button').last().click()
+  await page.setInputFiles('#arPhoto',path.join(root,'assets/logo.png'))
+  await page.fill('#arAlt','Test image')
+  await page.fill('#arCaption','Local upload test')
+  await page.waitForSelector('#arAttribution:visible')
+  await page.check('#arConfirmCredit')
+  await page.click('#arApplyPhoto')
+  await page.waitForSelector('#arImageDialog',{state:'hidden'})
   await change(page,'First revision. ')
   await save(page)
   assert(read(regular).includes('First revision.'))
@@ -215,6 +244,11 @@ async function start() {
   const reopened=await next
   await reopened.waitForSelector('.ProseMirror')
   assert((await reopened.innerText('.ProseMirror')).includes('Second revision.'))
+  await reopened.click('#arManage')
+  await reopened.locator('#arGrid button').first().click()
+  assert.equal(await reopened.inputValue('#arCaption'),'Edited caption')
+  assert.equal(await reopened.inputValue('#arSourceLabel'),'Portrait reference')
+  await reopened.click('#arImageCancel')
   await other.click('#arReview')
   assert(await other.isHidden('#arGo'))
   assert(await other.isVisible('#arConflict'))
@@ -240,7 +274,7 @@ async function start() {
   assert(!read(age).includes('Race edit.'))
   assert(read(age).includes('Concurrent change.'))
   await page.screenshot({path:path.join(os.tmpdir(),'editor-conflict.png')})
-  assert.equal(git('rev-list','--count','HEAD'),'5')
+  assert.equal(git('rev-list','--count','HEAD'),'6')
   assert.deepEqual(failures,[])
   console.log('Age update, reload and concurrent conditional PUT passed')
 }

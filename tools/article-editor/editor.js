@@ -6,6 +6,7 @@ import {gapCursor} from 'prosemirror-gapcursor'
 import {baseKeymap, toggleMark, setBlockType, wrapIn, lift} from 'prosemirror-commands'
 import {splitListItem, liftListItem, wrapInList, sinkListItem} from 'prosemirror-schema-list'
 import {createElement, Bold, Italic, Underline, Strikethrough, Undo2, Redo2, Link, Unlink, List, ListOrdered, Quote, Image, Table, RemoveFormatting} from 'lucide'
+import {imageManager} from './images.js'
 import {schema, clean, openBody, readField, updateFields} from './format.js'
 
 const el = id => document.getElementById(id)
@@ -13,7 +14,8 @@ const {nodes, marks} = schema
 const toolbar = el('arTools'), dialog = el('arInsert')
 const title = el('arTitle'), desc = el('arDesc'), outline = el('arOutline')
 const controls = []
-let view, model, header, api, mode, timer
+let view, model, header, api, timer
+const images = imageManager(() => view, () => api, status)
 
 function status(text, error = false) {
   el('arStatus').textContent = text
@@ -34,11 +36,12 @@ function focusMode(on) {
 }
 el('arExpand').onclick = () => focusMode(!el('arWriter').classList.contains('focused'))
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !dialog.open && view) focusMode(false)
+  if (event.key === 'Escape' && !document.querySelector('dialog[open]') && view) focusMode(false)
 })
 window.addEventListener('resize', () => { if (view) resize() })
 
 function refresh() {
+  images.refresh()
   const {doc} = view.state
   const count = doc.textBetween(0, doc.content.size, ' ').match(/\S+/g)?.length || 0
   el('arCount').textContent = count.toLocaleString() + (count === 1 ? ' word' : ' words')
@@ -156,12 +159,12 @@ divider()
 function insert(kind) {
   return (state,dispatch) => {
     if (kind !== 'link') {
-      const replacePicture = state.selection.node?.type === nodes.figure
+      const replacePicture = images.isPicture(state.selection.node)
       if (!state.selection.empty && !replacePicture) return false
       if (inside(nodes.table) || inside(nodes.list_item) || inside(nodes.blockquote)) return false
     }
     if (kind === 'link' && (!state.selection.$from.parent.inlineContent || !state.selection.$from.sameParent(state.selection.$to))) return false
-    if (dispatch) openDialog(kind)
+    if (dispatch) kind === 'link' ? openLink() : images.open()
     return true
   }
 }
@@ -198,70 +201,32 @@ function linkRange() {
   })
   return range
 }
-function openDialog(kind) {
-  mode = kind
-  const image = kind === 'image'
-  dialog.querySelector('form').reset()
-  const replacing = view.state.selection.node?.type === nodes.figure
-  dialog.querySelector('h2').textContent = image ? (replacing ? 'Replace picture and caption' : 'Insert picture') : 'Add or edit a link'
+function openLink() {
   dialog.querySelector('p').textContent = ''
-  el('arFileRow').hidden = el('arCaptionRow').hidden = !image
-  el('arLinkRow').hidden = image
-  el('arPhoto').required = image
-  el('arHref').required = !image
-  el('arLabel').textContent = image ? 'Describe the picture for screen readers' : 'Link text'
-  if (!image) {
-    const {from,to,href} = linkRange()
-    el('arText').value = view.state.doc.textBetween(from,to)
-    el('arHref').value = href || ''
-  }
+  dialog.querySelector('h2').textContent = 'Add or edit a link'
+  const {from,to,href} = linkRange()
+  el('arText').value = view.state.doc.textBetween(from,to)
+  el('arHref').value = href || ''
   dialog.showModal()
 }
 el('arCancel').onclick = () => dialog.close()
 dialog.onclose = () => view.focus()
-dialog.querySelector('form').onsubmit = async event => {
+dialog.querySelector('form').onsubmit = event => {
   event.preventDefault()
   const label = el('arText').value.trim()
-  const submit = dialog.querySelector('[type=submit]')
+  const {tr,doc} = view.state
   const error = dialog.querySelector('p')
-  if (!label) {error.textContent = 'Enter a description or link text.'; return}
-  try {
-    const {doc} = view.state
-    let tr = view.state.tr
-    if (mode === 'link') {
-      const href = el('arHref').value.trim()
-      if (!/^(https?:\/\/[^/]|\/(?!\/)|#|mailto:)/i.test(href) || /[\s<>"\\]/.test(href))
-        throw Error('Use a website address, a local path, a section link or mailto:.')
-      const {from,to} = linkRange()
-      if (doc.textBetween(from,to) !== label) tr.insertText(label,from,to)
-      tr.addMark(from,from+label.length,marks.link.create({href}))
-    } else {
-      submit.disabled = el('arCancel').disabled = true
-      dialog.oncancel = e => e.preventDefault()
-      error.textContent = 'Preparing picture…'
-      const img = await api.toWebp(el('arPhoto').files[0])
-      if (img.bytes > 200 * 1024) throw Error('Choose a smaller picture.')
-      const src = '/assets/articles/editor/' + crypto.randomUUID() + '.webp'
-      api.images[src] = img
-      const figure = document.createElement('figure')
-      figure.className = 'article-illustration'
-      const photo = document.createElement('img')
-      photo.setAttribute('src',src)
-      Object.assign(photo,{alt:label,width:img.w,height:img.h,loading:'lazy',decoding:'async'})
-      figure.append(photo)
-      const caption = el('arCaption').value.trim()
-      if (caption) {
-        const text = document.createElement('figcaption')
-        text.textContent = caption
-        figure.append(text)
-      }
-      tr = view.state.tr
-      tr.replaceSelectionWith(nodes.figure.create({html:figure.outerHTML}))
-    }
-    view.dispatch(tr.scrollIntoView())
-    dialog.close()
-  } catch (e) {error.textContent = e.message}
-  finally {submit.disabled = el('arCancel').disabled = false; dialog.oncancel = null}
+  if (!label) {error.textContent = 'Enter link text.'; return}
+  const href = el('arHref').value.trim()
+  if (!/^(https?:\/\/[^/]|\/(?!\/)|#|mailto:)/i.test(href) || /[\s<>"\\]/.test(href)) {
+    error.textContent = 'Use a website address, a local path, a section link or mailto:.'
+    return
+  }
+  const {from,to} = linkRange()
+  if (doc.textBetween(from,to) !== label) tr.insertText(label,from,to)
+  tr.addMark(from,from+label.length,marks.link.create({href}))
+  view.dispatch(tr.scrollIntoView())
+  dialog.close()
 }
 
 function pictures(container) {
@@ -325,6 +290,7 @@ function load(content, read, callbacks) {
     el('arWriter').hidden = false
     view = new EditorView(el('arCanvas'),{
       state,attributes:{class:'article article--notes',role:'textbox','aria-label':'Article body','aria-multiline':'true',spellcheck:'true'},
+      handleClickOn: images.click,
       nodeViews:{figure(node) {
         const dom = nodes.figure.spec.toDOM(node)
         pictures(dom)

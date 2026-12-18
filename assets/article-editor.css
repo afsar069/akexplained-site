@@ -60,3 +60,60 @@ body:has(#arWriter.focused){overflow:hidden}
 #arPreviewCard .article{max-width:760px;overflow-wrap:anywhere}
 #arWriter .writer-scroll{min-height:0}
 #arInsert [hidden]{display:none}
+
+/* Image library and picture details are confined to the article form. */
+#arCanvas .writer-picture:has(img) {cursor:pointer}
+#arCanvas .writer-picture:has(img):hover figure {outline:2px solid var(--teal);outline-offset:3px}
+#arCanvas .writer-picture:has(.article-illustration--float) ~ :is(h2,h3) {clear:both}
+#arCanvas .ProseMirror::after {content:"";clear:both;display:block}
+#arManage {white-space:nowrap}
+.pic-dialog {margin:auto;color:var(--ink);border:none;border-radius:16px;width:min(880px,95vw);padding:0;max-height:92dvh;overscroll-behavior:contain}
+.pic-dialog::backdrop {background:#10243daa}
+.pic-dialog [hidden] {display:none}
+.pic-dialog :is(header,footer) {display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;background:white;padding:14px 22px;z-index:1}
+.pic-dialog header {top:0;border-bottom:1px solid var(--border)}
+.pic-dialog footer {bottom:0;flex-wrap:wrap;border-top:1px solid var(--border)}
+.pic-dialog h2 {font:700 22px var(--serif);margin:0}
+.pic-dialog button,.pic-dialog summary {cursor:pointer;font:600 16px var(--sans)}
+.pic-dialog button:not(.btn) {color:var(--teal-dark);background:none;border:0;padding:8px 0}
+.pic-dialog button:disabled {opacity:.5;cursor:default}
+.pic-dialog #arRemovePhoto,.pic-dialog #arImageError {color:#9a3021}
+#arImageError {flex-basis:100%;font-size:15px;margin:0}
+#arImageError:empty {display:none}
+#arApplyPhoto {margin-left:auto}
+.pic-columns {display:grid;grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);gap:24px;padding:20px 24px}
+.pic-panel {min-width:0}
+.pic-frame {background:#f1f4f5;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;text-align:center;min-height:140px;overflow:hidden}
+.pic-frame img {display:block;height:auto;width:100%;max-height:36vh;object-fit:contain}
+.pic-dialog .small {color:var(--body);font-size:14px;margin:8px 0;line-height:1.45}
+.pic-dialog .field {margin:0 0 10px;font-size:15px}
+.pic-dialog .field :is(input,textarea,select) {font:400 16px/1.35 var(--sans);padding:8px;width:100%;margin:4px 0 0}
+.pic-dialog #arCredits {border-block:1px solid var(--border);padding:10px 0}
+.pic-dialog summary {color:var(--teal-dark)}
+.pic-dialog details[open] summary {margin-bottom:12px}
+#arAttribution {padding:10px 12px;background:var(--cream);font-size:15px}
+#arOldCredit {font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+#arGallery > p {padding:4px 22px}
+#arGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:14px;padding:12px 22px 22px}
+#arGrid button {display:grid;gap:8px;align-content:start;text-align:left;padding:10px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}
+#arGrid button:hover {background:var(--teal-soft);border-color:var(--teal)}
+#arGrid img {height:130px;object-fit:contain;width:100%;background:#f1f4f5;border-radius:7px}
+#arGrid span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(max-width:720px){
+  .pic-columns {grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
+  .pic-dialog :is(header,footer) {padding:10px 14px}
+  .pic-frame img {max-height:24vh}
+  .pic-dialog h2 {font-size:19px}
+  #arWriter .writer-head {gap:5px}
+  #arWriter .writer-head :is(button,select) {font-size:14px;padding:5px;min-width:0}
+  #arOutline {flex:1}
+  #arImageDialog footer button {font-size:14px;padding:8px}
+}
+.pic-dialog .field textarea {min-height:64px;resize:vertical;field-sizing:content;max-height:150px}
+.pic-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pic-dialog .pic-layout {margin-top:20px}
+.pic-dialog .pic-panel {align-self:start}
+@media (min-width:721px) and (min-height:800px) {
+  .pic-dialog .pic-panel {position:sticky;top:90px}
+}
+#arCanvas .writer-picture {white-space:normal}

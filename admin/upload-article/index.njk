@@ -50,6 +50,7 @@ permalink: /admin/upload-article/index.html
       <div class="writer-head">
         <select id="arOutline" aria-label="Jump to a section"></select>
         <span id="arCount"></span>
+        <button type="button" id="arManage">Images</button>
         <button type="button" id="arExpand">Focus mode</button>
       </div>
       <div id="arTools" role="group" aria-label="Formatting"></div>
@@ -72,15 +73,70 @@ permalink: /admin/upload-article/index.html
     <dialog id="arInsert">
       <form>
         <h2></h2>
-        <label class="field" id="arFileRow">Picture<input id="arPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
-        <label class="field" id="arLinkRow">Web address<input id="arHref" placeholder="https:// or /notes/…"></label>
-        <label class="field"><span id="arLabel"></span><input id="arText" required></label>
-        <label class="field" id="arCaptionRow">Caption (optional)<input id="arCaption"></label>
+        <label class="field">Web address<input id="arHref" required placeholder="https:// or /notes/…"></label>
+        <label class="field">Link text<input id="arText" required></label>
         <p role="alert"></p>
         <div class="writer-start">
           <button type="button" class="btn btn-ghost" id="arCancel">Cancel</button>
           <button class="btn" type="submit">Insert</button>
         </div>
+      </form>
+    </dialog>
+    <dialog id="arGallery" class="pic-dialog" aria-labelledby="galleryTitle">
+      <header><h2 id="galleryTitle">Article images</h2><button type="button" id="arGalleryClose">Close</button></header>
+      <p class="small">Choose an image to edit it. To add one, place the cursor in the article and choose Image in the toolbar.</p>
+      <div id="arGrid"></div>
+    </dialog>
+    <dialog id="arImageDialog" class="pic-dialog" aria-labelledby="arPictureTitle">
+      <form>
+        <header><h2 id="arPictureTitle">Insert image</h2><button type="button" id="arImageCancel">Cancel</button></header>
+        <div class="pic-columns">
+          <div class="pic-panel">
+            <div class="pic-frame">
+              <img id="arPicturePreview" alt="" hidden>
+              <span id="arPictureEmpty">Choose a picture to preview it here.</span>
+            </div>
+            <p id="arDimensions" class="small" role="status"></p>
+            <label class="field"><span id="arChoose">Choose picture</span><input id="arPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <p class="small">JPG, PNG or WebP. New images are saved as WebP up to 200 KB.</p>
+            <button type="button" id="arRestorePhoto" hidden>Keep original image</button>
+            <label class="field pic-layout">Layout
+              <select id="arLayout">
+                <option value="full">Full width</option>
+                <option value="left">Left with text</option>
+                <option value="right">Right with text</option>
+                <option value="left-small">Small portrait on the left</option>
+                <option value="right-small">Small portrait on the right</option>
+              </select>
+            </label>
+            <p class="small" id="arLayoutHint"></p>
+          </div>
+          <div class="pic-fields">
+            <label class="field">Alt text<textarea id="arAlt" rows="2" required placeholder="Describe what the picture shows"></textarea></label>
+            <label class="field">Caption<textarea rows="2" id="arCaption" placeholder="Text below the picture"></textarea></label>
+            <details id="arCredits">
+              <summary>Credit, source and licence</summary>
+              <label class="field">Image credit<input id="arCredit" placeholder="Artist, photographer or collection"></label>
+              <label class="field">Source link<input type="url" id="arSource" placeholder="https://"></label>
+              <div class="pic-pair">
+                <label class="field">Source label<input id="arSourceLabel" placeholder="Source"></label>
+                <label class="field">Licence<input id="arLicence" placeholder="Licence name"></label>
+              </div>
+              <label class="field">Licence link<input type="url" id="arLicenceUrl" placeholder="https://"></label>
+              <label class="field">Additional note<input id="arImageNote" placeholder="Changes or other attribution details"></label>
+            </details>
+            <div id="arAttribution" hidden>
+              <p class="small">Check the original caption and credits before changing the picture or its attribution.</p>
+              <blockquote id="arOldCredit"></blockquote>
+              <label><input type="checkbox" id="arConfirmCredit"> I checked the credit and licence for this image.</label>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <p role="alert" id="arImageError"></p>
+          <button type="button" id="arRemovePhoto">Remove from article</button>
+          <button type="submit" class="btn" id="arApplyPhoto">Insert image</button>
+        </footer>
       </form>
     </dialog>
     <details class="authcard" id="arImport">

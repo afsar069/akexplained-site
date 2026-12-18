@@ -108,11 +108,11 @@
           ctx.clearRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
           canvas.toBlob(function (blob) {
-            if (!blob) return reject(new Error('This picture could not be read.'));
+            if (!blob || blob.type !== 'image/webp') return reject(new Error('This picture could not be read.'));
             if (blob.size <= IMG_MAX_BYTES) return done(blob, w, h);
             qi++;
             if (qi >= qualities.length) { qi = 0; si++; }
-            if (si >= scales.length) return done(blob, w, h);   // sabse chhota jo ban saka
+            if (si >= scales.length) return reject(new Error('Choose a smaller image. The limit is 200 KB after compression.'));
             attempt();
           }, 'image/webp', qualities[qi]);
         }
@@ -423,7 +423,7 @@
   }
 
   function head(path) {
-    if (state.images[path]) return Promise.resolve({path: path, ok:false});
+    if (state.images[path]) return Promise.resolve({path: path, ok:!!state.images[path].saved});
     return fetch(path, { method: 'GET', cache: 'no-store' })
       .then(function (r) { return { path: path, ok: r.ok, status: r.status }; })
       .catch(function () { return { path: path, ok: false, status: 0 }; });
@@ -451,7 +451,7 @@
       return;
     }
     if (!state.body.trim()) bad('Write the article before publishing.');
-    if (Object.keys(state.images).filter(function (path) { return state.body.includes(path); }).length > 10)
+    if (Object.keys(state.images).filter(function (path) { return !state.images[path].saved && state.body.includes(path); }).length > 10)
       bad('You can add up to 10 new pictures at a time.');
 
     if (f.title) ok('Title: <strong>' + esc(f.title) + '</strong>');
@@ -595,7 +595,7 @@
         : (fixable ? '<span class="arpic-wait">No picture chosen yet</span>'
                    : '<span class="arpic-bad">This address is not a .webp file inside /assets/, so it cannot be added here. Change the address in the article, or ask Claude.</span>');
       return '<li><code>' + esc(p) + '</code>' + status +
-        (fixable ? '<input type="file" accept="image/*" data-pic="' + i + '">' : '') + '</li>';
+        (fixable && !got ? '<input type="file" accept="image/*" data-pic="' + i + '">' : '') + '</li>';
     }).join('');
 
     Array.prototype.forEach.call(list.querySelectorAll('input[data-pic]'), function (input) {
@@ -697,7 +697,7 @@
           replace: state.exists && el('arReplace').checked,
           // sirf wahi tasveerein jinka pata is article me sach me likha hai
           images: Object.keys(state.images)
-            .filter(function (p) { return state.content.indexOf(p) !== -1; })
+            .filter(function (p) { return !state.images[p].saved && state.content.indexOf(p) !== -1; })
             .map(function (p) { return { path: p, data: state.images[p].data }; })
         })
       });
@@ -730,7 +730,7 @@
       el('arReplace').checked = true;
       hide(el('arGo'));
       Object.keys(state.images).forEach(function (path) {
-        if (state.content.includes(path)) delete state.images[path];
+        if (state.content.includes(path)) state.images[path].saved = true;
       });
       if (visual) editor.status('Saved. The website is rebuilding.');
       done(true, '', r.data);
