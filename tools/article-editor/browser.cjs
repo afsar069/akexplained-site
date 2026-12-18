@@ -18,9 +18,11 @@ async function test() {
       const request = route.request(), {pathname} = new URL(request.url())
       if (pathname === '/functions/v1/publish-article') {
         const input = request.postDataJSON()
-        if (input.action === 'read') return route.fulfill({json:{ok:true,content:source}})
+        if (input.action === 'read') return input.slug === 'age-of-chaucer'
+          ? route.fulfill({json:{ok:true,content:source,version:'a'.repeat(40)}})
+          : route.fulfill({status:404,json:{code:'article_missing'}})
         submissions.push(input)
-        return route.fulfill({json:{ok:true,replaced:true}})
+        return route.fulfill({json:{ok:true,replaced:true,version:"b".repeat(40)}})
       }
       if (request.resourceType()==='script' && !/\/(upload-article|article-editor|markdown-it-14.3.3)\.js$/.test(pathname))
         return route.fulfill({body:'',contentType:'application/javascript'})
@@ -61,7 +63,7 @@ async function test() {
     await get('#arButton').click()
     await get('#arDoneTitle').waitFor()
     const sent = submissions[0]
-    assert(sent.replace && sent.folder==='ages' && sent.slug==='age-of-chaucer')
+    assert(sent.version === 'a'.repeat(40) && sent.action === 'update' && sent.replace && sent.folder==='ages' && sent.slug==='age-of-chaucer')
     assert(sent.content.includes('<u>') && sent.content.includes('**'))
     assert.equal(sent.content.split('## The world')[1],source.split('## The world')[1])
     await page.goto(url+'?new=1')

@@ -78,7 +78,6 @@
     exists: false,     // is pate par pehle se article hai?
     blocking: 0,       // kitne check rok rahe hain
     images: {},        // gayab tasveer ka pata -> {data, bytes, w, h} (WebP me badla hua)
-    editing: ''        // kis article ko sudhar rahe hain (khali = naya)
   };
 
   /* ---------- tasveerein ----------
@@ -170,6 +169,33 @@
   }
 
   var editor = window.articleEditor;
+  var versions = new Map(), conflicts = new Map();
+  var ownerId;
+
+  function validVersion(value) {
+    return typeof value === 'string' && /^[0-9a-f]{40}$/.test(value);
+  }
+
+  function syncConflict() {
+    var reason = conflicts.get(pageUrl());
+    el('arConflict').hidden = !reason;
+    if (!reason) return false;
+    el('arConflictReason').textContent = reason;
+    el('arLatest').href = '/admin/upload-article/?edit=' + encodeURIComponent(slug()) +
+      (folder() ? '&folder=' + encodeURIComponent(folder()) : '');
+    hide(el('arGo'));
+    return true;
+  }
+
+  function downloadCopy() {
+    var text = visual ? editor.serialize() : el('arPaste').value;
+    if (!text) return;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], {type:'text/markdown;charset=utf-8'}));
+    a.download = slug() + '-my-edits.md';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 30000);
+  }
   var visual = false, dirty = false, pending = false, revision = 0;
 
   function invalidate() {
@@ -332,20 +358,38 @@
   function updateUrl() {
     var note = el('arUrlPreview');
     var s = slug();
+    syncConflict();
     if (!note) return;
     if (!s) { note.innerHTML = '<strong>Web address:</strong> not set yet.'; return; }
     note.innerHTML = '<strong>Web address:</strong> akexplained.com' + esc(pageUrl());
   }
 
-  /* Is pate par pehle se article hai? Ye page live site par hi chalta hai,
-     isliye seedha us page ko maang kar dekh lete hain. */
-  function checkExists() {
-    if (state.editing === pageUrl()) return Promise.resolve(true);
-    var s = slug();
-    if (!s) return Promise.resolve(false);
-    return fetch(pageUrl(), { method: 'GET', cache: 'no-store' })
-      .then(function (r) { return r.ok; })
-      .catch(function () { return false; });   // padh na sake to "naya" maan lo; function wahan rok dega
+  // Pin the version on first contact, including imports that target an existing URL.
+  // A later preview must never silently adopt a different version.
+  async function readArticle(name, kind) {
+    var cfg = window.AK_SUPABASE || {};
+    var s = await window.akAuth.session();
+    if (!s || !s.access_token || !s.user || s.user.id !== ownerId) throw Error('Sign in again with the original account.');
+    var res = await fetch(cfg.url + '/functions/v1/publish-article', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + s.access_token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'read', folder: kind, slug: name })
+    });
+    var data = await res.json();
+    if (res.status === 404 && data.code === 'article_missing') return null;
+    if (!res.ok || !data.ok || !data.content) throw Error(data.error || 'Could not open this article.');
+    if (!validVersion(data.version)) throw Error('The update service needs a newer version. Please try again later.');
+    return data;
+  }
+
+  async function checkExists() {
+    var url = pageUrl();
+    if (versions.has(url)) return true;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug())) return false;
+    var article = await readArticle(slug(), folder());
+    if (!article) return false;
+    if (!versions.has(url)) versions.set(url, article.version);
+    return true;
   }
 
   /* ---------- the checks ---------- */
@@ -526,6 +570,11 @@
 
       list.innerHTML = out.join('') + extra.join('');
       afterChecks();
+    }).catch(function (error) {
+      if (version !== revision) return;
+      bad(esc(error.message || 'Could not check this article. Check the preview again.'));
+      list.innerHTML = out.join('');
+      afterChecks();
     });
   }
 
@@ -569,6 +618,7 @@
   }
 
   function afterChecks() {
+    if (syncConflict()) return;
     var go = el('arGo');
     var btn = el('arButton');
     var sum = el('arSummary');
@@ -619,7 +669,7 @@
   /* ---------- publishing ---------- */
 
   function publish(auth) {
-    if (pending || state.blocking || el('arButton').disabled) return;
+    if (syncConflict() || pending || state.blocking || el('arButton').disabled) return;
     if (state.exists && !el('arReplace').checked) {
       el('arError').textContent = 'Tick the replace box to confirm this update.';
       show(el('arError'));
@@ -634,16 +684,17 @@
     var cfg = window.AK_SUPABASE || {};
     return auth.session().then(function (s) {
       var token = s && s.access_token;
-      if (!token) throw new Error('Please log in again.');
+      if (!token || !s.user || s.user.id !== ownerId) throw new Error('Sign in again with the original account.');
       return fetch(cfg.url + '/functions/v1/publish-article', {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'publish',
+          action: state.exists ? 'update' : 'publish',
+          version: versions.get(pageUrl()),
           folder: folder(),
           slug: slug(),
           content: state.content,
-          replace: !!(el('arReplace') && el('arReplace').checked),
+          replace: state.exists && el('arReplace').checked,
           // sirf wahi tasveerein jinka pata is article me sach me likha hai
           images: Object.keys(state.images)
             .filter(function (p) { return state.content.indexOf(p) !== -1; })
@@ -656,6 +707,15 @@
       });
     }).then(function (r) {
       if (btn) { btn.textContent = state.exists ? 'Update article' : 'Publish this article'; btn.disabled = false; }
+      if (r.status === 409) {
+        conflicts.set(pageUrl(), r.data.code === 'article_conflict' ? r.data.error :
+          'Another article was saved at this address. Your changes have not been published.');
+        syncConflict();
+        hide(el('arDone'));
+        if (visual) editor.status('A newer version is available. Your changes are still here.', true);
+        el('arConflict').scrollIntoView({block:'center'});
+        return;
+      }
       if (!r.ok || !r.data.ok) {
         var msg = r.data && r.data.error ? r.data.error : 'The article could not be published (' + r.status + ').';
         if (errBox) { errBox.textContent = msg; show(errBox); }
@@ -663,7 +723,8 @@
         return;
       }
       dirty = false;
-      state.editing = pageUrl();
+      if (validVersion(r.data.version)) versions.set(pageUrl(), r.data.version);
+      else conflicts.set(pageUrl(), 'Your article was saved. Reopen it before making another update.');
       state.exists = true;
       el('arSlug').readOnly = el('arFolder').disabled = true;
       el('arReplace').checked = true;
@@ -671,7 +732,7 @@
       Object.keys(state.images).forEach(function (path) {
         if (state.content.includes(path)) delete state.images[path];
       });
-      if (visual) editor.status('Published. The website is rebuilding.');
+      if (visual) editor.status('Saved. The website is rebuilding.');
       done(true, '', r.data);
     }).catch(function (e) {
       if (btn) { btn.textContent = state.exists ? 'Update article' : 'Publish this article'; btn.disabled = false; }
@@ -691,7 +752,7 @@
     if (!okay) {
       title.textContent = 'Not published';
       verdict.className = 'upverdict is-no';
-      verdict.textContent = 'The article was not published. Nothing on the website changed.';
+      verdict.textContent = 'The save was not confirmed. Check the article before trying again.';
       rep.innerHTML = row('no', esc(errMsg));
       hide(el('arCheckBtn'));
       showCopy('Publishing an article failed on /admin/upload-article/.\n\nAddress: ' + pageUrl() +
@@ -701,7 +762,7 @@
       return;
     }
 
-    title.textContent = 'Published';
+    title.textContent = 'Saved for publishing';
     verdict.className = 'upverdict is-ok';
     verdict.textContent = data.replaced
       ? 'Saved. This replaced the article that was there.'
@@ -718,17 +779,30 @@
     ]).join('');
     hide(el('arCopy'));
     var btn = el('arCheckBtn');
+    var note = el('arCheckNote');
+    note.textContent = '';
     show(btn);
-    btn.onclick = function () {
-      var note = el('arCheckNote');
+    btn.disabled = false;
+    btn.onclick = async function checkLive() {
+      btn.disabled = true;
       note.textContent = 'Looking…';
-      fetch(url, { method: 'GET', cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok
-          ? 'It is live. <a href="' + esc(url) + '">Open the article</a>'
-          : 'Not ready yet. The build takes a couple of minutes &mdash; wait a little and press again.';
-      }).catch(function () {
-        note.textContent = 'Could not check just now. Wait a little and press again.';
-      });
+      try {
+        var response = await fetch('/admin/articles/versions.json', {cache:'no-store'});
+        if (!response.ok) throw Error();
+        var built = await response.json();
+        if (btn.onclick !== checkLive) return;
+        if (!validVersion(data.version) || built[url] !== data.version) {
+          note.textContent = 'This saved version is not in the current build. Check again shortly or look for a newer update.';
+          return;
+        }
+        var page = await fetch(url, {cache:'no-store'});
+        if (!page.ok) throw Error();
+        if (btn.onclick === checkLive) note.innerHTML = 'This version is live. <a href="' + esc(url) + '">Open the article</a>';
+      } catch (_) {
+        if (btn.onclick === checkLive) note.textContent = 'Could not check just now. Wait a little and press again.';
+      } finally {
+        if (btn.onclick === checkLive) btn.disabled = false;
+      }
     };
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -756,39 +830,24 @@
      /admin/articles/ ka Edit button yahan ?edit=<slug>&folder=ages ke saath bhejta hai.
      Function se uska text wapas maangte hain (sirf admin ko milta hai), box me daal dete hain,
      replace tick kar dete hain — phir baaki sab wahi: checks, preview, Publish. */
-  function openForEdit(auth, slug, folder) {
+  function openForEdit(slug, folder) {
     var notice = el('arEditing');
-    var cfg = window.AK_SUPABASE || {};
     var url = '/notes/' + (folder ? folder + '/' : '') + slug + '/';
     hide(el('arStart')); hide(el('arImport'));
     if (notice) { notice.textContent = 'Opening ' + url + ' …'; show(notice); }
 
-    return auth.session().then(function (s) {
-      var token = s && s.access_token;
-      if (!token) throw new Error('Please log in again.');
-      return fetch(cfg.url + '/functions/v1/publish-article', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'read', folder: folder, slug: slug })
-      });
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (d) {
-        return { ok: res.ok, data: d };
-      });
-    }).then(function (r) {
-      if (!r.ok || !r.data.ok || !r.data.content) {
-        throw new Error((r.data && r.data.error) || 'That article could not be opened.');
-      }
+    return readArticle(slug, folder).then(function (data) {
+      if (!data) throw Error('There is no article at this address.');
+      versions.set(url, data.version);
       var fsel = el('arFolder');
       if (fsel) fsel.value = folder;
       var sbox = el('arSlug');
       if (sbox) sbox.value = slug;
-      state.editing = url;
       sbox.readOnly = fsel.disabled = true;
       show(el('arImport'));
       var paste = el('arPaste');
-      if (paste) paste.value = r.data.content;
-      setContent(r.data.content, slug + '.md');
+      if (paste) paste.value = data.content;
+      setContent(data.content, slug + '.md');
       var cb = el('arReplace');
       if (cb) cb.checked = true;
       if (notice) {
@@ -822,6 +881,8 @@
           }
           hide(notice);
           show(el('arBody'));
+          ownerId = s.user.id;
+          el('arDownload').onclick = downloadCopy;
           wireFile();
           var fsel = el('arFolder');
           if (fsel) fsel.addEventListener('change', function () { el('arReplace').checked = false; updateUrl(); if (state.content) runChecks(); });
@@ -845,7 +906,7 @@
           var want = (qs.get('edit') || '').trim().toLowerCase();
           var wantFolder = (qs.get('folder') || '').trim();
           if (want && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(want) && (wantFolder === '' || wantFolder === 'ages')) {
-            openForEdit(auth, want, wantFolder);
+            openForEdit(want, wantFolder);
           }
         }, function () { notice.textContent = 'You are not allowed to use this page.'; });
       });

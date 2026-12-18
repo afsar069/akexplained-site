@@ -13,7 +13,7 @@
 //
 // Browser se POST aata hai, admin ka login token Authorization me. action:
 //   "read"              ek published article ka text wapas (sudharne ke liye)
-//   "publish"           article + uski tasveerein
+//   "publish" / "update"   new article / revision-checked update, with pictures
 //   "publish-questions" ek free MCQ set ki file(s)
 //   "publish-daily"     ek chal rahe Daily quiz ki nayi file
 // Asli jaanch YAHAN hoti hai (browser ka code bypass ho sakta hai):
@@ -549,14 +549,14 @@ Deno.serve(async (req: Request) => {
   // (owner, 2026-11-26). Sirf padhna — kuch badalta nahi.
   if (action === "read") {
     const got = await gh("/repos/" + REPO + "/contents/" + repoPath + "?ref=" + BRANCH, repoToken);
-    if (got.status === 404) return json({ error: "There is no article at " + pageUrl + " yet." }, 404, origin);
-    if (!got.ok || typeof got.data.content !== "string") {
+    if (got.status === 404) return json({ code: "article_missing", error: "There is no article at " + pageUrl + " yet." }, 404, origin);
+    if (!got.ok || typeof got.data.content !== "string" || typeof got.data.sha !== "string") {
       const msg = typeof got.data.message === "string" ? got.data.message : "";
       return json({ error: "Could not read that article (" + got.status + "). " + msg }, 502, origin);
     }
-    return json({ ok: true, url: pageUrl, path: repoPath, content: fromBase64(got.data.content as string) }, 200, origin);
+    return json({ ok: true, url: pageUrl, path: repoPath, version: got.data.sha, content: fromBase64(got.data.content as string) }, 200, origin);
   }
-  if (action !== "publish") return json({ error: "That is not something this page can do." }, 400, origin);
+  if (action !== "publish" && action !== "update") return json({ error: "That is not something this page can do." }, 400, origin);
 
   const bytes = new TextEncoder().encode(content).length;
   if (bytes > MAX_BYTES) {
@@ -591,6 +591,20 @@ Deno.serve(async (req: Request) => {
     images.push({ path, site, data });
   }
 
+  // Compare the blob opened by this editor, never adopt a newer blob on retry.
+  function conflict(pictures: string[] = []) {
+    return json({
+      code: "article_conflict", url: pageUrl, images: pictures,
+      error: "This article changed after you opened it. Your changes have not been published.",
+    }, 409, origin);
+  }
+  if (action === "update" && !replace) {
+    return json({ error: "Confirm the replacement before updating." }, 400, origin);
+  }
+  if (replace && (typeof body.version !== "string" || !/^[0-9a-f]{40}$/.test(body.version))) {
+    return conflict();
+  }
+
   // 4. Pehle se hai? (replace karne ke liye uska sha chahiye)
   const existing = await gh(
     "/repos/" + REPO + "/contents/" + repoPath + "?ref=" + BRANCH, repoToken,
@@ -607,6 +621,7 @@ Deno.serve(async (req: Request) => {
     }, 502, origin);
   }
 
+  if (replace && sha !== body.version) return conflict();
   if (sha && !replace) {
     return json({
       error: "An article already lives at " + pageUrl + ". Tick the replace box if you want to put this file in its place.",
@@ -653,21 +668,29 @@ Deno.serve(async (req: Request) => {
       ...(sha ? { sha } : {}),
     }),
   });
+  // The conditional PUT also protects the interval after the initial check.
+  if (put.status === 409) return conflict(addedImages);
+  if (put.status === 422) {
+    const latest = await gh("/repos/" + REPO + "/contents/" + repoPath + "?ref=" + BRANCH, repoToken);
+    if ((latest.status === 404 && replace) || (latest.ok && latest.data.sha !== sha)) {
+      return conflict(addedImages);
+    }
+  }
   if (!put.ok) {
     const msg = typeof put.data.message === "string" ? put.data.message : "";
     return json({
       error: "The article could not be saved (" + put.status + "). " +
         (put.status === 401 || put.status === 403
           ? "The website key may be wrong, finished, or may not be allowed to write. Check it in GitHub and replace ARTICLE_REPO_TOKEN in Supabase."
-          : put.status === 409
-          ? "The website's files changed at the same moment. Please try once more."
           : msg),
     }, 502, origin);
   }
 
   const commit = (put.data.commit || {}) as Record<string, unknown>;
+  const saved = (put.data.content || {}) as Record<string, unknown>;
   return json({
     ok: true,
+    version: saved.sha,
     url: pageUrl,
     path: repoPath,
     replaced: Boolean(sha),

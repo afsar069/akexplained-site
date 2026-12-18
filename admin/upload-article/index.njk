@@ -153,6 +153,15 @@ permalink: /admin/upload-article/index.html
       </div>
     </div>
 
+    <section class="authcard" id="arConflict" hidden role="alert">
+      <h2>Update paused</h2>
+      <p id="arConflictReason"></p>
+      <p>Your edits are still here. Open the latest article in a new tab and copy your changes across. Keep this tab open until you finish.</p>
+      <a class="btn" id="arLatest" target="_blank" rel="noopener">Open latest article</a>
+      <button type="button" class="btn btn-ghost" id="arDownload">Download my text (.md)</button>
+      <p class="small">The download includes picture references. Keep your original picture files.</p>
+    </section>
+
     <div class="authcard" id="arGo" hidden>
       <h2>Publish</h2>
       <div class="formerror" id="arError" role="alert" hidden></div>
