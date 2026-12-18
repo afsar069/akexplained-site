@@ -1,8 +1,8 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-## Admin article editor • Phase 1
+## Admin article editor • Phase 2
 
-The owner wants editing inside Admin only. A site-wide Edit shortcut is deferred. The visual editor is built and tested locally on `feature/admin-visual-editor` at `9d66aa0f`. No deployment or live article update. Next verify the signed-in Admin preview and concurrent edit handling. See the [implementation, checks and remaining phases](admin-article-editor.md).
+Editing stays inside Admin. A public Edit shortcut is deferred. Phase 1 visual editing and Phase 2 signed-in local updates are verified on `feature/admin-visual-editor` at `9bac332b`. Concurrent saves now stop on conflicts and the live check verifies the build version. No production deployment or live article changes. Next development step is Phase 3 image management. Production release needs separate approval and the matching Edge Function. See [test evidence, release order and remaining phases](admin-article-editor.md).
 
 ## Current plan in My Account, December 17, 2026
 
