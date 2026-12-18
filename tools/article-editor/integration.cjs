@@ -55,8 +55,20 @@ function commit(message) {
   git('-c','user.name=Editor test','-c','user.email=editor@example.org','commit','-qm',message)
 }
 function github(req, body) {
-  const file = new URL(req.url,'http://localhost').pathname.split('/contents/')[1]
+  const url = new URL(req.url,'http://localhost')
+  if (url.pathname.endsWith('/commits')) {
+    const name = url.searchParams.get('path')
+    assert.equal(name,article(regular))
+    return Response.json(git('log','--format=%H','--',name).split('\n').map(sha=>({
+      sha,commit:{committer:{date:git('show','-s','--format=%cI',sha)}}
+    })))
+  }
+  const file = url.pathname.split('/contents/')[1]
   assert.match(file,/^(notes\/(ages\/)?[a-z0-9-]+\/index\.md|assets\/articles\/editor\/[a-f0-9-]+\.webp)$/)
+  const ref = url.searchParams.get('ref')
+  if (ref && /^[0-9a-f]{40}$/.test(ref)) {
+    return Response.json({sha:git('rev-parse',ref+':'+file),content:Buffer.from(git('show',ref+':'+file)+'\n').toString('base64')})
+  }
   const dest = path.join(source,file)
   if (race && req.method==='PUT') {
     race=false
@@ -168,9 +180,11 @@ async function start() {
   }
   const change=async (page,text)=>{
     await page.bringToFront()
+    // Let the editor finish restoring focus and selection after a dialog or save.
+    await page.waitForSelector('#arBody:not([inert])')
     await page.locator('.ProseMirror').focus()
+    await page.waitForTimeout(450)
     await page.keyboard.press('Control+Home')
-    // The browser selection can move asynchronously after an image dialog closes.
     await page.waitForFunction(() => {
       const sel = window.getSelection()
       return sel.isCollapsed && sel.anchorOffset === 0 &&
@@ -249,6 +263,17 @@ async function start() {
   assert.equal(await reopened.inputValue('#arCaption'),'Edited caption')
   assert.equal(await reopened.inputValue('#arSourceLabel'),'Portrait reference')
   await reopened.click('#arImageCancel')
+  assert.equal(await call(learner,{action:'article-history',slug:regular}),403)
+  assert.equal(await call(reopened,{action:'read-revision',slug:regular,revision:'0'.repeat(40)}),404)
+  await reopened.click('#openDrafts')
+  await reopened.waitForSelector('#revisionList .draft-row:nth-child(3)')
+  reopened.once('dialog',d=>d.accept())
+  await reopened.locator('#revisionList button').last().click()
+  await reopened.waitForSelector('#draftDialog',{state:'hidden'})
+  assert(!(await reopened.innerText('.ProseMirror')).includes('Second revision.'))
+  assert.equal(read(regular),latest)
+  assert(!await reopened.isChecked('#arReplace'))
+  console.log('Authorized history, unknown revision rejection and unpublished restore passed')
   await other.click('#arReview')
   assert(await other.isHidden('#arGo'))
   assert(await other.isVisible('#arConflict'))

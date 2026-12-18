@@ -42,6 +42,29 @@ permalink: /admin/upload-article/index.html
 
     <div class="authnotice" id="arEditing" role="status" hidden></div>
 
+    <div id="draftHome">
+      <div id="draftBar" hidden>
+        <span id="draftStatus" role="status">Drafts stay in this browser.</span>
+        <button type="button" id="saveDraft" disabled>Save draft</button>
+        <button type="button" id="openDrafts">Drafts &amp; history</button>
+      </div>
+    </div>
+    <dialog class="pic-dialog" id="draftDialog" aria-labelledby="draftTitle">
+      <header><h2 id="draftTitle">Drafts &amp; history</h2><button type="button" id="closeDrafts">Close</button></header>
+      <div class="draft-body">
+        <p class="small">Restore opens an unpublished copy. Review it before updating the website.</p>
+        <p id="draftError" role="alert"></p>
+        <h3>On this browser</h3>
+        <p class="small">Clearing site data removes these drafts and their pictures.</p>
+        <div id="draftList"></div>
+        <section id="publishedHistory" hidden>
+          <h3>Website history</h3>
+          <p class="small">Up to 20 recent versions of this article.</p>
+          <div id="revisionList"></div>
+        </section>
+      </div>
+    </dialog>
+
     <div class="writer-start" id="arStart">
       <button type="button" class="btn" id="arNew">New article</button>
       <a class="btn btn-ghost" href="/admin/articles/">Open an article</a>
@@ -252,6 +275,7 @@ permalink: /admin/upload-article/index.html
 <script src="/assets/markdown-it-14.3.3.js" defer></script>
 <script src="/assets/admin.js" defer></script>
 <script src="/assets/article-editor.js" defer></script>
+<script src="/assets/article-drafts.js" defer></script>
 <script src="/assets/upload-article.js" defer></script>
 </body>
 </html>

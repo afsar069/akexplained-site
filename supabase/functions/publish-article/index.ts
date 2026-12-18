@@ -545,10 +545,26 @@ Deno.serve(async (req: Request) => {
   const repoPath = "notes/" + (folder ? folder + "/" : "") + slug + "/index.md";
   const pageUrl = "/notes/" + (folder ? folder + "/" : "") + slug + "/";
 
+  // Offer only commits from this article's main-branch history, without author data.
+  let readRef = BRANCH;
+  if (action === "article-history" || action === "read-revision") {
+    const history = await gh("/repos/" + REPO + "/commits?sha=" + BRANCH +
+      "&path=" + encodeURIComponent(repoPath) + "&per_page=20", repoToken);
+    if (!history.ok || !Array.isArray(history.data)) {
+      return json({ error: "Could not load article history. Try again later." }, 502, origin);
+    }
+    const revisions = history.data.filter(item => /^[a-f0-9]{40}$/.test(item?.sha))
+      .map(item => ({ id: item.sha, date: item.commit?.committer?.date || "" }));
+    if (action === "article-history") return json({ ok: true, revisions }, 200, origin);
+    const chosen = revisions.find(item => item.id === body.revision);
+    if (!chosen) return json({ error: "Open history again to select an available version." }, 404, origin);
+    readRef = chosen.id;
+  }
+
   // READ: ek published article ka text wapas, taaki admin page par use sudhara ja sake
   // (owner, 2026-11-26). Sirf padhna — kuch badalta nahi.
-  if (action === "read") {
-    const got = await gh("/repos/" + REPO + "/contents/" + repoPath + "?ref=" + BRANCH, repoToken);
+  if (action === "read" || action === "read-revision") {
+    const got = await gh("/repos/" + REPO + "/contents/" + repoPath + "?ref=" + readRef, repoToken);
     if (got.status === 404) return json({ code: "article_missing", error: "There is no article at " + pageUrl + " yet." }, 404, origin);
     if (!got.ok || typeof got.data.content !== "string" || typeof got.data.sha !== "string") {
       const msg = typeof got.data.message === "string" ? got.data.message : "";

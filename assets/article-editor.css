@@ -117,3 +117,15 @@ body:has(#arWriter.focused){overflow:hidden}
   .pic-dialog .pic-panel {position:sticky;top:90px}
 }
 #arCanvas .writer-picture {white-space:normal}
+#draftBar:not([hidden]),.draft-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#draftBar {background:var(--teal-soft);padding:7px 14px;color:var(--teal-dark);font:500 14px var(--sans)}
+#draftBar button,#draftDialog .draft-row button {font:600 15px var(--sans);border:1px solid var(--border);border-radius:8px;background:white;padding:7px 10px;color:var(--teal-dark);cursor:pointer}
+#draftBar button:disabled {opacity:.55}
+#draftStatus,.draft-row div {flex:1;min-width:135px;overflow-wrap:anywhere}
+#draftError,#draftStatus.failed,#draftDialog .draft-row .discard {color:#993b25}
+#draftDialog {width:min(720px,94vw)}
+.draft-body {padding:0 22px 22px}
+.draft-body h3 {margin:20px 0 4px;color:var(--teal-dark)}
+.draft-row {border-top:1px solid var(--border);padding:14px 0}
+.draft-row small {display:block;color:var(--body);margin-top:4px}
+@media(max-width:520px){#draftStatus,.draft-row div {flex-basis:100%}#draftBar {padding:6px 10px;gap:5px}}

@@ -170,7 +170,46 @@
 
   var editor = window.articleEditor;
   var versions = new Map(), conflicts = new Map();
-  var ownerId;
+  var ownerId, drafts;
+  function setupDrafts(article) {
+    if (!window.articleDrafts || !ownerId) return;
+    drafts = window.articleDrafts({
+      owner: ownerId, article: article,
+      dirty: function () { return dirty; },
+      snapshot: function () {
+        var content = visual && !el('arImport').open ? editor.serialize() : el('arPaste').value;
+        if (!content) return null;
+        var images = {};
+        Object.keys(state.images).forEach(function (path) {
+          if (content.includes(path)) images[path] = state.images[path];
+        });
+        return { content:content, images:images, title:readFront(content).fields.title,
+          slug:slug(), folder:folder(), version:versions.get(pageUrl()) };
+      },
+      outdated: function (copy) { return copy.version && copy.version !== versions.get(pageUrl()); },
+      restore: function (copy, lockedUrl) {
+        if (!lockedUrl) {
+          el('arFolder').value = copy.folder;
+          el('arSlug').value = copy.slug;
+        }
+        state.images = copy.images;
+        el('arReplace').checked = false;
+        setContent(copy.content, '');
+        dirty = true;
+        if (visual) invalidate();
+        if (visual) editor.status('Restored as a draft. Check the preview before publishing.');
+      },
+      history: async function () {
+        return (await readArticle(slug(),folder(),'article-history')).revisions;
+      },
+      revision: async function (id) {
+        var data = await readArticle(slug(),folder(),'read-revision',id);
+        if (!data) return null;
+        return { content:data.content, images:{} };
+      }
+    });
+    if (state.content) drafts.ready(visual);
+  }
 
   function validVersion(value) {
     return typeof value === 'string' && /^[0-9a-f]{40}$/.test(value);
@@ -200,6 +239,7 @@
 
   function invalidate() {
     dirty = pending = true;
+    if (drafts) drafts.change();
     revision++;
     hide(el('arGo'));
     hide(el('arDone'));
@@ -250,6 +290,7 @@
       review: review, invalidate: invalidate, images: state.images, toWebp: toWebp
     });
     el('arImport').open = !visual;
+    if (drafts) drafts.ready(visual);
     if (!visual) fileError('This file cannot be opened visually. Your original text is below.');
     hide(el('arStart'));
 
@@ -283,7 +324,7 @@
 
   function wireFile() {
     window.addEventListener('beforeunload', function (event) {
-      if (dirty) { event.preventDefault(); event.returnValue = ''; }
+      if (dirty) { if (drafts) drafts.flush(); event.preventDefault(); event.returnValue = ''; }
     });
     el('arBack').onclick = function () {
       (visual ? el('arWriter') : el('arImport')).scrollIntoView({block:'start'});
@@ -291,7 +332,7 @@
     el('arNew').onclick = function () {
       setContent('---\nlayout: base.njk\ntitle: ""\ndescription: ""\n---\n\n', '');
       if (visual) {
-        invalidate();
+        hide(el('arGo')); hide(el('arChecksCard'));
         dirty = false;
         el('arTitle').focus();
       }
@@ -317,6 +358,7 @@
           if (dirty && !window.confirm('Replace your unpublished changes with this file?')) return;
           setContent(String(reader.result || ''), f.name);
           dirty = true;
+          if (drafts) drafts.change();
         };
         reader.onerror = function () { fileError('That file could not be read. Please try again.'); };
         reader.readAsText(f);
@@ -326,6 +368,7 @@
     if (paste) {
       paste.addEventListener('input', function () {
         dirty = true;
+        if (drafts) drafts.change();
         revision++;
         hide(el('arGo'));
         hide(el('arPreviewCard'));
@@ -366,17 +409,18 @@
 
   // Pin the version on first contact, including imports that target an existing URL.
   // A later preview must never silently adopt a different version.
-  async function readArticle(name, kind) {
+  async function readArticle(name, kind, action, id) {
     var cfg = window.AK_SUPABASE || {};
     var s = await window.akAuth.session();
     if (!s || !s.access_token || !s.user || s.user.id !== ownerId) throw Error('Sign in again with the original account.');
     var res = await fetch(cfg.url + '/functions/v1/publish-article', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + s.access_token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'read', folder: kind, slug: name })
+      body: JSON.stringify({ action: action || 'read', revision: id, folder: kind, slug: name })
     });
     var data = await res.json();
     if (res.status === 404 && data.code === 'article_missing') return null;
+    if (action === 'article-history' && res.ok && Array.isArray(data.revisions)) return data;
     if (!res.ok || !data.ok || !data.content) throw Error(data.error || 'Could not open this article.');
     if (!validVersion(data.version)) throw Error('The update service needs a newer version. Please try again later.');
     return data;
@@ -608,6 +652,8 @@
         if (mark) { mark.className = 'arpic-wait'; mark.textContent = 'Making it smaller…'; }
         toWebp(f).then(function (out) {
           state.images[path] = out;
+          dirty = true;
+          if (drafts) drafts.change();
           runChecks();
         }).catch(function (e) {
           if (mark) { mark.className = 'arpic-bad'; mark.textContent = (e && e.message) || 'That picture could not be used.'; }
@@ -723,6 +769,7 @@
         return;
       }
       dirty = false;
+      if (drafts) drafts.published(pageUrl());
       if (validVersion(r.data.version)) versions.set(pageUrl(), r.data.version);
       else conflicts.set(pageUrl(), 'Your article was saved. Reopen it before making another update.');
       state.exists = true;
@@ -848,6 +895,7 @@
       var paste = el('arPaste');
       if (paste) paste.value = data.content;
       setContent(data.content, slug + '.md');
+      setupDrafts(url);
       var cb = el('arReplace');
       if (cb) cb.checked = true;
       if (notice) {
@@ -856,6 +904,7 @@
       }
     }).catch(function (e) {
       show(el('arStart')); show(el('arImport'));
+      setupDrafts('');
       if (notice) notice.textContent = (e && e.message) || 'That article could not be opened.';
     });
   }
@@ -884,6 +933,11 @@
           ownerId = s.user.id;
           el('arDownload').onclick = downloadCopy;
           wireFile();
+          function addressChanged() {
+            if (state.content && drafts) { dirty = true; drafts.change(); }
+          }
+          el('arFolder').addEventListener('change', addressChanged);
+          el('arSlug').addEventListener('input', addressChanged);
           var fsel = el('arFolder');
           if (fsel) fsel.addEventListener('change', function () { el('arReplace').checked = false; updateUrl(); if (state.content) runChecks(); });
           var sbox = el('arSlug');
@@ -907,7 +961,7 @@
           var wantFolder = (qs.get('folder') || '').trim();
           if (want && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(want) && (wantFolder === '' || wantFolder === 'ages')) {
             openForEdit(want, wantFolder);
-          }
+          } else setupDrafts('');
         }, function () { notice.textContent = 'You are not allowed to use this page.'; });
       });
     });
