@@ -1,5 +1,23 @@
 # Accounts / database / auth — where things stand
 
+## Dashboard D4–D7, December 18, 2026
+
+Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
+
+- `supabase/migrations/20261218090000_dashboard_progress.sql` uses the current account, completed attempts after activation, answered slots and the original version's taxonomy. Activity counts repeat attempts. Distinct marks prefer the latest certified answer. The weekly function uses the existing continuity views. No new stored answers or changes to the all-time board.
+- `assets/dashboard.js` uses the combined response, falls back to the old data path if the function is missing, and retains the 10,000 detail limit with full daily rollups. The level message and profile fixes share the existing components.
+- Local production build, 162,345 internal links, `tools/test-dashboard-progress.mjs` in isolated PGlite, `tools/test-dashboard-session.mjs` in Chromium web and Android mode, header, Last Result and web practice checks passed. Synthetic data included the India cutoff, mixed records and 10,006 answers. No live writes or physical phone testing.
+- Verify the final browser checks. After owner approval, apply the migration, verify the signed-in and anonymous permissions, then publish the web change. Production is still on #430.
+
+## Dashboard results and notifications live, December 18, 2026
+
+[PR #430](https://github.com/afsar069/akexplained-site/pull/430) on `fix/dashboard-result-and-bell` merged as [24a19521](https://github.com/afsar069/akexplained-site/commit/24a195211c10ddefc8b18c736783636a70438666). [Last Result](https://akexplained.com/dashboard/last-result/) opens the newest completed CBT with at least one answer across account and older saved results (D3). The bell retries failed read checks and counts only confirmed unread messages (D8).
+
+- `assets/last-result.js` compares completion times from the student's own `adaptive_attempts` exam row, `latest_cbt_results` and CBT `quiz_runs`. The account query only selects metadata. `eleventy.config.js` builds the route index. The original test engine checks access before opening the attempt and review. `dashboard/last-result/index.njk` shows a summary if the test has no current route.
+- `assets/account-menu.js` retries after 3, 10 and 30 seconds, on reconnect and on reopening the bell. The two Android buttons stay in sync. Account changes cancel retries. Quote Wall activity keeps its own count.
+- [Browser checks](https://github.com/afsar069/akexplained-site/actions/runs/50127781869) passed. Local production build and 162,345 internal references passed. `tools/test-last-account-result.mjs`, `tools/test-last-result.cjs`, `tools/test-dashboard-session.mjs`, `tools/test-dashboard-header.mjs` and `tools/publisher/test-bell.cjs` covered the result, review, denied access, account switches and retry cases. Chromium used synthetic accounts on web and in Android app mode. No physical-device or live account test. No database writes or migrations.
+- Cloudflare production deployment `0a4963b8` succeeded. Public dashboard, Last Result and NET July 2016 Paper II responded. All 686 route entries and the deployed dashboard, account menu and Last Result scripts matched the tested build. No release blockers. D4–D7 are still open. Await the owner's next selection before changing them.
+
 ## Current plan in My Account, December 17, 2026
 
 [PR #429](https://github.com/afsar069/akexplained-site/pull/429) on `feature/account-plan-button` ([42f9b71](https://github.com/afsar069/akexplained-site/commit/42f9b7153d04537e0a770fa4c6ede0428df78850)) merged as [5b55136](https://github.com/afsar069/akexplained-site/commit/5b5513608e4d0145cc577a210bbc32c98a85d646) with owner approval. Cloudflare Pages deployed it to production.
@@ -17,7 +35,7 @@
 
 Reproduced stale Ages rows on the prior build. The production build, 162,345 internal link references, syntax checks, `tools/test-dashboard-session.mjs`, `tools/test-dashboard-header.mjs`, `tools/publisher/test-bell.cjs` and both modes of `tools/adaptive-tracking/phase12-pilot-browser.test.mjs` passed locally. The new session test in `.github/workflows/account-practice-choice.yml` uses synthetic auth events and delayed responses in Chromium. Android coverage uses app mode. No physical device or production account was used.
 
-Built and tested on the branch. [Initial browser run 50125114226](https://github.com/afsar069/akexplained-site/actions/runs/50125114226) was pending at handover. Check the latest PR head and Cloudflare preview status before requesting a release. Wait for owner approval to publish. D3 through D8 remain open.
+[Browser checks](https://github.com/afsar069/akexplained-site/actions/runs/50125219214) passed. Merged as [39e129ac](https://github.com/afsar069/akexplained-site/commit/39e129ac34eff5b6a3cb88743357323f5f7f38af) with owner approval. Cloudflare published D1 and D2 and the live assets were verified.
 
 ## Dashboard notebook and profile photo
 

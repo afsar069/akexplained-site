@@ -48,7 +48,7 @@ async function fixture(page, options = {}) {
         getSession() { return Promise.resolve({ data: { session: session() } }); }
       },
       rpc(name) {
-        if (!options.history) return Promise.resolve({ data: null });
+        if (!options.history || name === 'dashboard_progress') return Promise.resolve({ data: null });
         const weekly = name === 'dashboard_weekly_leaderboard';
         const you = { rank: weekly ? 2 : 4, eligible: true, score: weekly ? 2 : 3, accuracy: 75, is_you: true };
         return Promise.resolve({ data: { you, board: [you], min_questions: 1, total_ranked: 10 } });
