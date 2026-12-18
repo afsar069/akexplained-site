@@ -10,7 +10,7 @@ Local branch `feature/admin-visual-editor`, implementation `9d66aa0f5564327d321e
 
 1. In Admin, choose All articles and Edit. To start from scratch, open the article publishing form and choose New article. Importing a Markdown file remains available.
 2. Edit the title and description directly. The title supplies the only main heading. Use the style menu for section headings. Select text for formatting, lists, quotations and links. Paste inserts plain text. Focus mode expands the writing area. Jump to section navigates long articles.
-3. Put the cursor where a picture should go. Choose Image, supply a description and optionally a caption. Selecting an existing figure and inserting a new picture replaces that whole figure, including credits. Keep the old attribution when required. The editor uses the existing WebP conversion and ten-image publish limit. Table inserts a three-column grid. Tab advances and adds a row at the end. Enter leaves the table.
+3. Use Images to edit an existing illustration or the Image toolbar button to insert one. See Phase 3 below. Table inserts a three-column grid. Tab advances and adds a row at the end. Enter leaves the table.
 4. Choose Check & preview. Check the address, warnings, pictures and preview. Back to editing returns to the document. Update article or Publish this article uses the existing owner-only endpoint. The existing address is locked when opening from All articles. A visual change invalidates the previous checks. Leaving with unpublished edits prompts a browser warning when supported. No automatic draft is saved.
 
 ### Implementation
@@ -47,9 +47,28 @@ Implementation commit `9bac332b5022bd4d7376d7d2a18994bfa750f262` on `feature/adm
 
 On owner-approved release, deploy the updated article function and matching Admin build together, function first. Older unversioned replacements are rejected. Refresh open Admin forms after preserving any unsaved edits. Verify read and update on an owner-approved article and check the resulting deployed version. Do not use a production article for synthetic test content.
 
+## Phase 3 • Article image manager
+
+Built on `feature/admin-visual-editor` from `8bd8a121`. Implementation `34d6d1f9dc12fc28b09d1bfc5e03c67a6d1ba3df`. Local testing only. No hosted CI, pull request, release, production upload or live article change. The editor remains inside Admin.
+
+### Owner workflow
+
+- Choose **Images** in the top bar to see pictures from the current article. Select a thumbnail or click a picture in the article. To add one, place the cursor in a paragraph and use the **Image** toolbar button.
+- Edit the alt text and caption independently. The default is full column width without cropping. Left, right and small portrait layouts are for wrapping text. Place these before a paragraph. They become full width on phones.
+- Expand **Credit, source and licence** to change attribution. When replacing credited work, review the original details and confirm the new attribution. Check accuracy yourself. The editor does not verify rights or infer authorship. Use **Keep original image** to cancel a file replacement while retaining edits to the fields.
+- **Apply changes** updates the open document. **Remove from article** removes that occurrence after confirmation. Undo and redo work before publishing. Existing files are never deleted or overwritten. Use **Check & preview**, then **Update article** to publish.
+- The manager covers body pictures in the site's standard illustration format. Hero metadata, diagrams and custom illustrations with complex markup stay outside this gallery. The original ten-new-image limit per publish applies.
+
+### Implementation and checks
+
+- `tools/article-editor/images.js` implements the gallery and image commands. `editor.js` connects the commands to ProseMirror. The dialogs and responsive styles live in `admin/upload-article/index.njk` and `assets/article-editor.css`. Rebuild `assets/article-editor.js` from the editor directory after source edits.
+- `assets/upload-article.js` converts JPEG, PNG and WebP locally, rejects failed conversion or results over 200 KB and keeps the local preview during rebuild without resending saved files. Replacement uses a fresh WebP address and removes stale artwork identifiers. The existing Phase 2 publishing function is unchanged.
+- `npm test` in `tools/article-editor` includes `images.test.cjs`. The gallery found 161 pictures across the article fixtures and excluded 37 diagrams. Chromium checks covered desktop and 375px, the double-linked Victorian Reading Room credit, layout, source link validation, invalid file recovery, replacement, removal, undo, redo and preview. Fixed blank lines that could break Markdown serialization after editing captions.
+- The local Eleventy build wrote 1,671 files. All 158,938 root-relative references checked against files and redirects passed. The prior 56-article and 9,404-block regression checks passed.
+- `bash tools/article-editor/integration.sh` now checks that replacement WebP bytes, the edited caption and original reference survive signed-in local save, reopening and a separate site build. A repeat test caught an intermittent edit-position assertion after dialog focus changed. The test now brings each tab forward, verifies the cursor at paragraph start before typing and checks the inserted text before saving. The final run passed, including concurrent update protection. No live credentials were used.
+
 ## Remaining roadmap
 
-3. Extend image management with independent caption and credit editing and layout controls. Preserve artwork licences and full-width standalone images.
 4. Add draft autosave, recovery and version restore with explicit confirmation.
 5. Add AK Explained study blocks. A direct Edit shortcut on public article pages is deferred to a separate future decision. Keep that shortcut out of the current rollout.
 6. Expand compatibility checks across devices, large articles, special layouts and the complete update and recovery path.
