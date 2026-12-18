@@ -1,5 +1,11 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Dashboard D4–D7, December 18, 2026
+
+Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
+
+[Test evidence and deployment order](accounts-status.md#dashboard-d4d7-december-18-2026). Confirm checks and obtain release approval before applying the database and site updates.
+
 ## Dashboard results and notifications live, December 18, 2026
 
 [PR #430](https://github.com/afsar069/akexplained-site/pull/430) on `fix/dashboard-result-and-bell` merged as [24a19521](https://github.com/afsar069/akexplained-site/commit/24a195211c10ddefc8b18c736783636a70438666). [Last Result](https://akexplained.com/dashboard/last-result/) opens the newest completed CBT with at least one answer across account and older saved results (D3). The bell retries failed read checks and counts only confirmed unread messages (D8).

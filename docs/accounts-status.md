@@ -1,5 +1,14 @@
 # Accounts / database / auth — where things stand
 
+## Dashboard D4–D7, December 18, 2026
+
+Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
+
+- `supabase/migrations/20261218090000_dashboard_progress.sql` uses the current account, completed attempts after activation, answered slots and the original version's taxonomy. Activity counts repeat attempts. Distinct marks prefer the latest certified answer. The weekly function uses the existing continuity views. No new stored answers or changes to the all-time board.
+- `assets/dashboard.js` uses the combined response, falls back to the old data path if the function is missing, and retains the 10,000 detail limit with full daily rollups. The level message and profile fixes share the existing components.
+- Local production build, 162,345 internal links, `tools/test-dashboard-progress.mjs` in isolated PGlite, `tools/test-dashboard-session.mjs` in Chromium web and Android mode, header, Last Result and web practice checks passed. Synthetic data included the India cutoff, mixed records and 10,006 answers. No live writes or physical phone testing.
+- Verify the final browser checks. After owner approval, apply the migration, verify the signed-in and anonymous permissions, then publish the web change. Production is still on #430.
+
 ## Dashboard results and notifications live, December 18, 2026
 
 [PR #430](https://github.com/afsar069/akexplained-site/pull/430) on `fix/dashboard-result-and-bell` merged as [24a19521](https://github.com/afsar069/akexplained-site/commit/24a195211c10ddefc8b18c736783636a70438666). [Last Result](https://akexplained.com/dashboard/last-result/) opens the newest completed CBT with at least one answer across account and older saved results (D3). The bell retries failed read checks and counts only confirmed unread messages (D8).
