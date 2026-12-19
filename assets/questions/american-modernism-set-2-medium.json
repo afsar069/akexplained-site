@@ -1,0 +1,872 @@
+{
+  "setId": "american-modernism-set-2",
+  "rev": 1,
+  "age": "american-modernism",
+  "ageName": "The Modern Period",
+  "setNumber": 2,
+  "setName": "The novel: Fitzgerald, Hemingway, Faulkner and Steinbeck",
+  "notes": "/notes/american-modernism/",
+  "notesTitle": "The Modern Period — the full notes",
+  "topics": {
+    "fitzgerald": "Fitzgerald: The Great Gatsby",
+    "hemingway": "Hemingway's Two Novels",
+    "faulkner": "Faulkner's Three Novels",
+    "steinbeck": "Steinbeck's Two Novels"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Deeper narrative structures, chronology, thematic pairings, and multi-statement questions across the eight major Modern Period novels.",
+  "questions": [
+    {
+      "id": "american-modernism-set-2-m-01",
+      "question": "Who dramatized F. Scott Fitzgerald's The Great Gatsby for the stage in 1926?",
+      "options": [
+        "Laurence Stallings",
+        "Owen Davis",
+        "Eugene O'Neill",
+        "Maxwell Anderson"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Great Gatsby (1925) was dramatized for the stage by Owen Davis in 1926, a year after its publication.",
+      "topic": "fitzgerald",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-02",
+      "question": "In what capacity did Jay Gatsby originally fall in love with Daisy before she married Tom Buchanan in The Great Gatsby?",
+      "options": [
+        "As a Princeton classmate of Tom Buchanan",
+        "As a wealthy Wall Street bond broker",
+        "As a poor army lieutenant",
+        "As a newspaper correspondent in Paris"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Before amassing his bootlegging fortune, Gatsby had fallen in love with Nick's cousin Daisy while serving as a poor army lieutenant.",
+      "topic": "fitzgerald",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-03",
+      "question": "Why does Myrtle Wilson rush out onto the highway where she is struck by Daisy's car in The Great Gatsby?",
+      "options": [
+        "She is chasing Tom Buchanan's train to New York",
+        "She is fleeing a fire at her husband's garage",
+        "She is running to warn Gatsby about the police",
+        "She escapes after her jealous husband imprisons her in her room"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Growing jealous of his wife's affair, the garageman Wilson locks Myrtle in her room; she escapes, runs out onto the highway, and is accidentally struck by Daisy.",
+      "topic": "fitzgerald",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-04",
+      "question": "From which poem did F. Scott Fitzgerald derive the title of his 1934 novel Tender Is the Night?",
+      "options": [
+        "John Keats's 'Ode to a Nightingale'",
+        "Rupert Brooke's 'Tiare Tahiti'",
+        "Robert Burns's 'To a Mouse'",
+        "T. S. Eliot's 'The Waste Land'"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Fitzgerald took the title Tender Is the Night from John Keats's 'Ode to a Nightingale' (just as he took This Side of Paradise from Rupert Brooke's 'Tiare Tahiti').",
+      "topic": "fitzgerald",
+      "topicId": "tender-is-the-night",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-05",
+      "question": "Consider the following statements about F. Scott Fitzgerald's The Great Gatsby (1925):\nI. The narrative contrasts Long Island glamour with New York squalor as an age of 'miracles, art and excess' turns to ashes.\nII. After the highway accident, Daisy reconciles with Tom, who directs Myrtle's husband toward Gatsby.\nIII. Nick Carraway arranges the reunion through which Gatsby meets Daisy again.",
+      "options": [
+        "I and II only",
+        "I, II, and III",
+        "II and III only",
+        "I and III only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All three statements accurately trace the plot and symbolic contrast of The Great Gatsby.",
+      "topic": "fitzgerald",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-06",
+      "question": "Assertion (A): In The Great Gatsby, the oculist's faded billboard overlooking the ash-dump functions as a central visual emblem of moral waste.\nReason (R): Its pair of great staring eyes behind yellow spectacles watches over the bleak wasteland separating West Egg from New York City, symbolizing an obscenely futile world.",
+      "options": [
+        "A is true, but R is false",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "Both A and R are true, and R is the correct explanation of A",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both statements are true, and R directly explains how the billboard's staring eyes behind yellow spectacles over the ash-dump crystallize the novel's theme of moral futility.",
+      "topic": "fitzgerald",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-07",
+      "question": "Match each novel or title by F. Scott Fitzgerald with its literary source or publication detail:\n(a) This Side of Paradise — (i) Title drawn from Rupert Brooke's 'Tiare Tahiti'\n(b) The Great Gatsby — (ii) Dramatized by Owen Davis in 1926\n(c) Tender Is the Night — (iii) Title drawn from Keats's 'Ode to a Nightingale'\n(d) The Last Tycoon — (iv) Unfinished final novel published posthumously in 1941",
+      "options": [
+        "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)",
+        "(a)-(i), (b)-(iv), (c)-(iii), (d)-(ii)",
+        "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "This Side of Paradise borrows from Rupert Brooke's 'Tiare Tahiti'; The Great Gatsby was dramatized by Owen Davis (1926); Tender Is the Night borrows from Keats's 'Ode to a Nightingale'; and The Last Tycoon appeared posthumously in 1941 edited by Edmund Wilson.",
+      "topic": "fitzgerald",
+      "topicId": "f-scott-fitzgerald",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-08",
+      "question": "Arrange the following events in the plot of F. Scott Fitzgerald's The Great Gatsby in chronological order:\nI. Gatsby falls in love with Daisy while serving as a poor army lieutenant.\nII. Nick Carraway settles at West Egg and helps Gatsby reunite with Daisy.\nIII. Myrtle Wilson escapes her locked room and is fatally struck by Daisy on the highway.\nIV. Tom Buchanan tells Wilson that Gatsby killed Myrtle, leading Wilson to shoot Gatsby and himself.",
+      "options": [
+        "I, II, III, IV",
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Gatsby first loves Daisy as a poor army lieutenant (I); years later Nick moves to West Egg and reunites them (II); Myrtle escapes and is hit by Daisy (III); and Tom's accusation leads Wilson to shoot Gatsby and himself (IV).",
+      "topic": "fitzgerald",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-09",
+      "question": "In Ernest Hemingway's The Sun Also Rises, which character loses his temper and knocks out Jake Barnes, Michael Campbell, and Pedro Romero?",
+      "options": [
+        "Bill Gorton",
+        "Robert Cohn",
+        "The Greek count",
+        "Frederic Henry"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Consumed by jealousy over Lady Brett Ashley, Robert Cohn knocks out Jake Barnes, Michael Campbell, and the bullfighter Pedro Romero.",
+      "topic": "hemingway",
+      "topicId": "the-sun-also-rises",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-10",
+      "question": "Into how many books is Ernest Hemingway's World War I novel A Farewell to Arms (1929) divided?",
+      "options": [
+        "Three books",
+        "Four books",
+        "Five books",
+        "Six books"
+      ],
+      "correct_option_id": 2,
+      "explanation": "A Farewell to Arms is structured in five books tracing Frederic Henry's ambulance service, hospitalization, retreat from Caporetto, desertion, and escape to Switzerland.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-11",
+      "question": "Who dramatized Ernest Hemingway's A Farewell to Arms for the stage in 1930?",
+      "options": [
+        "Owen Davis",
+        "Maxwell Anderson",
+        "Clifford Odets",
+        "Laurence Stallings"
+      ],
+      "correct_option_id": 3,
+      "explanation": "A Farewell to Arms (1929) was dramatized by Laurence Stallings in 1930.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-12",
+      "question": "In which Italian city is Frederic Henry hospitalized after being wounded during a bombardment in A Farewell to Arms?",
+      "options": [
+        "Milan",
+        "Venice",
+        "Florence",
+        "Naples"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Wounded during a bombardment at the front, Frederic Henry is transferred to a hospital in Milan, where Catherine Barkley nurses him.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-13",
+      "question": "Why does Catherine Barkley refuse to marry Frederic Henry in Milan even after telling him she is pregnant in A Farewell to Arms?",
+      "options": [
+        "She is waiting for a divorce from her first husband",
+        "She fears that marrying him will cause her to be sent back to England",
+        "She plans to enter a convent in Switzerland",
+        "She does not believe he will desert the Italian army"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In the autumn at Milan, Catherine reveals she is pregnant but declines to marry Frederic lest the authorities send her back to England.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-14",
+      "question": "At which Italian lakeside town does Frederic Henry rejoin Catherine Barkley after deserting during the retreat from Caporetto?",
+      "options": [
+        "Pamplona",
+        "Lausanne",
+        "Stresa",
+        "Verona"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Following his desertion from the retreating Italian army, Frederic Henry reunites with Catherine Barkley at Stresa before fleeing with her into Switzerland.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-15",
+      "question": "Which character in A Farewell to Arms is Frederic Henry's comrade who grows deeply depressed by the monotonous horrors of war?",
+      "options": [
+        "Bill Gorton",
+        "Pedro Romero",
+        "Michael Campbell",
+        "Rinaldi"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Rinaldi is Frederic Henry's close comrade on the Italian front whose spirits sink under the relentless, monotonous horrors of war.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-16",
+      "question": "Consider the following statements about Ernest Hemingway's The Sun Also Rises (1926):\nI. Its title derives from a pessimistic passage in Ecclesiastes, and its 1927 English edition was titled Fiesta.\nII. Lady Brett Ashley elopes with Pedro Romero but ultimately decides to return to Michael Campbell.\nIII. The novel ends with Jake Barnes marrying Brett Ashley in Paris.",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II, and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements I and II are true; III is false because Jake's war wound makes marriage impossible, and the novel closes on his ironic 'Yes. Isn't it pretty to think so?'",
+      "topic": "hemingway",
+      "topicId": "the-sun-also-rises",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-17",
+      "question": "Which of the following statements about Ernest Hemingway's A Farewell to Arms (1929) are accurate?\nI. Frederic Henry is an American lieutenant in the Italian ambulance service.\nII. After fleeing to Switzerland, Frederic and Catherine settle at Lausanne.\nIII. Catherine survives childbirth and moves with Frederic to Paris.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II, and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements I and II are accurate; III is false because their child is stillborn at Lausanne and Catherine dies from a hemorrhage.",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-18",
+      "question": "Consider the following characters and settings in The Sun Also Rises:\nI. An eccentric Greek count is among the expatriate circle around Brett Ashley.\nII. The group travels from Paris to Pamplona for the fiesta of San Fermín.\nIII. Robert Cohn is a Spanish bullfighter admired by Jake Barnes.",
+      "options": [
+        "I and III only",
+        "II and III only",
+        "I and II only",
+        "I, II, and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Statements I and II are correct; III is false because Robert Cohn is an American Jewish novelist, whereas Pedro Romero is the young Spanish bullfighter.",
+      "topic": "hemingway",
+      "topicId": "the-sun-also-rises",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-19",
+      "question": "Assertion (A): In The Sun Also Rises, Jake Barnes's final remark to Brett Ashley encapsulates the quiet disillusionment of the Lost Generation.\nReason (R): Though Brett says they could have had a wonderful time together, Jake's emasculating wartime injury makes their romantic union impossible, leaving only the bitter irony of 'Isn't it pretty to think so?'",
+      "options": [
+        "A is true, but R is false",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "A is false, but R is true",
+        "Both A and R are true, and R is the correct explanation of A"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are true, and R directly explains why Jake's understated closing line captures the permanent emotional wound of the Lost Generation.",
+      "topic": "hemingway",
+      "topicId": "the-sun-also-rises",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-20",
+      "question": "Match each setting in Ernest Hemingway's novels with the event that occurs there:\n(a) Pamplona — (i) Festival of San Fermín and bullfights\n(b) Milan — (ii) Hospital where Catherine nurses wounded Frederic Henry\n(c) Stresa — (iii) Town where Frederic rejoins Catherine after deserting\n(d) Lausanne — (iv) City where Catherine dies after a stillborn delivery",
+      "options": [
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Pamplona hosts the San Fermín fiesta in The Sun Also Rises; in A Farewell to Arms, Milan is the hospital city, Stresa is the reunion point after Caporetto, and Lausanne is where Catherine dies.",
+      "topic": "hemingway",
+      "topicId": "ernest-hemingway",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-21",
+      "question": "Match each novel by Fitzgerald or Hemingway with its title source or literary allusion:\n(a) The Sun Also Rises — (i) Book of Ecclesiastes\n(b) A Farewell to Arms — (ii) Poem by George Peele\n(c) Tender Is the Night — (iii) John Keats's 'Ode to a Nightingale'\n(d) This Side of Paradise — (iv) Rupert Brooke's 'Tiare Tahiti'",
+      "options": [
+        "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Each title derives from a specific literary or biblical source: Ecclesiastes (The Sun Also Rises), George Peele (A Farewell to Arms), Keats's 'Ode to a Nightingale' (Tender Is the Night), and Rupert Brooke's 'Tiare Tahiti' (This Side of Paradise).",
+      "topic": "hemingway",
+      "topicId": "the-lost-generation",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-22",
+      "question": "Arrange the following episodes from Ernest Hemingway's A Farewell to Arms in chronological order:\nI. Frederic Henry is wounded in a bombardment and sent to a hospital in Milan.\nII. Catherine Barkley reveals she is pregnant but refuses to marry Frederic.\nIII. Henry endures the chaotic retreat from Caporetto and deserts the Italian army.\nIV. Reunited at Stresa, Henry and Catherine flee to Switzerland, where she dies at Lausanne.",
+      "options": [
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Henry is wounded and nursed in Milan (I), learns of Catherine's pregnancy in autumn (II), returns to the front and deserts at Caporetto (III), and flees with her from Stresa to Lausanne where she dies (IV).",
+      "topic": "hemingway",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-23",
+      "question": "On what exact date is Benjy Compson's opening monologue in William Faulkner's The Sound and the Fury set?",
+      "options": [
+        "June 2, 1910",
+        "April 8, 1928",
+        "April 6, 1928",
+        "April 7, 1928"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Benjy Compson's 33rd birthday monologue is dated April 7, 1928 (Easter Saturday), the day before the objective Easter Sunday finale.",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-24",
+      "question": "Which character in The Sound and the Fury is Dilsey's son who is tasked with tending the thirty-three-year-old Benjy Compson?",
+      "options": [
+        "Luster",
+        "Uncle Maury",
+        "Quentin",
+        "Jason"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Luster, the son of the devoted Black servant Dilsey, looks after Benjy Compson in the 1928 sections of the novel.",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-25",
+      "question": "What narrative perspective does William Faulkner adopt for the fourth and final section of The Sound and the Fury, dated April 8, 1928?",
+      "options": [
+        "Benjy Compson's interior monologue",
+        "An objective third-person account",
+        "Caddy Compson's letters from abroad",
+        "Dilsey's first-person diary"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After three subjective stream-of-consciousness sections by Benjy, Quentin, and Jason, Faulkner shifts to an objective third-person account on Easter Sunday, April 8, 1928.",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-26",
+      "question": "Who is the illegitimate daughter of Caddy Compson who eventually runs away from the Compson household in The Sound and the Fury?",
+      "options": [
+        "Dewey Dell",
+        "Lena Grove",
+        "Miss Quentin",
+        "Dilsey"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Caddy's illegitimate daughter, Miss Quentin, grows up under the harsh control of her uncle Jason and eventually runs away from home.",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-27",
+      "question": "How long does the Bundren family's gruesome wagon trek to bury Addie Bundren in Jefferson last in William Faulkner's As I Lay Dying?",
+      "options": [
+        "Three days",
+        "Five days",
+        "Seven days",
+        "Ten days"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Bundrens' harrowing journey to Jefferson, Mississippi, marked by flood, fire, and physical injury, lasts ten days.",
+      "topic": "faulkner",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-28",
+      "question": "Why does Dewey Dell Bundren visit a drug clerk in William Faulkner's As I Lay Dying?",
+      "options": [
+        "To try to buy a 'cure' for her pregnancy",
+        "To buy medicine for Cash's broken leg",
+        "To purchase false teeth for Anse",
+        "To obtain sleeping powder for Addie"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Secretly pregnant, Dewey Dell hopes to buy an abortifacient 'cure' from a drug clerk during the trip to Jefferson, before Anse takes her money.",
+      "topic": "faulkner",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-29",
+      "question": "How does Anse Bundren replace the team of mules lost while fording the flooded river in As I Lay Dying?",
+      "options": [
+        "He borrows mules from the sheriff of Jefferson",
+        "He trades Jewel's prized horse for a new team of mules",
+        "He uses Cash's carpentry wages to rent a wagon",
+        "He sells Addie's wedding ring to a neighbor"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After floods wash out a bridge and the family loses its team in the river, Anse trades Jewel's beloved horse for a new team of mules.",
+      "topic": "faulkner",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-30",
+      "question": "What structural feature characterizes William Faulkner's Southern Gothic novel Light in August (1932)?",
+      "options": [
+        "A single uninterrupted monologue by a thirty-three-year-old narrator",
+        "Alternating narrative chapters and panoramic social essays",
+        "Three major, largely separate storylines",
+        "Five numbered books divided by wartime retreats"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Light in August consists of three major, largely separate storylines contrasting positive and negative aspects of the life force through Lena Grove alongside Gail Hightower and Byron Bunch.",
+      "topic": "faulkner",
+      "topicId": "light-in-august",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-31",
+      "question": "Consider the following statements about William Faulkner's The Sound and the Fury (1929):\nI. Benjy Compson is thirty-three years old and incapable of speech.\nII. Quentin Compson's monologue is dated June 2, 1910, the day of his suicide at Harvard.\nIII. The Compson parents consist of a drunken father and a proud, hypochondriac mother.",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II, and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three statements are accurate details of the Compson family and the novel's dated sections.",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-32",
+      "question": "Which of the following events occur during the Bundrens' funeral journey in As I Lay Dying (1930)?\nI. Cash breaks his leg rescuing Jewel's horse and rides on the coffin in a homemade cast that permanently cripples him.\nII. Jewel is badly burned rescuing the animals after Darl sets fire to a barn.\nIII. Anse Bundren introduces a new wife at the end with the words 'Meet Mrs. Bundren.'",
+      "options": [
+        "I, II, and III",
+        "I and II only",
+        "II and III only",
+        "I and III only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three grotesque and darkly comic incidents occur in As I Lay Dying, demonstrating Faulkner's combined tragic and comic vision.",
+      "topic": "faulkner",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-33",
+      "question": "Consider the following statements about William Faulkner's As I Lay Dying (1930):\nI. Faulkner himself called the novel a 'tour de force.'\nII. It demonstrates Faulkner's comic as well as his tragic vision.\nIII. Anse Bundren bores holes in the coffin lid before the family sets out for Jefferson.",
+      "options": [
+        "I and II only",
+        "I, II, and III",
+        "I and III only",
+        "II and III only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Faulkner described As I Lay Dying as a 'tour de force,' blending tragic and comic vision, and Anse Bundren indeed bores holes in Addie's coffin lid.",
+      "topic": "faulkner",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-34",
+      "question": "Assertion (A): William Faulkner's The Sound and the Fury deliberately fractures linear chronology across its four sections.\nReason (R): Opening with the speechless Benjy's sensory monologue on April 7, 1928, before jumping back to Quentin's suicide on June 2, 1910, forces the reader to assemble the Compson decline from contrasting subjective perspectives before reaching the objective Easter Sunday finale.",
+      "options": [
+        "A is true, but R is false",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "Both A and R are true, and R is the correct explanation of A",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both statements are true, and R accurately explains how the non-linear progression from 1928 back to 1910 and finally to Easter Sunday 1928 achieves Faulkner's psychological design.",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-35",
+      "question": "Match each character from William Faulkner's novels with their defining action or trait:\n(a) Cash Bundren — (i) Builds Addie's coffin and is crippled by a homemade cast\n(b) Darl Bundren — (ii) Sets fire to a barn and is seized by authorities in Jefferson\n(c) Lena Grove — (iii) Pregnant woman searching for the lover who promised to marry her\n(d) Uncle Maury — (iv) Weak-minded Compson relative after whom Benjy was originally named",
+      "options": [
+        "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Cash builds the coffin and is crippled; Darl burns the barn; Lena Grove searches for her lover in Light in August; and weak-minded Uncle Maury is Benjy's original namesake in The Sound and the Fury.",
+      "topic": "faulkner",
+      "topicId": "william-faulkner",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-36",
+      "question": "Arrange the following events of the Bundrens' ten-day funeral journey in William Faulkner's As I Lay Dying in chronological order:\nI. Addie Bundren dies after Cash builds her coffin and Anse bores holes in the lid.\nII. Floods wash out a bridge, and Cash breaks his leg rescuing Jewel's horse while fording the river.\nIII. Darl sets fire to a barn, and Jewel is badly burned rescuing the animals.\nIV. In Jefferson, Anse takes Dewey Dell's money for false teeth and returns with a new wife.",
+      "options": [
+        "I, II, III, IV",
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Bundrens begin after Addie's death (I), lose their team and injure Cash at the flooded river (II), suffer Darl's barn fire (III), and reach Jefferson where Anse buys false teeth and introduces 'Mrs. Bundren' (IV).",
+      "topic": "faulkner",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-37",
+      "question": "Arrange the following dated sections of William Faulkner's The Sound and the Fury in the order in which they appear in the novel:\nI. Objective third-person account (April 8, 1928)\nII. Benjy Compson's monologue (April 7, 1928)\nIII. Quentin Compson's monologue (June 2, 1910)\nIV. Jason Compson's monologue",
+      "options": [
+        "III, II, IV, I",
+        "II, III, IV, I",
+        "II, IV, III, I",
+        "III, IV, II, I"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Sound and the Fury opens with Benjy (April 7, 1928), jumps back to Quentin (June 2, 1910), moves to Jason's monologue, and concludes with the objective third-person Easter Sunday section (April 8, 1928).",
+      "topic": "faulkner",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-38",
+      "question": "Which formal quality distinguishes John Steinbeck's novelette Of Mice and Men (1937)?",
+      "options": [
+        "It is told through 59 stream-of-consciousness chapters",
+        "It alternates narrative chapters with panoramic essays",
+        "It is a tragedy written in play-like form",
+        "It is structured as an epistolary exchange of letters"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Of Mice and Men is a tightly constructed novelette and tragedy written in play-like form, with spare staging and dialogue.",
+      "topic": "steinbeck",
+      "topicId": "of-mice-and-men",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-39",
+      "question": "What compulsion drives Lennie Small into repeated trouble in John Steinbeck's Of Mice and Men?",
+      "options": [
+        "A compulsive urge to gamble away his ranch wages",
+        "An obsession with setting fires to barns",
+        "A fear of crossing flooded rivers",
+        "A morbid desire to handle soft objects"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Alongside his tremendous strength and feeble intellect, Lennie Small has a morbid desire to touch and stroke soft objects, which tragically leads to the death of Curley's wife.",
+      "topic": "steinbeck",
+      "topicId": "of-mice-and-men",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-40",
+      "question": "Where does Lennie Small flee immediately after accidentally killing Curley's wife in Of Mice and Men?",
+      "options": [
+        "To a secluded river pool",
+        "To an abandoned government camp",
+        "To a blacklisted fruit orchard",
+        "To a train depot in Salinas"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Following George's earlier instructions, Lennie flees from the hayloft to a secluded pool by the river, where George finds him ahead of Curley's mob.",
+      "topic": "steinbeck",
+      "topicId": "of-mice-and-men",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-41",
+      "question": "What distinctive structural device does John Steinbeck employ throughout The Grapes of Wrath (1939)?",
+      "options": [
+        "Multiple first-person monologues from fifteen family members",
+        "Narrative chapters alternating with panoramic interchapters or essays on the migrant labor problem",
+        "A frame narrative told by a newspaper reporter in San Francisco",
+        "Four dated sections moving backward and forward in time"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In The Grapes of Wrath, Steinbeck alternates chapters following the Joad family with panoramic interchapters/essays that illuminate the broader social significance of the migrant labor crisis.",
+      "topic": "steinbeck",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-42",
+      "question": "Who kills Jim Casy while he is leading striking workers in John Steinbeck's The Grapes of Wrath, and how does Tom Joad respond?",
+      "options": [
+        "Curley kills Casy, and Tom turns him over to the police",
+        "The ranch boss kills Casy, and Tom flees to Oklahoma",
+        "Vigilantes kill Casy, and Tom kills Casy's murderer before going into hiding",
+        "Federal agents arrest Casy, and Tom leads the Joads back east"
+      ],
+      "correct_option_id": 2,
+      "explanation": "When Jim Casy leads striking workers, vigilantes murder him; Tom Joad kills Casy's murderer in retaliation, hides while the family picks cotton, and later leaves to continue Casy's work as a labor organizer.",
+      "topic": "steinbeck",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-43",
+      "question": "What happens to Rose of Sharon's husband Connie during the Joads' ordeal in California in The Grapes of Wrath?",
+      "options": [
+        "He is killed alongside Jim Casy during the fruit strike",
+        "He dies of exhaustion on the highway from Oklahoma",
+        "He becomes a foreman at the blacklisted orchard",
+        "He proves weak and runs away, abandoning his pregnant wife"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Rose of Sharon is married to the weak-willed Connie, who abandons her during the family's hardships in California before she delivers a stillborn child during a storm.",
+      "topic": "steinbeck",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-44",
+      "question": "Consider the following statements about John Steinbeck's The Grapes of Wrath (1939):\nI. Both Grampa and Granma Joad die during the family's migration from Oklahoma to California.\nII. The Joads stay briefly in a government camp before picking fruit at a blacklisted orchard.\nIII. Ruthie and Winfield are the two Joad children who accompany the family west.",
+      "options": [
+        "I, II, and III",
+        "I and II only",
+        "II and III only",
+        "I and III only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three statements accurately reflect the Joad family's members and journey in The Grapes of Wrath.",
+      "topic": "steinbeck",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-45",
+      "question": "Which of the following statements about John Steinbeck's Of Mice and Men (1937) are true?\nI. Curley's wife seeks Lennie out in the hayloft and lets him stroke her hair.\nII. George and Lennie dream of buying a small farm of their own.\nIII. Lennie escapes Curley's mob and joins the Joads in the Salinas Valley.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II, and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements I and II are accurate; III is false because George shoots Lennie at the river pool to spare him from Curley's mob.",
+      "topic": "steinbeck",
+      "topicId": "of-mice-and-men",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-46",
+      "question": "Consider the following statements comparing Steinbeck's Dust Bowl fiction:\nI. The Grapes of Wrath grew out of Steinbeck's San Francisco News series 'The Harvest Gypsies.'\nII. Both Of Mice and Men and The Grapes of Wrath portray displaced agricultural laborers in California.\nIII. The Grapes of Wrath won the Pulitzer Prize in 1940.",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I, II, and III",
+        "I and III only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All three statements are verified: The Grapes of Wrath drew on 'The Harvest Gypsies,' shares California migrant-labor concerns with Of Mice and Men, and won the 1940 Pulitzer Prize.",
+      "topic": "steinbeck",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-47",
+      "question": "Assertion (A): In The Grapes of Wrath, John Steinbeck widens the Joad family's private ordeal into a collective portrait of Depression-era America.\nReason (R): By alternating the Joads' narrative chapters with panoramic interchapters and essays, Steinbeck links their individual displacement to the broader social significance of the migrant labor crisis.",
+      "options": [
+        "A is true, but R is false",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "A is false, but R is true",
+        "Both A and R are true, and R is the correct explanation of A"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are true, and R explains precisely how Steinbeck's alternating interchapter structure generalizes the Joads' journey into a national social critique.",
+      "topic": "steinbeck",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-48",
+      "question": "Match each novel of the Modern Period with its literary or journalistic title/source:\n(a) The Sound and the Fury — (i) Macbeth, Act 5, Scene 5\n(b) Of Mice and Men — (ii) Robert Burns's 'To a Mouse'\n(c) The Grapes of Wrath — (iii) 'The Harvest Gypsies' articles\n(d) A Farewell to Arms — (iv) George Peele's poem",
+      "options": [
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Sound and the Fury echoes Macbeth (Act 5, Scene 5); Of Mice and Men borrows from Burns's 'To a Mouse'; The Grapes of Wrath drew on 'The Harvest Gypsies'; and A Farewell to Arms comes from George Peele.",
+      "topic": "steinbeck",
+      "topicId": "american-modernism",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-49",
+      "question": "Match each pair of characters with the Modern Period novel in which they appear:\n(a) George Milton and Lennie Small — (i) Of Mice and Men\n(b) Tom Joad and Jim Casy — (ii) The Grapes of Wrath\n(c) Anse Bundren and Dewey Dell — (iii) As I Lay Dying\n(d) Nick Carraway and Myrtle Wilson — (iv) The Great Gatsby",
+      "options": [
+        "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "George and Lennie belong to Of Mice and Men; Tom Joad and Jim Casy to The Grapes of Wrath; Anse and Dewey Dell Bundren to As I Lay Dying; and Nick Carraway and Myrtle Wilson to The Great Gatsby.",
+      "topic": "steinbeck",
+      "topicId": "american-modernism",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    },
+    {
+      "id": "american-modernism-set-2-m-50",
+      "question": "Arrange the following five major novels of the American Modern Period in chronological order of publication (earliest to latest):\nI. The Great Gatsby\nII. The Sun Also Rises\nIII. As I Lay Dying\nIV. Of Mice and Men\nV. The Grapes of Wrath",
+      "options": [
+        "II, I, III, IV, V",
+        "I, II, IV, III, V",
+        "I, II, III, IV, V",
+        "I, III, II, IV, V"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The publication dates are: The Great Gatsby (1925), The Sun Also Rises (1926), As I Lay Dying (1930), Of Mice and Men (1937), and The Grapes of Wrath (1939).",
+      "topic": "steinbeck",
+      "topicId": "american-modernism",
+      "periodId": "american-modernism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: UGC NET English Notes (Complete Coverage)"
+    }
+  ]
+}
