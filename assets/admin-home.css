@@ -1,0 +1,39 @@
+.admin-home{padding-block:28px 60px;position:relative;max-width:1160px}
+.admin-home h1{font:700 34px/1.3 var(--serif);color:var(--ink);margin:0 0 28px}
+.admin-home h2{font:600 21px/1.4 var(--serif);margin:0 0 16px;color:var(--ink)}
+.admin-home summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:600}
+.admin-home summary::-webkit-details-marker{display:none}
+.admin-home summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px auto;flex:none}
+.admin-home details[open]>summary::after{transform:rotate(225deg);margin-block:4px 0}
+.admin-home summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.admin-shortcuts>summary{position:absolute;right:22px;top:28px;background:var(--teal);color:white;border-radius:9px;padding:8px 16px}
+.admin-home .adminnav{margin-bottom:24px}
+.admin-columns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px}
+.admin-columns>section{padding:0}
+.admin-home .upc-lead{font-size:15px;margin:-6px 0 15px}
+.admin-home .upc-areas,.admin-home .upc-item{grid-template-columns:minmax(0,1fr)}
+.admin-home .upc-areas{gap:10px}
+.admin-home .upc-area,.admin-home .admcard{background:white;box-shadow:none;border-radius:12px;padding:0}
+.admin-home .upc-area>summary{padding:16px 18px;font-size:17px}
+.admin-home .upc-area[open],.admin-home .upc-area:hover,.admin-home .admcard:hover{border-color:var(--teal)}
+.admin-home .upc-blurb,.admin-home .upc-items{padding-inline:16px}
+.admin-home .upc-opt{border-radius:8px}
+.admin-help summary{color:var(--teal-dark);font-size:15px;padding:14px 2px;width:fit-content}
+.admin-home .admcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-home .admcard{display:flex;gap:13px;align-items:center;padding:17px 15px;min-height:94px}
+.admin-home svg{color:var(--teal);flex:none}
+.admin-home .admcard svg{background:var(--teal-soft);width:40px;height:40px;padding:9px;border-radius:11px}
+.admin-home .admcard h3{font:700 17px/1.3 var(--sans);margin:0 0 4px;color:var(--ink)}
+.admin-home .admcard p{font-size:15px;line-height:1.35}
+@media(max-width:960px){
+  .admin-columns{grid-template-columns:minmax(0,1fr);gap:8px}
+  .admin-home .upc{margin-bottom:6px}
+}
+@media(max-width:620px){
+  .admin-home{padding:18px 16px 40px}
+  .admin-home h1{font-size:28px;margin-bottom:22px}
+  .admin-shortcuts>summary{top:16px;right:16px}
+  .admin-home .admcards{grid-template-columns:minmax(0,1fr);gap:9px}
+  .admin-home .admcard{padding:13px;min-height:76px}
+  .admin-home .upc-area>summary{padding:13px}
+}
