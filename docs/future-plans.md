@@ -2,7 +2,7 @@
 
 ## Admin page headers
 
-Built on `fix/admin-page-headers`. The illustrated header is removed from every Admin tool page using Admin-scoped CSS. The public practice artwork is unchanged. Local build and browser checks passed. Awaiting release approval. [Verification](accounts-status.md#admin-page-headers).
+Live through [PR #435](https://github.com/afsar069/akexplained-site/pull/435), merged as `bd66d21b`. The illustrated header is removed from every Admin tool page using Admin-scoped CSS. The public practice artwork is unchanged. The production build and live Admin page checks passed. [Verification](accounts-status.md#admin-page-headers).
 
 ## Admin home redesign
 
