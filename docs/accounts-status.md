@@ -2735,3 +2735,9 @@ count, not which questions, not email, not timing), and how to stay off.
 ## Compact Admin home
 
 Branch `design/admin-home`, implementation [0d7a6d37](https://github.com/afsar069/akexplained-site/commit/0d7a6d37). The home template `admin/index.njk` and page-only `assets/admin-home.css` replace the illustrated header and long navigation with a plain heading, All tools menu, expandable upload groups and ten tool cards. Direct paper and MCQ upload links remain in All tools. No changes to permissions, data, public pages or the editor. Local Eleventy wrote 1,680 files and 159,777 internal references resolved. Chromium with mocked accounts checked guest hiding, owner access, menu and four expandable groups, 20 rows, 40 options and no overflow at widths 320, 390, 980 and 1360. No production release. Merge after owner approval.
+
+## Admin page headers
+
+Branch `fix/admin-page-headers` removes the practice artwork from the top header of all 14 Admin tool pages through a `body[data-admin] > main > .pagehead` rule in `assets/site.css`. The Admin home and Publisher page already have plain headings. The rule also reduces header height on desktop and mobile. The article editor's nested preview header is outside this selector. No change to public pages, authentication, Admin controls, data, or the footer.
+
+Local Eleventy build wrote 1,680 files. The link scan checked 159,777 root-relative references with zero missing. Chromium checked all 14 affected pages at 390px and 1360px, with no header artwork or horizontal overflow. The public Daily Quiz still displays its header art. No production release or hosted CI run has occurred. Next action is to merge after owner approval, then verify the live Admin headers.

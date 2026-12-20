@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Admin page headers
+
+Built on `fix/admin-page-headers`. The illustrated header is removed from every Admin tool page using Admin-scoped CSS. The public practice artwork is unchanged. Local build and browser checks passed. Awaiting release approval. [Verification](accounts-status.md#admin-page-headers).
+
 ## Admin home redesign
 
 Built and tested on `design/admin-home` at `0d7a6d37`. Hero removed from Admin home, upload groups collapse and article shortcuts come first among tool cards. No production change. Next, review and merge only with owner approval. [Checks](accounts-status.md#compact-admin-home).
