@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Admin article editor • Phase 6
+
+All six phases built and verified locally on `feature/admin-visual-editor` at `234868f1`. Landscape layout improved. Large file, recovery and conflict tests passed. No deployment or live changes. Keep Edit in Admin. Next, on owner approval, release the matching article function first and then the Admin build. Verify with an approved article. [Test scope and release steps](admin-article-editor.md).
+
 ## Dashboard D4–D7, December 18, 2026
 
 Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.

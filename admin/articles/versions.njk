@@ -1,0 +1,10 @@
+---
+permalink: /admin/articles/versions.json
+eleventyExcludeFromCollections: true
+---
+{# Only public article paths and the Git blob IDs built into this release. #}
+{
+{%- for note in notesIndex %}
+  {{ note.url | dump | safe }}: {{ note.version | dump | safe }}{% if not loop.last %},{% endif %}
+{%- endfor %}
+}

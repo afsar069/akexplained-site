@@ -13,6 +13,7 @@
 // crumb_label chahiye. Baaki sab Eleventy khud padhta hai.
 
 const fs = require("fs");
+const { createHash } = require("node:crypto");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..", "notes");
@@ -47,6 +48,8 @@ function read(folder) {
       if (end !== -1) front = text.slice(3, end);
     }
     out.push({
+      // Git hashes the object type and UTF-8 byte length along with the file.
+      version: createHash("sha1").update("blob " + Buffer.byteLength(text) + "\0").update(text).digest("hex"),
       slug: entry.name,
       folder: folder,
       url: "/notes/" + (folder ? folder + "/" : "") + entry.name + "/",

@@ -1,0 +1,160 @@
+/* Only loaded on the owner article form. */
+[data-admin="article"] .pagehead:not(.arpreview-head){padding:24px 0}
+[data-admin="article"] .authwrap{max-width:1020px}
+.writer-start,.writer-head,.writer-foot,#arTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.writer-start{margin:12px 0}
+#arImport summary{cursor:pointer;font-weight:600;color:var(--ink)}
+#arImport{margin:16px 0;padding:15px 20px}
+#arWriter{background:white;border:1px solid var(--card-line);border-radius:15px;overflow:hidden;box-shadow:0 10px 35px #16304a10;margin:14px 0}
+#arWriter:not([hidden]){display:flex;flex-direction:column}
+#arWriter.focused{position:fixed;inset:0;z-index:500;border:0;margin:0;border-radius:0;height:100dvh}
+body:has(#arWriter.focused){overflow:hidden}
+.writer-head,.writer-foot{justify-content:space-between;padding:10px 16px;font:500 14px var(--sans);color:var(--body)}
+.writer-head{background:var(--ink);color:white}
+#arCount{margin-left:auto;font-variant-numeric:tabular-nums}
+#arWriter :is(button,select){cursor:pointer;min-height:36px;font:600 15px var(--sans);border-radius:7px}
+#arWriter :is(button,select):disabled{opacity:.38;cursor:default}
+.writer-head :is(button,select){background:transparent;border:1px solid #ffffff60;color:white;padding:4px 9px;max-width:45%}
+.writer-head option{color:var(--ink);background:white}
+#arTools{padding:7px 12px;gap:3px;border-bottom:1px solid var(--border)}
+#arTools :is(button,select){border:none;padding:6px 8px;color:var(--ink);background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#arTools select{border:1px solid var(--border)}
+#arTools button:not(:disabled):hover,#arTools [aria-pressed="true"]{color:var(--teal-dark);background:var(--teal-soft)}
+#arTools i{height:22px;width:1px;background:var(--border);margin:0 4px}
+.writer-scroll{overflow:auto;background:#f1f4f5;padding:20px;height:clamp(350px,58vh,800px);flex:auto;scroll-padding:24px}
+.writer-sheet{max-width:820px;min-height:100%;background:white;margin:auto;padding:36px 50px 60px;box-shadow:0 2px 10px #16304a12}
+.writer-field{display:block;color:var(--teal-dark);font:600 14px var(--sans);margin-bottom:12px}
+.writer-field textarea{display:block;font:400 18px/1.5 var(--sans);width:100%;color:var(--body);resize:none;overflow:hidden;border:none;background:white;padding:4px 0}
+#arTitle{font:700 32px/1.35 var(--serif);color:var(--ink)}
+#arCanvas{border-top:1px solid var(--border);padding-top:24px}
+#arCanvas .ProseMirror{min-height:220px;outline:none;position:relative;white-space:pre-wrap;white-space:break-spaces;overflow-wrap:anywhere;font-variant-ligatures:none}
+#arCanvas .ProseMirror-selectednode{outline:3px solid var(--teal)}
+#arCanvas .ProseMirror-gapcursor{display:none;pointer-events:none;position:absolute}
+#arCanvas .ProseMirror-focused .ProseMirror-gapcursor{display:block;width:24px;border-top:2px solid var(--ink)}
+#arCanvas .empty:before{content:"Start writing here…";position:absolute;pointer-events:none;color:#687989}
+#arCanvas img{height:auto;max-width:100%}
+#arCanvas img.ProseMirror-separator{display:inline!important;border:none!important;margin:0!important;width:0!important}
+#arCanvas table{white-space:normal}
+#arCanvas li p{margin:0}
+.writer-foot{border-top:1px solid var(--border)}
+#arStatus{flex:1;min-width:120px}
+#arStatus.error,#arInsert [role=alert]{color:#9a3021}
+#arInsert{margin:auto;width:min(440px,92vw);padding:24px;border:0;border-radius:16px;color:var(--ink)}
+#arInsert::backdrop{background:#10243d88}
+#arInsert .field{margin:15px 0}
+#arInsert .writer-start{justify-content:flex-end}
+#arBack{margin-bottom:16px}
+@media(max-width:720px){
+  .writer-scroll{padding:0}
+  .writer-sheet{padding:20px 15px 40px}
+  #arTitle{font-size:25px}
+  #arCanvas .article{font-size:17px}
+  #arTools{gap:1px;padding:5px}
+  #arTools i,#arCount{display:none}
+  .writer-head,.writer-foot{padding:8px}
+  #arWriter .btn{padding:8px 10px}
+  #arTools button span{display:none}
+  #arWriter.focused .writer-scroll{height:auto;min-height:0}
+}
+#arPreviewCard .arpreview{overflow:auto;max-height:62vh;overscroll-behavior:contain}
+#arPreviewCard .article{max-width:760px;overflow-wrap:anywhere}
+#arWriter .writer-scroll{min-height:0}
+#arInsert [hidden]{display:none}
+
+/* Image library and picture details are confined to the article form. */
+#arCanvas .writer-picture:has(img) {cursor:pointer}
+#arCanvas .writer-picture:has(img):hover figure {outline:2px solid var(--teal);outline-offset:3px}
+#arCanvas .writer-picture:has(.article-illustration--float) ~ :is(h2,h3) {clear:both}
+#arCanvas .ProseMirror::after {content:"";clear:both;display:block}
+#arManage {white-space:nowrap}
+.pic-dialog {margin:auto;color:var(--ink);border:none;border-radius:16px;width:min(880px,95vw);padding:0;max-height:92dvh;overscroll-behavior:contain}
+.pic-dialog::backdrop {background:#10243daa}
+.pic-dialog [hidden] {display:none}
+.pic-dialog :is(header,footer) {display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;background:white;padding:14px 22px;z-index:1}
+.pic-dialog header {top:0;border-bottom:1px solid var(--border)}
+.pic-dialog footer {bottom:0;flex-wrap:wrap;border-top:1px solid var(--border)}
+.pic-dialog h2 {font:700 22px var(--serif);margin:0}
+.pic-dialog button,.pic-dialog summary {cursor:pointer;font:600 16px var(--sans)}
+.pic-dialog button:not(.btn) {color:var(--teal-dark);background:none;border:0;padding:8px 0}
+.pic-dialog button:disabled {opacity:.5;cursor:default}
+.pic-dialog #arRemovePhoto,.pic-dialog #arImageError {color:#9a3021}
+#arImageError {flex-basis:100%;font-size:15px;margin:0}
+#arImageError:empty {display:none}
+#arApplyPhoto {margin-left:auto}
+.pic-columns {display:grid;grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);gap:24px;padding:20px 24px}
+.pic-panel {min-width:0}
+.pic-frame {background:#f1f4f5;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;text-align:center;min-height:140px;overflow:hidden}
+.pic-frame img {display:block;height:auto;width:100%;max-height:36vh;object-fit:contain}
+.pic-dialog .small {color:var(--body);font-size:14px;margin:8px 0;line-height:1.45}
+.pic-dialog .field {margin:0 0 10px;font-size:15px}
+.pic-dialog .field :is(input,textarea,select) {font:400 16px/1.35 var(--sans);padding:8px;width:100%;margin:4px 0 0}
+.pic-dialog #arCredits {border-block:1px solid var(--border);padding:10px 0}
+.pic-dialog summary {color:var(--teal-dark)}
+.pic-dialog details[open] summary {margin-bottom:12px}
+#arAttribution {padding:10px 12px;background:var(--cream);font-size:15px}
+#arOldCredit {font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+#arGallery > p {padding:4px 22px}
+#arGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:14px;padding:12px 22px 22px}
+#arGrid button {display:grid;gap:8px;align-content:start;text-align:left;padding:10px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}
+#arGrid button:hover {background:var(--teal-soft);border-color:var(--teal)}
+#arGrid img {height:130px;object-fit:contain;width:100%;background:#f1f4f5;border-radius:7px}
+#arGrid span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(max-width:720px){
+  .pic-columns {grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
+  .pic-dialog :is(header,footer) {padding:10px 14px}
+  .pic-frame img {max-height:24vh}
+  .pic-dialog h2 {font-size:19px}
+  #arWriter .writer-head {gap:5px}
+  #arWriter .writer-head :is(button,select) {font-size:14px;padding:5px;min-width:0}
+  #arOutline {flex:1}
+  #arImageDialog footer button {font-size:14px;padding:8px}
+}
+.pic-dialog .field textarea {min-height:64px;resize:vertical;field-sizing:content;max-height:150px}
+.pic-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pic-dialog .pic-layout {margin-top:20px}
+.pic-dialog .pic-panel {align-self:start}
+@media (min-width:721px) and (min-height:800px) {
+  .pic-dialog .pic-panel {position:sticky;top:90px}
+}
+#arCanvas .writer-picture {white-space:normal}
+#draftBar:not([hidden]),.draft-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#draftBar {background:var(--teal-soft);padding:7px 14px;color:var(--teal-dark);font:500 14px var(--sans)}
+#draftBar button,#draftDialog .draft-row button {font:600 15px var(--sans);border:1px solid var(--border);border-radius:8px;background:white;padding:7px 10px;color:var(--teal-dark);cursor:pointer}
+#draftBar button:disabled {opacity:.55}
+#draftStatus,.draft-row div {flex:1;min-width:135px;overflow-wrap:anywhere}
+#draftError,#draftStatus.failed,#draftDialog .draft-row .discard {color:#993b25}
+#draftDialog {width:min(720px,94vw)}
+.draft-body {padding:0 22px 22px}
+.draft-body h3 {margin:20px 0 4px;color:var(--teal-dark)}
+.draft-row {border-top:1px solid var(--border);padding:14px 0}
+.draft-row small {display:block;color:var(--body);margin-top:4px}
+@media(max-width:520px){#draftStatus,.draft-row div {flex-basis:100%}#draftBar {padding:6px 10px;gap:5px}}
+#blockDialog {width:min(670px,95vw)}
+#blockChoices:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px}
+#blockChoices button {display:flex;align-items:center;text-align:left;gap:12px;padding:16px;border:1px solid var(--border);border-radius:10px;color:var(--ink)}
+#blockChoices button:hover {background:var(--teal-soft);border-color:var(--teal)}
+#blockChoices svg {color:var(--teal);flex:none}
+#blockForm {padding:18px 22px}
+#blockPreview .ak-study {margin:8px 0}
+#blockRemove,#blockError {color:#9a3021}
+#blockSave {margin-left:auto}
+.block-row {display:flex;gap:8px;align-items:center}
+.block-row label {flex:1;min-width:0}
+.block-row label:nth-of-type(2) {flex:2}
+.writer-study {cursor:pointer}
+.writer-study:hover {outline:2px solid var(--teal)}
+@media(max-width:600px){
+  #blockChoices:not([hidden]) {grid-template-columns:1fr;padding:12px;gap:6px}
+  #blockChoices button {padding:10px}
+  #blockForm {padding:12px}
+  .block-row {flex-wrap:wrap;border-bottom:1px solid var(--border)}
+  .block-row label {flex-basis:100%}
+}
+
+/* Keep room to type when the phone is turned sideways. */
+@media (max-height:480px) {
+  #arWriter.focused #arTools {flex-wrap:nowrap;overflow-x:auto;flex:none;padding:4px 8px}
+  #arWriter.focused #arTools > * {flex:none;white-space:nowrap}
+  #arWriter.focused :is(.writer-head,.writer-foot) {padding:4px 8px;gap:4px}
+  #arWriter.focused #arCount {display:none}
+}
