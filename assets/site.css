@@ -5216,6 +5216,16 @@ a.upc-opt:focus-visible{outline:3px solid #16304A;outline-offset:2px}
 body:has(.ak-result-view) .homebar,body:has(.ak-result-view) .crumb,body:has(.ak-result-view) .pagehead{display:none}
 body:has(.ak-result-view[data-open]){overflow:hidden}
 .ak-result-view ~ *{max-width:1136px;margin-inline:auto}
+
+/* Admin pages use a compact text header without the shared practice artwork. */
+body[data-admin] > main > .pagehead{
+  display:block;min-height:0;padding:24px 0 20px;
+  background:var(--bg);border-bottom:0;
+}
+body[data-admin] > main > .pagehead::before,
+body[data-admin] > main > .pagehead .motif,
+body[data-admin] > main > .pagehead .mark{display:none}
+body[data-admin] > main > .pagehead :is(h1,.lede){max-width:none}
 @media screen and (min-width:1024px) and (max-width:1550px) and (hover:hover) and (pointer:fine){
   body:has(.ak-result-view) .desktop-whatsapp{right:5px;width:45px;height:45px}
   body:has(.ak-result-view) .desktop-whatsapp svg{width:42px;height:42px}
