@@ -37,7 +37,7 @@ eyebrow: Previous-year question papers
           <ol class="net-pyq-grid" data-p1-grid>
             {% for paper in group.papers %}
             <li data-p1-month="{{ paper.month }}" data-p1-label="{{ paper.variantSlug }}">
-              <a class="net-pyq-card" href="{{ paper.href }}" aria-label="Start {{ paper.title }}">
+              <a class="net-pyq-card" data-practice-id="{{ paper.setId }}" href="{{ paper.href }}" aria-label="Start {{ paper.title }}">
                 <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>
                 <span class="net-pyq-card-copy">
                   <strong>{{ paper.session }}{% if paper.variant %} · {{ paper.variant }}{% endif %}</strong>
@@ -62,3 +62,5 @@ eyebrow: Previous-year question papers
 
 {% set hubLinksText = "Pages that help you prepare for UGC-NET." %}{% include "hub-links.njk" %}
 <script src="/assets/net-paper1-live.js" defer></script>
+
+<script src="/assets/pyq-progress.js" defer></script>

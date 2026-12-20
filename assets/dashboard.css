@@ -18,6 +18,30 @@
 .student-dashboard .dashtop-title {color:var(--dash-ink);font-size:1.35rem;text-align:left;white-space:normal}
 .student-dashboard .dashtop-user {background:#fffdf8;border-color:var(--dash-line);max-width:260px}
 .student-dashboard .dashtop-bell {background:#fffdf8;border-color:var(--dash-line)}
+/* Clip only the photo. The animated gold ring sits outside the avatar. */
+.student-dashboard .dashtop-ava img {border-radius:50%;object-fit:cover;object-position:center}
+.student-dashboard .dashtop-book:not([hidden]) {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;
+  padding:0 12px;height:42px;border:1px solid var(--dash-line);border-radius:11px;
+  background:#fff;color:var(--teal-dark);font:600 14px/1.2 var(--sans);cursor:pointer;white-space:nowrap;
+}
+.student-dashboard .dashtop-book:hover:not([hidden]) {color:#fff;background:var(--teal);border-color:var(--teal)}
+.student-dashboard .dashtop-book:focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:720px) {
+  .student-dashboard .dashtop {gap:8px}
+  .student-dashboard .dashtop-tools {flex:none}
+  .student-dashboard .dashtop-book:not([hidden]) {width:42px;padding:0}
+  .student-dashboard .dashtop-book span {display:none}
+  .student-dashboard .dashtop-book[data-count]::after {
+    content:attr(data-count);position:absolute;top:-6px;right:-5px;min-width:18px;padding:0 4px;
+    border-radius:12px;background:var(--teal-dark);color:white;font-size:11px;line-height:18px;
+  }
+}
+@media(max-width:380px) {
+  .student-dashboard .dashtop-tools {gap:5px}
+  html.ak-android .student-dashboard .dashtop {padding-inline:7px}
+  html.ak-android .student-dashboard .dashtop-title {font-size:clamp(16px,5vw,18px)}
+}
 .student-dashboard .dashhero {
   container-type:inline-size;
   border-color:#d9dfd2;border-radius:24px;box-shadow:0 6px 24px #163d3510;

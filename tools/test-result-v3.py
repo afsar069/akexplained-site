@@ -106,10 +106,16 @@ with sync_playwright() as pw:
     click('.exit')
     click('[data-start=skip]')
     for i in range(3):
-        click('[data-opt]')
+        answer = paper['questions'][47+i]['correct_option_id']
+        click(f'[data-opt="{answer}"]')
         click('#practiceNext')
-    click('#cancel')
-    assert text('#score') == '84%' and '3 correct' in text('#improvement')
+    p.wait_for_function("document.querySelector('.ak-result-view').shadowRoot.querySelector('#score').textContent === '100%'")
+    assert text('#score') == '100%' and p.locator('.cell').count() == 3
+    # This round fixed three skips. The original five mistakes are still pending.
+    assert p.locator('[data-start]').count() == 1
+    assert text('[data-start=wrong]') == 'Practise wrong questions (5)'
+    click('#saved')
+    assert text('#score') == '84%'
     click('#saved')
     assert 'Attempt history' in text('#dialogTitle')
     click('.exit')
@@ -126,7 +132,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('#cbtBegin')
     print('Passed chart, filters, review, flashcards, revision, PDF, history and retake')
 
-    # Account response includes totals only, until the existing review action is used.
+    # Build the question grid from the completed review, keeping server marks.
     p = browser.new_page(reduced_motion='reduce')
     setup(p)
     p.route('**/assets/adaptive-release.js*', lambda r: r.fulfill(content_type='text/javascript', body="""
@@ -145,10 +151,12 @@ with sync_playwright() as pw:
     p.goto(url+'?attempt=test')
     p.wait_for_selector('#cbtRevisionActions')
     assert text('#marks') == '1.75 / 4 marks' and text('#score') == '43.75%'
-    assert p.evaluate('calls===0 && sounds.length===0')
+    assert p.evaluate('calls===1 && sounds.length===0')
+    assert p.locator('#questionGrid [data-q]').count()==2
+    assert p.locator('#retry').is_visible() and p.locator('#pdf').is_visible()
     click('#all')
-    p.wait_for_selector('#cbtReview')
+    p.wait_for_selector('#dialogTitle')
     assert p.evaluate('calls===1')
     assert not errors, errors
-    print('Passed account score, revision actions and on-demand review')
+    print('Passed account score, revision actions and full answer grid')
     browser.close()

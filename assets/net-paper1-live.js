@@ -63,7 +63,7 @@
       '<span class="net-pyq-actions">' +
       '<a class="net-pyq-go net-pyq-go-lock" data-guest-only hidden href="/login/?next=' + encodeURIComponent(href) + '" aria-label="' + esc(title) +
       ' needs a login. Log in to open it." title="Log in to open ' + esc(title) + '">' + LOCK_SVG + '</a>' +
-      '<a class="net-pyq-go" data-auth-only' + (r.access === 'paid' ? ' data-pass-start' : '') + ' hidden href="' + esc(href) + '" aria-label="Start ' + esc(title) + '">Start</a>' +
+      '<a class="net-pyq-go" data-practice-id="' + esc(r.setId) + '" data-auth-only' + (r.access === 'paid' ? ' data-pass-start' : '') + ' hidden href="' + esc(href) + '" aria-label="Start ' + esc(title) + '">Start</a>' +
       '</span></div>';
   }
 

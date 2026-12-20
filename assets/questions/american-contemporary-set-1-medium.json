@@ -1,0 +1,873 @@
+{
+  "setId": "american-contemporary-set-1",
+  "rev": 1,
+  "age": "american-contemporary",
+  "ageName": "Postwar and Contemporary",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/american-contemporary/",
+  "notesTitle": "Postwar and Contemporary — the full notes",
+  "topics": {
+    "postwar-fiction": "Salinger, Ellison & Baldwin",
+    "beat-and-confessional": "Kerouac & Sylvia Plath",
+    "arthur-miller": "Arthur Miller & Drama",
+    "toni-morrison": "Toni Morrison",
+    "postmodern-and-recent": "Pynchon & Colson Whitehead"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Deeper plot details, critical debates, movements, matching, and chronologies across Postwar and Contemporary American literature.",
+  "questions": [
+    {
+      "id": "american-contemporary-set-1-m-01",
+      "question": "Which town in Devon, England—where J. D. Salinger was stationed in March 1944 with the 4th Infantry Division—inspired his story 'For Esmé—with Love and Squalor'?",
+      "options": [
+        "Tiverton",
+        "Exeter",
+        "Plymouth",
+        "Bath"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Salinger's wartime posting at Tiverton, Devon in March 1944 inspired his celebrated story 'For Esmé—with Love and Squalor', which also served as the British title of Nine Stories (1953).",
+      "topic": "postwar-fiction",
+      "topicId": "j-d-salinger",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-02",
+      "question": "Which modernist poem did Ralph Ellison specifically cite as a major literary awakening moment for him?",
+      "options": [
+        "Ezra Pound's The Cantos",
+        "T. S. Eliot's The Waste Land",
+        "W. B. Yeats's 'The Second Coming'",
+        "Hart Crane's The Bridge"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ralph Ellison specifically cited reading T. S. Eliot's The Waste Land as a major awakening moment in his development as a writer.",
+      "topic": "postwar-fiction",
+      "topicId": "ralph-ellison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-03",
+      "question": "What was the title of Ralph Ellison's posthumous novel published in 1999, assembled from notes left after his death?",
+      "options": [
+        "Flying Home",
+        "Going to the Territory",
+        "Juneteenth",
+        "Hymie's Bull"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Ellison's posthumous novel Juneteenth was published in 1999 from voluminous notes left at his death, later followed by Three Days Before the Shooting (2010).",
+      "topic": "postwar-fiction",
+      "topicId": "ralph-ellison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-04",
+      "question": "Which U.S. president's memoir Dreams from My Father was noted as being modeled on Ralph Ellison's Invisible Man?",
+      "options": [
+        "Bill Clinton",
+        "John F. Kennedy",
+        "Jimmy Carter",
+        "Barack Obama"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Barack Obama's memoir Dreams from My Father was noted in the press as having been modeled on Ralph Ellison's Invisible Man.",
+      "topic": "postwar-fiction",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-05",
+      "question": "Which two later novels by James Baldwin followed Giovanni's Room (1956) in exploring race and sexuality on a broader scale?",
+      "options": [
+        "Another Country (1962) and Just Above My Head (1979)",
+        "Tar Baby (1981) and Jazz (1992)",
+        "The Subterraneans (1958) and The Dharma Bums (1958)",
+        "Vineland (1990) and Mason & Dixon (1997)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Following Go Tell It on the Mountain (1953) and Giovanni's Room (1956), James Baldwin published Another Country (1962) and Just Above My Head (1979).",
+      "topic": "postwar-fiction",
+      "topicId": "james-baldwin",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-06",
+      "question": "In which two essays did Jack Kerouac outline his philosophy of unrevised writing akin to jazz improvisation?",
+      "options": [
+        "'Poetry as Confession' and 'The Sound of Sense'",
+        "'Essentials of Spontaneous Prose' and 'Belief & Technique for Modern Prose'",
+        "'Shadow and Act' and 'Going to the Territory'",
+        "'Tradition and the Individual Talent' and 'The Metaphysical Poets'"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Kerouac set out his anti-revision, jazz-inspired method in 'Essentials of Spontaneous Prose' (1953) and 'Belief & Technique for Modern Prose' (Evergreen Review, 1959).",
+      "topic": "beat-and-confessional",
+      "topicId": "jack-kerouac",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-07",
+      "question": "Which slogan from Jack Kerouac's On the Road did Allen Ginsberg cite in 1982 as evidence of Beat respect for land and indigenous peoples?",
+      "options": [
+        "'Make it new'",
+        "'Sixty Million and more'",
+        "'The Earth is an Indian thing'",
+        "'Time it seems has no future'"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In his 1982 summary of the essential effects of the Beat Generation, Allen Ginsberg cited Kerouac's slogan from On the Road: 'The Earth is an Indian thing.'",
+      "topic": "beat-and-confessional",
+      "topicId": "on-the-road",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Literary Movements"
+    },
+    {
+      "id": "american-contemporary-set-1-m-08",
+      "question": "Which historical event of the summer of 1953 provides a recurrent motif from the opening of Sylvia Plath's The Bell Jar?",
+      "options": [
+        "The Korean War armistice",
+        "The Montgomery bus boycott",
+        "The launch of Sputnik",
+        "The execution of the Rosenbergs"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Bell Jar opens in New York in the summer of 1953, the year of the execution of the Rosenbergs, which runs through the novel as a recurrent motif.",
+      "topic": "beat-and-confessional",
+      "topicId": "the-bell-jar",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-09",
+      "question": "In Sylvia Plath's Ariel (1965), which poem is based on a week she spent in hospital undergoing an appendectomy?",
+      "options": [
+        "'Tulips'",
+        "'Lady Lazarus'",
+        "'Daddy'",
+        "'Morning Song'"
+      ],
+      "correct_option_id": 0,
+      "explanation": "While 'Lady Lazarus' draws on Plath's suicide attempts and 'Daddy' on the early loss of her father, 'Tulips' is based on a week spent in hospital after an appendectomy.",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-10",
+      "question": "Who wrote Bitter Fame (1989), the biography of Sylvia Plath prepared with the approval of the Plath estate?",
+      "options": [
+        "Aurelia S. Plath",
+        "Anne Stevenson",
+        "Anne Sexton",
+        "Erica Jong"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The poet Anne Stevenson wrote Bitter Fame (1989), a biography of Sylvia Plath produced with the approval of the Plath estate.",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-11",
+      "question": "What was the original working title of Arthur Miller's Death of a Salesman (1949)?",
+      "options": [
+        "The Price of Success",
+        "A Memory of Two Mondays",
+        "The Inside of His Head",
+        "The Man Who Had All the Luck"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Reflecting its blend of present action and Willy Loman's vivid flashbacks, Death of a Salesman was originally entitled The Inside of His Head.",
+      "topic": "arthur-miller",
+      "topicId": "death-of-a-salesman",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-12",
+      "question": "In Arthur Miller's Death of a Salesman, what musical sound is heard just before the curtain rises on Willy Loman's house?",
+      "options": [
+        "A distant drumbeat",
+        "A brass horn fanfare",
+        "A solo violin lament",
+        "A melody played upon a flute"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Before the curtain rises on the Loman house in Death of a Salesman, 'a melody is heard, played upon a flute'.",
+      "topic": "arthur-miller",
+      "topicId": "death-of-a-salesman",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-13",
+      "question": "In Arthur Miller's Death of a Salesman, what event in a Boston hotel room shatters Biff's faith in his father Willy?",
+      "options": [
+        "Biff discovering Willy having an affair with a receptionist",
+        "Willy's dismissal by Howard Wagner",
+        "Willy stealing money from Uncle Ben",
+        "Willy's first car accident"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In a pivotal flashback, Biff arrives unexpectedly at Willy's Boston hotel room, discovers his father's affair with a receptionist, and calls him a liar and a fraud.",
+      "topic": "arthur-miller",
+      "topicId": "death-of-a-salesman",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-14",
+      "question": "In Arthur Miller's All My Sons (1947), how many pilots died during World War II because of the defective aircraft engine cylinder heads shipped from Joe Keller's factory?",
+      "options": [
+        "12",
+        "21",
+        "32",
+        "60"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Joe Keller had been exonerated after being charged with knowingly shipping damaged aircraft engine cylinder heads that caused the deaths of 21 pilots during World War II.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-15",
+      "question": "Which 1968 play by Arthur Miller contrasts two long-estranged brothers meeting to dispose of their old family house?",
+      "options": [
+        "After the Fall",
+        "The American Clock",
+        "The Price",
+        "Broken Glass"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Price (1968), Miller's most successful play since Death of a Salesman, contrasts the lives and values of two estranged brothers disposing of their family home.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-16",
+      "question": "Whose 1856 escape from slavery in Kentucky to Ohio inspired Toni Morrison's Beloved (1987)?",
+      "options": [
+        "Harriet Tubman",
+        "Phillis Wheatley",
+        "Sojourner Truth",
+        "Margaret Garner"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Beloved (1987) was inspired by the true story of Margaret Garner, who escaped slavery in Kentucky in January 1856 by fleeing to Ohio; Morrison also later wrote the libretto for an opera titled Margaret Garner.",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-17",
+      "question": "Which character arrives unexpectedly at Sethe's Ohio home at the opening of Toni Morrison's Beloved (1987)?",
+      "options": [
+        "Paul D.",
+        "Macon Dead",
+        "Cholly Breedlove",
+        "Hickey"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Beloved opens with the unexpected arrival of Paul D., one of the five men with whom Sethe had previously been enslaved at Sweet Home in Kentucky.",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-18",
+      "question": "Who narrates Toni Morrison's debut novel The Bluest Eye (1970)?",
+      "options": [
+        "Pecola Breedlove",
+        "Claudia MacTeer",
+        "Sula Peace",
+        "Denver"
+      ],
+      "correct_option_id": 1,
+      "explanation": "While Pecola Breedlove is the tragic protagonist of The Bluest Eye, the novel is narrated by Claudia MacTeer across an untitled prelude and four seasonal sections.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-19",
+      "question": "Which three novels make up Toni Morrison's Dante-inspired trilogy?",
+      "options": [
+        "The Bluest Eye, Sula, and Song of Solomon",
+        "Tar Baby, Love, and A Mercy",
+        "Beloved, Jazz, and Paradise",
+        "Beloved, Home, and God Help the Child"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Beloved (1987), Jazz (1992), and Paradise (1997)—the last opening with 'They shoot the white girl first'—form Toni Morrison's Dante-inspired trilogy.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-20",
+      "question": "On which two novelists did Toni Morrison write her Cornell master's thesis examining the theme of suicide?",
+      "options": [
+        "Ernest Hemingway and F. Scott Fitzgerald",
+        "Richard Wright and Ralph Ellison",
+        "Henry James and Edith Wharton",
+        "Virginia Woolf and William Faulkner"
+      ],
+      "correct_option_id": 3,
+      "explanation": "After graduating from Howard University, Toni Morrison completed a master's program at Cornell with a thesis on the theme of suicide in the works of Virginia Woolf and William Faulkner.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-21",
+      "question": "In Thomas Pynchon's Vineland (1990), which two American political and cultural decades are brought into confrontation?",
+      "options": [
+        "The 1960s counter-culture and the 1980s conservative scene",
+        "The 1920s and the 1950s",
+        "The 1930s Depression and the 1970s",
+        "The 1940s war years and the 1990s"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Vineland (1990) is a darkly humorous conspiracy thriller in which participants in the 1960s counter-culture confront the conservative political climate of the 1980s.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-22",
+      "question": "In Thomas Pynchon's debut novel V. (1963), what does the elusive, shape-changing spy 'V' represent?",
+      "options": [
+        "A secret military rocket",
+        "A series of female archetypes",
+        "An underground postal syndicate",
+        "An 18th-century colonial border"
+      ],
+      "correct_option_id": 1,
+      "explanation": "V. (1963) interweaves the picaresque adventures of contemporary Americans with the secret history of a shape-changing spy, 'V', who embodies a series of female archetypes.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-23",
+      "question": "In postmodern literary technique, what does 'maximalism' denote?",
+      "options": [
+        "Use of decidedly common, non-exceptional characters",
+        "Direct address to the reader",
+        "Disorganized, lengthy, highly detailed writing",
+        "Non-linear temporal jumps"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Maximalism denotes disorganized, lengthy, highly detailed writing, in contrast to minimalism's focus on sparse, ordinary characters and events.",
+      "topic": "postmodern-and-recent",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-24",
+      "question": "Which contemporary American novelist won the Pulitzer Prize for Fiction twice within four years—in 2017 and 2020?",
+      "options": [
+        "Richard Powers",
+        "Andrew Sean Greer",
+        "Viet Thanh Nguyen",
+        "Colson Whitehead"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Colson Whitehead won the Pulitzer Prize for Fiction in 2017 for The Underground Railroad and again in 2020 for The Nickel Boys.",
+      "topic": "postmodern-and-recent",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-25",
+      "question": "Which 1998 novel by Philip Roth and 2000 collection by Jhumpa Lahiri appear alongside Beloved and The Underground Railroad on the list of Pulitzer Prize for Fiction winners?",
+      "options": [
+        "American Pastoral and Interpreter of Maladies",
+        "The Color Purple and All the King's Men",
+        "A Confederacy of Dunces and March",
+        "The Sympathizer and The Overstory"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Philip Roth won the 1998 Pulitzer Prize for American Pastoral and Jhumpa Lahiri won the 2000 Pulitzer Prize for Interpreter of Maladies.",
+      "topic": "postmodern-and-recent",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-26",
+      "question": "Consider the following statements about J. D. Salinger's career and works:\nI. Raise High the Roof Beam, Carpenters, and Seymour: An Introduction appeared together in 1963, reprinting stories from The New Yorker.\nII. Ian Hamilton published a biographical study of the reclusive Salinger in 1988.\nIII. Salinger won the Nobel Prize in Literature in 1976.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and II only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Raise High the Roof Beam, Carpenters, and Seymour: An Introduction appeared in 1963 from New Yorker stories, and Ian Hamilton wrote a 1988 biographical study. Statement III is false because Saul Bellow won the 1976 Nobel Prize.",
+      "topic": "postwar-fiction",
+      "topicId": "j-d-salinger",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-27",
+      "question": "Consider the following statements about Ralph Ellison:\nI. He was born in Oklahoma City and received the Presidential Medal of Freedom in 1969.\nII. His first published story, 'Hymie's Bull', was inspired by hoboing on a train with his uncle in 1933 to reach Tuskegee.\nIII. Invisible Man is classified under the social-protest subgenre of the Bildungsroman.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I, II and III",
+        "I and III only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All three statements are accurate biographical and generic facts about Ralph Ellison and Invisible Man.",
+      "topic": "postwar-fiction",
+      "topicId": "ralph-ellison",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-28",
+      "question": "Consider the following statements about Jack Kerouac and the Beat Generation:\nI. Kerouac was born in Massachusetts of French Canadian parents and educated at Columbia University.\nII. On the Road was written in a three-week frenzy and portrays Neal Cassady as Dean Moriarty.\nIII. Both Allen Ginsberg's Howl (1956) and William S. Burroughs's Naked Lunch (1959) became the focus of obscenity trials.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three statements accurately summarize Kerouac's background, the composition and characters of On the Road, and the Beat obscenity trials.",
+      "topic": "beat-and-confessional",
+      "topicId": "the-beat-generation",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-29",
+      "question": "Consider the following statements about Sylvia Plath's life and poetry:\nI. She was educated at Smith College, Massachusetts, and Newnham College, Cambridge.\nII. Her bee-keeping poems such as 'The Bee Meeting' and 'The Arrival of the Bee Box' drew on her own attempts to keep bees in Devon.\nIII. Her posthumous volumes include Crossing the Water (1971), Winter Trees (1971), and Johnny Panic and the Bible of Dreams (1977).\nWhich of the statements given above are correct?",
+      "options": [
+        "I, II and III",
+        "II and III only",
+        "I and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three statements accurately reflect Plath's education, the biographical roots of her Devon bee poems, and her major posthumous publications.",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-30",
+      "question": "Consider the following statements about Arthur Miller's Death of a Salesman (1949):\nI. It won the Pulitzer Prize, the Tony Award, and the New York Drama Critics' Circle Award.\nII. At Willy's funeral, only his family, Charley, and Bernard attend.\nIII. After Willy's death, Biff decides to become a travelling salesman like his father while Happy rejects business.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and II only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Death of a Salesman swept the Pulitzer, Tony, and NY Drama Critics' Circle awards, and only the Lomans, Charley, and Bernard attend Willy's funeral. Statement III reverses the sons: Biff rejects his father's business path, while Happy chooses to follow in Willy's footsteps.",
+      "topic": "arthur-miller",
+      "topicId": "death-of-a-salesman",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-31",
+      "question": "Consider the following statements about Arthur Miller's later career:\nI. After the Fall (1964) presents the semi-autobiographical figure of Quentin reflecting on his past relationships.\nII. Salesman in Beijing (1984) records Miller's experiences staging Death of a Salesman in China.\nIII. Miller's works were banned in the Soviet Union in 1969 after he campaigned for dissident writers.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I, II and III",
+        "I and III only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All three statements are accurate milestones from Arthur Miller's post-1960 career.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-32",
+      "question": "Consider the following statements about Toni Morrison's Song of Solomon (1977) and Sula:\nI. Song of Solomon won the National Book Critics Circle Award and was the first novel by a Black writer chosen as a Book-of-the-Month Club main selection since Richard Wright's Native Son (1940).\nII. Sula Peace has a birthmark above her eye shaped something like a stemmed rose.\nIII. Morrison's novel Home (2012) is dedicated to her younger son Slade.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three statements accurately capture details from Song of Solomon, Sula, and Morrison's dedication of Home (2012) to her son Slade.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-33",
+      "question": "Consider the following statements about Toni Morrison's Beloved (1987):\nI. It is set in 1873, after the American Civil War.\nII. Its narrative technique is deliberately non-linear and suffused with biblical references.\nIII. Beloved is an incarnation of the daughter Sethe murdered to prevent her from being returned to slavery.\nWhich of the statements given above are correct?",
+      "options": [
+        "I, II and III",
+        "II and III only",
+        "I and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 0,
+      "explanation": "All three statements accurately describe the historical setting, non-linear poetic technique, and central plot of Beloved.",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-34",
+      "question": "Consider the following statements about Thomas Pynchon's fiction:\nI. He was born on Long Island, New York, and educated at Cornell.\nII. His novels are less concerned with traditional character psychology than with the effects of historical and political processes on individual behaviour.\nIII. Science provides an important source of metaphor and subject matter across his fragmented picaresque narratives.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "I, II and III",
+        "I and III only",
+        "II and III only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All three statements accurately describe Pynchon's background, thematic focus on historical and political systems, and use of scientific metaphor.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-35",
+      "question": "Consider the following statements about postmodern literature as contrasted with modernism:\nI. Postmodern authors often reject outright single meanings and blur the boundary between 'high' and 'low' art.\nII. Postmodern narratives frequently rely on fragmentation, paradox, unreliable narrators, paranoia, and authorial self-reference.\nIII. In The Crying of Lot 49, the protagonist's quest for knowledge ends in complete clarity and certainty.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and III only",
+        "II and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Postmodern fiction blurs high/low boundaries and employs fragmentation, paranoia, and self-reference. Statement III is false because in The Crying of Lot 49 the quest results in confusion and the lack of any clear resolution.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-36",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Ralph Ellison's Invisible Man is regarded as a social-protest Bildungsroman.\nReason (R): Its nameless Black protagonist discovers that he has been living roles prescribed by white society and becomes socially 'invisible' once he steps outside his assigned sphere.\nChoose the correct answer:",
+      "options": [
+        "(A) is false, but (R) is true",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are true and (R) directly explains why Invisible Man exemplifies the social-protest Bildungsroman.",
+      "topic": "postwar-fiction",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Complete Guide for UGC NET (Vallath's TES)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-37",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Sylvia Plath's poems 'Daddy' and 'Lady Lazarus' combine intimate personal experience with historical imagery of the Holocaust.\nReason (R): Although Plath was not herself Jewish, she drew on Holocaust imagery to intensify poems rooted in the early death of her father and her own previous suicide attempts.\nChoose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true and (R) explains (A): Plath drew directly on her father's death ('Daddy') and her suicide attempts ('Lady Lazarus') while employing stark Holocaust imagery.",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-38",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Arthur Miller's A View from the Bridge evokes the inevitability of classical Greek tragedy within a 1950s Brooklyn setting.\nReason (R): The play centers on longshoreman Eddie Carbone's obsessive, destructive passion for his niece Catherine and uses the lawyer Alfieri as a chorus commenting on the action.\nChoose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements are true and (R) explains (A): Alfieri's choric commentary and Eddie's fatal obsession give the Brooklyn dockside drama clear overtones of Greek tragedy.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-39",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): In Toni Morrison's Beloved, the figure of Beloved transcends a single individual character.\nReason (R): Across three sections of poetry, the novel expands Beloved into a symbol for all dead and suffering slaves, underscored by its dedication to 'Sixty Million and more'.\nChoose the correct answer:",
+      "options": [
+        "(A) is true, but (R) is false",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both statements are true and (R) explains (A): Beloved operates both as the incarnation of Sethe's dead child and as a collective symbol of enslaved victims.",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-40",
+      "question": "Match each postwar American writer with their birthplace:\n(a) J. D. Salinger — (i) Oklahoma City\n(b) Ralph Ellison — (ii) Harlem, New York\n(c) James Baldwin — (iii) New York\n(d) Toni Morrison — (iv) Lorain, Ohio\nChoose the correct match:",
+      "options": [
+        "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)",
+        "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Salinger was born in New York, Ellison in Oklahoma City, Baldwin in Harlem, and Toni Morrison in Lorain, Ohio.",
+      "topic": "postwar-fiction",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-41",
+      "question": "Match each confessional poet with their landmark collection:\n(a) Robert Lowell — (i) To Bedlam and Part Way Back (1960)\n(b) Anne Sexton — (ii) Dream Songs (1964)\n(c) John Berryman — (iii) Life Studies (1959)\n(d) W. D. Snodgrass — (iv) Heart's Needle (1969)\nChoose the correct match:",
+      "options": [
+        "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
+        "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)",
+        "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Robert Lowell published Life Studies (1959), Anne Sexton published To Bedlam and Part Way Back (1960), John Berryman published Dream Songs (1964), and W. D. Snodgrass published Heart's Needle (1969).",
+      "topic": "beat-and-confessional",
+      "topicId": "confessional-poetry",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: Literary Movements"
+    },
+    {
+      "id": "american-contemporary-set-1-m-42",
+      "question": "Match each Sylvia Plath poem or work with its personal or biographical connection:\n(a) 'Daddy' — (i) Plath's two previous suicide attempts\n(b) 'Lady Lazarus' — (ii) Early loss of her father Otto Plath\n(c) 'Morning Song' and 'You're' — (iii) Her Yale medical-student boyfriend Buddy Willard\n(d) The Bell Jar — (iv) Tender, affectionate poems addressed to her two children\nChoose the correct match:",
+      "options": [
+        "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)",
+        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "'Daddy' stems from her father's early death, 'Lady Lazarus' from her suicide attempts, 'Morning Song' and 'You're' are addressed to her children, and The Bell Jar features Buddy Willard.",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-43",
+      "question": "Match each character from Arthur Miller's All My Sons (1947) with their role:\n(a) Kate Keller — (i) Joe Keller's business partner convicted for the defective engine heads\n(b) Chris Keller — (ii) Joe's wife who lives in denial while mourning her missing son Larry\n(c) Steve Deever — (iii) Lawyer and WWII veteran, brother of Ann Deever\n(d) George Deever — (iv) Joe's surviving son who becomes engaged to Ann Deever\nChoose the correct match:",
+      "options": [
+        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+        "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Kate Keller mourns Larry in denial, Chris Keller is engaged to Ann Deever, Steve Deever is the imprisoned partner, and George Deever is Ann's lawyer brother.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-44",
+      "question": "Match each Toni Morrison novel with its year of publication:\n(a) The Bluest Eye — (i) 1981\n(b) Song of Solomon — (ii) 1997\n(c) Tar Baby — (iii) 1970\n(d) Paradise — (iv) 1977\nChoose the correct match:",
+      "options": [
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Bluest Eye appeared in 1970, Song of Solomon in 1977, Tar Baby in 1981, and Paradise in 1997.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-45",
+      "question": "Match each Thomas Pynchon novel with its defining premise or setting:\n(a) V. (1963) — (i) Paranoid 1960s mystery satirizing American culture\n(b) The Crying of Lot 49 (1966) — (ii) Pastiche historical novel about 18th-century British surveyors\n(c) Gravity's Rainbow (1973) — (iii) Allegorical fable of a shape-changing spy\n(d) Mason & Dixon (1997) — (iv) Multi-layered black comedy set at the close of WWII\nChoose the correct match:",
+      "options": [
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+        "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)",
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "V. centers on the shape-changing spy 'V', The Crying of Lot 49 is a paranoid 1960s mystery, Gravity's Rainbow is set at the end of WWII, and Mason & Dixon follows the two 18th-century surveyors.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-46",
+      "question": "Arrange the following postwar American novels in chronological order of publication:\nI. J. D. Salinger's The Catcher in the Rye\nII. Ralph Ellison's Invisible Man\nIII. James Baldwin's Go Tell It on the Mountain\nIV. James Baldwin's Giovanni's Room\nChoose the correct sequence:",
+      "options": [
+        "II, I, III, IV",
+        "I, II, III, IV",
+        "I, III, II, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The chronological order is The Catcher in the Rye (1951), Invisible Man (1952), Go Tell It on the Mountain (1953), and Giovanni's Room (1956).",
+      "topic": "postwar-fiction",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-47",
+      "question": "Arrange the following publications of Sylvia Plath in chronological order:\nI. The Colossus\nII. The Bell Jar (as Victoria Lucas)\nIII. Ariel\nIV. Collected Poems (with Ted Hughes's introduction)\nChoose the correct sequence:",
+      "options": [
+        "I, III, II, IV",
+        "II, I, III, IV",
+        "I, II, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The chronological sequence is The Colossus (1960), The Bell Jar (1963), Ariel (1965), and Collected Poems (1981).",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-48",
+      "question": "Arrange the following plays by Arthur Miller in chronological order:\nI. All My Sons\nII. Death of a Salesman\nIII. After the Fall\nIV. Broken Glass\nChoose the correct sequence:",
+      "options": [
+        "I, II, IV, III",
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, III, IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The chronological order is All My Sons (1947), Death of a Salesman (1949), After the Fall (1964), and Broken Glass (1994).",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-49",
+      "question": "Arrange the following milestones in Toni Morrison's career in chronological order:\nI. Publication of The Bluest Eye\nII. Publication of Beloved\nIII. Award of the Nobel Prize in Literature\nIV. Award of the Presidential Medal of Freedom\nChoose the correct sequence:",
+      "options": [
+        "I, II, III, IV",
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Bluest Eye appeared in 1970, Beloved in 1987, Morrison won the Nobel Prize in 1993, and she received the Presidential Medal of Freedom in 2012.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-m-50",
+      "question": "Arrange the following Pulitzer Prize for Fiction winners in chronological order of the year they won:\nI. Toni Morrison's Beloved\nII. Jhumpa Lahiri's Interpreter of Maladies\nIII. Colson Whitehead's The Underground Railroad\nIV. Colson Whitehead's The Nickel Boys\nChoose the correct sequence:",
+      "options": [
+        "II, I, III, IV",
+        "I, II, III, IV",
+        "I, III, II, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Pulitzer Prize years are Beloved (1988), Interpreter of Maladies (2000), The Underground Railroad (2017), and The Nickel Boys (2020).",
+      "topic": "postmodern-and-recent",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    }
+  ]
+}

@@ -47,7 +47,12 @@ async function fixture(page, options = {}) {
         onAuthStateChange(cb) { listeners.push(cb); return { data: { subscription: { unsubscribe() {} } } }; },
         getSession() { return Promise.resolve({ data: { session: session() } }); }
       },
-      rpc() { return Promise.resolve({ data: null }); },
+      rpc(name) {
+        if (!options.history || name === 'dashboard_progress') return Promise.resolve({ data: null });
+        const weekly = name === 'dashboard_weekly_leaderboard';
+        const you = { rank: weekly ? 2 : 4, eligible: true, score: weekly ? 2 : 3, accuracy: 75, is_you: true };
+        return Promise.resolve({ data: { you, board: [you], min_questions: 1, total_ranked: 10 } });
+      },
       from(table) {
         const query = { table, filters: [], order: [] };
         let single = false;
@@ -56,11 +61,20 @@ async function fixture(page, options = {}) {
           eq(key, value) { query.filters.push([key, value]); return this; },
           order(key, options) { query.order.push([key, options]); return this; },
           limit(n) { query.limit = n; return this; },
-          gt() { return this; }, lte() { return this; }, in() { return this; },
+          not() { return this; }, gt() { return this; }, lte() { return this; }, in() { return this; },
           maybeSingle() { single = true; return this; },
           then(resolve, reject) {
             window.__queries.push(query);
             let data = [];
+            if (table === 'attempts' && options.history) {
+              const now = new Date();
+              data = [0, 0, 6, 8].map((days, index) => ({
+                id: 4 - index,
+                question_id: 'sample-' + index,
+                answered_at: new Date(now.getFullYear(), now.getMonth(), now.getDate() - days).toISOString(),
+                is_correct: index !== 1
+              }));
+            }
             if (table === 'quiz_runs') {
               data = window.__runs.filter(row => query.filters.every(([k, v]) => row[k] === v));
               data.sort((a, b) => {
@@ -109,9 +123,34 @@ async function fixture(page, options = {}) {
     const errors = [];
     context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
     let page = await context.newPage();
+    await fixture(page, { history: true });
+    await page.goto(origin + '/dashboard/');
+    const tiles = page.locator('.dashkpis-6 button');
+    await tiles.first().waitFor();
+    assert.equal(await tiles.count(), 6);
+    assert.match(await tiles.nth(2).innerText(), /Out of 4 questions/);
+    assert.match(await page.locator('.study-ranks').innerText(), /2nd[\s\S]*4th/);
+    assert.equal(await page.locator('#students-week').isVisible(), true);
+    await page.locator('.study-periods button').last().click();
+    assert.equal(await page.locator('#students-week').isVisible(), false);
+    assert.match(await page.locator('#students-all').innerText(), /3 marks/);
+    assert.equal(await page.locator('.study-flames > span').count(), 7);
+    await tiles.nth(2).click();
+    assert.match(await page.locator('.study-dialog strong').innerText(), /^3 .*Marks/);
+    await page.keyboard.press('Escape');
+    const period = page.getByRole('combobox', { name: 'Activity period' });
+    for (const [value, count, total, right] of [['7', 7, '3', '2'], ['30', 10, '4', '3'], ['all', 9, '4', '3']]) {
+      await period.selectOption(value);
+      assert.equal(await page.locator('.study-lines button').count(), count);
+      assert.deepEqual(await page.locator('.activity-summary b').allTextContents(), [total, right]);
+      await page.locator('.study-lines button').first().click();
+      assert.equal(await page.locator('.activity-plot').getAttribute('data-active'), '0');
+    }
+    await page.close();
+    page = await context.newPage();
     await fixture(page);
     await page.goto(origin + '/dashboard/');
-    const button = page.getByRole('link', { name: 'Last Result' });
+    const button = page.locator('.dashhero').getByRole('link', { name: 'Last Result' });
     await button.waitFor();
     assert.equal(await button.getAttribute('href'), '/dashboard/last-result/');
     await page.setViewportSize({ width: 320, height: 900 });

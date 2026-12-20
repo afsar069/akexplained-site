@@ -74,29 +74,16 @@
         note.className = 'ak-account-choice';
         note.dataset.accountOption = '';
         note.setAttribute('aria-label', 'Choose how to practise');
-        var heading = document.createElement('p');
-        heading.className = 'ak-choice-title';
-        heading.textContent = 'Ready to begin?';
+        var instant = start.id === 'iqStart';
         var link = document.createElement('a');
         link.className = 'ak-choice-save';
         var label = document.createElement('span');
-        label.textContent = '☁ Start & Save Progress';
+        label.textContent = instant ? 'Start & Save Progress' : '☁ Start & Save Progress';
         var caption = document.createElement('span');
         caption.className = 'ak-choice-caption';
-        caption.textContent = 'Recommended for better preparation';
+        caption.textContent = instant ? 'Review mistakes in your account' : 'Recommended for better preparation';
         link.setAttribute('aria-label', 'Start & Save Progress');
         link.append(label, caption);
-        var benefits = document.createElement('ul');
-        benefits.className = 'ak-choice-benefits';
-        for (var feature of ['Smart Mistake Notebook', 'Personalised Revision', 'Advanced Performance Analytics', 'Cross-device Progress Saving']) {
-          var item = document.createElement('li');
-          item.textContent = feature;
-          benefits.appendChild(item);
-        }
-        var separator = document.createElement('span');
-        separator.className = 'ak-choice-or';
-        separator.textContent = 'OR';
-        separator.setAttribute('aria-hidden', 'true');
         var status = document.createElement('p');
         status.className = 'ak-choice-status';
         status.setAttribute('role', 'status');
@@ -116,24 +103,121 @@
             event.preventDefault();
             status.textContent = 'Finish the quiz already open on this device first.';
             status.hidden = false;
-          } else update();
+            return;
+          }
+          update();
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+          // Only a deliberate click in this tab can start the timer. A bookmark,
+          // reload or shared account link still opens the ordinary setup.
+          var token = crypto.randomUUID();
+          try {
+            sessionStorage.setItem('ak:launch', JSON.stringify({
+              token: token, href: link.href, owner: session.user.id, key: key, time: Date.now()
+            }));
+          } catch (_) { return; }
+          event.preventDefault();
+          location.assign(link.href + '#launch-' + token);
         });
         start.before(note);
         start.classList.add('ak-choice-local');
         start.textContent = 'Continue Without Saving';
-        note.append(heading, link, benefits, separator, start, status);
+        if (instant) {
+          note.append(link, start, status);
+          offerQuizHistory(start.closest('[data-iq]'), auth);
+        } else {
+          var heading = document.createElement('p');
+          heading.className = 'ak-choice-title';
+          heading.textContent = 'Ready to begin?';
+          var benefits = document.createElement('ul');
+          benefits.className = 'ak-choice-benefits';
+          for (var feature of ['Smart Mistake Notebook', 'Personalised Revision', 'Advanced Performance Analytics', 'Cross-device Progress Saving']) {
+            var item = document.createElement('li');
+            item.textContent = feature;
+            benefits.appendChild(item);
+          }
+          var separator = document.createElement('span');
+          separator.className = 'ak-choice-or';
+          separator.textContent = 'OR';
+          separator.setAttribute('aria-hidden', 'true');
+          note.append(heading, link, benefits, separator, start, status);
+        }
       } catch (_) { /* Unavailable session leaves ordinary practice unchanged. */ }
     }
     if (document.readyState === 'loading' || (document.readyState === 'interactive' && !window.akAuth)) {
       document.addEventListener('DOMContentLoaded', offer, {once:true});
     } else offer();
   }
+  // History is optional. Opening it must never start a quiz or change the
+  // current selection. Use the same session checks as saved attempt links.
+  function offerQuizHistory(root, auth) {
+    const aside = root?.closest('.iq-grid')?.querySelector('.iq-aside');
+    if (!aside || aside.querySelector('.iq-history')) return;
+    const bank = 'iq-' + root.dataset.bank;
+    const history = document.createElement('details');
+    history.className = 'iq-history';
+    const title = document.createElement('summary');
+    title.textContent = 'My quiz history';
+    const list = document.createElement('div');
+    list.setAttribute('role', 'status');
+    history.append(title, list);
+    aside.append(history);
+    let reader, loading = false;
+    history.addEventListener('toggle', async function () {
+      if (!history.open || loading) return;
+      loading = true;
+      list.textContent = 'Loading saved quizzes…';
+      try {
+        reader ||= await accountClient(auth, () => history.remove());
+        const {items} = await reader.history({setId:bank, limit:20});
+        if (!history.isConnected || reader.snapshot().invalidated) return;
+        list.replaceChildren();
+        for (const item of items) {
+          if (item.mode !== 'daily' || item.set_id !== bank ||
+              !['completed', 'in_progress', 'expired'].includes(item.status)) continue;
+          const resume = item.status === 'in_progress';
+          const date = new Date(item.completed_at || item.started_at);
+          const link = document.createElement('a');
+          const url = new URL(location.pathname, location.origin);
+          url.search = new URLSearchParams({'account-practice':'1', attempt:item.id});
+          link.href = url.href;
+          const action = resume ? 'Resume quiz' : item.status === 'expired' ? 'Finish expired quiz' : 'View result';
+          link.textContent = action + ' · ' + date.toLocaleString();
+          list.append(link);
+        }
+        if (!list.childElementCount) list.textContent = 'No saved quizzes yet.';
+      } catch (_) {
+        list.textContent = 'Could not load your quizzes. Close and reopen to try again.';
+      } finally {
+        loading = false;
+      }
+    });
+  }
+  // A separate read client never replaces the active CBT attempt.
+  async function accountClient(auth, onAccountChange) {
+    const {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs?v=drill2');
+    return stagingGate({auth, endpoint:'/account-adaptive', onAccountChange,
+      fetcher(path, options) {
+        if(path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');
+        return fetch(endpoint,Object.assign({},options,{credentials:'omit',referrerPolicy:'no-referrer'}));
+      }
+    }).createClient();
+  }
+  let notebookClient;
+  window.akNotebookClient = async function () {
+    notebookClient ||= await accountClient(window.akAuth, () => {
+      notebookClient = null;
+      document.querySelector('dialog.study-book')?.close();
+    });
+    return notebookClient;
+  };
   // These routes have no local quiz to import or overwrite.
-  var accountPage = location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
+  var accountPage = !!document.querySelector('script[src*="/assets/pyq-progress.js"]') || location.pathname === '/dashboard/' || location.pathname === '/admin/students/';
   var revision = /^\/dashboard\/revision\/(notebook|priority|attempt)\/$/.test(location.pathname);
-  if (!accountPage && !revision && params.get('account-practice') !== '1') {
+  if (!accountPage && !revision) {
+    // An unfinished local quiz can also take precedence on a save link.
+    // Keep the choice available when the student discards that local quiz.
     if (!params.has('attempt')) window.akOfferAccountPractice = accountLink;
-    return;
+    if (params.get('account-practice') !== '1') return;
   }
 
   function remember(id) {
@@ -144,7 +228,19 @@
 
   window.akAdaptiveRelease = function (storageKey, onAccountChange) {
     if (!accountPage && !revision && (!storageKey || (!params.has('attempt') && hasLegacyAttempt(storageKey)))) return null;
+    var launch = null;
+    if (!accountPage && !revision && !params.has('attempt') && location.hash.startsWith('#launch-')) {
+      var token = location.hash.slice(8);
+      history.replaceState(null, '', location.pathname + location.search);
+      try {
+        var intent = JSON.parse(sessionStorage.getItem('ak:launch'));
+        sessionStorage.removeItem('ak:launch');
+        if (intent && intent.token === token && intent.href === location.href &&
+            intent.key === storageKey && Date.now() - intent.time < 120000) launch = intent;
+      } catch (_) { /* Normal setup remains available. */ }
+    }
     return {
+      takeStart: function () { var ready = !!launch; launch = null; return ready; },
       enabled: true, attempt: attempt, remember: remember,
       async createClient() {
         if (invalidAttempt) throw Error('Invalid attempt link');
@@ -161,13 +257,15 @@
         }
         var auth = window.akAuth;
         if (!auth?.configured) throw Error('Account service unavailable');
-        var {stagingGate} = await import('/assets/adaptive-release/phase5-staging-auth.mjs');
-        var client = await stagingGate({auth: auth, endpoint: '/account-adaptive', onAccountChange: onAccountChange,
-          fetcher: function (path, options) {
-            if (path !== '/account-adaptive' || options.method !== 'POST') throw Error('Invalid account request');
-            return fetch(endpoint, Object.assign({}, options, {credentials: 'omit', referrerPolicy: 'no-referrer'}));
+        var boundAuth = launch ? {
+          configured: true, client: auth.client,
+          session: async function () {
+            var current = await auth.session();
+            if (current?.user?.id !== intent.owner) throw Error('Account changed');
+            return current;
           }
-        }).createClient();
+        } : auth;
+        var client = await accountClient(boundAuth,onAccountChange);
         if (!client) throw Error('Sign in to open account practice');
         return client;
       }

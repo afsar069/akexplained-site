@@ -35,6 +35,18 @@ await check(500,retry,createHandler({...options,preparePublicBank:undefined}));
 await check(500,list,createHandler({...options,publicExamMap:undefined}));
 rpcError={code:"42501",message:"secret"};assert.ok(!JSON.stringify(await check(403,retry)).includes("secret"));rpcError=null;
 await check(200,{action:"review",attemptId:v});assert.equal(calls.at(-1).fn,"adaptive_checked_action");assert.deepEqual(calls.at(-1).p.p_public_current,[7]);
+const popup={action:"notebookQuestion",stableId:"q1"};
+const pick={...popup,action:"notebookAnswer",version:1,slot:2,previous:null,requestId:v};
+await check(200,popup);
+assert.equal(calls.at(-1).fn,"adaptive_notebook_drill");
+assert.deepEqual(calls.at(-1).p,{p_user:u,p_stable:"q1",p_version:null,p_previous:null,p_request:null,p_slot:null,p_public_current:[7]});
+await check(200,pick);
+assert.deepEqual(calls.at(-1).p,{p_user:u,p_stable:"q1",p_version:1,p_previous:null,p_request:v,p_slot:2,p_public_current:[7]});
+for(const bad of [{p_user:v},{mastered:true},{slot:0},{slot:5},{version:-1},{previous:"bad"},{p_public_current:[7]}])
+  await check(400,{...pick,...bad});
+await check(503,pick,createHandler({...options,notebookEnabled:false}));
+await check(401,pick,handler,{authorization:"Bearer revoked.fake.token"});
+rpcError={code:"PT409"};await check(409,pick);rpcError=null;
 const sent=[];let session=true;
 const jwt="synthetic."+btoa(JSON.stringify({sub:u,session_id:v})).replace(/=/g,"")+".signature";
 const deps=supabaseDependencies({url:"https://synthetic.supabase.example",anonKey:"anon-test",serviceKey:"service-test",fetcher:async(url,opts)=>{sent.push({url,opts});return new Response(JSON.stringify(url.endsWith("/auth/v1/user")?{id:u}:url.endsWith("/adaptive_session_active")?session:{ok:true}),{status:200});}});

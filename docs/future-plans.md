@@ -2,6 +2,128 @@
 
 **December 15, 2026: student review carousel.** Owner requested 4-second rotation instead of 7 seconds, with hover pause and resume. Both `assets/home.js` and `assets/android-home.js` use 4000ms; existing expanded-review and reduced-motion behavior is retained, including an explicit expanded-review guard in Android and hover-capability guard for touch devices. Added mocked homepage browser regression in `tools/review-carousel-browser.test.mjs`. Feature branch `feature/review-carousel-4s`; verification and publication pending. No review data, database, layout or paid resource changes.
 
+## Admin page headers
+
+Built on `fix/admin-page-headers`. The illustrated header is removed from every Admin tool page using Admin-scoped CSS. The public practice artwork is unchanged. Local build and browser checks passed. Awaiting release approval. [Verification](accounts-status.md#admin-page-headers).
+
+## Admin home redesign
+
+Built and tested on `design/admin-home` at `0d7a6d37`. Hero removed from Admin home, upload groups collapse and article shortcuts come first among tool cards. No production change. Next, review and merge only with owner approval. [Checks](accounts-status.md#compact-admin-home).
+
+## Admin article editor • Live
+
+[PR #433](https://github.com/afsar069/akexplained-site/pull/433) merged as `c8e94579`. The fixes for literal numbered questions and links containing formatted text are live. Production assets passed both tests in an isolated browser. All 56 article versions stayed unchanged. [Verification details](admin-article-editor.md#numbering-and-hyperlink-fixes).
+
+[PR #432](https://github.com/afsar069/akexplained-site/pull/432) merged as `c4806420`. Cloudflare production succeeded after Supabase publish-article v15. [Admin articles](https://akexplained.com/admin/articles/) now opens the visual editor for authorized owners. Public Edit controls remain deferred. Read-only checks passed. No live article edits were requested or performed. [Release evidence and next authorized edit](admin-article-editor.md#production-release).
+
+## Dashboard D4–D7, December 18, 2026
+
+Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
+
+[Test evidence and deployment order](accounts-status.md#dashboard-d4d7-december-18-2026). Confirm checks and obtain release approval before applying the database and site updates.
+
+## Dashboard results and notifications live, December 18, 2026
+
+[PR #430](https://github.com/afsar069/akexplained-site/pull/430) on `fix/dashboard-result-and-bell` merged as [24a19521](https://github.com/afsar069/akexplained-site/commit/24a195211c10ddefc8b18c736783636a70438666). [Last Result](https://akexplained.com/dashboard/last-result/) opens the newest completed CBT with at least one answer across account and older saved results (D3). The bell retries failed read checks and counts only confirmed unread messages (D8).
+
+[Verification and file details](accounts-status.md#dashboard-results-and-notifications-live-december-18-2026). D4–D7 remain open for separate selection by the owner.
+
+## Current plan in My Account, December 17, 2026
+
+[PR #429](https://github.com/afsar069/akexplained-site/pull/429) on `feature/account-plan-button` ([42f9b71](https://github.com/afsar069/akexplained-site/commit/42f9b7153d04537e0a770fa4c6ede0428df78850)) merged as [5b55136](https://github.com/afsar069/akexplained-site/commit/5b5513608e4d0145cc577a210bbc32c98a85d646) with owner approval. Cloudflare Pages deployed it to production.
+
+[My Account](https://akexplained.com/account/) opens My Subscription from the grey Free Beginner Plan or gold Paid Learner Plan button. The plan stays private. The future Diamond idea is deferred. Next define its benefits and access rules before introducing another tier. [Release checks](accounts-status.md#current-plan-in-my-account-december-17-2026).
+
+## Dashboard session changes, December 17, 2026
+
+[PR #428](https://github.com/afsar069/akexplained-site/pull/428) on `fix/dashboard-session-privacy` ([242f9fe4](https://github.com/afsar069/akexplained-site/commit/242f9fe4)) covers the first two dashboard audit findings. Signing out or switching accounts clears the previous student's progress on Ages and Topics (D1) and resets both notification bells (D2). The new account gets its own notifications. Progress follows the main dashboard's existing account-change message until the page reloads.
+
+[Browser checks](https://github.com/afsar069/akexplained-site/actions/runs/50125219214) passed. Merged as [39e129ac](https://github.com/afsar069/akexplained-site/commit/39e129ac34eff5b6a3cb88743357323f5f7f38af) with owner approval. Cloudflare published D1 and D2 and the live assets were verified.
+
+## Dashboard notebook and profile photo
+
+[PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook` moves saved questions into the header before notifications and the account link. The picture fits inside its animated circle. [Checks and release notes](accounts-status.md#dashboard-notebook-and-profile-photo). Merged to `main` as [d00ebcce](https://github.com/afsar069/akexplained-site/commit/d00ebcce).
+
+## Writer profile bug fixes live on December 17, 2026
+
+[PR #426](https://github.com/afsar069/akexplained-site/pull/426) from `fix/profile-flow` passed [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/50115578858) on [1bb01bc](https://github.com/afsar069/akexplained-site/commit/1bb01bcdc2cd5c7fea0cebf9915338d61dc88005) and merged with owner approval as [49d4b79](https://github.com/afsar069/akexplained-site/commit/49d4b79a001234e923b75f0dc87a6a92aa5eb456). Cloudflare Pages deployed it to production.
+
+Writers can withdraw public access with an invalid bio draft and retry a failed settings load after joining. A temporary problem loading quotes or poems leaves the public profile readable. [Test coverage and the next live check](quote-wall/MY-PUBLISHER.md#writer-profile-bug-fixes-live-on-december-17-2026).
+
+## Writer profiles live on December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) from `feature/unified-profile` merged as [8def5e4](https://github.com/afsar069/akexplained-site/commit/8def5e4aec11f5927193edd7144fddc229a92068) with owner approval. Cloudflare deployed it to production. This supersedes the earlier pre-release notes.
+
+[My Account](https://akexplained.com/account/) now manages writer visibility and optional literature levels. [My Publisher](https://akexplained.com/publish-with-us/) supports writer search. Both member connection lists open from a shared profile. Deployment checks passed. [Release evidence and next check](quote-wall/MY-PUBLISHER.md#writer-profiles-live-on-december-17-2026).
+
+## Literature levels and writer discovery, December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Writers can opt in to showing English and World Literature levels after starting each subject. My Publisher supports guest username search, and members can open both connection lists from profile counts. Isolated PostgreSQL, Edge, gateway and browser tests passed locally. Production is unchanged. Check the latest PR checks before seeking profile release approval. [Implementation and required migrations](quote-wall/MY-PUBLISHER.md#literature-levels-and-writer-discovery-december-17-2026).
+
+## Unified profiles, December 17, 2026
+
+On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested locally. My Account manages private details and optional writer sharing. A public page at `/profile/username/` shows approved work by consent. No profile release or production changes yet. Check the latest PR run, then get owner approval for the database, reading service and site release. [Checks and release order](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026).
+
+## Mistake Notebook retry fixes
+
+[PR #425](https://github.com/afsar069/akexplained-site/pull/425) on `fix/notebook-retry` handles network failures on close, stale progress and unavailable questions. [Test and release notes](adaptive-tracking-phase12-runbook.md#notebook-retry-recovery). Published with approval as `7eb0269`. The production files matched the tested build.
+
+## Mistake Notebook popup
+
+[PR #424](https://github.com/afsar069/akexplained-site/pull/424) on `feature/notebook-popup` adds instant feedback, sound and saved correction inside the notebook. One correct answer earns 2/2 and removes the active mistake. [Implementation, local checks and release order](adaptive-tracking-phase12-runbook.md#mistake-notebook-popup). Web and Android app mode passed locally. Released with owner approval as `27a587d` on December 17, 2026.
+
+## Daily Quiz start and history
+
+[PR #422](https://github.com/afsar069/akexplained-site/pull/422) on `fix/daily-quiz-start` follows the merged student workflow fixes in #421. Two start choices, separate quiz history and fewer distractions across all 20 Daily topics. [Implementation, checks and release steps](adaptive-tracking-phase12-runbook.md#daily-quiz-start-and-history). Merged as `fc875d9`.
+
+## Student workflow fixes
+
+[PR #421](https://github.com/afsar069/akexplained-site/pull/421) on `fix/student-workflows` covers the ten audit cases. [Implementation and test notes](adaptive-tracking-phase12-runbook.md#student-workflow-fixes). The production-mode local build and browser checks passed. Merged as `79699ea`. Keep I1–I6 for a separate phase.
+
+## Direct CBT resume
+
+[PR #420](https://github.com/afsar069/akexplained-site/pull/420) merged as `0efbddb`. Ordinary test links can recover saved attempts in the same browser. [Verification and release notes](adaptive-tracking-phase12-runbook.md#direct-cbt-resume).
+
+## Smart test actions and device notebook
+
+[PR #419](https://github.com/afsar069/akexplained-site/pull/419) on `feature/smart-practice` follows the deployed repeat-practice fix in #418. Local production build and simulated browser checks passed. [Test and release notes](adaptive-tracking-phase12-runbook.md#smart-test-actions). Await owner approval before production. Keep the proposed result redesign, automatic personal mistake collection, smart daily scheduling and new weak-topic analysis separate.
+
+## Repeat missed questions
+
+[PR #417](https://github.com/afsar069/akexplained-site/pull/417) released full exam results. Follow-up branch `fix/repeat-missed-questions` extends the same result to practice rounds. [Implementation and verification](adaptive-tracking-phase12-runbook.md#repeat-missed-questions).
+
+## Full CBT results and PYQ progress
+
+[PR #416](https://github.com/afsar069/akexplained-site/pull/416) released direct start and resume. The follow-up on `fix/cbt-full-results` adds the question grid, PDF, retake, revision and dashboard to completed account exams, removes the extra CBT setup link and updates PYQ cards. [Verification and remaining work](adaptive-tracking-phase12-runbook.md#full-cbt-results-and-pyq-progress).
+
+## One click practice and resume
+
+Branch `fix/mcq-continue` at [e475257](https://github.com/afsar069/akexplained-site/commit/e475257) passed local browser checks and link validation. Owner approved release for web and Android. The Android app uses the shared site scripts. [Scope, limits and release steps](adaptive-tracking-phase12-runbook.md#one-click-practice-and-resume).
+
+### Full-height Publisher sidebar buttons — 2026-12-16
+
+Owner requested full-width visible buttons distributed over the entire equal-height desktop side panels. Scoped CSS adds subtle existing-theme backgrounds, complete borders, rounded corners and flexible button heights, with guidelines and library links anchored at the bottom. Existing controls, mobile stacking, central feed, notification bell and data remain unchanged. Added assertions for bordered full-width controls and bottom spacing. Branch `feature/publisher-full-height-buttons`; browser verification and owner merge approval pending.
+
+### My Publisher desktop alignment — 2026-12-16
+
+Owner approved matching Explore and My Profile to the existing central feed viewport and removing the redundant sidebar Notifications button (existing account bell remains). On desktop, the same clamped viewport height governs all three panels; compact sidebar spacing and internal overflow preserve access to every button on shorter screens. Mobile stacking, expanded reading view, feed actions, data and backend remain unchanged. Branch `feature/publisher-equal-panels`; added layout and notification-bell regression checks to browser CI. Review and explicit main-merge approval remain pending.
+
+## My Publisher local preview
+
+Short stories now require 2,000–4,000 words for an estimated 10–20 minute read. Local commit `3458511` passed build, browser, API and Quote Wall rules checks. Review remains mandatory. No production changes.
+
+Branch `feature/my-publisher-community` through `eda8523` builds the shared mobile and desktop literary feed, consent-based guest reads, a private story queue, reviewed GitHub pages and guest story discussion. [Audit, evidence and release checks](quote-wall/MY-PUBLISHER.md). The local production build, internal links, isolated database, API and browser checks passed. No hosted resources, production migration, push, merge or new CI run. Next, review the offline screens with the owner before connected staging and release decisions.
+
+**December 15, 2026: Solid red Clear Progress button.** Owner approved design 2, white trash icon and bold label on solid #B84640 red. Shared MCQ age-hub aside uses a full-width 44px minimum button with hover, press and keyboard focus treatment. Existing `ageWipe` handler, hidden-until-local-progress behavior, confirmation and current-age localStorage-only reset remain unchanged. No Supabase data, ranking or entitlement changes. Production-mode regression checks visibility, cancellation, reset scope and preservation of other ages. Branch `feature/solid-red-clear-progress`; verification and release approval pending.
+
+**December 15, 2026: notebook retry return loop.** Owner requested that a Mistake Notebook retry go to the saved result and then directly back to the notebook, ready for another question. The dedicated notebook revision template now uses `/dashboard/?view=notebook` for its trusted back URL and breadcrumb; priority/attempt revision routes are unchanged. `assets/cbt.js` provides Back to Mistake Notebook on the standard result, answer review, review-unavailable and history screens; `assets/result-v3/result.js` and its CSS provide a prominent primary return link in the enhanced account result hero. No automatic timeout/redirect; student can read the result and optionally review answers first. Existing submission acknowledgment, saved results, mastery, revision comparison, history, entitlement and score rules are unchanged. Production-mode synthetic browser regression submits a retry, returns to a refreshed notebook, reopens the saved result, reviews answers, tests the fallback result and checks that there is only one submission. Feature branch `feature/notebook-result-return`; CI and owner-approved merge pending. No database or paid resource changes.
+
+**December 15, 2026: approved Mistake Notebook paper layout.** Owner selected the original plain cream notebook screenshot (not the ornate spiral variant). `phase6-notebook-ui.mjs` and `phase6-notebook.css` use one continuous notebook, compact title/subtitle, red margin and numbering, green mastery ticks, Retry/Keep/Remove labelled icons, selection footer and actual question stems. No sample data in production. Stems load near the viewport through existing `notebookPreview` access checks (maximum two concurrent requests; in-memory only; cleared on filter/account change). Denied sources show a message, removed and historical rows do not request stems. Filters, pagination, retry idempotency, mastery, keep/remove/restore, student records and Personalised Revision remain intact. Added isolated access/layout regression and production-mode dashboard test. No database migration, Edge Function change or new paid resource. Branch `feature/paper-mistake-notebook`; CI and merge pending. Merge only after verification and explicit owner release approval.
+
+**December 15, 2026.** [Dashboard orbit update](accounts-status.md#web-dashboard-orbit-update) is live via [PR #409](https://github.com/afsar069/akexplained-site/pull/409). Stars cross in front of the profile photo and the rotating trophy has been removed from Top students.
+
+**December 15, 2026. [Student dashboard](https://akexplained.com/dashboard/) is live.** [Release checks and database state](accounts-status.md#web-dashboard-release) cover the right-hand portrait, weekly ranking, activity history, streaks and grouped shortcuts. Supabase migration 20261215083651 is applied. [PR #408](https://github.com/afsar069/akexplained-site/pull/408) merged and Cloudflare confirmed production at `593c9a9`.
+
 **December 15, 2026: unified top announcement strip.** Owner approved the existing thin, bold, right-moving upgrade design for guest and signed-in announcements, trials and expired trials. [PR #406](https://github.com/afsar069/akexplained-site/pull/406) reuses the ticker renderer in `assets/announce-bar.js`, common CSS in `assets/site.css` and removes conflicting guest-only Android CSS. Same gradient, 2px padding, 700 weight, 12s mobile/18s desktop timing; existing audience selection, own-pass/trial lookup, expiry and safe links retained. Plain messages stay non-clickable. Existing Android home visibility and reduced-motion behavior remain unchanged. Mocked state/style tests in `tools/announcement-bar-browser.test.mjs` are included in production-mode browser CI; merge/deployment pending successful verification. No database or paid resource changes. Earlier [PR #405](https://github.com/afsar069/akexplained-site/pull/405) passed [CI](https://github.com/afsar069/akexplained-site/actions/runs/49484188218) and deployed as `8bec90f` (Cloudflare deployment `3b82c9a0-60dc-426a-842a-a04f7270c444`).
 
 **December 15, 2026: compact account-practice buttons.** [PR #404](https://github.com/afsar069/akexplained-site/pull/404) passed [build and browser checks](https://github.com/afsar069/akexplained-site/actions/runs/49481222844) (157,584 links, zero failures) and merged as `69fde4c`; Cloudflare production deployment `b3bfc9bc-510e-4083-b64b-1ea2d862f381` succeeded. Owner requested a slightly shorter design after seeing it. [PR #405](https://github.com/afsar069/akexplained-site/pull/405) reduces the shared button minimum height from 88 to 72px and vertical padding from 14 to 9px; labels, colors, full width, account handoff, and guest/local protections are unchanged. Browser dimension assertions updated. Compact change pending its own CI and production merge; no database or service changes. Follow-up owner instruction: remove the decorative painting only from actual MCQ/PYQ/mock test pages, not hubs, articles, Daily Quiz or dedicated review pages. `assets/site.css` scopes the rule to `main.cbt` with a non-review set/custom CBT root and removes the pseudo-element and reserved artwork height while preserving heading text. Initial compact check [49483663407](https://github.com/afsar069/akexplained-site/actions/runs/49483663407) failed its height assertion; reset inherited Daily Quiz flex gap to zero and retain compact bounds with measured-height diagnostics. Added mobile and desktop checks on MCQ, PYQ, mock and unchanged hub artwork. Final CI and publication pending.
@@ -297,9 +419,9 @@ P1 remains unchecked; no production rollout permitted. Phase 2 design/benchmark 
 - [x] Run live security advisor: 14 informational RLS-with-no-policy findings on `qw_*` tables outside this engine; WARN for authenticated callable SECURITY DEFINER functions `leaderboard()` and `admin_clear_photo(uuid)`; WARN for leaked-password protection disabled. Review the privilege boundary in staging; do not change unrelated production policies. Source: Supabase security advisor readback on 2026-12-09. See https://supabase.com/docs/guides/database/database-linter and https://supabase.com/docs/guides/auth/password-security.
 - [ ] Confirm the strong candidate is the reported student via the owner/account identity; establish whether the original browser still holds old per-set state. The exact reset trigger remains unknown and must not be invented.
 - [ ] Create and verify an independent private backup of recoverable account records. The available database connector has no backup/export-to-private-file operation; no backup has been created or verified. Do not put actual exports, identifiers or answer data in this repo or a public bucket. Use an owner-controlled encrypted backup destination. The following is a read-only export recipe, not an executed backup:
- 
+
   In the Supabase SQL editor, replace the placeholder with the privately verified account UUID; run the single statement and export the JSON result to a private encrypted file. It captures the three tracking sources in a single statement snapshot, excluding auth secrets and question text. Restrict access and verify record counts and restore-readability against the original. For full project backup use the platform's backup or authorised database-dump procedure separately.
- 
+
   ```sql
   WITH target AS (
     SELECT id AS user_id FROM public.profiles

@@ -1,0 +1,873 @@
+{
+  "setId": "american-realism-set-1",
+  "rev": 1,
+  "age": "american-realism",
+  "ageName": "Realism and Naturalism",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/american-realism/",
+  "notesTitle": "Realism and Naturalism — the full notes",
+  "topics": {
+    "twain-howells": "Twain & Howells",
+    "james-wharton": "James & Wharton",
+    "crane-dreiser": "Crane & Dreiser",
+    "chopin-dubois": "Chopin & Du Bois",
+    "realism-naturalism": "Realism & Naturalism"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Finer plot, biographical, critical, and chronological details across Realism and Naturalism.",
+  "questions": [
+    {
+      "id": "american-realism-set-1-m-01",
+      "question": "Which two twentieth-century critics offered opposing interpretations of how Mark Twain's marriage to Olivia Langdon and life in Hartford affected his writing?",
+      "options": [
+        "William Dean Howells and Bret Harte",
+        "F. O. Matthiessen and Joseph Warren Beach",
+        "Van Wyck Brooks and Bernard DeVoto",
+        "Perry Miller and Sacvan Bercovitch"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Van Wyck Brooks argued that genteel Hartford society frustrated Twain's satiric genius, whereas Bernard DeVoto viewed Twain's career as the unthwarted growth of a frontier humorist.",
+      "topic": "twain-howells",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-02",
+      "question": "In The Adventures of Huckleberry Finn, what fraudulent theatrical entertainment do the 'Duke' and the 'Dauphin' stage along the river?",
+      "options": [
+        "The Gilded Age",
+        "The Royal Nonesuch",
+        "The Mississippi Masque",
+        "The Jumping Frog"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Posing as 'Kean' and 'Garrick,' the Duke and the Dauphin stage a series of sham performances culminating in the fraudulent 'Royal Nonesuch.'",
+      "topic": "twain-howells",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-03",
+      "question": "Which rival Southern families engage in a deadly blood feud witnessed by Huck in The Adventures of Huckleberry Finn?",
+      "options": [
+        "The Laphams and the Coreys",
+        "The Wellands and the Mingotts",
+        "The Grangerfords and the Shepherdsons",
+        "The Wilkses and the Phelpses"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After a steamboat wrecks his raft, Huck is sheltered by the Grangerford family and witnesses the bloodshed of their feud with the Shepherdsons.",
+      "topic": "twain-howells",
+      "topicId": "the-adventures-of-huckleberry-finn",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-04",
+      "question": "Which chapter of Life on the Mississippi (1883) preserves a lively raft passage originally written for Huckleberry Finn but omitted from the novel?",
+      "options": [
+        "Chapter 1",
+        "Chapter 28",
+        "Chapter 12",
+        "Chapter 3"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Chapter 3 of Life on the Mississippi contains a vivid passage composed for Huckleberry Finn that was left out of the 1884 novel.",
+      "topic": "twain-howells",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-05",
+      "question": "In The Rise of Silas Lapham, why does Silas Lapham face financial ruin and return to Vermont?",
+      "options": [
+        "He loses his fortune gambling at a Boston house party",
+        "He refuses to sell a worthless milling property to an English syndicate",
+        "His paint factory burns down before he can insure it",
+        "Tom Corey bankrupts him in a railroad merger"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Though his former partner Rogers urges him to unload the doomed milling property on an English syndicate, Lapham's integrity makes him refuse, bringing social fall but moral rise.",
+      "topic": "twain-howells",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-06",
+      "question": "In The Rise of Silas Lapham, where do Tom Corey and Penelope Lapham move after their marriage to escape Boston class distinctions?",
+      "options": [
+        "Venice",
+        "Mexico",
+        "Vermont",
+        "Chicago"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After marrying, Tom Corey and Penelope Lapham move to Mexico to escape the uncomfortable social gulf between their families.",
+      "topic": "twain-howells",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-07",
+      "question": "Which 1886 novel by William Dean Howells, portraying a middle-aged widow's romance, is considered second only to The Rise of Silas Lapham?",
+      "options": [
+        "April Hopes",
+        "A Woman's Reason",
+        "Indian Summer",
+        "The Minister's Charge"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Indian Summer (1886), a subtle study of a middle-aged widow and romance, ranks just behind The Rise of Silas Lapham among Howells's character studies.",
+      "topic": "twain-howells",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-08",
+      "question": "Which 1871 novelette by Henry James, serialized in The Atlantic Monthly, first launched his great theme of the eager American encountering Europe?",
+      "options": [
+        "Daisy Miller",
+        "The Siege of London",
+        "Watch and Ward",
+        "A Passionate Pilgrim"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'A Passionate Pilgrim' (1871) was Henry James's first important fiction on his signature international theme of an American confronting Europe's art and society.",
+      "topic": "james-wharton",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-09",
+      "question": "In Henry James's The Portrait of a Lady, who secretly arranges for Isabel Archer to inherit a fortune so that she can preserve her independence?",
+      "options": [
+        "Caspar Goodwood",
+        "Lord Warburton",
+        "Gilbert Osmond",
+        "Ralph Touchett"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Knowing his own invalid condition prevents him from marrying Isabel, Ralph Touchett persuades his father to leave her a fortune so she can meet life freely.",
+      "topic": "james-wharton",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-10",
+      "question": "What shocking secret does Isabel Archer discover about Gilbert Osmond's daughter Pansy in The Portrait of a Lady?",
+      "options": [
+        "Madame Merle is Pansy's biological mother",
+        "Pansy is actually Ralph Touchett's niece",
+        "Lord Warburton is secretly paying Osmond's debts",
+        "Pansy was adopted from an Italian convent"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Before returning to England for Ralph's deathbed, Isabel discovers that the seemingly gracious matchmaker Madame Merle is actually Pansy's mother.",
+      "topic": "james-wharton",
+      "topicId": "the-portrait-of-a-lady",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-11",
+      "question": "Which 1886 Henry James novel satirizes New England reformers and philanthropists?",
+      "options": [
+        "Tales of Three Cities",
+        "The Bostonians",
+        "Roderick Hudson",
+        "The Princess Casamassima"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Bostonians (1886) satirizes New England reformers and philanthropists, after which James turned primarily to British and continental subjects.",
+      "topic": "james-wharton",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-12",
+      "question": "At the end of Edith Wharton's The Age of Innocence, why does Newland Archer send his son Dallas alone to visit Ellen Olenska in Paris?",
+      "options": [
+        "May's will forbids him from seeing Ellen",
+        "Dallas reveals that Ellen has left Paris",
+        "He prefers his ideal vision of Ellen to the reality",
+        "Ellen has remarried a French patrician"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Years after May's death, Archer is finally free to marry Ellen, yet he sends Dallas up alone because he prefers preserving his ideal memory of her to confronting reality.",
+      "topic": "james-wharton",
+      "topicId": "the-age-of-innocence",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-13",
+      "question": "In Edith Wharton's The House of Mirth, what does Lawrence Selden discover among Lily Bart's effects after her death?",
+      "options": [
+        "She had set aside her aunt's entire bequest to repay Gus Trenor",
+        "She had secretly married Simon Rosedale",
+        "She had destroyed Bertha Dorset's love letters",
+        "She had left a confession blaming Lawrence Selden"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Arriving too late to propose, Selden finds that Lily had carefully set aside her aunt Mrs. Peniston's entire bequest to repay her financial debt to Gus Trenor.",
+      "topic": "james-wharton",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-14",
+      "question": "Which 1917 novel by Edith Wharton returned to the direct New England realism of Ethan Frome?",
+      "options": [
+        "The Custom of the Country",
+        "The Reef",
+        "The Glimpses of the Moon",
+        "Summer"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Like Ethan Frome (1911), Wharton's Summer (1917) employs stark New England realism rather than aristocratic drawing-room irony.",
+      "topic": "james-wharton",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-15",
+      "question": "Which four novelettes make up Edith Wharton's 1924 series 'Old New York,' covering the decades from the 1840s to the 1870s?",
+      "options": [
+        "The Marne, A Son at the Front, Summer, and The Reef",
+        "The Greater Inclination, The Valley of Decision, The Fruit of the Tree, and Old New York",
+        "False Dawn, The Old Maid, The Spark, and New Year's Day",
+        "The Touchstone, Sanctuary, Madame de Treymes, and Ethan Frome"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Wharton's 'Old New York' (1924) comprises four period novelettes: False Dawn, The Old Maid, The Spark, and New Year's Day.",
+      "topic": "james-wharton",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-16",
+      "question": "What primary sources did Stephen Crane rely on to write The Red Badge of Courage (1895) without having experienced war?",
+      "options": [
+        "Walt Whitman's Drum-Taps and Lincoln's speeches",
+        "Tolstoy and Battles and Leaders of the Civil War",
+        "Ambrose Bierce's tales and Grant's memoirs",
+        "Émile Zola's novels and newspaper dispatches from Cuba"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Having no personal battle experience in 1893, Crane drew his knowledge of warfare primarily from reading Tolstoy and Battles and Leaders of the Civil War.",
+      "topic": "crane-dreiser",
+      "topicId": "the-red-badge-of-courage",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-17",
+      "question": "In Stephen Crane's 'The Open Boat,' which of the four shipwrecked men fails to survive the final swim ashore?",
+      "options": [
+        "The captain",
+        "The oiler",
+        "The newspaper correspondent",
+        "The cook"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Of the four men—captain, cook, oiler, and correspondent—who survive the night in the dinghy off Florida, all reach shore alive except the oiler.",
+      "topic": "crane-dreiser",
+      "topicId": "stephen-crane",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-18",
+      "question": "What did Stephen Crane state as the central naturalistic purpose of Maggie: A Girl of the Streets (1893)?",
+      "options": [
+        "It celebrates the frontier spirit of ordinary New Yorkers",
+        "It satirizes the pretentiousness of Boston high society",
+        "It tries to show that environment is a tremendous thing in the world",
+        "It aims to prove that moral willpower always conquers poverty"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Crane summed up Maggie's naturalistic premise by writing, 'It tries to show that environment is a tremendous thing in the world.'",
+      "topic": "realism-naturalism",
+      "topicId": "stephen-crane",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.)"
+    },
+    {
+      "id": "american-realism-set-1-m-19",
+      "question": "Which nineteenth-century thinkers released Theodore Dreiser from crude success-worship and shaped his view of life as warring energies without plan?",
+      "options": [
+        "Kant, Hegel, and Schopenhauer",
+        "Locke, Hume, and Adam Smith",
+        "Emerson, Thoreau, and Margaret Fuller",
+        "Huxley, Tyndall, and Herbert Spencer"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Stimulated by Balzac and studying Thomas Huxley, John Tyndall, and Herbert Spencer, Dreiser came to view life as a chaotic composite of warring energies without plan or purpose.",
+      "topic": "realism-naturalism",
+      "topicId": "theodore-dreiser",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-20",
+      "question": "In Theodore Dreiser's An American Tragedy (1925), who is the wealthy young woman symbolizing elite society whom Clyde Griffiths courts while Roberta Alden is pregnant?",
+      "options": [
+        "Sondra Finchley",
+        "Carrie Meeber",
+        "Jennie Gerhardt",
+        "Lily Bart"
+      ],
+      "correct_option_id": 0,
+      "explanation": "While entangled with working girl Roberta Alden, Clyde falls in love with Sondra Finchley, who represents the dazzling upper crust of the town.",
+      "topic": "crane-dreiser",
+      "topicId": "an-american-tragedy",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-21",
+      "question": "Which 1890 novel was Kate Chopin's first, depicting Creole life in the Cane River section of central Louisiana?",
+      "options": [
+        "The Awakening",
+        "At Fault",
+        "A Night in Acadie",
+        "Bayou Folk"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Before her acclaimed short-story collections Bayou Folk (1894) and A Night in Acadie (1897), Kate Chopin published the Louisiana novel At Fault in 1890.",
+      "topic": "chopin-dubois",
+      "topicId": "kate-chopin",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-22",
+      "question": "Which St. Louis family physician encouraged Kate Chopin's reading of Darwin, Flaubert, Zola, and Guy de Maupassant?",
+      "options": [
+        "Dr. William James",
+        "Dr. Oliver Wendell Holmes",
+        "Dr. Frederick Kolbenheyer",
+        "Dr. Charles Stuart"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After Chopin returned to St. Louis, her family physician Dr. Frederick Kolbenheyer directed her to read Darwin, Flaubert, Zola, Jewett, Freeman, and Maupassant.",
+      "topic": "chopin-dubois",
+      "topicId": "kate-chopin",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-realism-set-1-m-23",
+      "question": "Which story in Kate Chopin's Bayou Folk depicts an enslaved quadroon mother driven mad when her infant is taken away, clinging instead to a rag doll?",
+      "options": [
+        "Désirée's Baby",
+        "Madame Célestin's Divorce",
+        "A No-Account Creole",
+        "La Belle Zoraïde"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'La Belle Zoraïde' portrays a quadroon slave forbidden to marry the father of her child who transfers her grief-stricken affection to a rag doll.",
+      "topic": "chopin-dubois",
+      "topicId": "kate-chopin",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-24",
+      "question": "Which famous defiant line expresses Edna Pontellier's demand for personal and sexual autonomy in Kate Chopin's The Awakening?",
+      "options": [
+        "I give myself where I please",
+        "Right is of no sex — Truth is of no colour",
+        "Environment is a tremendous thing in the world",
+        "I am in earnest — I will not equivocate"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Edna Pontellier voices her claim to bodily and personal self-determination in The Awakening with the line 'I give myself where I please.'",
+      "topic": "chopin-dubois",
+      "topicId": "the-awakening",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-realism-set-1-m-25",
+      "question": "At which university did W. E. B. Du Bois teach economics and history from 1896 to 1910?",
+      "options": [
+        "Columbia University",
+        "Harvard University",
+        "Atlanta University",
+        "Tuskegee Institute"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After earning his Harvard Ph.D. in 1895, W. E. B. Du Bois taught economics and history at Atlanta University from 1896 to 1910.",
+      "topic": "chopin-dubois",
+      "topicId": "w-e-b-du-bois",
+      "periodId": "american-realism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-26",
+      "question": "Which statements about Mark Twain's The Adventures of Tom Sawyer (1876) are accurate?\n1. Tom tricks his friends into whitewashing Aunt Polly's fence by pretending it is a privilege.\n2. Tom and Huck witness Injun Joe murder the town doctor and frame drunken Muff Potter.\n3. Tom, Huck, and Joe Harper hide on Jackson's Island and listen to their own funeral from the church gallery.\n4. At the end, Huck refuses to share Injun Joe's treasure and flees immediately to California.",
+      "options": [
+        "1, 2, and 3 only",
+        "1 and 2 only",
+        "2, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2, and 3 are true. Statement 4 is false because Injun Joe's treasure is divided between Tom and Huck, after which the Widow Douglas adopts Huck.",
+      "topic": "twain-howells",
+      "topicId": "the-adventures-of-tom-sawyer",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-27",
+      "question": "Which statements about William Dean Howells's career and social fiction are accurate?\n1. Starting at age nine, he set type in his father's Ohio printing office with little formal schooling.\n2. After leaving The Atlantic Monthly in 1881, he serialized stories in Century Magazine and turned to ethical character studies.\n3. The Minister's Charge (1887) argues that one cannot disclaim complicity with surrounding lives.\n4. Annie Kilburn (1889) contrasts false charity with true social justice in a New England town.",
+      "options": [
+        "1, 2, and 3 only",
+        "1 and 4 only",
+        "2, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All four statements accurately summarize Howells's self-educated pressroom background and his shift from comedies of manners to ethical and social realism.",
+      "topic": "twain-howells",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-28",
+      "question": "Which statements about Henry James's life and literary method are true?\n1. He moved permanently to Europe in 1875, associating with Turgenev and Flaubert in Paris before settling mainly in London.\n2. His early reviews admired George Eliot, while his early tales showed Hawthorne's influence.\n3. The Portrait of a Lady exemplifies psychological realism within a world of affluence and manners.\n4. He never wrote travel books or dramatized any of his fiction.",
+      "options": [
+        "1 and 3 only",
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements 1, 2, and 3 are true. Statement 4 is false because James published travel books such as Transatlantic Sketches (1875) and Portraits of Places (1883), and dramatized Daisy Miller in 1883.",
+      "topic": "james-wharton",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-29",
+      "question": "Which statements about Edith Wharton's career and literary ties are accurate?\n1. Henry James served as her mentor and praised her in exuberant terms such as 'the golden eagle' and 'the historic ravager.'\n2. Her first long novel, The Valley of Decision (1902), depicts an eighteenth-century Italian aristocrat.\n3. She moved to France in 1907 and later recorded her World War I relief work in Fighting France (1915).\n4. Her novelette The Touchstone (1900) appeared in England as A Gift from the Grave.",
+      "options": [
+        "1, 2, and 3 only",
+        "2 and 4 only",
+        "1, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All four statements accurately capture Wharton's mentorship by James, her early Italian novel, her 1907 move to France and wartime relief work, and The Touchstone.",
+      "topic": "james-wharton",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-30",
+      "question": "Which statements about Stephen Crane's war reporting and later fiction are true?\n1. Crane's success with The Red Badge of Courage led him into war reporting in Greece and Cuba.\n2. Wounds in the Rain (1900) collects his sketches and stories from the Spanish-American War.\n3. Active Service (1899) is a satirical novel about a war correspondent drawn from the Greco-Turkish War.\n4. Whilomville Stories (1900) depicts typical childhood incidents in a small New York town.",
+      "options": [
+        "2, 3, and 4 only",
+        "1, 2, 3, and 4",
+        "1, 2, and 3 only",
+        "1 and 2 only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All four statements accurately document Crane's late career as a war correspondent and his final volumes of war and small-town fiction.",
+      "topic": "crane-dreiser",
+      "topicId": "stephen-crane",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-31",
+      "question": "Which statements about Theodore Dreiser's Sister Carrie are accurate?\n1. Carrie Meeber leaves her rural home for Chicago and works oppressive low-paying jobs before becoming Charles Drouet's mistress.\n2. Carrie and George Hurstwood elope first to Montreal and then to New York.\n3. Hurstwood briefly works as a strikebreaker during a trolley strike before Carrie deserts him.\n4. Hurstwood rebuilds his fortune on Wall Street while Carrie abandons the stage.",
+      "options": [
+        "1, 2, and 3 only",
+        "1 and 3 only",
+        "2, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Statements 1, 2, and 3 are true. Statement 4 is false because Hurstwood declines steadily in New York while Carrie rises from the chorus to become a star of musical comedies.",
+      "topic": "crane-dreiser",
+      "topicId": "sister-carrie",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-32",
+      "question": "Which statements about Theodore Dreiser's later career and nonfiction are true?\n1. In Dreiser Looks at Russia (1928) and Tragic America (1931), he turned toward socialism.\n2. Twelve Men (1919) includes a portrait of his brother, songwriter Paul Dresser.\n3. His autobiographical works include A Book about Myself (1922, later Newspaper Days) and Dawn (1931).\n4. An American Tragedy (1925) was based on an actual New York murder case.",
+      "options": [
+        "1 and 4 only",
+        "1, 2, and 3 only",
+        "1, 2, 3, and 4",
+        "2, 3, and 4 only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All four statements accurately describe Dreiser's move toward socialism, his memoir of Paul Dresser, his autobiographies, and the real-life basis of An American Tragedy.",
+      "topic": "crane-dreiser",
+      "topicId": "theodore-dreiser",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-33",
+      "question": "Which statements about W. E. B. Du Bois's writings are accurate?\n1. The Souls of Black Folk (1903) combines sketches and essays on Black American life.\n2. He published a biography of abolitionist John Brown in 1909.\n3. His sociological studies include The Negro (1915), The Gift of Black Folk (1924), and Black Reconstruction (1935).\n4. He edited The Crisis continuously from 1910 to 1934.",
+      "options": [
+        "1 and 4 only",
+        "1, 2, 3, and 4",
+        "2, 3, and 4 only",
+        "1, 2, and 3 only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All four statements accurately list Du Bois's core works, his 1909 biography of John Brown, his sociological histories, and his 24-year editorship of The Crisis.",
+      "topic": "chopin-dubois",
+      "topicId": "w-e-b-du-bois",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-34",
+      "question": "Match each Mark Twain work with its setting or subject:\nList I:\n(a) The Innocents Abroad (1869)\n(b) Roughing It (1872)\n(c) The Prince and the Pauper (1882)\n(d) A Connecticut Yankee in King Arthur's Court (1889)\nList II:\n1. Mining and journalism in Nevada and the West\n2. England during the reign of Edward VI\n3. Humorous tour of the Mediterranean and the Holy Land\n4. Realistic-satirical fantasy of Arthurian England",
+      "options": [
+        "(a)-3, (b)-1, (c)-2, (d)-4",
+        "(a)-1, (b)-3, (c)-2, (d)-4",
+        "(a)-3, (b)-2, (c)-1, (d)-4",
+        "(a)-3, (b)-1, (c)-4, (d)-2"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Innocents Abroad covers the Mediterranean/Holy Land, Roughing It covers Nevada/the West, The Prince and the Pauper is set under Edward VI, and A Connecticut Yankee satirizes Arthurian England.",
+      "topic": "twain-howells",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-35",
+      "question": "Match each character from Henry James's fiction with the work in which they appear:\nList I:\n(a) Frederick Winterbourne and Giovanelli\n(b) Madame Merle and Gilbert Osmond\n(c) Peter Quint and Miss Jessel\n(d) Roderick Hudson\nList II:\n1. The Turn of the Screw\n2. Daisy Miller\n3. Roderick Hudson\n4. The Portrait of a Lady",
+      "options": [
+        "(a)-2, (b)-1, (c)-4, (d)-3",
+        "(a)-4, (b)-2, (c)-1, (d)-3",
+        "(a)-2, (b)-4, (c)-3, (d)-1",
+        "(a)-2, (b)-4, (c)-1, (d)-3"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Winterbourne and Giovanelli belong to Daisy Miller, Madame Merle and Osmond to The Portrait of a Lady, Quint and Jessel to The Turn of the Screw, and Roderick Hudson to the 1876 novel of that name.",
+      "topic": "james-wharton",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-36",
+      "question": "Match each Edith Wharton novel with its central character or conflict:\nList I:\n(a) The House of Mirth (1905)\n(b) Ethan Frome (1911)\n(c) The Custom of the Country (1913)\n(d) The Age of Innocence (1920)\nList II:\n1. Bleak Massachusetts farm tragedy of Ethan, Zeena, and Mattie\n2. Newland Archer torn between May Welland and Ellen Olenska\n3. Lily Bart ruined by scandal and debt in New York society\n4. American social climber contrasted with her French patrician husband",
+      "options": [
+        "(a)-3, (b)-1, (c)-2, (d)-4",
+        "(a)-1, (b)-3, (c)-4, (d)-2",
+        "(a)-3, (b)-1, (c)-4, (d)-2",
+        "(a)-3, (b)-4, (c)-1, (d)-2"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The House of Mirth follows Lily Bart, Ethan Frome portrays the Massachusetts farm tragedy, The Custom of the Country contrasts an American social climber with French aristocracy, and The Age of Innocence centers on Newland Archer.",
+      "topic": "james-wharton",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-37",
+      "question": "Match each Stephen Crane work with its genre or description:\nList I:\n(a) Maggie: A Girl of the Streets (1893)\n(b) The Black Riders (1895)\n(c) The Little Regiment (1896)\n(d) George's Mother (1896)\nList II:\n1. Naturalistic Civil War stories (English title: Pictures of War)\n2. Free verse influenced by Emily Dickinson\n3. Bowery tale of urban environment and squalor\n4. Dull lives of a young workingman and his mother in New York",
+      "options": [
+        "(a)-3, (b)-1, (c)-2, (d)-4",
+        "(a)-3, (b)-2, (c)-1, (d)-4",
+        "(a)-3, (b)-2, (c)-4, (d)-1",
+        "(a)-2, (b)-3, (c)-1, (d)-4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Maggie is the Bowery naturalist tale, The Black Riders is free verse, The Little Regiment collects Civil War stories, and George's Mother depicts a New York workingman and his mother.",
+      "topic": "crane-dreiser",
+      "topicId": "stephen-crane",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-38",
+      "question": "Match each Kate Chopin story from Bayou Folk (1894) with its plot:\nList I:\n(a) 'A No-Account Creole'\n(b) 'Désirée's Baby'\n(c) 'Madame Célestin's Divorce'\n(d) 'La Belle Zoraïde'\nList II:\n1. Wife drops divorce plans when her errant husband returns promising reform\n2. Placide Santien gives up his wealthy fiancée upon learning she loves another\n3. Quadroon slave loses her child and clings to a rag doll in madness\n4. Armand casts out his wife only to discover Black ancestry in his own family",
+      "options": [
+        "(a)-2, (b)-4, (c)-3, (d)-1",
+        "(a)-2, (b)-1, (c)-4, (d)-3",
+        "(a)-4, (b)-2, (c)-1, (d)-3",
+        "(a)-2, (b)-4, (c)-1, (d)-3"
+      ],
+      "correct_option_id": 3,
+      "explanation": "'A No-Account Creole' centers on Placide Santien, 'Désirée's Baby' on Armand's discovery, 'Madame Célestin's Divorce' on the returning husband, and 'La Belle Zoraïde' on the rag doll.",
+      "topic": "chopin-dubois",
+      "topicId": "kate-chopin",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-39",
+      "question": "Match each William Dean Howells book with its subject:\nList I:\n(a) Venetian Life (1866)\n(b) The Undiscovered Country (1880)\n(c) Dr. Breen's Practice (1881)\n(d) A Boy's Town (1890)\nList II:\n1. Spiritualism contrasted with the Shakers\n2. Observations from Howells's years as U.S. consul in Italy\n3. Autobiographical account of boyhood in Hamilton, Ohio\n4. A society woman's struggles as a physician",
+      "options": [
+        "(a)-2, (b)-1, (c)-4, (d)-3",
+        "(a)-1, (b)-2, (c)-4, (d)-3",
+        "(a)-2, (b)-4, (c)-1, (d)-3",
+        "(a)-2, (b)-1, (c)-3, (d)-4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Venetian Life draws on Howells's Venice consulate, The Undiscovered Country treats spiritualism and the Shakers, Dr. Breen's Practice depicts a woman physician, and A Boy's Town recalls Hamilton, Ohio.",
+      "topic": "twain-howells",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-40",
+      "question": "Match each W. E. B. Du Bois book with its year of publication:\nList I:\n(a) The Souls of Black Folk\n(b) John Brown\n(c) Black Reconstruction\n(d) Dusk of Dawn\nList II:\n1. 1909\n2. 1903\n3. 1940\n4. 1935",
+      "options": [
+        "(a)-2, (b)-4, (c)-1, (d)-3",
+        "(a)-2, (b)-1, (c)-3, (d)-4",
+        "(a)-2, (b)-1, (c)-4, (d)-3",
+        "(a)-1, (b)-2, (c)-4, (d)-3"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Du Bois published The Souls of Black Folk in 1903, John Brown in 1909, Black Reconstruction in 1935, and Dusk of Dawn in 1940.",
+      "topic": "chopin-dubois",
+      "topicId": "w-e-b-du-bois",
+      "periodId": "american-realism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-41",
+      "question": "Arrange these works by Mark Twain in chronological order:\n1. The Innocents Abroad\n2. The Gilded Age\n3. Life on the Mississippi\n4. The Adventures of Huckleberry Finn",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 3, 2, 4",
+        "2, 1, 3, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Twain published The Innocents Abroad in 1869, The Gilded Age in 1873, Life on the Mississippi in 1883, and Huckleberry Finn in 1884.",
+      "topic": "twain-howells",
+      "topicId": "mark-twain",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-42",
+      "question": "Arrange these works by Henry James in chronological order:\n1. Roderick Hudson\n2. Daisy Miller\n3. The Portrait of a Lady\n4. The Turn of the Screw",
+      "options": [
+        "1, 2, 4, 3",
+        "2, 1, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 3, 4"
+      ],
+      "correct_option_id": 3,
+      "explanation": "James published Roderick Hudson in 1876, Daisy Miller in 1878, The Portrait of a Lady in 1881, and The Turn of the Screw in 1898.",
+      "topic": "james-wharton",
+      "topicId": "henry-james",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-43",
+      "question": "Arrange these novels by Edith Wharton in chronological order:\n1. The House of Mirth\n2. Ethan Frome\n3. Summer\n4. The Age of Innocence",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 2, 4, 3",
+        "1, 3, 2, 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Wharton published The House of Mirth in 1905, Ethan Frome in 1911, Summer in 1917, and The Age of Innocence in 1920.",
+      "topic": "james-wharton",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-44",
+      "question": "Arrange these works by Theodore Dreiser in chronological order:\n1. Sister Carrie (first printing)\n2. Jennie Gerhardt\n3. The Financier\n4. An American Tragedy",
+      "options": [
+        "1, 2, 4, 3",
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 3, 2, 4"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sister Carrie was first printed in 1900, followed by Jennie Gerhardt (1911), The Financier (1912), and An American Tragedy (1925).",
+      "topic": "crane-dreiser",
+      "topicId": "theodore-dreiser",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-45",
+      "question": "Arrange these works by Stephen Crane in chronological order:\n1. Maggie: A Girl of the Streets\n2. The Red Badge of Courage\n3. The Open Boat and Other Tales of Adventure\n4. War Is Kind",
+      "options": [
+        "1, 3, 2, 4",
+        "1, 2, 3, 4",
+        "1, 2, 4, 3",
+        "2, 1, 3, 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Crane published Maggie in 1893, The Red Badge of Courage in 1895, The Open Boat collection in 1898, and War Is Kind in 1899.",
+      "topic": "crane-dreiser",
+      "topicId": "stephen-crane",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-46",
+      "question": "Arrange these key works of American Realism and Naturalism across different authors in chronological order:\n1. Howells's Their Wedding Journey\n2. Chopin's Bayou Folk\n3. Chopin's The Awakening\n4. Wharton's The House of Mirth",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 3, 2, 4",
+        "2, 1, 3, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Howells's Their Wedding Journey appeared in 1872, Chopin's Bayou Folk in 1894, The Awakening in 1899, and Wharton's The House of Mirth in 1905.",
+      "topic": "realism-naturalism",
+      "topicId": "american-realism",
+      "periodId": "american-realism",
+      "qtype": "chrono",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-47",
+      "question": "Assertion (A): Kate Chopin's literary career effectively ended after the publication of The Awakening in 1899.\nReason (R): Late-nineteenth-century readers and critics condemned the novel as vulgar for its frank, objective treatment of adultery and female sexuality, and libraries banned it.",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true, and the hostile storm of criticism and library bans directly explains why Chopin's career ended after 1899.",
+      "topic": "chopin-dubois",
+      "topicId": "the-awakening",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-realism-set-1-m-48",
+      "question": "Assertion (A): Although Silas Lapham falls in Boston's social scale at the end of The Rise of Silas Lapham, his story is titled a 'Rise.'\nReason (R): By refusing to defraud an English syndicate to save his fortune, Lapham achieves moral elevation through his homespun honesty.",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true, and (R) directly explains the ironic moral meaning of Howells's title.",
+      "topic": "twain-howells",
+      "topicId": "william-dean-howells",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-49",
+      "question": "Assertion (A): Stephen Crane's Maggie: A Girl of the Streets (1893) became an immediate commercial bestseller upon its first printing.\nReason (R): Publishers found its depiction of urban squalor too grim, forcing Crane to borrow money from his brother to print it privately, where it remained unsold until The Red Badge of Courage succeeded.",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Assertion (A) is false, while Reason (R) is true: Maggie failed to find a regular publisher and stayed unsold until the 1895 success of The Red Badge of Courage led to its reissue.",
+      "topic": "crane-dreiser",
+      "topicId": "stephen-crane",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-realism-set-1-m-50",
+      "question": "Assertion (A): Both Edith Wharton's Ethan Frome and The House of Mirth center on individuals crushed by the rigid conventions of their communities.\nReason (R): Wharton's fiction consistently examines how local social barriers thwart individuals whose happiness depends on rising above them.",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true, and (R) explains the thematic unity linking Wharton's aristocratic New York tragedy (The House of Mirth) and her stark New England novelette (Ethan Frome).",
+      "topic": "realism-naturalism",
+      "topicId": "edith-wharton",
+      "periodId": "american-realism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    }
+  ]
+}

@@ -66,8 +66,12 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
  }
  async function call(body){
    const token=await auth();
+   // A stalled popup request must not keep the notebook locked after close.
+   // Answer retries keep the same request ID even if the server already saved it.
+   const signal=["notebook","notebookQuestion","notebookAnswer","notebookPreview"].includes(body.action)
+     ?globalThis.AbortSignal?.timeout?.(20000):undefined;
    let response;
-   try{response=await fetcher(endpoint,{method:"POST",redirect:"error",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(body)});}catch{await auth();throw new AttemptError(0,"connection unavailable");}
+   try{response=await fetcher(endpoint,{signal,method:"POST",redirect:"error",cache:"no-store",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(body)});}catch{await auth();throw new AttemptError(0,"connection unavailable");}
    await auth(); // discard responses received after account switch
    if(response.status===401){invalidated=true;current=null;pending=null;}
    if(!response.ok)throw new AttemptError(response.status,response.status===409?"saved state changed":"request failed");
@@ -208,6 +212,10 @@ export function createAttemptClient({ownerId,session,endpoint,fetcher=fetch}){
      return accept(a);
    });},
    async notebookReference(){return call({action:"notebookReference"});},
+   async notebookQuestion(stableId){return call({action:"notebookQuestion",stableId});},
+   async notebookAnswer(stableId,version,previous,requestId,slot){
+     return exclusive(()=>call({action:"notebookAnswer",stableId,version,previous,requestId,slot}));
+   },
    async notebookPreview(stableId){return call({action:"notebookPreview",stableId});},
    async notebook({source=null,state="active",after=null,limit=20,topic=null,period=null,writer=null,untagged=false,exam=null}={}){return call({action:"notebook",source,state,after,limit,topic,period,writer,untagged,exam});},
    async notebookSet(stableId,operation){return call({action:"notebookSet",stableId,operation});},

@@ -9,7 +9,7 @@ export function instantPermutation(attemptId,q){
  for(let i=order.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);[order[i],order[j]]=[order[j],order[i]];}
  return order;
 }
-export async function mountInstant({root,client,navigate=url=>location.assign(url),attemptId,remember,revisionEnabled=true}){
+export async function mountInstant({root,client,navigate=url=>location.assign(url),attemptId,remember,directStart=false,revisionEnabled=true}){
  const by=id=>root.querySelector("#"+id),e={};for(const id of ["iqSetup","iqPlay","iqResult","iqResume","iqResumeTxt","iqResumeGo","iqResumeDrop","iqCount","iqMinus","iqPlus","iqHint","iqSum","iqStart","iqLoadErr","iqMeta","iqScore","iqBar","iqQ","iqOpts","iqFb","iqVerdict","iqRight","iqWhy","iqNext","iqStop","iqRRight","iqRTotal","iqRPct","iqRNote","iqRSeen","iqRMissed","iqAgain","iqChange"])e[id]=by(id);
  const bank="iq-"+root.dataset.bank,levels=(root.dataset.levels||"easy,hard").split(","),max=Number(root.dataset.max)||50,letters=["A","B","C","D"];
  let invalid=false,busy=false,pending=null,a=null,questions=[],feedback=new Map(),i=0,last=null;
@@ -19,7 +19,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  const count=()=>Math.max(10,Math.min(max,Math.trunc(Number(e.iqCount.value)||10)));
  const show=x=>["iqSetup","iqPlay","iqResult"].forEach(k=>e[k].hidden=k!==x);
  const live=()=>!invalid&&!client.snapshot().invalidated;
- const sync=()=>{const locked=busy||!!pending;root.querySelectorAll("button,input").forEach(b=>{if(b!==retry)b.disabled=locked||b.dataset.permanentDisabled==='true';});retry.hidden=!pending||busy;retry.disabled=busy;};
+ const sync=()=>{const locked=busy||!!pending;root.querySelectorAll("button,input").forEach(b=>{if(b!==retry&&!b.closest(".study-tools"))b.disabled=locked||b.dataset.permanentDisabled==='true';});retry.hidden=!pending||busy;retry.disabled=busy;};
  function invalidate(){if(invalid)return;invalid=true;client.invalidate();a=null;questions=[];feedback.clear();pending=null;root.textContent="Your account changed. Log in again.";}
  root.addEventListener("instant-account-change",invalidate);
  function setup(){e.iqCount.value=count();e.iqHint.textContent="Choose any number from 10 to "+max+".";e.iqSum.textContent=level()+" · "+count()+" questions";show("iqSetup");}
@@ -36,7 +36,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
        await restore(started.id);
      }else if(p.kind==="answer"){
        const r=await client.instantAnswer(p.id,p.expected,p.index,p.slot);
-       if(!live())return;a=r.attempt;feedback.set(r.index,r);paint();
+       if(!live())return;a=r.attempt;feedback.set(r.index,r);window.akStudy?.tone(r.selected_slot===r.correct_slot?"right":"wrong");paint();
      }else if(p.kind==="revision"){
        const r=await client.startRevision(p.id,p.requestId,"both");if(!live())return;navigate("/attempt-revision-test/?attempt="+encodeURIComponent(r.id));
      }else if(p.kind==="finish"){
@@ -44,7 +44,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
      }
      if(!live())return;pending=null;status.textContent="Saved to your account.";
    }catch(error){if(live()||error?.status===401)err(error);}
-   finally{busy=false;if(live())sync();}
+   finally{busy=false;if(live()){if(directStart&&!pending&&!a)setup();sync();}}
  }
  retry.onclick=execute;
  function start(l=level(),n=count()){if(!live()||busy||pending)return;last={level:l,count:n};pending={kind:"start",requestId:crypto.randomUUID(),level:l,count:n};execute();}
@@ -60,6 +60,7 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
  }
  function paint(){
    const q=questions[i],perm=instantPermutation(a.id,q),f=feedback.get(i+1);
+   window.akStudy?.question(q,{set:a.set_id,level:last?.level,index:i,label:"Daily Quiz · "+a.set_id});
    e.iqMeta.textContent=(last?.level||"")+" · Question "+(i+1)+" of "+questions.length;
    e.iqScore.textContent="Right so far: "+[...feedback.values()].filter(x=>x.selected_slot===x.correct_slot).length;
    e.iqBar.style.width=Math.round(100*feedback.size/questions.length)+"%";e.iqQ.textContent=q.question;
@@ -97,13 +98,27 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
    e.iqSetup.prepend(hint);
  }
  setup();e.iqResume.hidden=true;busy=true;sync();
+ if(directStart){e.iqSetup.hidden=true;status.textContent="Checking for a saved quiz…";}
  if(attemptId){
    try{await restore(attemptId);if(live())status.textContent="Saved quiz restored.";}
    catch(error){if(live()||error?.status===401)err(error);if(live()){e.iqSetup.hidden=true;status.textContent="This saved quiz could not be opened. Reload to try again.";}}
    finally{busy=false;if(live())sync();}
    return {invalidate};
  }
- try{const h=await client.history({setId:bank,limit:20});if(!live())return;
+ try{const h=await client.history({setId:bank,limit:directStart?50:20});if(!live())return;
+   if(directStart){
+     const active=h.items.find(x=>x.mode==="daily"&&x.set_id===bank&&x.status==="in_progress"&&x.level===level());
+     if(active){
+       await restore(active.id);
+       if(live())status.textContent="Saved quiz restored.";
+     }else{
+       last={level:level(),count:count()};
+       pending={kind:"start",requestId:crypto.randomUUID(),...last};
+       busy=false;
+       await execute();
+     }
+     return {invalidate};
+   }
    if(remember){
      const results=h.items.filter(x=>x.mode==="daily"&&x.status==="completed");
      if(results.length){
@@ -122,6 +137,12 @@ export async function mountInstant({root,client,navigate=url=>location.assign(ur
    }
    const item=h.items?.find(x=>x.mode==="daily"&&x.status!=="completed");if(item){e.iqResume.hidden=false;e.iqResumeTxt.textContent="You have a saved quiz in progress.";e.iqResumeGo.onclick=async()=>{if(!live()||busy||pending)return;busy=true;sync();try{await restore(item.id);if(live())status.textContent="Saved quiz restored.";}catch(error){if(live())err(error);}finally{busy=false;if(live())sync();}};e.iqResumeDrop.onclick=()=>{e.iqResume.hidden=true;};}}
  catch(error){if(error?.status===401)invalidate();else if(live())status.textContent="Could not load saved quizzes. Reload to try again.";}
- finally{busy=false;if(live())sync();}
+ finally{
+   busy=false;
+   if(live()){
+     if(directStart&&e.iqPlay.hidden&&e.iqResult.hidden&&!pending)setup();
+     sync();
+   }
+ }
  return {invalidate};
 }

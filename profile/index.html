@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writer Profile | AK Explained</title>
+<meta name="description" content="Read published work by an AK Explained writer.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/profile.css">
+</head>
+<body class="mcq-sec-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header"></header>
+
+<main class="wrap profile-page" id="main">
+  <a class="back" href="/publish-with-us/">← My Publisher</a>
+  <p id="pageStatus" role="status">Loading writer profile…</p>
+  <button id="retryProfile" class="btn alt" type="button" hidden>Retry profile</button>
+  <div class="writer-page" hidden>
+    <section class="profile-card">
+      <img id="writerPicture" class="portrait" src="/assets/avatars/default.svg" width="112" height="112" alt="">
+      <h1 id="writerName"></h1>
+      <p id="writerHandle"></p>
+      <p id="writerBio" dir="auto"></p>
+      <div id="writerLevels" hidden></div>
+      <nav id="writerStats" aria-label="Writer connections" hidden></nav>
+      <button class="btn" id="followWriter" hidden>Follow</button>
+      <a href="/account/#writer" id="manageWriter" hidden>Edit writer profile</a>
+      <button class="copy-profile" id="copyProfile">Copy profile link</button>
+      <span id="profileMessage" role="status"></span>
+    </section>
+    <section class="works">
+      <h2>Published work</h2>
+      <div id="workTabs" role="group" aria-label="Filter published work"></div>
+      <div id="workList" aria-live="polite"></div>
+      <button id="moreWorks" class="btn alt" hidden>Load more</button>
+      <p id="workNotice" role="status"></p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"></footer>
+<script src="/assets/avatars.js" defer></script>
+<script type="module" src="/assets/profile.mjs?v=3"></script>
+</body>
+</html>

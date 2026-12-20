@@ -1,0 +1,24 @@
+.article .ak-study {
+  --accent:var(--teal-dark);
+  clear:both;margin:24px 0;padding:18px 22px;
+  border-left:4px solid var(--accent);border-radius:0 12px 12px 0;
+  background:#edf6f3;overflow-wrap:anywhere;white-space:normal
+}
+.article .ak-study--exam {--accent:#8d5100;background:#fff2d7}
+.article .ak-study--writer,.article .ak-study--related {--accent:#264e79;background:#eef3fa}
+.article .ak-study--definition {--accent:#674683;background:#f6f0fa}
+.article .ak-study--quote {--accent:#885822;background:var(--cream)}
+.article .ak-study .ak-label {display:block;color:var(--accent);font:700 .88rem var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.article .ak-study .ak-title {display:block;font:700 1.25rem/1.4 var(--serif);margin-top:6px}
+.article .ak-study p,.article .ak-study ul,.article .ak-study ol {font-size:1rem;line-height:1.6;margin:8px 0 0}
+.article .ak-study--quote p {font:italic 1.15rem/1.65 var(--serif)}
+.article .ak-study cite {display:block;font:600 .95rem var(--sans);margin-top:10px}
+.article .ak-study li {list-style:none;margin:0;padding:8px 0;border-top:1px solid #16304a20}
+.article .ak-study li:last-child {padding-bottom:0}
+.article .ak-study ol li {display:grid;grid-template-columns: minmax(5em,25%) 1fr;gap:12px}
+.article .ak-study a {color:var(--accent);font:600 1rem/1.45 var(--sans);text-decoration-color:currentColor}
+.article .ak-study--mcq a {display:inline-block;background:var(--teal-dark);padding:10px 16px;border-radius:8px;margin-top:12px;color:white;text-decoration:none}
+@media(max-width:520px){
+  .article .ak-study {padding:14px}
+  .article .ak-study ol li {grid-template-columns:1fr;gap:2px}
+}

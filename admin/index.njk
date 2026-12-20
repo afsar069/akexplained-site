@@ -18,6 +18,15 @@ permalink: /admin/index.html
   {%- endif %}
 </div>
 {%- endmacro -%}
+{% macro icon(path) %}
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="{{ path }}"/></svg>
+{% endmacro %}
+{% set areaIcons = {
+  mcq: "M3 6l2 2 4-5M12 6h9M3 14l2 2 4-5M12 14h9M12 20h9",
+  net: "M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7",
+  pgt: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+  ap: "M2 9l10-6 10 6H2M5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"
+} %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,6 +40,7 @@ permalink: /admin/index.html
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/admin-home.css">
 </head>
 <body data-admin="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,34 +49,22 @@ permalink: /admin/index.html
 
 <main id="main">
 
-<section class="pagehead">
-  <span class="mark" aria-hidden="true">A</span>
-  <div class="wrap">
-    <p class="eyebrow">Owner only</p>
-    <h1>Admin</h1>
-    <p class="lede">Your tools for running the site. Only you can see this page.</p>
-  </div>
-</section>
-
-<div class="wrap authwrap">
+<div class="wrap authwrap admin-home">
+  <h1>Admin</h1>
   <div id="adminNotice" class="authnotice" role="status">Checking your account&hellip;</div>
-  <nav id="adminNav" class="adminnav" aria-label="Admin tools" hidden></nav>
-
   <div id="adminBody" hidden>
-
+    <details class="admin-shortcuts">
+      <summary>All tools</summary>
+      <nav id="adminNav" class="adminnav" aria-label="Admin tools" hidden></nav>
+    </details>
+    <div class="admin-columns">
     <section class="upc" id="upload-centre" aria-labelledby="upcTitle">
       <h2 id="upcTitle">Upload centre</h2>
-      <p class="upc-lead">Find the exam or series, then choose <strong>Free</strong> or <strong>Paid</strong>. The button opens the right upload page, already set up for that place.</p>
-      <ul class="upc-key" aria-label="What the options mean">
-        <li><span class="upc-opt upc-opt-free upc-static">Free</span> Open to everyone, with no login. It is a public file, so it stays on the website for good.</li>
-        <li><span class="upc-opt upc-opt-paid upc-static">Paid</span> Kept in the database. A student needs the All Access pass to open it.</li>
-        <li><span class="upc-opt upc-opt-claude upc-static">ask Claude</span> There is no admin page for this yet, so Claude adds it.</li>
-      </ul>
-
+      <p class="upc-lead">Choose a series or exam, then select Free or Paid.</p>
       <div class="upc-areas">
         {%- for area in uploadCentre.areas %}
-        <section class="upc-area{% if area.wide %} upc-wide{% endif %}" id="upc-{{ area.id }}" aria-labelledby="upc-{{ area.id }}-h">
-          <h3 id="upc-{{ area.id }}-h">{{ area.title }}</h3>
+        <details class="upc-area" id="upc-{{ area.id }}">
+          <summary>{{ icon(areaIcons[area.id]) }}<span>{{ area.title }}</span></summary>
           <p class="upc-blurb">{{ area.blurb }}</p>
           <ul class="upc-items">
             {%- for it in area.items %}
@@ -82,51 +80,42 @@ permalink: /admin/index.html
             </li>
             {%- endfor %}
           </ul>
-        </section>
+        </details>
         {%- endfor %}
       </div>
 
-      <p class="upc-more">Prefer the full pages? <a href="/admin/upload-paper/">Upload a paper</a> &middot; <a href="/admin/upload-mcq/">Free MCQ set</a> &middot; <a href="/admin/upload-paper1-free/">Free Paper 1 PYQ</a>. After an upload, switch the paper between Live and Draft in <a href="/admin/papers/">All papers</a>.</p>
-    </section>
+      <details class="admin-help">
+        <summary>What do the options mean?</summary>
+      <ul class="upc-key" aria-label="What the options mean">
+        <li><span class="upc-opt upc-opt-free upc-static">Free</span> Open to everyone, with no login. It is a public file, so it stays on the website for good.</li>
+        <li><span class="upc-opt upc-opt-paid upc-static">Paid</span> Kept in the database. A student needs the All Access pass to open it.</li>
+        <li><span class="upc-opt upc-opt-claude upc-static">ask Claude</span> There is no admin page for this yet, so Claude adds it.</li>
+      </ul>
 
-    <h2 class="upc-other">Other tools</h2>
-    <div class="admcards">
-      <a class="admcard" href="/admin/upload-article/">
-        <h2>Publish an article</h2>
-        <p>Put a notes article on the website from its file. It becomes a normal page, open to everyone.</p>
-      </a>
-      <a class="admcard" href="/admin/articles/">
-        <h2>All articles</h2>
-        <p>Every notes article on the site, and the chapters still to be written.</p>
-      </a>
-      <a class="admcard" href="/admin/upload-daily/">
-        <h2>Correct a Daily quiz</h2>
-        <p>Put corrected questions on one of the Daily quizzes. It shows you what changes first.</p>
-      </a>
-      <a class="admcard" href="/admin/papers/">
-        <h2>All papers</h2>
-        <p>See every paper and switch it between Live and Draft.</p>
-      </a>
-      <a class="admcard" href="/admin/notify/">
-        <h2>Send a notice</h2>
-        <p>Put a message on the dashboard bell, for one student or everyone.</p>
-      </a>
-      <a class="admcard" href="/admin/announcements/">
-        <h2>Announcement bar</h2>
-        <p>Put an offer or notice in the green bar at the top of every page, and turn it on or off.</p>
-      </a>
-      <a class="admcard" href="/admin/students/">
-        <h2>Students</h2>
-        <p>See who has signed up, how active they are, and how they are doing.</p>
-      </a>
-      <a class="admcard" href="/admin/reviews/">
-        <h2>Reviews</h2>
-        <p>Read every review, and hide or delete a rude one.</p>
-      </a>
-      <a class="admcard" href="/admin/payments/">
-        <h2>Payments</h2>
-        <p>Set the pass price, make promo codes, and see orders and refunds.</p>
-      </a>
+      </details>
+    </section>
+    <section class="admin-tools" aria-labelledby="toolsTitle">
+      <h2 id="toolsTitle">Other tools</h2>
+      <div class="admcards">
+        {% for url, title, text, path in [
+          ["articles","All articles","Find and edit existing notes.","M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"],
+          ["upload-article","New article","Write or import an article.","M13 5H4v15h15v-9M9 15l1-4L18 3l3 3-8 8z"],
+          ["papers","All papers","Manage live and draft papers.","M8 3h13v14H8zM3 7v14h13M12 8h5M12 12h4"],
+          ["upload-daily","Daily quiz","Review and correct questions.","M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"],
+          ["students","Students","Check activity and progress.","M16 21v-2a7 5 0 0 0-14 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7m1 4q4 1 4 6"],
+          ["payments","Payments","Manage orders, prices and offers.","M2 5h20v14H2zM2 10h20M6 15h4"],
+          ["notify","Send a notice","Message one student or everyone.","M3 17h18l-2-3V9a7 7 0 0 0-14 0v5zM10 20q2 3 4 0"],
+          ["announcements","Announcement bar","Update the site banner.","M3 9h5l12-5v16L8 15H3zM8 9v6l2 6H6l-2-6"],
+          ["publisher","My Publisher","Review writing and comments.","M3 4h14v16H5a2 2 0 0 1-2-2zM17 8h4v10a2 2 0 0 1-2 2h-2M7 9h6M7 13h6"],
+          ["reviews","Reviews","Read and moderate feedback.","M3 4h18v13H9l-6 4zM7 9h10M7 13h6"]
+        ] %}
+        <a class="admcard" href="/admin/{{ url }}/">
+          {{ icon(path) }}
+          <div><h3>{{ title }}</h3><p>{{ text }}</p></div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
     </div>
   </div>
 </div>

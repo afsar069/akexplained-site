@@ -16,8 +16,9 @@
    ki hadd 100 minute. Reader waqt badalta hai to raftaar (second per
    sawal) yaad rakhi jati hai, minute nahi.
    ========================================================= */
-(function () {
+(async function () {
   'use strict';
+  const localKey = await window.akProgress.scope;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) {
@@ -31,7 +32,7 @@
   var LEVELS = (page.getAttribute('data-levels') || 'easy,medium').split(',')
     .map(function (x) { return x.trim(); }).filter(Boolean);
   var SAVE_KEY = 'ak:agebuild2:' + AGE;
-  var CUSTOM_KEY = 'akq:' + AGE + '-custom:v1';
+  var CUSTOM_KEY = localKey('akq:' + AGE + '-custom:v1');
   var CUSTOM_URL = '/quizzes/mcq/' + AGE + '/custom/';
 
   var COUNT_MIN = 10, COUNT_MAX = 100, COUNT_DEFAULT = 50;
@@ -281,13 +282,13 @@
       var right = answered - (d.wrongCount || 0);
       box.innerHTML = '<p><b>Your last test</b> · ' + right + ' of ' + d.count + ' right. ' +
         'Building a new one replaces it.</p>' +
-        '<p class="mcqb-links"><a href="' + CUSTOM_URL + '">See the result</a>' +
+        '<p class="mcqb-links"><a data-practice-id="' + AGE + '-custom" href="' + CUSTOM_URL + '">View result</a>' +
         '<a href="' + CUSTOM_URL + 'review/">Review the answers</a></p>';
       box.hidden = false;
     } else if (d.endsAt > Date.now()) {
       box.innerHTML = '<p><b>A test is in progress</b> · ' + answered + ' of ' + d.count + ' answered. ' +
         'Beginning a new one replaces it.</p>' +
-        '<p class="mcqb-links"><a href="' + CUSTOM_URL + '">Carry on</a></p>';
+        '<p class="mcqb-links"><a data-practice-id="' + AGE + '-custom" href="' + CUSTOM_URL + '">Resume</a></p>';
       box.hidden = false;
     }
   }

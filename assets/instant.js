@@ -32,16 +32,21 @@
      akd:<bank>:v1      { v, rev:{level:n}, seen:{id:{r,w,l,t}}, runs:[{t,level,n,right}] }
                         r = times right, w = times wrong, l = last result (1 or 0), t = time
      akd:<bank>:run:v1  the quiz in progress, so a refresh does not lose it
-   The record is kept per question id so it can follow the reader to an
-   account later.
+   These keys are scoped per login. Local answers never enter account history.
    ========================================================= */
-(function () {
+(async function () {
   'use strict';
 
   var root = document.querySelector('[data-iq]');
   if (!root) return;
 
+  const startButton = root.querySelector('#iqStart');
+  startButton.disabled = true;
+  const localKey = root.hasAttribute('data-adaptive-instant-staging') ? key => key : await window.akProgress.scope;
+  const RUN = localKey('akd:' + root.getAttribute('data-bank') + ':run:v1');
+
   function legacyBoot(){
+  startButton.disabled = false;
   var BANK = root.getAttribute('data-bank');
   var SRC = root.getAttribute('data-src');
   var BACK = root.getAttribute('data-back') || '/quizzes/daily/';
@@ -51,8 +56,7 @@
   var LEVELS = (root.getAttribute('data-levels') || 'easy,hard').split(',');
   var LEVEL_NAME = { easy: 'Easy', hard: 'Hard', paper: 'Paper' };
   var MIN = 10, MAX = parseInt(root.getAttribute('data-max'), 10) || 50, DEF_LEVEL = LEVELS[0], DEF_N = 10;
-  var KEY = 'akd:' + BANK + ':v1';
-  var RUN = 'akd:' + BANK + ':run:v1';
+  var KEY = localKey('akd:' + BANK + ':v1');
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   /* An option that points at the other options must not move. */
@@ -82,11 +86,22 @@
   var last = { level: DEF_LEVEL, n: DEF_N };
 
   /* ---------- storage (every read and write may fail) ---------- */
+  // Every change to the active quiz must still belong to this tab's run.
+  let memoryOnly = false;
+  function currentRun(expected) {
+    if (memoryOnly) return true;
+    try {
+      if (localStorage.getItem(RUN) === (expected ? JSON.stringify(expected) : null)) return true;
+      location.reload();
+      return false;
+    } catch { return true; }
+  }
   function read(key) {
     try { var s = localStorage.getItem(key); return s ? JSON.parse(s) : null; } catch (e) { return null; }
   }
   function write(key, val) {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private window: carry on */ }
+    try { localStorage.setItem(key, JSON.stringify(val)); }
+    catch (e) { if (key === RUN) memoryOnly = true; }
   }
   function drop(key) {
     try { localStorage.removeItem(key); } catch (e) { /* nothing to do */ }
@@ -249,6 +264,7 @@
     loadBanks().then(function () {
       el.start.disabled = false;
       el.start.textContent = el.start.classList.contains('ak-choice-local') ? 'Continue Without Saving' : 'Start Quiz →';
+      if (!currentRun(null)) return;
       var size = Math.min(n, banks[level].questions.length);
       last = { level: level, n: n };
       run = { level: level, n: size, rev: banks[level].rev, items: choose(level, size), picks: {}, i: 0 };
@@ -275,6 +291,7 @@
 
   function paint() {
     var item = run.items[run.i], q = itemQ(item);
+    window.akStudy?.question(q,{set:BANK,level:run.level,index:run.i,label:'Daily Quiz · '+BANK});
     var answered = run.picks[item.id] !== undefined;
     el.meta.textContent = LEVEL_NAME[run.level] + ' · Question ' + (run.i + 1) + ' of ' + run.n;
     el.score.textContent = 'Right so far: ' + rightSoFar();
@@ -343,7 +360,7 @@
 
   el.opts.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.iq-opt') : null;
-    if (!b || !run) return;
+    if (!b || !run || !currentRun(run)) return;
     var item = run.items[run.i];
     if (run.picks[item.id] !== undefined) return;
     var k = +b.getAttribute('data-k');
@@ -354,17 +371,12 @@
     stats.seen[item.id] = { r: prev.r + (ok ? 1 : 0), w: prev.w + (ok ? 0 : 1), l: ok ? 1 : 0, t: Date.now() };
     write(KEY, stats);
     write(RUN, run);
+    window.akStudy?.tone(ok?'right':'wrong');
     markAnswer(item, k, true);
-    // Logged-in users: record this answer in the DB (fire-and-forget).
-    // question_id = q.id (stable, never index-based). Guests: localStorage only.
-    try {
-      if (window.akTrack) window.akTrack.record({
-        questionId: q.id, topicId: q.topicId || null, periodId: q.periodId || null, isCorrect: ok, source: 'daily'
-      });
-    } catch (e) { /* never break the quiz */ }
   });
 
   el.next.addEventListener('click', function () {
+    if (!currentRun(run)) return;
     if (run.i < run.n - 1) { run.i++; write(RUN, run); paint(); }
     else finish(false);
   });
@@ -384,22 +396,14 @@
 
   /* ---------- the result ---------- */
   function finish(early) {
+    if (!currentRun(run)) return;
     var answered = run.items.filter(function (it) { return run.picks[it.id] !== undefined; });
-    if (!answered.length) { drop(RUN); run = null; show('setup'); return; }
+    if (!answered.length) { drop(RUN); run = null; show('setup'); offerSaving(); return; }
     var missed = answered.filter(function (it) {
       return it.perm[run.picks[it.id]] !== itemQ(it).correct_option_id;
     });
     var right = answered.length - missed.length;
     var pct = Math.round(right / answered.length * 100);
-
-    /* A finished quiz (also one stopped early) is counted once, for logged-in readers only.
-       It never blocks the result: the write is fire-and-forget (see track.js). */
-    try {
-      if (window.akTrack && window.akTrack.recordRun) window.akTrack.recordRun({
-        source: 'daily', bankId: BANK, level: run.level,
-        totalQuestions: run.items.length, answered: answered.length, correct: right
-      });
-    } catch (e) { /* never break the quiz */ }
 
     stats.runs.push({ t: Date.now(), level: run.level, n: answered.length, right: right });
     if (stats.runs.length > 100) stats.runs = stats.runs.slice(-100);
@@ -454,9 +458,10 @@
 
   el.again.addEventListener('click', function () { begin(last.level, last.n); });
   el.change.addEventListener('click', function () {
-    setLevel(last.level); setCount(last.n); paintSum(); show('setup');
+    setLevel(last.level); setCount(last.n); paintSum(); show('setup'); offerSaving();
   });
   el.start.addEventListener('click', function () {
+    if (!el.resume.hidden) return;
     var n = clampN(el.count.value);
     el.count.value = n;
     begin(currentLevel(), n);
@@ -470,18 +475,36 @@
     el.resumeTxt.textContent = 'You have a quiz in progress: ' + LEVEL_NAME[saved.level] + ', ' +
       done + ' of ' + saved.n + ' answered.';
     el.resume.hidden = false;
+    const settings = el.setup.querySelectorAll('.iq-lede, .iq-field, .iq-startrow');
+    settings.forEach(node => { node.hidden = true; });
+    function clearOffer() {
+      el.resume.hidden = true;
+      settings.forEach(node => { node.hidden = false; });
+    }
+    function startNew() {
+      drop(RUN);
+      clearOffer();
+      offerSaving();
+    }
     el.resumeGo.onclick = function () {
       loadBanks().then(function () {
         var s = read(RUN);
-        if (!s || !banks[s.level] || s.rev !== banks[s.level].rev) { el.resume.hidden = true; return; }
+        if (!s || !banks[s.level] || s.rev !== banks[s.level].rev) { startNew(); return; }
         run = s;
         last = { level: s.level, n: s.n };
-        el.resume.hidden = true;
+        clearOffer();
         show('play');
         paint();
       }).catch(function () { el.loadErr.hidden = false; });
     };
-    el.resumeDrop.onclick = function () { drop(RUN); el.resume.hidden = true; };
+    el.resumeDrop.onclick = () => { if (currentRun(saved)) startNew(); };
+  }
+
+  function offerSaving() {
+    if (el.start.closest('[data-account-option]')) return;
+    window.akOfferAccountPractice?.(el.start.closest('.iq-startrow') || el.start, RUN, function () {
+      return { level: currentLevel(), n: clampN(el.count.value) };
+    });
   }
 
   /* ---------- go ---------- */
@@ -491,31 +514,29 @@
   show('setup');
   window.scrollTo(0, 0);
   offerResume();
-  window.akOfferAccountPractice?.(el.start.closest('.iq-startrow') || el.start, RUN, function () {
-    return {level: currentLevel(), n: clampN(el.count.value)};
-  });
+  if (el.resume.hidden) offerSaving();
   loadBanks().then(paintInfo).catch(function () { /* the Start button reports it when pressed */ });
   }
   // Account practice requires explicit opt-in. Staging remains isolated.
-  var releaseGate=window.akAdaptiveRelease?.('akd:' + root.getAttribute('data-bank') + ':run:v1', function(){
+  var releaseGate=window.akAdaptiveRelease?.(RUN, function(){
     root.dispatchEvent(new Event('instant-account-change'));
   });
   var gate=releaseGate||window.akInstantStaging;
   if((!releaseGate&&!root.hasAttribute('data-adaptive-instant-staging'))||!gate||gate.enabled!==true){legacyBoot();return;}
   // The legacy markup renders before account setup finishes. Block clicks
   // until the chosen engine owns Start and can handle the first request.
-  var stagedStart = root.querySelector('#iqStart');
-  stagedStart.disabled = true;
+  var directStart = releaseGate?.takeStart?.() || false;
+  if (directStart) root.querySelector('#iqSetup').hidden = true;
   var changed=false;
   root.addEventListener('instant-account-change',function(){changed=true;root.textContent='Your account changed. Log in again.';});
   (async function(){
     try{
       var client=await gate.createClient();
       if(changed){if(client)client.invalidate();return;}
-      if(!client){legacyBoot();stagedStart.disabled=false;return;}
-      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs':'/phase7-instant-ui.mjs');
+      if(!client){legacyBoot();return;}
+      var module=await import(releaseGate?'/assets/adaptive-release/phase7-instant-ui.mjs?v=study-2':'/phase7-instant-ui.mjs');
       if(changed){client.invalidate();return;}
-      await module.mountInstant({root:root,client:client,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
+      await module.mountInstant({root:root,client:client,directStart:directStart,attemptId:releaseGate?.attempt,remember:releaseGate?.remember,revisionEnabled:!releaseGate});
     }catch(e){if(!changed)root.textContent='Could not open account quiz. Reload to try again.';}
   })();
 })();

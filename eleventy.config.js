@@ -94,11 +94,24 @@ module.exports = function (eleventyConfig) {
     {id:"priority", title:"Personalised Revision"},
     {id:"attempt", title:"Test Revision"}
   ] : []);
+  eleventyConfig.addTransform("studyTools", function(content) {
+    if (!this.page?.outputPath?.endsWith(".html")) return content;
+    const tests = /src="\/assets\/(cbt|instant)\.js"/.test(content);
+    const hub = /src="\/assets\/(mcq-build|mcq-age|paper-list|net-paper1-mcq-live|pyq-progress)\.js"/.test(content)
+      || content.includes('data-practice-id=');
+    const overview = content.includes('src="/assets/mcq.js"');
+    if (!tests && !hub && !overview && this.page.url !== '/dashboard/') return content;
+    let tags = '<link rel="stylesheet" href="/assets/study.css">';
+    if (hub || tests || overview) tags += '<script src="/assets/test-progress.js" defer></script>';
+    if (!hub && !overview) tags += '<script src="/assets/study-tools.js" defer></script>';
+    if (hub && !content.includes('/assets/pyq-progress.js')) tags += '<script src="/assets/pyq-progress.js" defer></script>';
+    return content.replace('</head>', tags + '</head>');
+  });
   eleventyConfig.addTransform("adaptiveReleaseEntry", function (content) {
     if (!adaptiveRelease || !this.page?.outputPath?.endsWith(".html")) return content;
     if (this.page.url === "/dashboard/") {
-      content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css"></head>');
-    } else if (this.page.url !== "/admin/students/" && !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
+      content = content.replace("</head>", '<link rel="stylesheet" href="/assets/adaptive-release/phase6-notebook.css?v=drill1"></head>');
+    } else if (this.page.url !== "/admin/students/" && !content.includes("/assets/pyq-progress.js") && !/\bdata-(cbt|iq)(?=\s|>)/.test(content)) return content;
     return content.replace("</head>", '<script src="/assets/adaptive-release.js" defer></script></head>');
   });
   eleventyConfig.addPassthroughCopy("404.html");
@@ -110,6 +123,7 @@ module.exports = function (eleventyConfig) {
   // only allowed to look after part of the site.
   eleventyConfig.addPassthroughCopy("manifest.webmanifest");
   eleventyConfig.addPassthroughCopy("sw.js");
+  eleventyConfig.addPassthroughCopy("_routes.json");
   eleventyConfig.addPassthroughCopy("offline.html");
   // The Play Store app (owner, 2026-12-03): assetlinks.json proves the app and
   // the website belong to the same owner, so the app opens with no browser bar.
@@ -274,7 +288,21 @@ module.exports = function (eleventyConfig) {
     });
   });
 
-  eleventyConfig.on('eleventy.after', ({ dir }) => {
+  eleventyConfig.on('eleventy.after', ({ dir, results }) => {
+    // Use the actual test pages for Last Result, including gated and custom
+    // papers. Only public set identifiers and routes go into this index.
+    const routes = Object.create(null);
+    if (adaptiveRelease) {
+      for (const {url, content} of results) {
+        if (!/^\/(exams|quizzes\/mcq)\//.test(url) || url.endsWith('/review/')) continue;
+        const tag = String(content).match(/<div\b[^>]*\sdata-cbt(?=\s|>)[^>]*>/)?.[0];
+        if (!tag || tag.includes('data-mode="review"')) continue;
+        const age = tag.match(/data-age="([^"]+)"/)?.[1];
+        const key = tag.includes('data-custom') && age ? age + '-custom' : tag.match(/data-set="([^"]+)"/)?.[1];
+        if (key) routes[key] = url;
+      }
+    }
+    fs.writeFileSync(path.resolve(dir.output, 'assets/cbt-routes.json'), JSON.stringify({enabled:adaptiveRelease,routes}));
     require('./tools/build-offline-shell')(__dirname, dir.output, NEW_HEADER);
     // Raw isolated smoke page: no shared layout, Auth glue or PWA scripts.
     // Only this specific Cloudflare feature preview may publish it.

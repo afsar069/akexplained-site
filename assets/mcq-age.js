@@ -20,8 +20,9 @@
      value { setId, count, pick:{}, done, wrongCount|wrongIds, endedAt }
    right = answered - wrong. Naya engine inhi naamo se likhe.
    ========================================================= */
-(function () {
+(async function () {
   'use strict';
+  const localKey = await window.akProgress.scope;
 
   /* ---------------------------------------------------------
      1. KAUN SE SET CHALU HAIN
@@ -83,7 +84,7 @@
     sets.forEach(function (set) {
       if (!set.id) return;
       var raw, data;
-      try { raw = s.getItem('akq:' + set.id + ':v1'); } catch (e) { return; }
+      try { raw = s.getItem(localKey('akq:' + set.id + ':v1')); } catch (e) { return; }
       if (!raw) return;
       try { data = JSON.parse(raw); } catch (e) { return; }
       if (!data || typeof data !== 'object') return;
@@ -99,8 +100,9 @@
       set.wrong = typeof data.wrongCount === 'number' ? data.wrongCount
         : Array.isArray(data.wrongIds) ? data.wrongIds.length : 0;
       if (typeof data.count === 'number' && data.count > 0) set.count = data.count;
-      set.done = data.done === true || (set.count > 0 && set.answered >= set.count);
-      set.open = !set.done && set.answered > 0;
+      set.done = data.done === true;
+      set.remaining = data.remaining?.length ?? (set.wrong + set.count - set.answered);
+      set.open = !set.done && data.endsAt > Date.now();
     });
   }
 
@@ -122,7 +124,7 @@
       set.base = '/quizzes/mcq/' + AGE + '/' + set.id.replace(AGE + '-', '') + '/';
       set.link = a;
       a.href = set.base;
-      a.textContent = set.done ? 'Do it again' : set.open ? 'Carry on' : 'Start';
+      a.dataset.practiceId=set.id; a.textContent='Start Test';
       slot.parentNode.replaceChild(a, slot);
 
       /* Login wale set: guest ko Start ki jagah lock dikhta hai (template me), logged-in ko Start.
@@ -173,7 +175,7 @@
     var start = document.createElement('a');
     start.className = 'agehub-go' + (s.open ? ' is-solid' : '');
     start.href = s.base;
-    start.textContent = s.done ? 'Do it again' : s.open ? 'Carry on' : 'Start';
+    start.dataset.practiceId=s.id; start.textContent='Start Test';
     start.setAttribute('data-auth-only', '');
     start.setAttribute('data-pass-start', '');
     start.hidden = true;               /* guest ko default me lock dikhe, Start nahi */
@@ -254,7 +256,7 @@
       set.row.classList.toggle('is-done', set.done);
       set.row.classList.toggle('is-open', set.open);
 
-      if (set.done && badge) badge.textContent = '✓';
+      if (set.done && !set.remaining && badge) badge.textContent = '✓';
 
       if (!set.answered) { if (bar) bar.hidden = true; return; }
 
@@ -304,12 +306,12 @@
 
     if (!answered) return; /* HTML me patti pehle se dikh rahi hai */
 
-    var right = answered - wrong;
-    var pc = Math.round(right / answered * 100);
+    var graded = sets.reduce(function (n,s) { return n + (s.done ? s.answered : 0); },0);
+    var pc = graded ? Math.round((graded - wrong) / graded * 100) : null;
 
     set('#statAnswered', answered);
-    set('#statRight', pc + '%');
-    set('#statRedo', wrong);
+    set('#statRight', pc === null ? '—' : pc + '%');
+    set('#statRedo', graded ? wrong : '—');
     set('#statLeft', Math.max(0, total - answered));
 
     strip.hidden = false;
@@ -332,8 +334,16 @@
     var redo = $('#ageRedo');
     if (!card || !list) return;
 
-    var tried = sets.filter(function (s) { return s.answered > 0; });
-    if (!tried.length) return;
+    var tried = sets.filter(function (s) { return s.done && s.answered > 0; });
+    if (!tried.length) {
+      // Clear Progress shares this panel. Leave it available before grading.
+      if (sets.some(s => s.answered > 0 || s.open || s.done)) {
+        card.hidden = false;
+        const note = $('.sub', card);
+        if (note) note.textContent = 'Scores appear after you submit a test with answers.';
+      }
+      return;
+    }
 
     tried.sort(function (a, b) {
       return (a.answered - a.wrong) / a.answered - (b.answered - b.wrong) / b.answered;
@@ -352,16 +362,15 @@
     }).join('');
 
     /* Markup me is button par href nahi hai — jis set me sabse zyada
-       galtiyan hain, usi ke test screen par ?only=wrong ke saath bhejte
+       galtiyan hain, usi ke test screen par ?practice=1 ke saath bhejte
        hain. Us set ka chalu hona zaroori hai, warna link kahin nahi jata. */
-    var worst = tried.filter(function (s) { return s.wrong > 0 && s.live; })
-      .sort(function (a, b) { return b.wrong - a.wrong; })[0];
+    var worst = tried.filter(function (s) { return s.remaining > 0 && s.live; })
+      .sort(function (a, b) { return b.remaining - a.remaining; })[0];
 
     if (redo && worst) {
       redo.href = '/quizzes/mcq/' + AGE + '/' +
-        worst.id.replace(AGE + '-', '') + '/?only=wrong';
-      redo.textContent = 'Go through my ' + worst.wrong + ' mistake' +
-        (worst.wrong === 1 ? '' : 's');
+        worst.id.replace(AGE + '-', '') + '/?practice=1';
+      redo.textContent = 'Practise remaining (' + worst.remaining + ')';
       redo.hidden = false;
     }
 
@@ -468,6 +477,7 @@
       if (set.link) set.link.href = set.base + levelQuery(set, '?');
     });
 
+    window.dispatchEvent(new Event('ak:filter'));
     saveState();
     stampUrl();
   }
@@ -514,7 +524,7 @@
     var btn = $('#ageWipe');
     if (!btn) return;
 
-    var any = sets.some(function (s) { return s.answered > 0; });
+    var any = sets.some(function (s) { return s.answered > 0 || s.open || s.done; });
     if (!any) return;
     btn.hidden = false;
 
@@ -528,7 +538,7 @@
           var s = store();
           if (s) {
             sets.forEach(function (set) {
-              try { s.removeItem('akq:' + set.id + ':v1'); } catch (e) {}
+              try { s.removeItem(localKey('akq:' + set.id + ':v1')); } catch (e) {}
             });
           }
           location.reload();

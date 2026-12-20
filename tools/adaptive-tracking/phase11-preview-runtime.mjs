@@ -91,7 +91,7 @@ export function createBoundAdaptiveRuntime({ref,origin,anonKey,serviceKey,modern
  const readActions=new Set(["history","legacyHistory","sourceMetadata","resume","review","instantResume"]);
  const saveActions=new Set(["startSelection","save","submit","finish","instantStart","instantAnswer","instantFinish"]);
  const learningActions=new Set(["studentOverview","studentDetail","notebookReference","notebook","notebookLegacy",
-   "notebookPreview","notebookSet","notebookRetry","startPriority","revisionOptions","startRevision","revisionImprovement"]);
+   "notebookPreview","notebookQuestion","notebookAnswer","notebookSet","notebookRetry","startPriority","revisionOptions","startRevision","revisionImprovement"]);
  const handler=createHandler({enabled:true,origin,...deps,
  authorizeAction:(user,action)=>allowed.has(user) || (students &&
    (readActions.has(action) || (studentMode!=="read" && saveActions.has(action)) ||

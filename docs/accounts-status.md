@@ -1,5 +1,109 @@
 # Accounts / database / auth — where things stand
 
+## Dashboard D4–D7, December 18, 2026
+
+Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
+
+- `supabase/migrations/20261218090000_dashboard_progress.sql` uses the current account, completed attempts after activation, answered slots and the original version's taxonomy. Activity counts repeat attempts. Distinct marks prefer the latest certified answer. The weekly function uses the existing continuity views. No new stored answers or changes to the all-time board.
+- `assets/dashboard.js` uses the combined response, falls back to the old data path if the function is missing, and retains the 10,000 detail limit with full daily rollups. The level message and profile fixes share the existing components.
+- Local production build, 162,345 internal links, `tools/test-dashboard-progress.mjs` in isolated PGlite, `tools/test-dashboard-session.mjs` in Chromium web and Android mode, header, Last Result and web practice checks passed. Synthetic data included the India cutoff, mixed records and 10,006 answers. No live writes or physical phone testing.
+- Verify the final browser checks. After owner approval, apply the migration, verify the signed-in and anonymous permissions, then publish the web change. Production is still on #430.
+
+## Dashboard results and notifications live, December 18, 2026
+
+[PR #430](https://github.com/afsar069/akexplained-site/pull/430) on `fix/dashboard-result-and-bell` merged as [24a19521](https://github.com/afsar069/akexplained-site/commit/24a195211c10ddefc8b18c736783636a70438666). [Last Result](https://akexplained.com/dashboard/last-result/) opens the newest completed CBT with at least one answer across account and older saved results (D3). The bell retries failed read checks and counts only confirmed unread messages (D8).
+
+- `assets/last-result.js` compares completion times from the student's own `adaptive_attempts` exam row, `latest_cbt_results` and CBT `quiz_runs`. The account query only selects metadata. `eleventy.config.js` builds the route index. The original test engine checks access before opening the attempt and review. `dashboard/last-result/index.njk` shows a summary if the test has no current route.
+- `assets/account-menu.js` retries after 3, 10 and 30 seconds, on reconnect and on reopening the bell. The two Android buttons stay in sync. Account changes cancel retries. Quote Wall activity keeps its own count.
+- [Browser checks](https://github.com/afsar069/akexplained-site/actions/runs/50127781869) passed. Local production build and 162,345 internal references passed. `tools/test-last-account-result.mjs`, `tools/test-last-result.cjs`, `tools/test-dashboard-session.mjs`, `tools/test-dashboard-header.mjs` and `tools/publisher/test-bell.cjs` covered the result, review, denied access, account switches and retry cases. Chromium used synthetic accounts on web and in Android app mode. No physical-device or live account test. No database writes or migrations.
+- Cloudflare production deployment `0a4963b8` succeeded. Public dashboard, Last Result and NET July 2016 Paper II responded. All 686 route entries and the deployed dashboard, account menu and Last Result scripts matched the tested build. No release blockers. D4–D7 are still open. Await the owner's next selection before changing them.
+
+## Current plan in My Account, December 17, 2026
+
+[PR #429](https://github.com/afsar069/akexplained-site/pull/429) on `feature/account-plan-button` ([42f9b71](https://github.com/afsar069/akexplained-site/commit/42f9b7153d04537e0a770fa4c6ede0428df78850)) merged as [5b55136](https://github.com/afsar069/akexplained-site/commit/5b5513608e4d0145cc577a210bbc32c98a85d646) with owner approval. Cloudflare Pages deployed it to production.
+
+- `account/index.html`, `assets/profile.css` and `assets/account.js` put the plan link below the account identity. Only an active personal All Access pass qualifies, including a gifted or promo pass. Admin permissions and global trials do not establish a personal subscription. Upcoming passes show their start in My Subscription. A failed lookup offers a retry.
+- Account and `assets/pass.js` explicitly filter by the signed-in user because admin read policies cover multiple accounts. No changes to pricing, checkout, permissions, literary levels, public profiles or the database. These labels describe a plan and do not certify a payment or academic level.
+- [GitHub run 50126139557](https://github.com/afsar069/akexplained-site/actions/runs/50126139557) passed on `851d5b5` with #428 included. Local production build and 162,345 internal link checks passed. `tools/publisher/test-profiles.cjs` covered keyboard, mobile, pass states, user scoping, public privacy and retry. A separate synthetic Chromium check verified automatic changes at start and expiry. No real account or purchase was used.
+- Cloudflare preview `bff47639` and production `87cbbe4f` succeeded. Verified account, pass, profile and dashboard pages and three matching assets. No blockers. Before introducing a second paid plan, agree the access rules and update the single-pass mapping to distinguish plan IDs.
+
+## Dashboard session changes, December 17, 2026
+
+[PR #428](https://github.com/afsar069/akexplained-site/pull/428) on `fix/dashboard-session-privacy` ([242f9fe4](https://github.com/afsar069/akexplained-site/commit/242f9fe4)) covers the first two dashboard audit findings. Signing out or switching accounts clears the previous student's progress on Ages and Topics (D1) and resets both notification bells (D2). The new account gets its own notifications. Progress follows the main dashboard's existing account-change message until the page reloads.
+
+`assets/dashboard.js` listens before loading the session and invalidates all dashboard views, including cached history entries. The separate Quote Wall widget keeps its DOM elements for its own sign-out handler. `assets/account-menu.js` detaches the panel and listeners, resets the indicators and ignores late loads and read responses. No database migration, native app build or account data change is needed.
+
+Reproduced stale Ages rows on the prior build. The production build, 162,345 internal link references, syntax checks, `tools/test-dashboard-session.mjs`, `tools/test-dashboard-header.mjs`, `tools/publisher/test-bell.cjs` and both modes of `tools/adaptive-tracking/phase12-pilot-browser.test.mjs` passed locally. The new session test in `.github/workflows/account-practice-choice.yml` uses synthetic auth events and delayed responses in Chromium. Android coverage uses app mode. No physical device or production account was used.
+
+[Browser checks](https://github.com/afsar069/akexplained-site/actions/runs/50125219214) passed. Merged as [39e129ac](https://github.com/afsar069/akexplained-site/commit/39e129ac34eff5b6a3cb88743357323f5f7f38af) with owner approval. Cloudflare published D1 and D2 and the live assets were verified.
+
+## Dashboard notebook and profile photo
+
+[PR #427](https://github.com/afsar069/akexplained-site/pull/427) on `fix/dashboard-notebook`, [implementation 16975bf9](https://github.com/afsar069/akexplained-site/commit/16975bf9). The button in `dashboard/index.html` opens the existing device notebook through `assets/study-tools.js`. Desktop shows the label and count. Small screens show an icon with a badge for saved questions. The account Mistake Notebook stays separate. The dashboard styles crop the image while letting the gold ring animate. In `assets/account-menu.js`, Android's app bar and dashboard share one notification panel and read state.
+
+Local production build and link scan passed with 162,345 references. `tools/test-dashboard-header.mjs` uses a simulated account in Chromium at 320–1440 px and in Android app mode. It checks the button order, photo, device notebook and bell. The notification, study control and Mistake Notebook regression tests passed. No physical device or live account changes. Merged to `main` as [d00ebcce](https://github.com/afsar069/akexplained-site/commit/d00ebcce). No Supabase update required.
+
+## Writer profile bug fixes live on December 17, 2026
+
+[PR #426](https://github.com/afsar069/akexplained-site/pull/426) from `fix/profile-flow` passed [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/50115578858) on [1bb01bc](https://github.com/afsar069/akexplained-site/commit/1bb01bcdc2cd5c7fea0cebf9915338d61dc88005) and merged with owner approval as [49d4b79](https://github.com/afsar069/akexplained-site/commit/49d4b79a001234e923b75f0dc87a6a92aa5eb456). Cloudflare Pages deployed it to production.
+
+The account form locks during saves and rechecks sharing before publishing from a stale tab. On withdrawal, an invalid bio stays in the editor while the service keeps the saved bio. No database, Edge Function, account or default visibility changes were needed. [Files, verification and remaining live check](quote-wall/MY-PUBLISHER.md#writer-profile-bug-fixes-live-on-december-17-2026).
+
+## Writer profiles live on December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) from `feature/unified-profile` merged as [8def5e4](https://github.com/afsar069/akexplained-site/commit/8def5e4aec11f5927193edd7144fddc229a92068) with owner approval. Cloudflare deployed it to production. This supersedes the earlier pre-release notes.
+
+Both writer profile migrations and `publisher-reading` version 2 are live. New sharing choices default to off. No existing user was opted in, and there were no new security advisor findings. SQL, consent and service tests used synthetic accounts. Live checks covered public routes and access restrictions. [Release evidence, migration versions and next check](quote-wall/MY-PUBLISHER.md#writer-profiles-live-on-december-17-2026).
+
+## Literature levels and writer discovery, December 17, 2026
+
+[PR #423](https://github.com/afsar069/akexplained-site/pull/423) on `feature/unified-profile` now includes [8d5781c](https://github.com/afsar069/akexplained-site/commit/8d5781c04d4ebbb50ea1cd5c0a86c714a3661dfa). Writers can opt in to showing English and World Literature levels after starting each subject. My Publisher supports guest username search, and members can open both connection lists from profile counts. Isolated PostgreSQL, Edge, gateway and browser tests passed locally. Production is unchanged. Check the latest PR checks before seeking profile release approval. [Implementation and required migrations](quote-wall/MY-PUBLISHER.md#literature-levels-and-writer-discovery-december-17-2026).
+
+## Unified profiles, December 17, 2026
+
+On `feature/unified-profile`, [PR #423](https://github.com/afsar069/akexplained-site/pull/423) contains [implementation ead6f99](https://github.com/afsar069/akexplained-site/commit/ead6f99a76b2b4a83ab694696b34a44a0c8faa9a). Built and tested on synthetic accounts only. The six sections of `account/index.html` keep account editing and writer consent together. Optional college is stored as user-editable `ak_college` in Auth metadata and never used for access. Writer creation remains optional. The public page excludes college, email, exam choices, results and pass details. Existing review, leaderboard and member visibility rules continue. No live profile migration, service deployment or merge. Check PR status and follow the [profile release checklist](quote-wall/MY-PUBLISHER.md#unified-profiles-december-17-2026) after approval.
+
+## My Publisher local preview
+
+Branch `feature/my-publisher-community` through `eda8523` builds the shared mobile and desktop literary feed, consent-based guest reads, a private story queue, reviewed GitHub pages and guest story discussion. [Audit, evidence and release checks](quote-wall/MY-PUBLISHER.md). The local production build, internal links, isolated database, API and browser checks passed. No hosted resources, production migration, push, merge or new CI run. Next, review the offline screens with the owner before connected staging and release decisions.
+
+## Web dashboard orbit update
+
+December 15, 2026. [PR #409](https://github.com/afsar069/akexplained-site/pull/409) from `feature/dashboard-v3` at `764947e` merged as [e512521](https://github.com/afsar069/akexplained-site/commit/e512521771efdc18dddaea0da20ab29eeb184416). Cloudflare confirmed this production deployment on akexplained.com and www.akexplained.com. In `assets/dashboard-overview.css` and `assets/dashboard-overview.js`, the six lights pass in front of the portrait on roughly 6% narrower orbits. The lines remain behind the photo. Top students no longer mounts the animated trophy. Ranking and account data are unchanged.
+
+The production build, 157,586 internal reference checks, `tools/test-last-result.cjs` and Cloudflare preview passed. Local Chromium with a sample profile verified complete orbits, foreground crossings, the clickable profile, pause, both standings and no trophy requests at 320, 390, 1024 and 1490 px. No real account was used. No further deployment step or pending CI for this update.
+
+## Web dashboard release
+
+December 15, 2026. The owner approved publication of V4 with the welcome portrait moved to the right. The `feature/dashboard-v3` branch includes [#406](https://github.com/afsar069/akexplained-site/pull/406). [49157d8](https://github.com/afsar069/akexplained-site/commit/49157d83d2277f7debe62bc95c36be6f604a22a2) updates `assets/dashboard-overview.js` and `assets/dashboard-overview.css` with the original left greeting, a linked student photo or avatar, three sparkling orbits, pause support and a reduced-motion layout.
+
+- Supabase migration `20261215083651_dashboard_weekly.sql` was applied after two local passes in one disposable PostgreSQL database. The two public functions run as the caller. The cross-student query runs in `dashboard_private.weekly_leaderboard()` with fixed output and no user parameter. Readback confirmed authenticated execution, no anonymous grants and array results for both authenticated-role calls. The advisor check found no new issue. No student data was edited.
+- Production build with the student tools and Quote Wall flags enabled wrote 1,671 files. `tools/adaptive-tracking/phase10-link-check.py` found no broken references across 1,670 pages. `tools/test-dashboard-weekly.cjs`, `tools/test-last-result.cjs` and `tools/announcement-bar-browser.test.mjs` passed. Local Chromium checks with sample data covered the picture and avatar fallback, motion, narrow and desktop layouts, 10,040 answers, standings, failed reads, study tools, account changes and quick links. No real student account was used.
+- [PR #408](https://github.com/afsar069/akexplained-site/pull/408) passed preview checks and merged to main as [593c9a9](https://github.com/afsar069/akexplained-site/commit/593c9a9665776f51c163ec182010dcd867747da9). Cloudflare confirmed the same commit as the successful canonical deployment on akexplained.com and www.akexplained.com. GitHub reported the Pages check successful. No pending CI or rollout step remains. The next separate design task is the post-result celebration overlay, pending direction from the owner. The V4 and V3 notes below record the earlier previews.
+
+## Web dashboard V4
+
+December 15, 2026. Local `feature/dashboard-v3`, commit `83be602` after the V3 preview, based on [#405](https://github.com/afsar069/akexplained-site/pull/405). The owner requested revisions before publishing. No remote push, PR, CI run, database change or deployment was made for this preview.
+
+- `assets/dashboard.js`, `assets/dashboard-overview.js` and `assets/dashboard-overview.css` show the existing photo with avatar fallback, quiz and question counts, distinct-question marks, activity over 7 days, 30 days or the full history, both ranks, animated streak flames, weekly and all-time top students, faceted stars and grouped links. The sidebar and Android experience stay separate. Activity uses local calendar days and includes repeats. The 30-day chart groups three days per point. The all-time chart groups the full range into up to ten intervals. A point reveals its dates and counts.
+- Pending SQL in `supabase/migrations/20261215083651_dashboard_weekly.sql`. The new authenticated `dashboard_weekly_leaderboard()` uses today plus the six preceding dates in India, with at least one answer in the period. The latest answer per question earns one mark if correct. Ties use accuracy, distinct questions, earliest participation in the period and user ID. Only the top ten display fields and caller's own standing are returned. Existing all-time `leaderboard()` and staged ranking stay independent. If weekly data is missing the page labels this and falls back to all time.
+- The invoker function `dashboard_activity_history(p_zone)` uses the caller's own attempts for daily counts and overall marks when detail exceeds 10,000 rows. Incomplete periods are labelled unavailable on failure. Detailed topics and levels retain the prior cap.
+- Production-mode Eleventy wrote 1,671 files. A scan of 1,670 HTML pages checked 2,119 internal targets with zero missing. `node tools/test-last-result.cjs` passed with dashboard and result regressions. `tools/test-dashboard-weekly.cjs` passed in disposable PGlite 0.6.3 using `NODE_PATH` pointing at its temporary node_modules. Tests cover the IST boundary, repeats, tie order, deleted and inactive accounts, top ten, caller rank outside the ten, anonymous grants, own history and empty results.
+- Local Chromium with simulated accounts passed 15 widths (320–1,490 px), uploaded image and failed-image fallback, both standings, history with 10,040 answers, missing RPCs, all 15 example shortcuts, notebook, revision, analytics, level switching, guest, sign-out and reduced motion. Offline HTML from the verified ZIP passed both period switches. Review artifacts use sample data. Real sign-in, live writes and production query performance remain unverified.
+- Next action is owner review. After approval, reconcile main, review migration compatibility and cost, verify both functions with the deployment's roles, and run CI and release checks before making the web dashboard live. No pending CI run.
+
+## Web dashboard preview
+
+December 15, 2026. Built and tested locally on `feature/dashboard-v3`, commit `9f71bf8` based on [8bec90f](https://github.com/afsar069/akexplained-site/commit/8bec90f). No push, PR, CI run, staging deployment or production release for this change.
+
+- `dashboard/index.html` loads `assets/dashboard-overview.css` and `assets/dashboard-overview.js`. The web main view in `assets/dashboard.js` uses eight local WebP illustrations in `assets/dash/`. The existing sidebar, account and notification controls, Android view, result page and shared navigation remain intact.
+- Six buttons explain the student's current totals. The 7 and 14 day chart counts answers by local day, including repeats. The 8 week chart reuses Monday-based weekly buckets. Neither changes marks or rank. The original weekly accuracy chart remains available. A switch appears when both English and World levels have data. World still requires live questions. The original practice links keep their release and account checks. No database, API, access, saving or scoring changes.
+- Production-mode Eleventy build with `CF_PAGES=1 CF_PAGES_BRANCH=main AK_ADAPTIVE_RELEASE_UI=true` wrote 1,671 files. A local scan of 1,670 HTML pages found zero missing internal targets among 2,119. `node tools/test-last-result.cjs` passed, including the new dashboard marks and period checks. `git diff --check` passed.
+- Additional local Chromium checks with simulated accounts covered all six dialogs, pause/resume and reduced motion, all chart periods, both levels, guest, empty history, failed history, sign-out and 15 widths from 320 to 1,490 px. The review HTML includes sample data, including a World catalog entry. Notebook preview, keeping, filtering, retry, starting personalised practice, analytics filters and detailed topics/ages worked in the simulation. No real sign-in or account writes were exercised. ZIP integrity passed. Managed Chromium blocked direct file navigation. Loading the extracted HTML as an offline document passed, including notebook navigation and return.
+- Superseded by the V4 preview above. The separate celebration overlay and mobile app stay out of this release.
+
+## Earlier account updates
+
 **December 15, 2026.** [Web test results V3](android-app.md#web-test-results-v3) passed local production-mode and browser checks on `feature/result-v3`. The owner requested publication. Account saving, exam access and the Android layout remain separate.
 
 **December 14, 2026. Advanced Admin Analytics is live.** [PR #401](https://github.com/afsar069/akexplained-site/pull/401) added a read-only report above the [Students list](https://akexplained.com/admin/students/). Only the approved owner with current admin membership can read it. It covers completed account practice. Saving is still optional. [Release checks](adaptive-tracking-phase8.md#december-14-admin-release) · [Operating instructions](adaptive-tracking-phase12-runbook.md#operating-admin-analytics).
@@ -2627,3 +2731,13 @@ count, not which questions, not email, not timing), and how to stay off.
    failed read leaves the built pool alone.
 - Tested: 9 new Playwright checks (pool unchanged / set drafted / set published / read fails / another age
   untouched / both hub reads ask for live rows) and the earlier 37 + 23 + 23 checks still green.
+
+## Compact Admin home
+
+Branch `design/admin-home`, implementation [0d7a6d37](https://github.com/afsar069/akexplained-site/commit/0d7a6d37). The home template `admin/index.njk` and page-only `assets/admin-home.css` replace the illustrated header and long navigation with a plain heading, All tools menu, expandable upload groups and ten tool cards. Direct paper and MCQ upload links remain in All tools. No changes to permissions, data, public pages or the editor. Local Eleventy wrote 1,680 files and 159,777 internal references resolved. Chromium with mocked accounts checked guest hiding, owner access, menu and four expandable groups, 20 rows, 40 options and no overflow at widths 320, 390, 980 and 1360. No production release. Merge after owner approval.
+
+## Admin page headers
+
+Branch `fix/admin-page-headers` removes the practice artwork from the top header of all 14 Admin tool pages through a `body[data-admin] > main > .pagehead` rule in `assets/site.css`. The Admin home and Publisher page already have plain headings. The rule also reduces header height on desktop and mobile. The article editor's nested preview header is outside this selector. No change to public pages, authentication, Admin controls, data, or the footer.
+
+Local Eleventy build wrote 1,680 files. The link scan checked 159,777 root-relative references with zero missing. Chromium checked all 14 affected pages at 390px and 1360px, with no header artwork or horizontal overflow. The public Daily Quiz still displays its header art. No production release or hosted CI run has occurred. Next action is to merge after owner approval, then verify the live Admin headers.

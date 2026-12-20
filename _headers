@@ -24,3 +24,11 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
+
+/publish-with-us/read/*
+  Cache-Control: private, no-store
+
+/admin/publisher/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY

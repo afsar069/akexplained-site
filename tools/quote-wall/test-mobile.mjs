@@ -84,6 +84,7 @@ try {
   await route.fulfill({response,body});
  });
  await saved.page.goto('http://localhost:8080/account/');
+ await saved.page.locator('#editProfile').click();
  const accountHandle=saved.page.locator('#account-quote-handle');
  await accountHandle.waitFor();
  assert.equal(await accountHandle.inputValue(),'new_test_writer');
@@ -94,7 +95,8 @@ try {
  await saved.page.getByRole('button',{name:'Save profile'}).click();
  assert.equal((await updated).status(),200);
  await saved.page.locator('#nameSaved').waitFor();
- await saved.page.getByRole('link',{name:'Open my writer profile'}).click();
+ await saved.page.locator('#writer summary').click();
+ await saved.page.getByRole('link',{name:'Writer stats and blocked accounts'}).click();
  await saved.page.locator('#qw-profile-panel').waitFor();
  await saved.page.locator('#qw-stats').getByText('Edited Account Name · @edited_test_writer').waitFor();
  await saved.page.goto('http://localhost:8080/quote-wall/?handle=edited_test_writer');
@@ -270,11 +272,10 @@ try {
  assert.equal(await page.locator('[data-qw-open="qw-activity"],[data-qw-open="qw-profile-panel"]').count(),0);
  await page.locator('.homebar-bell').click();
  await page.getByText('Academic notice',{exact:true}).waitFor();
- await page.getByRole('link',{name:'Quote Wall activity (1 new)'}).click();
+ await page.getByRole('link',{name:/Quote Wall activity/}).click();
  assert.equal(await page.locator('#qw-explore').isVisible(),false,'Writer Search must close when opening Notifications');
  const markRead=page.locator('#qw-mark-read');
- await page.waitForFunction(()=>document.querySelector('#qw-unread')?.textContent==='(1 unread)');
- await markRead.click();
+ await page.waitForSelector('#qw-activity-list .qw-review');
  await page.waitForFunction(()=>document.querySelector('#qw-unread')?.textContent==='');
  assert.equal(await markRead.isDisabled(),true,'Mark all shown as read must stay disabled after the final notification is read');
  await page.locator('#qw-activity-refresh').click();

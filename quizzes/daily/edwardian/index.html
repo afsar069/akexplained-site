@@ -94,7 +94,7 @@
 
 <div class="wrap"><p class="crumb"><a href="/">Home</a><span>/</span><a href="/quizzes/">Quizzes</a><span>/</span><a href="/quizzes/daily/">Daily Quiz</a><span>/</span>Edwardian Period</p></div>
 
-<main id="main">
+<main id="main" class="daily-quiz">
 
 <!-- ====== BANNER ======
      Same banner as the MCQ age pages (.agehead), in the Edwardian colour (#8C5446, from _data/mcqSpec.json).
@@ -107,7 +107,6 @@
         <h1>Edwardian Period Quiz</h1>
         <p class="agehead-sub">1901 to 1914 &middot; 100 questions, with the answer shown as you go</p>
       </div>
-      <a class="agehead-btn" href="/notes/modern-age/">Read the notes first &rarr;</a>
     </div>
   </div>
 </section>
@@ -124,7 +123,6 @@
       <!-- ---- 1. SET UP ---- -->
       <section id="iqSetup" class="iq-card" aria-labelledby="iqSetupTitle">
         <h2 id="iqSetupTitle">Set Up Your Quiz</h2>
-        <p class="iq-lede">Choose a level and how many questions you want. If you choose nothing, you get 10 Easy questions.</p>
 
         <div id="iqResume" class="iq-resume" hidden>
           <p id="iqResumeTxt"></p>
@@ -173,7 +171,7 @@
           <p class="iq-hint" id="iqHint">Choose any number from 10 to 50.</p>
         </div>
 
-        <p class="iq-loaderr" id="iqLoadErr" role="alert" hidden>The questions could not be loaded. Check your connection and press Start Quiz again.</p>
+        <p class="iq-loaderr" id="iqLoadErr" role="alert" hidden>The questions could not be loaded. Check your connection and try again.</p>
 
         <div class="iq-startrow">
           <p class="iq-sum" id="iqSum" aria-live="polite">Easy &middot; 10 questions</p>
@@ -227,13 +225,12 @@
         <li><b>The answer shows at once.</b> Tap an option and it turns green or red, with the reason underneath.</li>
         <li><b>It covers</b> Shaw, Galsworthy, Bennett, Wells, Conrad, Forster, Henry James, Kipling, Chesterton, Barrie, Synge and the Abbey Theatre, Yeats, Hardy, the Georgian poets and the Imagists, Lawrence, Joyce and the Bloomsbury Group.</li>
         <li><b>New questions come first.</b> Then the ones you missed, then the ones you got right.</li>
-        <li><b>Your record stays in this browser.</b> Nothing is sent anywhere.</li>
       </ul>
-      <div class="iq-links">
+      <details class="iq-links">
+        <summary>Notes and more practice</summary>
         <a href="/notes/modern-age/">Read the Modern notes &rarr;</a>
         <a href="/quizzes/mcq/">MCQ practice &rarr;</a>
-        <a href="/quizzes/daily/">Other topics &rarr;</a>
-      </div>
+      </details>
     </aside>
 
   </div>

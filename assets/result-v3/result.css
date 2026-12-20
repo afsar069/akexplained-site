@@ -2324,3 +2324,10 @@ dialog[open] {
 .title .actions {
   flex-shrink: 0;
 }
+
+/* Notebook retry: keep the next learning action visible in the result hero. */
+.heroActions.notebookActions{display:flex;flex-wrap:wrap;gap:9px}
+#notebookReturn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:10px 15px;border:1px solid #e6c877;border-radius:10px;background:#f6e3a7;color:#173e32;font-weight:700;text-align:center;text-decoration:none;white-space:normal}
+#notebookReturn:hover{background:#fff0bd}
+#notebookReturn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:560px){.heroActions.notebookActions #notebookReturn{width:100%}}

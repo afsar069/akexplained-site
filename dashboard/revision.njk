@@ -13,10 +13,14 @@ eleventyExcludeFromCollections: true
 {% set robots = "noindex,nofollow" %}
 {% set mainClass = "cbt" %}
 {% set scripts = ["/assets/nav.js", "/assets/cbt.js"] %}
+{% if kind.id == 'notebook' %}
+{% set crumbs = [{t:'My Dashboard',h:'/dashboard/'},{t:'Mistake Notebook',h:'/dashboard/?view=notebook'},{t:'Retry'}] %}
+{% else %}
 {% set crumbs = [{t:'My Dashboard',h:'/dashboard/'},{t:'Revision',h:'/dashboard/?view=revision'},{t:kind.title}] %}
+{% endif %}
 {% block main %}
 <div class="wrap cbt-body" data-cbt data-{{ kind.id }}-revision data-set="{{ kind.id }}-revision"
-     data-back="/dashboard/?view=revision">
+     data-back="{% if kind.id == 'notebook' %}/dashboard/?view=notebook{% else %}/dashboard/?view=revision{% endif %}"{% if kind.id == 'notebook' %} data-back-label="Mistake Notebook"{% endif %}>
   <p role="status">Opening {{ kind.title }}…</p>
 </div>
 {% endblock %}

@@ -3,6 +3,8 @@
 window.akTestResult = function (host, options) {
   'use strict';
   const { Q, st, paper, t, grade, clock, esc, account, past, fresh } = options;
+  const practice = options.practice;
+  const practiceQuestions = practice?.questions || Q;
   const view = host.attachShadow({ mode: 'open' });
   view.innerHTML = `<link rel="stylesheet" href="/assets/result-v3/result.css">
 <div class="wrap" id="result">
@@ -582,7 +584,7 @@ window.akTestResult = function (host, options) {
     audible = true,
     player,
     frame;
-  const revisions = [];
+  const revisions = options.revisions || [];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   try {
     audible = localStorage.getItem('ak:result-sound') !== 'off';
@@ -822,7 +824,7 @@ window.akTestResult = function (host, options) {
     back.append('Back to ' + options.backLabel);
     $('.meta').innerHTML = options.labels.filter(Boolean).map(esc).join('<i></i>');
     $('.cbt-who').textContent = options.name;
-    if (account && options.title === 'Revision result')
+    if (options.practiceRound || (account && options.title === 'Revision result'))
       $('.eyebrow').childNodes[1].textContent = ' Revision completed · ';
     $('#score').classList.toggle('long', String(t.pc).length > 4);
     $('.score').classList.toggle('fraction', String(t.pc).includes('.'));
@@ -924,16 +926,24 @@ window.akTestResult = function (host, options) {
         ' marks.'
       : '';
 
-    if (account) {
+    if (account && !options.detailed) {
       $('h1').textContent = options.title;
       $('#marks').textContent = t.net + ' / ' + options.max + ' marks';
       $('#feedback').textContent = 'Result saved to your account.';
       $('#note').hidden = true;
       $('#missed').hidden = true;
       $('.actions').remove();
-      $$('.panels,.practice,.account,.bottom').forEach((el) => el.remove());
+      $$('.panels,.practice,.bottom').forEach((el) => el.remove());
       $('#all').onclick = options.review;
       $('#all').textContent = 'Review answers';
+      if (options.notebookReturn) {
+        const link = document.createElement('a');
+        link.id = 'notebookReturn';
+        link.href = options.back;
+        link.textContent = 'Back to Mistake Notebook';
+        $('.heroActions').classList.add('notebookActions');
+        $('.heroActions').prepend(link);
+      }
     } else {
       $('#attempts').hidden = !past.banner;
       $('#attempts').innerHTML = past.banner;
@@ -941,7 +951,7 @@ window.akTestResult = function (host, options) {
       links.innerHTML = options.suggestions;
       const groups = links.querySelectorAll('section');
       [$('#reading'), $('#more')].forEach((dest, i) => {
-        const items = groups[i].querySelectorAll('a');
+        const items = groups[i]?.querySelectorAll('a') || [];
         dest.parentElement.hidden = !items.length;
         for (const a of items) {
           a.insertAdjacentHTML('beforeend', icon('up'));
@@ -956,7 +966,7 @@ window.akTestResult = function (host, options) {
       $('#flash').disabled = !t.wrong;
       $$('[data-start]').forEach((b) => {
         const k = b.dataset.start,
-          n = k === 'both' ? t.wrong + t.skipped : indices(k).length;
+          n = practice ? practice[k].length : k === 'both' ? t.wrong + t.skipped : indices(k).length;
         b.disabled = !n;
         b.textContent = { wrong: 'Incorrect', skip: 'Unanswered', both: 'Both' }[k] + ' (' + n + ')';
       });
@@ -964,6 +974,39 @@ window.akTestResult = function (host, options) {
 
       drawGrid();
       drawTopics();
+      if (options.detailed) {
+        $('#marks').textContent = t.net + ' / ' + options.max + ' marks';
+        $('#feedback').textContent = 'Result saved to your account.';
+        $('#all').onclick = () => review(indices('all'));
+        $('#missed').onclick = () => review(indices(t.wrong ? 'wrong' : 'skip'));
+        $('#saved').onclick = options.history;
+        // Saved revision is created by the account controller, never scored locally.
+        $$('[data-start]').forEach(button => button.remove());
+      }
+    }
+    if (options.practiceRound && (!account || options.detailed)) {
+      $('h1').textContent = 'Practice result';
+      $('#retry').remove();
+      $('.resource').remove();
+      $('.bottom').remove();
+      $('#all').onclick = () => review(indices('all'));
+      $('#missed').onclick = () => review(indices(t.wrong ? 'wrong' : 'skip'));
+      if (!account) {
+        $('#saved').textContent = 'Original result';
+        $('#saved').onclick = options.original;
+        const { wrong, skip, both } = practice;
+        $$('[data-start]').forEach(b => {
+          const k = b.dataset.start;
+          if (!practice[k].length || (k === 'both' && (!wrong.length || !skip.length))) b.remove();
+          else if (k === 'wrong') b.textContent = 'Practise wrong questions (' + wrong.length + ')';
+          else if (k === 'skip') b.textContent = 'Practise unanswered (' + skip.length + ')';
+        });
+        if (!t.wrong) $('#flash').remove();
+        $('.practice p').textContent = both.length
+          ? 'Still to practise in this test · ' + wrong.length + ' incorrect · ' + skip.length + ' unanswered'
+          : 'All questions correct. Practice complete.';
+        if (both.length && t.pc === 100) $('#feedback').textContent = 'You got this round right. Keep going with the remaining questions.';
+      }
     }
     $('#scale').innerHTML =
       '<div class="track"><i style="width:' +
@@ -1307,7 +1350,7 @@ window.akTestResult = function (host, options) {
           Q.length +
           ' questions.'
         : msg[k];
-    if (!account && names[k] && indices(k).length) {
+    if ((!account || options.detailed) && names[k] && indices(k).length) {
       const link = document.createElement('button');
       link.textContent = 'Review ' + names[k].toLowerCase() + ' →';
       link.onclick = () => review(indices(k));
@@ -1320,9 +1363,10 @@ window.akTestResult = function (host, options) {
   };
   $('#flash').onclick = () => review(indices('wrong'), 0, false, true);
   function practiceCard() {
+    if (options.checkpoint?.(practising) === false) return;
     const { ids, pos, pick } = practising,
       i = ids[pos],
-      q = Q[i],
+      q = practiceQuestions[i],
       shown = pick[i] !== undefined;
     const body =
       '<div class="hint">Question ' +
@@ -1371,7 +1415,7 @@ window.akTestResult = function (host, options) {
         '>Previous</button><button id="practiceNext" class="control primary" ' +
         (!shown ? 'disabled' : '') +
         '>' +
-        (pos + 1 === ids.length ? 'Finish revision' : 'Next') +
+        (pos + 1 === ids.length ? 'Submit practice' : 'Next') +
         '</button>',
     );
   }
@@ -1382,7 +1426,7 @@ window.akTestResult = function (host, options) {
       pick[i] = +b.dataset.opt;
       if (audible) {
         player?.pause();
-        player = new Audio(sounds[Q[i].correct_option_id === pick[i] ? 'correct' : 'incorrect']);
+        player = new Audio(sounds[practiceQuestions[i].correct_option_id === pick[i] ? 'correct' : 'incorrect']);
         player.volume = 0.72;
         player.play().catch(() => {});
       }
@@ -1396,35 +1440,22 @@ window.akTestResult = function (host, options) {
         practiceCard();
         return;
       }
-      const corrected = ids.filter((n) => pick[n] === Q[n].correct_option_id);
-      const skipped = corrected.filter((n) => kind(n) === 'skip').length;
-      const msg =
-        corrected.length +
-        ' / ' +
-        ids.length +
-        ' correct · ' +
-        (corrected.length - skipped) +
-        ' mistakes corrected · ' +
-        skipped +
-        ' previously unanswered questions solved.';
-      revisions.unshift({ at: Date.now(), msg });
-      revisions.splice(10);
-      $('#improvement').textContent = msg;
-      $('#improvement').hidden = false;
+      const answers = {};
+      ids.forEach((id, i) => { answers[i] = pick[id]; });
+      const startedAt = practising.startedAt;
       practising = null;
-      modal(
-        'Your improvement',
-        '<p>' + msg + '</p><p class="dialogLabel">Your original score is unchanged.</p>',
-        '<button class="control primary" id="cancel">Back to result</button>',
-      );
+      leave();
+      player?.pause();
+      options.finishPractice(ids.map(id => practiceQuestions[id]), answers, startedAt);
     }
   }
   $$('[data-start]').forEach(
     (btn) =>
       (btn.onclick = () => {
         const k = btn.dataset.start;
-        practising = {
-          ids: k === 'both' ? indices('all').filter((i) => kind(i) !== 'right') : indices(k),
+        practising = practice.round || {
+          startedAt: Date.now(),
+          ids: practice[k],
           pick: {},
           pos: 0,
         };
@@ -1487,5 +1518,9 @@ window.akTestResult = function (host, options) {
   }
 
   render();
+  if (options.resumePractice) {
+    practising=options.resumePractice;
+    queueMicrotask(practiceCard);
+  }
   return view;
 };
