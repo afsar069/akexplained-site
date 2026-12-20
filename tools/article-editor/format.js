@@ -96,6 +96,13 @@ function table(state, node) {
 const htmlMark = tag => ({open:'<' + tag + '>', close:'</' + tag + '>', mixable:true})
 const makeWriter = extra => new MarkdownSerializer({
   ...defaultMarkdownSerializer.nodes,
+  text(state, node, parent, index) {
+    // Markdown also accepts 1) as a list marker. Escape it only in literal text.
+    const prefix = index === 0 && /^( {0,3}\d{1,9})\)(?=\s|$)/.exec(node.text)
+    if (!prefix) return defaultMarkdownSerializer.nodes.text(state, node, parent, index)
+    state.text(prefix[1] + '\\)', false)
+    state.text(node.text.slice(prefix[0].length))
+  },
   table,
   study(state, node) { state.write(node.attrs.html); state.closeBlock(node) },
   figure(state, node) { state.write(node.attrs.html); state.closeBlock(node) }

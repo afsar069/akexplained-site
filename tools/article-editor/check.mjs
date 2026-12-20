@@ -48,3 +48,12 @@ for (const sample of samples) {
   const result = doc.replace(pos,pos,inserted)
   assert(openBody(save(result)).doc.eq(result),sample)
 }
+
+// A literal numbered question must not turn into a Markdown list on reload.
+for (const question of ['1)', '1) What is poetry?', '23) कविता क्या है?', '1. First', 'Year (2026)']) {
+  const doc = schema.nodes.doc.create(null,schema.nodes.paragraph.create(null,schema.text(question)))
+  assert(openBody(blank.save(doc)).doc.eq(doc),question)
+}
+const list = openBody('1) First\n2) Second').doc
+assert.equal(list.firstChild.type.name, 'ordered_list')
+assert(openBody(blank.save(list)).doc.eq(list))
