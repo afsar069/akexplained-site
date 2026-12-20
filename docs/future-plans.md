@@ -1,8 +1,8 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-## Admin article editor • Phase 6
+## Admin article editor • Live
 
-All six phases built and verified locally on `feature/admin-visual-editor` at `234868f1`. Landscape layout improved. Large file, recovery and conflict tests passed. No deployment or live changes. Keep Edit in Admin. Next, on owner approval, release the matching article function first and then the Admin build. Verify with an approved article. [Test scope and release steps](admin-article-editor.md).
+[PR #432](https://github.com/afsar069/akexplained-site/pull/432) merged as `c4806420`. Cloudflare production succeeded after Supabase publish-article v15. [Admin articles](https://akexplained.com/admin/articles/) now opens the visual editor for authorized owners. Public Edit controls remain deferred. Read-only checks passed. No live article edits were requested or performed. [Release evidence and next authorized edit](admin-article-editor.md#production-release).
 
 ## Dashboard D4–D7, December 18, 2026
 
