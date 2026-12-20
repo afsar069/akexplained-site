@@ -67,7 +67,7 @@
     { page: 'paper1free', label: 'Free Paper 1 PYQ', href: '/admin/upload-paper1-free/' },
     { page: 'paper1mcqfree', label: 'Free Paper 1 MCQ', href: '/admin/upload-paper1-mcq-free/' },
     { page: 'freepaper', label: 'Free test', href: '/admin/upload-free-paper/' },
-    { page: 'daily', label: 'Correct a Daily quiz', href: '/admin/upload-daily/' },
+    { page: 'daily', label: 'Daily Quiz Manager', href: '/admin/upload-daily/' },
     { page: 'papers', label: 'All papers', href: '/admin/papers/' },
     { page: 'notify', label: 'Send a notice', href: '/admin/notify/' },
     { page: 'announce', label: 'Announcement bar', href: '/admin/announcements/' },

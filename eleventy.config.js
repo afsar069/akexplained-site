@@ -94,6 +94,25 @@ module.exports = function (eleventyConfig) {
     {id:"priority", title:"Personalised Revision"},
     {id:"attempt", title:"Test Revision"}
   ] : []);
+  // Keep the original period pages and their hand-written descriptions.
+  eleventyConfig.addTransform("dailyCounts", function (html) {
+    const match = this.page?.url?.match(/^\/quizzes\/daily\/([a-z-]+)\/$/);
+    if (!match || !html.includes("data-iq")) return html;
+    const sizes = ["easy","hard"].map(level => {
+      const bank = JSON.parse(fs.readFileSync(path.join(__dirname,"assets/instant",match[1]+"-"+level+".json"),"utf8"));
+      const label = level === "easy" ? "Easy" : "Hard";
+      const n = bank.questions.length;
+      html = html.replace('name="iqLevel" value="'+level+'"', 'name="iqLevel" data-size="'+n+'" value="'+level+'"')
+        .replace('id="iqInfo'+label+'">50 questions', 'id="iqInfo'+label+'">'+n+' questions')
+        .replace('50 are '+label,n+' are '+label).replace('50 '+level,n+' '+level);
+      return n;
+    });
+    const max = Math.min(50,sizes[0]);
+    const min = Math.min(10,max);
+    return html.replace(/100 (questions)/gi, (m, word) => (sizes[0]+sizes[1])+" "+word)
+      .replace('min="10" max="50"', 'min="'+min+'" max="'+max+'"')
+      .replace('from 10 to 50','from '+min+' to '+max);
+  });
   eleventyConfig.addTransform("studyTools", function(content) {
     if (!this.page?.outputPath?.endsWith(".html")) return content;
     const tests = /src="\/assets\/(cbt|instant)\.js"/.test(content);

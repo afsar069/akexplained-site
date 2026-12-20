@@ -20,7 +20,7 @@
    Change a question's meaning -> raise "rev". Old records for that level
    are then dropped, so they never stick to a different question.
 
-   Defaults (reader chooses nothing): Easy, 10 questions. Range 10 to 50.
+   Defaults (reader chooses nothing): Easy, 10 questions. New standalone sets allow 1 through the full bank size.
    A page may use one question file instead (data-levels="paper", data-max="90").
 
    Which questions: ones never seen first, then ones missed last time,
@@ -54,7 +54,9 @@
      data-levels="paper" is ONE question file with no level choice (a previous-year paper),
      data-max="90" lets the reader take more than 50. In that case data-src has no {level}. */
   var LEVELS = (root.getAttribute('data-levels') || 'easy,hard').split(',');
-  var LEVEL_NAME = { easy: 'Easy', hard: 'Hard', paper: 'Paper' };
+  var LEVEL_NAME = { easy: 'Easy', medium: 'Medium', hard: 'Hard', paper: 'Paper' };
+  var daily = SRC.startsWith('/assets/instant/');
+  var standalone = root.hasAttribute('data-local-only');
   var MIN = 10, MAX = parseInt(root.getAttribute('data-max'), 10) || 50, DEF_LEVEL = LEVELS[0], DEF_N = 10;
   var KEY = localKey('akd:' + BANK + ':v1');
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -144,6 +146,22 @@
   function setLevel(level) {
     var r = root.querySelector('input[name="iqLevel"][value="' + level + '"]');
     if (r) r.checked = true;
+    updateRange();
+  }
+  function updateRange() {
+    if (!daily) return;
+    var level = currentLevel();
+    var radio = root.querySelector('input[name="iqLevel"]:checked');
+    MAX = banks ? banks[level].questions.length : Number(radio?.dataset.size || root.dataset.max || 50);
+    // Existing account practice accepts at most 50. A bank can hold more.
+    if (!standalone) MAX = Math.min(50, MAX);
+    MIN = standalone ? 1 : Math.min(10, MAX);
+    el.count.min = MIN;
+    el.count.max = MAX;
+    Array.prototype.forEach.call(el.chips, function (chip) {
+      chip.hidden = Number(chip.dataset.n) > MAX;
+    });
+    setCount(el.count.value);
   }
   function plural(n) { return n + (n === 1 ? ' question' : ' questions'); }
 
@@ -158,7 +176,7 @@
     })).then(function (files) {
       var out = {};
       files.forEach(function (d, i) {
-        if (!d || !Array.isArray(d.questions) || d.questions.length < MIN) throw new Error('bad file');
+        if (!d || !Array.isArray(d.questions) || d.questions.length < (daily ? 1 : MIN)) throw new Error('bad file');
         var byId = {};
         d.questions.forEach(function (q) { byId[q.id] = q; });
         out[LEVELS[i]] = { rev: d.rev, questions: d.questions, byId: byId };
@@ -229,7 +247,7 @@
     c.addEventListener('click', function () { setCount(c.getAttribute('data-n')); });
   });
   Array.prototype.forEach.call(root.querySelectorAll('input[name="iqLevel"]'), function (r) {
-    r.addEventListener('change', paintSum);
+    r.addEventListener('change', function () { updateRange(); paintSum(); });
   });
 
   /* ---------- choosing the questions ---------- */
@@ -501,7 +519,7 @@
   }
 
   function offerSaving() {
-    if (el.start.closest('[data-account-option]')) return;
+    if (standalone || el.start.closest('[data-account-option]')) return;
     window.akOfferAccountPractice?.(el.start.closest('.iq-startrow') || el.start, RUN, function () {
       return { level: currentLevel(), n: clampN(el.count.value) };
     });
@@ -515,10 +533,10 @@
   window.scrollTo(0, 0);
   offerResume();
   if (el.resume.hidden) offerSaving();
-  loadBanks().then(paintInfo).catch(function () { /* the Start button reports it when pressed */ });
+  loadBanks().then(function () { paintInfo(); if (document.activeElement !== el.count) updateRange(); }).catch(function () { /* the Start button reports it when pressed */ });
   }
   // Account practice requires explicit opt-in. Staging remains isolated.
-  var releaseGate=window.akAdaptiveRelease?.(RUN, function(){
+  var releaseGate=!root.hasAttribute('data-local-only') && window.akAdaptiveRelease?.(RUN, function(){
     root.dispatchEvent(new Event('instant-account-change'));
   });
   var gate=releaseGate||window.akInstantStaging;

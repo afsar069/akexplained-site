@@ -1,10 +1,13 @@
+---
+templateEngineOverride: njk
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily MCQ | AK Explained</title>
-<meta name="description" content="Quick English Literature quizzes with instant answers. Pick a topic, choose Easy or Hard and how many questions. Free, no sign-in needed.">
+<meta name="description" content="Quick English Literature quizzes with instant answers. Pick a topic, choose a quiz and how many questions. Free, no sign-in needed.">
 <link rel="canonical" href="https://akexplained.com/quizzes/daily/">
 <meta property="og:title" content="Daily MCQ — AK Explained">
 <meta property="og:description" content="Quick English Literature quizzes with instant answers. Free, no sign-in needed.">
@@ -101,7 +104,7 @@
   <div class="wrap">
     <p class="eyebrow">Practice &bull; Improve &bull; Excel</p>
     <h1>Daily <em>MCQ</em></h1>
-    <p class="lede">Quick quizzes with instant answers. Pick a topic, choose Easy or Hard and how many questions, then tap an answer to see at once if it is right.</p>
+    <p class="lede">Quick quizzes with instant answers. Pick a topic, choose a quiz and how many questions, then tap an answer to see at once if it is right.</p>
 
     <nav class="mcq-modes" aria-label="Practice sections">
       <span aria-current="page">Daily Quiz</span>
@@ -152,6 +155,24 @@
        Small pictures (the portraits are only about 130px) look soft in the big panel;
        a picture of 500px or more across looks sharp.
 -->
+  {% if dailyBanks.sets.length %}
+  <section class="mcq-sec">
+    <h2>More practice by subject</h2>
+    {% for group, sets in dailyBanks.sets | groupby("group") %}
+      <h3>{{ group | escape }}</h3>
+      <div class="dq-grid">
+      {% for quiz in sets | sort(attribute="subject") %}
+        <a class="dq-card t-sage" href="{{ quiz.hub }}">
+          <div class="dq-text"><span class="dq-years">{{ quiz.subject | escape }}</span>
+            <h4 class="dq-title">{{ quiz.period | escape }}</h4>
+            <span class="dq-years">{{ quiz.level | capitalize }} · {{ quiz.count }} question{% if quiz.count != 1 %}s{% endif %}</span>
+          </div><span class="dq-go">Start Quiz &rarr;</span>
+        </a>
+      {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
   <section class="mcq-sec mcq-sec-last" aria-labelledby="dqTitle">
     <div class="dq-head">
       <h2 id="dqTitle"><img src="/assets/books-stack.webp" alt="" width="42" height="33">Choose a Topic for British Literature</h2>
