@@ -1,0 +1,873 @@
+{
+  "setId": "american-modernism-set-1",
+  "rev": 1,
+  "age": "american-modernism",
+  "ageName": "The Modern Period",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/american-modernism/",
+  "notesTitle": "The Modern Period — the full notes",
+  "topics": {
+    "lost-generation": "Fitzgerald & Hemingway",
+    "southern-regional": "Faulkner & Steinbeck",
+    "frost-poetry": "Robert Frost",
+    "harlem-voices": "Hughes & Hurston",
+    "oneill-drama": "Eugene O'Neill"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core works, characters, settings, and milestones across eight major writers of the Modern Period.",
+  "questions": [
+    {
+      "id": "american-modernism-set-1-e-01",
+      "question": "Which 1920 novel set at Princeton University made F. Scott Fitzgerald instantly famous?",
+      "options": [
+        "This Side of Paradise",
+        "The Beautiful and Damned",
+        "Tender Is the Night",
+        "The Great Gatsby"
+      ],
+      "correct_option_id": 0,
+      "explanation": "F. Scott Fitzgerald's first novel, This Side of Paradise (1920), drew on his Princeton years and established his reputation as a chronicler of Jazz Age youth.",
+      "topic": "lost-generation",
+      "topicId": "f-scott-fitzgerald",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-02",
+      "question": "Who narrates F. Scott Fitzgerald's The Great Gatsby (1925)?",
+      "options": [
+        "Jay Gatsby",
+        "Nick Carraway",
+        "Dick Diver",
+        "Jake Barnes"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Great Gatsby is narrated by the innocent outsider Nick Carraway, who is Jay Gatsby's neighbor and Daisy Buchanan's distant cousin.",
+      "topic": "lost-generation",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-03",
+      "question": "Which woman is the object of Jay Gatsby's romantic and destructive passion in The Great Gatsby?",
+      "options": [
+        "Nicole Diver",
+        "Lady Brett Ashley",
+        "Daisy Buchanan",
+        "Addie Bundren"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Jay Gatsby's obsessive passion for Daisy Buchanan unfolds against the glamour of Long Island and the squalor of New York.",
+      "topic": "lost-generation",
+      "topicId": "the-great-gatsby",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-04",
+      "question": "Which 1934 novel by F. Scott Fitzgerald tells the story of American psychiatrist Dick Diver and his schizophrenic wife Nicole?",
+      "options": [
+        "The Beautiful and Damned",
+        "All the Sad Young Men",
+        "This Side of Paradise",
+        "Tender Is the Night"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Set on the French Riviera among wealthy expatriates, Tender Is the Night (1934) follows psychiatrist Dick Diver and his wife Nicole.",
+      "topic": "lost-generation",
+      "topicId": "tender-is-the-night",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-05",
+      "question": "Which writer is credited with coining the phrase 'lost generation,' which Ernest Hemingway popularized as the epigraph to The Sun Also Rises (1926)?",
+      "options": [
+        "Gertrude Stein",
+        "Ezra Pound",
+        "Zelda Sayre",
+        "Sylvia Beach"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Gertrude Stein coined the phrase 'You are all a lost generation,' which Hemingway placed as the epigraph to his 1926 novel The Sun Also Rises.",
+      "topic": "lost-generation",
+      "topicId": "the-lost-generation",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Literary Movements (UGC NET Drive)"
+    },
+    {
+      "id": "american-modernism-set-1-e-06",
+      "question": "Who is the war-wounded, impotent American reporter in Ernest Hemingway's The Sun Also Rises (1926)?",
+      "options": [
+        "Nick Carraway",
+        "Jake Barnes",
+        "Dick Diver",
+        "Brutus Jones"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jake Barnes, a war-wounded American journalist, moves with Lady Brett Ashley and her expatriate circle in The Sun Also Rises (published in England as Fiesta).",
+      "topic": "lost-generation",
+      "topicId": "the-sun-also-rises",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-07",
+      "question": "Against which historical conflict is Ernest Hemingway's novel A Farewell to Arms (1929) set?",
+      "options": [
+        "The Spanish Civil War",
+        "The American Civil War",
+        "The First World War on the Italian front",
+        "The Second World War in France"
+      ],
+      "correct_option_id": 2,
+      "explanation": "A Farewell to Arms (1929) depicts a love affair between an American lieutenant and an English nurse during the First World War on the Italian front.",
+      "topic": "lost-generation",
+      "topicId": "a-farewell-to-arms",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-08",
+      "question": "Which 1940 novel by Ernest Hemingway is set against the background of the Spanish Civil War?",
+      "options": [
+        "The Sun Also Rises",
+        "To Have and Have Not",
+        "A Farewell to Arms",
+        "For Whom the Bell Tolls"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Hemingway actively supported the Republicans in the Spanish Civil War and made that conflict the setting of his longest novel, For Whom the Bell Tolls (1940).",
+      "topic": "lost-generation",
+      "topicId": "for-whom-the-bell-tolls",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-09",
+      "question": "In what year did Ernest Hemingway receive the Nobel Prize in Literature, two years after publishing The Old Man and the Sea (1952)?",
+      "options": [
+        "1954",
+        "1949",
+        "1962",
+        "1936"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Following the success of his 1952 Cuban fishing parable-novella The Old Man and the Sea, Hemingway was awarded the Nobel Prize in 1954.",
+      "topic": "lost-generation",
+      "topicId": "ernest-hemingway",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-10",
+      "question": "Which of the following short story collections were written by F. Scott Fitzgerald?\nI. Flappers and Philosophers (1920)\nII. Tales of the Jazz Age (1922)\nIII. All the Sad Young Men (1926)\nIV. Men without Women (1927)",
+      "options": [
+        "I and II only",
+        "I, II, and III only",
+        "II, III, and IV only",
+        "I, II, III, and IV"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Flappers and Philosophers, Tales of the Jazz Age, and All the Sad Young Men are by Fitzgerald; Men without Women (1927) is a short story collection by Ernest Hemingway.",
+      "topic": "lost-generation",
+      "topicId": "f-scott-fitzgerald",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-11",
+      "question": "What is the name of the mythical Mississippi county in which William Faulkner set his major series of Southern novels?",
+      "options": [
+        "Jefferson County",
+        "Monterey County",
+        "Yoknapatawpha County",
+        "Salinas County"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Faulkner set his major Southern saga in the town of 'Jefferson,' a composite Mississippi town located in the mythical Yoknapatawpha County.",
+      "topic": "southern-regional",
+      "topicId": "william-faulkner",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-12",
+      "question": "Which older American writer befriended William Faulkner in New Orleans and encouraged him to write his first novel, Soldier's Pay (1926)?",
+      "options": [
+        "Henry James",
+        "Theodore Dreiser",
+        "Sinclair Lewis",
+        "Sherwood Anderson"
+      ],
+      "correct_option_id": 3,
+      "explanation": "While working as a journalist in New Orleans, Faulkner met Sherwood Anderson, who strongly influenced him and encouraged him to write Soldier's Pay (1926).",
+      "topic": "southern-regional",
+      "topicId": "william-faulkner",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-13",
+      "question": "Whose broken stream-of-consciousness opens William Faulkner's The Sound and the Fury (1929)?",
+      "options": [
+        "Benjy Compson",
+        "Addie Bundren",
+        "Nick Carraway",
+        "Brutus Jones"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Sound and the Fury (1929) views the decline of the Compson family through multiple consciousnesses, opening with 33-year-old Benjy Compson.",
+      "topic": "southern-regional",
+      "topicId": "the-sound-and-the-fury",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-14",
+      "question": "Which 1930 novel by William Faulkner recounts the death of poor white Addie Bundren and her children's grotesque journey to bury her in Jefferson?",
+      "options": [
+        "Sanctuary",
+        "As I Lay Dying",
+        "Light in August",
+        "Absalom, Absalom!"
+      ],
+      "correct_option_id": 1,
+      "explanation": "As I Lay Dying (1930) blends comic and tragic vision in following the Bundren family's bizarre efforts to fulfill Addie Bundren's burial wish in Jefferson.",
+      "topic": "southern-regional",
+      "topicId": "as-i-lay-dying",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-15",
+      "question": "In what year was William Faulkner awarded the Nobel Prize in Literature?",
+      "options": [
+        "1936",
+        "1954",
+        "1949",
+        "1962"
+      ],
+      "correct_option_id": 2,
+      "explanation": "William Faulkner received the Nobel Prize in Literature in 1949 (O'Neill won in 1936, Hemingway in 1954, and Steinbeck in 1962).",
+      "topic": "southern-regional",
+      "topicId": "william-faulkner",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-16",
+      "question": "Which 1935 novel about Monterey paisanos brought John Steinbeck his first popular success?",
+      "options": [
+        "Cup of Gold",
+        "To a God Unknown",
+        "In Dubious Battle",
+        "Tortilla Flat"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Tortilla Flat (1935) won Steinbeck wide popular attention through its sympathetically humorous portrayal of Monterey paisanos in California.",
+      "topic": "southern-regional",
+      "topicId": "john-steinbeck",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-17",
+      "question": "Which 1937 novel by John Steinbeck tells the story of two itinerant farm laborers, one of huge strength and weak mind protected by the other?",
+      "options": [
+        "Of Mice and Men",
+        "The Grapes of Wrath",
+        "In Dubious Battle",
+        "East of Eden"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Of Mice and Men (1937), which Steinbeck also dramatized successfully the same year, depicts two landless itinerant farmhands yearning for a home.",
+      "topic": "southern-regional",
+      "topicId": "of-mice-and-men",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-18",
+      "question": "Which 1939 epic novel by John Steinbeck won the 1940 Pulitzer Prize for its account of a Dust Bowl family migrating to California?",
+      "options": [
+        "East of Eden",
+        "The Grapes of Wrath",
+        "The Long Valley",
+        "The Winter of Our Discontent"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Grapes of Wrath (1939; Pulitzer Prize, 1940) follows an emigrant Dust Bowl farming family traveling to California in search of work.",
+      "topic": "southern-regional",
+      "topicId": "the-grapes-of-wrath",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-19",
+      "question": "In what year did John Steinbeck receive the Nobel Prize in Literature?",
+      "options": [
+        "1949",
+        "1954",
+        "1962",
+        "1936"
+      ],
+      "correct_option_id": 2,
+      "explanation": "John Steinbeck was awarded the Nobel Prize in Literature in 1962, following later novels such as East of Eden (1952) and The Winter of Our Discontent (1961).",
+      "topic": "southern-regional",
+      "topicId": "john-steinbeck",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-20",
+      "question": "Which of the following novels belong to William Faulkner's Yoknapatawpha / Jefferson series?\nI. Sartoris (1929)\nII. The Sound and the Fury (1929)\nIII. Absalom, Absalom! (1936)\nIV. The Grapes of Wrath (1939)",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I, III, and IV only",
+        "I, II, and III only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sartoris, The Sound and the Fury, and Absalom, Absalom! are Faulkner's Jefferson novels; The Grapes of Wrath (1939) is by John Steinbeck.",
+      "topic": "southern-regional",
+      "topicId": "william-faulkner",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-21",
+      "question": "In which city was the New England poet Robert Frost born before moving to New England farm country at the age of ten?",
+      "options": [
+        "San Francisco",
+        "Boston",
+        "Chicago",
+        "New York"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Although deeply identified with New England farm life, Robert Lee Frost was born in San Francisco of New England stock and moved east at age ten.",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-22",
+      "question": "In which country did Robert Frost publish his first two volumes of poetry, A Boy's Will (1913) and North of Boston (1914)?",
+      "options": [
+        "The United States",
+        "England",
+        "France",
+        "Canada"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Frost lived in England with his family from 1912 to 1915, where both A Boy's Will (1913) and North of Boston (1914) were first published.",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-23",
+      "question": "Which 1914 volume by Robert Frost—described by the poet himself as 'a book of people'—contains 'Mending Wall' and 'The Death of the Hired Man'?",
+      "options": [
+        "A Boy's Will",
+        "Mountain Interval",
+        "North of Boston",
+        "West-Running Brook"
+      ],
+      "correct_option_id": 2,
+      "explanation": "North of Boston (1914), which Frost called 'a book of people,' established his reputation with dramatic New England poems including 'Mending Wall' and 'The Death of the Hired Man.'",
+      "topic": "frost-poetry",
+      "topicId": "mending-wall",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-24",
+      "question": "In which 1916 collection by Robert Frost do the famous poems 'The Road Not Taken' and 'Birches' appear?",
+      "options": [
+        "A Boy's Will",
+        "North of Boston",
+        "New Hampshire",
+        "Mountain Interval"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Mountain Interval (1916) includes 'The Road Not Taken,' 'Birches,' 'A Time to Talk,' and 'An Old Man's Winter Night.'",
+      "topic": "frost-poetry",
+      "topicId": "the-road-not-taken",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-25",
+      "question": "Which 1923 volume by Robert Frost won the 1924 Pulitzer Prize and includes 'Stopping by Woods on a Snowy Evening' and 'Fire and Ice'?",
+      "options": [
+        "New Hampshire",
+        "Mountain Interval",
+        "West-Running Brook",
+        "A Further Range"
+      ],
+      "correct_option_id": 0,
+      "explanation": "New Hampshire (1923; Pulitzer Prize, 1924) contains both 'Stopping by Woods on a Snowy Evening' and 'Fire and Ice.'",
+      "topic": "frost-poetry",
+      "topicId": "stopping-by-woods-on-a-snowy-evening",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-26",
+      "question": "In which New England state did Robert Frost settle on a farm after returning to the United States from England in 1915?",
+      "options": [
+        "Vermont",
+        "New Hampshire",
+        "Maine",
+        "Connecticut"
+      ],
+      "correct_option_id": 1,
+      "explanation": "After publishing A Boy's Will and North of Boston in England (1912-15), Frost returned to the United States and settled on a farm in New Hampshire.",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-27",
+      "question": "Which literary critic famously praised Robert Frost on his eighty-fifth birthday as a 'poet of terror'?",
+      "options": [
+        "Edmund Wilson",
+        "Norman Douglas",
+        "Lionel Trilling",
+        "Sherwood Anderson"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Recognizing the darker, troubled spirit in poems such as 'Fire and Ice' and 'Bereft,' Lionel Trilling hailed Frost as a 'poet of terror' on his 85th birthday.",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-28",
+      "question": "What self-critical label did Robert Frost apply to himself because of his fondness for using a part to stand for the whole in poetry?",
+      "options": [
+        "An Imagist",
+        "A Naturalist",
+        "A Symbolist",
+        "A Synecdochist"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Frost remarked, 'I might be called a Synecdochist; for I prefer the synecdoche in poetry—that figure of speech in which we use a part for the whole.'",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-modernism-set-1-e-29",
+      "question": "Which two earlier writers was Robert Frost hailed as a fitting heir to in his poetic response to the natural world?",
+      "options": [
+        "William Wordsworth and Ralph Waldo Emerson",
+        "Walt Whitman and Edgar Allan Poe",
+        "John Donne and George Herbert",
+        "Alexander Pope and Samuel Johnson"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Frost was admired for blending colloquial speech with traditional verse and was hailed as an heir to Wordsworth and Emerson in his engagement with nature.",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-30",
+      "question": "Match each Robert Frost poetry volume with a poem contained in it:\nList I\n(a) A Boy's Will (1913)\n(b) North of Boston (1914)\n(c) Mountain Interval (1916)\n(d) New Hampshire (1923)\n\nList II\n(i) 'Stopping by Woods on a Snowy Evening'\n(ii) 'Mending Wall'\n(iii) 'Mowing'\n(iv) 'The Road Not Taken'",
+      "options": [
+        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
+        "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
+        "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A Boy's Will includes 'Mowing,' North of Boston includes 'Mending Wall,' Mountain Interval includes 'The Road Not Taken,' and New Hampshire includes 'Stopping by Woods on a Snowy Evening.'",
+      "topic": "frost-poetry",
+      "topicId": "robert-frost",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-31",
+      "question": "Which 1926 volume of poems established Langston Hughes's reputation for incorporating Negro folk and jazz rhythms?",
+      "options": [
+        "Not Without Laughter",
+        "The Ways of White Folks",
+        "The Weary Blues",
+        "The Big Sea"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Langston Hughes's 1926 poetry collection The Weary Blues showcased his objective, sardonic verse shaped by Negro folk and jazz rhythms.",
+      "topic": "harlem-voices",
+      "topicId": "langston-hughes",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-modernism-set-1-e-32",
+      "question": "What is the title of Langston Hughes's 1940 autobiography?",
+      "options": [
+        "Dust Tracks on a Road",
+        "Along This Way",
+        "A Moveable Feast",
+        "The Big Sea"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Published in 1940, The Big Sea is Langston Hughes's autobiography reviewing his literary career and proletarian sympathies.",
+      "topic": "harlem-voices",
+      "topicId": "langston-hughes",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-modernism-set-1-e-33",
+      "question": "Which 1930 work by Langston Hughes is a novel, while The Ways of White Folks (1934) is a book of short stories?",
+      "options": [
+        "Not Without Laughter",
+        "Mulatto",
+        "The Dream Keeper",
+        "Scottsboro Limited"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Not Without Laughter (1930) is Langston Hughes's novel, whereas Mulatto (1936) is a full-length play and The Dream Keeper (1932) is a poetry collection.",
+      "topic": "harlem-voices",
+      "topicId": "langston-hughes",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941)"
+    },
+    {
+      "id": "american-modernism-set-1-e-34",
+      "question": "In which Florida town—the first incorporated all-black town in America—was Zora Neale Hurston raised?",
+      "options": [
+        "Fort Pierce",
+        "Eatonville",
+        "Miami",
+        "Jacksonville"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Zora Neale Hurston grew up in Eatonville, Florida, the first incorporated all-black town in the United States, which deeply shaped her fiction and folklore.",
+      "topic": "harlem-voices",
+      "topicId": "zora-neale-hurston",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-modernism-set-1-e-35",
+      "question": "Which 1937 novel is Zora Neale Hurston's best-known literary work?",
+      "options": [
+        "Mules and Men",
+        "Dust Tracks on a Road",
+        "Their Eyes Were Watching God",
+        "Not Without Laughter"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Their Eyes Were Watching God (1937) is Zora Neale Hurston's most celebrated novel, portraying a Black woman's spiritual and romantic journey.",
+      "topic": "harlem-voices",
+      "topicId": "their-eyes-were-watching-god",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-modernism-set-1-e-36",
+      "question": "What is the title of Zora Neale Hurston's 1935 collection of Southern African-American folklore?",
+      "options": [
+        "Dust Tracks on a Road",
+        "The Ways of White Folks",
+        "The New Negro",
+        "Mules and Men"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Mules and Men (1935) is Hurston's landmark study of black American folklore collected in Alabama and Florida.",
+      "topic": "harlem-voices",
+      "topicId": "zora-neale-hurston",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-modernism-set-1-e-37",
+      "question": "Which famous anthropologist taught Zora Neale Hurston at Columbia University and encouraged her to collect African-American folklore?",
+      "options": [
+        "Franz Boas",
+        "Alain Locke",
+        "James Weldon Johnson",
+        "Carl Van Vechten"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After winning a scholarship to Barnard College, Hurston studied anthropology at Columbia University under Franz Boas, who encouraged her folklore fieldwork.",
+      "topic": "harlem-voices",
+      "topicId": "zora-neale-hurston",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-modernism-set-1-e-38",
+      "question": "What is the title of Zora Neale Hurston's 1942 autobiography?",
+      "options": [
+        "The Big Sea",
+        "Dust Tracks on a Road",
+        "Along This Way",
+        "Mules and Men"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Alongside Mules and Men (1935) and Their Eyes Were Watching God (1937), Hurston published her autobiography Dust Tracks on a Road in 1942.",
+      "topic": "harlem-voices",
+      "topicId": "zora-neale-hurston",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-modernism-set-1-e-39",
+      "question": "After which 1925 anthology edited by Alain Locke was the Harlem Renaissance also known as the 'New Negro Movement'?",
+      "options": [
+        "The Weary Blues",
+        "Opportunity",
+        "The New Negro",
+        "The Big Sea"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Harlem Renaissance was widely known during the 1920s as the 'New Negro Movement,' named after Alain Locke's 1925 anthology The New Negro.",
+      "topic": "harlem-voices",
+      "topicId": "the-harlem-renaissance",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Literary Movements (UGC NET Drive)"
+    },
+    {
+      "id": "american-modernism-set-1-e-40",
+      "question": "Which of the following statements about Zora Neale Hurston's works are correct?\nI. Mules and Men (1935) is a study of Southern black American folklore.\nII. Their Eyes Were Watching God (1937) is her best-known novel.\nIII. Dust Tracks on a Road (1942) is her autobiography.\nIV. The Weary Blues (1926) is her first collection of jazz poetry.",
+      "options": [
+        "I and II only",
+        "II, III, and IV only",
+        "I, III, and IV only",
+        "I, II, and III only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Statements I, II, and III accurately describe Hurston's major works; The Weary Blues (1926) is by Langston Hughes.",
+      "topic": "harlem-voices",
+      "topicId": "zora-neale-hurston",
+      "periodId": "american-modernism",
+      "qtype": "combination",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.); user-supplied: Becca Anderson, The Book of Awesome Women Writers"
+    },
+    {
+      "id": "american-modernism-set-1-e-41",
+      "question": "With which experimental American theater group did Eugene O'Neill associate in 1916 to stage his early one-act sea plays?",
+      "options": [
+        "The Provincetown Players",
+        "The Abbey Theatre",
+        "The Group Theatre",
+        "The Federal Theatre Project"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 1916 O'Neill joined the experimental Provincetown Players, who staged early one-act plays such as Bound East for Cardiff (1916) and The Moon of the Caribbees (1918).",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-42",
+      "question": "Which full-length naturalistic drama of 1920 gave Eugene O'Neill his first major Broadway success?",
+      "options": [
+        "The Hairy Ape",
+        "Beyond the Horizon",
+        "Desire under the Elms",
+        "The Iceman Cometh"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Beyond the Horizon (1920) was O'Neill's first major full-length dramatic triumph, followed the same year by The Emperor Jones.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-43",
+      "question": "Who is the protagonist—a former Pullman porter and ex-convict turned autocratic ruler of a West Indian island—in Eugene O'Neill's expressionist tragedy The Emperor Jones?",
+      "options": [
+        "Hickey",
+        "Edmund Tyrone",
+        "Brutus Jones",
+        "Smithers"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Brutus Jones exploits the islanders' superstitions, claiming only a silver bullet can kill him, before fleeing into the forest to the incessant beat of a tomtom.",
+      "topic": "oneill-drama",
+      "topicId": "the-emperor-jones",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: James D. Hart, The Oxford Companion to American Literature (1941); user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-44",
+      "question": "Which 1921 naturalistic play by Eugene O'Neill portrays a prostitute on the New York waterfront and her redemption?",
+      "options": [
+        "The Great God Brown",
+        "Strange Interlude",
+        "All God's Chillun Got Wings",
+        "Anna Christie"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Anna Christie (1921) is O'Neill's naturalistic waterfront drama tracing the redemption of its title heroine.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-45",
+      "question": "Which classical Greek tragic trilogy did Eugene O'Neill adapt to the aftermath of the American Civil War in Mourning Becomes Electra (1931)?",
+      "options": [
+        "The Oresteia",
+        "The Oedipus Trilogy",
+        "The Trojan Women",
+        "The Bacchae"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In his 1931 trilogy Mourning Becomes Electra, O'Neill transposed the plot and themes of Aeschylus's Oresteia to post-Civil War New England.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-46",
+      "question": "Which 1924 play by Eugene O'Neill appeared in the same year as All God's Chillun Got Wings?",
+      "options": [
+        "The Hairy Ape",
+        "Desire under the Elms",
+        "The Great God Brown",
+        "Marco Millions"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both Desire under the Elms and All God's Chillun Got Wings appeared in 1924 during O'Neill's highly productive 1920s period.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-47",
+      "question": "In which 1946 play by Eugene O'Neill do down-and-out alcoholics in Harry Hope's Bowery saloon cling to their 'pipe dreams' until challenged by the salesman Hickey?",
+      "options": [
+        "The Hairy Ape",
+        "Strange Interlude",
+        "The Iceman Cometh",
+        "A Moon for the Misbegotten"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Set in Harry Hope's Bowery saloon, The Iceman Cometh (1946) examines the fragile illusions ('pipe dreams') of its regulars under Hickey's probing.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-48",
+      "question": "Which semi-autobiographical family tragedy by Eugene O'Neill—written in 1940-41 and posthumously produced and published in 1956—depicts the Tyrone family?",
+      "options": [
+        "Mourning Becomes Electra",
+        "Ah! Wilderness",
+        "Desire under the Elms",
+        "Long Day's Journey into Night"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Widely regarded as O'Neill's masterpiece, Long Day's Journey into Night (written 1940-41, produced and published 1956) portrays James and Mary Tyrone and their sons Jamie and Edmund.",
+      "topic": "oneill-drama",
+      "topicId": "long-days-journey-into-night",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-49",
+      "question": "In which 1928 play did Eugene O'Neill experiment onstage with a stream-of-consciousness technique?",
+      "options": [
+        "Strange Interlude",
+        "Lazarus Laughed",
+        "Days without End",
+        "Ah! Wilderness"
+      ],
+      "correct_option_id": 0,
+      "explanation": "O'Neill experimented with a stream-of-consciousness technique in Strange Interlude (1928), preceding his 1931 trilogy Mourning Becomes Electra.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "direct",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    },
+    {
+      "id": "american-modernism-set-1-e-50",
+      "question": "Match each Eugene O'Neill play with its year of production or publication:\nList I\n(a) Bound East for Cardiff\n(b) The Hairy Ape\n(c) Mourning Becomes Electra\n(d) Long Day's Journey into Night (posthumous)\n\nList II\n(i) 1931\n(ii) 1956\n(iii) 1916\n(iv) 1922",
+      "options": [
+        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
+        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Bound East for Cardiff was staged in 1916, The Hairy Ape in 1922, Mourning Becomes Electra in 1931, and Long Day's Journey into Night posthumously in 1956.",
+      "topic": "oneill-drama",
+      "topicId": "eugene-oneill",
+      "periodId": "american-modernism",
+      "qtype": "match",
+      "src": "user-supplied: Margaret Drabble, The Oxford Companion to English Literature (6th ed.)"
+    }
+  ]
+}

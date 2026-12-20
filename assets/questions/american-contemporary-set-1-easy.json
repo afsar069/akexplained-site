@@ -1,0 +1,873 @@
+{
+  "setId": "american-contemporary-set-1",
+  "rev": 1,
+  "age": "american-contemporary",
+  "ageName": "Postwar and Contemporary",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/american-contemporary/",
+  "notesTitle": "Postwar and Contemporary — the full notes",
+  "topics": {
+    "postwar-fiction": "Salinger, Ellison & Baldwin",
+    "beat-and-confessional": "Kerouac & Sylvia Plath",
+    "arthur-miller": "Arthur Miller & Drama",
+    "toni-morrison": "Toni Morrison",
+    "postmodern-and-recent": "Pynchon & Colson Whitehead"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core authors, landmark works, protagonists, and awards across Postwar and Contemporary American literature.",
+  "questions": [
+    {
+      "id": "american-contemporary-set-1-e-01",
+      "question": "Who is the adolescent narrator-protagonist of J. D. Salinger's The Catcher in the Rye (1951)?",
+      "options": [
+        "Holden Caulfield",
+        "Sal Paradise",
+        "Dean Moriarty",
+        "Willy Loman"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Catcher in the Rye is narrated in the first person by adolescent Holden Caulfield, who runs away from his Pennsylvania boarding school to New York.",
+      "topic": "postwar-fiction",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-02",
+      "question": "What is the name of Holden Caulfield's younger sister in J. D. Salinger's The Catcher in the Rye?",
+      "options": [
+        "Franny",
+        "Phoebe",
+        "Esther",
+        "Denver"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Throughout his wanderings in New York, Holden Caulfield clings to family affection for his younger sister Phoebe.",
+      "topic": "postwar-fiction",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-03",
+      "question": "Which eccentric family is the subject of J. D. Salinger's linked works Nine Stories, Franny and Zooey, and Raise High the Roof Beam, Carpenters?",
+      "options": [
+        "The Caulfield family",
+        "The Loman family",
+        "The Glass family",
+        "The Breedlove family"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After The Catcher in the Rye, Salinger wrote a sequence of stories about the eccentric Glass family, beginning with Nine Stories (1953) and continuing in Franny and Zooey (1961).",
+      "topic": "postwar-fiction",
+      "topicId": "j-d-salinger",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-04",
+      "question": "Which 1952 novel by Ralph Ellison won the National Book Award in 1953?",
+      "options": [
+        "Juneteenth",
+        "Go Tell It on the Mountain",
+        "Shadow and Act",
+        "Invisible Man"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Ralph Ellison is best known for Invisible Man (1952), which won the National Book Award in 1953.",
+      "topic": "postwar-fiction",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-05",
+      "question": "In Ralph Ellison's Invisible Man, where does the unnamed Black narrator live in hiding in New York?",
+      "options": [
+        "In a coal hole",
+        "In an abandoned church",
+        "In a Harlem boarding house",
+        "In a waterfront warehouse"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The unnamed narrator of Invisible Man lives in a coal hole in New York, in hiding from himself and from 'the Brotherhood'.",
+      "topic": "postwar-fiction",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-06",
+      "question": "Which 1964 collection of political, social, and critical essays was written by Ralph Ellison?",
+      "options": [
+        "Playing in the Dark",
+        "Shadow and Act",
+        "Theatre Essays",
+        "Timebends"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ralph Ellison published Shadow and Act in 1964 as a collection of political, social, and critical essays, followed later by Going to the Territory (1986).",
+      "topic": "postwar-fiction",
+      "topicId": "ralph-ellison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-07",
+      "question": "What was James Baldwin's first novel, published in 1953 and set in Harlem?",
+      "options": [
+        "Giovanni's Room",
+        "Another Country",
+        "Go Tell It on the Mountain",
+        "Just Above My Head"
+      ],
+      "correct_option_id": 2,
+      "explanation": "James Baldwin, born in Harlem as the son of a preacher, published his first novel, Go Tell It on the Mountain, in 1953.",
+      "topic": "postwar-fiction",
+      "topicId": "go-tell-it-on-the-mountain",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-08",
+      "question": "Which 1956 novel by James Baldwin moves onto an international scale to explore homosexuality and American identity?",
+      "options": [
+        "Go Tell It on the Mountain",
+        "The Bluest Eye",
+        "Another Country",
+        "Giovanni's Room"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Following Go Tell It on the Mountain, Baldwin published Giovanni's Room (1956), one of his major international novels dealing with homosexuality.",
+      "topic": "postwar-fiction",
+      "topicId": "james-baldwin",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-09",
+      "question": "Which 1964 play was written by James Baldwin?",
+      "options": [
+        "Blues for Mister Charley",
+        "All My Sons",
+        "The Price",
+        "A View from the Bridge"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Alongside his novels and essays, James Baldwin wrote plays, including Blues for Mister Charley (1964).",
+      "topic": "postwar-fiction",
+      "topicId": "james-baldwin",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-10",
+      "question": "Who wrote the landmark Beat Generation novel On the Road (1957)?",
+      "options": [
+        "Allen Ginsberg",
+        "Jack Kerouac",
+        "William S. Burroughs",
+        "J. D. Salinger"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Jack Kerouac published On the Road in 1957, recounting cross-country travels in an autobiographical Beat style.",
+      "topic": "beat-and-confessional",
+      "topicId": "jack-kerouac",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-11",
+      "question": "Under what fictional name does Jack Kerouac disguise himself as the narrator of On the Road?",
+      "options": [
+        "Dean Moriarty",
+        "Holden Caulfield",
+        "Sal Paradise",
+        "Quentin"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In On the Road, Kerouac thinly disguises himself as Sal Paradise and portrays his friend Neal Cassady as Dean Moriarty.",
+      "topic": "beat-and-confessional",
+      "topicId": "on-the-road",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-12",
+      "question": "In which year did Jack Kerouac introduce the phrase 'Beat Generation' to describe an anti-conformist youth movement in New York?",
+      "options": [
+        "1945",
+        "1957",
+        "1953",
+        "1948"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Jack Kerouac introduced the phrase 'Beat Generation' in 1948 to characterize an underground, anti-conformist youth movement in New York.",
+      "topic": "beat-and-confessional",
+      "topicId": "the-beat-generation",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Literary Movements"
+    },
+    {
+      "id": "american-contemporary-set-1-e-13",
+      "question": "What was Jack Kerouac's first published novel (1950), written under the influence of Thomas Wolfe?",
+      "options": [
+        "The Town and the City",
+        "The Subterraneans",
+        "The Dharma Bums",
+        "On the Road"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Kerouac's first novel was The Town and the City (1950), written under the influence of Thomas Wolfe before he developed his spontaneous Beat style.",
+      "topic": "beat-and-confessional",
+      "topicId": "jack-kerouac",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-14",
+      "question": "What is the title of Sylvia Plath's only novel, published in 1963?",
+      "options": [
+        "The Colossus",
+        "The Bell Jar",
+        "Ariel",
+        "Winter Trees"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Sylvia Plath published her only novel, The Bell Jar, in 1963, less than a month before her death in London.",
+      "topic": "beat-and-confessional",
+      "topicId": "the-bell-jar",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-15",
+      "question": "Under what pseudonym was Sylvia Plath's The Bell Jar first published in England in 1963?",
+      "options": [
+        "Esther Greenwood",
+        "Aurelia Schober",
+        "Victoria Lucas",
+        "Anne Stevenson"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Bell Jar was first published in England in 1963 under the pseudonym Victoria Lucas before appearing under Plath's own name in 1966.",
+      "topic": "beat-and-confessional",
+      "topicId": "the-bell-jar",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-16",
+      "question": "Who is the protagonist-narrator of Sylvia Plath's The Bell Jar?",
+      "options": [
+        "Pecola Breedlove",
+        "Sula Peace",
+        "Linda Loman",
+        "Esther Greenwood"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Bell Jar tells the story of Esther Greenwood, an ambitious college student on a summer magazine internship in New York City.",
+      "topic": "beat-and-confessional",
+      "topicId": "the-bell-jar",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-17",
+      "question": "Which posthumous 1965 poetry collection established Sylvia Plath's major literary reputation?",
+      "options": [
+        "Ariel",
+        "The Colossus",
+        "Crossing the Water",
+        "Winter Trees"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Ariel (1965), published two years after Plath's death, established her reputation with poems such as 'Daddy' and 'Lady Lazarus'.",
+      "topic": "beat-and-confessional",
+      "topicId": "sylvia-plath",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-18",
+      "question": "Which British poet did Sylvia Plath marry in 1956?",
+      "options": [
+        "Philip Larkin",
+        "Ted Hughes",
+        "W. H. Auden",
+        "Dylan Thomas"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Sylvia Plath married the British poet Ted Hughes in 1956; he later wrote the introduction to her Collected Poems (1981).",
+      "topic": "beat-and-confessional",
+      "topicId": "ted-hughes",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-19",
+      "question": "Who is the ageing travelling salesman at the center of Arthur Miller's Death of a Salesman (1949)?",
+      "options": [
+        "Joe Keller",
+        "John Proctor",
+        "Willy Loman",
+        "Eddie Carbone"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Death of a Salesman centers on the 63-year-old travelling salesman William 'Willy' Loman, undone by accepting false contemporary values.",
+      "topic": "arthur-miller",
+      "topicId": "death-of-a-salesman",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-20",
+      "question": "What are the names of Willy Loman's two sons in Arthur Miller's Death of a Salesman?",
+      "options": [
+        "Chris and Larry",
+        "Paul and Milkman",
+        "Jamie and Edmund",
+        "Biff and Happy"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Willy and Linda Loman's two sons are Biff, who rejects his father's business dreams, and Happy, who chooses to follow in his father's footsteps.",
+      "topic": "arthur-miller",
+      "topicId": "death-of-a-salesman",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-21",
+      "question": "Which historical event does Arthur Miller use in The Crucible as a parable for 1950s McCarthyism?",
+      "options": [
+        "The Salem witchcraft trials of 1692",
+        "The American Civil War",
+        "The Great Depression",
+        "The Boston Tea Party"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In The Crucible, Arthur Miller uses the 1692 Salem witchcraft trials as a dramatic parable for the McCarthyist anti-communist witch-hunts of the 1950s.",
+      "topic": "arthur-miller",
+      "topicId": "the-crucible",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-22",
+      "question": "Who is the protagonist of Arthur Miller's four-act play The Crucible?",
+      "options": [
+        "Joe Keller",
+        "John Proctor",
+        "Eddie Carbone",
+        "Howard Wagner"
+      ],
+      "correct_option_id": 1,
+      "explanation": "John Proctor is the protagonist of Arthur Miller's four-act play The Crucible.",
+      "topic": "arthur-miller",
+      "topicId": "the-crucible",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-23",
+      "question": "Which 1947 play about a manufacturer of defective aeroplane engine parts first established Arthur Miller's reputation?",
+      "options": [
+        "Death of a Salesman",
+        "The Price",
+        "All My Sons",
+        "After the Fall"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All My Sons (1947), an Ibsenesque three-act drama about Joe Keller's shipment of defective aircraft cylinder heads, made Miller's name as a playwright.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-24",
+      "question": "Who serves as the lawyer-narrator and chorus in Arthur Miller's A View from the Bridge?",
+      "options": [
+        "Charley",
+        "Quentin",
+        "Bernard",
+        "Alfieri"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In A View from the Bridge, the Red Hook lawyer Mr. Alfieri narrates Eddie Carbone's story and comments as a chorus on the inevitability of the tragedy.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-25",
+      "question": "Which screenplay did Arthur Miller write for his then wife Marilyn Monroe?",
+      "options": [
+        "The Misfits",
+        "Broken Glass",
+        "The American Clock",
+        "Finishing the Picture"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Arthur Miller wrote the screenplay The Misfits for his then wife Marilyn Monroe.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-26",
+      "question": "What is the title of Arthur Miller's 1987 autobiography?",
+      "options": [
+        "Salesman in Beijing",
+        "Timebends",
+        "Theatre Essays",
+        "After the Fall"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Arthur Miller published his autobiography Timebends in 1987.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-27",
+      "question": "Which play by Henrik Ibsen did Arthur Miller adapt for the American stage?",
+      "options": [
+        "Ghosts",
+        "A Doll's House",
+        "An Enemy of the People",
+        "Hedda Gabler"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Strongly influenced by Ibsen's social drama, Arthur Miller adapted Ibsen's An Enemy of the People.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-28",
+      "question": "In which year did Toni Morrison win the Nobel Prize in Literature, becoming the first Black American to receive it?",
+      "options": [
+        "1987",
+        "1988",
+        "1997",
+        "1993"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Toni Morrison was awarded the Nobel Prize in Literature in 1993, becoming the first Black American laureate.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-29",
+      "question": "What was Toni Morrison's birth name?",
+      "options": [
+        "Chloe Anthony Wofford",
+        "Pecola Breedlove",
+        "Claudia MacTeer",
+        "Sula Peace"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Toni Morrison was born Chloe Anthony Wofford in Lorain, Ohio in 1931; 'Toni' derived from her baptismal name Anthony.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-30",
+      "question": "What was Toni Morrison's first novel, published in 1970?",
+      "options": [
+        "Sula",
+        "The Bluest Eye",
+        "Song of Solomon",
+        "Tar Baby"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Toni Morrison's debut novel was The Bluest Eye (1970), recounting a year in the life of Pecola Breedlove in Lorain, Ohio.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-31",
+      "question": "Who is the runaway slave protagonist of Toni Morrison's Beloved (1987)?",
+      "options": [
+        "Pecola Breedlove",
+        "Sula Peace",
+        "Sethe",
+        "Claudia MacTeer"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In Beloved (1987), Sethe escapes slavery from Sweet Home in Kentucky to Cincinnati, Ohio, and kills her baby daughter rather than let her be returned to slavery.",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-32",
+      "question": "To whom is Toni Morrison's novel Beloved dedicated?",
+      "options": [
+        "'To the forgotten women of Ohio'",
+        "'For Margaret Garner'",
+        "'To the children of Sweet Home'",
+        "'Sixty Million and more'"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Beloved (1987) is dedicated to 'Sixty Million and more', turning Beloved into a symbol for all dead and suffering enslaved people.",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-33",
+      "question": "Which Toni Morrison novel won the Pulitzer Prize for Fiction in 1988?",
+      "options": [
+        "Beloved",
+        "Song of Solomon",
+        "Jazz",
+        "Paradise"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Toni Morrison won the Pulitzer Prize for Fiction and the American Book Award in 1988 for Beloved (1987).",
+      "topic": "toni-morrison",
+      "topicId": "beloved",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-34",
+      "question": "Who is the African-American protagonist followed from birth to adulthood in Toni Morrison's Song of Solomon (1977)?",
+      "options": [
+        "Paul D.",
+        "Macon 'Milkman' Dead III",
+        "Joe Keller",
+        "Willy Loman"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Song of Solomon (1977) follows the life of Macon 'Milkman' Dead III, an African-American man living in Michigan.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-35",
+      "question": "What is the title of Toni Morrison's 1992 critical study on the significance of African-Americans in American literature?",
+      "options": [
+        "Shadow and Act",
+        "The Dialect of Modernism",
+        "Playing in the Dark: Whiteness and the Literary Imagination",
+        "Going to the Territory"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 1992, the same year as Jazz, Toni Morrison published Playing in the Dark: Whiteness and the Literary Imagination.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-36",
+      "question": "For which major New York publishing house did Toni Morrison work as a senior editor before devoting herself full-time to writing?",
+      "options": [
+        "Alfred A. Knopf",
+        "Farrar, Straus and Giroux",
+        "Harper & Brothers",
+        "Random House"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Before leaving publishing in 1983 to write full-time, Toni Morrison worked as a senior editor at Random House, editing authors such as Angela Davis and Toni Cade Bambara.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-37",
+      "question": "What was Thomas Pynchon's first novel, published in 1963?",
+      "options": [
+        "V.",
+        "The Crying of Lot 49",
+        "Gravity's Rainbow",
+        "Vineland"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Thomas Pynchon began his first novel, V. (1963), while working as a technical writer for the Boeing Aircraft Corporation.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-38",
+      "question": "Which 1966 paranoid mystery novel by Thomas Pynchon parodies the modernist literary quest for meaning?",
+      "options": [
+        "V.",
+        "The Crying of Lot 49",
+        "Vineland",
+        "Mason & Dixon"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Crying of Lot 49 (1966) is a paranoid mystery story satirizing 1960s American culture and parodying the modernist quest for clear meaning.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-39",
+      "question": "At the close of which war is Thomas Pynchon's multi-layered black comedy Gravity's Rainbow (1973) set?",
+      "options": [
+        "The American Civil War",
+        "The First World War",
+        "The Second World War",
+        "The Korean War"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Gravity's Rainbow (1973) is a multi-layered black comedy set at the close of the Second World War, exploring conspiracies and socio-political threats to personal freedom.",
+      "topic": "postmodern-and-recent",
+      "topicId": "gravitys-rainbow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-40",
+      "question": "Which 1997 pastiche historical novel by Thomas Pynchon follows two 18th-century British surveyors in America?",
+      "options": [
+        "Vineland",
+        "Gravity's Rainbow",
+        "V.",
+        "Mason & Dixon"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Mason & Dixon (1997) is a pastiche historical novel based on the adventures of the two 18th-century British surveyors who established the Mason–Dixon line.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-41",
+      "question": "For which aircraft company did Thomas Pynchon work as a technical writer while beginning his first novel?",
+      "options": [
+        "Boeing Aircraft Corporation",
+        "Lockheed",
+        "Douglas Aircraft",
+        "General Dynamics"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After graduating from Cornell, Thomas Pynchon began writing V. while employed as a technical writer for the Boeing Aircraft Corporation.",
+      "topic": "postmodern-and-recent",
+      "topicId": "thomas-pynchon",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-42",
+      "question": "Which novel won Colson Whitehead the Pulitzer Prize for Fiction in 2017?",
+      "options": [
+        "The Nickel Boys",
+        "The Underground Railroad",
+        "The Sympathizer",
+        "The Overstory"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Colson Whitehead won the 2017 Pulitzer Prize for Fiction for The Underground Railroad.",
+      "topic": "postmodern-and-recent",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-43",
+      "question": "In postmodern literary style, what term describes taking ideas from previous writings and literary styles and combining them to form new styles?",
+      "options": [
+        "Minimalism",
+        "Faction",
+        "Pastiche",
+        "Temporal distortion"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Pastiche refers to taking ideas and conventions from earlier literary styles and pasting them together to make new styles, as seen in works such as Thomas Pynchon's Mason & Dixon.",
+      "topic": "postmodern-and-recent",
+      "topicId": "pastiche",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-44",
+      "question": "In postmodern literary technique, what term refers to writing about writing or making readers aware of the fictional nature of the text?",
+      "options": [
+        "Pastiche",
+        "Faction",
+        "Minimalism",
+        "Metafiction"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Metafiction is the postmodern technique of writing about writing or openly reminding readers of the fictional nature of the narrative.",
+      "topic": "postmodern-and-recent",
+      "topicId": "metafiction",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-45",
+      "question": "In postmodern fiction, what term describes the mixing of actual historical events with fictional events without clearly distinguishing fact from fiction?",
+      "options": [
+        "Faction",
+        "Maximalism",
+        "Intertextuality",
+        "Temporal distortion"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Faction refers to blending actual historical events with fictional material without clearly separating what is factual from what is invented.",
+      "topic": "postmodern-and-recent",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-46",
+      "question": "Consider the following statements about J. D. Salinger's The Catcher in the Rye (1951):\nI. It uses colloquial first-person narration attacking the 'phoniness' of the adult world.\nII. It blends the German Bildungsroman with the Spanish picaresque tradition.\nIII. Holden Caulfield lives in a coal hole hiding from 'the Brotherhood'.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and II only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Catcher in the Rye features colloquial first-person narration attacking adult 'phoniness' and exemplifies the American picaresque Bildungsroman. Statement III describes Ralph Ellison's Invisible Man, not Salinger's novel.",
+      "topic": "postwar-fiction",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Complete Guide for UGC NET (Vallath's TES)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-47",
+      "question": "Consider the following statements about Confessional Poetry:\nI. The term 'confessional' was first used in 1959 by M. L. Rosenthal in a review of Robert Lowell's Life Studies.\nII. Leading American confessional poets include Robert Lowell, Anne Sexton, John Berryman, and Sylvia Plath.\nIII. Confessional poetry avoids autobiographical distress and strictly forbids personal subject matter.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and III only",
+        "II and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "M. L. Rosenthal introduced the term in 1959 reviewing Lowell's Life Studies, and Lowell, Sexton, Berryman, and Plath are its major figures. Statement III is false because confessional poetry is defined by frank, autobiographical exploration of personal distress.",
+      "topic": "beat-and-confessional",
+      "topicId": "confessional-poetry",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Literary Movements"
+    },
+    {
+      "id": "american-contemporary-set-1-e-48",
+      "question": "Match each play by Arthur Miller with its central character:\n(a) All My Sons — (i) Eddie Carbone\n(b) Death of a Salesman — (ii) John Proctor\n(c) The Crucible — (iii) Joe Keller\n(d) A View from the Bridge — (iv) Willy Loman\nChoose the correct match:",
+      "options": [
+        "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)",
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
+        "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Joe Keller is the central figure of All My Sons, Willy Loman of Death of a Salesman, John Proctor of The Crucible, and Eddie Carbone of A View from the Bridge.",
+      "topic": "arthur-miller",
+      "topicId": "arthur-miller",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-49",
+      "question": "Match each novel by Toni Morrison with its protagonist or title figure:\n(a) The Bluest Eye (1970) — (i) Sethe\n(b) Sula — (ii) Macon 'Milkman' Dead III\n(c) Song of Solomon (1977) — (iii) Pecola Breedlove\n(d) Beloved (1987) — (iv) Sula Peace\nChoose the correct match:",
+      "options": [
+        "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
+        "(a)-(i), (b)-(iv), (c)-(ii), (d)-(iii)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Pecola Breedlove is the protagonist of The Bluest Eye, Sula Peace of Sula, Macon 'Milkman' Dead III of Song of Solomon, and Sethe of Beloved.",
+      "topic": "toni-morrison",
+      "topicId": "toni-morrison",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-1-e-50",
+      "question": "Arrange the following major postwar American novels in chronological order of publication:\nI. J. D. Salinger's The Catcher in the Rye\nII. Jack Kerouac's On the Road\nIII. Thomas Pynchon's Gravity's Rainbow\nIV. Toni Morrison's Beloved\nChoose the correct sequence:",
+      "options": [
+        "II, I, III, IV",
+        "I, II, III, IV",
+        "I, III, II, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The chronological sequence is The Catcher in the Rye (1951), On the Road (1957), Gravity's Rainbow (1973), and Beloved (1987).",
+      "topic": "postmodern-and-recent",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    }
+  ]
+}

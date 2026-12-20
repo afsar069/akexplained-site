@@ -29,11 +29,17 @@ function fixture() {
     const id = session?.user.id;
     const data = {
       attempts:[{id:1, question_id:'as-e-1', is_correct:true, answered_at:new Date().toISOString(), topic_id:'t', period_id:'p'}],
-      profiles:{display_name:id},
+      profiles:{display_name:'Chosen '+id,photo_path:'portrait'},
       notifications:[{id, title:'Message for '+id}]
     };
     if (table === 'notifications') loads.push(id);
     const chain = new Proxy({}, {get(_, key) {
+      if (key === 'then' && table === 'notification_reads') return (ok, fail) => {
+        if (window.readState === 'offline') return fail(Error('offline'));
+        if (window.readState === 'error') return ok({data:null,error:{message:'Unavailable'}});
+        const data = window.readState === 'read' ? [{notification_id:id}] : [];
+        return pause(id+':reads', {data}).then(ok,fail);
+      };
       if (key === 'then') return (ok, fail) => pause(id+':'+table, {data:data[table] || [], count:0}).then(ok, fail);
       if (key === 'upsert') return rows => {
         receipts.push(rows[0].user_id);
@@ -45,8 +51,15 @@ function fixture() {
   };
   window.akAuth = {
     configured:true, session:() => pause('initial', session),
-    nameFrom:user => user.id, pictureUrl:() => '/assets/logo.png', avatarUrl:() => '/assets/logo.png',
-    client:{from, rpc:async () => ({data:null}), auth:{onAuthStateChange:cb => watchers.push(cb)}}
+    nameFrom:(user,name) => name || user.id, pictureUrl:photo => photo ? '/assets/logo.png' : '/assets/avatars/default.svg', avatarUrl:() => '/assets/logo.png',
+    client:{from, rpc:async name => {
+      if (name !== 'dashboard_progress' || !window.coverage) return {data:null};
+      const rows = ['british','world'].flatMap((group,i) =>
+        Array.from({length:coverage[i]},(_,n) => ({question_id:group+n+'-set-1-e-01',
+          priority:1,is_correct:true,answered_at:new Date().toISOString()})));
+      rows.unshift({...rows[0],priority:2,is_correct:false});
+      return {data:{runs:7,rows}};
+    }, auth:{onAuthStateChange:cb => watchers.push(cb)}}
   };
   window.AK_SUPABASE = {url:'https://fixture.invalid', publishableKey:'fixture'};
   const original = window.fetch;
@@ -60,17 +73,26 @@ function fixture() {
   };
 }
 
-async function open(route, android, delay) {
+async function open(route, android, delay, coverage) {
   const page = await browser.newPage({serviceWorkers:'block', viewport:{width:android ? 390 : 1280, height:850}});
   page.setDefaultTimeout(6000);
   page.on('pageerror', e => errors.push(route+' '+e.message));
-  await page.addInitScript(({android,delay}) => {
+  await page.addInitScript(({android,delay,coverage}) => {
+    window.coverage = coverage;
     window.delay = delay;
     if (android) sessionStorage.setItem('ak:android-package','com.akexplained.app');
-  }, {android,delay});
+  }, {android,delay,coverage});
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== site) return route.abort();
+    if (coverage && url.pathname.includes('/assets/syllabus-')) {
+      const group = url.pathname.includes('world') ? 'world' : 'british';
+      const ages = Array.from({length:group === 'world' ? 14 : 20},(_,i) => ({
+        name:group+i,slug:group+i,mcqSlug:group+i,total:1,dailyTotal:0,
+        liveSets:[{id:group+i+'-set-1',access:'free',count:1}]
+      }));
+      return route.fulfill({json:{ages,ladder:['Beginner','Reader','Scholar','Critic','Master']}});
+    }
     if (url.pathname === '/assets/auth.js') return route.fulfill({contentType:'text/javascript', body:'('+fixture+')()'});
     const path = url.pathname.endsWith('/') ? url.pathname+'index.html' : url.pathname;
     return route.fulfill({path:resolve('_site','.'+path)}).catch(() => route.abort());
@@ -91,6 +113,23 @@ async function checkCleared(page) {
   assert.equal(await page.locator('.dashtop-bell:enabled,.homebar-bell:enabled,[aria-expanded=true].dashtop-bell,[aria-expanded=true].homebar-bell').count(), 0);
 }
 try {
+  for (const android of [false,true]) {
+    for (const complete of [false,true]) {
+      const page = await open('',android,null,complete ? [20,14] : [16,13]);
+      const level = page.locator('[data-section="level"]');
+      assert.match(await level.textContent(),complete ? /mastered every age/ : /4 more ages to clear/);
+      assert.match(await page.locator('[data-section="level-world"]').textContent(),
+        complete ? /mastered every region/ : /1 more region to clear/);
+      assert.match(await page.locator('.dashkpis-6').textContent(),/7.*Quizzes taken/);
+      await page.close();
+    }
+    for (const view of ['','?view=notebook','?view=revision','?view=analytics']) {
+      const page = await open(view,android);
+      await page.locator('#dashUser img[src="/assets/logo.png"]').waitFor();
+      assert.match(await page.locator('#dashUser').textContent(),/Chosen first/);
+      await page.close();
+    }
+  }
   for (const route of ['ages/','topics/']) {
     for (const next of [null,'second']) {
       const delay = next && 'first:attempts';
@@ -147,6 +186,45 @@ try {
       assert.equal(await page.locator('.dashtop-bell .dashbell-dot').innerText(), '1');
       assert.equal(await page.getByText('Message for first').count(), 0);
     }
+    await page.close();
+  }
+  for (const android of [false,true]) {
+    const page = await open('', android);
+    await page.getByText('Message for first').waitFor({state:'attached'});
+    const counts = () => page.locator('.dashbell-dot').allTextContents();
+    // Unknown receipts must never turn all old messages into new ones.
+    await page.evaluate(() => { window.readState = 'error'; change('second'); });
+    await page.getByText('Message for second').waitFor({state:'attached'});
+    assert.deepEqual(await counts(), []);
+    await page.evaluate(() => { window.readState = 'read'; });
+    await page.locator('.dashtop-bell').click();
+    await page.getByText('Message for second').waitFor();
+    assert.deepEqual(await page.evaluate(() => receipts), []);
+    assert.deepEqual(await counts(), []);
+    // A rejected request retries automatically and restores both indicators.
+    await page.evaluate(() => { window.readState = 'offline'; change('third'); });
+    await page.getByText('Message for third').waitFor({state:'attached'});
+    assert.deepEqual(await counts(), []);
+    await page.evaluate(() => { window.readState = 'unread'; });
+    await page.locator('.dashtop-bell .dashbell-dot').waitFor();
+    assert.deepEqual(await counts(), android ? ['1','1'] : ['1']);
+    await page.locator(android ? '.homebar-bell' : '.dashtop-bell').click();
+    await page.waitForFunction(() => !document.querySelector('.dashbell-dot'));
+    assert.deepEqual(await page.evaluate(() => receipts), ['third']);
+    // Confirmed Quote Wall activity remains visible during a receipt outage.
+    await page.evaluate(() => { window.readState = 'error'; change('first'); });
+    await page.locator('.dashtop-bell .dashbell-dot').waitFor();
+    assert.deepEqual(await counts(), android ? ['3','3'] : ['3']);
+    await page.evaluate(() => {
+      window.delay = 'first:reads';
+      window.readState = 'unread';
+      dispatchEvent(new Event('online'));
+    });
+    await page.waitForFunction(() => paused('first:reads'));
+    await page.evaluate(() => { window.readState = 'read'; change('second'); });
+    await page.getByText('Message for second').waitFor({state:'attached'});
+    await resume(page, 'first:reads');
+    assert.deepEqual(await counts(), []);
     await page.close();
   }
   // A cached history entry must contain no personal rows or messages.

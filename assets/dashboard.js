@@ -320,12 +320,12 @@
       if (t >= w1Start) { s.w1.n++; if (ok) s.w1.ok++; }
       else if (t >= w2Start) { s.w2.n++; if (ok) s.w2.ok++; }
       if (!isNaN(t)) { var d = new Date(t); s.days[dayKey(d)] = true; }   // active-day set (visitor's local day)
-      // Rows arrive newest first (order by id desc), so the first time a
+      // Certified answers take precedence. For legacy-only rows the first time a
       // question_id is seen is its LATEST answer. One mark for each distinct
       // question whose latest answer is correct — every source counts (Daily,
       // British/American/Indian MCQ, PYQ, mock tests), and a question answered
       // right then wrong later earns no mark. Repeat-proof, like the level model.
-      if (r.question_id && !qseen[r.question_id]) { qseen[r.question_id] = 1; s.unique++; if (ok) s.marks++; }
+      if (!(r.priority > 1) && r.question_id && !qseen[r.question_id]) { qseen[r.question_id] = 1; s.unique++; if (ok) s.marks++; }
       bump(s.periods, r.period_id || '', ok);
       bump(s.topics, r.topic_id || '', ok);
     }
@@ -406,7 +406,7 @@
     var seen = {};
     for (var i = 0; i < rows.length; i++) {
       var qid = rows[i].question_id;
-      if (!qid || seen[qid]) continue;
+      if (!qid || seen[qid] || rows[i].priority > 1) continue;
       if (syl.paidLocked) {                // a paid set this student cannot open is left out, as in the pool
         var ps = /^(.+-set-\d+)-[emh]-\d+$/.exec(String(qid));
         if (ps && !syl.freeSetIds[ps[1]]) continue;
@@ -783,8 +783,10 @@
       var at = B.levelIdx, next = B.ladder[at + 1];
       var toNext = (at + 1) * B.perBand;                 // ages cleared needed for the next stage
       var left = Math.max(0, Math.ceil(toNext - B.cleared));
+      var remaining = B.total - B.cleared;
       var need = next
         ? 'Clear ' + left + ' more ' + (left === 1 ? unit : units) + ' to reach ' + next
+        : remaining > 0 ? remaining + ' more ' + (remaining === 1 ? unit : units) + ' to clear.'
         : 'You have mastered every ' + unit + '.';
 
       // Overall bar with the four stage boundaries at 20/40/60/80.
@@ -1400,14 +1402,6 @@
         var profile = document.getElementById('dashUser');
         if (profile) { profile.textContent = 'Log in'; profile.href = '/login/'; profile.removeAttribute('aria-label'); }
     }
-    if (release && ['notebook','revision','analytics'].includes(practice)) {
-      fillUserButton(auth.nameFrom(user, ''), '', '');
-      openPractice(root, practice, client, release, function () { return !changed; }).then(function (panel) {
-        if (changed) panel?.invalidate();
-        else analytics = panel;
-      });
-      return;
-    }
     root.innerHTML = '<p class="dashloading">Loading your progress…</p>';
     var ctx = {
       now: new Date(), rows: [], truncated: false, stats: null,
@@ -1429,6 +1423,13 @@
       }
     }, function () { /* keep the quick name */ });
 
+    if (release && ['notebook','revision','analytics'].includes(practice)) {
+      openPractice(root, practice, client, release, function () { return !changed; }).then(function (panel) {
+        if (changed) panel?.invalidate();
+        else analytics = panel;
+      });
+      return;
+    }
     ctx.periodRanks = !!(overview && view === 'main' && !rankingStaged && !user.is_anonymous);
     var pWeekly = ctx.periodRanks ? loadBoard(client, true).then(function (b) {
       if (!changed && b && b.you && Array.isArray(b.board)) ctx.weekly = b;
@@ -1445,11 +1446,22 @@
         ctx.syllabus = applyLiveCatalog(got[0], got[2], got[3]);
         ctx.syllabusWorld = applyLiveCatalog(got[1], got[2], got[3]);
       }, function () { ctx.syllabus = null; ctx.syllabusWorld = null; });
-    var pRuns = loadRuns(client, uid).then(function (n) { ctx.runs = n; }, function () { ctx.runs = null; });
+    var progress = client.rpc('dashboard_progress', {p_zone: Intl.DateTimeFormat().resolvedOptions().timeZone}).then(function (res) {
+      // Keep the existing dashboard usable during a phased migration.
+      if (res.error?.code === 'PGRST202' || (!res.error && res.data == null)) return null;
+      if (res.error || !Array.isArray(res.data.rows)) throw Error('Progress unavailable');
+      return res.data;
+    });
+    var pRuns = progress.then(function (data) {
+      return data ? data.runs : loadRuns(client, uid);
+    }).then(function (n) { ctx.runs = n; }, function () { ctx.runs = null; });
 
-    var pAttempts = loadAttempts(client, uid).then(function (r) {
+    var pAttempts = progress.then(function (data) {
+      return data ? {rows:data.rows, truncated:!!data.history, history:data.history} : loadAttempts(client, uid);
+    }).then(function (r) {
       ctx.rows = r.rows; ctx.truncated = r.truncated;
       ctx.stats = computeStats(r.rows, ctx.now);
+      if (overview && r.history) overview.applyHistory(ctx, r.history, dayKey);
       var ids = {};
       Object.keys(ctx.stats.periods).concat(Object.keys(ctx.stats.topics)).forEach(function (k) { if (k) ids[k] = 1; });
       return loadTopicNames(client, ids).then(
@@ -1464,7 +1476,7 @@
     );
 
     var pHistory = pAttempts.then(function () {
-      if (changed || !overview || !ctx.truncated || view !== 'main') return;
+      if (changed || !overview || ctx.history || !ctx.truncated || view !== 'main') return;
       return client.rpc('dashboard_activity_history', {p_zone: Intl.DateTimeFormat().resolvedOptions().timeZone})
         .then(function (res) {
           if (!changed && !res.error && Array.isArray(res.data) && res.data.length)

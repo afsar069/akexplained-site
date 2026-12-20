@@ -15,10 +15,18 @@ on:
       - 'assets/dashboard.css'
       - 'assets/dashboard-overview.css'
       - 'assets/account-menu.js'
+      - 'assets/last-result.js'
+      - 'assets/saved-result.js'
+      - 'dashboard/last-result/**'
+      - 'tools/test-last-account-result.mjs'
+      - 'tools/test-last-result.cjs'
+      - 'eleventy.config.js'
       - 'assets/study-tools.js'
       - 'dashboard/index.html'
       - 'tools/test-dashboard-header.mjs'
       - 'tools/test-dashboard-session.mjs'
+      - 'tools/test-dashboard-progress.mjs'
+      - 'supabase/migrations/20261218090000_dashboard_progress.sql'
       - 'assets/quote-wall-client.mjs'
       - 'supabase/migrations/20261217104000_shared_literature_levels.sql'
       - 'tools/publisher/test-profile-levels.mjs'
@@ -64,7 +72,10 @@ jobs:
           node --check tools/adaptive-tracking/phase6-notebook-ui.mjs
           node tools/adaptive-tracking/notebook-paper-browser.test.mjs
           node tools/test-dashboard-header.mjs
+          node tools/test-dashboard-progress.mjs
           node tools/test-dashboard-session.mjs
+          node tools/test-last-account-result.mjs
+          CHROMIUM_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")" node tools/test-last-result.cjs
           node tools/clear-progress-browser.test.mjs
           node --check assets/announce-bar.js
           node tools/announcement-bar-browser.test.mjs
