@@ -150,3 +150,11 @@ body:has(#arWriter.focused){overflow:hidden}
   .block-row {flex-wrap:wrap;border-bottom:1px solid var(--border)}
   .block-row label {flex-basis:100%}
 }
+
+/* Keep room to type when the phone is turned sideways. */
+@media (max-height:480px) {
+  #arWriter.focused #arTools {flex-wrap:nowrap;overflow-x:auto;flex:none;padding:4px 8px}
+  #arWriter.focused #arTools > * {flex:none;white-space:nowrap}
+  #arWriter.focused :is(.writer-head,.writer-foot) {padding:4px 8px;gap:4px}
+  #arWriter.focused #arCount {display:none}
+}

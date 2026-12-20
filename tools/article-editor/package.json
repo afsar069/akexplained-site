@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node check.mjs && node browser.cjs && node images.test.cjs && node drafts.test.cjs && node blocks.test.cjs"
+    "test": "node check.mjs && node browser.cjs && node images.test.cjs && node drafts.test.cjs && node blocks.test.cjs && node compatibility.test.cjs"
   },
   "dependencies": {
     "dompurify": "3.5.1",
