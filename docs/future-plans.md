@@ -2,7 +2,7 @@
 
 ## Admin home redesign
 
-Built and tested on `design/admin-home` at `0d7a6d37`. Hero removed from Admin home, upload groups collapse and article shortcuts come first among tool cards. No production change. Next, review and merge only with owner approval. [Checks](accounts-status.md#compact-admin-home).
+Built and tested on `design/admin-home` at `0d7a6d37`. Hero removed from Admin home, upload groups collapse and article shortcuts come first among tool cards. Live via [PR #434](https://github.com/afsar069/akexplained-site/pull/434) at `a89ff52f`. Cloudflare production verified. [Checks](accounts-status.md#compact-admin-home).
 
 ## Admin article editor • Live
 
