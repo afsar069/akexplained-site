@@ -2731,3 +2731,7 @@ count, not which questions, not email, not timing), and how to stay off.
    failed read leaves the built pool alone.
 - Tested: 9 new Playwright checks (pool unchanged / set drafted / set published / read fails / another age
   untouched / both hub reads ask for live rows) and the earlier 37 + 23 + 23 checks still green.
+
+## Compact Admin home
+
+Branch `design/admin-home`, implementation [0d7a6d37](https://github.com/afsar069/akexplained-site/commit/0d7a6d37). The home template `admin/index.njk` and page-only `assets/admin-home.css` replace the illustrated header and long navigation with a plain heading, All tools menu, expandable upload groups and ten tool cards. Direct paper and MCQ upload links remain in All tools. No changes to permissions, data, public pages or the editor. Local Eleventy wrote 1,680 files and 159,777 internal references resolved. Chromium with mocked accounts checked guest hiding, owner access, menu and four expandable groups, 20 rows, 40 options and no overflow at widths 320, 390, 980 and 1360. No production release. Merge after owner approval.
