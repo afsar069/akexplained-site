@@ -3,7 +3,7 @@ import {schema as basic, MarkdownParser, MarkdownSerializer, defaultMarkdownPars
 import purify from 'dompurify'
 
 export const clean = html => purify.sanitize(html, {
-  ALLOWED_TAGS: 'p br em i strong b u s del h2 h3 h4 h5 h6 blockquote a ul ol li hr pre code table thead tbody tr td th figure figcaption picture img source span sup sub'.split(' '),
+  ALLOWED_TAGS: 'aside cite p br em i strong b u s del h2 h3 h4 h5 h6 blockquote a ul ol li hr pre code table thead tbody tr td th figure figcaption picture img source span sup sub'.split(' '),
   ALLOWED_ATTR: 'href title class alt src srcset loading width height decoding start media sizes type'.split(' '),
   ALLOW_DATA_ATTR: false
 })
@@ -19,6 +19,15 @@ export const schema = new Schema({
     table: {group:'block', content:'row+', isolating:true, toDOM: () => ['table', ['tbody', 0]]},
     row: {content:'header+ | cell+', toDOM: () => ['tr', 0]},
     header: cell('th'), cell: cell('td'),
+    study: {
+      group:'block', atom:true, attrs:{html:{}},
+      toDOM(node) {
+        const box = document.createElement('div')
+        box.className = 'writer-study'
+        box.innerHTML = clean(node.attrs.html)
+        return box
+      }
+    },
     figure: {
       group:'block', atom:true, attrs:{html:{}},
       toDOM(node) {
@@ -41,6 +50,7 @@ const rules = {
   table: {block:'table'}, tr: {block:'row'}, thead: {ignore:true}, tbody: {ignore:true},
   th: cellRule('header'), td: cellRule('cell'),
   s: {mark:'strike'}, u: {mark:'underline'},
+  study_block: {node:'study',getAttrs: token => ({html:token.content.trimEnd()})},
   html_block: {node:'figure', getAttrs(token) {
     if (!/^<figure\b[^>]*>[\s\S]*<\/figure>\s*$/i.test(token.content)) throw Error('Unsupported HTML block')
     return {html: token.content.trimEnd()}
@@ -53,6 +63,8 @@ const parser = new MarkdownParser(schema, {
     if (env.references) throw Error('Reference links require source editing')
     env.blocks = tokens.filter(t => t.level === 0 && t.map && t.nesting >= 0)
     for (const token of tokens) {
+      if (token.type === 'html_block' && /^<aside class="ak-study ak-study--[a-z]+">[\s\S]*<\/aside>\s*$/.test(token.content))
+        token.type = 'study_block'
       for (const child of token.children || []) {
         if (child.type !== 'html_inline') continue
         const tag = /^<(\/?)(u|strong|em|s)>$/i.exec(child.content)
@@ -85,6 +97,7 @@ const htmlMark = tag => ({open:'<' + tag + '>', close:'</' + tag + '>', mixable:
 const makeWriter = extra => new MarkdownSerializer({
   ...defaultMarkdownSerializer.nodes,
   table,
+  study(state, node) { state.write(node.attrs.html); state.closeBlock(node) },
   figure(state, node) { state.write(node.attrs.html); state.closeBlock(node) }
 }, {
   ...defaultMarkdownSerializer.marks,

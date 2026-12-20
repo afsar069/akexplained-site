@@ -214,11 +214,14 @@ export function imageManager(getView, getApi, status) {
     }
   }
 
-  function open() {
+  function open(beside=false) {
     selected = getView().state.selection
     current = selected.node && unpack(selected.node.attrs.html)
     if (selected.node && !current) return status('This figure is a diagram or uses a custom layout.',true)
     form.reset()
+    el('arBesideRow').hidden = !beside
+    el('arBeside').required = beside
+    layout.querySelector('[value="full"]').disabled = beside
     el('arPictureTitle').textContent = current ? 'Edit image' : 'Insert image'
     el('arChoose').textContent = current ? 'Replace picture' : 'Choose picture'
     el('arAlt').value = current?.img.alt || ''
@@ -226,7 +229,7 @@ export function imageManager(getView, getApi, status) {
     el('arOldCredit').textContent = current?.original || ''
     for (const key of keys) el('ar'+key).value = current?.values[key] || ''
     el('arCredits').open = !!current && keys.some(key => current.values[key])
-    layout.value = current?.layout || 'full'
+    layout.value = beside ? 'right' : current?.layout || 'full'
     layout.onchange()
     el('arRemovePhoto').hidden = !current
     file.required = !current
@@ -238,7 +241,12 @@ export function imageManager(getView, getApi, status) {
   function finish(node) {
     const view = getView()
     const tr = closeHistory(view.state.tr.setSelection(selected))
-    if (node) tr.replaceSelectionWith(node)
+    if (node && el('arBeside').required) {
+      const text = el('arBeside').value.trim()
+      if (!text) throw Error('Enter the text to place beside the picture.')
+      const paragraphs = text.split(/\n+/).filter(line=>line.trim()).map(line=>schema.nodes.paragraph.create(null,schema.text(line.trim())))
+      tr.replaceWith(selected.from,selected.to,[node,...paragraphs])
+    } else if (node) tr.replaceSelectionWith(node)
     else tr.deleteSelection()
     view.dispatch(tr.scrollIntoView())
     view.dispatch(closeHistory(view.state.tr))

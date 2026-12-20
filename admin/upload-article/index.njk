@@ -15,6 +15,7 @@ permalink: /admin/upload-article/index.html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/article-editor.css">
+<link rel="stylesheet" href="/assets/study-blocks.css">
 </head>
 <body data-admin="article">
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +106,30 @@ permalink: /admin/upload-article/index.html
         </div>
       </form>
     </dialog>
+    <dialog id="blockDialog" class="pic-dialog" aria-labelledby="blockHeading">
+      <form>
+        <header><h2 id="blockHeading">Study blocks</h2><button type="button" id="blockCancel">Cancel</button></header>
+        <div id="blockChoices"></div>
+        <div id="blockForm" hidden>
+          <div id="blockFields"></div>
+          <button type="button" id="blockAdd">Add row</button>
+          <p class="small">Preview</p>
+          <div class="article" id="blockPreview"></div>
+          <p role="alert" id="blockError"></p>
+        </div>
+        <footer hidden>
+          <button type="button" id="blockRemove">Remove block</button>
+          <button type="submit" class="btn" id="blockSave">Insert block</button>
+        </footer>
+      </form>
+    </dialog>
+    <template id="blockNotes">
+      {% for note in notesIndex %}<option value="{{ note.url }}">{{ note.title }}</option>{% endfor %}
+    </template>
+    <template id="blockQuizzes">
+      <option value="/quizzes/mcq/">All MCQ practice</option>
+      {% for row in mcqLiveSets %}<option value="/quizzes/mcq/{{ row.age.slug }}/set-{{ row.set.n }}/">{{ row.age.name }} · Set {{ row.set.n }} · {{ row.set.title }}</option>{% endfor %}
+    </template>
     <dialog id="arGallery" class="pic-dialog" aria-labelledby="galleryTitle">
       <header><h2 id="galleryTitle">Article images</h2><button type="button" id="arGalleryClose">Close</button></header>
       <p class="small">Choose an image to edit it. To add one, place the cursor in the article and choose Image in the toolbar.</p>
@@ -135,6 +160,7 @@ permalink: /admin/upload-article/index.html
             <p class="small" id="arLayoutHint"></p>
           </div>
           <div class="pic-fields">
+            <label class="field" id="arBesideRow" hidden>Text beside the picture<textarea id="arBeside" rows="3"></textarea></label>
             <label class="field">Alt text<textarea id="arAlt" rows="2" required placeholder="Describe what the picture shows"></textarea></label>
             <label class="field">Caption<textarea rows="2" id="arCaption" placeholder="Text below the picture"></textarea></label>
             <details id="arCredits">

@@ -129,3 +129,24 @@ body:has(#arWriter.focused){overflow:hidden}
 .draft-row {border-top:1px solid var(--border);padding:14px 0}
 .draft-row small {display:block;color:var(--body);margin-top:4px}
 @media(max-width:520px){#draftStatus,.draft-row div {flex-basis:100%}#draftBar {padding:6px 10px;gap:5px}}
+#blockDialog {width:min(670px,95vw)}
+#blockChoices:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px}
+#blockChoices button {display:flex;align-items:center;text-align:left;gap:12px;padding:16px;border:1px solid var(--border);border-radius:10px;color:var(--ink)}
+#blockChoices button:hover {background:var(--teal-soft);border-color:var(--teal)}
+#blockChoices svg {color:var(--teal);flex:none}
+#blockForm {padding:18px 22px}
+#blockPreview .ak-study {margin:8px 0}
+#blockRemove,#blockError {color:#9a3021}
+#blockSave {margin-left:auto}
+.block-row {display:flex;gap:8px;align-items:center}
+.block-row label {flex:1;min-width:0}
+.block-row label:nth-of-type(2) {flex:2}
+.writer-study {cursor:pointer}
+.writer-study:hover {outline:2px solid var(--teal)}
+@media(max-width:600px){
+  #blockChoices:not([hidden]) {grid-template-columns:1fr;padding:12px;gap:6px}
+  #blockChoices button {padding:10px}
+  #blockForm {padding:12px}
+  .block-row {flex-wrap:wrap;border-bottom:1px solid var(--border)}
+  .block-row label {flex-basis:100%}
+}

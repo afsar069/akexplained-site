@@ -5,7 +5,8 @@ import {keymap} from 'prosemirror-keymap'
 import {gapCursor} from 'prosemirror-gapcursor'
 import {baseKeymap, toggleMark, setBlockType, wrapIn, lift} from 'prosemirror-commands'
 import {splitListItem, liftListItem, wrapInList, sinkListItem} from 'prosemirror-schema-list'
-import {createElement, Bold, Italic, Underline, Strikethrough, Undo2, Redo2, Link, Unlink, List, ListOrdered, Quote, Image, Table, RemoveFormatting} from 'lucide'
+import {createElement, Bold, Italic, Underline, Strikethrough, Undo2, Redo2, Link, Unlink, List, ListOrdered, Quote, Image, PanelsTopLeft, Table, RemoveFormatting} from 'lucide'
+import {studyBlocks} from './blocks.js'
 import {imageManager} from './images.js'
 import {schema, clean, openBody, readField, updateFields} from './format.js'
 
@@ -16,6 +17,8 @@ const title = el('arTitle'), desc = el('arDesc'), outline = el('arOutline')
 const controls = []
 let view, model, header, api, timer
 const images = imageManager(() => view, () => api, status)
+
+const blocks = studyBlocks(() => view, images)
 
 function status(text, error = false) {
   el('arStatus').textContent = text
@@ -43,7 +46,9 @@ window.addEventListener('resize', () => { if (view) resize() })
 function refresh() {
   images.refresh()
   const {doc} = view.state
-  const count = doc.textBetween(0, doc.content.size, ' ').match(/\S+/g)?.length || 0
+  const count = doc.textBetween(0, doc.content.size, ' ', node =>
+    node.type === nodes.study ? ' '+node.attrs.html.replace(/<[^>]*>/g,' ')+' ' : ''
+  ).match(/\S+/g)?.length || 0
   el('arCount').textContent = count.toLocaleString() + (count === 1 ? ' word' : ' words')
   outline.replaceChildren(new Option('Jump to section', ''), new Option('Article title', 'title'))
   doc.forEach((node, pos) => {
@@ -175,6 +180,7 @@ button('Remove link',Unlink,(state,dispatch) => {
   if (dispatch) dispatch(state.tr.removeMark(from,to,marks.link))
   return true
 })
+button('Study blocks',PanelsTopLeft,blocks.command,null,'Blocks')
 button('Insert picture',Image,insert('image'),null,'Image')
 button('Insert table',Table,(state,dispatch) => {
   if (!state.selection.empty || inside(nodes.table) || inside(nodes.list_item) || inside(nodes.blockquote)) return false
@@ -290,7 +296,7 @@ function load(content, read, callbacks) {
     el('arWriter').hidden = false
     view = new EditorView(el('arCanvas'),{
       state,attributes:{class:'article article--notes',role:'textbox','aria-label':'Article body','aria-multiline':'true',spellcheck:'true'},
-      handleClickOn: images.click,
+      handleClickOn: (...args) => blocks.click(...args) || images.click(...args),
       nodeViews:{figure(node) {
         const dom = nodes.figure.spec.toDOM(node)
         pictures(dom)
