@@ -1,0 +1,102 @@
+#dqBody {
+  margin: 24px auto 64px;
+  max-width: 1060px;
+  overflow-wrap: anywhere;
+  color: #223b36;
+}
+#dqBody :is(nav, .row, #dqStats) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#dqBody :is(button, select, input, textarea) {
+  font: inherit;
+  padding: 10px 14px;
+  max-width: 100%;
+  border: 1px solid #afc4bc;
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+}
+#dqBody button {
+  cursor: pointer;
+  color: white;
+  background: #176357;
+  border-color: transparent;
+  font-weight: 600;
+}
+#dqBody button:hover,
+#dqTabs button[aria-pressed="true"] {
+  background: #f3ca82;
+  color: #203730;
+}
+#dqBody .remove {
+  background: #923927;
+}
+#dqBody button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#dqBody :is(article, dialog, .stat) {
+  padding: 18px;
+  background: white;
+  border: 1px solid #dcded7;
+  margin: 12px 0;
+  border-radius: 15px;
+}
+#dqBody .stat {
+  flex: 1;
+  min-width: 130px;
+}
+#dqStats b {
+  display: block;
+  color: #176357;
+  font: 32px Georgia;
+}
+#dqBody .grow {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+#dqBody :is(label, textarea) {
+  display: block;
+  margin: 10px 0;
+}
+#dqBody textarea {
+  min-height: 90px;
+  width: 100%;
+}
+#dqBody .answer {
+  width: 85%;
+}
+#dqBody dialog {
+  width: min(650px, 95vw);
+  margin: auto;
+  color: inherit;
+}
+#dqBody dialog::backdrop {
+  background: #102c28aa;
+}
+#dqBody summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+#dqBody p {
+  margin: 8px 0;
+}
+#dqStatus {
+  color: #903b1c;
+  font-weight: 600;
+}
+#dqBody .right {
+  color: #176357;
+  font-weight: bold;
+}
+#dqBody .before {
+  background: #fff3e8;
+  padding: 12px;
+}
+#dqBody .after {
+  background: #eef8f3;
+  padding: 12px;
+}

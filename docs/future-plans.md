@@ -848,3 +848,7 @@ GitHub re-audit: main unchanged at 4609f5fb0ca5a3a934c9b1af3ceab06976c45de9; las
 ### Phase 11 post-unmount readback — 2026-12-12
 
 Both sealed backup trees and manifest hash equality passed by inference from the verification script reaching its final evidence readback. Report and SHA-256 inventory readable; local RECOVERY-PROCEDURE.md missing and combined final marker not emitted. Recovery sequence remains in technical report. Owner confirmed V: unmounted; no further force error reported. R: integrity not checked. Next reconcile remaining Gate A scope and prepare actual isolated Android adaptive UI interruption/reconnect plus final catalogue and rollback review. No repeated database restore, production change, main merge or additional paid resources. P11 OPEN. [Technical report](adaptive-tracking-phase11.md) · [Acceptance checklist](phase11-final-acceptance.md).
+
+### Daily Quiz Manager on feature/daily-quiz-manager
+
+The four requested workflows are implemented and tested locally against the 40 public banks. The existing admin URL stays the same. See [Daily Quiz Manager](daily-quiz-manager.md) for the release sequence and validation. The site and publishing function require coordinated release (owner approved). No live content changed. No history panel or new storage service is planned.

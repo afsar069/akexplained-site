@@ -1,0 +1,120 @@
+---
+pagination:
+  data: dailyBanks.sets
+  size: 1
+  alias: quiz
+permalink: "/quizzes/daily/{{ quiz.bankId }}/index.html"
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ quiz.period | escape }} • {{ quiz.level | capitalize }} | AK Explained</title>
+<meta name="description" content="Free {{ quiz.subject | escape }} practice with instant answers.">
+<link rel="canonical" href="https://akexplained.com{{ quiz.hub }}">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"></header>
+<main id="main" class="daily-quiz">
+<section class="pagehead pagehead-practice"><div class="wrap">
+<p class="eyebrow">{{ quiz.group | escape }} · {{ quiz.subject | escape }}</p>
+<h1>{{ quiz.period | escape }}</h1>
+</div></section>
+<div class="wrap iq-body">
+  <div class="iq-grid">
+
+    <!-- ====== THE QUIZ: set up, play, result (assets/instant.js) ======
+         Start works with the default count. -->
+    <div class="iq-main" data-iq data-local-only data-levels="{{ quiz.level }}" data-bank="{{ quiz.bankId }}" data-max="{{ quiz.count }}" data-src="/assets/instant/{{ quiz.file }}" data-back="/quizzes/daily/">
+
+      <noscript><p class="iq-card iq-nojs">This quiz needs JavaScript. Please turn it on in your browser and open the page again.</p></noscript>
+
+      <!-- ---- 1. SET UP ---- -->
+      <section id="iqSetup" class="iq-card" aria-labelledby="iqSetupTitle">
+        <h2 id="iqSetupTitle">Set Up Your Quiz</h2>
+
+        <div id="iqResume" class="iq-resume" hidden>
+          <p id="iqResumeTxt"></p>
+          <div class="iq-resume-btns">
+            <button type="button" class="iq-btn iq-btn-small" id="iqResumeGo">Continue</button>
+            <button type="button" class="iq-btn iq-btn-ghost iq-btn-small" id="iqResumeDrop">Start a new one</button>
+          </div>
+        </div>
+
+        <p class="iq-legend">{{ quiz.level | capitalize }} · {{ quiz.count }} question{% if quiz.count != 1 %}s{% endif %}</p>
+        <div class="iq-field">
+          <label class="iq-legend" for="iqCount">Number of questions</label>
+          <div class="iq-count">
+            <button type="button" class="iq-step" id="iqMinus" aria-label="One question fewer">&minus;</button>
+            <input id="iqCount" type="number" inputmode="numeric" min="1" max="{{ quiz.count }}" step="1" value="{{ 10 if quiz.count > 10 else quiz.count }}" aria-describedby="iqHint">
+            <button type="button" class="iq-step" id="iqPlus" aria-label="One question more">+</button>
+          </div>
+          <div class="iq-chips" role="group" aria-label="Quick choices">
+            <button type="button" class="mcq-chip" data-n="10" aria-pressed="true">10</button>
+            <button type="button" class="mcq-chip" data-n="20" aria-pressed="false">20</button>
+            <button type="button" class="mcq-chip" data-n="30" aria-pressed="false">30</button>
+            <button type="button" class="mcq-chip" data-n="40" aria-pressed="false">40</button>
+            <button type="button" class="mcq-chip" data-n="50" aria-pressed="false">50</button>
+          </div>
+          <p class="iq-hint" id="iqHint">Choose any number from 1 to {{ quiz.count }}.</p>
+        </div>
+
+        <p class="iq-loaderr" id="iqLoadErr" role="alert" hidden>The questions could not be loaded. Check your connection and try again.</p>
+
+        <div class="iq-startrow">
+          <p class="iq-sum" id="iqSum" aria-live="polite">{{ quiz.level | capitalize }}</p>
+          <button type="button" class="iq-btn" id="iqStart">Start Quiz &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ---- 2. PLAY ---- -->
+      <section id="iqPlay" class="iq-card" aria-label="Quiz" hidden>
+        <div class="iq-top">
+          <span class="iq-meta" id="iqMeta"></span>
+          <span class="iq-score" id="iqScore"></span>
+        </div>
+        <div class="iq-bar" aria-hidden="true"><i id="iqBar"></i></div>
+        <h2 class="iq-q" id="iqQ" tabindex="-1"></h2>
+        <ul class="iq-opts" id="iqOpts"></ul>
+        <p class="iq-keys">Tip: you can also press A, B, C or D.</p>
+        <div class="iq-fb" id="iqFb" role="status" aria-live="polite" hidden>
+          <b id="iqVerdict"></b>
+          <p id="iqRight"></p>
+          <p id="iqWhy"></p>
+        </div>
+        <div class="iq-nav">
+          <button type="button" class="iq-btn iq-btn-ghost iq-btn-small" id="iqStop">Stop and see result</button>
+          <button type="button" class="iq-btn" id="iqNext" hidden>Next question &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ---- 3. RESULT ---- -->
+      <section id="iqResult" class="iq-card" aria-labelledby="iqRHead" hidden>
+        <h2 id="iqRHead" tabindex="-1">Your Result</h2>
+        <p class="iq-big"><b id="iqRRight">0</b> <span>out of</span> <b id="iqRTotal">0</b></p>
+        <p class="iq-pct" id="iqRPct"></p>
+        <p id="iqRNote"></p>
+        <p class="iq-seen" id="iqRSeen"></p>
+        <div class="iq-actions">
+          <button type="button" class="iq-btn" id="iqAgain">Try again</button>
+          <button type="button" class="iq-btn iq-btn-ghost" id="iqChange">Change number</button>
+          <a class="iq-btn iq-btn-ghost" href="/quizzes/daily/">Back to Daily Quiz</a>
+        </div>
+        <div class="iq-missed" id="iqRMissed"></div>
+      </section>
+
+    </div>
+
+<aside class="iq-aside">
+<h2>About this quiz</h2>
+<p>Choose how many questions to try. Each answer appears as you go. Progress stays in this browser.</p>
+<a href="/quizzes/daily/">All Daily quizzes</a>
+</aside></div></div>
+</main>
+<footer class="site-footer"></footer>
+<script src="/assets/nav.js" defer></script>
+<script src="/assets/instant.js" defer></script>
+</body></html>

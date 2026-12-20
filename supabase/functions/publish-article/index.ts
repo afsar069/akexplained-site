@@ -6,7 +6,7 @@
 //   * /admin/upload-article/ se aaya markdown notes/<slug>/index.md par, aur uski tasveerein assets/ me.
 //   * /admin/upload-mcq/ se aayi FREE MCQ set ki file(s) assets/questions/<setId>-<level>.json par.
 //   * /admin/upload-daily/ se aayi Daily quiz ki file assets/instant/<period>-<level>.json par —
-//     sirf us file par jo pehle se maujood hai (naya bank page ka text bhi maangta hai, rule 8).
+//     New public sets get their own page when Eleventy builds.
 // Cloudflare Pages `main` ko dekhta hai, isliye likhne ke 2-3 minute baad page asli static page ban kar
 // live ho jata hai — Google ke liye indexable. (MCQ ka LOGIN paper database se turant khulta hai: wo
 // is page ka kaam nahi, uske sawal repo me kabhi nahi jate. CLAUDE.md rule 15, 17, 24.)
@@ -15,14 +15,13 @@
 //   "read"              ek published article ka text wapas (sudharne ke liye)
 //   "publish" / "update"   new article / revision-checked update, with pictures
 //   "publish-questions" ek free MCQ set ki file(s)
-//   "publish-daily"     ek chal rahe Daily quiz ki nayi file
+//   "publish-daily"     create or update one public bank
 // Asli jaanch YAHAN hoti hai (browser ka code bypass ho sakta hai):
 //   1. token valid hai? (getUser)   2. us login ka row public.paper_admins me hai?
 //   3. article: folder, slug, front matter, <script>, 400 KB; tasveer: /assets/....webp, 200 KB, 10 tak
 //   4. free MCQ: set registry me PLAN hai aur FREE hai, har question ke 4 option, sahi jawab, explanation
 //      aur asli topicId/periodId (master taxonomy repo se padhi jati hai)
-//   5. Daily: file pehle se hai, bankId/period/level wahi, rev aage, ids jami hui (koi id gayab nahi,
-//      prefix wahi), 4 ya 2 option (True/False), aur jo reasons site par hain wo kho na jaayein
+//   5. Daily: validate destination, revision, ID allocation, explicit removals and tags.
 //
 // Secret (Supabase -> Edge Functions -> Secrets me owner khud daalta hai, repo me kabhi nahi):
 //   ARTICLE_REPO_TOKEN   = GitHub fine-grained token, sirf isi repo par, Contents: read & write
@@ -200,46 +199,34 @@ function checkQuestions(
   return null;
 }
 
-/* ---------- Daily (Quick) quiz (owner, 2026-11-27) ----------
-   Daily quiz ki file bhi PUBLIC hai: assets/instant/<period>-<level>.json (rule 8).
-   Yahan ka kaam **naya bank banana nahi** — site par 40 bank pehle se hain, aur naya bank apne page
-   ka text aur buttons bhi maangta hai (Claude ka kaam). Isliye sirf us file par likha jata hai jo
-   pehle se maujood hai, aur uska bankId/period/level badla nahi ja sakta.
-
-   Sabse badi baat: **ids jami hui hain** (rule 8 aur 12). Student ka saved progress question ki id
-   par tika hai, isliye koi purani id gayab nahi ho sakti aur prefix wahi rehta hai. Prefix file ki
-   apni ids se padha jata hai, likha nahi gaya — taaki ye code rule 8 ki table se kabhi na bhatke. */
-const DAILY_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*-(easy|hard)\.json$/;
-
-// "ac-e-01" -> "ac-e-"
-function idPrefix(ids: string[]): string {
-  if (!ids.length) return "";
-  const m = ids[0].match(/^(.*-)\d+$/);
-  if (!m) return "";
-  const p = m[1];
-  return ids.every((id) => id.startsWith(p)) ? p : "";
-}
+// Only public Daily banks. Generated sets have a separate namespace.
+const DAILY_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*-(easy|medium|hard)\.json$/;
 
 function checkDaily(
-  next: Record<string, unknown>, now: Record<string, unknown>,
+  next: Record<string, unknown>,
+  now: Record<string, unknown>,
+  removed: unknown,
   tags: { ids: Set<string>; periods: Set<string> },
 ): string | null {
-  for (const key of ["bankId", "period", "level"]) {
+  for (const key of ["bankId", "period", "level", "destination"]) {
     if (String(next[key] ?? "") !== String(now[key] ?? "")) {
       return "the file says it is another quiz (" + key + ").";
     }
   }
   const rev = Number(next.rev);
-  const revNow = Number(now.rev) || 1;
-  if (!Number.isInteger(rev) || rev <= revNow) {
-    return "its revision number must be above " + revNow + ", so readers' browsers pick up the new questions.";
-  }
+  if (rev !== Number(now.rev) + 1 || next.rev !== rev) return "the quiz changed. Reload before publishing.";
   const qs = next.questions;
   if (!Array.isArray(qs) || !qs.length) return "it has no questions.";
 
   const oldQs = (Array.isArray(now.questions) ? now.questions : []) as Record<string, unknown>[];
   const oldIds = oldQs.map((q) => String((q || {}).id ?? "")).filter(Boolean);
-  const prefix = idPrefix(oldIds);
+  const prefix = oldIds.length
+    ? oldIds[0].replace(/\d+$/, "")
+    : now.bankId + "-" + String(now.level)[0] + "-";
+  const previous = new Map(oldQs.map((q) => [q.id, q]));
+  let nextNumber =
+    Number(now.nextNumber) || 1 + Math.max(0, ...oldIds.map((id) => Number(id.slice(prefix.length))));
+  const stems = new Set<string>();
   const everyReason = oldQs.length > 0 && oldQs.every((q) => String((q || {}).explanation ?? "").trim());
 
   const seen = new Set<string>();
@@ -249,6 +236,21 @@ function checkDaily(
     const where = "question " + (i + 1) + ": ";
     const id = String(q.id ?? "");
     if (!id) return where + "it has no id.";
+    if (
+      typeof q.id !== "string" ||
+      typeof q.question !== "string" ||
+      (q.explanation != null && typeof q.explanation !== "string") ||
+      typeof q.topicId !== "string" ||
+      (q.periodId != null && typeof q.periodId !== "string")
+    )
+      return where + "invalid text or tag.";
+    if (!previous.has(id) && id !== prefix + String(nextNumber++).padStart(2, "0"))
+      return where + "unexpected new ID.";
+    if (String(previous.get(id)?.explanation || "").trim() && !q.explanation?.trim())
+      return where + "keep the existing explanation or correct it.";
+    const stem = q.question.trim().toLowerCase().replace(/\s+/g, " ");
+    if (stems.has(stem)) return where + "duplicate question.";
+    stems.add(stem);
     if (prefix && !id.startsWith(prefix)) return where + 'its id "' + id + '" does not belong to this quiz.';
     if (seen.has(id)) return where + 'the id "' + id + '" is in this file twice.';
     seen.add(id);
@@ -257,9 +259,12 @@ function checkDaily(
     if (!Array.isArray(opts) || (opts.length !== 4 && opts.length !== 2)) {
       return where + "a question needs four options, or two for a True / False question.";
     }
+    if (opts.some((o) => typeof o !== "string") || typeof q.correct_option_id !== "number")
+      return where + "invalid options or answer.";
     const clean = opts.map((o) => String(o ?? "").trim());
     if (clean.some((o) => !o)) return where + "one of its options is empty.";
-    if (new Set(clean).size !== clean.length) return where + "two of its options are the same.";
+    if (new Set(clean.map((o) => o.toLowerCase().replace(/\s+/g, " "))).size !== clean.length)
+      return where + "two of its options are the same.";
     const right = Number(q.correct_option_id);
     if (!Number.isInteger(right) || right < 0 || right >= clean.length) {
       return where + "the right option is not marked 0 to " + (clean.length - 1) + ".";
@@ -273,14 +278,19 @@ function checkDaily(
   }
 
   const missing = oldIds.filter((id) => !seen.has(id));
-  if (missing.length) {
-    return missing.length + " question" + (missing.length === 1 ? "" : "s") + " on the website " +
-      (missing.length === 1 ? "is" : "are") + " not in this file (" + missing.slice(0, 5).join(", ") +
-      (missing.length > 5 ? ", and more" : "") + "). Ids are never taken away: students' saved answers hang on them.";
+  if (!Array.isArray(removed) || JSON.stringify(missing.sort()) !== JSON.stringify(removed.slice().sort())) {
+    return "confirm each removed or replaced question.";
   }
+  if (JSON.stringify(qs) === JSON.stringify(oldQs)) return "no changes.";
+  // Never allocate an old ID again, even when the last question was removed.
+  next.nextNumber = nextNumber;
   if (everyReason && noReason > 0) {
-    return noReason + " question" + (noReason === 1 ? " has" : "s have") +
-      " no reason, but every question on this quiz has one today. Readers would stop seeing it.";
+    return (
+      noReason +
+      " question" +
+      (noReason === 1 ? " has" : "s have") +
+      " no reason, but every question on this quiz has one today. Readers would stop seeing it."
+    );
   }
   return null;
 }
@@ -476,62 +486,129 @@ Deno.serve(async (req: Request) => {
     }, 200, origin);
   }
 
-  // PUBLISH-DAILY: ek chal rahe Daily quiz ki nayi file assets/instant/ me (owner, 2026-11-27).
-  // Sirf us file par likha ja sakta hai jo pehle se hai — isliye "file nahi mili" ka matlab hai
-  // naya bank, jo page ka text bhi maangta hai (rule 8), aur wo yahan se nahi hota.
   if (action === "publish-daily") {
-    const file = String(body.file ?? "").trim().toLowerCase();
-    if (!DAILY_FILE.test(file)) return json({ error: "That is not a Daily quiz file this page can use." }, 400, origin);
+    const file = String(body.file ?? "")
+      .trim()
+      .toLowerCase();
+    if (!DAILY_FILE.test(file))
+      return json({ error: "That is not a Daily quiz file this page can use." }, 400, origin);
     const text = String(body.text ?? "");
     if (new TextEncoder().encode(text).length > MAX_BYTES) {
       return json({ error: "This file is too big. The limit is 400 KB." }, 400, origin);
     }
     let next: Record<string, unknown>;
-    try { next = JSON.parse(text); } catch { return json({ error: "This is not a question file this page can read." }, 400, origin); }
+    try {
+      next = JSON.parse(text);
+    } catch {
+      return json({ error: "This is not a question file this page can read." }, 400, origin);
+    }
 
     const path = "assets/instant/" + file;
     const has = await gh("/repos/" + REPO + "/contents/" + path + "?ref=" + BRANCH, repoToken);
-    if (has.status === 404) {
-      return json({
-        error: "There is no Daily quiz with that file on the website. This page can only correct a quiz that is already there; a new one needs its page written first.",
-      }, 404, origin);
-    }
-    if (!has.ok || typeof has.data.content !== "string" || typeof has.data.sha !== "string") {
-      const msg = typeof has.data.message === "string" ? has.data.message : "";
-      return json({ error: "Could not read the quiz on the website (" + has.status + "). " + msg + " Nothing was saved." }, 502, origin);
-    }
+    if (!next || typeof next !== "object" || Array.isArray(next))
+      return json({ error: "Invalid bank." }, 400, origin);
+    const creating = body.create === true;
     let now: Record<string, unknown>;
-    try { now = JSON.parse(fromBase64(has.data.content as string)); } catch {
-      return json({ error: "The quiz on the website could not be read. Nothing was saved." }, 502, origin);
+    if (creating) {
+      if (has.status !== 404)
+        return json({ error: "Could not confirm an unused file. Reload and check the set." }, 409, origin);
+      const { bankId, destination, level, period } = next;
+      if (
+        typeof period !== "string" ||
+        !period.trim() ||
+        period.length > 120 ||
+        /[<>\x00-\x1f]/.test(period) ||
+        typeof destination !== "string" ||
+        typeof level !== "string"
+      )
+        return json({ error: "Invalid title or destination." }, 400, origin);
+      const spec = await repoText("_data/mcqSpec.json", repoToken);
+      if (!spec || !JSON.parse(spec).ages.some((a: { slug: string }) => a.slug === destination))
+        return json({ error: "Unknown destination." }, 400, origin);
+      const key = [destination, level, period.trim().toLowerCase().replace(/\s+/g, " ")].join("/");
+      const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
+      const expected =
+        "set-" + Array.from(hash.slice(0, 10), (n) => n.toString(16).padStart(2, "0")).join("");
+      if (
+        bankId !== expected ||
+        file !== expected + "-" + level + ".json" ||
+        !["easy", "medium", "hard"].includes(level)
+      ) {
+        return json({ error: "Invalid quiz address." }, 400, origin);
+      }
+      now = { bankId, destination, level, period, questions: [], rev: 0 };
+    } else {
+      if (!has.ok || typeof has.data.content !== "string" || typeof has.data.sha !== "string") {
+        return json({ error: "Could not read this quiz. Reload and try again." }, 409, origin);
+      }
+      now = JSON.parse(fromBase64(has.data.content));
     }
+    if (body.baseRev !== now.rev)
+      return json({ error: "This quiz changed. Reload before publishing." }, 409, origin);
 
     const csvDaily = await repoText("supabase/data/taxonomy-master-reference.csv", repoToken);
-    if (csvDaily === null) return json({ error: "The topic list could not be read. Please try again." }, 502, origin);
-    const problemDaily = checkDaily(next, now, readTags(csvDaily));
-    if (problemDaily) return json({ error: "This file cannot go on the website — " + problemDaily }, 400, origin);
+    if (csvDaily === null)
+      return json({ error: "The topic list could not be read. Please try again." }, 502, origin);
+    const problemDaily = checkDaily(next, now, body.removed, readTags(csvDaily));
+    if (problemDaily)
+      return json({ error: "This file cannot go on the website — " + problemDaily }, 400, origin);
 
+    // Prevent accidentally importing the other level's file (including shuffled options).
+    if (!creating && !String(now.bankId).startsWith("set-")) {
+      const other = String(now.bankId) + (now.level === "easy" ? "-hard" : "-easy");
+      const sibling = await repoText("assets/instant/" + other + ".json", repoToken);
+      if (!sibling) return json({ error: "Could not compare the other level. Try again." }, 502, origin);
+      const normalize = (q: { question: string }) => q.question.trim().toLowerCase().replace(/\s+/g, " ");
+      const stems = new Set(JSON.parse(sibling).questions.map(normalize));
+      const questions = next.questions as { question: string }[];
+      if (questions.filter((q) => stems.has(normalize(q))).length >= questions.length * 0.6) {
+        return json({ error: "Most questions match the other level. Check your file." }, 400, origin);
+      }
+    }
+    const saved =
+      JSON.stringify(
+        { ...now, questions: next.questions, rev: next.rev, nextNumber: next.nextNumber },
+        null,
+        1,
+      ) + "\n";
+    if (new TextEncoder().encode(saved).length > MAX_BYTES)
+      return json({ error: "Split the bank into smaller sets (400 KB limit)." }, 400, origin);
     const sent = await gh("/repos/" + REPO + "/contents/" + path, repoToken, {
       method: "PUT",
       body: JSON.stringify({
-        message: "Update Daily quiz: " + String(now.period ?? file) + " (" + String(now.level ?? "") +
-          ", rev " + Number(next.rev) + ", from /admin/upload-daily/)",
-        content: toBase64(text),
+        message:
+          "Update Daily quiz: " +
+          String(now.period ?? file) +
+          " (" +
+          String(now.level ?? "") +
+          ", rev " +
+          Number(next.rev) +
+          ", from /admin/upload-daily/)",
+        content: toBase64(saved),
         branch: BRANCH,
-        sha: has.data.sha as string,
+        ...(creating ? {} : { sha: has.data.sha }),
       }),
     });
     if (!sent.ok) {
       const msg = typeof sent.data.message === "string" ? sent.data.message : "";
-      return json({ error: "The quiz could not be saved (" + sent.status + "). " + msg + " Nothing was saved." }, 502, origin);
+      return json(
+        { error: "The quiz could not be saved (" + sent.status + "). " + msg + " Nothing was saved." },
+        502,
+        origin,
+      );
     }
 
-    return json({
-      ok: true,
-      file,
-      rev: Number(next.rev),
-      count: (next.questions as unknown[]).length,
-      url: "/quizzes/daily/" + String(now.bankId ?? "") + "/",
-    }, 200, origin);
+    return json(
+      {
+        ok: true,
+        file,
+        rev: Number(next.rev),
+        count: (next.questions as unknown[]).length,
+        url: "/quizzes/daily/" + String(now.bankId ?? "") + "/",
+      },
+      200,
+      origin,
+    );
   }
 
   if (!FOLDERS.includes(folder)) return json({ error: "That is not a folder an article can go in." }, 400, origin);

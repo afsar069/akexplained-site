@@ -1,529 +1,684 @@
-/* ==========================================================
-   AK Explained — owner-only "correct a Daily quiz" page
-   ----------------------------------------------------------
-   /admin/upload-daily/ par chalti hai (owner, 2026-11-27: "daily quiz wali
-   function add karo lekin ek new section admin page par, ek new card means").
-
-   Daily quiz ki file bhi ek PUBLIC file hai: assets/instant/<period>-<level>.json
-   (rule 8). Isliye raasta article aur free MCQ set wala hi hai: file repo me
-   jaati hai, Cloudflare build karta hai, 2-3 minute me quiz badal jaata hai.
-
-   Ek baat jo doosre do page se alag hai: saare 40 bank pehle se site par hain,
-   isliye yahan ka kaam **naya bank banana nahi, chal rahe bank ko sudharna** hai.
-   Isliye page pehle website par chal rahi file padhta hai aur dikhata hai ki
-   kya-kya badal raha hai. Do cheezein khaas:
-     1. **ids jami hui hain** (rule 8/12) — student ka saved progress inhi par
-        tika hai. Isliye id hatana ya prefix badalna roka jata hai.
-     2. **reason (explanation) optional hai** — Age of Chaucer ke do bank me
-        reasons nahi hain. Jo reasons site par hain wo kho na jaayein, ye roka
-        jata hai; aur jahan naye reasons aa rahe hain wahan page ka text badalna
-        Claude ka kaam hai (rule 8), isliye wo bataya jata hai.
-   Asli darwaza server hai: Edge Function publish-article sab dobara jaanchta
-   hai aur sirf us file ko likhta hai jo pehle se maujood hai.
-   ========================================================== */
-(function () {
-  'use strict';
-
-  function el(id) { return document.getElementById(id); }
-  function show(x) { if (x) x.hidden = false; }
-  function hide(x) { if (x) x.hidden = true; }
-
-  function esc(v) {
-    return String(v == null ? '' : v)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById("dq" + id);
+  const { banks, destinations, topicIds, periodIds } = JSON.parse(
+    $("Plan").textContent,
+  );
+  const esc = (s) =>
+    String(s ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  const norm = (s) =>
+    String(s ?? "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+  const option = (v, label) =>
+    '<option value="' + esc(v) + '">' + esc(label) + "</option>";
+  const button = (action, label, i = "", cls = "") =>
+    '<button type="button" class="' +
+    cls +
+    '" data-action="' +
+    action +
+    '" data-index="' +
+    i +
+    '">' +
+    label +
+    "</button>";
+  const label = (b) =>
+    (b.bankId.startsWith("set-") ? b.subject + " / " : "") +
+    b.period +
+    " · " +
+    b.level;
+  const tabs = [
+    "Dashboard",
+    "Manage questions",
+    "Upload questions",
+    "New quiz set",
+  ];
+  let generation = 0,
+    current,
+    upload,
+    busy = false;
+  function status(text = "") {
+    $("Status").textContent = text;
   }
-
-  function whenAuth() {
-    return new Promise(function (resolve) {
-      var tries = 0;
-      (function check() {
-        if (window.akAuth) return resolve(window.akAuth);
-        if (tries++ > 100) return resolve(null);
-        setTimeout(check, 30);
-      })();
-    });
+  function showError(e) {
+    status(e.message || "Please try again.");
+    $("Status").scrollIntoView({ block: "center" });
   }
-
-  function row(kind, text) { return '<li class="' + kind + '">' + text + '</li>'; }
-
-  function norm(s) { return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '); }
-
-  /* ---------- the banks (build ke waqt page me daale gaye) ---------- */
-  var PLAN = (function () {
+  function display(q) {
+    return (
+      "<strong>" +
+      esc(q.question) +
+      "</strong>" +
+      q.options
+        .map(
+          (v, i) =>
+            '<div class="' +
+            (i === q.correct_option_id ? "right" : "") +
+            '">' +
+            (i === q.correct_option_id ? "✓ " : "") +
+            esc(v) +
+            "</div>",
+        )
+        .join("") +
+      "<p>" +
+      esc(q.explanation || "No explanation") +
+      "</p>"
+    );
+  }
+  function dashboard() {
+    const term = norm($("Search").value);
+    $("List").innerHTML =
+      banks
+        .map((b, i) =>
+          norm(b.group + " " + label(b)).includes(term)
+            ? '<article class="row"><div class="grow"><small>' +
+              esc(b.group) +
+              "</small><h3>" +
+              esc(label(b)) +
+              "</h3>" +
+              b.count +
+              " questions · " +
+              b.missing +
+              ' without explanations</div><a href="' +
+              esc(b.hub) +
+              '" target="_blank" rel="noopener">Open quiz</a>' +
+              button("manage", "Manage", i) +
+              button("append", "Add questions", i) +
+              "</article>"
+            : "",
+        )
+        .join("") || "No matching quizzes.";
+  }
+  async function load(b) {
+    const r = await fetch("/assets/instant/" + b.file, { cache: "no-store" });
+    if (!r.ok) throw Error("Could not load this quiz. Reload and try again.");
+    const d = await r.json();
+    if (
+      d.bankId !== b.bankId ||
+      d.level !== b.level ||
+      d.rev !== b.rev ||
+      d.questions.length !== b.count
+    )
+      throw Error("The published version changed. Refresh this page.");
+    return d;
+  }
+  function render(tab, i = "") {
+    generation++;
+    current = upload = null;
+    status();
+    $("List").innerHTML = "";
+    $("Tabs").innerHTML = tabs
+      .map((name, j) =>
+        button("tab", name, j).replace(
+          "<button",
+          '<button aria-pressed="' + (tab === j) + '"',
+        ),
+      )
+      .join("");
+    $("Stats").innerHTML = [
+      [banks.length, "Quiz banks"],
+      [banks.reduce((n, b) => n + b.count, 0), "Questions"],
+      [banks.reduce((n, b) => n + b.missing, 0), "Without explanations"],
+      [destinations.length, "Destinations"],
+    ]
+      .map(([n, t]) => '<div class="stat"><b>' + n + "</b>" + t + "</div>")
+      .join("");
+    const picker =
+      '<label>Quiz bank <select id="dqPick">' +
+      option("", "Select a quiz") +
+      banks.map((b, j) => option(j, label(b))).join("") +
+      "</select></label>";
+    const search =
+      '<input id="dqSearch" class="grow" type="search" placeholder="' +
+      (tab
+        ? "Find a question, ID or explanation"
+        : "Find a quiz, subject or level") +
+      '">';
+    $("Controls").innerHTML =
+      "<h2>" +
+      tabs[tab] +
+      "</h2>" +
+      (tab < 2
+        ? '<div class="row">' +
+          (tab ? picker : "") +
+          search +
+          (tab ? button("download", "Download JSON") : "") +
+          "</div>"
+        : "<article><p>" +
+          (tab === 2
+            ? "Add new questions or correct questions by their existing IDs. Omitted questions stay in the quiz."
+            : "Choose a destination and a title. Your file sets the number of questions.") +
+          '</p><details><summary>JSON format</summary><p>Use a list or an object with questions. Optional destination, title and level help select a quiz. The first answer is 0. IDs are assigned automatically.</p><code>{"question":"…","options":["…","…","…","…"],"correct_option_id":0,"explanation":"…"}</code></details><label>JSON file <input type="file" accept=".json,application/json" id="dqFile"></label>' +
+          (tab === 2
+            ? picker +
+              '<label>Upload mode <select id="dqMode">' +
+              option("add", "Add questions") +
+              option("update", "Update matching IDs") +
+              "</select></label>"
+            : '<label>Destination <select id="dqDest">' +
+              option("", "Choose destination") +
+              destinations
+                .map((d) => option(d.id, d.group + " / " + d.name))
+                .join("") +
+              '</select></label><label>Difficulty <select id="dqLevel">' +
+              option("", "Choose difficulty") +
+              ["easy", "medium", "hard"].map((l) => option(l, l)).join("") +
+              '</select></label><label>Set title <input id="dqTitle" maxlength="120"></label>') +
+          button("review", "Review upload") +
+          "</article>");
+    if (tab === 0) {
+      $("Search").oninput = dashboard;
+      return dashboard();
+    }
+    if (tab !== 3) $("Pick").value = i;
+    if (tab === 1) {
+      $("Search").oninput = draw;
+      $("Pick").onchange = () => openBank($("Pick").value);
+      if (i !== "") openBank(i);
+    } else $("File").onchange = readUpload;
+  }
+  async function openBank(i) {
+    const g = ++generation;
+    current = null;
+    $("List").innerHTML = "";
+    status();
+    if (i === "") return;
+    status("Loading questions…");
     try {
-      var box = el('dqPlan');
-      return box ? JSON.parse(box.textContent || '{}') : {};
-    } catch (e) { return {}; }
-  })();
-  var BANKS = Array.isArray(PLAN.banks) ? PLAN.banks : [];
-  var TOPIC_IDS = {};
-  var PERIOD_IDS = {};
-  (PLAN.topicIds || []).forEach(function (id) { TOPIC_IDS[id] = true; });
-  (PLAN.periodIds || []).forEach(function (id) { PERIOD_IDS[id] = true; });
-
-  var state = {
-    bank: null,      // chuna hua bank (plan se)
-    now: null,       // website par chal rahi file
-    sibling: null,   // usi period ka doosra level (rule 8 step 2 ka duplicate check)
-    body: null,      // jo file bhejni hai
-    name: '',
-    blocking: 0,
-    changes: []
-  };
-
-  /* ---------- 1. kaunsa quiz ---------- */
-
-  function fillBanks() {
-    var sel = el('dqBank');
-    if (!sel) return;
-    var byPeriod = {};
-    var order = [];
-    BANKS.forEach(function (b) {
-      if (!byPeriod[b.period]) { byPeriod[b.period] = []; order.push(b.period); }
-      byPeriod[b.period].push(b);
-    });
-    var html = '<option value="">Choose a quiz&hellip;</option>';
-    order.forEach(function (period) {
-      html += '<optgroup label="' + esc(period) + '">';
-      byPeriod[period].forEach(function (b) {
-        html += '<option value="' + esc(b.file) + '">' + esc(b.period) + ' &mdash; ' +
-          esc(b.level) + ' (' + b.count + ' questions)</option>';
-      });
-      html += '</optgroup>';
-    });
-    sel.innerHTML = html;
-    var hint = el('dqBankHint');
-    if (hint) hint.textContent = BANKS.length + ' quizzes are on the website.';
-  }
-
-  function levelFile(bank) { return '/assets/instant/' + bank.file; }
-
-  function pickBank() {
-    var sel = el('dqBank');
-    var file = sel && sel.value;
-    state.bank = BANKS.filter(function (b) { return b.file === file; })[0] || null;
-    state.now = null;
-    state.sibling = null;
-    state.body = null;
-    state.name = '';
-    hide(el('dqChecksCard')); hide(el('dqPreviewCard')); hide(el('dqGo')); hide(el('dqDone'));
-    var note = el('dqBankNow');
-    if (!state.bank) {
-      if (note) note.textContent = '';
-      hide(el('dqFileCard'));
-      return;
+      const b = banks[i],
+        d = await load(b);
+      if (g !== generation) return;
+      current = { b, d };
+      status();
+      draw();
+    } catch (e) {
+      if (g === generation) showError(e);
     }
-    var b = state.bank;
-    if (note) {
-      note.innerHTML = 'On the website now: <strong>' + b.count + ' questions</strong>, ids like <code>' +
-        esc(b.prefix) + '01</code>, rev ' + b.rev + ', ' +
-        (b.reasons ? 'every question has a reason' : '<strong>no reasons</strong>') +
-        '. Its file is <code>assets/instant/' + esc(b.file) + '</code>.';
-    }
-    var fileBox = el('dqFile');
-    if (fileBox) fileBox.value = '';
-    show(el('dqFileCard'));
-
-    // Website par chal rahi file, aur usi period ka doosra level (duplicate check ke liye).
-    var sib = BANKS.filter(function (x) { return x.period === b.period && x.file !== b.file; })[0] || null;
-    fetchJson(levelFile(b)).then(function (d) { state.now = d; });
-    if (sib) fetchJson(levelFile(sib)).then(function (d) { state.sibling = { bank: sib, data: d }; });
   }
-
-  function fetchJson(url) {
-    return fetch(url, { cache: 'no-store' }).then(function (r) {
-      return r.ok ? r.json() : null;
-    }).catch(function () { return null; });
+  function draw() {
+    if (!current) return;
+    let s = norm($("Search").value);
+    $("List").innerHTML =
+      current.d.questions
+        .map((q, i) =>
+          norm(
+            [q.id, q.question, q.explanation, ...q.options].join(" "),
+          ).includes(s)
+            ? "<article><small>" +
+              esc(q.id) +
+              "</small><p>" +
+              display(q) +
+              '</p><div class="row">' +
+              button("edit", "Edit", i) +
+              button("replace", "Replace", i) +
+              button("remove", "Remove", i, "remove") +
+              "</div></article>"
+            : "",
+        )
+        .join("") || "No matching questions.";
   }
-
-  /* ---------- 2. the file ---------- */
-
-  function fileError(msg) {
-    var box = el('dqFileError');
-    if (!box) return;
-    if (!msg) { hide(box); box.textContent = ''; return; }
-    box.textContent = msg;
-    show(box);
-  }
-
-  /* Owner ka generator kabhi sirf questions ki list deta hai. Aisi file ko lapet dete hain:
-     bankId, period aur level hamesha chune hue quiz ke, taaki file kabhi galat quiz par na jaye. */
-  function readFile(f) {
-    fileError('');
-    state.body = null;
-    state.name = f ? f.name : '';
-    var reader = new FileReader();
-    reader.onload = function () {
-      var parsed = null;
-      try { parsed = JSON.parse(String(reader.result || '')); } catch (e) { parsed = null; }
-      if (!parsed || (!Array.isArray(parsed) && !Array.isArray(parsed.questions))) {
-        fileError('This is not a question file this page can read. It should be the list of questions, or the whole file with its questions inside.');
-        hide(el('dqChecksCard')); hide(el('dqGo'));
-        return;
-      }
-      var b = state.bank;
-      var body = Array.isArray(parsed) ? { questions: parsed } : parsed;
-      body.bankId = b.bankId;
-      body.period = b.period;
-      body.level = b.level;
-      var rev = Number(body.rev);
-      // rev hamesha aage badhta hai: file ne bada rev likha ho to wahi, warna agla.
-      // Daily file me paanch hi cheezein hoti hain, usi kram me (rule 8); questions ka
-      // apna kram jaisa bheja gaya waisa hi rehta hai.
-      state.body = {
-        bankId: b.bankId,
-        period: b.period,
-        level: b.level,
-        rev: Number.isInteger(rev) && rev > b.rev ? rev : b.rev + 1,
-        questions: body.questions
+  function edit(i, replace) {
+    const q = current.d.questions[i],
+      e = $("Editor");
+    e.innerHTML =
+      '<h2 id="dqHeading">' +
+      (replace ? "Replace question" : "Edit question") +
+      '</h2><label>Question<textarea id="dqStem">' +
+      (replace ? "" : esc(q.question)) +
+      "</textarea></label><p>Select the correct answer. For True / False, leave the last two options empty.</p>" +
+      [0, 1, 2, 3]
+        .map(
+          (j) =>
+            '<label><input type="radio" name="dqAnswer" value="' +
+            j +
+            '" ' +
+            (!replace && q.correct_option_id === j ? "checked" : "") +
+            '> <input class="answer" aria-label="Option ' +
+            (j + 1) +
+            '" value="' +
+            (replace ? "" : esc(q.options[j])) +
+            '"></label>',
+        )
+        .join("") +
+      '<label>Explanation<textarea id="dqWhy">' +
+      (replace ? "" : esc(q.explanation)) +
+      "</textarea></label>" +
+      button("save", "Review changes", i) +
+      " " +
+      button("cancel", "Cancel");
+    e.querySelector('[data-action="save"]').onclick = () => {
+      const answers = [...e.querySelectorAll(".answer")].map((x) => x.value);
+      if (!answers[2].trim() && !answers[3].trim()) answers.length = 2;
+      const next = {
+        ...(replace ? {} : q),
+        question: $("Stem").value,
+        options: answers,
+        correct_option_id: Number(e.querySelector(":checked")?.value),
+        explanation: $("Why").value,
       };
-      runChecks();
+      const qs = current.d.questions.slice();
+      qs[i] = next;
+      try {
+        prepare(current.b, current.d, qs);
+      } catch (err) {
+        alert(err.message);
+      }
     };
-    reader.onerror = function () { fileError('The file could not be read. Try choosing it again.'); };
-    if (f) reader.readAsText(f);
+    e.showModal();
   }
-
-  /* ---------- 3. checks ---------- */
-
-  function runChecks() {
-    var list = el('dqChecks');
-    var b = state.bank;
-    if (!list || !b || !state.body) return;
-    var out = [];
-    state.blocking = 0;
-    state.changes = [];
-    function bad(t) { state.blocking++; out.push(row('no', t)); }
-    function warn(t) { out.push(row('warn', t)); }
-    function ok(t) { out.push(row('ok', t)); }
-    function info(t) { out.push(row('info', t)); }
-
-    var qs = state.body.questions;
-    if (!Array.isArray(qs) || !qs.length) {
-      bad('This file has no questions.');
-      list.innerHTML = out.join('');
-      show(el('dqChecksCard')); show(el('dqGo'));
-      hide(el('dqPreviewBtn'));
-      updateGo();
-      return;
-    }
-
-    /* --- per-question --- */
-    var trouble = [];
-    var ids = {};
-    var seenText = {};
-    var noReason = 0;
-    for (var i = 0; i < qs.length; i++) {
-      var q = qs[i] || {};
-      var at = 'Question ' + (i + 1);
-      var id = String(q.id || '');
-      if (!id) { trouble.push(at + ' has no id.'); continue; }
-      if (id.indexOf(b.prefix) !== 0) {
-        trouble.push(at + ': its id "' + id + '" does not start with ' + b.prefix + ', so it does not belong to this quiz.');
-        continue;
-      }
-      if (ids[id]) { trouble.push(at + ': the id ' + id + ' is used twice.'); continue; }
-      ids[id] = i + 1;
-      if (!String(q.question || '').trim()) { trouble.push(at + ' has no question.'); continue; }
-      var opts = q.options;
-      if (!Array.isArray(opts) || (opts.length !== 4 && opts.length !== 2)) {
-        trouble.push(at + ' has ' + (Array.isArray(opts) ? opts.length : 0) +
-          ' options. It needs four, or two for a True / False question.');
-        continue;
-      }
-      var clean = opts.map(function (o) { return String(o == null ? '' : o).trim(); });
-      if (clean.some(function (o) { return !o; })) { trouble.push(at + ' has an empty option.'); continue; }
-      var uniq = {};
-      clean.forEach(function (o) { uniq[o] = true; });
-      if (Object.keys(uniq).length !== clean.length) { trouble.push(at + ' has two options the same.'); continue; }
-      var right = q.correct_option_id;
-      if (!Number.isInteger(right) || right < 0 || right >= clean.length) {
-        trouble.push(at + ': the right option is not marked 0 to ' + (clean.length - 1) + '.');
-        continue;
-      }
-      if (!String(q.explanation || '').trim()) noReason++;
-      if (!q.topicId) { trouble.push(at + ' has no topicId.'); continue; }
-      if (!TOPIC_IDS[q.topicId]) { trouble.push(at + ': the topicId "' + q.topicId + '" is not in the topic list.'); continue; }
-      if (q.periodId && !PERIOD_IDS[q.periodId]) { trouble.push(at + ': the periodId "' + q.periodId + '" is not a period.'); continue; }
-      var key = norm(q.question);
-      if (seenText[key]) trouble.push(at + ' repeats the words of question ' + seenText[key] + '.');
-      else seenText[key] = i + 1;
-    }
-
-    if (trouble.length) {
-      bad('This file has ' + trouble.length + ' thing' + (trouble.length === 1 ? '' : 's') +
-        ' to fix:<ul><li>' + trouble.slice(0, 8).map(esc).join('</li><li>') + '</li></ul>' +
-        (trouble.length > 8 ? '<em>and ' + (trouble.length - 8) + ' more.</em>' : ''));
-    } else {
-      ok('All ' + qs.length + ' questions have an id of this quiz, their options, a right answer and a real topic.');
-    }
-
-    /* --- reasons (rule 8: reason optional hai, par site par jo hai wo khona nahi chahiye) --- */
-    if (b.reasons && noReason > 0) {
-      bad(noReason + ' question' + (noReason === 1 ? ' has' : 's have') + ' no reason, but every question on the website has one. ' +
-        'Readers would stop seeing the reason for ' + (noReason === 1 ? 'it' : 'them') + '. Add the reasons, or ask Claude if this is on purpose.');
-    } else if (b.reasons && noReason === 0) {
-      ok('Every question has its reason, as on the website now.');
-    } else if (!b.reasons && noReason === 0) {
-      warn('This quiz has no reasons on the website, and this file has one for every question. That is good, but the quiz page still says nothing about reasons &mdash; ask Claude to change that page text, or readers will not be told.');
-    } else if (!b.reasons && noReason < qs.length) {
-      warn((qs.length - noReason) + ' of the ' + qs.length + ' questions have a reason and the rest do not. On this quiz the website shows no reasons at all today, so ask Claude before publishing a half-and-half file.');
-    } else {
-      info('This file has no reasons, the same as the quiz on the website.');
-    }
-
-    /* --- ids: jami hui hain (rule 8/12) --- */
-    if (state.now && Array.isArray(state.now.questions)) {
-      var old = {};
-      state.now.questions.forEach(function (q) { if (q && q.id) old[String(q.id)] = q; });
-      var oldIds = Object.keys(old);
-      var missing = oldIds.filter(function (id) { return !ids[id]; });
-      var added = Object.keys(ids).filter(function (id) { return !old[id]; });
-      if (missing.length) {
-        bad(missing.length + ' question' + (missing.length === 1 ? '' : 's') + ' on the website ' +
-          (missing.length === 1 ? 'is' : 'are') + ' not in this file (' + esc(missing.slice(0, 6).join(', ')) +
-          (missing.length > 6 ? ', and more' : '') + '). Ids are never taken away, because students&rsquo; saved answers hang on them. ' +
-          'Send the whole quiz, or ask Claude to retire those numbers.');
-      } else if (added.length) {
-        warn(added.length + ' question' + (added.length === 1 ? ' is' : 's are') + ' new (' +
-          esc(added.slice(0, 6).join(', ')) + (added.length > 6 ? ', and more' : '') + '). ' +
-          'The quiz would go from ' + oldIds.length + ' to ' + qs.length + ' questions. ' +
-          'The quiz page says how many questions it has, so ask Claude to change that line.');
+  async function readUpload() {
+    const input = $("File"),
+      g = ++generation;
+    upload = null;
+    status();
+    try {
+      const file = input.files[0];
+      if (!file) return;
+      const r = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+      if (g !== generation) return;
+      if (!Array.isArray(r?.questions || r))
+        throw Error("Choose a JSON question list.");
+      const dest = destinations.find((d) =>
+        [d.id, d.alias, d.name]
+          .map(norm)
+          .includes(norm(r.destination || r.bankId || r.period)),
+      );
+      if ($("Pick")) {
+        const hits = banks.filter(
+          (b) =>
+            (!r.level || b.level === norm(r.level)) &&
+            (r.bankId
+              ? b.bankId === r.bankId
+              : dest?.id === b.destination ||
+                norm(b.period) === norm(r.period)),
+        );
+        if (hits.length === 1) $("Pick").value = banks.indexOf(hits[0]);
+        else if (r.bankId || r.destination || r.period) $("Pick").value = "";
       } else {
-        ok('The same ' + oldIds.length + ' questions, with the same ids. No reader loses their progress.');
+        $("Dest").value = dest?.id || "";
+        $("Level").value = norm(r.level);
+        $("Title").value = r.title || r.period || "";
       }
-
-      /* --- kya badal raha hai --- */
-      var same = 0;
-      Object.keys(ids).forEach(function (id) {
-        var o = old[id];
-        if (!o) return;
-        var n = qs[ids[id] - 1];
-        var changed = [];
-        if (norm(o.question) !== norm(n.question)) changed.push('the question');
-        var oo = (o.options || []).map(norm).join(' | ');
-        var no = (n.options || []).map(norm).join(' | ');
-        if (oo !== no) changed.push('the options');
-        var oRight = norm((o.options || [])[o.correct_option_id]);
-        var nRight = norm((n.options || [])[n.correct_option_id]);
-        if (oRight !== nRight) changed.push('the answer');
-        if (norm(o.explanation) !== norm(n.explanation)) changed.push('the reason');
-        if (changed.length) state.changes.push({ id: id, at: ids[id], was: o, now: n, what: changed });
-        else same++;
-      });
-      if (state.changes.length) {
-        var answers = state.changes.filter(function (c) { return c.what.indexOf('the answer') !== -1; }).length;
-        info(state.changes.length + ' question' + (state.changes.length === 1 ? '' : 's') + ' would change' +
-          (answers ? ', and ' + answers + ' of them a different answer' : '') + '. ' + same + ' stay exactly as they are. Press the button below to read them.');
-      } else if (!added.length) {
-        warn('Nothing in this file is different from the quiz on the website. Publishing would change nothing.');
-      }
-    } else {
-      warn('The quiz on the website could not be read just now, so this page cannot say what changes. The website will still check the file when you publish.');
-    }
-
-    /* --- doosre level ki hi file nahi hai? (rule 8 step 2) --- */
-    if (state.sibling && state.sibling.data && Array.isArray(state.sibling.data.questions)) {
-      var sibText = {};
-      state.sibling.data.questions.forEach(function (q) { if (q) sibText[norm(q.question)] = true; });
-      var match = 0;
-      qs.forEach(function (q) { if (sibText[norm(q.question)]) match++; });
-      var share = Math.round((match / qs.length) * 100);
-      if (share >= 60) {
-        bad(share + '% of these questions are the ' + esc(state.sibling.bank.level) +
-          ' quiz of the same period, word for word. This looks like the wrong file. Check which level you meant.');
-      } else if (match > 0) {
-        info(match + ' question' + (match === 1 ? '' : 's') + ' here also appear' + (match === 1 ? 's' : '') +
-          ' in the ' + esc(state.sibling.bank.level) + ' quiz of this period. That is allowed, but worth a look.');
-      }
-    }
-
-    info('This file will be saved as rev ' + state.body.rev + ' (the website has rev ' + b.rev + ').');
-
-    list.innerHTML = out.join('');
-    show(el('dqChecksCard'));
-    show(el('dqGo'));
-    var pv = el('dqPreviewBtn');
-    if (pv) { if (state.changes.length) show(pv); else hide(pv); }
-    updateGo();
-  }
-
-  function updateGo() {
-    var btn = el('dqButton');
-    var sum = el('dqSummary');
-    var confirmed = el('dqConfirm') && el('dqConfirm').checked;
-    if (!btn) return;
-    btn.disabled = state.blocking > 0 || !confirmed || !state.body;
-    if (!sum) return;
-    if (state.blocking) {
-      sum.innerHTML = '<strong>' + state.blocking + ' thing' + (state.blocking === 1 ? '' : 's') +
-        ' above must be fixed first.</strong>';
-    } else if (!confirmed) {
-      sum.innerHTML = 'Tick the box to say you have checked the changes.';
-    } else {
-      sum.innerHTML = 'This will put <strong>' + (state.body.questions || []).length + ' questions</strong> on the <strong>' +
-        esc(state.bank.period) + ' &mdash; ' + esc(state.bank.level) + '</strong> quiz, open to everyone.';
+      upload = r;
+      status("Check the destination before reviewing.");
+    } catch (e) {
+      if (g === generation) showError(e);
     }
   }
-
-  /* ---------- 4. what changes ---------- */
-
-  function optList(q) {
-    var html = '<ol class="fqq-o">';
-    (q.options || []).forEach(function (o, k) {
-      html += '<li' + (k === q.correct_option_id ? ' class="right"' : '') + '>' + esc(o) +
-        (k === q.correct_option_id ? ' <strong>&larr; the answer</strong>' : '') + '</li>';
-    });
-    return html + '</ol>';
-  }
-
-  function renderPreview() {
-    var box = el('dqPreview');
-    if (!box) return;
-    var html = '';
-    state.changes.slice(0, 10).forEach(function (c) {
-      html += '<div class="fqq"><p class="fqq-t"><code>' + esc(c.id) + '</code> &middot; ' + esc(c.what.join(', ')) + '</p>' +
-        '<p class="fqq-q">On the website now</p><p>' + esc(c.was.question) + '</p>' + optList(c.was) +
-        (String(c.was.explanation || '').trim() ? '<p class="fqq-x">' + esc(c.was.explanation) + '</p>' : '') +
-        '<p class="fqq-q">In this file</p><p>' + esc(c.now.question) + '</p>' + optList(c.now) +
-        (String(c.now.explanation || '').trim() ? '<p class="fqq-x">' + esc(c.now.explanation) + '</p>' : '') +
-        '</div>';
-    });
-    if (state.changes.length > 10) {
-      html += '<p class="small">and ' + (state.changes.length - 10) + ' more.</p>';
+  async function review() {
+    if (!upload) throw Error("Choose a JSON file first.");
+    const items = upload.questions || upload;
+    if (!items.length || items.some((q) => !q || typeof q !== "object"))
+      throw Error("Choose a non-empty question list.");
+    if ($("Pick")) {
+      const b = banks[$("Pick").value];
+      if (!b) throw Error("Select an existing quiz.");
+      if (
+        (upload.bankId && upload.bankId !== b.bankId) ||
+        (upload.level && norm(upload.level) !== b.level) ||
+        (upload.destination &&
+          ![b.destination, b.subject, b.bankId]
+            .map(norm)
+            .includes(norm(upload.destination)))
+      )
+        throw Error("File and quiz details disagree. Check the destination.");
+      const update = $("Mode").value === "update";
+      if (
+        upload.period &&
+        !upload.bankId &&
+        ![b.period, b.subject, b.destination, b.bankId]
+          .map(norm)
+          .includes(norm(upload.period))
+      )
+        throw Error("The period in this file does not match the chosen quiz.");
+      const d = await load(b);
+      let qs = d.questions.slice();
+      if (update) {
+        const changes = new Map(items.map((q) => [q.id, q]));
+        if (
+          changes.size !== items.length ||
+          items.some((q) => !qs.some((old) => old.id === q.id))
+        )
+          throw Error("Every update needs a unique ID from this bank.");
+        qs = qs.map((q) =>
+          changes.has(q.id) ? { ...q, ...changes.get(q.id) } : q,
+        );
+      } else qs.push(...items.map(({ id, ...q }) => q));
+      return prepare(b, d, qs);
     }
-    box.innerHTML = html;
-    show(el('dqPreviewCard'));
-    el('dqPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  /* ---------- 5. publish ---------- */
-
-  function publish(auth) {
-    var btn = el('dqButton');
-    var errBox = el('dqError');
-    hide(errBox);
-    if (btn) { btn.disabled = true; btn.textContent = 'Publishing…'; }
-
-    var cfg = window.AK_SUPABASE || {};
-    var text = JSON.stringify(state.body, null, 2) + '\n';
-
-    return auth.session().then(function (s) {
-      var token = s && s.access_token;
-      if (!token) throw new Error('Please log in again.');
-      return fetch(cfg.url + '/functions/v1/publish-article', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'publish-daily', file: state.bank.file, text: text })
-      });
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d }; });
-    }).then(function (r) {
-      if (btn) { btn.textContent = 'Publish this quiz'; btn.disabled = false; }
-      if (!r.ok || !r.data.ok) {
-        var msg = (r.data && r.data.error) || 'The quiz could not be published (' + r.status + ').';
-        if (errBox) { errBox.textContent = msg; show(errBox); }
-        done(false, msg);
-        return;
-      }
-      done(true, '', r.data);
-    }).catch(function (e) {
-      if (btn) { btn.textContent = 'Publish this quiz'; btn.disabled = false; }
-      var msg = (e && e.message) || 'The quiz could not be published.';
-      if (errBox) { errBox.textContent = msg; show(errBox); }
-      done(false, msg);
-    });
-  }
-
-  function done(okay, errMsg, data) {
-    var card = el('dqDone');
-    var verdict = el('dqVerdict');
-    var rep = el('dqDoneReport');
-    show(card);
-
-    if (!okay) {
-      el('dqDoneTitle').textContent = 'Not published';
-      verdict.className = 'upverdict is-no';
-      verdict.textContent = 'The quiz was not published. Nothing on the website changed.';
-      rep.innerHTML = row('no', esc(errMsg));
-      hide(el('dqCheckBtn'));
-      showCopy('Publishing a Daily quiz failed on /admin/upload-daily/.\n\nQuiz: ' +
-        (state.bank ? state.bank.period + ' — ' + state.bank.level + ' (' + state.bank.file + ')' : '(none)') +
-        '\nFile: ' + state.name + '\nMessage: ' + errMsg);
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
+    const dest = destinations.find((d) => d.id === $("Dest").value),
+      level = $("Level").value,
+      period = $("Title").value.trim();
+    if (
+      !dest ||
+      !level ||
+      !period ||
+      period.length > 120 ||
+      /[<>]/.test(period)
+    )
+      throw Error("Choose a destination, difficulty and a plain text title.");
+    const siblingBanks = banks.filter((b) => b.destination === dest.id);
+    for (const bank of siblingBanks) {
+      const sibling = await load(bank);
+      const stems = new Set(sibling.questions.map((q) => norm(q.question)));
+      if (
+        items.filter((q) => stems.has(norm(q.question))).length >=
+        items.length * 0.6
+      )
+        throw Error(
+          "Most questions already appear in " +
+            label(bank) +
+            ". Check the destination.",
+        );
     }
-
-    el('dqDoneTitle').textContent = 'Published';
-    verdict.className = 'upverdict is-ok';
-    verdict.textContent = 'Saved. These questions replaced the ones that were there.';
-    var url = state.bank.hub || data.url || '/quizzes/daily/';
-    rep.innerHTML = [
-      row('ok', 'Saved: <code>assets/instant/' + esc(state.bank.file) + '</code>, rev ' + (data.rev || state.body.rev) + '.'),
-      row('ok', 'The quiz: <a href="' + esc(url) + '">akexplained.com' + esc(url) + '</a>'),
-      row('warn', 'The website is building now. The quiz usually has the new questions in about two to three minutes.')
-    ].join('');
-    hide(el('dqCopy'));
-    var btn = el('dqCheckBtn');
-    show(btn);
-    btn.onclick = function () {
-      var note = el('dqCheckNote');
-      note.textContent = 'Looking…';
-      fetchJson(levelFile(state.bank)).then(function (d) {
-        if (d && Number(d.rev) >= Number(state.body.rev)) {
-          note.innerHTML = 'It is live. <a href="' + esc(url) + '">Open the quiz</a>';
-        } else {
-          note.textContent = 'Not ready yet. Wait a little and press again.';
-        }
-      });
+    const key = [dest.id, level, norm(period)].join("/");
+    const hash = new Uint8Array(
+      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)),
+    );
+    const bankId =
+      "set-" +
+      Array.from(hash.slice(0, 10), (n) =>
+        n.toString(16).padStart(2, "0"),
+      ).join("");
+    if (banks.some((b) => b.bankId === bankId))
+      throw Error("This set exists. Use Upload questions.");
+    const d = {
+      bankId,
+      period,
+      level,
+      destination: dest.id,
+      rev: 0,
+      questions: [],
     };
-    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return prepare(
+      { ...d, subject: dest.name, file: bankId + "-" + level + ".json" },
+      d,
+      items.map(({ id, ...q }) => q),
+    );
   }
-
-  function showCopy(text) {
-    var box = el('dqCopy');
-    var area = el('dqCopyText');
-    if (!box || !area) return;
-    area.value = text;
-    show(box);
-    el('dqCopyBtn').onclick = function () {
-      area.select();
-      var note = el('dqCopyNote');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(area.value).then(
-          function () { if (note) note.textContent = 'Copied.'; },
-          function () { if (note) note.textContent = 'Press Ctrl+C to copy.'; });
-      } else if (note) { note.textContent = 'Press Ctrl+C to copy.'; }
+  let pending;
+  function validate(q, seen, i) {
+    const bad = (reason) => {
+      throw Error("Question " + (i + 1) + " — " + reason);
     };
+    if (typeof q.question !== "string" || !q.question.trim())
+      bad("enter question text.");
+    if (seen.has(norm(q.question))) bad("duplicate question.");
+    seen.add(norm(q.question));
+    if (
+      !Array.isArray(q.options) ||
+      ![2, 4].includes(q.options.length) ||
+      q.options.some((o) => typeof o !== "string" || !o.trim()) ||
+      new Set(q.options.map(norm)).size !== q.options.length
+    )
+      bad("use two or four different options.");
+    if (
+      !Number.isInteger(q.correct_option_id) ||
+      !q.options[q.correct_option_id]
+    )
+      bad("select the correct answer (first option is 0).");
+    if (q.explanation != null && typeof q.explanation !== "string")
+      bad("check explanation.");
+    if (
+      !topicIds.includes(q.topicId) ||
+      (q.periodId && !periodIds.includes(q.periodId))
+    )
+      bad("unknown topic or period tag.");
   }
-
-  /* ---------- start ---------- */
-
-  function start() {
-    var notice = el('dqNotice');
-    whenAuth().then(function (auth) {
-      function no() { notice.textContent = 'You are not allowed to use this page.'; }
-      if (!auth || !auth.configured || !auth.client) return no();
-      auth.session().then(function (s) {
-        if (!s || !s.user) return no();
-        auth.client.from('paper_admins').select('user_id').maybeSingle().then(function (res) {
-          if (res.error || !res.data) return no();
-          hide(notice);
-          show(el('dqBody'));
-          fillBanks();
-          el('dqBank').addEventListener('change', pickBank);
-          el('dqFile').addEventListener('change', function (e) {
-            if (!state.bank) return;
-            readFile((e.target.files || [])[0]);
+  function prepare(b, d, items) {
+    if (!items.length) throw Error("Keep at least one question.");
+    const seen = new Set(),
+      old = new Map(d.questions.map((q) => [q.id, q])),
+      changes = [];
+    const prefix = d.questions.length
+      ? d.questions[0].id.replace(/\d+$/, "")
+      : d.bankId + "-" + d.level[0] + "-";
+    let n =
+      d.nextNumber ||
+      1 +
+        Math.max(
+          0,
+          ...d.questions.map((q) => Number(q.id.slice(prefix.length))),
+        );
+    const dest = destinations.find((x) => x.id === b.destination);
+    const reasons =
+      d.questions.length && d.questions.every((q) => q.explanation?.trim());
+    const questions = items.map((item, i) => {
+      const q = { ...item };
+      if (!q.id) q.id = prefix + String(n++).padStart(2, "0");
+      if (!q.topicId) q.topicId = dest.topic;
+      validate(q, seen, i);
+      const was = old.get(q.id);
+      old.delete(q.id);
+      if ((reasons || was?.explanation?.trim()) && !q.explanation?.trim())
+        throw Error("Question " + (i + 1) + " needs an explanation.");
+      if (JSON.stringify(q) !== JSON.stringify(was)) changes.push({ was, q });
+      return q;
+    });
+    if (!changes.length && !old.size) throw Error("Nothing has changed.");
+    const next = { ...d, rev: d.rev + 1, questions };
+    const text = JSON.stringify(next);
+    if (new Blob([JSON.stringify(next, null, 1)]).size >= 400 * 1024)
+      throw Error("This bank exceeds 400 KB. Use smaller sets.");
+    const dialog = $("Editor");
+    pending = {
+      action: "publish-daily",
+      file: b.file,
+      baseRev: d.rev,
+      create: d.rev === 0,
+      removed: [...old.keys()],
+      text,
+    };
+    dialog.innerHTML =
+      '<h2 id="dqHeading">Review before publishing</h2><p>' +
+      esc(dest.group) +
+      " / " +
+      esc(label(b)) +
+      "</p><p>" +
+      questions.length +
+      " total · " +
+      changes.filter((c) => !c.was).length +
+      " added · " +
+      changes.filter((c) => c.was).length +
+      " edited · " +
+      old.size +
+      " removed</p>" +
+      [...old.values()]
+        .map(
+          (q) =>
+            '<article class="before">Remove ' +
+            esc(q.id) +
+            "<p>" +
+            display(q) +
+            "</p></article>",
+        )
+        .join("") +
+      changes
+        .map(
+          ({ was, q }) =>
+            "<article><small>" +
+            esc(q.id) +
+            "</small>" +
+            (was
+              ? '<div class="before">Before<br>' + display(was) + "</div>"
+              : "") +
+            '<div class="after">After<br>' +
+            display(q) +
+            "</div></article>",
+        )
+        .join("") +
+      '<label><input type="checkbox" id="dqConfirm"> I reviewed these changes, including any removals. All questions can be public on GitHub and the website.</label><p id="dqError" role="alert"></p>' +
+      button("publish", "Publish quiz") +
+      " " +
+      button("cancel", "Cancel");
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  async function publish() {
+    if (!$("Confirm").checked) throw Error("Confirm the changes first.");
+    const cfg = window.AK_SUPABASE,
+      s = await window.akAuth.session();
+    if (!s?.access_token) throw Error("Please log in again.");
+    const res = await fetch(cfg.url + "/functions/v1/publish-article", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + s.access_token,
+        apikey: cfg.publishableKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(pending),
+    });
+    const result = await res.json();
+    if (!res.ok || !result.ok)
+      throw Error(
+        result.error ||
+          "Could not confirm publication. Check the live version.",
+      );
+    const { file } = pending,
+      { bankId, rev, level } = JSON.parse(pending.text);
+    $("Editor").close();
+    render(0);
+    const g = generation;
+    status("Saved to GitHub. Checking for the new version…");
+    $("Status").scrollIntoView({ block: "center" });
+    let tries = 0;
+    async function check() {
+      if (g !== generation) return;
+      try {
+        const live = await load({
+          file,
+          bankId,
+          rev,
+          level,
+          count: result.count,
+        });
+        if (g !== generation) return;
+        if (live.rev === rev) {
+          let bank = banks.find((item) => item.file === file);
+          if (!bank) {
+            const dest = destinations.find(
+              (item) => item.id === live.destination,
+            );
+            bank = {
+              file,
+              bankId,
+              level,
+              period: live.period,
+              destination: dest.id,
+              group: dest.group,
+              subject: dest.name,
+              hub: "/quizzes/daily/" + bankId + "/",
+            };
+            banks.push(bank);
+          }
+          Object.assign(bank, {
+            rev,
+            count: live.questions.length,
+            missing: live.questions.filter((q) => !q.explanation?.trim())
+              .length,
           });
-          el('dqPreviewBtn').addEventListener('click', renderPreview);
-          el('dqConfirm').addEventListener('change', updateGo);
-          el('dqButton').addEventListener('click', function () { publish(auth); });
-        }, no);
-      });
-    });
+          render(0);
+          $("Status").innerHTML =
+            'Live. <a href="/quizzes/daily/' + esc(bankId) + '/">Open quiz</a>';
+          return;
+        }
+      } catch {}
+      if (g !== generation) return;
+      if (++tries < 24) setTimeout(check, 10000);
+      else status("Saved. Refresh this page to check the latest version.");
+    }
+    check();
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  function download() {
+    if (!current) throw Error("Select a quiz first.");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(current.d, null, 2)], {
+        type: "application/json",
+      }),
+    );
+    a.download = current.b.file;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  $("Editor").oncancel = (e) => {
+    if (busy) e.preventDefault();
+  };
+  $("Body").onclick = async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn || busy) return;
+    const { action, index } = btn.dataset,
+      i = Number(index);
+    try {
+      busy = true;
+      switch (action) {
+        case "tab":
+          return render(i);
+        case "manage":
+          return render(1, i);
+        case "append":
+          return render(2, i);
+        case "download":
+          return download();
+        case "edit":
+        case "replace":
+          return edit(i, action === "replace");
+        case "remove":
+          return prepare(
+            current.b,
+            current.d,
+            current.d.questions.filter((_, j) => j !== i),
+          );
+        case "cancel":
+          return $("Editor").close();
+        case "review":
+          $("Controls").inert = true;
+          status("Checking…");
+          await review();
+          status();
+          break;
+        case "publish":
+          btn.disabled = true;
+          btn.textContent = "Publishing…";
+          await publish();
+          break;
+      }
+    } catch (err) {
+      if ($("Editor").open) {
+        if ($("Error")) $("Error").textContent = err.message;
+        else alert(err.message);
+      } else showError(err);
+    } finally {
+      busy = false;
+      $("Controls").inert = false;
+      if (action === "publish") {
+        btn.disabled = false;
+        btn.textContent = "Publish quiz";
+      }
+    }
+  };
+  async function start() {
+    try {
+      for (let n = 0; n < 100 && !window.akAuth; n++)
+        await new Promise((resolve) => setTimeout(resolve, 30));
+      const auth = window.akAuth;
+      if (!auth?.configured || !(await auth.session())?.user) throw Error();
+      const res = await auth.client
+        .from("paper_admins")
+        .select("user_id")
+        .maybeSingle();
+      if (res.error || !res.data) throw Error();
+      $("Notice").hidden = true;
+      $("Body").hidden = false;
+      render(0);
+    } catch {
+      $("Notice").textContent = "You are not allowed to use this page.";
+    }
+  }
+  start();
 })();
