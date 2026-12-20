@@ -18,15 +18,15 @@ Built and tested on `design/admin-home` at `0d7a6d37`. Hero removed from Admin h
 
 ## Dashboard D4–D7, December 18, 2026
 
-Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
+Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Released through [PR #431](https://github.com/afsar069/akexplained-site/pull/431) as `3932c228`. Production verified. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.
 
-[Test evidence and deployment order](accounts-status.md#dashboard-d4d7-december-18-2026). Confirm checks and obtain release approval before applying the database and site updates.
+[Test evidence and deployment order](accounts-status.md#dashboard-d4d7-december-18-2026). The live dashboard script and database functions match the release.
 
 ## Dashboard results and notifications live, December 18, 2026
 
 [PR #430](https://github.com/afsar069/akexplained-site/pull/430) on `fix/dashboard-result-and-bell` merged as [24a19521](https://github.com/afsar069/akexplained-site/commit/24a195211c10ddefc8b18c736783636a70438666). [Last Result](https://akexplained.com/dashboard/last-result/) opens the newest completed CBT with at least one answer across account and older saved results (D3). The bell retries failed read checks and counts only confirmed unread messages (D8).
 
-[Verification and file details](accounts-status.md#dashboard-results-and-notifications-live-december-18-2026). D4–D7 remain open for separate selection by the owner.
+[Verification and file details](accounts-status.md#dashboard-results-and-notifications-live-december-18-2026). D4–D7 shipped in #431.
 
 ## Current plan in My Account, December 17, 2026
 
