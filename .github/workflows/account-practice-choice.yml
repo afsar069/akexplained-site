@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'assets/home.js'
+      - 'assets/android-home.js'
+      - 'tools/review-carousel-browser.test.mjs'
       - 'tools/adaptive-tracking/phase6-notebook-ui.mjs'
       - 'tools/adaptive-tracking/phase6-notebook.css'
       - 'tools/adaptive-tracking/notebook-paper-browser.test.mjs'
@@ -69,6 +72,9 @@ jobs:
           python3 tools/adaptive-tracking/phase10-link-check.py
       - name: Syntax and isolated browser checks
         run: |
+          node --check assets/home.js
+          node --check assets/android-home.js
+          node tools/review-carousel-browser.test.mjs
           node --check tools/adaptive-tracking/phase6-notebook-ui.mjs
           node tools/adaptive-tracking/notebook-paper-browser.test.mjs
           node tools/test-dashboard-header.mjs

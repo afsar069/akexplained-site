@@ -581,7 +581,7 @@
       clearInterval(timer);
       if (!moves || slow || anyOpen()) return;
       if (canHover && wrapEl.matches(':hover')) return;
-      timer = setInterval(function () { go(at + 1); }, 7000);
+      timer = setInterval(function () { go(at + 1); }, 4000);
     }
     function rest() { clearInterval(timer); start(); }
 
@@ -590,8 +590,8 @@
       prev.hidden = next.hidden = false;
       prev.addEventListener('click', function () { go(at - 1); rest(); });
       next.addEventListener('click', function () { go(at + 1); rest(); });
-      wrapEl.addEventListener('mouseenter', function () { clearInterval(timer); });
-      wrapEl.addEventListener('mouseleave', start);
+      wrapEl.addEventListener('mouseenter', function () { if (canHover) clearInterval(timer); });
+      wrapEl.addEventListener('mouseleave', function () { if (canHover) start(); });
     }
 
     /* ---- Lamba review: 12 line tak dikhao, "+" se poora kholo ---- */
