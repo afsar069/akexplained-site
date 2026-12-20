@@ -84,7 +84,25 @@ Local implementation `8ce03690bc779de3f586eeedc7cb555df2fc5a52` on `feature/admi
 - Local Eleventy build wrote 1,671 files. 158,939 root-relative references checked with no missing targets. The Edge Function passed Deno checking with the npm client substitution described in Phase 2. The full editor npm test suite passed including `drafts.test.cjs` (manual save, autosave, close and reopen a tab, picture recovery, pre-restore backup, deletion and account separation).
 - The isolated signed-in test in `tools/article-editor/integration.cjs` passed with test accounts and a disposable Git repository. It rejected non-admin history access and an unknown revision, restored earlier article text without committing, and retained two-tab conflict handling. The test initially timed out waiting for selection after save. Waiting for the form to be interactive and focus to settle before Ctrl+Home resolved the timing issue. Live GitHub permissions and production history are unverified.
 
+## Phase 5 • Study blocks
+
+Local implementation `d201bdce3efd3f584343ca0a6762a329c7080705` on `feature/admin-visual-editor` from `5913219b`. No hosted CI, PR, deployment or live content changes. The Admin-only editing rule still applies. The matching Phase 4 publishing service remains necessary for the full release.
+
+### Using Blocks
+
+1. Open an article in Admin. Place the cursor in the article body outside a list, table or quotation. Choose **Blocks** in the toolbar.
+2. Choose Important note, Exam point, Definition, Writer profile, Important quotation, Timeline, Image with text, Related articles or MCQ practice. Fill the labelled fields. For a timeline, add events in reading order. For a quotation, supply the author or source. Check the wording and attribution yourself.
+3. Select related articles and MCQ destinations from the site's build-time lists. A newly published destination appears after rebuilding and refreshing the editor. Linking does not change quiz access. Image with text opens the existing picture manager. It inserts a side image and ordinary editable paragraphs that stack on phones.
+4. Click an existing study block to edit or remove it. Use the image manager for picture changes and type directly in the accompanying paragraph. Review the full article before publishing. Blocks also work with undo, redo and draft recovery.
+
+### Implementation and tests
+
+- `tools/article-editor/blocks.js` and `admin/upload-article/index.njk` provide the chooser and forms. `editor.js`, `images.js` and `format.js` integrate ProseMirror commands, the image workflow and static HTML in the existing Markdown body. Text fields use text nodes. No reader-side editor scripts or new database tables. `assets/study-blocks.css` supplies shared styling for preview and reader pages with blocks through `_includes/base.njk`. Editor controls are in `assets/article-editor.css`. The generated bundle is `assets/article-editor.js`.
+- `tools/article-editor/blocks.test.cjs` covers all nine options, repeat rows, duplicate link rejection, literal markup, editing, history, preview, draft restore, 375px display and removal. All 56 notes and 32 MCQ destinations (including the practice hub) resolved to built pages.
+- The isolated signed-in `integration.sh` run saved an exam point, updated the article again and verified the text and stylesheet in a rebuilt copy. Version restore, permissions and conflict tests passed. Production remains untested. Local Eleventy wrote 1,671 files and the link scan checked 158,940 references with no unresolved targets.
+
 ## Remaining roadmap
 
-5. Add AK Explained study blocks. A direct Edit shortcut on public article pages is deferred to a separate future decision. Keep that shortcut out of the current rollout.
+Keep direct Edit shortcuts on public article pages deferred to a future owner decision.
+
 6. Expand compatibility checks across devices, large articles, special layouts and the complete update and recovery path.
