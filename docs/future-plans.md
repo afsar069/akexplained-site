@@ -1,8 +1,8 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
-## Admin article editor • Phase 5
+## Admin article editor • Phase 6
 
-Admin-only visual editing, updates, image management, draft recovery and nine study block options are built and tested locally on `feature/admin-visual-editor` at `d201bdce`. No deployment or live article changes. Keep public Edit shortcuts deferred. Next is Phase 6 compatibility testing. Release requires owner approval and the matching Phase 4 article function. [Verification and release steps](admin-article-editor.md).
+All six phases built and verified locally on `feature/admin-visual-editor` at `234868f1`. Landscape layout improved. Large file, recovery and conflict tests passed. No deployment or live changes. Keep Edit in Admin. Next, on owner approval, release the matching article function first and then the Admin build. Verify with an approved article. [Test scope and release steps](admin-article-editor.md).
 
 ## Current plan in My Account, December 17, 2026
 

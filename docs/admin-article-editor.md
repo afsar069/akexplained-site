@@ -101,8 +101,18 @@ Local implementation `d201bdce3efd3f584343ca0a6762a329c7080705` on `feature/admi
 - `tools/article-editor/blocks.test.cjs` covers all nine options, repeat rows, duplicate link rejection, literal markup, editing, history, preview, draft restore, 375px display and removal. All 56 notes and 32 MCQ destinations (including the practice hub) resolved to built pages.
 - The isolated signed-in `integration.sh` run saved an exam point, updated the article again and verified the text and stylesheet in a rebuilt copy. Version restore, permissions and conflict tests passed. Production remains untested. Local Eleventy wrote 1,671 files and the link scan checked 158,940 references with no unresolved targets.
 
-## Remaining roadmap
+## Phase 6 • Compatibility and recovery
 
-Keep direct Edit shortcuts on public article pages deferred to a future owner decision.
+Local implementation `234868f16c6cd4441de5f016ca7b5554396182a5` on `feature/admin-visual-editor`, based on `9fbc33fc`. The Actions lookup for the starting commit returned no runs. All six phases have local verification. No push, PR, hosted CI, deployment or production writes in this phase.
 
-6. Expand compatibility checks across devices, large articles, special layouts and the complete update and recovery path.
+### Layout and article checks
+
+- In landscape at 568 × 320, wrapped controls left 81 CSS pixels for writing. In `assets/article-editor.css`, focus mode now uses a horizontally scrollable toolbar on short screens. This left 136 pixels in the same test. Swipe along the toolbar to reach more commands.
+- Run `npm run build` in `tools/article-editor`, then `npx --no-install eleventy --quiet` at the root. The site build wrote 1,671 files. A local scan of 158,940 root-relative page and asset references found no missing targets.
+- Run `npm test` in `tools/article-editor`. The format checks covered 56 articles with 59 tables, 198 figures and 9,404 other blocks including the tables. Browser tests covered editing, image management, failed uploads, drafts, account separation and all nine block choices.
+- The new `tools/article-editor/compatibility.test.cjs` uses Chromium and simulated update responses. It checks focus mode at 320 × 568, 768 × 1024 and 1440 × 900 and their rotated sizes. On the smallest and largest screens, adding Hindi text at the end of a long article with figures, tables, quotations and lists produced a 398,731-byte update with the surrounding source preserved. The editor blocked an update over 400 KB. These are viewport tests. Physical keyboards, mobile operating systems, Safari and Firefox remain unverified.
+
+### Recovery and release
+
+- Run `bash tools/article-editor/integration.sh` using the Phase 2 prerequisites. The signed-in test in `tools/article-editor/integration.cjs` now confirms that an unchecked replacement displays an error and leaves the file unchanged. After confirmation, the restored version matched the original Markdown apart from possible outer whitespace and reopened without the later changes. The disposable repository also verified concurrent edit protection, stale tabs, download and rebuild. The test brings the article list tab to the foreground before clicking Edit to avoid background scrolling timeouts.
+- Editing stays in Admin. Public Edit shortcuts remain deferred. The next step requires owner approval for release. Follow the Phase 2 release order using the matching function with Phase 4 history support. Verify real GitHub access and the deployed page with an approved article.
