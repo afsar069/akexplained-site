@@ -2,6 +2,8 @@
 
 ## Admin article editor • Live
 
+[PR #433](https://github.com/afsar069/akexplained-site/pull/433) merged as `c8e94579`. The fixes for literal numbered questions and links containing formatted text are live. Production assets passed both tests in an isolated browser. All 56 article versions stayed unchanged. [Verification details](admin-article-editor.md#numbering-and-hyperlink-fixes).
+
 [PR #432](https://github.com/afsar069/akexplained-site/pull/432) merged as `c4806420`. Cloudflare production succeeded after Supabase publish-article v15. [Admin articles](https://akexplained.com/admin/articles/) now opens the visual editor for authorized owners. Public Edit controls remain deferred. Read-only checks passed. No live article edits were requested or performed. [Release evidence and next authorized edit](admin-article-editor.md#production-release).
 
 ## Dashboard D4–D7, December 18, 2026
