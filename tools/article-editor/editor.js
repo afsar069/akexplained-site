@@ -198,14 +198,22 @@ button('Insert table',Table,(state,dispatch) => {
 
 function linkRange() {
   const {from,to,$from,empty} = view.state.selection
-  let range = {from,to}
-  $from.parent.forEach((node,offset) => {
-    const start = $from.start() + offset
-    const mark = marks.link.isInSet(node.marks)
-    if (mark && start <= from && start + node.nodeSize >= from)
-      range = {from:empty ? start : from,to:empty ? start+node.nodeSize : to,href:mark.attrs.href}
-  })
-  return range
+  const parent = $from.parent
+  let part = parent.childAfter($from.parentOffset)
+  // At a boundary prefer the link on the right, then the one ending here.
+  if (empty && (!part.node || !marks.link.isInSet(part.node.marks)))
+    part = parent.childBefore($from.parentOffset)
+  const mark = part.node && marks.link.isInSet(part.node.marks)
+  if (!mark) return {from,to}
+
+  // Formatting splits one hyperlink into several adjacent inline nodes.
+  let start = $from.start() + part.offset, end = start + part.node.nodeSize
+  for (let i = part.index-1; i >= 0 && mark.isInSet(parent.child(i).marks); i--)
+    start -= parent.child(i).nodeSize
+  for (let i = part.index+1; i < parent.childCount && mark.isInSet(parent.child(i).marks); i++)
+    end += parent.child(i).nodeSize
+  if (to > end) return {from,to}
+  return {from:start,to:end,href:mark.attrs.href,title:mark.attrs.title}
 }
 function openLink() {
   dialog.querySelector('p').textContent = ''
@@ -228,9 +236,9 @@ dialog.querySelector('form').onsubmit = event => {
     error.textContent = 'Use a website address, a local path, a section link or mailto:.'
     return
   }
-  const {from,to} = linkRange()
+  const {from,to,title} = linkRange()
   if (doc.textBetween(from,to) !== label) tr.insertText(label,from,to)
-  tr.addMark(from,from+label.length,marks.link.create({href}))
+  tr.addMark(from,from+label.length,marks.link.create({href,title}))
   view.dispatch(tr.scrollIntoView())
   dialog.close()
 }
