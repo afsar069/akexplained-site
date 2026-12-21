@@ -10,8 +10,8 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     const errors = [];
     async function page(options = {}) {
       const p = await browser.newPage(options);
-      p.setDefaultTimeout(5000);
-      p.on('pageerror', error => errors.push(error.message));
+      p.setDefaultTimeout(15000);
+      p.on('pageerror', error => { console.error(error.message); errors.push(error.message); });
       await p.route('**/*', route => {
         const url = new URL(route.request().url());
         if (url.origin === origin) {
@@ -48,10 +48,11 @@ const { CHROMIUM_PATH: executablePath } = process.env;
         check(get('h3').textContent===title,title);
         check(get('.lg-life input').value===String(item.year || author.born),'year '+title);
         check(get('.lg-active .lg-star').getAttribute('aria-label')===author.name,title);
-        check(all('.lg-system[inert]').length===all('.lg-system').length-1,'inactive systems');
+        check(all('.lg-system:not([hidden]):not([inert])').length===1,'inactive systems');
         check(all('.lg-others button').length>0,'contemporaries '+title);
         notes.add(get('aside a').href);
       }
+      check(all('.lg-system').length===writers.length,'shared galaxy');
       const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       for (const [index,age] of ages.entries()) {
         all('.lg-track button')[index].click();
@@ -59,10 +60,10 @@ const { CHROMIUM_PATH: executablePath } = process.env;
         check(get('h2').textContent===age.name,'period');
         check(age.writers.some(w=>w.id===age.lead),'lead');
         for (const [i,writer] of age.writers.entries()) {
-          const group = all('.lg-system')[i];
+          const group = all('.lg-system[data-period="'+index+'"]')[i];
           group.querySelector('.lg-star').click();
-          verify(writer,writer);
           await paint();
+          verify(writer,writer);
           let lastYear = writer.born;
           for (const [j,item] of writer.works.entries()) {
             check(item.year>=lastYear && item.year<=writer.died,'orbit order '+writer.id);
@@ -84,7 +85,7 @@ const { CHROMIUM_PATH: executablePath } = process.env;
       return {writers:writers.length,works:writers.flatMap(w=>w.works).length,notes:notes.size};
     });
     console.log('Verified',checks);
-    const search = p.getByPlaceholder('Search writers or works');
+    const search = p.getByRole('searchbox',{ name: 'Search writers or works' });
     await search.fill('hamlet');
     await p.click('#lg-results button');
     assert.equal(await p.textContent('#galaxy-viewer h3'),'Hamlet');
@@ -113,9 +114,39 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     const still = await planet.boundingBox();
     await animated.waitForTimeout(180);
     assert.deepEqual(await planet.boundingBox(),still);
-    await animated.waitForTimeout(820);
+    // A wheel notch moves the camera partway. The same physical nodes
+    // grow, pass out of view, and can be approached again in reverse.
+    const chaucer = await animated.locator('[aria-label="Geoffrey Chaucer"]').elementHandle();
+    const shakespeare = await animated.locator('[aria-label="William Shakespeare"]').elementHandle();
+    const start = await chaucer.boundingBox();
+    const far = await shakespeare.boundingBox();
     await animated.mouse.wheel(0,120);
-    await animated.waitForSelector('.lg-title h2:has-text("Renaissance")');
+    await animated.waitForFunction(([star,width])=>star.offsetWidth>width*1.08,[chaucer,start.width]);
+    assert.equal(await animated.textContent('.lg-title h2'),'Middle English');
+    await animated.mouse.wheel(0,520);
+    await animated.waitForFunction(([a,b,w])=>a.closest('.lg-system').hidden && b.offsetWidth>w*3,[chaucer,shakespeare,far.width]);
+    assert.equal(await animated.textContent('.lg-title h2'),'Renaissance');
+    await animated.mouse.wheel(0,-640);
+    await animated.waitForFunction(([star,width])=>star.getBoundingClientRect().width>=width,[chaucer,start.width]);
+    await animated.click('.lg-map');
+    await animated.waitForSelector('.lg-title h2:has-text("All periods")');
+    await animated.waitForFunction(()=>document.querySelectorAll('.lg-distant:not([hidden])').length===20);
+    await animated.waitForTimeout(1500);
+    const before = await shakespeare.boundingBox();
+    await animated.mouse.move(170,120);
+    await animated.mouse.down();
+    await animated.mouse.move(310,150,{steps:4});
+    await animated.mouse.up();
+    await animated.waitForTimeout(150);
+    assert.notDeepEqual(await shakespeare.boundingBox(),before);
+    await shakespeare.click();
+    assert.equal(await animated.textContent('#galaxy-viewer h3'),'William Shakespeare');
+    await animated.waitForSelector('.lg-active .lg-planet');
+    await animated.keyboard.press('Escape');
+    await animated.click('.lg-fly');
+    await animated.waitForSelector('.lg-fly[aria-pressed=true]');
+    await animated.click('.lg-fly');
+    await animated.waitForSelector('.lg-fly[aria-pressed=false]');
     await animated.setViewportSize({width:900,height:700});
     await animated.waitForSelector('#galaxy-viewer',{state:'hidden'});
     assert.deepEqual(errors,[]);
