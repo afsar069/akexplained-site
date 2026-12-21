@@ -514,9 +514,12 @@ Deno.serve(async (req: Request) => {
       if (!filled(question) || !Array.isArray(options) || options.length !== 4 || !options.every(filled)
         || !Number.isInteger(answer) || answer < 0 || answer > 3
         || (!filled(explanation) && (q.explanation || explanation !== "")))
-        return fail("Check the text, options, answer and explanation at question " + (change.index + 1) + ".");
+        return fail("Check the text, options, answer and explanation at question " + (q.questionNumber ?? change.index + 1) + ".");
+      if (new Set(options.map((option: string) => option.trim())).size !== 4)
+        return fail("Use four different options for question " + (q.questionNumber ?? change.index + 1) + ".");
       if (change.replace === true) q.id = "qm-" + crypto.randomUUID();
-      Object.assign(q, { question, options, correct_option_id: answer, explanation });
+      Object.assign(q, { question, options, correct_option_id: answer });
+      if (explanation !== "" || Object.hasOwn(q, "explanation")) q.explanation = explanation;
     }
     bank.rev++;
     const saved = JSON.stringify(bank, null, 2) + "\n";

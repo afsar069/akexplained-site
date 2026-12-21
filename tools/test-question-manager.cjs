@@ -86,6 +86,15 @@ async function run() {
       ).status,
       400,
     );
+    if (name === catalog[0].name) {
+      const options = [...q.options];
+      options[1] = " " + options[0] + " ";
+      assert.equal(
+        (await send({ ...payload, changes: [{ ...change, options }] })).status,
+        400,
+      );
+      assert(!files.has(path));
+    }
     assert.equal((await send(payload)).status, 200, file);
     bank.rev++;
     q.explanation = change.explanation;
@@ -107,6 +116,7 @@ async function run() {
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
     p.on("dialog", async (d) => {
+      if (d.type() === "confirm") return d.accept();
       errors.push(d.message());
       await d.dismiss();
     });
@@ -131,7 +141,7 @@ async function run() {
           body: `window.AK_SUPABASE={url:location.origin,publishableKey:'test'};
 const row={set_id:"example",level:"easy",status:"live",access:"paid",rev:3,updated_at:"old",body:{rev:3,setId:"example",level:"easy",questions:[{id:"demo",question:"Synthetic",options:["a","b","c","d"],correct_option_id:1,explanation:"Test"}]}};
 window.akAuth={configured:true,session:async()=>({user:{id:"admin"},access_token:'test'}),client:{auth:{onAuthStateChange(){}},from:table=>table==="paper_admins"?{select:()=>({maybeSingle:async()=>({data:{user_id:"admin"}})})}:{
-select:()=>({eq:async()=>({data:[row]})}),
+select:()=>({eq:()=>({data:[row],eq:()=>({maybeSingle:async()=>({data:row})})})}),
 update(payload){window.change=payload;window.filters={};return {eq(k,v){filters[k]=v;return this},select(){return this},maybeSingle:async()=>({data:{rev:payload.rev,updated_at:"new"}})}}
 }}};`,
         });
@@ -204,6 +214,13 @@ update(payload){window.change=payload;window.filters={};return {eq(k,v){filters[
       ...old.questions[0],
       explanation: "Demo <script> text",
     });
+    // Simulate a CDN that still serves the previous revision after GitHub accepted the write.
+    const published = files.get(path);
+    files.delete(path);
+    await p.click("#openBank");
+    await p.waitForSelector("#openBank:enabled");
+    assert.match(await p.innerText("#results"), /Demo <script> text/);
+    files.set(path, published);
     next.questions[1].question = "Updated example";
     const upload = (bank) =>
       p.setInputFiles("#upload", {
@@ -221,6 +238,55 @@ update(payload){window.change=payload;window.filters={};return {eq(k,v){filters[
       ...next,
       rev: next.rev + 1,
     });
+    await go("");
+    const open = async (name) => {
+      await p.selectOption("#pick", name);
+      await p.click("#openBank");
+      await p.waitForFunction(
+        (n) => document.querySelector("#bank h2")?.textContent === n,
+        name,
+      );
+    };
+    await open("ugc-net-paper-1-2004-dec");
+    const legacyPath = "assets/questions/ugc-net-paper-1-2004-dec.json";
+    const legacy = JSON.parse(readFileSync(legacyPath));
+    await p.click('[data-edit="2"]');
+    await p.click("#entry button");
+    assert(
+      await p.isDisabled("#review"),
+      "Opening an unchanged question must not create an explanation",
+    );
+    legacy.questions[2].question = "Edited without an explanation";
+    await upload(legacy);
+    await save();
+    assert.deepEqual(JSON.parse(files.get(legacyPath)), {
+      ...legacy,
+      rev: legacy.rev + 1,
+    });
+    await p.fill("#search", "#11");
+    assert.equal(await p.locator("#results article").count(), 1);
+    await p.waitForSelector("#results details", { state: "attached" });
+    await open("up-pgt-english-2002");
+    await p.fill("#search", "#12");
+    assert.equal(await p.locator("#results article").count(), 1);
+    await p.click('[data-edit="4"]');
+    assert.match(await p.innerText("#editorTitle"), /question 12/);
+    const areas = p.locator("#entry textarea");
+    await areas.nth(2).fill(" " + (await areas.nth(1).inputValue()) + " ");
+    await p.click("#entry button");
+    assert.match(await p.innerText("#error"), /different options/);
+    await p.click("#back");
+    await p.click('[data-edit="4"]');
+    await areas.first().fill("Staged correction");
+    await p.click("#entry button");
+    await p.route("**/assets/questions/up-pgt-english-2000.json", (r) =>
+      r.abort(),
+    );
+    await p.selectOption("#pick", "up-pgt-english-2000");
+    await p.click("#openBank");
+    await p.waitForSelector("#openBank:enabled");
+    assert.equal(await p.inputValue("#pick"), "up-pgt-english-2002");
+    await p.click('[data-undo="4"]');
     const last = request;
     await go("paper=example");
     assert.equal(await p.locator("#upload").count(), 0);
@@ -233,6 +299,14 @@ update(payload){window.change=payload;window.filters={};return {eq(k,v){filters[
     await p.click("#review");
     await save();
     assert.equal(request, last);
+    await p.evaluate(() => {
+      row.rev = 5;
+      row.body.rev = 5;
+      row.body.questions[0].question = "External correction";
+    });
+    await p.click("#openBank");
+    await p.waitForSelector("#openBank:enabled");
+    assert.match(await p.innerText("#results"), /External correction/);
     const [change, filters] = await p.evaluate(() => [
       window.change,
       window.filters,
