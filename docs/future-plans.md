@@ -2,7 +2,7 @@
 
 ## Desktop Literary Galaxies, December 21, 2026
 
-Built and tested locally on `feature/literary-galaxies` at `36088405`. The desktop viewer has three journeys, 19 age stops, 63 writers, 167 orbit entries and a shared search. Students can fly both ways. Six writers have no matching period notes yet. Eleventy, internal links and Chromium checks passed. No account, database, app or production changes. The next step is owner review of the selection and flight. See the [implementation, sources and verification report](literary-galaxies.md).
+Built and tested locally on `feature/literary-galaxies` at `054b990a`. The three desktop journeys now travel one writer at a time in either direction. Birth gaps refer to today, then to the last writer crossed. The viewer covers 63 writers and 167 orbit entries in 19 ages. Six writers still lack matching period notes. Eleventy, internal links and Chromium checks passed. No account, database, app or production changes. Next, the owner should review the pacing and readability on a physical desktop before release. See the [implementation, sources and verification report](literary-galaxies.md).
 
 **December 15, 2026: student review carousel.** Owner requested 4-second rotation instead of 7 seconds, with hover pause and resume. Both `assets/home.js` and `assets/android-home.js` use 4000ms; existing expanded-review and reduced-motion behavior is retained, including an explicit expanded-review guard in Android and hover-capability guard for touch devices. Added mocked homepage browser regression in `tools/review-carousel-browser.test.mjs`. Feature branch `feature/review-carousel-4s`; verification and publication pending. No review data, database, layout or paid resource changes.
 

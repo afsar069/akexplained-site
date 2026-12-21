@@ -2,7 +2,7 @@
 
 ## Desktop Literary Galaxies, December 21, 2026
 
-Built and tested locally on `feature/literary-galaxies` at `36088405`. The desktop viewer has three journeys, 19 age stops, 63 writers, 167 orbit entries and a shared search. Students can fly both ways. Six writers have no matching period notes yet. Eleventy, internal links and Chromium checks passed. No account, database, app or production changes. The next step is owner review of the selection and flight. See the [implementation, sources and verification report](literary-galaxies.md).
+Built and tested locally on `feature/literary-galaxies` at `054b990a`. The three desktop journeys now travel one writer at a time in either direction. Birth gaps refer to today, then to the last writer crossed. The viewer covers 63 writers and 167 orbit entries in 19 ages. Six writers still lack matching period notes. Eleventy, internal links and Chromium checks passed. No account, database, app or production changes. Next, the owner should review the pacing and readability on a physical desktop before release. See the [implementation, sources and verification report](literary-galaxies.md).
 
 ## Dashboard D4–D7, December 18, 2026
 
