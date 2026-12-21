@@ -25,3 +25,7 @@ The Upload centre now links the five outstanding free destinations to their exis
 The edit-public-bank action in publish-article checks the admin, existing file, base digest, IDs and editable fields. It uses the GitHub file SHA for the write and increments the revision. The browser checks the deployed JSON. Protected rows use the existing admin policies and conditional updates by set, level, revision, update time, status and access. No schema change.
 
 After the production Eleventy build run node tools/test-question-manager.cjs, node tools/test-admin-filters.cjs, node tools/test-daily-manager.cjs and python tools/adaptive-tracking/phase10-link-check.py. The manager tests use mocked GitHub and Supabase with the actual function handler, all 99 public files and a synthetic protected row. No production paper writes. Deno check used the cached npm Supabase JS 2.118.0 mapping for the JSR import.
+
+### Question Manager corrections after #438
+
+Use #12 to find printed question 12 even where dropped questions leave gaps. Passage and note context appears with the question. Existing Paper 1 entries without an explanation can be corrected without inserting an empty field. Duplicate options after trimming are blocked. The editor keeps pending changes if another file fails to open and re-reads the selected protected level when opened. During a public rebuild, reopening a paper in the same manager session keeps the newer confirmed revision. Publication still requires the exact deployed JSON. Regression checks are in tools/test-question-manager.cjs.

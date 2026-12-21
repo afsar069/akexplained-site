@@ -20,6 +20,8 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
     );
   const status = (msg) => ($("dqStatus").textContent = msg);
   const fields = ["question", "options", "correct_option_id", "explanation"];
+  let loading = false;
+  const saved = new Map();
   let row,
     bank,
     file,
@@ -44,8 +46,25 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
     correct_option_id: q.correct_option_id,
     explanation: q.explanation ?? "",
   });
+  // The printed number may skip dropped questions. Keep array indices for writes only.
+  const number = (i) => bank.questions[i].questionNumber ?? i + 1;
+  const context = (q) => {
+    const passage =
+      q.passageId && bank.passages?.find((p) => p.id === q.passageId);
+    return (
+      (passage
+        ? "<details><summary>Read passage</summary><p>" +
+          esc(passage.title) +
+          "</p><p style='white-space:pre-wrap'>" +
+          esc(passage.text) +
+          "</p></details>"
+        : "") + (q.note ? "<p>" + esc(q.note) + "</p>" : "")
+    );
+  };
   function stage(map, i, q) {
     const old = bank.questions[i];
+    if (!Object.hasOwn(old, "explanation") && q.explanation === "")
+      delete q.explanation;
     if (same(old, q)) {
       map.delete(i);
       return;
@@ -58,13 +77,18 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
       !q.options.every(filled) ||
       !Number.isInteger(q.correct_option_id) ||
       !letters[q.correct_option_id] ||
-      (!filled(q.explanation) && (old.explanation || q.explanation !== ""))
+      (!filled(q.explanation) &&
+        (old.explanation ||
+          (q.explanation ?? "") !== "" ||
+          q.explanation === null))
     )
       throw Error(
         "Check question " +
-          (i + 1) +
+          number(i) +
           ", its four options, correct answer and explanation.",
       );
+    if (new Set(q.options.map((o) => o.trim())).size !== 4)
+      throw Error("Use four different options for question " + number(i) + ".");
     map.set(i, q);
   }
   function view(q) {
@@ -110,12 +134,15 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
       esc(val) +
       "</textarea></label>";
     modal(
-      (replace ? "Replace" : "Edit") + " question " + (i + 1),
+      (replace ? "Replace" : "Edit") + " question " + number(i),
       "<p>" +
-        esc(q.id) +
+        (!paper && q.id !== bank.questions[i].id
+          ? "New ID on save"
+          : esc(q.id)) +
         " · " +
         esc(q.topicId || bank.level) +
         "</p>" +
+        context(q) +
         (replace
           ? "<p>This retires the old ID. Use a question with the same topic, source and passage.</p>"
           : "") +
@@ -166,13 +193,26 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
     $("review").disabled = !changes.size;
     $("review").textContent = "Review changes (" + changes.size + ")";
     const term = $("search").value.trim().toLowerCase();
+    const exact = /^#(\d+)$/.exec(term);
     const indices = bank.questions
       .map((_, i) => i)
       .filter((i) =>
-        [String(i + 1), current(i).id, ...Object.values(content(current(i)))]
-          .join(" ")
-          .toLowerCase()
-          .includes(term),
+        exact
+          ? String(number(i)) === exact[1]
+          : [
+              number(i),
+              current(i).id,
+              ...Object.values(content(current(i))),
+              ...(changes.has(i)
+                ? [
+                    bank.questions[i].id,
+                    ...Object.values(content(bank.questions[i])),
+                  ]
+                : []),
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(term),
       );
     page = Math.min(page, Math.max(0, Math.ceil(indices.length / 10) - 1));
     $("results").innerHTML = indices
@@ -181,11 +221,14 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
         const q = current(i);
         return (
           "<article><small>#" +
-          (i + 1) +
+          number(i) +
           " · " +
-          esc(q.id) +
+          (!paper && q.id !== bank.questions[i].id
+            ? "New ID on save"
+            : esc(q.id)) +
           (changes.has(i) ? " · Staged" : "") +
           "</small>" +
+          context(q) +
           view(q) +
           '<div class="row"><button data-edit="' +
           i +
@@ -272,6 +315,7 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
       if (!res.ok || !result.ok || !result.bank)
         throw Error(result.error || "Could not confirm publication.");
       bank = result.bank;
+      saved.set(file, bank);
     }
     changes.clear();
     dialog.close();
@@ -304,9 +348,11 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
           changes,
           ([i, q]) =>
             "<h3>Question " +
-            (i + 1) +
+            number(i) +
             (q.id !== bank.questions[i].id ? " · New ID" : "") +
-            '</h3><div class="before">Before' +
+            "</h3>" +
+            context(q) +
+            '<div class="before">Before' +
             view(bank.questions[i]) +
             '</div><div class="after">After' +
             view(q) +
@@ -341,8 +387,10 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
     const loaded = bank;
     try {
       const data = JSON.parse(await source.text());
-      if (loaded !== bank || changes.size || dialog.open || busy)
+      if (loaded !== bank || loading || changes.size || dialog.open || busy)
         throw Error("Finish current edits before uploading.");
+      if (!data || typeof data !== "object")
+        throw Error("Choose a downloaded question file.");
       const { questions, ...meta } = data;
       const { questions: old, ...original } = bank;
       if (
@@ -355,12 +403,14 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
         );
       const pending = new Map();
       questions.forEach((q, i) => {
+        if (!q || typeof q !== "object")
+          throw Error("Invalid entry for question " + number(i) + ".");
         const next = { ...old[i] };
         for (const key of fields) if (Object.hasOwn(q, key)) next[key] = q[key];
         if (!same(q, next))
           throw Error(
             "Keep IDs, order, tags and source details unchanged at question " +
-              (i + 1) +
+              number(i) +
               ".",
           );
         stage(pending, i, next);
@@ -396,7 +446,7 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
       (paper
         ? "<p>Keep this download private.</p>"
         : '<details><summary>Upload corrected JSON</summary><p>Edit the downloaded file. Change only question text, options, correct_option_id (0–3) and explanations. Keep IDs and order. Use Replace to retire a question and create a new ID.</p><input type="file" id="upload" aria-label="Corrected JSON" accept=".json"></details>') +
-      '</article><div class="row"><input id="search" class="grow" type="search" aria-label="Find questions" placeholder="Search text, options, explanation or ID"><button id="review">Review changes</button></div><p class="row"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></p><div id="results"></div>';
+      '</article><div class="row"><input id="search" class="grow" type="search" aria-label="Find questions" placeholder="Search text, ID or #12"><button id="review">Review changes</button></div><p class="row"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></p><div id="results"></div>';
     $("download").onclick = () => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(
@@ -457,20 +507,17 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
       (paper ? "Protected paper level" : "Free paper") +
       ' <select id="pick"></select></label><button id="openBank">Open paper</button></article>';
     const pick = $("pick");
-    let rows;
     $("openBank").disabled = true;
     if (paper) {
       const res = await client
         .from("mcq_papers")
-        .select("set_id,level,body,status,access,rev,updated_at")
+        .select("set_id,level,access")
         .eq("set_id", paper);
       if (res.error) throw Error(res.error.message);
-      rows = res.data;
-      rows.forEach((r) =>
+      for (const r of res.data)
         pick.add(
           new Option(r.set_id + " · " + r.level + " · " + r.access, r.level),
-        ),
-      );
+        );
     } else {
       for (const opt of Array.from(
         $("catalog").content.querySelectorAll("option"),
@@ -479,38 +526,76 @@ window.akQuestionManager = async function ({ client, auth, uid }) {
     }
     if (!pick.length) throw Error("No matching paper found.");
     $("openBank").disabled = false;
+    const restoreSelection = () => {
+      if (bank) pick.value = paper ? row.level : file;
+    };
     $("openBank").onclick = async () => {
       if (
         changes.size &&
         !confirm("Discard staged changes and open this paper?")
-      )
+      ) {
+        restoreSelection();
         return;
-      changes.clear();
-      panel.replaceChildren();
-      bank = null;
+      }
+      loading = true;
+      panel.inert = true;
       status("Loading paper…");
-      $("watch").hidden = true;
-      $("qmCheckBtn").onclick = null;
-      $("qmCheckBtn").disabled = false;
       pick.disabled = $("openBank").disabled = true;
       try {
+        const target = pick.value;
+        let next, nextRow;
         if (paper) {
-          row = rows[pick.selectedIndex];
-          bank = row.body;
+          const res = await client
+            .from("mcq_papers")
+            .select("set_id,level,body,status,access,rev,updated_at")
+            .eq("set_id", paper)
+            .eq("level", target)
+            .maybeSingle();
+          if (res.error) throw Error(res.error.message);
+          nextRow = res.data;
+          next = nextRow?.body;
         } else {
-          file = pick.value;
-          const res = await fetch("/assets/questions/" + file + ".json", {
+          const res = await fetch("/assets/questions/" + target + ".json", {
             cache: "no-cache",
           });
           if (!res.ok) throw Error("Could not load this free paper.");
-          bank = await res.json();
+          next = await res.json();
+          // The public build may still be behind our last confirmed GitHub write.
+          if (saved.get(target)?.rev > next.rev) next = saved.get(target);
         }
+        if (
+          !next?.questions?.length ||
+          !Array.isArray(next.questions) ||
+          next.questions.some(
+            (q) =>
+              !q?.id || !Array.isArray(q.options) || q.options.length !== 4,
+          )
+        )
+          throw Error("Could not read this paper. Please reload.");
+        const keepWatch = !paper && file === target && bank?.rev === next.rev;
+        if (!keepWatch) {
+          $("watch").hidden = true;
+          $("qmCheckBtn").onclick = null;
+          $("qmCheckBtn").disabled = false;
+        }
+        changes.clear();
+        bank = next;
+        row = nextRow;
+        file = paper ? undefined : target;
         showBank();
         status("");
+        if (!keepWatch && saved.get(file) === bank) {
+          $("watch").hidden = false;
+          window.akWatchQuestions("qm", "/assets/questions/" + file + ".json", [
+            { name: file, text: stringify(bank) },
+          ]);
+        }
       } catch (err) {
+        restoreSelection();
         status(err.message);
       } finally {
-        pick.disabled = $("openBank").disabled = false;
+        panel.inert = false;
+        loading = pick.disabled = $("openBank").disabled = false;
       }
     };
     if (pick.length === 1) $("openBank").click();
