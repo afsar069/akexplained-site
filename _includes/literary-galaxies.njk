@@ -1,0 +1,45 @@
+{# No image requests, animation or module downloads on mobile or in the Android app. #}
+<section id="literary-galaxies" aria-labelledby="galaxy-name" hidden>
+  <div class="wrap">
+    <div class="galaxy-copy">
+      <div class="galaxy-eyebrow">✧ &nbsp; Explore in 3D</div>
+      <h2 id="galaxy-name">Literary <i>Galaxies</i></h2>
+      <p>Travel through time. Discover writers as stars and their works as orbiting planets.</p>
+      <button type="button" aria-haspopup="dialog">Explore the galaxy <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="galaxy-art" aria-hidden="true">
+      <div><b></b></div><div><b></b></div><div><b></b></div>
+      <span></span>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const band = document.getElementById('literary-galaxies');
+  const desktop = matchMedia('screen and (min-width:1024px) and (pointer:fine) and (hover:hover) and (display-mode:browser)');
+  const button = band.querySelector('button');
+  let viewer;
+  async function enter() {
+    if (band.hidden || button.disabled) return;
+    button.disabled = true;
+    try {
+      viewer ||= await import('/assets/galaxy/explorer.js');
+      if (!band.hidden) await viewer.openGalaxy();
+    } catch (error) {
+      console.error(error);
+      button.textContent = 'Could not open. Try again';
+    } finally {
+      button.disabled = false;
+    }
+  }
+  function sync() {
+    band.hidden = !desktop.matches || document.documentElement.classList.contains('ak-android');
+    if (band.hidden) viewer?.closeGalaxy();
+    else if (location.hash === '#literary-galaxies') enter();
+  }
+  button.addEventListener('click', enter);
+  desktop.addEventListener('change', sync);
+  window.addEventListener('hashchange', sync);
+  sync();
+})();
+</script>

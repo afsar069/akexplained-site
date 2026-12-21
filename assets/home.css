@@ -865,3 +865,29 @@
   .rvbtn{width:34px;height:34px;font-size:1.3rem}
   .rvcta{margin-top:12px;min-height:44px}
 }
+
+/* Desktop entry to the literary timeline. The viewer loads only on request. */
+#literary-galaxies:not([hidden]) {
+  overflow:hidden; padding:0; color:#e1e6f3;
+  background:linear-gradient(95deg,#070c20 7%,#0d1630dc 31%,#10163245 73%),url(/assets/galaxy/sky.webp) center/cover;
+}
+#literary-galaxies .wrap {display:flex;align-items:center;gap:24px;padding:38px clamp(30px,4vw,64px)}
+.galaxy-copy {width:47%;position:relative;z-index:1}
+.galaxy-eyebrow {font-size:12px;color:#efd195;text-transform:uppercase;letter-spacing:2.5px;font-weight:600}
+.galaxy-copy h2 {margin:6px 0 10px;color:#fff9ec;font-size:clamp(32px,3.3vw,54px);font-weight:400}
+.galaxy-copy i {color:#f3d199}
+.galaxy-copy p {max-width:370px;font-size:17px;line-height:1.5;margin-bottom:22px}
+.galaxy-copy button {font:600 16px var(--sans);display:flex;align-items:center;gap:20px;padding:10px 20px;border:1px solid #fff2ce;border-radius:30px;background:#f6d69e;color:#14172a;cursor:pointer}
+.galaxy-copy button span {font:23px/1 Georgia,serif}
+.galaxy-copy button:hover {background:#ffe6b8;box-shadow:0 0 25px #ffc16e44}
+.galaxy-copy button:focus-visible {outline-color:white;outline-offset:6px}
+.galaxy-art {width:51%;height:250px;position:relative;display:grid;place-items:center;transform:rotate(-15deg)}
+.galaxy-art div,.galaxy-art span,.galaxy-art b {position:absolute;border-radius:50%}
+.galaxy-art div {width:105%;height:89%;border:1px solid #d8e2ff66;box-shadow:0 0 8px #bbcfff16}
+.galaxy-art div:nth-child(2) {width:82%;height:68%}
+.galaxy-art div:nth-child(3) {width:59%;height:49%}
+.galaxy-art span {width:110px;height:110px;background:center/cover url(/assets/galaxy/chaucer.webp);transform:rotate(15deg);border:2px solid #fff8d5;box-shadow:0 0 8px 3px #ffcf76,0 0 32px 10px #ffb347b0,0 0 74px 26px #ec89385c}
+.galaxy-art b {width:40px;aspect-ratio:1;top:50%;left:0;transform:translate(-50%,-50%);background:radial-gradient(circle at 24% 30%,#fff6df,#f4a16a 29%,#a3442c 52%,#301124 74%);box-shadow:0 0 18px #f5916688}
+.galaxy-art div:nth-child(2) b {left:90%;top:20%;width:34px;background:radial-gradient(circle at 30% 26%,#b3fafa,#37b1da 34%,#194385 55%,#090c2a 75%);box-shadow:0 0 20px #66deff80}
+.galaxy-art div:nth-child(3) b {left:80%;top:90%;width:24px;background:radial-gradient(circle at 25% 30%,#ecd7ff,#a27cda 34%,#422864 65%,#121034);box-shadow:0 0 18px #d180ff80}
+@media print {#literary-galaxies,#galaxy-viewer {display:none!important}}
