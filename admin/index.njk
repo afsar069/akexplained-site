@@ -57,6 +57,32 @@ permalink: /admin/index.html
       <summary>All tools</summary>
       <nav id="adminNav" class="adminnav" aria-label="Admin tools" hidden></nav>
     </details>
+    <section class="adm-progress" aria-labelledby="progressTitle">
+      <h2 id="progressTitle">Content progress</h2>
+      <p>Public content in this build. Expand a plan to see what is still pending.</p>
+      <div class="adm-totals">
+        {% for plan in contentProgress.sections %}
+        <details>
+          <summary>{{ plan.name }}
+            <strong>{{ plan.live }} / {{ plan.total }}</strong>
+            <progress aria-label="{{ plan.name }}" value="{{ plan.live }}" max="{{ plan.total }}"></progress>
+            {{ plan.total - plan.live }} pending
+          </summary>
+          {% for item in plan.rows %}
+          <a href="{{ item.url | escape }}">{{ item.name | escape }}<small>{{ item.live }} live · {{ item.total - item.live }} pending</small></a>
+          {% endfor %}
+        </details>
+        {% endfor %}
+      </div>
+      <p><a href="/admin/articles/">{{ articleAdmin.counts.articles }} articles in total</a> · <a href="/admin/upload-daily/">{{ dailyBanks.count }} Daily banks with {{ contentProgress.questions }} questions</a></p>
+      <details>
+        <summary>Content checks ({{ contentProgress.issues.length }})</summary>
+        <p>Review missing Daily explanations, incomplete MCQ sets and unexpected question counts.</p>
+        {% for issue in contentProgress.issues %}
+        <a href="{{ issue.url | escape }}">{{ issue.label | escape }}</a>
+        {% else %}<p>No issues found in these checks.</p>{% endfor %}
+      </details>
+    </section>
     <div class="admin-columns">
     <section class="upc" id="upload-centre" aria-labelledby="upcTitle">
       <h2 id="upcTitle">Upload centre</h2>

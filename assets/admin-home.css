@@ -37,3 +37,13 @@
   .admin-home .admcard{padding:13px;min-height:76px}
   .admin-home .upc-area>summary{padding:13px}
 }
+
+.adm-progress{margin:18px 0 28px}
+.adm-progress p{margin:8px 0 14px}
+.adm-progress details{border:1px solid var(--card-line,#dedbd1);border-radius:12px;background:white;padding:14px}
+.adm-progress summary{font-weight:600;cursor:pointer}
+.adm-progress details a{display:block;padding:9px 0;border-top:1px solid var(--card-line,#dedbd1);margin-top:8px}
+.adm-progress small{display:block;color:var(--body)}
+.adm-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));align-items:start;gap:12px}
+.adm-totals strong{display:block;font:600 1.5rem var(--serif);margin-top:8px}
+.adm-totals progress{display:block;width:100%;accent-color:var(--teal);margin:5px 0}

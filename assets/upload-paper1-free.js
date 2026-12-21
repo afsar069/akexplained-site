@@ -243,8 +243,7 @@
       if (q.note) notes++;
     }
     if (trouble.length) {
-      nope(trouble.length + ' thing' + (trouble.length === 1 ? '' : 's') + ' to fix:<ul><li>' + trouble.slice(0, 8).map(esc).join('</li><li>') + '</li></ul>' +
-        (trouble.length > 8 ? '<em>and ' + (trouble.length - 8) + ' more.</em>' : ''));
+      nope(trouble.length + ' thing' + (trouble.length === 1 ? '' : 's') + ' to fix:<ul><li>' + trouble.map(esc).join('</li><li>') + '</li></ul>');
     } else {
       out.push(row('ok', 'All ' + qs.length + ' questions have an id, four different options and a right answer.'));
     }
@@ -277,15 +276,17 @@
   function renderPreview() {
     if (!state.built) return;
     var html = '';
-    state.built.body.questions.slice(0, 3).forEach(function (q, i) {
+    state.built.body.questions.forEach(function (q, i) {
+      q = q || {};
       html += '<div class="fqq"><p class="fqq-q">' + (i + 1) + '. ' + esc(q.question) + '</p><ol class="fqq-o">';
-      (q.options || []).forEach(function (o, k) {
+      (Array.isArray(q.options) ? q.options : []).forEach(function (o, k) {
         html += '<li' + (k === q.correct_option_id ? ' class="right"' : '') + '>' + esc(o) + (k === q.correct_option_id ? ' <strong>&larr; the answer</strong>' : '') + '</li>';
       });
       html += '</ol>' + (q.explanation ? '<p class="fqq-x">' + esc(q.explanation) + '</p>' : '<p class="fqq-x"><em>No explanation.</em></p>') +
         '<p class="fqq-t">id: <code>' + esc(q.id) + '</code></p></div>';
     });
     el('pfPreview').innerHTML = html;
+    window.akQuestionPreview(el('pfPreview'));
     show(el('pfPreviewCard'));
     el('pfPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -304,7 +305,7 @@
     };
   }
 
-  function done(okay, errMsg, data) {
+  function done(okay, errMsg, data, files) {
     var card = el('pfDone'), verdict = el('pfVerdict'), rep = el('pfDoneReport');
     show(card);
     if (!okay) {
@@ -328,13 +329,7 @@
       row('warn', 'The website is building now. The paper, its card on the Paper 1 page and its review page are usually ready in about two to three minutes.')
     ].join('');
     hide(el('pfCopy'));
-    var btn = el('pfCheckBtn'); show(btn);
-    btn.onclick = function () {
-      var note = el('pfCheckNote'); note.textContent = 'Looking…';
-      fetch(url, { cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok ? 'It is live. <a href="' + esc(url) + '">Open the paper</a>' : 'Not ready yet. Wait a little and press again.';
-      }).catch(function () { note.textContent = 'Could not check just now. Wait a little and press again.'; });
-    };
+    window.akWatchQuestions('pf', url, files);
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -361,7 +356,7 @@
         var msg = (r.data && r.data.error) || 'The paper could not be published (' + r.status + ').';
         errBox.textContent = msg; show(errBox); done(false, msg); return;
       }
-      done(true, '', r.data);
+      done(true, '', r.data, [{name:sent.setId, rev:sent.body.rev, count:sent.body.questions.length}]);
     }).catch(function (e) {
       btn.textContent = 'Publish this paper'; btn.disabled = false;
       var msg = (e && e.message) || 'The paper could not be published.';

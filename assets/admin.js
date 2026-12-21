@@ -57,6 +57,88 @@
     return niceDate(v);
   }
 
+  // Tie each check to the submitted payload. A successful GET alone can be an older build.
+  window.akWatchPublication = function (prefix, url, verify) {
+    const button = el(prefix + 'CheckBtn'), note = el(prefix + 'CheckNote');
+    const card = button.closest('.authcard');
+    let timer, tries = 0;
+    const current = () => button.onclick === check && !button.hidden && !card?.hidden;
+    async function check() {
+      if (!current() || button.disabled) return;
+      clearTimeout(timer);
+      button.disabled = true;
+      note.textContent = 'Checking the published version…';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      async function get(path) {
+        const target = new URL(path, location.origin);
+        if (target.origin !== location.origin) throw Error();
+        const response = await fetch(target, { cache:'no-store', signal:controller.signal });
+        if (!response.ok) throw Error();
+        return response;
+      }
+      let live = false;
+      try {
+        if (await verify(get)) {
+          await get(url);
+          live = true;
+        }
+      } catch (_) {
+        // The build may still be pending, or the network temporarily unavailable.
+      } finally {
+        clearTimeout(timeout);
+        if (button.onclick === check) button.disabled = false;
+      }
+      if (!current()) return;
+      if (live) {
+        note.innerHTML = 'This version is live. <a href="' + esc(url) + '">Open the page</a>';
+      } else if (++tries < 17) {
+        note.textContent = 'Saved. Checking again in 15 seconds…';
+        timer = setTimeout(check, 15000);
+      } else {
+        note.textContent = 'Saved, but this version is still unconfirmed. Check again or look for a newer update.';
+      }
+    }
+    show(button);
+    button.disabled = false;
+    button.onclick = check;
+    check();
+  };
+
+  window.akWatchQuestions = function (prefix, url, files) {
+    window.akWatchPublication(prefix, url, async get => {
+      if (!files.length) return false;
+      for (const file of files) {
+        const published = await (await get('/assets/questions/' + encodeURIComponent(file.name) + '.json')).json();
+        if (file.text) {
+          if (JSON.stringify(published) !== file.text) return false;
+        } else if (published.setId !== file.name || published.rev !== file.rev ||
+                   published.questions?.length !== file.count) return false;
+      }
+      return true;
+    });
+  };
+
+  function messagePreview(form, before, getLines) {
+    const box = document.createElement('aside');
+    box.className = 'adm-message-preview';
+    before.before(box);
+    function paint() {
+      box.replaceChildren();
+      for (const [index, line] of getLines().entries()) {
+        if (!line) continue;
+        const node = document.createElement(index === 0 ? 'strong' : 'div');
+        node.textContent = line;
+        box.append(node);
+      }
+    }
+    form.addEventListener('input', paint);
+    form.addEventListener('change', paint);
+    form.addEventListener('reset', () => queueMicrotask(paint));
+    paint();
+    return paint;
+  }
+
   // The tools, in order. Home first.
   var TOOLS = [
     { page: 'home', label: 'Admin home', href: '/admin/' },
@@ -118,24 +200,94 @@
     return page(0);
   }
 
+  // Filter only records already available to this admin. Keep existing action handlers.
+  function listControls(box, records, searchLabel, textFor, filters, selector) {
+    const table = box.querySelector('table');
+    const nodes = Array.from(box.querySelectorAll(selector || 'tbody tr'));
+    if (!nodes.length || nodes.length !== records.length) return;
+    const bar = document.createElement('div');
+    bar.className = 'adm-find';
+    bar.innerHTML = '<input type="search"><button type="button">Reset</button>' +
+      '<span role="status"></span><button type="button">Previous</button><button type="button">Next</button>';
+    const search = bar.querySelector('input');
+    search.placeholder = searchLabel;
+    search.setAttribute('aria-label', searchLabel);
+    const [reset, previous, next] = bar.querySelectorAll('button');
+    const count = bar.querySelector('span');
+    const fields = Object.entries(filters).map(([label, value]) => {
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', label);
+      select.add(new Option(label, ''));
+      Array.from(new Set(records.map(value))).sort().forEach(name => select.add(new Option(name, name)));
+      select.onchange = () => refresh(0);
+      bar.insertBefore(select, reset);
+      return {select, value};
+    });
+    let page = 0;
+    const size = 50;
+    const texts = records.map(row => String(textFor(row)).toLowerCase());
+    function refresh(target) {
+      const term = search.value.trim().toLowerCase();
+      const matches = [];
+      records.forEach((row, i) => {
+        nodes[i].hidden = true;
+        if (texts[i].includes(term) && fields.every(f => !f.select.value || f.select.value === f.value(row))) {
+          matches.push(nodes[i]);
+        }
+      });
+      page = Math.max(0, Math.min(target, Math.ceil(matches.length / size) - 1));
+      const start = page * size, end = Math.min(start + size, matches.length);
+      matches.slice(start, end).forEach(node => { node.hidden = false; });
+      count.textContent = matches.length ? (start + 1) + '–' + end + ' of ' + matches.length : 'No matches';
+      previous.hidden = next.hidden = matches.length <= size;
+      previous.disabled = !page;
+      next.disabled = end >= matches.length;
+    }
+    search.oninput = () => refresh(0);
+    reset.onclick = () => {
+      search.value = '';
+      fields.forEach(f => { f.select.value = ''; });
+      refresh(0);
+      search.focus();
+    };
+    previous.onclick = () => refresh(page - 1);
+    next.onclick = () => refresh(page + 1);
+    box.insertBefore(bar, selector ? nodes[0] : table);
+    refresh(0);
+    return () => refresh(page);
+  }
+
+  window.akQuestionPreview = function (box) {
+    const cards = Array.from(box.querySelectorAll('.fqq'));
+    const levels = cards.some(c => c.dataset.level) ? {'All levels': c => c.dataset.level} : {};
+    listControls(box, cards, 'Search questions and answers', c => c.textContent, levels, '.fqq');
+  };
+
   /* ---------------- ALL PAPERS ---------------- */
   function papersSection(ctx) {
     var box = el('admPapers');
     if (!box) return;
     box.innerHTML = '<p class="small">Loading your papers…</p>';
 
-    ctx.client.from('paper_catalog')
-      .select('set_id, title, exam_id, kind, number, question_count, status, access')
-      .then(function (res) {
-        if (res.error) { box.innerHTML = '<p class="admerr">Could not load the papers: ' + esc(res.error.message) + '</p>'; return; }
-        var rows = (res.data || []).slice().sort(function (a, b) {
+    let refresh, papers;
+    readAll(ctx.client, 'paper_catalog', 'set_id, title, exam_id, kind, number, question_count, status, access',
+      q => q.order('set_id'))
+      .then(function (data) {
+        var rows = data.sort(function (a, b) {
           return String(a.exam_id || '~').localeCompare(String(b.exam_id || '~'))
             || (a.number || 0) - (b.number || 0)
             || String(a.set_id).localeCompare(String(b.set_id));
         });
         if (!rows.length) { box.innerHTML = '<p class="small">No papers yet.</p>'; return; }
+        papers = rows;
         box.innerHTML = tableHtml(rows);
-      });
+        refresh = listControls(box, rows, 'Search paper title or ID', r => r.title + ' ' + r.set_id, {
+          'All exams': r => examLabel(r.exam_id),
+          'All types': r => r.kind === 'mock-test' ? 'Mock test' : 'MCQ set',
+          'All statuses': r => r.status === 'live' ? 'Live' : 'Draft',
+          'All access types': r => r.access || 'Unspecified'
+        });
+      }).catch(e => { box.textContent = 'Could not load papers. ' + e.message; });
 
     function examLabel(id) {
       if (!id) return 'English Literature';
@@ -168,6 +320,7 @@
       if (!btn) return;
       var sid = btn.getAttribute('data-set');
       var to = btn.getAttribute('data-to');
+      if (!window.confirm('Make ' + sid + ' ' + to + '? This changes student access immediately.')) return;
       btn.disabled = true; btn.textContent = 'Saving…';
       ctx.client.from('mcq_papers').update({ status: to }).eq('set_id', sid)
         .then(function (res) {
@@ -179,6 +332,8 @@
           btn.disabled = false;
           btn.textContent = live ? 'Make draft' : 'Make live';
           btn.setAttribute('data-to', live ? 'draft' : 'live');
+          papers.find(r => r.set_id === sid).status = to;
+          refresh();
         });
     });
   }
@@ -197,6 +352,11 @@
     var okBox = el('admNotifyOk');
     var listBox = el('admNotifList');
 
+    messagePreview(form, form.querySelector('button[type=submit]'), () => [
+      'Preview · ' + (audience.value === 'all' ? 'Every student' :
+        studentSel.value ? studentSel.selectedOptions[0].textContent : 'Choose one student'),
+      titleIn.value.trim() || 'Your notice title', bodyIn.value.trim(), linkIn.value.trim()
+    ]);
     // students for the "one student" picker
     ctx.client.from('profiles').select('id, display_name').then(function (res) {
       var rows = (res.data || []).slice().sort(function (a, b) {
@@ -265,6 +425,7 @@
       }
 
       var btn = form.querySelector('button[type=submit]');
+      if (who === 'all' && !window.confirm('Send this notice to every student?\n\n' + title + '\n' + body + '\n' + link)) return;
       btn.disabled = true; btn.textContent = 'Sending…';
       ctx.client.from('notifications').insert(row).then(function (res) {
         btn.disabled = false; btn.textContent = 'Send notice';
@@ -391,6 +552,9 @@
         }).join('') + '</tbody></table>' +
         '<p class="small admnote">This is what the quiz records show. It does not include email addresses. "Last active" is the last time the student answered a question or finished a quiz. "Remove photo" takes down an uploaded photo and shows the student\'s ready-made picture instead; do it only for an unsuitable photo.</p>';
 
+      listControls(box, list, 'Search student name', s => s.name, {
+        'All activity': s => !s.last ? 'No activity' : sinceDays(s.last) <= 7 ? 'Active in last 7 days' : 'Earlier activity'
+      });
       wirePhotoRemoval(ctx, box);
     }).catch(function (e) {
       if (changed) return;
@@ -452,6 +616,10 @@
               '</div></div>';
           }).join('') +
           '<p class="small admnote">Hide or delete a review only for rude or inappropriate language (owner\'s rule). A low rating is kept.</p>';
+          listControls(box, rows, 'Search name or review', r => [r.name, r.role, r.heading, r.body].join(' '), {
+            'All ratings': r => r.stars + (r.stars === 1 ? ' star' : ' stars'),
+            'All visibility': r => r.visible ? 'Visible' : 'Hidden'
+          }, '.admreview');
         });
     }
     load();
@@ -799,14 +967,14 @@
     var oBox = el('admOrders');
     function loadOrders() {
       Promise.all([
-        ctx.client.from('pass_orders').select('*').order('created_at', { ascending: false }).limit(300),
+        readAll(ctx.client, 'pass_orders', 'id,user_id,created_at,paid_at,days,promo_code,discount_paise,amount_paise,rzp_payment_id,status,note',
+          q => q.neq('status', 'created').order('created_at', { ascending: false }).order('id')),
         readAll(ctx.client, 'profiles', 'id, display_name'),
         readAll(ctx.client, 'paper_opens', 'user_id, set_id, first_opened_at')
       ]).then(function (r) {
-        if (r[0].error) { oBox.innerHTML = '<p class="admerr">Could not load the orders: ' + esc(r[0].error.message) + '</p>'; return; }
         var names = {}; (r[1] || []).forEach(function (p) { names[p.id] = p.display_name; });
         var opens = {}; (r[2] || []).forEach(function (o) { (opens[o.user_id] = opens[o.user_id] || []).push(o); });
-        var rows = (r[0].data || []).filter(function (o) { return o.status !== 'created'; });
+        var rows = r[0];
         if (!rows.length) { oBox.innerHTML = '<p class="small">No orders yet.</p>'; return; }
         oBox.innerHTML = '<table class="admtable"><thead><tr><th>When</th><th>Student</th><th>Bought</th><th>Paid</th><th>Status</th><th>Paid test opened?</th><th>Change</th></tr></thead><tbody>' +
           rows.map(function (o) {
@@ -825,6 +993,11 @@
               '<td>' + opened + hint + '</td>' +
               '<td>' + (o.status === 'paid' && o.amount_paise > 0 ? '<button class="btn alt admbtn" data-refund="' + esc(o.id) + '">Mark refunded</button>' : '') + '</td></tr>';
           }).join('') + '</tbody></table>';
+        listControls(oBox, rows, 'Search student, payment ID or promo code',
+          o => [names[o.user_id], o.rzp_payment_id, o.promo_code].join(' '), {
+            'All statuses': o => o.status,
+            'All months': o => niceDate(o.paid_at || o.created_at).replace(/^\d+ /, '')
+          });
       }).catch(function (e) { oBox.innerHTML = '<p class="admerr">Could not load the orders: ' + esc(e.message) + '</p>'; });
     }
     loadOrders();
@@ -851,9 +1024,15 @@
     var current = {};
     var AUD = { all: 'Everyone', guests: 'Not logged in', students: 'Logged-in students' };
     function msg(box, text) { box.textContent = text; if (text) show(box); else hide(box); }
+    const preview = messagePreview(form, saveBtn, () => [
+      'Preview · ' + AUD[fAud.value] + (fActive.checked ? ' · Active' : ' · Off'),
+      fMsg.value.trim() || 'Your announcement',
+      fUrl.value.trim() && (fLabel.value.trim() + ' → ' + fUrl.value.trim())
+    ]);
     function resetForm() {
       fId.value = ''; fMsg.value = ''; fUrl.value = ''; fLabel.value = ''; fActive.checked = false;
       if (fAud) fAud.value = 'all';
+      preview();
       formTitle.textContent = 'Write an announcement'; saveBtn.textContent = 'Save'; hide(cancelBtn);
     }
 
@@ -924,6 +1103,7 @@
         fId.value = row.id; fMsg.value = row.message; fUrl.value = row.link_url || '';
         fLabel.value = row.link_label || ''; fActive.checked = !!row.active;
         if (fAud) fAud.value = row.audience || 'all';
+        preview();
         formTitle.textContent = 'Edit the announcement'; saveBtn.textContent = 'Save changes'; show(cancelBtn);
         msg(err, ''); msg(ok, ''); try { fMsg.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
         return;

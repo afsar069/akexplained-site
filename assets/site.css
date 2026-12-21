@@ -5231,3 +5231,14 @@ body[data-admin] > main > .pagehead :is(h1,.lede){max-width:none}
   body:has(.ak-result-view) .desktop-whatsapp svg{width:42px;height:42px}
   .ak-result-view{margin-right:34px}
 }
+
+/* Admin list and question preview controls */
+.adm-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.adm-find :is(input,select,button){max-width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid var(--card-line,#ccc);border-radius:8px;color:inherit;background:white;font:inherit}
+.adm-find input{flex:1 1 230px}
+.adm-find button{cursor:pointer;background:var(--cream,#faf5e9)}
+.adm-find button:disabled{opacity:.5;cursor:default}
+.adm-find [role=status]{font-size:.9rem}
+.admtable tr[hidden],.admreview[hidden],.fqq[hidden],.adm-find [hidden]{display:none!important}
+.adm-message-preview{margin:18px 0;padding:14px 16px;border-left:4px solid var(--teal);background:var(--cream,#faf5e9);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-message-preview div{margin-top:5px}

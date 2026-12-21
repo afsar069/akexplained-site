@@ -269,8 +269,7 @@
       }
       if (trouble.length) {
         bad('The ' + level + ' file has ' + trouble.length + ' thing' + (trouble.length === 1 ? '' : 's') +
-          ' to fix:<ul><li>' + trouble.slice(0, 8).map(esc).join('</li><li>') + '</li></ul>' +
-          (trouble.length > 8 ? '<em>and ' + (trouble.length - 8) + ' more.</em>' : ''));
+          ' to fix:<ul><li>' + trouble.map(esc).join('</li><li>') + '</li></ul>');
       } else {
         ok('Every question in the ' + level + ' file has an id, four options, a right answer, an explanation and a real topic.');
       }
@@ -318,10 +317,10 @@
     state.slot.levels.forEach(function (level) {
       var f = state.files[level];
       if (!f) return;
-      html += '<h3>' + esc(level) + '</h3>';
-      (f.body.questions || []).slice(0, 3).forEach(function (q, i) {
-        html += '<div class="fqq"><p class="fqq-q">' + (i + 1) + '. ' + esc(q.question) + '</p><ol class="fqq-o">';
-        (q.options || []).forEach(function (o, k) {
+      (f.body.questions || []).forEach(function (q, i) {
+        q = q || {};
+        html += '<div class="fqq" data-level="' + esc(level) + '"><strong>' + esc(level) + ' · ' + esc(q.id) + '</strong><p class="fqq-q">' + (i + 1) + '. ' + esc(q.question) + '</p><ol class="fqq-o">';
+        (Array.isArray(q.options) ? q.options : []).forEach(function (o, k) {
           html += '<li' + (k === q.correct_option_id ? ' class="right"' : '') + '>' + esc(o) +
             (k === q.correct_option_id ? ' <strong>&larr; the answer</strong>' : '') + '</li>';
         });
@@ -331,6 +330,7 @@
       });
     });
     box.innerHTML = html;
+    window.akQuestionPreview(el('fqPreview'));
     show(el('fqPreviewCard'));
     el('fqPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -344,6 +344,7 @@
     if (btn) { btn.disabled = true; btn.textContent = 'Publishing…'; }
 
     var cfg = window.AK_SUPABASE || {};
+    var selected = state.slot;
     var files = Object.keys(state.files).map(function (level) {
       return { level: level, text: state.files[level].text };
     });
@@ -356,7 +357,7 @@
         headers: { 'Authorization': 'Bearer ' + token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'publish-questions',
-          setId: state.slot.setId,
+          setId: selected.setId,
           files: files,
           replace: !!(el('fqReplace') && el('fqReplace').checked)
         })
@@ -371,7 +372,9 @@
         done(false, msg);
         return;
       }
-      done(true, '', r.data);
+      done(true, '', r.data, files.map(f => ({
+        name: selected.setId + '-' + f.level, text: JSON.stringify(JSON.parse(f.text))
+      })));
     }).catch(function (e) {
       if (btn) { btn.textContent = 'Publish this set'; btn.disabled = false; }
       var msg = (e && e.message) || 'The set could not be published.';
@@ -380,7 +383,7 @@
     });
   }
 
-  function done(okay, errMsg, data) {
+  function done(okay, errMsg, data, files) {
     var card = el('fqDone');
     var verdict = el('fqVerdict');
     var rep = el('fqDoneReport');
@@ -411,17 +414,7 @@
       row('warn', 'The website is building now. The set, its page and its review page are usually ready in about two to three minutes.')
     ].join('');
     hide(el('fqCopy'));
-    var btn = el('fqCheckBtn');
-    show(btn);
-    btn.onclick = function () {
-      var note = el('fqCheckNote');
-      note.textContent = 'Looking…';
-      fetch(url, { cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok
-          ? 'It is live. <a href="' + esc(url) + '">Open the set</a>'
-          : 'Not ready yet. Wait a little and press again.';
-      }).catch(function () { note.textContent = 'Could not check just now. Wait a little and press again.'; });
-    };
+    window.akWatchQuestions('fq', url, files);
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 

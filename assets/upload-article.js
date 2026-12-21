@@ -26,7 +26,7 @@
   'use strict';
 
   var MAX_BYTES = 400 * 1024;
-  var MAX_FETCH_CHECKS = 40;   // itne se zyada link/tasveer na jaancho, page slow ho jata hai
+  const CHECK_WORKERS = 5;
 
   function whenAuth() {
     return new Promise(function (resolve) {
@@ -460,17 +460,53 @@
         if (p && p.charAt(0) === '/') imgs.push(p);
       });
     }
-    while ((m = reLinkMd.exec(text))) links.push(m[2]);
-    while ((m = reLinkTag.exec(text))) links.push(m[1]);
-    function uniq(a) { return a.filter(function (v, i) { return a.indexOf(v) === i; }); }
-    return { imgs: uniq(imgs), links: uniq(links.map(function (l) { return l.split('#')[0]; })).filter(Boolean) };
+    // Read rendered links, including references and relative paths, without loading preview resources.
+    if (window.markdownit) {
+      const template = document.createElement('template');
+      template.innerHTML = window.markdownit({html:true}).render(state.body);
+      for (const a of template.content.querySelectorAll('a[href]')) {
+        const href = a.getAttribute('href').trim();
+        if (!href || href.startsWith('#')) continue;
+        try {
+          const url = new URL(href, new URL(pageUrl(), location.origin));
+          if (url.origin === location.origin || url.origin === 'https://akexplained.com') {
+            if (!url.pathname.startsWith('//')) links.push(url.pathname + url.search);
+          }
+        } catch (_) { /* Ignore malformed addresses outside the site. */ }
+      }
+    } else {
+      while ((m = reLinkMd.exec(text))) links.push(m[2]);
+      while ((m = reLinkTag.exec(text))) links.push(m[1]);
+    }
+    const local = paths => [...new Set(paths.map(p => p.split('#')[0]).filter(p => {
+      try { return p && new URL(p, location.origin).origin === location.origin; }
+      catch (_) { return false; }
+    }))];
+    return { imgs:local(imgs), links:local(links) };
   }
 
-  function head(path) {
-    if (state.images[path]) return Promise.resolve({path: path, ok:!!state.images[path].saved});
-    return fetch(path, { method: 'GET', cache: 'no-store' })
-      .then(function (r) { return { path: path, ok: r.ok, status: r.status }; })
-      .catch(function () { return { path: path, ok: false, status: 0 }; });
+  async function checkPaths(paths, version) {
+    const found = [];
+    let cursor = 0;
+    async function worker() {
+      while (version === revision && cursor < paths.length) {
+        const path = paths[cursor++];
+        if (state.images[path]) {
+          found.push({path, ok:!!state.images[path].saved});
+          continue;
+        }
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch(path, {cache:'no-store', signal:controller.signal});
+          found.push({path, ok:response.ok, status:response.status});
+        } catch (_) {
+          found.push({path, ok:false, status:0});
+        } finally { clearTimeout(timeout); }
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(CHECK_WORKERS, paths.length)}, worker));
+    return found;
   }
 
   function runChecks() {
@@ -563,11 +599,10 @@
 
     // Jo cheezein site se poochhni hain (pehle se maujood article, tasveerein, link)
     var r = refs(state.content);
-    var toCheck = r.imgs.concat(r.links.slice(0, MAX_FETCH_CHECKS));
-    Promise.all([checkExists()].concat(toCheck.map(head))).then(function (res) {
+    var toCheck = [...new Set(r.imgs.concat(r.links))];
+    list.innerHTML += row('info', 'Checking ' + toCheck.length + ' internal addresses…');
+    Promise.all([checkExists(), checkPaths(toCheck, version)]).then(function ([exists, found]) {
       if (version !== revision) return;
-      var exists = res[0];
-      var found = res.slice(1);
       state.exists = exists;
 
       var extra = [];
@@ -582,7 +617,7 @@
       }
 
       var missingImgs = found.filter(function (x) { return r.imgs.indexOf(x.path) !== -1 && !x.ok; });
-      var missingLinks = found.filter(function (x) { return r.imgs.indexOf(x.path) === -1 && !x.ok; });
+      var missingLinks = found.filter(function (x) { return r.links.includes(x.path) && !x.ok; });
 
       if (r.imgs.length) {
         var waiting = missingImgs.filter(function (x) { return !state.images[x.path]; });
@@ -601,17 +636,13 @@
       renderPics(missingImgs.map(function (x) { return x.path; }));
       if (r.links.length) {
         if (missingLinks.length) {
-          extra.push(row('warn', missingLinks.length + ' of the ' + r.links.length + ' links inside the article do not open a page yet: ' +
-            missingLinks.map(function (x) { return '<code>' + esc(x.path) + '</code>'; }).join(', ') +
+          extra.push(row('warn', missingLinks.length + ' of the ' + r.links.length + ' internal links could not be confirmed. ' +
+            missingLinks.map(function (x) { return '<code>' + esc(x.path) + '</code> (' + (x.status || 'unreachable') + ')'; }).join(', ') +
             '. That is fine if the page is still coming; otherwise fix the link.'));
         } else {
           extra.push(row('ok', 'All ' + r.links.length + ' link' + (r.links.length === 1 ? '' : 's') + ' inside the article open a real page.'));
         }
       }
-      if (r.links.length > MAX_FETCH_CHECKS) {
-        extra.push(row('warn', 'Only the first ' + MAX_FETCH_CHECKS + ' links were checked.'));
-      }
-
       list.innerHTML = out.join('') + extra.join('');
       afterChecks();
     }).catch(function (error) {
@@ -822,35 +853,13 @@
     rep.innerHTML = [
       row('ok', 'Saved to the website&rsquo;s files' + (data.commit ? ' (' + esc(data.commit) + ')' : '') + '.')].concat(pics).concat([
       row('ok', 'Address: <a href="' + esc(url) + '">akexplained.com' + esc(url) + '</a>'),
-      row('warn', 'The website is building now. The page is usually ready in about two to three minutes. Use the button below to see whether it is live.')
+      row('warn', 'The website is building now. The page is usually ready in about two to three minutes. This page will check automatically.')
     ]).join('');
     hide(el('arCopy'));
-    var btn = el('arCheckBtn');
-    var note = el('arCheckNote');
-    note.textContent = '';
-    show(btn);
-    btn.disabled = false;
-    btn.onclick = async function checkLive() {
-      btn.disabled = true;
-      note.textContent = 'Looking…';
-      try {
-        var response = await fetch('/admin/articles/versions.json', {cache:'no-store'});
-        if (!response.ok) throw Error();
-        var built = await response.json();
-        if (btn.onclick !== checkLive) return;
-        if (!validVersion(data.version) || built[url] !== data.version) {
-          note.textContent = 'This saved version is not in the current build. Check again shortly or look for a newer update.';
-          return;
-        }
-        var page = await fetch(url, {cache:'no-store'});
-        if (!page.ok) throw Error();
-        if (btn.onclick === checkLive) note.innerHTML = 'This version is live. <a href="' + esc(url) + '">Open the article</a>';
-      } catch (_) {
-        if (btn.onclick === checkLive) note.textContent = 'Could not check just now. Wait a little and press again.';
-      } finally {
-        if (btn.onclick === checkLive) btn.disabled = false;
-      }
-    };
+    window.akWatchPublication('ar', url, async get => {
+      const versions = await (await get('/admin/articles/versions.json')).json();
+      return validVersion(data.version) && versions[url] === data.version;
+    });
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
