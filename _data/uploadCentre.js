@@ -10,7 +10,6 @@
 //
 // An option is one of:
 //   { kind: "link",   href, hint }   an upload page that exists today; the button opens it already set up
-//   { kind: "claude", hint }         no admin engine yet: Claude adds it (a free file goes into the repo)
 //   { kind: "none",   hint }         nothing to upload here (no such version, or the page is not built yet)
 //
 // The hrefs only carry a preselection (?dest=<id> on /admin/upload-paper/, ?series=<key> on /admin/upload-mcq/).
@@ -31,7 +30,6 @@ const netMock = require("./netMockTests");
 const netPaper1Mock = require("./netPaper1MockTests");
 
 const link = (href, hint) => ({ kind: "link", href, hint });
-const claude = (hint) => ({ kind: "claude", hint });
 const none = (hint, short) => ({ kind: "none", hint, short: short || "not available" });
 
 const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
@@ -96,7 +94,7 @@ function netItems() {
     {
       name: "Paper 2 English PYQs",
       meta: plural(p2Free, "free paper", "free papers") + " · " + plural(p2Paid, "paid slot", "paid slots") + " planned",
-      free: claude("A free paper is a public file in the website, so Claude adds it. There is no admin page for it yet."),
+      free: link("/admin/questions/?series=net-pyq", "Edit questions or upload a corrected free paper."),
       paid: link("/admin/upload-paper/?dest=net-pyq", "Choose the planned paper by name. It opens at once when Live."),
     },
     {
@@ -129,19 +127,19 @@ function pgtItems() {
     {
       name: "MCQ days",
       meta: "Days 1 to " + pgtMcqSeries.freeMax + " free · Days " + (pgtMcqSeries.freeMax + 1) + " to " + pgtMcqSeries.total + " paid",
-      free: claude("Days 1 to " + pgtMcqSeries.freeMax + " are public files, so Claude adds them. There is no admin page for them yet."),
+      free: link("/admin/questions/?series=pgt-days", "Edit questions or upload a corrected free paper."),
       paid: link("/admin/upload-paper/?dest=up-pgt-day", "Days " + (pgtMcqSeries.freeMax + 1) + " to " + pgtMcqSeries.total + ". Type the day's topic as the title."),
     },
     {
       name: "Mock tests",
       meta: "Tests " + lo(freeTests) + " to " + hi(freeTests) + " free · Tests " + lo(paidTests) + " to " + hi(paidTests) + " paid",
-      free: claude("Tests " + lo(freeTests) + " to " + hi(freeTests) + " are public files, so Claude adds them. There is no admin page for them yet."),
+      free: link("/admin/questions/?series=pgt-mocks", "Edit questions or upload a corrected free paper."),
       paid: link("/admin/upload-paper/?dest=up-pgt-mock", "Tests " + lo(paidTests) + " to " + hi(paidTests) + ". It opens at once when Live."),
     },
     {
       name: "PYQs",
       meta: "Free years " + freeYears.join(", ") + " · paid: any other year " + pgtPyqSeries.firstYear + " to " + pgtPyqSeries.lastYear,
-      free: claude("The free years (" + freeYears.join(", ") + ") are public files, so Claude adds a new one. There is no admin page for them yet."),
+      free: link("/admin/questions/?series=pgt-pyq", "Edit questions or upload a corrected free paper."),
       paid: link("/admin/upload-paper/?dest=pgt-pyq", "Type the year of the paper. The year group appears when it is Live."),
     },
   ];
@@ -159,7 +157,7 @@ function apItems() {
     {
       name: "English PYQ 2026",
       meta: "Free Quick Quiz · live",
-      free: claude("This is a public quiz file, so Claude changes it. There is no admin page for it yet."),
+      free: link("/admin/questions/?series=up-ap", "Edit questions or upload a corrected free paper."),
       paid: none("This quiz is free for everyone. There is no paid version.", "no paid version"),
     },
     {

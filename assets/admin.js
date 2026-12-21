@@ -150,6 +150,7 @@
     { page: 'paper1mcqfree', label: 'Free Paper 1 MCQ', href: '/admin/upload-paper1-mcq-free/' },
     { page: 'freepaper', label: 'Free test', href: '/admin/upload-free-paper/' },
     { page: 'daily', label: 'Daily Quiz Manager', href: '/admin/upload-daily/' },
+    { page: 'questions', label: 'Question Manager', href: '/admin/questions/' },
     { page: 'papers', label: 'All papers', href: '/admin/papers/' },
     { page: 'notify', label: 'Send a notice', href: '/admin/notify/' },
     { page: 'announce', label: 'Announcement bar', href: '/admin/announcements/' },
@@ -308,7 +309,7 @@
             '<td>' + esc(r.question_count) + '</td>' +
             '<td><span class="admtag ' + (live ? 'is-live' : 'is-draft') + '">' + (live ? 'Live' : 'Draft') + '</span>' +
               (r.access === 'paid' ? ' <span class="admtag is-paid">Paid</span>' : '') + '</td>' +
-            '<td><button class="btn alt admbtn" data-toggle data-set="' + esc(r.set_id) + '" data-to="' + (live ? 'draft' : 'live') + '">' +
+            '<td><a href="/admin/questions/?paper=' + encodeURIComponent(r.set_id) + '">Edit questions</a> <button class="btn alt admbtn" data-toggle data-set="' + esc(r.set_id) + '" data-to="' + (live ? 'draft' : 'live') + '">' +
               (live ? 'Make draft' : 'Make live') + '</button></td>' +
             '</tr>';
         }).join('') + '</tbody></table>' +
@@ -1121,6 +1122,7 @@
   }
 
   var SECTIONS = {
+    questions: ctx => window.akQuestionManager(ctx),
     papers: papersSection,
     notify: notifySection,
     announce: announcementsSection,
