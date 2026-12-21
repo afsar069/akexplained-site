@@ -852,3 +852,11 @@ Both sealed backup trees and manifest hash equality passed by inference from the
 ### Daily Quiz Manager on feature/daily-quiz-manager
 
 The four requested workflows are implemented and tested locally against the 40 public banks. The existing admin URL stays the same. See [Daily Quiz Manager](daily-quiz-manager.md) for the release sequence and validation. The site and publishing function require coordinated release (owner approved). No live content changed. No history panel or new storage service is planned.
+
+### Admin improvements in order of effort
+
+1. Built locally on `feature/admin-quick-improvements` from #436. Shared search, filters, pagination, complete free upload previews and error lists, older orders, and confirmation before a broadcast or paper status change. [Tests and release notes](admin-quick-improvements.md).
+2. Next, add automatic publication checks that verify the submitted revision, article link checks, audience previews and a content progress view using existing registries.
+3. Add self-service public uploads for NET Paper 2 PYQs, UP PGT MCQ days, mocks and PYQs, and the UP Assistant Professor English quick quiz. Extend paper editing and downloads while preserving paid access and IDs.
+4. Add student question reports linked to the editor, website health and question bank audits with separate PYQ repetition handling, then bulk uploads with per-file approval.
+5. Add student subscription filters, order exports and summaries, targeted scheduling, announcement targeting and review replies.

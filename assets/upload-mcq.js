@@ -269,8 +269,7 @@
       }
       if (trouble.length) {
         bad('The ' + level + ' file has ' + trouble.length + ' thing' + (trouble.length === 1 ? '' : 's') +
-          ' to fix:<ul><li>' + trouble.slice(0, 8).map(esc).join('</li><li>') + '</li></ul>' +
-          (trouble.length > 8 ? '<em>and ' + (trouble.length - 8) + ' more.</em>' : ''));
+          ' to fix:<ul><li>' + trouble.map(esc).join('</li><li>') + '</li></ul>');
       } else {
         ok('Every question in the ' + level + ' file has an id, four options, a right answer, an explanation and a real topic.');
       }
@@ -318,10 +317,10 @@
     state.slot.levels.forEach(function (level) {
       var f = state.files[level];
       if (!f) return;
-      html += '<h3>' + esc(level) + '</h3>';
-      (f.body.questions || []).slice(0, 3).forEach(function (q, i) {
-        html += '<div class="fqq"><p class="fqq-q">' + (i + 1) + '. ' + esc(q.question) + '</p><ol class="fqq-o">';
-        (q.options || []).forEach(function (o, k) {
+      (f.body.questions || []).forEach(function (q, i) {
+        q = q || {};
+        html += '<div class="fqq" data-level="' + esc(level) + '"><strong>' + esc(level) + ' · ' + esc(q.id) + '</strong><p class="fqq-q">' + (i + 1) + '. ' + esc(q.question) + '</p><ol class="fqq-o">';
+        (Array.isArray(q.options) ? q.options : []).forEach(function (o, k) {
           html += '<li' + (k === q.correct_option_id ? ' class="right"' : '') + '>' + esc(o) +
             (k === q.correct_option_id ? ' <strong>&larr; the answer</strong>' : '') + '</li>';
         });
@@ -331,6 +330,7 @@
       });
     });
     box.innerHTML = html;
+    window.akQuestionPreview(el('fqPreview'));
     show(el('fqPreviewCard'));
     el('fqPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
