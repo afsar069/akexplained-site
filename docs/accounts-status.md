@@ -1,5 +1,9 @@
 # Accounts / database / auth — where things stand
 
+## Desktop Literary Galaxies, December 21, 2026
+
+Built and tested locally on `feature/literary-galaxies` at `8f240742`. The desktop section below Quizzes & Practice Zone opens a drifting British universe by default. Travel is manual. Each of the 20 British syllabus periods has a shortcut. The three routes have 213 writers and 403 orbit entries. Web Audio is optional. Eleventy, link scan and Chromium passed. No PR, CI run, production, account, database or app changes. The owner chose demo review before release. Next, review the British list, illustrations and travel on a desktop. See the [implementation, sources and checks](literary-galaxies.md).
+
 ## Dashboard D4–D7, December 18, 2026
 
 Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.

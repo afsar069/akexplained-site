@@ -1,0 +1,313 @@
+// With _site served locally, run node tools/test-literary-galaxies.cjs [base URL].
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const origin = new URL(process.argv[2] || 'http://localhost:4173').origin;
+const { CHROMIUM_PATH: executablePath } = process.env;
+
+(async () => {
+  const browser = await chromium.launch({ executablePath });
+  try {
+    const errors = [];
+    async function page(options = {}) {
+      const p = await browser.newPage(options);
+      p.setDefaultTimeout(30000);
+      p.on('pageerror', error => { console.error(error.message); errors.push(error.message); });
+      await p.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.origin === origin) {
+          if (route.request().resourceType() === 'image' && !url.pathname.includes('/assets/galaxy/')) return route.abort();
+          return route.continue();
+        }
+        if (url.hostname.endsWith('.supabase.co')) return route.fulfill({json:[]});
+        return route.abort();
+      });
+      return p;
+    }
+    for (const [width, touch] of [[390,true],[1023,false],[1180,true]]) {
+      const p = await page({hasTouch:touch,viewport:{width,height:820}});
+      const requests = [];
+      p.on('request', req => { if(req.url().includes('/assets/galaxy/')) requests.push(req.url()); });
+      await p.goto(origin+'/#literary-galaxies');
+      assert.equal(await p.isVisible('#literary-galaxies'),false);
+      assert.deepEqual(requests,[]);
+      await p.close();
+    }
+    const p = await page({viewport:{width:1280,height:800}, reducedMotion:'reduce'});
+    await p.goto(origin);
+    assert.equal(await p.locator('#galaxy-viewer').count(),0);
+    assert.equal(await p.locator('#quizzes + #literary-galaxies').count(),1);
+    await p.click('#literary-galaxies button');
+    await p.waitForSelector('#galaxy-viewer[open]');
+    const checks = await p.evaluate(async () => {
+      const {galaxies,writers,lifeEnd} = await import('/assets/galaxy/library.js');
+      const notes = new Set();
+      const get = q => document.querySelector('#galaxy-viewer '+q);
+      const all = q => Array.from(document.querySelectorAll('#galaxy-viewer '+q));
+      function check(condition,reason) { if (!condition) throw Error(reason); }
+      function verify(item,author) {
+        const title = item.title || author.name;
+        check(get('h3').textContent===title,title);
+        if (author.periodText) check(get('.lg-life').hidden,'uncertain dates '+title);
+        else check(get('.lg-life input').value===String(item.year || author.born),'year '+title);
+        check(get('.lg-active .lg-star').getAttribute('aria-label')===author.name,title);
+        check(all('.lg-system:not([hidden]):not([inert])').length===1,'inactive systems');
+        if (author.periodText) check(!get('.lg-others'),'unknown lifetime '+title);
+        const notesLink=get('aside a');
+        if (notesLink) notes.add(notesLink.href);
+        else check(get('.lg-unlinked'),'missing notes message');
+        if (author.born) check(get('.lg-life output').textContent.includes('After death')===(item.year>lifeEnd(author)),'lifespan '+title);
+      }
+      // Step reduced-motion frames synchronously to cover the full catalogue.
+      const raf=window.requestAnimationFrame;
+      const tasks=[];
+      window.requestAnimationFrame=cb=>tasks.push(cb);
+      const paint=()=>{ for(const cb of tasks.splice(0)) cb(performance.now()); };
+      check(!get('.lg-system'),'chooser loaded systems');
+      check(all('.lg-picker option').length===3,'galaxy selection');
+      check(new Set(writers.map(w=>w.id)).size===writers.length,'unique portraits');
+      for (const galaxy of galaxies) {
+        const {ages}=galaxy;
+        get('.lg-picker select').value=galaxy.id;
+        get('.lg-picker select').dispatchEvent(new Event('change'));
+        get('.lg-enter').click();
+        await paint();
+        const list=ages.flatMap(a=>a.writers);
+        check(all('.lg-system').length===list.length,'only the current galaxy');
+        check(get('.lg-title .lg-kicker').textContent.includes(galaxy.name),'galaxy name');
+        check(get('.lg-gap span').textContent===list.at(-1).name, 'present first');
+        check(get('.lg-gap em').textContent.includes((new Date().getFullYear()-list.at(-1).born)+' years before the present'), 'first year gap');
+        for (let i=list.length-1;i>=0;i--) {
+          const author=list[i], prior=list[i+1], next=list[i-1];
+          check(get('.lg-gap span').textContent===author.name,'travelling to '+author.name);
+          if (author.periodText || prior?.periodText) {
+            check(get('.lg-gap em').textContent.includes('unknown'), 'unknown birth '+author.name);
+          } else if (prior) {
+            const delta=prior.born-author.born;
+            const gap=get('.lg-gap em').textContent;
+            check(gap.includes(delta ? delta+' year'+(delta===1?'':'s')+' before '+prior.name : 'Same birth year as '+prior.name), gap);
+          }
+          const portraits=all('.lg-near:not([hidden]) .lg-star');
+          const paired=next?.born && author.born && author.born-next.born<=3;
+          check(portraits.length===(paired?2:1), 'foreground '+author.name);
+          const star=portraits.at(-1);
+          check(star.getAttribute('aria-label')===author.name,author.name);
+          if (paired) {
+            const other=portraits[0];
+            check(other.offsetWidth<star.offsetWidth && other.offsetWidth>star.offsetWidth*.65,'companion scale');
+            const side=el=>el.getBoundingClientRect().x+el.offsetWidth/2-innerWidth/2;
+            check(side(other)*side(star)<0,'opposite sides');
+          }
+          if (next) {
+            get('.lg-prev').click();
+            await paint();
+          }
+        }
+        if (galaxy.syllabus) {
+          const syllabus=await (await fetch('/assets/syllabus-british.json')).json();
+          check(galaxy.syllabus.length===syllabus.ages.length,'syllabus count');
+          for (const [i,[name,id]] of galaxy.syllabus.entries()) {
+            check(syllabus.ages[i].name===name,'syllabus '+name);
+            const menu=get('.lg-period');
+            menu.value=id;
+            menu.dispatchEvent(new Event('change'));
+            await paint();
+            const author=list.find(w=>w.id===id);
+            verify(author,author);
+            get('.lg-close').click();
+          }
+        }
+        let earliest=0;
+        await Promise.all(list.map(w=>{
+          const img=new Image();
+          img.src='/assets/galaxy/'+w.id+'.webp';
+          return img.decode();
+        }));
+        for (const [index,age] of ages.entries()) {
+          all('.lg-track button')[index].click();
+          await paint();
+          check(get('.lg-title h2').textContent===age.name,'period');
+          check(get('.lg-transit').hidden,'no rush with reduced motion');
+          check(age.writers.some(w=>w.id===age.lead),'lead');
+          for (const [i,writer] of age.writers.entries()) {
+            if (writer.born) check(writer.born>=earliest,'birth order '+writer.name);
+            if (writer.born) earliest=writer.born;
+            const group = all('.lg-system[data-period="'+index+'"]')[i];
+            if (i) { get('.lg-next').click(); await paint(); }
+            check(!group.hidden && group.classList.contains('lg-near'),'writer step '+writer.name);
+            group.querySelector('.lg-star').click();
+            await paint();
+            verify(writer,writer);
+            let lastYear = writer.born;
+            for (const [j,item] of writer.works.entries()) {
+              if (writer.born && item.year) check(item.year>=lastYear && (item.year<=lifeEnd(writer) || item.event.includes('posthumously')),'orbit order '+writer.id);
+              lastYear = item.year;
+              const button = group.querySelectorAll('.lg-planet')[j];
+              const rect = button.getBoundingClientRect();
+              check(button.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)), 'hit target '+item.title);
+              button.click();
+              verify(item,writer);
+            }
+            get('.lg-close').click();
+          }
+        }
+        get('.lg-map').click();
+        await paint();
+        check(all('.lg-distant:not([hidden])').length===(list.length>24 ? ages.at(-1).writers.length : list.length),'map '+galaxy.id);
+        get('.lg-home').click();
+        check(!get('.lg-universe').hidden && !get('.lg-system'),'back to chooser');
+      }
+      window.requestAnimationFrame=raf;
+      for (const url of notes) {
+        const response = await fetch(url);
+        const html = await response.text();
+        check(response.ok && html.includes('id="writers-and-works"'), url);
+      }
+      return {galaxies:galaxies.length,periods:galaxies.flatMap(g=>g.ages).length,writers:writers.length,works:writers.flatMap(w=>w.works).length,notes:notes.size};
+    });
+    console.log('Verified',checks);
+    const search = p.getByRole('searchbox',{ name: 'Search writers or works' });
+    await search.fill('Ocean Vuong');
+    await search.press('Enter');
+    assert.equal(await p.textContent('#galaxy-viewer h3'),'Ocean Vuong');
+    assert.equal(await p.isVisible('#galaxy-viewer .lg-unlinked'),true);
+    await search.fill('gitanjali');
+    await p.click('#lg-results button');
+    assert.match(await p.textContent('#galaxy-viewer .lg-title .lg-kicker'), /Indian/);
+    assert.match(await p.textContent('.lg-life output'),/1912.*51/);
+    await search.fill('hamlet');
+    await p.click('#lg-results button');
+    assert.equal(await p.textContent('#galaxy-viewer h3'),'Hamlet');
+    assert.match(await p.textContent('.lg-life output'),/1600.*36/);
+    await p.press('.lg-life input','ArrowRight');
+    assert.match(await p.textContent('.lg-life output'),/1601.*37/);
+    await p.click('.lg-others button:has-text("J. Milton")');
+    assert.equal(await p.textContent('#galaxy-viewer h3'),'John Milton');
+    await p.click('.lg-others button:has-text("J. Dryden")');
+    assert.equal(await p.textContent('#galaxy-viewer .lg-title h2'),'Restoration & Early Prose');
+    await p.keyboard.press('Escape');
+    await p.keyboard.press('ArrowRight');
+    await p.waitForSelector('.lg-gap span:has-text("John Locke")');
+    assert.equal(await p.textContent('.lg-gap em'),'1 year after John Dryden');
+    await p.selectOption('.lg-period',{label:'Romantic'});
+    await p.waitForSelector('.lg-title h2:has-text("Romantic")');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.isVisible('.lg-universe'),true);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.isVisible('#galaxy-viewer'),false);
+    await p.close();
+    const animated = await page();
+    const portraits=new Set();
+    animated.on('request',r=>{
+      const path=new URL(r.url()).pathname;
+      if (/galaxy\/.*webp/.test(path) && !path.endsWith('sky.webp')) portraits.add(path);
+    });
+    await animated.goto(origin+'/#literary-galaxies');
+    await animated.waitForSelector('.lg-disc canvas');
+    assert.equal(await animated.inputValue('.lg-picker select'),'british');
+    assert.equal(await animated.locator('.lg-system').count(),0);
+    assert.equal(await animated.locator('.lg-fly,.lg-reverse').count(),0);
+    assert.equal(await animated.getAttribute('.lg-audio','aria-pressed'),'false');
+    await animated.click('.lg-audio');
+    assert.equal(await animated.getAttribute('.lg-audio','aria-pressed'),'true');
+    await animated.click('.lg-audio');
+    await animated.click('.lg-enter');
+    await animated.waitForSelector('.lg-universe',{state:'hidden'});
+    assert.equal(await animated.locator('.lg-near:not([hidden])').count(),0);
+    const rest=()=>animated.waitForSelector('.lg-space:not(.lg-moving)');
+    await rest();
+    assert.ok(portraits.size<=3,'download only neighbouring portraits');
+    const star=animated.locator('.lg-star[aria-label="Zadie Smith"]');
+    const planet=animated.locator('.lg-near:not([hidden]) .lg-planet').first();
+    const pos=await planet.boundingBox();
+    await animated.waitForTimeout(320);
+    assert.notDeepEqual(await planet.boundingBox(),pos);
+    await animated.click('.lg-motion');
+    await animated.waitForTimeout(180);
+    const still=await planet.boundingBox();
+    await animated.waitForTimeout(180);
+    assert.deepEqual(await planet.boundingBox(),still);
+    const start=await star.boundingBox();
+    await animated.mouse.move(360,345);
+    await animated.mouse.wheel(0,90);
+    await animated.waitForFunction(([s,width])=>s.offsetWidth>width*1.25,[await star.elementHandle(),start.width]);
+    await rest();
+    const mid=await star.boundingBox();
+    await animated.waitForTimeout(1100);
+    assert.deepEqual(await star.boundingBox(),mid,'no drift after scrolling');
+    await animated.mouse.wheel(0,-90);
+    await animated.waitForFunction(([s,w])=>s.offsetWidth<=w,[await star.elementHandle(),start.width]);
+    await rest();
+    await animated.mouse.wheel(0,360);
+    await animated.waitForSelector('.lg-gap span:has-text("Sarah Kane")');
+    await rest();
+    assert.equal(await animated.textContent('.lg-gap em'),'4 years before Zadie Smith');
+    await animated.click('[data-order="1"]');
+    await animated.mouse.move(360,345);
+    await animated.mouse.wheel(0,360);
+    await animated.waitForSelector('.lg-gap span:has-text("Zadie Smith")');
+    await rest();
+    assert.equal(await animated.textContent('.lg-gap em'),'4 years after Sarah Kane');
+    // Both timeline directions use the actual destination even when
+    // scrolling is configured in the opposite direction.
+    const jump=async(label,mode,destination)=>{
+      await animated.locator('.lg-track button:visible').filter({hasText:label}).click();
+      await animated.waitForSelector('.lg-transit:not([hidden])');
+      assert.match(await animated.textContent('.lg-transit span'),mode);
+      assert.equal(await animated.textContent('.lg-transit i'),destination);
+      await rest();
+      assert.equal(await animated.isVisible('.lg-transit'),false);
+      assert.equal(await animated.textContent('.lg-title h2'),destination);
+    };
+    await jump('Postwar',/Rewind/,'Postwar');
+    assert.equal(await animated.textContent('.lg-gap span'),'Anthony Burgess');
+    await animated.click('.lg-map');
+    await animated.waitForSelector('.lg-title h2:has-text("Postwar map")');
+    await jump('Contemporary',/Fast forward/,'Contemporary');
+    assert.equal(await animated.textContent('.lg-gap span'),'Angela Carter');
+    await animated.click('.lg-map');
+    await animated.waitForSelector('.lg-title h2:has-text("Contemporary map")');
+    const mantel=animated.locator('.lg-star[aria-label="Hilary Mantel"]');
+    const before=await mantel.boundingBox();
+    await animated.mouse.move(170,120);
+    await animated.mouse.down();
+    await animated.mouse.move(230,140,{steps:4});
+    await animated.mouse.up();
+    await animated.waitForTimeout(150);
+    assert.notDeepEqual(await mantel.boundingBox(),before);
+    await mantel.click();
+    await animated.waitForSelector('.lg-active .lg-planet:not([hidden])');
+    // Reading inside the panel keeps it open. The first wheel event
+    // over the scene both dismisses it and moves to the next writer.
+    const details=animated.locator('#galaxy-viewer aside');
+    await details.hover();
+    await animated.mouse.wheel(0,120);
+    assert.ok(await details.isVisible());
+    await animated.mouse.move(290,340);
+    await animated.mouse.wheel(0,360);
+    await details.waitFor({state:'hidden'});
+    await animated.waitForSelector('.lg-gap span:has-text("Kazuo Ishiguro")');
+    await rest();
+    await animated.locator('.lg-near:not([hidden]) .lg-planet:not([hidden])').first().click();
+    await details.waitFor();
+    assert.match(await animated.textContent('.lg-meta span'),/Work/);
+    await animated.mouse.move(280,340);
+    await animated.mouse.wheel(0,-360);
+    await details.waitFor({state:'hidden'});
+    await animated.waitForSelector('.lg-gap span:has-text("Hilary Mantel")');
+    await rest();
+    assert.ok(await animated.isVisible('.lg-track'));
+    await animated.selectOption('.lg-picker select','indian');
+    await animated.waitForSelector('.lg-universe:not([inert])');
+    await animated.mouse.move(360,345);
+    await animated.mouse.wheel(0,120);
+    await animated.waitForSelector('.lg-universe',{state:'hidden'});
+    assert.match(await animated.textContent('.lg-title .lg-kicker'), /Indian/);
+    assert.equal(await animated.textContent('.lg-gap span'),'Raja Rammohan Roy');
+    await animated.setViewportSize({width:900,height:700});
+    await animated.waitForSelector('#galaxy-viewer',{state:'hidden'});
+    assert.deepEqual(errors,[]);
+    console.log('Desktop navigation, focus, timeline, search, motion, mobile and touch checks passed.');
+  } finally {
+    await browser.close();
+  }
+})().catch(e => { console.error(e); process.exitCode=1; });
