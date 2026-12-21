@@ -21,7 +21,7 @@ module.exports = function () {
   const sections = [
     {name:"Planned chapters", url:"/admin/articles/", rows:group(chapters, c=>c.series, c=>c.live, ()=>"/admin/articles/")},
     {name:"Free MCQ sets", url:"/admin/upload-mcq/", rows:group(mcqs, s=>s.series, s=>s.published, s=>"/admin/upload-mcq/?series="+s.seriesKey)},
-    {name:"Free mock tests", url:"/admin/upload-free-paper/", rows:mocks.map(m=>({
+    {name:"Free UGC NET mocks", url:"/admin/upload-free-paper/", rows:mocks.map(m=>({
       name:m.label, url:"/admin/upload-free-paper/?series="+m.id, total:m.slots.length,
       live:m.slots.filter(s=>s.published).length
     }))}

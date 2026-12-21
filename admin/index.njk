@@ -57,24 +57,34 @@ permalink: /admin/index.html
     </details>
     <section class="adm-progress" aria-labelledby="progressTitle">
       <h2 id="progressTitle">Content progress</h2>
-      <p>Public content in this build. Expand a plan to see what is still pending.</p>
+      <p class="adm-plan-help">Open a plan to see the breakdown by series.</p>
       <div class="adm-totals">
         {% for plan in contentProgress.sections %}
         <details>
-          <summary>{{ plan.name }}
-            <strong>{{ plan.live }} / {{ plan.total }}</strong>
-            <progress aria-label="{{ plan.name }}" value="{{ plan.live }}" max="{{ plan.total }}"></progress>
-            {{ plan.total - plan.live }} pending
+          <summary>
+            <span class="adm-plan-name">{{ plan.name }}</span>
+            {% if plan.total %}
+            <strong>{{ (100 * plan.live / plan.total) | round(1) }}%</strong>
+            <progress aria-label="{{ plan.name }} published" value="{{ plan.live }}" max="{{ plan.total }}"></progress>
+            <span class="adm-published"><b>{{ plan.live }}</b> of {{ plan.total }} published</span>
+            <span class="adm-left">{% if plan.live == plan.total %}Complete{% else %}{{ plan.total - plan.live }} left{% endif %}</span>
+            {% else %}
+            <span class="adm-published">No items planned</span>
+            {% endif %}
           </summary>
           {% for item in plan.rows %}
-          <a href="{{ item.url | escape }}">{{ item.name | escape }}<small>{{ item.live }} live · {{ item.total - item.live }} pending</small></a>
+          <a href="{{ item.url | escape }}">{{ item.name | escape }}<small>{{ item.live }} of {{ item.total }} published · {{ item.total - item.live }} left</small></a>
           {% endfor %}
         </details>
         {% endfor %}
       </div>
-      <p><a href="/admin/articles/">{{ articleAdmin.counts.articles }} articles in total</a> · <a href="/admin/upload-daily/">{{ dailyBanks.count }} Daily banks with {{ contentProgress.questions }} questions</a></p>
-      <details>
-        <summary>Content checks ({{ contentProgress.issues.length }})</summary>
+      <div class="adm-site-counts">
+        <b>Site totals</b>
+        <a href="/admin/articles/">{{ articleAdmin.counts.articles }} articles</a>
+        <a href="/admin/upload-daily/">{{ dailyBanks.count }} Daily quizzes · {{ contentProgress.questions }} questions</a>
+      </div>
+      <details class="adm-checks">
+        <summary>Content checks <span>{% if contentProgress.issues.length %}{{ contentProgress.issues.length }} to review{% else %}All clear{% endif %}</span></summary>
         <p>Review missing Daily explanations, incomplete MCQ sets and unexpected question counts.</p>
         {% for issue in contentProgress.issues %}
         <a href="{{ issue.url | escape }}">{{ issue.label | escape }}</a>
