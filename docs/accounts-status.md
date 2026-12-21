@@ -1,5 +1,9 @@
 # Accounts / database / auth — where things stand
 
+## Desktop Literary Galaxies, December 21, 2026
+
+Built and tested locally on `feature/literary-galaxies` at `fc3fb37a`. The homepage opens six periods with 20 writers and 62 orbit entries. Eleventy, local links and the Chromium test passed. No account, database, app or production changes. Owner review comes next. See the [implementation, sources and verification report](literary-galaxies.md).
+
 ## Dashboard D4–D7, December 18, 2026
 
 Branch `fix/dashboard-progress`, [implementation f85ce503](https://github.com/afsar069/akexplained-site/commit/f85ce503b4cda0d3c32a129ee2b59d615ab5b93e). Built and tested locally, pending production approval. Saved Daily and exam answers now contribute to dashboard progress. Weekly ranking follows the all-time duplicate rules within the seven India calendar days. Master level shows outstanding ages or regions until every one is cleared. The three saved-practice views use the dashboard profile.

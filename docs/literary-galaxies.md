@@ -1,0 +1,25 @@
+# Literary Galaxies
+
+## Desktop prototype, 2026-12-21
+
+Built and tested locally on `feature/literary-galaxies`, commit `fc3fb37a83222b599d04d55ca8f5e6dca84e1ec0` from [the supplied checkout at #440](https://github.com/afsar069/akexplained-site/commit/ce3347089f011b5cf60789e65d4ecf5d9829e216). Local origin/main pointed to the older 3fb79cca. No push runs were returned for the supplied head. No remote PR, CI run, staging, merge, live, database, access or app changes for this feature.
+
+Open the homepage on desktop, below Quizzes & Practice Zone, and choose **Explore the galaxy**. The fragment `/#literary-galaxies` opens the viewer directly. Scroll or use the left and right arrows to change periods. A portrait opens the writer, a planet opens a work. The slider gives an approximate age for a year. Escape returns to the overview, then the homepage. The next step is owner review of the selections, brightness and chronology before considering a release.
+
+## Maintenance
+
+- `index.html` includes `_includes/literary-galaxies.njk`. The entry uses `assets/home.css`. It requires a browser window of at least 1024 CSS pixels, fine pointer and hover. Android mode is excluded. The band uses two local WebP images. Opening it loads the viewer modules and its stylesheet on demand.
+- `assets/galaxy/library.js` contains 20 selected writers in six stops and 62 orbit entries, including two versions of Julian's text. Each stop has a chosen lead writer with the strongest glow. Authors are in birth order. Years on the overview give the earliest selected birth at each stop. The stops do not define the start of a movement. Lifetimes use years, not birthdays. Julian was still alive in 1416. Contemporaries include writers in other stops with overlapping years, excluding uncertain same-year endpoints.
+- Keep works ordered by the first year of each event. A date may refer to writing, revision, performance, serialisation or publication. Preserve the displayed range and uncertainty. The slider uses the first year as a guide. Period notes link to the corresponding Writers and works section, with overrides on individual authors or works.
+- `assets/galaxy/scene.js` projects tilted orbits and lit spheres in perspective with a local canvas and accessible button labels. The author systems move in depth in six steps. Hover or keyboard focus pauses a system. `assets/galaxy/explorer.js` and `explorer.css` handle navigation, the modal, details and reduced motion. No new dependencies or services. Test moving captions on small laptop screens after adding longer names. The design accommodates three or four authors per stop and two to four works per writer.
+- The WebP thumbnails use existing site illustrations in `assets/writers`, the Restoration Dryden, and the sourced Kneller Pope and Eccardt Gray portraits in `assets/articles`. Gower, Julian, Shelley and George Eliot are new AI-generated modern illustrations. The sky is also generated. The largest WebP is 173,496 bytes. Portraits are illustrations for identification, with a notice in the panel.
+
+## Sources
+
+The site's Middle English, Renaissance, Jacobean and Caroline, Restoration, Augustan, Romantic, Victorian and Modern notes supply the core data. Additional chronology checks include [Harvard on Chaucer](https://chaucer.fas.harvard.edu/pages/brief-chronology-chaucers-life-and-times-0), [Düsseldorf on Gower](https://user.phil-fak.uni-duesseldorf.de/~holteir/companion/Navigation/Authors/Gower/SurveyGower/surveygower.html), [British Library on Julian](https://searcharchives.bl.uk/catalog/040-002114866), [RSC on Shakespeare](https://www.rsc.org.uk/shakespeares-plays/histories-timeline/timeline), [Poetry Foundation on Donne](https://www.poetryfoundation.org/poets/john-donne), [John Donne Journal on the Anniversaries](https://jdj.journals.usask.ca/article/download/566/536/1095), and the Thomas Gray Archive for [Eton](https://thomasgray.org/texts/diglib/primary/1747) and [The Bard](https://www.thomasgray.org/resources/findaid/collection%3Dpoems).
+
+## Local verification
+
+- `npx eleventy` wrote 1,681 files. Topic checks passed. A local scan of 165,337 internal references across 1,679 HTML pages found zero missing destinations after accounting for redirects and excluding comments.
+- Serve `_site` locally at port 4173. Run `CHROMIUM_PATH=/usr/bin/chromium node tools/test-literary-galaxies.cjs` with Playwright available. System Chromium was used because the bundled headless shell was missing. Supabase was mocked. All writers, orbit entries, eight note anchors, search, cross-period contemporaries, slider, keyboard, wheel, pause, resize and desktop-only loading passed. Phone, narrow and touch-only cases made no requests to the galaxy asset folder.
+- Visual checks included 1440 × 900 and 1024 × 680. Adjusted year contrast, collision handling and reduced-motion target positioning during testing. No live verification or other browsers tested. The separate single-file review copy was tested by loading its HTML into Chromium, as local file navigation was blocked in the managed test browser.
