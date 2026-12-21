@@ -2,7 +2,7 @@
 
 ## Desktop Literary Galaxies, December 21, 2026
 
-Built and tested locally on `feature/literary-galaxies` at `054b990a`. The three desktop journeys now travel one writer at a time in either direction. Birth gaps refer to today, then to the last writer crossed. The viewer covers 63 writers and 167 orbit entries in 19 ages. Six writers still lack matching period notes. Eleventy, internal links and Chromium checks passed. No account, database, app or production changes. Next, the owner should review the pacing and readability on a physical desktop before release. See the [implementation, sources and verification report](literary-galaxies.md).
+Built and tested locally on `feature/literary-galaxies` at `8f240742`. The desktop section below Quizzes & Practice Zone opens a drifting British universe by default. Travel is manual. Each of the 20 British syllabus periods has a shortcut. The three routes have 213 writers and 403 orbit entries. Web Audio is optional. Eleventy, link scan and Chromium passed. No PR, CI run, production, account, database or app changes. The owner chose demo review before release. Next, review the British list, illustrations and travel on a desktop. See the [implementation, sources and checks](literary-galaxies.md).
 
 ## Dashboard D4–D7, December 18, 2026
 
