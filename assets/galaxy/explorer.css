@@ -324,3 +324,15 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
   .lg-title,.lg-focused .lg-title {top:56px}
   .lg-gap {font-size:16px}
 }
+
+.lg-transit {
+  position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;pointer-events:none;z-index:1;white-space:nowrap;
+  color:#fff5de;text-shadow:0 0 12px #020414,0 1px 6px #030417
+}
+.lg-transit .lg-kicker {font-size:12px;letter-spacing:4px}
+.lg-transit strong {
+  display:block;font:400 clamp(58px,10vh,112px)/1.1 var(--serif);
+  font-variant-numeric:tabular-nums;letter-spacing:.04em
+}
+.lg-transit i {display:block;margin-top:6px;font:italic clamp(22px,3vh,36px)/1.2 var(--serif)}

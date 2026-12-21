@@ -229,7 +229,10 @@ function enter(g,at,animate=true) {
   // Dispose the old stage with its pointer handlers and canvases.
   const stage=get('.lg-space').cloneNode(false);
   stage.hidden=false;
-  stage.innerHTML='<canvas aria-hidden="true"></canvas>';
+  stage.innerHTML=`<canvas aria-hidden="true"></canvas>
+    <div class="lg-transit" hidden aria-hidden="true">
+      <span class="lg-kicker"></span><strong></strong><i></i>
+    </div>`;
   get('.lg-space').replaceWith(stage);
   track.replaceChildren();
   periodPicker.replaceChildren();
@@ -241,7 +244,7 @@ function enter(g,at,animate=true) {
     ageGroup.append(new Option(age.name,i));
     const date=first.periodText || (first.circa ? 'c. ' : '')+first.born;
     const html = '<strong>'+date+'</strong><span>'+(age.label || age.name)+'</span>';
-    const button = action(track,html, () => scene.move(route.findIndex(stop=>stop.author===first)));
+    const button = action(track,html, () => scene.jump(route.findIndex(stop=>stop.author===first)));
     button.title = age.name+' · '+first.name;
     button.setAttribute('aria-label',age.name+', '+date);
     return button;
@@ -458,12 +461,16 @@ dialog.addEventListener('keydown',e => {
 });
 let lastWheel=-Infinity;
 dialog.addEventListener('wheel',e => {
-  if (e.ctrlKey || selected || e.target.closest('.lg-search,select') || !e.deltaY) return;
+  // Reading a long biography, using a form or zooming the browser is
+  // separate from travelling through the sky. Use the first travel wheel
+  // event for both dismissing the panel and advancing the camera.
+  if (e.ctrlKey || !e.deltaY || e.target.closest('aside,.lg-search,select,input')) return;
   e.preventDefault();
   const now=performance.now();
   if (!galaxy) {
     if (e.deltaY>0) get('.lg-enter').click();
-  } else if (universe.hidden && (!reduced.matches || now-lastWheel>160)) {
+  } else if (universe.hidden && (selected || !reduced.matches || now-lastWheel>160)) {
+    if (selected) select(null);
     const pixels=e.deltaY*(e.deltaMode===1 ? 22 : e.deltaMode===2 ? 400 : 1);
     scene.scroll(order*pixels/360);
   }

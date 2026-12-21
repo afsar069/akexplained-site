@@ -150,6 +150,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     ageTextures.set(i,layer);
     return layer;
   }
+  const transit=stage.querySelector('.lg-transit');
   const canvas = stage.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   // Keep the particle field on its own layer. While the camera rests,
@@ -227,6 +228,24 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     resetView();
   }
   function step(sign) { move(index+sign); }
+
+  // A timeline jump has a capped travel time, even across centuries.
+  // Project only the endpoints. Intermediate portraits need no downloads.
+  function jump(to) {
+    if (to===index || reduced.matches) {
+      move(to,true);
+      return;
+    }
+    wide=false;
+    direction=Math.sign(to-index);
+    const span=Math.log2(1+Math.abs(to-index));
+    const destination=systems[to];
+    leg={from:index,to,jump:true,length:3.6+span*.82,duration:970+span*85};
+    elapsed=0;
+    transit.firstElementChild.textContent=direction>0 ? 'Fast forward  »' : '«  Rewind';
+    transit.lastElementChild.textContent=galaxy.ages[destination.period].name;
+    resetView();
+  }
 
   // The wheel sets a position. Ease only towards that position, never
   // schedule another writer. Reversing midway rewinds the same pass.
@@ -345,11 +364,13 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
         skyCtx.restore();
       }
     }
+    const rush=leg?.jump ? Math.sin(Math.PI*progression) : 0;
     const moving=!reduced.matches && Math.abs(advance)>.001;
     skyCtx.lineWidth=.85;
     skyCtx.strokeStyle='#dceaff';
     for (const point of field) {
-      const z=6-((point.origin+travel*point.speed+6)%6);
+      // Reverse jumps can move past the origin. Wrap negative depths too.
+      const z=6-((point.origin+travel*point.speed)%6+6)%6;
       point.z=z;
       view(point,pixel);
       const {x,y,depth}=pixel;
@@ -358,11 +379,12 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       const r=clamp((.87+bright*2.4)/(depth**.84),.5,6);
       const alpha=(.43+bright*.56)*smooth(.06,.28,z)*(1-smooth(5.3,6,z));
       if (moving && point.near && depth<3) {
-        point.z+=Math.min(.07,advance);
+        point.z+=clamp(advance,-.07,.07)*(1+2*rush);
         view(point,past);
+        if (past.depth<=.03) continue;
         const dx=past.x-x,dy=past.y-y;
-        const k=Math.min(1.32,41/(Math.hypot(dx,dy)||1));
-        skyCtx.globalAlpha=alpha*.64;
+        const k=Math.min(1.32+rush,(41+105*rush)/(Math.hypot(dx,dy)||1));
+        skyCtx.globalAlpha=alpha*(.64+.3*rush);
         skyCtx.beginPath();
         skyCtx.moveTo(x,y);
         skyCtx.lineTo(x+dx*k,y+dy*k);
@@ -562,6 +584,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
         advance=leg.length*(q-last);
         moving=q<1;
       }
+      if (leg.jump) advance*=direction;
       distance+=advance;
       if (q>=.49 && index!==leg.to) {
         reference=leg.from;
@@ -570,6 +593,16 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
         reference=leg.prior;
         index=leg.from;
       }
+    }
+    // Keep the passing years out of the live region. Only the actual
+    // destination is announced by the standard writer and period readout.
+    transit.hidden=!leg?.jump || !moving;
+    if (!transit.hidden) {
+      const from=systems[leg.from].author, to=systems[leg.to].author;
+      const year=transit.querySelector('strong');
+      year.hidden=!from.born || !to.born;
+      if (!year.hidden) year.textContent=Math.round(blend(from.born,to.born,q));
+      transit.style.opacity=smooth(.03,.23,q)*(1-smooth(.72,.94,q));
     }
     if (returning) {
       const decay=reduced.matches ? 0 : Math.exp(-dt/185);
@@ -597,7 +630,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     const approaching=leg && outgoing!==null;
     const closeBirth=(a,b)=>systems[a].author.born && systems[b].author.born &&
       Math.abs(systems[a].author.born-systems[b].author.born)<=3;
-    const wasPair=approaching && Math.abs(outgoing-target)===1 && closeBirth(outgoing,target);
+    const wasPair=approaching && !leg.jump && Math.abs(outgoing-target)===1 && closeBirth(outgoing,target);
     const visible=[];
     for (const s of systems) {
       const i=s.index;
@@ -614,13 +647,24 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       else {
         let z=1+gap;
         if (i===outgoing) z=1-spacing*q;
+        if (leg?.jump) {
+          // Rewind pulls the departing system towards the vanishing point.
+          // Forward travel rushes past it and resolves the next one ahead.
+          if (i===outgoing) {
+            z=direction>0 ? 1-leg.length*q : 1+leg.length*q;
+            s.opacity=1-smooth(.02,.24,q);
+          } else {
+            if (direction<0) z=1-.81*smooth(0,.36,1-q);
+            s.opacity=smooth(.70,.98,q);
+          }
+        }
         if (i===target && wasPair) {
           s.pair=1-q;
           z=1;
         }
         if (i===ahead) {
           const reveal=leg ? smooth(.63,1,q) : 1;
-          s.opacity=reveal;
+          s.opacity*=reveal;
           if (closeBirth(target,i)) s.pair=reveal;
           z+=spacing;
         }
@@ -652,7 +696,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     if (running && !frame && !document.hidden) frame=requestAnimationFrame(draw);
   }
   return {
-    startAt,move,step,scroll,orient,map,focus,
+    startAt,move,jump,step,scroll,orient,map,focus,
     start() {
       running=true;
       skyReady=false;

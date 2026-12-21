@@ -126,6 +126,7 @@ const { CHROMIUM_PATH: executablePath } = process.env;
           all('.lg-track button')[index].click();
           await paint();
           check(get('.lg-title h2').textContent===age.name,'period');
+          check(get('.lg-transit').hidden,'no rush with reduced motion');
           check(age.writers.some(w=>w.id===age.lead),'lead');
           for (const [i,writer] of age.writers.entries()) {
             if (writer.born) check(writer.born>=earliest,'birth order '+writer.name);
@@ -246,6 +247,23 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     await animated.waitForSelector('.lg-gap span:has-text("Zadie Smith")');
     await rest();
     assert.equal(await animated.textContent('.lg-gap em'),'4 years after Sarah Kane');
+    // Both timeline directions use the actual destination even when
+    // scrolling is configured in the opposite direction.
+    const jump=async(label,mode,destination)=>{
+      await animated.locator('.lg-track button:visible').filter({hasText:label}).click();
+      await animated.waitForSelector('.lg-transit:not([hidden])');
+      assert.match(await animated.textContent('.lg-transit span'),mode);
+      assert.equal(await animated.textContent('.lg-transit i'),destination);
+      await rest();
+      assert.equal(await animated.isVisible('.lg-transit'),false);
+      assert.equal(await animated.textContent('.lg-title h2'),destination);
+    };
+    await jump('Postwar',/Rewind/,'Postwar');
+    assert.equal(await animated.textContent('.lg-gap span'),'Anthony Burgess');
+    await animated.click('.lg-map');
+    await animated.waitForSelector('.lg-title h2:has-text("Postwar map")');
+    await jump('Contemporary',/Fast forward/,'Contemporary');
+    assert.equal(await animated.textContent('.lg-gap span'),'Angela Carter');
     await animated.click('.lg-map');
     await animated.waitForSelector('.lg-title h2:has-text("Contemporary map")');
     const mantel=animated.locator('.lg-star[aria-label="Hilary Mantel"]');
@@ -258,7 +276,26 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     assert.notDeepEqual(await mantel.boundingBox(),before);
     await mantel.click();
     await animated.waitForSelector('.lg-active .lg-planet:not([hidden])');
-    await animated.keyboard.press('Escape');
+    // Reading inside the panel keeps it open. The first wheel event
+    // over the scene both dismisses it and moves to the next writer.
+    const details=animated.locator('#galaxy-viewer aside');
+    await details.hover();
+    await animated.mouse.wheel(0,120);
+    assert.ok(await details.isVisible());
+    await animated.mouse.move(290,340);
+    await animated.mouse.wheel(0,360);
+    await details.waitFor({state:'hidden'});
+    await animated.waitForSelector('.lg-gap span:has-text("Kazuo Ishiguro")');
+    await rest();
+    await animated.locator('.lg-near:not([hidden]) .lg-planet:not([hidden])').first().click();
+    await details.waitFor();
+    assert.match(await animated.textContent('.lg-meta span'),/Work/);
+    await animated.mouse.move(280,340);
+    await animated.mouse.wheel(0,-360);
+    await details.waitFor({state:'hidden'});
+    await animated.waitForSelector('.lg-gap span:has-text("Hilary Mantel")');
+    await rest();
+    assert.ok(await animated.isVisible('.lg-track'));
     await animated.selectOption('.lg-picker select','indian');
     await animated.waitForSelector('.lg-universe:not([inert])');
     await animated.mouse.move(360,345);
