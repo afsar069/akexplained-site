@@ -1,4 +1,5 @@
-import { ages, lifespan } from './library.js';
+import { lifespan } from './library.js';
+import { disc } from './disc.js';
 
 // Render each small planet once. Sample a unit sphere with latitudinal bands,
 // a directional light and a thin, backlit edge. Display size follows depth.
@@ -61,32 +62,36 @@ const smooth = (lo, hi, value) => {
 
 // One world, ordered along +Z. Each stop frames a different arrangement
 // around the flight path. The central corridor stays clear for the camera.
-const layouts = [
-  [[.80,.36],[.185,.30],[.305,.593]],
-  [[.72,.551],[.23,.345],[.36,.654]],
-  [[.79,.335],[.272,.508],[.663,.64]],
-  [[.255,.53],[.735,.275],[.82,.626],[.43,.248]],
-  [[.727,.529],[.235,.292],[.16,.64],[.56,.238]],
-  [[.29,.548],[.795,.36],[.68,.658]]
-];
-// In the wide map the route coils around the galactic core. Expand the
-// gaps between systems there so names stay readable even at laptop sizes.
+// Slot zero belongs to the brightest star, regardless of its birth year.
+const layouts = {
+  3: [
+    [[.305,.593],[.80,.36],[.185,.30]],
+    [[.72,.551],[.23,.345],[.36,.654]],
+    [[.272,.508],[.79,.335],[.663,.64]],
+    [[.29,.548],[.795,.36],[.68,.658]]
+  ],
+  4: [
+    [[.727,.529],[.235,.292],[.16,.64],[.56,.238]],
+    [[.255,.53],[.735,.275],[.82,.626],[.43,.248]]
+  ]
+};
+// Follow a spiral in birth order. Allow extra room for labels near the core.
 const spiral = [
-  [.41,.435],[.49,.365],[.59,.40],
+  [.395,.433],[.49,.365],[.59,.40],
   [.65,.51],[.55,.585],[.435,.57],
   [.315,.51],[.295,.372],[.37,.265],
   [.48,.216],[.61,.224],[.727,.274],[.81,.36],
-  [.84,.476],[.785,.61],[.675,.681],[.535,.73],
-  [.337,.704],[.205,.59],[.165,.41]
+  [.84,.476],[.785,.61],[.675,.681],[.535,.712],
+  [.386,.696],[.262,.635],[.162,.538],[.123,.407],
+  [.163,.29],[.247,.203],[.367,.15]
 ];
-const hues = ['255,183,88','255,111,140','255,208,106','83,212,255','187,141,255','97,245,195'];
 const spacing = 1.22;
 const pathX = p => .125*Math.sin(p*1.41);
 const pathY = p => .057*Math.sin(p*1.93);
-const mid = spacing*(ages.length-1)/2+1;
+
 const fx = .88, fy = 1.48;
 
-function buildSystems(stage,select) {
+function buildSystems(stage,select,{ages,hues}) {
   return ages.flatMap((age,period) => age.writers.map((author,i) => {
     const lead = author.id === age.lead;
     const slot = lead ? 0 : 1 + age.writers.filter(a => a.id !== age.lead).indexOf(author);
@@ -111,7 +116,8 @@ function buildSystems(stage,select) {
       return node;
     });
     stage.append(group);
-    const [u,v] = layouts[period][i];
+    const choices = layouts[age.writers.length];
+    const [u,v] = choices[period%choices.length][slot];
     const distance = .86 + i*.154;
     return {
       group,star,author,planets,slot,period,lead,distance,
@@ -123,7 +129,7 @@ function buildSystems(stage,select) {
 
 // Star sprites at different distances, plus a tilted disc with spiral arms.
 // All positions are fixed. Reversing direction retraces the same stars.
-function starField() {
+function starField(mid) {
   const field = [];
   const scatter = () => Math.random()+Math.random()+Math.random()-1.5;
   for (let i=0;i<5300;i++) {
@@ -163,7 +169,20 @@ function haze(color) {
   return c;
 }
 
-export function makeScene(stage, select, progress) {
+export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
+  const { ages, hues } = galaxy;
+  const mid = spacing*(ages.length-1)/2+1;
+  const texture = disc(galaxy);
+  const ageTextures = hues.map(hue=>{
+    const layer=document.createElement('canvas');
+    layer.width=layer.height=560;
+    const paint=layer.getContext('2d');
+    paint.drawImage(texture,0,0,560,560);
+    paint.globalCompositeOperation='source-atop';
+    paint.fillStyle='rgba('+hue+',.57)';
+    paint.fillRect(0,0,560,560);
+    return layer;
+  });
   const canvas = stage.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   // Keep the particle field on its own layer. While the camera rests,
@@ -172,9 +191,9 @@ export function makeScene(stage, select, progress) {
   stage.insertBefore(sky,canvas);
   const skyCtx = sky.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const systems = buildSystems(stage,select);
+  const systems = buildSystems(stage,select,galaxy);
   const panel = stage.parentNode.querySelector('aside');
-  const field = starField();
+  const field = starField(mid);
   const mapYaw=-1.34,mapPitch=-.54;
   systems.forEach((s,i)=>{
     // Back-project the label anchors into the tilted map plane. The map
@@ -190,11 +209,12 @@ export function makeScene(stage, select, progress) {
     };
     s.screen={};
   });
-  const glows = ['135,150,255','255,235,215',...hues].map(haze);
+  const glows = [galaxy.tint,galaxy.core,...hues].map(haze);
   const end = ages.length-1;
-  let w,h,frame,previous,running=false,paused=reduced.matches;
-  let position=0, destination=0, flying=false, time=0;
+  let w,h,frame,previous,running=false,paused=initiallyPaused ?? reduced.matches;
+  let position=0, destination=0, flying=0, time=0;
   let yaw=0,pitch=0,drag,selected,focusAmount=0;
+  let departure, arrival, flightTime;
   let previousView, returning, focusWidth, lastYaw, lastPitch, streaks;
   function resize() {
     w = stage.clientWidth;
@@ -211,7 +231,7 @@ export function makeScene(stage, select, progress) {
   function move(target, immediate=false) {
     destination=clamp(target,-1,end);
     if (immediate || reduced.matches) position=destination;
-    flying=false;
+    flying=0;
     returning=true;
     if (immediate || reduced.matches) yaw=pitch=0;
     redraw();
@@ -219,14 +239,26 @@ export function makeScene(stage, select, progress) {
   function scroll(delta) {
     move(destination+delta);
   }
-  function fly() {
-    if (destination===end && !flying) move(-1);
-    flying=!flying;
-    returning=true;
+  function leg() {
+    departure=destination;
+    arrival=flying>0 ? Math.floor(departure)+1 : Math.ceil(departure)-1;
+    arrival=clamp(arrival,-1,end);
+    flightTime=0;
+  }
+  function fly(direction) {
+    if (direction===flying) {
+      destination=position;
+      flying=0;
+    } else {
+      destination=position;
+      flying=direction;
+      leg();
+      returning=true;
+    }
     redraw();
   }
   function focus(author,work) {
-    flying=false;
+    flying=0;
     selected=systems.find(s=>s.author===author);
     for (const s of systems) {
       const active=s===selected;
@@ -288,11 +320,54 @@ export function makeScene(stage, select, progress) {
     skyCtx.clearRect(0,0,w,h);
     const pixel={},past={};
     const wide=smooth(0,1,-position);
+    // Each age occupies a separate disc along the route. Neighbouring discs
+    // approach the viewer in perspective, then sweep past the camera.
+    skyCtx.globalCompositeOperation='lighter';
+    const p=Math.max(0,position);
+    const arrival=Math.sin(p*Math.PI)**6;
+    for (let i=0;i<ages.length;i++) {
+      const near=1-smooth(.35,1.75,Math.abs(i-p));
+      if (!near || wide===1) continue;
+      const z=i*spacing+1.19;
+      view({x:pathX(i)+.052*Math.sin(i*4),y:pathY(i)+.039*Math.cos(i*2),z},pixel);
+      if (pixel.depth<.15) continue;
+      const d=pixel.depth;
+      const radius=Math.min(w*1.6,w*.59/d);
+      const intensity=near*(1-wide)*smooth(.15,.57,d);
+      const {x,y}=pixel;
+      glow(i+2,x,y,radius,.21*intensity,skyCtx);
+      skyCtx.save();
+      skyCtx.translate(x,y);
+      skyCtx.rotate([-.3,.45,-.79,.12,.77,-.53,.35][i]);
+      skyCtx.scale(1,[.41,.59,.52,.74,.40,.64,.54][i]);
+      skyCtx.rotate(i*1.31+position*.52);
+      skyCtx.globalAlpha=intensity*(.31+.12*arrival);
+      skyCtx.drawImage(ageTextures[i],-radius,-radius,radius*2,radius*2);
+      skyCtx.restore();
+      if (arrival>.01) {
+        glow(i+2,x,y,radius*.22,arrival*intensity*.65,skyCtx);
+        skyCtx.save();
+        skyCtx.translate(x,y);
+        skyCtx.scale(1,.009);
+        glow(1,0,0,radius*.51,arrival*intensity*.52,skyCtx);
+        skyCtx.restore();
+      }
+    }
+    if (wide>0) {
+      skyCtx.save();
+      skyCtx.translate(.5*w,.46*h);
+      skyCtx.rotate(pitch*.65-.16);
+      skyCtx.scale(1,.48+pitch);
+      skyCtx.rotate(yaw+.4);
+      skyCtx.globalAlpha=.28*wide;
+      skyCtx.drawImage(texture,-w*.46,-w*.46,w*.92,w*.92);
+      skyCtx.restore();
+    }
     view({x:0,y:0,z:mid},pixel);
     skyCtx.globalCompositeOperation='lighter';
     if (pixel.depth>.25) {
-      glow(0,pixel.x,pixel.y,Math.min(w*.75,w*2/pixel.depth),.215,skyCtx);
-      glow(1,pixel.x,pixel.y,Math.min(w*.24,w*.45/pixel.depth),.22,skyCtx);
+      glow(0,pixel.x,pixel.y,Math.min(w*.75,w*2/pixel.depth),.14,skyCtx);
+      glow(1,pixel.x,pixel.y,Math.min(w*.24,w*.45/pixel.depth),.12,skyCtx);
     }
     const moving=previousView && !reduced.matches && speed>.001;
     skyCtx.lineWidth=.85;
@@ -307,7 +382,7 @@ export function makeScene(stage, select, progress) {
       if (point.arm) {
         const radius=clamp(r*5,1.65,12);
         if (radius>3.5 || bright>.42) glow(0,x,y,radius,alpha,skyCtx);
-        skyCtx.fillStyle='#a5baff';
+        skyCtx.fillStyle='rgb('+galaxy.tint+')';
         skyCtx.globalAlpha=alpha*.75;
         skyCtx.fillRect(x-.55,y-.55,1.1,1.1);
       } else {
@@ -378,7 +453,7 @@ export function makeScene(stage, select, progress) {
     if (hidden) return;
 
     const detail=blend(smooth(.39,.72,scale),1,t);
-    const light=active ? 1 : (1-focusAmount*.95)*smooth(.18,.43,depth);
+    const light=active ? 1 : (1-focusAmount*.95)*smooth(.18,.43,depth)*(1-.48*(1-wide)*smooth(3,8,depth));
     const diameter=blend(Math.max(10,base*(lead ? .54 : .46)*scale),clamp(radius*.43,96,160),t);
     const far=detail<.35;
     const size=blend(lead ? 14 : 10,diameter,detail);
@@ -394,9 +469,9 @@ export function makeScene(stage, select, progress) {
     place(star,x,y,size);
     star.firstChild.style.opacity=detail;
     const label=star.lastChild;
-    const room=wide>.8 || depth<2.9 || lead;
+    const room=wide>.8 || depth<2.9 || (lead && depth<4.8);
     const titleBox={x,y:y+size/2+16,half:s.widths[0]/2+4,height:13};
-    const showTitle=!far || hover || (room && !occupied.some(b=>touches(b,titleBox)));
+    const showTitle=!far || hover || wide>.95 && Math.abs(yaw)<.03 || (room && !occupied.some(b=>touches(b,titleBox)));
     if (far) occupied.push({x,y,half:12,height:12});
     if (showTitle) occupied.push(titleBox);
     label.style.opacity=showTitle ? 1 : 0;
@@ -489,8 +564,14 @@ export function makeScene(stage, select, progress) {
     if (!w || !h) return;
     if (!paused) time+=dt;
     if (flying) {
-      destination=Math.min(end,destination+dt/5200);
-      if (destination===end) flying=false;
+      // Ease through the star field, then let the reader take in each age.
+      flightTime+=dt;
+      destination=blend(departure,arrival,smooth(0,2250,flightTime));
+      if (flightTime>=2250) {
+        destination=arrival;
+        if (arrival===end || arrival===-1) flying=0;
+        else if (flightTime>=4950) leg();
+      }
     }
     const last=position;
     const delta=(destination-position)*(1-Math.exp(-dt/245));
@@ -559,13 +640,14 @@ export function makeScene(stage, select, progress) {
       resize();
     },
     stop() {
-      running=flying=false;
+      running=false;
+      flying=0;
       size.disconnect();
       document.removeEventListener('visibilitychange',redraw);
       cancelAnimationFrame(frame);
       frame=previous=undefined;
     },
-    toggle() { paused=!paused; flying=false; redraw(); },
+    toggle() { paused=!paused; flying=0; redraw(); },
     get paused() {return paused;}
   };
 }

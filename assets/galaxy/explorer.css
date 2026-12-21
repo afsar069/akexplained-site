@@ -8,7 +8,7 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 }
 #galaxy-viewer::backdrop {background:#040819}
 #galaxy-viewer[open] {display:flex;flex-direction:column}
-#galaxy-viewer [hidden] {display:none}
+#galaxy-viewer [hidden] {display:none!important}
 #galaxy-viewer button {font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #galaxy-viewer button:focus-visible,#galaxy-viewer a:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
 #galaxy-viewer button:disabled {cursor:default;opacity:.35}
@@ -107,13 +107,13 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 }
 #galaxy-viewer nav,.lg-life,.lg-guide button {pointer-events:auto}
 .lg-guide {justify-content:center;gap:18px;margin-bottom:20px}
-.lg-guide span,#galaxy-viewer .lg-fly,#galaxy-viewer .lg-map {
+.lg-guide span,#galaxy-viewer :is(.lg-fly,.lg-reverse),#galaxy-viewer .lg-map {
   display:flex;align-items:center;gap:8px;margin:0;color:#c8d1e5;font:500 14px var(--sans)
 }
-#galaxy-viewer .lg-fly,#galaxy-viewer .lg-map {border-radius:24px;backdrop-filter:blur(10px)}
+#galaxy-viewer :is(.lg-fly,.lg-reverse),#galaxy-viewer .lg-map {border-radius:24px;backdrop-filter:blur(10px)}
 #galaxy-viewer .lg-map {border:1px solid var(--line);background:#14234465;padding:7px 16px}
-#galaxy-viewer .lg-fly {padding:8px 17px;color:var(--gold);border:1px solid #edc78475;background:#17162ed1}
-#galaxy-viewer :is(.lg-fly,.lg-map):is(:hover,[aria-pressed=true]) {color:#131422;background:var(--gold)}
+#galaxy-viewer :is(.lg-fly,.lg-reverse) {padding:8px 17px;color:var(--gold);border:1px solid #edc78475;background:#17162ed1}
+#galaxy-viewer :is(.lg-fly,.lg-reverse,.lg-map):is(:hover,[aria-pressed=true]) {color:#131422;background:var(--gold)}
 .lg-guide svg {width:17px;height:17px}
 #galaxy-viewer nav {max-width:1530px;margin:auto;gap:1.8vw}
 .lg-track {flex:1;display:flex;position:relative}
@@ -163,14 +163,14 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 
 @media(max-width:1220px){
   .lg-brand {font-size:21px;gap:8px}
-  .lg-title,.lg-focused .lg-title {right:65px;top:23px}
+  .lg-title,.lg-focused .lg-title {right:115px;top:23px}
   #galaxy-viewer h2 {font-size:22px}
 }
 @media(max-height:780px){
   .lg-top {padding-block:12px}
-  .lg-title,.lg-focused .lg-title {top:19px}
+  .lg-title,.lg-focused .lg-title {top:12px}
   #galaxy-viewer h2 {font-size:24px;margin-top:0}
-  .lg-kicker {display:none}
+  .lg-title .lg-kicker {display:flex;font-size:9px}
   .lg-guide {margin-bottom:10px}
   .lg-bottom {padding-bottom:14px}
   .lg-track strong {margin-bottom:25px}
@@ -187,4 +187,71 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce) {
   #galaxy-viewer aside,.lg-system,.lg-system span {animation:none;transition:none}
+}
+
+/* At the outermost scale each disc is one reading journey. */
+#galaxy-viewer .lg-home {
+  display:flex;align-items:center;gap:8px;margin-right:auto;
+  font:500 16px var(--sans);border-radius:28px;padding:10px 17px 10px 10px;
+  color:#fff4d9;border:1px solid var(--line);background:#111c3566
+}
+#galaxy-viewer .lg-home:hover {border-color:var(--gold)}
+.lg-home svg,.lg-intro i {color:var(--gold)}
+.lg-universe {
+  position:absolute;inset:0;z-index:5;isolation:isolate;text-align:center;
+  background:linear-gradient(180deg,#030719df,#070c2380 50%,#03061ce8),#030819 url(sky.webp) center/cover;
+}
+.lg-universe[inert] {z-index:9;pointer-events:none}
+.lg-intro {position:absolute;top:16%;width:100%}
+#galaxy-viewer .lg-intro h2 {font-size:clamp(42px,min(5.2vw,7.6vh),92px);line-height:1.16;margin:12px 0 0}
+.lg-intro .lg-kicker {font-size:12px;letter-spacing:4.2px}
+.lg-choices {display:flex;position:absolute;inset:29% 2.4% auto;justify-content:space-evenly}
+#galaxy-viewer .lg-choices button {
+  display:flex;flex-direction:column;align-items:center;width:32.5%;position:relative;
+  --incline:-22deg;--tilt:.54;--angle:0deg;outline:none;
+}
+#galaxy-viewer button[data-galaxy=american] {--incline:16deg;--tilt:.68;--angle:39deg}
+#galaxy-viewer button[data-galaxy=indian] {--incline:-35deg;--tilt:.53;--angle:73deg}
+.lg-disc {
+  width:100%;height:34vh;display:grid;place-items:center;position:relative;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(var(--tint),.17),transparent 69%);
+  transition:transform .65s,filter .6s;mix-blend-mode:screen
+}
+.lg-disc>span {display:block;position:absolute;width:min(115%,51vh);aspect-ratio:1;transform:rotate(var(--incline)) scaleY(var(--tilt));mix-blend-mode:screen}
+.lg-disc canvas {width:100%;height:100%;transform:rotate(var(--angle));transition:transform 1.4s cubic-bezier(.22,.6,.35,1)}
+.lg-disc::before,.lg-disc::after {
+  content:'';position:absolute;z-index:1;
+  width:76%;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--tint),.32),white,rgba(var(--tint),.32),transparent);
+}
+.lg-disc::after {
+  width:27%;height:auto;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(#fff 2%,#fffffbeb 5%,rgba(var(--tint),.42) 26%,transparent 70%)
+}
+.lg-tradition {position:relative;color:#fff7e6;font:400 clamp(25px,2.35vw,46px)/1.3 var(--serif);letter-spacing:-.02em;text-shadow:0 1px 10px #03061a}
+.lg-count {color:#ccd7ef;font:400 clamp(14px,1.08vw,19px)/1.5 var(--sans);margin-top:6px}
+.lg-enter {margin-top:2.7vh;display:grid;place-items:center;color:rgb(var(--tint));width:42px;height:42px;border-radius:50%;border:1px solid rgba(var(--tint),.58);transition:background-color .3s,box-shadow .3s}
+.lg-choices button:is(:hover,:focus-visible) .lg-disc {transform:scale(1.08);filter:brightness(1.12)}
+.lg-choices button:is(:hover,:focus-visible) canvas {transform:rotate(calc(var(--angle) + 34deg))}
+.lg-choices button:is(:hover,:focus-visible) .lg-enter {background:rgb(var(--tint));color:#080f26;box-shadow:0 0 28px rgba(var(--tint),.5)}
+.lg-choices button:focus-visible .lg-enter {outline:2px solid white;outline-offset:5px}
+#galaxy-viewer .lg-universe p {position:absolute;bottom:6%;width:100%;max-width:none;color:#c2cee4;font-size:15px;margin:0}
+.lg-space {background:radial-gradient(ellipse at 48% 48%,rgba(var(--age),.1),transparent 67%)}
+.lg-title .lg-kicker {color:#ffe5be;text-shadow:0 0 12px rgb(var(--age))}
+#galaxy-viewer aside .lg-unlinked {padding-block:12px;border-block:1px solid var(--line);margin-top:24px}
+#lg-results {width:420px}
+#galaxy-viewer :is(.lg-reverse,.lg-fly):disabled {background:#0c142a;color:#d5ddef}
+#galaxy-viewer .lg-track button {min-width:0;padding:0;font-size:clamp(13px,1.06vw,17px)}
+@media(max-height:700px) {
+  .lg-intro {top:13%}
+  .lg-intro .lg-kicker {font-size:10px}
+  #galaxy-viewer .lg-intro h2 {margin-top:6px}
+  .lg-enter {width:35px;height:35px;margin-top:2vh}
+  #galaxy-viewer .lg-universe p {bottom:4%}
+}
+@media(max-height:565px) {
+  .lg-intro .lg-kicker,#galaxy-viewer .lg-universe p,.lg-enter {display:none}
+  .lg-choices {top:27%}
+}
+@media(prefers-reduced-motion:reduce) {
+  .lg-disc,.lg-disc canvas,.lg-enter {transition:none}
 }
