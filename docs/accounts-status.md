@@ -2,7 +2,7 @@
 
 ## Desktop Literary Galaxies, December 21, 2026
 
-Built and tested locally on `feature/literary-galaxies` at `fc3fb37a`. The homepage opens six periods with 20 writers and 62 orbit entries. Eleventy, local links and the Chromium test passed. No account, database, app or production changes. Owner review comes next. See the [implementation, sources and verification report](literary-galaxies.md).
+Built and tested locally on `feature/literary-galaxies` at `2ba018c8`. The desktop homepage now opens a continuous flight through six periods with a rotatable spiral map, 20 writers and 62 orbit entries. Eleventy, local links and Chromium checks passed. No account, database, app or production changes. Owner review of the flight and chronology comes next. See the [implementation, sources and verification report](literary-galaxies.md).
 
 ## Dashboard D4–D7, December 18, 2026
 
