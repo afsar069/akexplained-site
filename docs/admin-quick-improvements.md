@@ -15,3 +15,13 @@ The owner approved both phases for release together. Phase 1 commit `dddd547a` a
 The article editor now checks internal page paths beyond the former 40-link limit and resolves relative links. It does not check external websites or fragment IDs. Notices and announcements show audience and text before submission. Five static publishers poll for up to 17 attempts while their result stays open. They check article versions, full MCQ payloads or paper IDs, revisions and counts before confirming the page is available. A manual retry remains available.
 
 The combined production build wrote 1,683 files. The internal checker passed 163,225 references. The synthetic admin browser test additionally checked dashboard counts, notice and announcement previews, 46 article links and rejection of a stale revision followed by a successful retry. No backend or access policy changes. Verify deployed asset hashes and guest access after merge.
+
+## Phase 3 • Question Manager
+
+Open /admin/questions/ to choose an existing free paper, or use Edit questions in All papers for a login or paid paper. Search by ID, question, option or explanation. Edit keeps the ID. Replace retires it and assigns a fresh ID. Keep replacements within the same topic, source and passage. Review shows the old and new content before confirmation. Download always exports the saved version. Keep private exports off GitHub.
+
+The Upload centre now links the five outstanding free destinations to their existing files. Download the selected free paper, edit question, options, correct_option_id (0 to 3) or explanation, then upload that JSON. The editor preserves paper size, order, tags, passage links, printed numbers and source metadata. It cannot allocate new free years or change the access plan. Daily sets retain their own manager.
+
+The edit-public-bank action in publish-article checks the admin, existing file, base digest, IDs and editable fields. It uses the GitHub file SHA for the write and increments the revision. The browser checks the deployed JSON. Protected rows use the existing admin policies and conditional updates by set, level, revision, update time, status and access. No schema change.
+
+After the production Eleventy build run node tools/test-question-manager.cjs, node tools/test-admin-filters.cjs, node tools/test-daily-manager.cjs and python tools/adaptive-tracking/phase10-link-check.py. The manager tests use mocked GitHub and Supabase with the actual function handler, all 99 public files and a synthetic protected row. No production paper writes. Deno check used the cached npm Supabase JS 2.118.0 mapping for the JSR import.

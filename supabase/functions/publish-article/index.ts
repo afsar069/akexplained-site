@@ -486,6 +486,53 @@ Deno.serve(async (req: Request) => {
     }, 200, origin);
   }
 
+  // Corrections to an existing public bank only. Keep its routing, size, tags,
+  // source references, passage links and order under repository control.
+  if (action === "edit-public-bank") {
+    const file = String(body.file ?? "");
+    const fail = (error: string, status = 400) => json({ error }, status, origin);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/.test(file) || !Array.isArray(body.changes) || !body.changes.length)
+      return fail("Select a free paper and make a change.");
+    const path = "/repos/" + REPO + "/contents/assets/questions/" + file;
+    const has = await gh(path + "?ref=" + BRANCH, repoToken);
+    if (!has.ok || has.data.type !== "file" || typeof has.data.content !== "string" || !has.data.sha)
+      return fail("Could not verify an existing public file.", 409);
+    const bank = JSON.parse(fromBase64(has.data.content));
+    const bytes = new TextEncoder().encode(JSON.stringify(bank));
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+      n => n.toString(16).padStart(2, "0")).join("");
+    if (hash !== body.base || !Number.isSafeInteger(bank.rev) || !Array.isArray(bank.questions))
+      return fail("This paper changed. Reload after the latest version goes live.", 409);
+    const seen = new Set<string>();
+    for (const change of body.changes) {
+      const q = Number.isInteger(change?.index) && bank.questions[change.index];
+      if (!q || !q.id || q.id !== change.id || seen.has(q.id))
+        return fail("The question IDs or positions do not match.");
+      seen.add(q.id);
+      const { question, options, correct_option_id: answer, explanation } = change;
+      const filled = (s: unknown) => typeof s === "string" && s.trim().length > 0;
+      if (!filled(question) || !Array.isArray(options) || options.length !== 4 || !options.every(filled)
+        || !Number.isInteger(answer) || answer < 0 || answer > 3
+        || (!filled(explanation) && (q.explanation || explanation !== "")))
+        return fail("Check the text, options, answer and explanation at question " + (change.index + 1) + ".");
+      if (change.replace === true) q.id = "qm-" + crypto.randomUUID();
+      Object.assign(q, { question, options, correct_option_id: answer, explanation });
+    }
+    bank.rev++;
+    const saved = JSON.stringify(bank, null, 2) + "\n";
+    if (new TextEncoder().encode(saved).length > MAX_BYTES)
+      return fail("The saved paper would exceed 400 KB.");
+    const sent = await gh(path, repoToken, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: "Review free paper " + file + " (revision " + bank.rev + ")",
+        content: toBase64(saved), branch: BRANCH, sha: has.data.sha,
+      }),
+    });
+    if (!sent.ok) return fail("Could not save this version. Reload and check the paper.", 409);
+    return json({ ok: true, bank }, 200, origin);
+  }
+
   if (action === "publish-daily") {
     const file = String(body.file ?? "")
       .trim()
