@@ -60,21 +60,6 @@ const smooth = (lo, hi, value) => {
   return t*t*(3-2*t);
 };
 
-// One world, ordered along +Z. Each stop frames a different arrangement
-// around the flight path. The central corridor stays clear for the camera.
-// Slot zero belongs to the brightest star, regardless of its birth year.
-const layouts = {
-  3: [
-    [[.305,.593],[.80,.36],[.185,.30]],
-    [[.72,.551],[.23,.345],[.36,.654]],
-    [[.272,.508],[.79,.335],[.663,.64]],
-    [[.29,.548],[.795,.36],[.68,.658]]
-  ],
-  4: [
-    [[.727,.529],[.235,.292],[.16,.64],[.56,.238]],
-    [[.255,.53],[.735,.275],[.82,.626],[.43,.248]]
-  ]
-};
 // Follow a spiral in birth order. Allow extra room for labels near the core.
 const spiral = [
   [.395,.433],[.49,.365],[.59,.40],
@@ -85,10 +70,7 @@ const spiral = [
   [.386,.696],[.262,.635],[.162,.538],[.123,.407],
   [.163,.29],[.247,.203],[.367,.15]
 ];
-const spacing = 1.22;
-const pathX = p => .125*Math.sin(p*1.41);
-const pathY = p => .057*Math.sin(p*1.93);
-
+const spacing = 1.55;
 const fx = .88, fy = 1.48;
 
 function buildSystems(stage,select,{ages,hues}) {
@@ -98,6 +80,7 @@ function buildSystems(stage,select,{ages,hues}) {
     const group = document.createElement('div');
     group.className = 'lg-system lg-slot-' + slot;
     group.dataset.period = period;
+    group.hidden=true;
     group.style.setProperty('--light', hues[period]);
     const star = target(author.name, author.short, () => select(author));
     star.className = 'lg-star';
@@ -116,46 +99,26 @@ function buildSystems(stage,select,{ages,hues}) {
       return node;
     });
     stage.append(group);
-    const choices = layouts[age.writers.length];
-    const [u,v] = choices[period%choices.length][slot];
-    const distance = .86 + i*.154;
     return {
-      group,star,author,planets,slot,period,lead,distance,
-      x:pathX(period)+(u-.5)*distance/fx, y:pathY(period)+(v-.46)*distance/fy,
-      z:period*spacing+distance, angle:[planets.length === 4 ? 3.85 : 3.46, 3.11, .57, 3.08][slot]
+      group,star,author,planets,slot,period,lead,
+      angle:planets.length===4 ? 3.86 : planets.length===3 ? 3.24 : 2.92
     };
   }));
 }
 
-// Star sprites at different distances, plus a tilted disc with spiral arms.
-// All positions are fixed. Reversing direction retraces the same stars.
-function starField(mid) {
-  const field = [];
-  const scatter = () => Math.random()+Math.random()+Math.random()-1.5;
-  for (let i=0;i<5300;i++) {
-    const r = Math.random()**1.07;
-    const a = r*5.7 + i%3*tau/3 + scatter()*.28;
-    field.push({
-      x:r*3.8*Math.cos(a), y:scatter()*(.12+.18*r)+.11*Math.sin(a)*r,
-      z:mid+r*4.5*Math.sin(a), light:Math.random(), arm:true
-    });
-  }
-  for (let i=0;i<3400;i++) {
-    const near = i<1900;
-    field.push({
-      x:scatter()*(near ? 1.1 : 12), y:scatter()*(near ? .7 : 9),
-      z:near ? Math.random()*9 : Math.random()*18-5, light:Math.random()
-    });
-  }
-  // Close particles are sparse, but move much faster than the distant disc.
-  for (let i=0;i<600;i++) {
-    const z=Math.random()*8;
-    field.push({
-      x:pathX(z/spacing)+scatter()*.44,y:pathY(z/spacing)+scatter()*.3,
-      z,light:Math.random(),near:true
-    });
-  }
-  return field;
+// A repeating volume of stars. A wrap happens behind the camera, where
+// the point has already faded. The distant layer moves much more slowly.
+function starField() {
+  let seed=736;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  return Array.from({length:4600},(_,i)=>{
+    const near=i<1700;
+    const width=near ? 1.95 : 6;
+    return {
+      x:(random()-.5)*width, y:(random()-.5)*width*.65,
+      origin:random()*6, speed:near ? 1 : .21, light:random()**4, near
+    };
+  });
 }
 
 function haze(color) {
@@ -170,8 +133,8 @@ function haze(color) {
 }
 
 export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
-  const { ages, hues } = galaxy;
-  const mid = spacing*(ages.length-1)/2+1;
+  const { hues } = galaxy;
+
   const texture = disc(galaxy);
   const ageTextures = hues.map(hue=>{
     const layer=document.createElement('canvas');
@@ -193,7 +156,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const systems = buildSystems(stage,select,galaxy);
   const panel = stage.parentNode.querySelector('aside');
-  const field = starField(mid);
+  const field = starField();
   const mapYaw=-1.34,mapPitch=-.54;
   systems.forEach((s,i)=>{
     // Back-project the label anchors into the tilted map plane. The map
@@ -205,22 +168,86 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     s.anchor={
       x:across*Math.cos(mapYaw)+forward*Math.sin(mapYaw),
       y:0,
-      z:mid+forward*Math.cos(mapYaw)-across*Math.sin(mapYaw)
+      z:forward*Math.cos(mapYaw)-across*Math.sin(mapYaw)
     };
+    s.index=i;
     s.screen={};
+    s.side=i%2 ? -1 : 1;
   });
   const glows = [galaxy.tint,galaxy.core,...hues].map(haze);
-  const end = ages.length-1;
+  const end = systems.length-1;
   let w,h,frame,previous,running=false,paused=initiallyPaused ?? reduced.matches;
-  let position=0, destination=0, flying=0, time=0;
   let yaw=0,pitch=0,drag,selected,focusAmount=0;
-  let departure, arrival, flightTime;
-  let previousView, returning, focusWidth, lastYaw, lastPitch, streaks;
+  let skyReady, returning, focusWidth, lastYaw, lastPitch, streaks;
+  // The route is chronological, but the camera can advance into either
+  // direction in time. Keep optical distance independent of birth year.
+  let index=0, reference=null, direction=-1, flying=0, time=0, distance=0;
+  let leg, queued=0, elapsed=0, hold=0, wide=false;
+  function resetView() {
+    if (reduced.matches) yaw=pitch=0;
+    returning=true;
+    skyReady=false;
+    redraw();
+  }
+  function startAt(at,sign,animate) {
+    index=at;
+    direction=sign;
+    if (animate && !reduced.matches) {
+      leg={from:null,to:index,length:3.1,duration:3400};
+    }
+  }
+  function map() {
+    queued=0;
+    wide=!wide;
+    flying=0;
+    leg=null;
+    yaw=pitch=0;
+    resetView();
+  }
+  function move(to,automatic=false,instant=false) {
+    if (to<0 || to>end) return;
+    queued=0;
+    if (!automatic) flying=0;
+    const from=index;
+    const wasWide=wide;
+    wide=false;
+    if (leg && leg.to===to && !wasWide && !instant) return;
+    if (from===to && !wasWide && !leg) { resetView(); return; }
+    if (to!==from) direction=Math.sign(to-from);
+    elapsed=hold=0;
+    if (instant || reduced.matches || wasWide || leg || selected) {
+      // A new command during a pass must never leave two partial systems.
+      leg=null;
+      if (to!==from) reference=from;
+      index=to;
+    } else {
+      leg={from,to,length:spacing,duration:1720};
+    }
+    resetView();
+  }
+  function step(sign) {
+    if (leg) {
+      // A trackpad can deliver many wheel events for a single gesture.
+      // Keep just one next step and finish the current pass smoothly.
+      queued=sign;
+      return;
+    }
+    move(index+sign);
+  }
+  function fly(sign) {
+    queued=0;
+    if (sign===flying) { flying=0; redraw(); return; }
+    if (wide) map();
+    flying=sign;
+    hold=0;
+    if (!leg) move(index+sign,true);
+    redraw();
+  }
   function resize() {
     w = stage.clientWidth;
     h = stage.clientHeight;
     const dpr = Math.min(1.5,window.devicePixelRatio);
-    previousView = null;
+    skyReady = false;
     sky.width = canvas.width = w*dpr;
     sky.height = canvas.height = h*dpr;
     skyCtx.setTransform(dpr,0,0,dpr,0,0);
@@ -228,36 +255,8 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     redraw();
   }
   const size = new ResizeObserver(resize);
-  function move(target, immediate=false) {
-    destination=clamp(target,-1,end);
-    if (immediate || reduced.matches) position=destination;
-    flying=0;
-    returning=true;
-    if (immediate || reduced.matches) yaw=pitch=0;
-    redraw();
-  }
-  function scroll(delta) {
-    move(destination+delta);
-  }
-  function leg() {
-    departure=destination;
-    arrival=flying>0 ? Math.floor(departure)+1 : Math.ceil(departure)-1;
-    arrival=clamp(arrival,-1,end);
-    flightTime=0;
-  }
-  function fly(direction) {
-    if (direction===flying) {
-      destination=position;
-      flying=0;
-    } else {
-      destination=position;
-      flying=direction;
-      leg();
-      returning=true;
-    }
-    redraw();
-  }
   function focus(author,work) {
+    queued=0;
     flying=0;
     selected=systems.find(s=>s.author===author);
     for (const s of systems) {
@@ -278,7 +277,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   });
   stage.addEventListener('pointermove',e=>{
     if (!drag) return;
-    const limit=position<-.7 ? Math.PI : .36;
+    const limit=wide ? Math.PI : .36;
     yaw=clamp(drag.yaw-(e.clientX-drag.x)*.002,-limit,limit);
     pitch=clamp(drag.pitch+(e.clientY-drag.y)*.0015,-.23,.23);
     redraw();
@@ -291,23 +290,17 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     if (!e.target.closest('button')) {yaw=pitch=0;redraw();}
   });
 
-  // Pull up and turn side-on to see the whole galaxy at position -1.
-  // During flight a single perspective camera projects dust, trails and writers.
   function camera() {
-    const wide=smooth(0,1,-position);
-    const p=Math.max(0,position);
-    const a=mapYaw*wide+yaw, b=mapPitch*wide+pitch;
+    const a=(wide ? mapYaw : 0)+yaw, b=(wide ? mapPitch : 0)+pitch;
     const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
-    const ox=pathX(p), oy=pathY(p), oz=p*spacing+mid*wide;
-    const distance=7.5*wide;
-    return (point,out)=>{
-      const x=point.x-ox,y=point.y-oy,z=point.z-oz;
+    const offset=wide ? 7.5 : 0;
+    return ({x,y,z},out)=>{
       const forward=x*sa+z*ca;
-      const depth=forward*cb-y*sb+distance;
+      const depth=forward*cb-y*sb+offset;
       out.depth=depth;
       if (depth<=.03) return;
       out.x=w*(.5+fx*(x*ca-z*sa)/depth);
-      out.y=h*(.46+fy*(y*cb+forward*sb)/depth);
+      out.y=h*((wide ? .46 : .418)+fy*(y*cb+forward*sb)/depth);
     };
   }
 
@@ -316,93 +309,80 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     surface.drawImage(glows[n],x-r,y-r,2*r,2*r);
   }
 
-  function backdrop(view,speed) {
+  function backdrop(view,advance,travel,progression) {
     skyCtx.clearRect(0,0,w,h);
     const pixel={},past={};
-    const wide=smooth(0,1,-position);
-    // Each age occupies a separate disc along the route. Neighbouring discs
-    // approach the viewer in perspective, then sweep past the camera.
     skyCtx.globalCompositeOperation='lighter';
-    const p=Math.max(0,position);
-    const arrival=Math.sin(p*Math.PI)**6;
-    for (let i=0;i<ages.length;i++) {
-      const near=1-smooth(.35,1.75,Math.abs(i-p));
-      if (!near || wide===1) continue;
-      const z=i*spacing+1.19;
-      view({x:pathX(i)+.052*Math.sin(i*4),y:pathY(i)+.039*Math.cos(i*2),z},pixel);
-      if (pixel.depth<.15) continue;
-      const d=pixel.depth;
-      const radius=Math.min(w*1.6,w*.59/d);
-      const intensity=near*(1-wide)*smooth(.15,.57,d);
-      const {x,y}=pixel;
-      glow(i+2,x,y,radius,.21*intensity,skyCtx);
-      skyCtx.save();
-      skyCtx.translate(x,y);
-      skyCtx.rotate([-.3,.45,-.79,.12,.77,-.53,.35][i]);
-      skyCtx.scale(1,[.41,.59,.52,.74,.40,.64,.54][i]);
-      skyCtx.rotate(i*1.31+position*.52);
-      skyCtx.globalAlpha=intensity*(.31+.12*arrival);
-      skyCtx.drawImage(ageTextures[i],-radius,-radius,radius*2,radius*2);
-      skyCtx.restore();
-      if (arrival>.01) {
-        glow(i+2,x,y,radius*.22,arrival*intensity*.65,skyCtx);
-        skyCtx.save();
-        skyCtx.translate(x,y);
-        skyCtx.scale(1,.009);
-        glow(1,0,0,radius*.51,arrival*intensity*.52,skyCtx);
-        skyCtx.restore();
-      }
-    }
-    if (wide>0) {
+    if (wide) {
       skyCtx.save();
       skyCtx.translate(.5*w,.46*h);
       skyCtx.rotate(pitch*.65-.16);
       skyCtx.scale(1,.48+pitch);
       skyCtx.rotate(yaw+.4);
-      skyCtx.globalAlpha=.28*wide;
+      skyCtx.globalAlpha=.32;
       skyCtx.drawImage(texture,-w*.46,-w*.46,w*.92,w*.92);
       skyCtx.restore();
+    } else {
+      // Dissolve between the two skies at an age boundary. The core
+      // stays behind the flight path, so it never flashes across a face.
+      const from=systems[leg?.from ?? index].period;
+      const to=systems[leg?.to ?? index].period;
+      const entry=leg?.from===null ? 1-progression : 0;
+      view({x:0,y:0,z:3},pixel);
+      const {x,y}=pixel;
+      const r=w*(.67-.45*entry+.062*Math.sin(travel*.62));
+      const mix=smooth(.15,.87,progression);
+      for (const i of from===to ? [from] : [from,to]) {
+        const weight=from===to ? 1 : i===from ? 1-mix : mix;
+        if (!weight) continue;
+        glow(i+2,x,y,r*.72,.17*weight,skyCtx);
+        skyCtx.save();
+        skyCtx.translate(x,y);
+        skyCtx.rotate([-.3,.45,-.79,.12,.77,-.53,.35][i]);
+        skyCtx.scale(1,[.41,.59,.52,.74,.40,.64,.54][i]);
+        skyCtx.rotate(i*1.31+travel*.11);
+        skyCtx.globalAlpha=weight*(.30+.27*entry);
+        skyCtx.drawImage(ageTextures[i],-r,-r,r*2,r*2);
+        skyCtx.restore();
+      }
     }
-    view({x:0,y:0,z:mid},pixel);
-    skyCtx.globalCompositeOperation='lighter';
-    if (pixel.depth>.25) {
-      glow(0,pixel.x,pixel.y,Math.min(w*.75,w*2/pixel.depth),.14,skyCtx);
-      glow(1,pixel.x,pixel.y,Math.min(w*.24,w*.45/pixel.depth),.12,skyCtx);
-    }
-    const moving=previousView && !reduced.matches && speed>.001;
+    const moving=!reduced.matches && advance>.001;
     skyCtx.lineWidth=.85;
-    skyCtx.strokeStyle='#cde3ff';
+    skyCtx.strokeStyle='#dceaff';
     for (const point of field) {
+      const z=6-((point.origin+travel*point.speed)%6);
+      point.z=z;
       view(point,pixel);
       const {x,y,depth}=pixel;
-      if (depth<=.05 || x<0 || y<0 || x>w || y>h) continue;
-      const bright=point.light**4;
-      const r=clamp((.58+bright*1.1)/(depth**.63),.38,point.near ? 2.4 : 3.4);
-      const alpha=point.arm ? (.22+bright*.58)*(.58+.42*wide) : (.26+bright*.66);
-      if (point.arm) {
-        const radius=clamp(r*5,1.65,12);
-        if (radius>3.5 || bright>.42) glow(0,x,y,radius,alpha,skyCtx);
-        skyCtx.fillStyle='rgb('+galaxy.tint+')';
-        skyCtx.globalAlpha=alpha*.75;
-        skyCtx.fillRect(x-.55,y-.55,1.1,1.1);
-      } else {
-        if (moving && depth<2.1) {
-          previousView(point,past);
-          if (past.depth>.05) {
-            const dx=past.x-x,dy=past.y-y;
-            const k=Math.min(point.near ? 2.7 : 1.1,80/(Math.hypot(dx,dy)||1));
-            skyCtx.globalAlpha=alpha*(point.near ? .8 : .52);
-            skyCtx.beginPath();
-            skyCtx.moveTo(x,y);
-            skyCtx.lineTo(x+dx*k,y+dy*k);
-            skyCtx.stroke();
-          }
+      if (depth<=.06 || x<0 || y<0 || x>w || y>h) continue;
+      const bright=point.light;
+      const r=clamp((.87+bright*2.4)/(depth**.84),.5,6);
+      const alpha=(.43+bright*.56)*smooth(.06,.28,z)*(1-smooth(5.3,6,z));
+      if (moving && point.near && depth<3) {
+        point.z+=Math.min(.07,advance);
+        view(point,past);
+        const dx=past.x-x,dy=past.y-y;
+        const k=Math.min(1.32,41/(Math.hypot(dx,dy)||1));
+        skyCtx.globalAlpha=alpha*.64;
+        skyCtx.beginPath();
+        skyCtx.moveTo(x,y);
+        skyCtx.lineTo(x+dx*k,y+dy*k);
+        skyCtx.stroke();
+      }
+      if (bright>.65 || r>1.7) glow(bright>.9 ? 1 : 0,x,y,r*5.7,.67*alpha,skyCtx);
+      skyCtx.fillStyle=bright>.88 ? '#fff2d0' : '#d6ecff';
+      skyCtx.globalAlpha=alpha;
+      const dot=Math.max(.9,r);
+      if (dot<2) skyCtx.fillRect(x-dot/2,y-dot/2,dot,dot);
+      else {
+        skyCtx.beginPath();
+        skyCtx.arc(x,y,dot/2,0,tau);
+        skyCtx.fill();
+        if (bright>.8) {
+          skyCtx.globalAlpha=alpha*.52;
+          skyCtx.fillRect(x-3*r,y-.45,r*6,.9);
+          skyCtx.fillRect(x-.45,y-2*r,.9,r*4);
         }
-        if (bright>.55) glow(0,x,y,r*6,.36,skyCtx);
-        skyCtx.fillStyle=bright>.88 ? '#fff2d0' : '#d6ecff';
-        skyCtx.globalAlpha=alpha;
-        const dot=Math.max(.83,r);
-        skyCtx.fillRect(x-dot/2,y-dot/2,dot,dot);
       }
     }
     skyCtx.globalAlpha=1;
@@ -442,49 +422,49 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     const active=s===selected;
     const t=s.focus;
     const {depth}=screen;
-    const wide=smooth(0,1,-position);
-    const scale=s.distance/Math.max(depth,.18);
-    const x=blend(screen.x,free/2,t), y=blend(screen.y,h*.46,t);
-    const side=ages[s.period].writers.length===4 && slot>1;
-    const base=Math.min(w*(lead ? .158 : .12),h*(lead ? .269 : side ? .151 : .194));
+    const scale=1/Math.max(depth,.18);
+    const x=blend(screen.x,free/2,t), y=blend(screen.y,h*.45,t);
+    const base=Math.min(w*.215,h*.301);
     const radius=blend(base*scale,Math.min(free*.412,h*.35),t);
-    const hidden=depth<.16 || x < -radius || x>w+radius || y < -radius || y>h+radius;
+    const hidden=depth<.19 || x < -radius || x>w+radius || y < -radius || y>h+radius;
     group.hidden=hidden;
     if (hidden) return;
 
-    const detail=blend(smooth(.39,.72,scale),1,t);
-    const light=active ? 1 : (1-focusAmount*.95)*smooth(.18,.43,depth)*(1-.48*(1-wide)*smooth(3,8,depth));
-    const diameter=blend(Math.max(10,base*(lead ? .54 : .46)*scale),clamp(radius*.43,96,160),t);
+    const detail=wide ? 0 : blend(smooth(1.83,1.14,depth),1,t);
+    const light=active ? 1 : (1-focusAmount*.96)*smooth(.19,.49,depth)*s.opacity;
+    const diameter=blend(base*.56*scale,clamp(radius*.43,96,160),t);
     const far=detail<.35;
-    const size=blend(lead ? 14 : 10,diameter,detail);
+    const pointSize=wide ? lead ? 14 : 10 : clamp(23*scale,4,18);
+    const size=blend(pointSize,diameter,detail);
     const hover=s.hover;
     if (!paused && !hover) s.angle+=dt*.000135*(slot%2 ? -1 : 1);
     const offscreen=x<0 || x>w || y<0 || y>h;
-    group.inert=selected ? !active : offscreen && (x < -radius*.9 || x > w+radius*.9);
+    group.inert=selected ? !active : light<.18 || offscreen && (x < -radius*.9 || x > w+radius*.9);
     star.tabIndex=offscreen ? -1 : 0;
     group.style.zIndex=active ? 1100 : Math.round(100/Math.max(depth,.15));
     group.style.opacity=light;
     group.classList.toggle('lg-distant',far);
+    group.classList.toggle('lg-approach',far && !wide);
     group.classList.toggle('lg-near',detail>.8);
     place(star,x,y,size);
     star.firstChild.style.opacity=detail;
     const label=star.lastChild;
-    const room=wide>.8 || depth<2.9 || (lead && depth<4.8);
+
     const titleBox={x,y:y+size/2+16,half:s.widths[0]/2+4,height:13};
-    const showTitle=!far || hover || wide>.95 && Math.abs(yaw)<.03 || (room && !occupied.some(b=>touches(b,titleBox)));
+    const showTitle=!far || hover || wide && Math.abs(yaw)<.03 || !occupied.some(b=>touches(b,titleBox));
     if (far) occupied.push({x,y,half:12,height:12});
     if (showTitle) occupied.push(titleBox);
-    label.style.opacity=showTitle ? 1 : 0;
+    label.style.opacity=showTitle ? smooth(.39,.75,depth) : 0;
     label.style.visibility=x<0 || x>w || y<0 || y>h*.81 ? 'hidden' : 'visible';
-    if (far) label.style.marginLeft='0px';
+    if (far || s.pair) label.style.marginLeft='0px';
     if (detail<1) {
       glow(s.period+2,x,y,(lead?49:32),light*(1-detail));
     }
-    const planetLight=smooth(.35,.84,detail);
-    const tilt=blend(lead ? .54 : .60,.65,t);
+    const planetLight=smooth(.35,.94,detail)*(1-s.pair)*smooth(.28,.66,depth);
+    const tilt=blend(.56,.65,t);
     const turn=blend([-.21,.24,-.29,.18][slot],-.16,t);
     const sin=Math.sin(turn),cos=Math.cos(turn);
-    const lens=base*5;
+    const lens=radius*5;
     // Project each tilted orbital plane. The front edge grows more
     // quickly than the far edge as the camera approaches it.
     function orbit(r,angle) {
@@ -563,32 +543,39 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     previous=now;
     if (!w || !h) return;
     if (!paused) time+=dt;
-    if (flying) {
-      // Ease through the star field, then let the reader take in each age.
-      flightTime+=dt;
-      destination=blend(departure,arrival,smooth(0,2250,flightTime));
-      if (flightTime>=2250) {
-        destination=arrival;
-        if (arrival===end || arrival===-1) flying=0;
-        else if (flightTime>=4950) leg();
-      }
+    if (queued && !leg) {
+      const sign=queued;
+      queued=0;
+      step(sign);
     }
-    const last=position;
-    const delta=(destination-position)*(1-Math.exp(-dt/245));
-    position+=clamp(delta,-dt/560,dt/560);
-    if (Math.abs(position-destination)<.0005) position=destination;
+    if (flying && !leg) {
+      hold+=dt;
+      if (index+flying<0 || index+flying>end) flying=0;
+      else if (hold>=2600) move(index+flying,true);
+    }
+    // Each pass advances along the viewing axis. Just two systems can
+    // resolve into portraits, and only neighbours born within three years
+    // share the foreground at a stop.
+    const before=elapsed;
+    if (leg) elapsed+=dt;
+    const q=leg ? smooth(0,leg.duration,elapsed) : 0;
+    const advance=leg ? leg.length*(q-smooth(0,leg.duration,before)) : 0;
+    distance+=advance;
+    if (leg && q>=.49 && index!==leg.to) {
+      reference=leg.from;
+      index=leg.to;
+    }
     if (returning) {
       const decay=reduced.matches ? 0 : Math.exp(-dt/185);
       yaw*=decay;
       pitch*=decay;
       if (Math.abs(yaw)+Math.abs(pitch)<.0001) { yaw=pitch=0; returning=false; }
     }
-    // On long journeys let the camera reach the right period before
-    // bringing the selected system forward. Release focus smoothly as well.
+    // Bring the chosen writer into the space beside the details panel.
     let focusing=false;
     focusAmount=0;
     for (const s of systems) {
-      const goal=s===selected && Math.abs(position-s.period)<.46 ? 1 : 0;
+      const goal=s===selected && !leg && s.index===index ? 1 : 0;
       s.focus=reduced.matches ? goal : blend(s.focus,goal,1-Math.exp(-dt/145));
       if (Math.abs(goal-s.focus)<.001) s.focus=goal;
       if (s.focus!==goal) focusing=true;
@@ -597,42 +584,70 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     const view=camera();
     if (selected) focusWidth=panel.getBoundingClientRect().left;
     const free=focusWidth || w;
-    const map=smooth(.25,1,-position);
+    const target=leg?.to ?? index;
+    const outgoing=leg?.from;
+    const ahead=target+direction;
+    const gap=leg ? leg.length*(1-q) : 0;
+    const approaching=leg && outgoing!==null;
+    const closeBirth=(a,b)=>Math.abs(systems[a].author.born-systems[b].author.born)<=3;
+    const wasPair=approaching && Math.abs(outgoing-target)===1 && closeBirth(outgoing,target);
+    const visible=[];
     for (const s of systems) {
+      const i=s.index;
+      if (!wide && i!==target && i!==ahead && i!==outgoing) {
+        s.group.hidden=true;
+        continue;
+      }
+      visible.push(s);
       s.hover=s.group.matches(':hover,:focus-within');
-      view({
-        x:blend(s.x,s.anchor.x,map),
-        y:blend(s.y,s.anchor.y,map),
-        z:blend(s.z,s.anchor.z,map)
-      },s.screen);
+      s.opacity=1;
+      s.pair=0;
+      if (wide) view(s.anchor,s.screen);
+      else {
+        let z=1+gap;
+        if (i===outgoing) z=1-spacing*q;
+        if (i===target && wasPair) {
+          s.pair=1-q;
+          z=1;
+        }
+        if (i===ahead) {
+          const reveal=leg ? smooth(.63,1,q) : 1;
+          s.opacity=reveal;
+          if (closeBirth(target,i)) s.pair=reveal;
+          z+=spacing;
+        }
+        z=blend(z,1.235,s.pair);
+        view({x:s.side*blend(.184,.275,s.pair),y:blend(.012,-.074,s.pair),z},s.screen);
+      }
       if (!s.group.hidden || !s.widths) {
         s.widths=[s.star,...s.planets].map(node=>node.lastChild.offsetWidth || node.lastChild.textContent.length*7);
       }
     }
-    if (!previousView || last!==position || yaw!==lastYaw || pitch!==lastPitch || streaks) {
-      const speed=Math.abs(position-last);
-      backdrop(view,speed);
-      previousView=view;
+    if (!skyReady || leg || yaw!==lastYaw || pitch!==lastPitch || streaks) {
+      backdrop(view,advance,distance,q);
+      skyReady=true;
       lastYaw=yaw;
       lastPitch=pitch;
-      streaks=speed>.001;
+      streaks=advance>.001;
     }
     ctx.clearRect(0,0,w,h);
-    route();
+    if (wide) route();
     const occupied=[];
-    const nearFirst=[...systems].sort((a,b)=>a.screen.depth-b.screen.depth);
-    for (const s of nearFirst) renderSystem(s,dt,free,occupied);
-    progress(position,flying);
-    if (!paused || returning || flying || position!==destination || focusing) redraw();
+    visible.sort((a,b)=>a.screen.depth-b.screen.depth);
+    for (const s of visible) renderSystem(s,dt,free,occupied);
+    if (leg && q===1) leg=null;
+    stage.classList.toggle('lg-moving',!!leg);
+    progress(index,flying,reference,wide);
+    if (!paused || returning || flying || leg || queued || focusing) redraw();
   }
   function redraw() {
     if (running && !frame && !document.hidden) frame=requestAnimationFrame(draw);
   }
   return {
-    move,scroll,fly,focus,
+    startAt,move,step,fly,map,focus,
     start() {
       running=true;
-      previousView=null;
+      skyReady=false;
       focusAmount=0;
       for (const s of systems) s.focus=0;
       size.observe(stage);
@@ -647,7 +662,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       cancelAnimationFrame(frame);
       frame=previous=undefined;
     },
-    toggle() { paused=!paused; flying=0; redraw(); },
+    toggle() { queued=0; paused=!paused; flying=0; redraw(); },
     get paused() {return paused;}
   };
 }

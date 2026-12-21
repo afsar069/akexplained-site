@@ -49,7 +49,10 @@ dialog.innerHTML = `
       <h2>Choose a <i>galaxy</i></h2>
     </div>
     <div class="lg-choices"></div>
-    <p>Select a galaxy to fly through its literary ages.</p>
+    <div class="lg-order" role="group" aria-label="Flight direction">
+      <button aria-pressed="true" data-order="-1">Present → Past</button>
+      <button aria-pressed="false" data-order="1">Past → Present</button>
+    </div>
   </section>
   <div class="lg-title" hidden aria-live="polite">
     <div class="lg-kicker"></div><h2></h2>
@@ -57,8 +60,11 @@ dialog.innerHTML = `
   <div class="lg-space" hidden></div>
   <aside hidden aria-label="Selection details"></aside>
   <div class="lg-bottom" hidden>
+    <div class="lg-gap" aria-live="polite" aria-atomic="true">
+      <strong></strong><span></span><em></em>
+    </div>
     <div class="lg-guide">
-      <span>${icon('M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0zM12 6v4')} Scroll to fly</span>
+      <span>${icon('M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0zM12 6v4')} <b class="lg-scroll"></b></span>
       <span>${icon('M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3')} Drag to look around</span>
     <button class="lg-map" title="See the whole galaxy">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -67,9 +73,9 @@ dialog.innerHTML = `
       <button class="lg-reverse"></button><button class="lg-fly"></button>
     </div>
     <nav aria-label="Literary periods by first selected birth year">
-      <button class="lg-round lg-prev" aria-label="Earlier period">${prev}</button>
+      <button class="lg-round lg-prev" aria-label="Earlier writer">${prev}</button>
       <div class="lg-track"></div>
-      <button class="lg-round lg-next" aria-label="Later period">${next}</button>
+      <button class="lg-round lg-next" aria-label="Later writer">${next}</button>
     </nav>
     <div class="lg-life" hidden>
       <div><button class="lg-back">${prev} All periods</button><output></output><span>Writer’s timeline</span></div>
@@ -95,7 +101,16 @@ const motion = get('.lg-motion');
 const flight = get('.lg-fly');
 const track = get('.lg-track');
 const overview = get('.lg-map');
-let current, selected, lastTarget, auto, goalIndex;
+let current, selected, lastTarget, auto, route, shown;
+let order=-1;
+const readout=get('.lg-gap');
+const ordering=get('.lg-order');
+for (const button of ordering.children) {
+  button.onclick=()=>{
+    order=Number(button.dataset.order);
+    for (const b of ordering.children) b.setAttribute('aria-pressed',String(b===button));
+  };
+}
 
 const two = i => String(i).padStart(2, '0');
 
@@ -126,7 +141,7 @@ function showChooser() {
   const previous=galaxy;
   paused=scene?.paused ?? paused;
   scene?.stop();
-  scene=galaxy=selected=current=goalIndex=lastTarget=undefined;
+  scene=galaxy=selected=current=shown=lastTarget=undefined;
   const stage=get('.lg-space');
   stage.replaceWith(stage.cloneNode(false));
   track.replaceChildren();
@@ -146,7 +161,7 @@ function showChooser() {
 }
 home.onclick=showChooser;
 
-function enter(g,at=0,animate=true) {
+function enter(g,at,animate=true) {
   launch?.cancel();
   hideResults();
   paused=scene?.paused ?? paused;
@@ -154,17 +169,25 @@ function enter(g,at=0,animate=true) {
   selected=current=lastTarget=auto=undefined;
   galaxy=g;
   ages=g.ages;
+  route=ages.flatMap((age,period)=>age.writers.map(author=>({author,period})));
+  at ??= order===1 ? 0 : route.length-1;
+  shown=undefined;
   get('.lg-brand').hidden=true;
   get('.lg-title').hidden=get('.lg-bottom').hidden=home.hidden=motion.hidden=false;
   universe.inert=true;
   // A short camera push into the chosen core bridges the two scales.
+  get('.lg-guide .lg-scroll').textContent=order<0 ? 'Scroll down for earlier writers' : 'Scroll down for later writers';
   if (animate && !reduced.matches) {
     const center=get('[data-galaxy="'+g.id+'"] .lg-disc').getBoundingClientRect();
     universe.style.transformOrigin=(center.left+center.width/2)+'px '+(center.top+center.height/2)+'px';
-    launch=universe.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.55)',opacity:1,offset:.38},{transform:'scale(5)',opacity:0}],
-      {duration:830,easing:'cubic-bezier(.45,.01,.44,1)'});
+    const shift=(innerWidth-center.width)/2-center.left;
+    launch=universe.animate([
+      {transform:'translateX(0) scale(1)',opacity:1},
+      {transform:'translateX('+(shift*.28)+'px) scale(1.65)',opacity:1,offset:.48},
+      {transform:'translateX('+shift+'px) scale(3.8)',opacity:0}
+    ],{duration:1050,easing:'cubic-bezier(.45,.01,.44,1)'});
     launch.onfinish=()=>{universe.hidden=true;};
-    for (const label of universe.querySelectorAll('.lg-intro, .lg-tradition, .lg-count, .lg-enter, p')) {
+    for (const label of universe.querySelectorAll('.lg-intro, .lg-tradition, .lg-count, .lg-enter, .lg-order')) {
       label.animate([{opacity:1},{opacity:0}],{duration:185,fill:'forwards'});
     }
   } else universe.hidden=true;
@@ -177,7 +200,7 @@ function enter(g,at=0,animate=true) {
   stops=ages.map((age,i) => {
     const first = age.writers[0];
     const html = '<strong>'+(first.circa ? 'c. ' : '')+first.born+'</strong><span>'+(age.label || age.name)+'</span>';
-    const button = action(track,html, () => travel(i));
+    const button = action(track,html, () => scene.move(route.findIndex(stop=>stop.author===first)));
     button.title = age.name+' · Earliest birth shown here · ' + first.name;
     button.setAttribute('aria-label',age.name+', first selected birth '+first.born);
     return button;
@@ -185,54 +208,64 @@ function enter(g,at=0,animate=true) {
   scene=makeScene(stage,select,onProgress,g,paused);
   select(null);
   showMotion();
-  travel(at,true);
+  scene.startAt(at,order,animate);
   scene.start();
   home.focus({preventScroll:true});
 }
 
-function onProgress(position,flying) {
+function onProgress(index,flying,reference,wide) {
   if (auto!==flying) {
     auto=flying;
-    for (const [button,direction,label,arrow] of [[flight,1,'Fly through',next],[reverse,-1,'Fly back',prev]]) {
-      const active=flying===direction;
-      button.innerHTML=active ? icon('M8 5v14M16 5v14')+'Stop flight' : arrow+label;
+    for (const [button,sign,label,arrow] of [[flight,1,'Fly later',next],[reverse,-1,'Fly earlier',prev]]) {
+      const active=flying===sign;
+      button.innerHTML=active ? icon('M8 5v14M16 5v14')+'Stop flight' : sign<0 ? arrow+label : label+arrow;
       button.setAttribute('aria-pressed',String(active));
     }
   }
-  reverse.disabled=position<=-1 && flying!==-1;
-  flight.disabled=position>=ages.length-1 && flying!==1;
-  const travelPercent=100*(Math.max(0,position)+.5)/ages.length;
-  track.style.setProperty('--travel',travelPercent+'%');
-  const index=selected ? ages.findIndex(age=>age.writers.includes(selected)) : Math.round(position);
-  if (index===current) return;
-  current=index;
-  const wide=index<0;
+  const last=route.length-1;
+  reverse.disabled=index===0 && flying!==-1;
+  flight.disabled=index===last && flying!==1;
+  const key=[index,wide,reference,!!selected].join('/');
+  if (key===shown) return;
+  shown=key;
+  const {author,period}=route[index];
+  current=period;
+  const age=ages[period];
+  const fraction=age.writers.indexOf(author)/age.writers.length*(period===ages.length-1 ? .45 : 1);
+  track.style.setProperty('--travel',100*(period+.5+fraction)/ages.length+'%');
   overview.setAttribute('aria-pressed',String(wide));
-  overview.title=wide ? 'Return to the first period' : 'See the whole galaxy';
+  overview.title=wide ? 'Return to this writer' : 'See the whole galaxy';
   track.classList.toggle('lg-wide',wide);
-  get('.lg-title .lg-kicker').textContent=galaxy.name+' literature'+(wide ? '' : '  ·  '+two(index+1)+' / '+two(ages.length));
-  get('.lg-title h2').textContent=wide ? 'All periods' : ages[index].name;
-  dialog.style.setProperty('--age',wide ? galaxy.tint : galaxy.hues[index]);
-  get('.lg-prev').disabled=wide;
-  get('.lg-next').disabled=index===ages.length-1;
-  stops.forEach((stop,i)=>stop.setAttribute('aria-current',String(i===index)));
-}
+  const title=wide ? 'All periods' : age.name;
+  if (get('.lg-title h2').textContent!==title || !get('.lg-title .lg-kicker').textContent.includes(galaxy.name)) {
+    get('.lg-title .lg-kicker').textContent=galaxy.name+' literature'+(wide ? '' : '  ·  '+two(period+1)+' / '+two(ages.length));
+    get('.lg-title h2').textContent=title;
+  }
+  dialog.style.setProperty('--age',wide ? galaxy.tint : galaxy.hues[period]);
+  get('.lg-prev').disabled=index===0;
+  get('.lg-next').disabled=index===last;
+  stops.forEach((stop,i)=>stop.setAttribute('aria-current',String(!wide && i===period)));
 
-function travel(index, immediate=false) {
-  if (index < -1 || index>=ages.length) return;
-  goalIndex=index;
-  lastTarget=null;
-  if (selected) select(null);
-  scene.move(index,immediate);
-  if (immediate || reduced.matches) onProgress(index,0);
+  // Compare births with the stop actually crossed. A direct search or
+  // the start of a journey has no previous writer in this galaxy.
+  readout.hidden=wide || !!selected;
+  const prior=route[reference]?.author;
+  const today=new Date().getFullYear();
+  const gap=(prior?.born ?? today)-author.born;
+  const approx=prior?.circa || author.circa;
+  const years=(approx ? 'About ' : '')+Math.abs(gap)+(Math.abs(gap)===1 ? ' year' : ' years');
+  const [birth,name,interval]=readout.children;
+  readout.dataset.direction=gap>0 ? 'Past' : gap<0 ? 'Future' : 'Same year';
+  birth.textContent=(author.circa ? 'c. ' : '')+author.born;
+  name.textContent=author.name;
+  interval.textContent=prior
+    ? gap===0 ? 'Same birth year as '+prior.name : years+(gap>0 ? ' before ' : ' after ')+prior.name
+    : years+' before the present ('+today+')';
 }
-function step(dir) {
-  travel((auto || goalIndex==null ? current : goalIndex)+dir);
-}
-overview.onclick=()=>travel(current<0 ? 0 : -1);
-flight.onclick=()=>{goalIndex=null;scene.fly(1);};
-
-reverse.onclick=()=>{goalIndex=null;scene.fly(-1);};
+function step(dir) { scene.step(dir); }
+overview.onclick=()=>scene.map();
+flight.onclick=()=>scene.fly(1);
+reverse.onclick=()=>scene.fly(-1);
 
 function updateAge() {
   const year = Number(years.value);
@@ -247,17 +280,18 @@ function select(author,work) {
   hideResults();
   if (author) {
     const target=owner.get(author);
-    const index=target.ages.findIndex(age => age.writers.includes(author));
+    const index=target.ages.flatMap(age=>age.writers).indexOf(author);
     if (target!==galaxy) enter(target,index,false);
-    goalIndex=index;
-    scene.move(goalIndex);
+    scene.move(index,false,true);
+    current=route[index].period;
   }
   if (author && !selected) lastTarget=document.activeElement.closest('.lg-system') ? document.activeElement : null;
   const returning = selected && !author;
   if (selected && author && selected!==author) lastTarget=null;
   selected = author;
   scene.focus(author,work);
-  if (author) onProgress(goalIndex,0);
+  shown=undefined;
+  if (author) onProgress(route.findIndex(stop=>stop.author===author),0,null,false);
   panel.hidden = life.hidden = !author;
   get('nav').hidden = get('.lg-guide').hidden = !!author;
   dialog.classList.toggle('lg-focused',!!author);
@@ -359,12 +393,21 @@ dialog.addEventListener('keydown',e => {
     if (e.key === 'ArrowRight') step(1);
   }
 });
+let wheelTotal=0, lastWheel=0, lastStep=-Infinity;
 dialog.addEventListener('wheel',e => {
   if (!galaxy || e.ctrlKey || selected || e.target.closest('.lg-search') || !e.deltaY) return;
   e.preventDefault();
   const pixels=e.deltaY*(e.deltaMode===1 ? 18 : e.deltaMode===2 ? 650 : 1);
-  goalIndex=null;
-  scene.scroll(Math.min(1,Math.max(-1,pixels/640)));
+  const now=performance.now();
+  if (now-lastWheel>180 || wheelTotal*pixels<0) wheelTotal=0;
+  if (now-lastWheel<80 && now-lastStep<850) { lastWheel=now; return; }
+  lastWheel=now;
+  wheelTotal+=pixels;
+  if (Math.abs(wheelTotal)>=48 && now-lastStep>350) {
+    step(order*Math.sign(wheelTotal));
+    lastStep=now;
+    wheelTotal=0;
+  }
 },{passive:false});
 
 export async function openGalaxy() {
