@@ -12,12 +12,9 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 #galaxy-viewer button {font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #galaxy-viewer button:focus-visible,#galaxy-viewer a:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
 #galaxy-viewer button:disabled {cursor:default;opacity:.35}
-.lg-top,.lg-brand,.lg-search,.lg-guide,.lg-meta,.lg-life>div,#galaxy-viewer nav {display:flex;align-items:center}
+.lg-top,.lg-search,.lg-guide,.lg-meta,.lg-life>div,#galaxy-viewer nav {display:flex;align-items:center}
 .lg-top {gap:12px;position:relative;z-index:6;pointer-events:none;background:linear-gradient(#040716eb,transparent);padding:18px 2.6vw 32px}
 .lg-top>* {pointer-events:auto}
-.lg-top .lg-brand {pointer-events:none}
-.lg-brand {margin-right:auto;gap:13px;font:400 24px/1.2 var(--serif);color:#fff6df}
-.lg-brand svg,.lg-brand i,.lg-guide span,.lg-dates {color:var(--gold)}
 #galaxy-viewer .lg-round,.lg-search {
   display:flex;align-items:center;justify-content:center;
   height:43px;border-radius:26px;border:1px solid #c5d6ff47;background:#14234465
@@ -107,13 +104,12 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 }
 #galaxy-viewer nav,.lg-life,.lg-guide button {pointer-events:auto}
 .lg-guide {justify-content:center;gap:18px;margin-bottom:20px}
-.lg-guide span,#galaxy-viewer :is(.lg-fly,.lg-reverse),#galaxy-viewer .lg-map {
+.lg-guide span,#galaxy-viewer .lg-map {
   display:flex;align-items:center;gap:8px;margin:0;color:#c8d1e5;font:500 14px var(--sans)
 }
-#galaxy-viewer :is(.lg-fly,.lg-reverse),#galaxy-viewer .lg-map {border-radius:24px;backdrop-filter:blur(10px)}
+#galaxy-viewer .lg-map {border-radius:24px;backdrop-filter:blur(10px)}
 #galaxy-viewer .lg-map {border:1px solid var(--line);background:#14234465;padding:7px 16px}
-#galaxy-viewer :is(.lg-fly,.lg-reverse) {padding:8px 17px;color:var(--gold);border:1px solid #edc78475;background:#17162ed1}
-#galaxy-viewer :is(.lg-fly,.lg-reverse,.lg-map):is(:hover,[aria-pressed=true]) {color:#131422;background:var(--gold)}
+#galaxy-viewer .lg-map:is(:hover,[aria-pressed=true]) {color:#131422;background:var(--gold)}
 .lg-guide svg {width:17px;height:17px}
 #galaxy-viewer nav {max-width:1530px;margin:auto;gap:1.8vw}
 .lg-track {flex:1;display:flex;position:relative}
@@ -162,7 +158,6 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 .lg-life input {appearance:none;cursor:pointer;flex:1;min-width:0;border-radius:3px;height:5px;background:linear-gradient(to right,var(--gold) var(--progress),#53607d var(--progress));accent-color:var(--gold)}
 
 @media(max-width:1220px){
-  .lg-brand {font-size:21px;gap:8px}
   .lg-title,.lg-focused .lg-title {right:115px;top:23px}
   #galaxy-viewer h2 {font-size:22px}
 }
@@ -178,7 +173,6 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 }
 @media(max-height:620px) {
   .lg-guide span {display:none}
-  .lg-brand {font-size:19px}
   .lg-life>div {margin-top:6px}
 }
 @media(max-height:740px) {
@@ -189,79 +183,11 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
   #galaxy-viewer aside,.lg-system,.lg-system span {animation:none;transition:none}
 }
 
-/* At the outermost scale each disc is one reading journey. */
-#galaxy-viewer .lg-home {
-  display:flex;align-items:center;gap:8px;margin-right:auto;
-  font:500 16px var(--sans);border-radius:28px;padding:10px 17px 10px 10px;
-  color:#fff4d9;border:1px solid var(--line);background:#111c3566
-}
-#galaxy-viewer .lg-home:hover {border-color:var(--gold)}
-.lg-home svg,.lg-intro i {color:var(--gold)}
-.lg-universe {
-  position:absolute;inset:0;z-index:5;isolation:isolate;text-align:center;
-  background:linear-gradient(180deg,#030719df,#070c2380 50%,#03061ce8),#030819 url(sky.webp) center/cover;
-}
-.lg-universe[inert] {z-index:9;pointer-events:none}
-.lg-intro {position:absolute;top:16%;width:100%}
-#galaxy-viewer .lg-intro h2 {font-size:clamp(42px,min(5.2vw,7.6vh),92px);line-height:1.16;margin:12px 0 0}
-.lg-intro .lg-kicker {font-size:12px;letter-spacing:4.2px}
-.lg-choices {display:flex;position:absolute;inset:29% 2.4% auto;justify-content:space-evenly}
-#galaxy-viewer .lg-choices button {
-  display:flex;flex-direction:column;align-items:center;width:32.5%;position:relative;
-  --incline:-22deg;--tilt:.54;--angle:0deg;outline:none;
-}
-#galaxy-viewer button[data-galaxy=american] {--incline:16deg;--tilt:.68;--angle:39deg}
-#galaxy-viewer button[data-galaxy=indian] {--incline:-35deg;--tilt:.53;--angle:73deg}
-.lg-disc {
-  width:100%;height:34vh;display:grid;place-items:center;position:relative;pointer-events:none;
-  background:radial-gradient(ellipse,rgba(var(--tint),.17),transparent 69%);
-  transition:transform .65s,filter .6s;mix-blend-mode:screen
-}
-.lg-disc>span {display:block;position:absolute;width:min(115%,51vh);aspect-ratio:1;transform:rotate(var(--incline)) scaleY(var(--tilt));mix-blend-mode:screen}
-.lg-disc canvas {width:100%;height:100%;transform:rotate(var(--angle));transition:transform 1.4s cubic-bezier(.22,.6,.35,1)}
-.lg-disc::before,.lg-disc::after {
-  content:'';position:absolute;z-index:1;
-  width:76%;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--tint),.32),white,rgba(var(--tint),.32),transparent);
-}
-.lg-disc::after {
-  width:27%;height:auto;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(#fff 2%,#fffffbeb 5%,rgba(var(--tint),.42) 26%,transparent 70%)
-}
-.lg-tradition {position:relative;color:#fff7e6;font:400 clamp(25px,2.35vw,46px)/1.3 var(--serif);letter-spacing:-.02em;text-shadow:0 1px 10px #03061a}
-.lg-count {color:#ccd7ef;font:400 clamp(14px,1.08vw,19px)/1.5 var(--sans);margin-top:6px}
-.lg-enter {margin-top:2.7vh;display:grid;place-items:center;color:rgb(var(--tint));width:42px;height:42px;border-radius:50%;border:1px solid rgba(var(--tint),.58);transition:background-color .3s,box-shadow .3s}
-.lg-choices button:is(:hover,:focus-visible) .lg-disc {transform:scale(1.08);filter:brightness(1.12)}
-.lg-choices button:is(:hover,:focus-visible) canvas {transform:rotate(calc(var(--angle) + 34deg))}
-.lg-choices button:is(:hover,:focus-visible) .lg-enter {background:rgb(var(--tint));color:#080f26;box-shadow:0 0 28px rgba(var(--tint),.5)}
-.lg-choices button:focus-visible .lg-enter {outline:2px solid white;outline-offset:5px}
 .lg-space {background:radial-gradient(ellipse at 48% 48%,rgba(var(--age),.1),transparent 67%)}
 .lg-title .lg-kicker {color:#ffe5be;text-shadow:0 0 12px rgb(var(--age))}
 #galaxy-viewer aside .lg-unlinked {padding-block:12px;border-block:1px solid var(--line);margin-top:24px}
 #lg-results {width:420px}
-#galaxy-viewer :is(.lg-reverse,.lg-fly):disabled {background:#0c142a;color:#d5ddef}
 #galaxy-viewer .lg-track button {min-width:0;padding:0;font-size:clamp(13px,1.06vw,17px)}
-@media(max-height:700px) {
-  .lg-intro {top:13%}
-  .lg-intro .lg-kicker {font-size:10px}
-  #galaxy-viewer .lg-intro h2 {margin-top:6px}
-  .lg-enter {width:35px;height:35px;margin-top:2vh}
-}
-@media(max-height:565px) {
-  .lg-intro .lg-kicker,.lg-enter {display:none}
-  .lg-choices {top:27%}
-}
-@media(prefers-reduced-motion:reduce) {
-  .lg-disc,.lg-disc canvas,.lg-enter {transition:none}
-}
-
-/* Direction and elapsed years use the same warm type as the age markers. */
-.lg-order {
-  position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);
-  display:flex;padding:4px;border:1px solid var(--line);border-radius:30px;background:#05091dc4
-}
-#galaxy-viewer .lg-order button {padding:10px 24px;border-radius:24px;color:var(--silver);font-size:15px}
-#galaxy-viewer .lg-order button:hover {color:white}
-#galaxy-viewer .lg-order [aria-pressed=true] {background:var(--gold);color:#161227}
 .lg-gap {
   display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:17px;
   color:#fff5e2;font:400 clamp(19px,1.65vw,30px)/1.2 var(--serif);
@@ -272,13 +198,13 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 .lg-focused .lg-gap {display:none}
 @media(max-height:780px) {
   .lg-gap {margin-bottom:12px}
-  .lg-order {bottom:3vh}
+
 }
 @media(max-height:620px) {
   .lg-gap {margin-bottom:8px;font-size:17px}
   .lg-track strong {margin-bottom:16px;font-size:14px}
   .lg-track::before,.lg-track::after,.lg-track button::before {top:26px}
-  .lg-order {bottom:2vh}
+
 }
 .lg-gap::before {
   content:attr(data-direction);font:600 10px/1 var(--sans);letter-spacing:2px;text-transform:uppercase;
@@ -296,4 +222,105 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
 @media(max-width:1160px) {
   .lg-guide {gap:12px}
   .lg-guide span {font-size:13px}
+}
+
+/* The top controls stay in place from the universe to the closest orbit. */
+.lg-top {gap:10px;padding:18px 2.2vw 32px;z-index:10}
+.lg-picker,.lg-order,#galaxy-viewer .lg-period {
+  display:flex;align-items:center;border:1px solid #c5d6ff47;
+  background:#0d1632ba;border-radius:30px;height:43px;color:#f8edd8
+}
+.lg-picker {position:relative;color:var(--gold)}
+.lg-picker svg {position:absolute;left:14px;pointer-events:none}
+.lg-picker svg:last-child {left:auto;right:13px;width:15px}
+#galaxy-viewer select {font:500 14px var(--sans);color:#f6f1e8;cursor:pointer}
+#galaxy-viewer select:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.lg-picker select {height:100%;padding:0 39px 0 44px;border:none;appearance:none;border-radius:24px;background:transparent}
+#galaxy-viewer option {background:#101630;color:white}
+.lg-order {position:absolute;left:50%;transform:translateX(-50%);padding:4px}
+#galaxy-viewer .lg-order button {border-radius:24px;padding:8px 16px;color:var(--silver);font:500 14px var(--sans)}
+#galaxy-viewer .lg-order button:hover {color:white}
+#galaxy-viewer .lg-order [aria-pressed=true] {background:var(--gold);color:#161227}
+.lg-search {margin-left:auto;width:clamp(180px,16vw,270px)}
+#galaxy-viewer .lg-audio[aria-pressed=true] {color:var(--gold);border-color:#e9be7980}
+.lg-title,.lg-focused .lg-title {right:0;top:83px;z-index:3}
+#galaxy-viewer .lg-period {display:block;max-width:192px;height:35px;padding:0 10px;pointer-events:auto;color:var(--gold)}
+.lg-guide {margin-bottom:15px}
+#galaxy-viewer .lg-guide .lg-map {height:35px}
+.lg-gap {margin-bottom:13px}
+.lg-space {background:radial-gradient(ellipse at 48% 43%,rgba(var(--age),.09),transparent 65%)}
+.lg-track strong {font-size:15px}
+.lg-track button[aria-current=true] strong {font-size:18px}
+#galaxy-viewer .lg-track button {font-size:clamp(12px,1vw,16px)}
+
+/* Distant companions, three independent star layers and one tilted core. */
+.lg-universe {
+  position:absolute;inset:0;overflow:hidden;text-align:center;z-index:5;
+  background:radial-gradient(ellipse at 50% 41%,rgba(var(--tint),.19),transparent 58%),
+    linear-gradient(180deg,#01061a76,#0b0b2582 44%,#020416e0 92%),#030618 url(sky.webp) center/cover;
+  transform-origin:50% 41%;--incline:-17deg;--tilt:.51
+}
+.lg-universe[data-theme=indian] {--incline:-23deg;--tilt:.54}
+.lg-universe[data-theme=american] {--incline:14deg;--tilt:.59}
+.lg-universe[inert] {pointer-events:none}
+.lg-universe[inert] .lg-intro {opacity:0;transition:opacity .18s}
+.lg-cosmos {position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.lg-dust {
+  position:absolute;inset:-8%;opacity:.7;background:url(sky.webp) center/cover;
+  animation:lg-drift 58s ease-in-out infinite alternate;mix-blend-mode:screen
+}
+.lg-disc,.lg-satellite {position:absolute;aspect-ratio:1;mix-blend-mode:screen}
+.lg-disc {
+  top:40%;left:50%;width:min(91vw,118vh);
+  transform:translate(-50%,-50%) rotate(var(--incline)) scaleY(var(--tilt))
+}
+.lg-disc canvas,.lg-satellite canvas {width:100%;height:100%;animation:lg-spin 200s linear infinite}
+.lg-satellite {top:29%;left:12%;width:13vw;opacity:.58;transform:translate(-50%,-50%) rotate(22deg) scaleY(.39)}
+.lg-satellite:nth-child(3) {top:57%;left:88%;width:17vw;transform:translate(-50%,-50%) rotate(-34deg) scaleY(.56);opacity:.69}
+.lg-satellite canvas {animation-duration:280s;animation-direction:reverse}
+.lg-disc::after,.lg-disc::before {
+  content:'';position:absolute;top:50%;left:50%;width:37%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(#fff 1%,#fff9e0 6%,rgba(var(--tint),.66) 18%,transparent 68%)
+}
+.lg-disc::before {
+  height:4px;width:70%;aspect-ratio:auto;
+  background:linear-gradient(90deg,transparent,rgba(var(--tint),.47),#fff,rgba(var(--tint),.47),transparent)
+}
+@keyframes lg-spin {to{transform:rotate(360deg)}}
+@keyframes lg-drift {to{transform:translate(4%,2%) scale(1.06)}}
+.lg-still .lg-cosmos * {animation-play-state:paused}
+.lg-intro {position:absolute;bottom:5%;width:100%;text-shadow:0 2px 9px #020518,0 0 26px #020518}
+.lg-intro i {color:var(--gold)}
+.lg-intro .lg-kicker {font-size:11px;letter-spacing:4px}
+#galaxy-viewer .lg-intro h2 {font:400 clamp(45px,7.1vh,92px)/1.14 var(--serif);margin:9px 0 7px}
+#galaxy-viewer .lg-count {color:#d7def1;font-size:16px;letter-spacing:.65px;margin:0 auto 2.6vh;white-space:pre}
+#galaxy-viewer .lg-enter {
+  display:inline-flex;align-items:center;gap:20px;border:1px solid #fff1c4;
+  background:#f8d8a0;padding:13px 24px;border-radius:35px;color:#15162a;
+  box-shadow:0 4px 28px #f4bd561f;font:600 16px var(--sans)
+}
+#galaxy-viewer .lg-enter:hover {background:#ffedc3;box-shadow:0 0 36px #ffc97c55}
+.lg-intro small {display:block;margin-top:12px;font:400 13px var(--sans);color:#c5cde5}
+@media(max-width:1210px) {
+  .lg-top {gap:7px;padding-inline:15px}
+  #galaxy-viewer .lg-order button {font-size:13px;padding-inline:11px}
+  .lg-order {left:47%}
+  .lg-search {width:171px;gap:6px;padding:0 10px}
+  .lg-search input {font-size:13px}
+  .lg-picker select {max-width:209px}
+}
+@media(max-height:760px) {
+  .lg-top {padding-block:10px 16px}
+  .lg-title,.lg-focused .lg-title {top:62px}
+  #galaxy-viewer .lg-title h2 {font-size:22px}
+  .lg-guide,.lg-gap {margin-bottom:8px}
+  .lg-intro {bottom:3.5%}
+  .lg-disc {top:39%;width:min(88vw,108vh)}
+}
+@media(max-height:610px) {
+  .lg-intro small,.lg-title .lg-kicker,.lg-guide span {display:none}
+  #galaxy-viewer .lg-intro h2 {font-size:36px}
+  .lg-title,.lg-focused .lg-title {top:56px}
+  .lg-gap {font-size:16px}
 }
