@@ -1759,8 +1759,33 @@ export const lifespan = author =>
 
 // These are reading routes, not claims about citizenship. Notes are optional.
 // A writer with notes:null has no matching section in the period article.
+// A syllabus period and a birth cohort can overlap. These shortcuts open
+// a representative writer without changing the chronology of the route.
+const britishSyllabus = [
+  ['Anglo-Saxon Period', 'bede'],
+  ['Anglo-Norman Period', 'marie'],
+  ['Age of Chaucer', 'chaucer'],
+  ['Fifteenth Century', 'caxton'],
+  ['Renaissance Period', 'spenser'],
+  ['Early Tudor Period', 'more'],
+  ['Elizabethan Age', 'shakespeare'],
+  ['Jacobean Age', 'jonson'],
+  ['Caroline Age', 'herbert'],
+  ['Commonwealth Period', 'milton'],
+  ['Neoclassical Period', 'dryden'],
+  ['Restoration Age', 'behn'],
+  ['Augustan Age', 'pope'],
+  ['Age of Sensibility', 'gray'],
+  ['Romantic Period', 'wordsworth'],
+  ['Victorian Period', 'dickens'],
+  ['Edwardian Period', 'forster'],
+  ['Georgian Period', 'owen'],
+  ['Modern Period', 'virginia-woolf'],
+  ['Postmodern Period', 'carter']
+];
+
 export const galaxies = [
-  {id:'british', name:'British', ages:british, tint:'161,150,255', core:'255,212,169',
+  {id:'british', name:'British', ages:british, syllabus:britishSyllabus, tint:'161,150,255', core:'255,212,169',
     hues:['135,192,255','146,226,217','255,183,88','237,144,219','255,111,140','161,150,255','242,157,86','255,208,106','141,225,185','83,212,255','187,141,255','244,172,134','97,245,195','255,152,112','160,184,255','249,190,211']},
   {id:'american', name:'American', ages:american, tint:'70,208,255', core:'174,255,241',
     hues:['112,226,248','149,154,255','245,160,91','70,226,191','235,112,168','92,185,255']},

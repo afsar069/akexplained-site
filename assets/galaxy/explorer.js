@@ -233,9 +233,12 @@ function enter(g,at,animate=true) {
   get('.lg-space').replaceWith(stage);
   track.replaceChildren();
   periodPicker.replaceChildren();
+  const ageGroup=document.createElement('optgroup');
+  ageGroup.label='Timeline';
+  periodPicker.append(ageGroup);
   stops=ages.map((age,i) => {
     const first = age.writers[0];
-    periodPicker.add(new Option(age.name,i));
+    ageGroup.append(new Option(age.name,i));
     const date=first.periodText || (first.circa ? 'c. ' : '')+first.born;
     const html = '<strong>'+date+'</strong><span>'+(age.label || age.name)+'</span>';
     const button = action(track,html, () => scene.move(route.findIndex(stop=>stop.author===first)));
@@ -243,7 +246,23 @@ function enter(g,at,animate=true) {
     button.setAttribute('aria-label',age.name+', '+date);
     return button;
   });
-  periodPicker.onchange=()=>{audio.chime(); stops[periodPicker.selectedIndex].click();};
+  if (g.syllabus) {
+    const syllabus=document.createElement('optgroup');
+    syllabus.label='Syllabus · open a writer';
+    for (const [name,id] of g.syllabus) {
+      const {author}=route.find(stop=>stop.author.id===id);
+      syllabus.append(new Option(name+' · '+author.short,id));
+    }
+    periodPicker.append(syllabus);
+  }
+  periodPicker.onchange=()=>{
+    const stop=stops[periodPicker.selectedIndex];
+    if (stop) stop.click();
+    else {
+      audio.chime();
+      select(route.find(item=>item.author.id===periodPicker.value).author);
+    }
+  };
   scene=makeScene(stage,select,onProgress,g,paused);
   select(null);
   showMotion();
@@ -281,8 +300,7 @@ function onProgress(index,reference,wide) {
   get('.lg-next').disabled=index===last;
   stops.forEach((stop,i)=>stop.setAttribute('aria-current',String(!wide && i===period)));
 
-  // Compare births with the stop actually crossed. A direct search or
-  // the start of a journey has no previous writer in this galaxy.
+  // Compare births with the last stop in this journey, or today on entry.
   readout.hidden=wide || !!selected;
   const prior=route[reference]?.author;
   const today=new Date().getFullYear();

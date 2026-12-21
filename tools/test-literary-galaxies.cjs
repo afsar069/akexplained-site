@@ -102,6 +102,20 @@ const { CHROMIUM_PATH: executablePath } = process.env;
             await paint();
           }
         }
+        if (galaxy.syllabus) {
+          const syllabus=await (await fetch('/assets/syllabus-british.json')).json();
+          check(galaxy.syllabus.length===syllabus.ages.length,'syllabus count');
+          for (const [i,[name,id]] of galaxy.syllabus.entries()) {
+            check(syllabus.ages[i].name===name,'syllabus '+name);
+            const menu=get('.lg-period');
+            menu.value=id;
+            menu.dispatchEvent(new Event('change'));
+            await paint();
+            const author=list.find(w=>w.id===id);
+            verify(author,author);
+            get('.lg-close').click();
+          }
+        }
         let earliest=0;
         await Promise.all(list.map(w=>{
           const img=new Image();
