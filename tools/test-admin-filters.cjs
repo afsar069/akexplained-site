@@ -19,13 +19,20 @@ const { chromium } = require("playwright"),
       const url = new URL(r.request().url()),
         path = url.pathname;
       if (url.hostname !== "localhost") return r.abort();
-      if (path.endsWith(".js") && !/\/(admin|upload-[a-z1-]+)\.js/.test(path))
+      if (
+        path.endsWith(".js") &&
+        !/\/(admin|markdown-it-[0-9.]+|upload-[a-z1-]+)\.js/.test(path)
+      )
         return r.fulfill({ body: "", contentType: "application/javascript" });
       let file = "_site" + path + (path.endsWith("/") ? "index.html" : "");
       if (!fs.existsSync(file)) return r.abort();
       if (path.startsWith("/assets/upload-")) {
         const script = fs
           .readFileSync(file, "utf8")
+          .replace(
+            "function refs(text) {",
+            "window.testRefs=text=>{state.body=text;return refs(text)};function refs(text) {",
+          )
           .replace(
             "function renderPreview() {",
             'window.previewForTest=qs=>{state.slot={levels:["hard"]};state.files={hard:{body:{questions:qs}}};state.built={body:{questions:qs}};renderPreview()};function renderPreview() {',
@@ -134,9 +141,28 @@ const { chromium } = require("playwright"),
       await bar.getByText("Reset").click();
       console.log(page, await bar.locator("span").innerText());
     }
+    await p.goto("https://localhost/admin/");
+    await p.waitForSelector(".adm-progress");
+    assert.equal(await p.locator(".adm-progress progress").count(), 3);
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await open("announcements");
+    await p.fill("#admAnnMsg", "<b>Sample</b>");
+    await p.selectOption("#admAnnAudience", "guests");
+    assert.match(
+      await p.innerText(".adm-message-preview"),
+      /Not logged in.*<b>Sample<\/b>/s,
+    );
     await open("notify");
     await p.fill("#admTitle", "Cancel test");
     await p.selectOption("#admAudience", "all");
+    assert.match(
+      await p.innerText(".adm-message-preview"),
+      /Every student.*Cancel test/s,
+    );
     let confirmed = false;
     p.once("dialog", async (d) => {
       confirmed = true;
@@ -161,6 +187,47 @@ const { chromium } = require("playwright"),
       assert.equal(await p.locator(".fqq:visible").count(), 1);
       console.log(key, "last question found");
     }
+    await open("upload-article");
+    const links = await p.evaluate(
+      () =>
+        window.testRefs(
+          Array.from(
+            { length: 45 },
+            (_, i) => "[link](/notes/" + i + "/)",
+          ).join(" ") +
+            " [relative](../item/) [external](https://example.org/)",
+        ).links,
+    );
+    assert.equal(links.length, 46);
+    assert(links.includes("/notes/44/"));
+    await open("upload-free-paper");
+    await p.evaluate(() => {
+      document.getElementById("fpDone").hidden = false;
+      window.testRev = 1;
+      window.fetch = async (url) =>
+        Response.json({
+          setId: "sample",
+          rev: window.testRev,
+          questions: [{}],
+        });
+      window.akWatchQuestions("fp", "/mock/", [
+        { name: "sample", rev: 2, count: 1 },
+      ]);
+    });
+    await p.waitForFunction(() =>
+      document
+        .querySelector("#fpCheckNote")
+        .textContent.includes("Checking again"),
+    );
+    assert.equal(await p.locator("#fpCheckNote a").count(), 0);
+    await p.evaluate(() => {
+      window.testRev = 2;
+      document.getElementById("fpCheckBtn").click();
+    });
+    await p.locator("#fpCheckNote a").waitFor();
+    console.log(
+      "Dashboard, audience previews, 46 article links and stale/live checks passed",
+    );
     assert.deepEqual(errors, []);
   } finally {
     await b.close();

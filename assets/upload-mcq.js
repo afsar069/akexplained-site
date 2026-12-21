@@ -344,6 +344,7 @@
     if (btn) { btn.disabled = true; btn.textContent = 'Publishing…'; }
 
     var cfg = window.AK_SUPABASE || {};
+    var selected = state.slot;
     var files = Object.keys(state.files).map(function (level) {
       return { level: level, text: state.files[level].text };
     });
@@ -356,7 +357,7 @@
         headers: { 'Authorization': 'Bearer ' + token, 'apikey': cfg.publishableKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'publish-questions',
-          setId: state.slot.setId,
+          setId: selected.setId,
           files: files,
           replace: !!(el('fqReplace') && el('fqReplace').checked)
         })
@@ -371,7 +372,9 @@
         done(false, msg);
         return;
       }
-      done(true, '', r.data);
+      done(true, '', r.data, files.map(f => ({
+        name: selected.setId + '-' + f.level, text: JSON.stringify(JSON.parse(f.text))
+      })));
     }).catch(function (e) {
       if (btn) { btn.textContent = 'Publish this set'; btn.disabled = false; }
       var msg = (e && e.message) || 'The set could not be published.';
@@ -380,7 +383,7 @@
     });
   }
 
-  function done(okay, errMsg, data) {
+  function done(okay, errMsg, data, files) {
     var card = el('fqDone');
     var verdict = el('fqVerdict');
     var rep = el('fqDoneReport');
@@ -411,17 +414,7 @@
       row('warn', 'The website is building now. The set, its page and its review page are usually ready in about two to three minutes.')
     ].join('');
     hide(el('fqCopy'));
-    var btn = el('fqCheckBtn');
-    show(btn);
-    btn.onclick = function () {
-      var note = el('fqCheckNote');
-      note.textContent = 'Looking…';
-      fetch(url, { cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok
-          ? 'It is live. <a href="' + esc(url) + '">Open the set</a>'
-          : 'Not ready yet. Wait a little and press again.';
-      }).catch(function () { note.textContent = 'Could not check just now. Wait a little and press again.'; });
-    };
+    window.akWatchQuestions('fq', url, files);
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 

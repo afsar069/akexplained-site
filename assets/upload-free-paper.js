@@ -311,7 +311,7 @@
     };
   }
 
-  function done(okay, errMsg, data) {
+  function done(okay, errMsg, data, files) {
     var card = el('fpDone'), verdict = el('fpVerdict'), rep = el('fpDoneReport');
     show(card);
     if (!okay) {
@@ -335,13 +335,7 @@
       row('warn', 'The website is building now. The test, its card on the list page and its review page are usually ready in about two to three minutes.')
     ].join('');
     hide(el('fpCopy'));
-    var btn = el('fpCheckBtn'); show(btn);
-    btn.onclick = function () {
-      var note = el('fpCheckNote'); note.textContent = 'Looking…';
-      fetch('/assets/questions/' + encodeURIComponent(data.setId) + '.json', { cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok ? 'It is live. <a href="' + esc(url) + '">Open the test</a>' : 'Not ready yet. Wait a little and press again.';
-      }).catch(function () { note.textContent = 'Could not check just now. Wait a little and press again.'; });
-    };
+    window.akWatchQuestions('fp', url, files);
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -368,7 +362,7 @@
         var msg = (r.data && r.data.error) || 'The test could not be published (' + r.status + ').';
         errBox.textContent = msg; show(errBox); done(false, msg); return;
       }
-      done(true, '', r.data);
+      done(true, '', r.data, [{name:sent.setId, rev:sent.body.rev, count:sent.body.questions.length}]);
     }).catch(function (e) {
       btn.textContent = 'Publish this test'; btn.disabled = false;
       var msg = (e && e.message) || 'The test could not be published.';

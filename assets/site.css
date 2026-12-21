@@ -5240,3 +5240,5 @@ body[data-admin] > main > .pagehead :is(h1,.lede){max-width:none}
 .adm-find button:disabled{opacity:.5;cursor:default}
 .adm-find [role=status]{font-size:.9rem}
 .admtable tr[hidden],.admreview[hidden],.fqq[hidden],.adm-find [hidden]{display:none!important}
+.adm-message-preview{margin:18px 0;padding:14px 16px;border-left:4px solid var(--teal);background:var(--cream,#faf5e9);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-message-preview div{margin-top:5px}

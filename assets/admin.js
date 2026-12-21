@@ -57,6 +57,88 @@
     return niceDate(v);
   }
 
+  // Tie each check to the submitted payload. A successful GET alone can be an older build.
+  window.akWatchPublication = function (prefix, url, verify) {
+    const button = el(prefix + 'CheckBtn'), note = el(prefix + 'CheckNote');
+    const card = button.closest('.authcard');
+    let timer, tries = 0;
+    const current = () => button.onclick === check && !button.hidden && !card?.hidden;
+    async function check() {
+      if (!current() || button.disabled) return;
+      clearTimeout(timer);
+      button.disabled = true;
+      note.textContent = 'Checking the published version…';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      async function get(path) {
+        const target = new URL(path, location.origin);
+        if (target.origin !== location.origin) throw Error();
+        const response = await fetch(target, { cache:'no-store', signal:controller.signal });
+        if (!response.ok) throw Error();
+        return response;
+      }
+      let live = false;
+      try {
+        if (await verify(get)) {
+          await get(url);
+          live = true;
+        }
+      } catch (_) {
+        // The build may still be pending, or the network temporarily unavailable.
+      } finally {
+        clearTimeout(timeout);
+        if (button.onclick === check) button.disabled = false;
+      }
+      if (!current()) return;
+      if (live) {
+        note.innerHTML = 'This version is live. <a href="' + esc(url) + '">Open the page</a>';
+      } else if (++tries < 17) {
+        note.textContent = 'Saved. Checking again in 15 seconds…';
+        timer = setTimeout(check, 15000);
+      } else {
+        note.textContent = 'Saved, but this version is still unconfirmed. Check again or look for a newer update.';
+      }
+    }
+    show(button);
+    button.disabled = false;
+    button.onclick = check;
+    check();
+  };
+
+  window.akWatchQuestions = function (prefix, url, files) {
+    window.akWatchPublication(prefix, url, async get => {
+      if (!files.length) return false;
+      for (const file of files) {
+        const published = await (await get('/assets/questions/' + encodeURIComponent(file.name) + '.json')).json();
+        if (file.text) {
+          if (JSON.stringify(published) !== file.text) return false;
+        } else if (published.setId !== file.name || published.rev !== file.rev ||
+                   published.questions?.length !== file.count) return false;
+      }
+      return true;
+    });
+  };
+
+  function messagePreview(form, before, getLines) {
+    const box = document.createElement('aside');
+    box.className = 'adm-message-preview';
+    before.before(box);
+    function paint() {
+      box.replaceChildren();
+      for (const [index, line] of getLines().entries()) {
+        if (!line) continue;
+        const node = document.createElement(index === 0 ? 'strong' : 'div');
+        node.textContent = line;
+        box.append(node);
+      }
+    }
+    form.addEventListener('input', paint);
+    form.addEventListener('change', paint);
+    form.addEventListener('reset', () => queueMicrotask(paint));
+    paint();
+    return paint;
+  }
+
   // The tools, in order. Home first.
   var TOOLS = [
     { page: 'home', label: 'Admin home', href: '/admin/' },
@@ -270,6 +352,11 @@
     var okBox = el('admNotifyOk');
     var listBox = el('admNotifList');
 
+    messagePreview(form, form.querySelector('button[type=submit]'), () => [
+      'Preview · ' + (audience.value === 'all' ? 'Every student' :
+        studentSel.value ? studentSel.selectedOptions[0].textContent : 'Choose one student'),
+      titleIn.value.trim() || 'Your notice title', bodyIn.value.trim(), linkIn.value.trim()
+    ]);
     // students for the "one student" picker
     ctx.client.from('profiles').select('id, display_name').then(function (res) {
       var rows = (res.data || []).slice().sort(function (a, b) {
@@ -937,9 +1024,15 @@
     var current = {};
     var AUD = { all: 'Everyone', guests: 'Not logged in', students: 'Logged-in students' };
     function msg(box, text) { box.textContent = text; if (text) show(box); else hide(box); }
+    const preview = messagePreview(form, saveBtn, () => [
+      'Preview · ' + AUD[fAud.value] + (fActive.checked ? ' · Active' : ' · Off'),
+      fMsg.value.trim() || 'Your announcement',
+      fUrl.value.trim() && (fLabel.value.trim() + ' → ' + fUrl.value.trim())
+    ]);
     function resetForm() {
       fId.value = ''; fMsg.value = ''; fUrl.value = ''; fLabel.value = ''; fActive.checked = false;
       if (fAud) fAud.value = 'all';
+      preview();
       formTitle.textContent = 'Write an announcement'; saveBtn.textContent = 'Save'; hide(cancelBtn);
     }
 
@@ -1010,6 +1103,7 @@
         fId.value = row.id; fMsg.value = row.message; fUrl.value = row.link_url || '';
         fLabel.value = row.link_label || ''; fActive.checked = !!row.active;
         if (fAud) fAud.value = row.audience || 'all';
+        preview();
         formTitle.textContent = 'Edit the announcement'; saveBtn.textContent = 'Save changes'; show(cancelBtn);
         msg(err, ''); msg(ok, ''); try { fMsg.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
         return;

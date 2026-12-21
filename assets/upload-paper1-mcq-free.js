@@ -284,7 +284,7 @@
     };
   }
 
-  function done(okay, errMsg, data) {
+  function done(okay, errMsg, data, files) {
     var card = el('pmDone'), verdict = el('pmVerdict'), rep = el('pmDoneReport');
     show(card);
     if (!okay) {
@@ -308,13 +308,7 @@
       row('warn', 'The website is building now. The set, its card on the Paper 1 MCQs page and its review page are usually ready in about two to three minutes.')
     ].join('');
     hide(el('pmCopy'));
-    var btn = el('pmCheckBtn'); show(btn);
-    btn.onclick = function () {
-      var note = el('pmCheckNote'); note.textContent = 'Looking…';
-      fetch(url, { cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok ? 'It is live. <a href="' + esc(url) + '">Open the set</a>' : 'Not ready yet. Wait a little and press again.';
-      }).catch(function () { note.textContent = 'Could not check just now. Wait a little and press again.'; });
-    };
+    window.akWatchQuestions('pm', url, files);
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -341,7 +335,7 @@
         var msg = (r.data && r.data.error) || 'The set could not be published (' + r.status + ').';
         errBox.textContent = msg; show(errBox); done(false, msg); return;
       }
-      done(true, '', r.data);
+      done(true, '', r.data, [{name:sent.setId, rev:sent.body.rev, count:sent.body.questions.length}]);
     }).catch(function (e) {
       btn.textContent = 'Publish this set'; btn.disabled = false;
       var msg = (e && e.message) || 'The set could not be published.';

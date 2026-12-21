@@ -860,3 +860,5 @@ The four requested workflows are implemented and tested locally against the 40 p
 3. Add self-service public uploads for NET Paper 2 PYQs, UP PGT MCQ days, mocks and PYQs, and the UP Assistant Professor English quick quiz. Extend paper editing and downloads while preserving paid access and IDs.
 4. Add student question reports linked to the editor, website health and question bank audits with separate PYQ repetition handling, then bulk uploads with per-file approval.
 5. Add student subscription filters, order exports and summaries, targeted scheduling, announcement targeting and review replies.
+
+Phase 2 on `feature/admin-quick-improvements` is built and tested with phase 1. The owner approved combined publication. The dashboard includes focused content checks. Wider site health reporting, the five remaining publishing destinations and direct paper editing remain on the roadmap. See [release notes](admin-quick-improvements.md).

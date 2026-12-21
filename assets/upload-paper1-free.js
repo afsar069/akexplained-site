@@ -305,7 +305,7 @@
     };
   }
 
-  function done(okay, errMsg, data) {
+  function done(okay, errMsg, data, files) {
     var card = el('pfDone'), verdict = el('pfVerdict'), rep = el('pfDoneReport');
     show(card);
     if (!okay) {
@@ -329,13 +329,7 @@
       row('warn', 'The website is building now. The paper, its card on the Paper 1 page and its review page are usually ready in about two to three minutes.')
     ].join('');
     hide(el('pfCopy'));
-    var btn = el('pfCheckBtn'); show(btn);
-    btn.onclick = function () {
-      var note = el('pfCheckNote'); note.textContent = 'Looking…';
-      fetch(url, { cache: 'no-store' }).then(function (r) {
-        note.innerHTML = r.ok ? 'It is live. <a href="' + esc(url) + '">Open the paper</a>' : 'Not ready yet. Wait a little and press again.';
-      }).catch(function () { note.textContent = 'Could not check just now. Wait a little and press again.'; });
-    };
+    window.akWatchQuestions('pf', url, files);
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -362,7 +356,7 @@
         var msg = (r.data && r.data.error) || 'The paper could not be published (' + r.status + ').';
         errBox.textContent = msg; show(errBox); done(false, msg); return;
       }
-      done(true, '', r.data);
+      done(true, '', r.data, [{name:sent.setId, rev:sent.body.rev, count:sent.body.questions.length}]);
     }).catch(function (e) {
       btn.textContent = 'Publish this paper'; btn.disabled = false;
       var msg = (e && e.message) || 'The paper could not be published.';
