@@ -336,3 +336,93 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
   font-variant-numeric:tabular-nums;letter-spacing:.04em
 }
 .lg-transit i {display:block;margin-top:6px;font:italic clamp(22px,3vh,36px)/1.2 var(--serif)}
+
+/* Keep discoveries on the open side of the flight path. */
+#galaxy-viewer .lg-discover,#galaxy-viewer .lg-resume {
+  border:1px solid #efd39570;border-radius:28px;background:#0e1832df;color:var(--gold);
+  padding:0 11px;height:35px;pointer-events:auto
+}
+#galaxy-viewer .lg-discover {width:126px}
+#galaxy-viewer .lg-resume {height:48px;padding-inline:21px;margin-right:10px;font-weight:600}
+#galaxy-viewer .lg-resume:hover,#galaxy-viewer .lg-discover:hover {background:#34304a}
+.lg-moment {
+  position:absolute;top:61%;width:min(32vw,470px);transform:translate(-50%,-50%);
+  text-align:center;color:#fff5dc;pointer-events:none;cursor:default;z-index:250;
+  text-shadow:0 2px 6px #020417,0 0 20px #020417
+}
+.lg-moment:empty {display:none}
+.lg-moment:not(:empty)::before {
+  content:'';position:absolute;z-index:-1;inset:-36px -10%;pointer-events:none;
+  background:radial-gradient(ellipse,#05081ea8 15%,transparent 72%)
+}
+.lg-left {left:24%}
+.lg-right {left:76%}
+.lg-moment strong {display:block;font:italic 400 clamp(21px,2.1vw,34px)/1.14 var(--serif);margin-top:7px}
+#galaxy-viewer .lg-moment p {font:400 clamp(15px,1.1vw,19px)/1.4 var(--sans);color:#f1f5ff;margin:7px auto;max-width:370px}
+.lg-moment .lg-kicker {letter-spacing:2.2px;color:#ffda93;font-size:11px}
+#galaxy-viewer .lg-moment button {pointer-events:auto;color:#ffdf9f;font:500 14px var(--sans);text-shadow:0 1px 5px #000}
+#galaxy-viewer .lg-moment button:hover {color:white}
+.lg-spark {display:inline-flex;align-items:center;gap:10px;padding:7px 14px;margin-top:5px}
+.lg-spark i {font:30px/1 var(--serif);color:#fff7cb;text-shadow:0 0 7px gold,0 0 22px orange}
+.lg-twins {
+  position:absolute;transform:translate(-50%,-50%);border-radius:20px;
+  padding:5px 13px;color:#ffe0a6;background:#101327ec;border:1px solid #ffe09370;
+  font:500 13px var(--sans);pointer-events:none;white-space:nowrap
+}
+.lg-history strong {color:#ffe1a5;font-style:normal;font-size:clamp(38px,6vh,72px)}
+.lg-history::after {
+  content:'';position:absolute;top:50%;left:0;width:100%;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,#ffc87887,transparent);
+  box-shadow:0 0 27px 4px #fab4463b
+}
+.lg-constellation {top:62%;width:min(37vw,570px)}
+.lg-constellation strong {font-size:clamp(18px,1.6vw,29px)}
+.lg-links {position:relative;height:clamp(94px,14vh,180px);margin-top:7px}
+.lg-links svg {position:absolute;inset:0;width:100%;height:100%}
+.lg-links polyline {fill:none;stroke:#fddd9bb8;stroke-width:1.1;vector-effect:non-scaling-stroke}
+#galaxy-viewer .lg-links button {
+  position:absolute;transform:translate(-50%,-11px);padding:0 5px;white-space:nowrap;
+  color:#f6f4ff;font-size:clamp(12px,1vw,16px)
+}
+.lg-links button::before {
+  content:'';display:block;width:10px;height:10px;border-radius:50%;margin:6px auto 8px;
+  background:white;box-shadow:0 0 5px 2px #ffe8be,0 0 19px 6px rgba(var(--age),.82)
+}
+.lg-links button:hover::before {transform:scale(1.42)}
+.lg-grand .lg-star span {box-shadow:0 0 6px 4px #fffde1,0 0 31px 14px #ffca6db3,0 0 100px 45px #ffb64548}
+.lg-grand .lg-star::before {border-color:#ffe7a3}
+.lg-grand .lg-star b {color:#ffdfa8}
+.lg-grand .lg-star span::before {box-shadow:0 0 28px 7px #ffe0a5}
+@media (prefers-reduced-motion:no-preference) {
+  #galaxy-viewer:not(.lg-paused) .lg-moment:not(:empty) {animation:lg-rise .72s ease-out}
+  #galaxy-viewer:not(.lg-paused) .lg-moment.lg-history {animation:lg-history 5.4s ease-out forwards}
+  #galaxy-viewer:not(.lg-paused) .lg-spark i {animation:lg-pulse 2.7s ease-in-out infinite}
+  #galaxy-viewer:not(.lg-paused) .lg-grand .lg-star::after {animation:lg-corona 2.2s ease-out}
+  #galaxy-viewer:not(.lg-paused) .lg-grand .lg-planet {animation:lg-reveal .58s var(--delay) both}
+  #galaxy-viewer:not(.lg-paused) .lg-space:has(.lg-grand) .lg-system:not(.lg-grand,[hidden]) .lg-star {animation:lg-dim 2.3s ease-out}
+  #galaxy-viewer:not(.lg-paused) .lg-links polyline {stroke-dasharray:900;animation:lg-draw 2.7s ease-out}
+}
+@keyframes lg-pulse {50% {scale:1.3;rotate:18deg;filter:brightness(1.35)}}
+@keyframes lg-rise {from {opacity:0;translate:0 8px} to {opacity:1;translate:0 0}}
+@keyframes lg-corona {from {scale:.86;box-shadow:0 0 24px 18px #ffbc5caa;border:1px solid #ffe8a9} to {scale:2.6;opacity:0}}
+@keyframes lg-dim {0%,100% {filter:brightness(1)} 24% {filter:brightness(.32)}}
+@keyframes lg-draw {from {stroke-dashoffset:900}to {stroke-dashoffset:0}}
+@keyframes lg-history {0%,100% {opacity:0} 13%,80% {opacity:1}}
+@media (max-height:760px) {
+  .lg-moment {top:58%}
+  .lg-constellation {top:60%}
+  .lg-links {height:90px}
+  .lg-moment strong {font-size:20px}
+  .lg-history strong {font-size:34px}
+  .lg-moment .lg-kicker {font-size:10px}
+}
+@media (max-width:1110px) {
+  .lg-guide>span:nth-child(2) {display:none}
+}
+@keyframes lg-reveal {from {opacity:0}to {opacity:1}}
+@media (max-height:640px) {
+  .lg-moment {top:57%}
+  .lg-constellation .lg-kicker {display:none}
+  .lg-links {height:70px}
+  .lg-constellation strong {margin-top:0;font-size:17px}
+}

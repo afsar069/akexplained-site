@@ -1,3 +1,4 @@
+import { paintLight, skyProfile } from './light.js';
 import { lifespan } from './library.js';
 import { disc } from './disc.js';
 
@@ -5,7 +6,9 @@ import { disc } from './disc.js';
 // a directional light and a thin, backlit edge. Display size follows depth.
 const textures = new Map();
 const palettes = {
-  sea: [70, 196, 232], rust: [255, 129, 81], violet: [175, 127, 248],
+  sea: [78, 177, 255], rust: [254, 64, 37], violet: [153, 78, 216],
+  earth: [40, 153, 238], ice: [202, 218, 246], copper: [255, 133, 55],
+  neon: [28, 211, 255],
   honey: [255, 194, 106], jade: [78, 218, 178]
 };
 function planet(color) {
@@ -23,8 +26,19 @@ function planet(color) {
     const clouds = .09*Math.sin(lat*24) + .06*Math.cos(lat*70) + .04*Math.sin(lat*120);
     const sun = Math.max(0, .62*z - .59*x - .52*y);
     const edge = 105*(1-z)**3;
-    palettes[color].forEach((channel, k) => {
-      pixels.data[4*i+k] = channel*(.15 + sun*(.94 + clouds)) + 50*sun**5 + edge + k*7;
+    const noise=Math.sin(x*11+2*Math.sin(y*13))+Math.cos(y*17+Math.sin(z*25))+.43*Math.sin(20*x+27*y);
+    let rgb=palettes[color], texture=clouds;
+    if (color==='earth') {
+      if (noise>.35) rgb=[97,195,139];
+      if (Math.abs(y)>.83 || clouds>.145) rgb=[208,242,255];
+    }
+    if (color==='rust') texture=Math.abs(noise)<.18 ? .92 : -.25+noise*.12;
+    if (color==='ice') texture=Math.round(noise*2)*.064;
+    if (color==='copper') texture=.24*Math.sin(lat*22);
+    if (color==='violet') texture=-.24+noise*.15;
+    if (color==='neon') texture=.28*Math.cos(33*lat+noise*4);
+    rgb.forEach((channel, k) => {
+      pixels.data[4*i+k] = channel*(.15 + sun*(.94 + texture)) + 50*sun**5 + edge + k*7;
     });
     pixels.data[4*i+3] = Math.min(255, z*1600);
   }
@@ -33,13 +47,20 @@ function planet(color) {
   return textures.get(color);
 }
 
-function tone(genre, i) {
-  if (/Tragedy/.test(genre)) return 'rust';
-  if (/Comedy|Novel/.test(genre)) return ['sea','jade','violet','honey'][i];
-  if (/Epic|Narrative/.test(genre)) return 'honey';
-  if (/prose|Prose/.test(genre)) return i ? 'violet' : 'sea';
-  return ['jade','violet','rust','sea'][i];
+function tone({genre,title}) {
+  if (/tragedy/i.test(genre)) return 'rust';
+  if (/comedy/i.test(genre)) return 'jade';
+  if (/epic/i.test(genre)) return 'honey';
+  if (/gothic|ghost/i.test(genre) || /^(Frankenstein|Dracula)$/.test(title)) return 'violet';
+  if (/science fiction|dystopian/i.test(genre)) return 'neon';
+  if (/satire|parody/i.test(genre)) return 'copper';
+  if (/novel|stories|story/i.test(genre)) return 'earth';
+  if (/criticism|essay|philosophy|dictionary/i.test(genre)) return 'ice';
+  return 'sea';
 }
+const landmarks=new Set(['Hamlet','The Canterbury Tales','Paradise Lost','Lyrical Ballads',
+  'Frankenstein','Great Expectations','Ulysses','Mrs Dalloway','Leaves of Grass','Beloved',
+  'Gitanjali (Song Offerings)','The Guide','The God of Small Things']);
 
 function target(label, caption, action) {
   const node = document.createElement('button');
@@ -91,7 +112,9 @@ function buildSystems(stage,select,{ages,hues}) {
     group.append(star);
     const planets = author.works.map((work,j) => {
       const node = target(work.title + ' · ' + work.date, work.short, () => select(author,work));
-      const color = tone(work.genre,j);
+      const color = tone(work);
+      node.dataset.surface=color;
+      node.style.setProperty('--delay',j*105+'ms');
       node.className = 'lg-planet';
       node.firstChild.style.backgroundImage = 'url(' + planet(color) + ')';
       node.style.setProperty('--atmosphere', palettes[color].join(','));
@@ -136,6 +159,18 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   const { hues } = galaxy;
 
   const texture = disc(galaxy);
+  const lights=new Map();
+  function lightFor(i) {
+    if (!lights.has(i)) {
+      if (lights.size>=3) lights.delete(lights.keys().next().value);
+      lights.set(i,paintLight(galaxy,i));
+    }
+    return lights.get(i);
+  }
+  const twins=document.createElement('div');
+  twins.className='lg-twins';
+  twins.hidden=true;
+  stage.append(twins);
   const ageTextures = new Map();
   function ageDisc(i) {
     if (ageTextures.has(i)) return ageTextures.get(i);
@@ -231,16 +266,17 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
 
   // A timeline jump has a capped travel time, even across centuries.
   // Project only the endpoints. Intermediate portraits need no downloads.
-  function jump(to) {
+  function jump(to,twin=false) {
     if (to===index || reduced.matches) {
       move(to,true);
+      if (twin) direction=1;
       return;
     }
     wide=false;
     direction=Math.sign(to-index);
     const span=Math.log2(1+Math.abs(to-index));
     const destination=systems[to];
-    leg={from:index,to,jump:true,length:3.6+span*.82,duration:970+span*85};
+    leg={from:index,to,jump:true,twin,length:3.6+span*.82,duration:970+span*85};
     elapsed=0;
     transit.firstElementChild.textContent=direction>0 ? 'Fast forward  »' : '«  Rewind';
     transit.lastElementChild.textContent=galaxy.ages[destination.period].name;
@@ -308,8 +344,14 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     if (!e.target.closest('button')) {yaw=pitch=0;redraw();}
   });
 
-  function camera() {
-    const a=(wide ? mapYaw : 0)+yaw, b=(wide ? mapPitch : 0)+pitch;
+  function camera(q) {
+    // The path is a function of wheel position. Reversing the wheel
+    // retraces the curve exactly, including a midway stop.
+    const ease=leg && !reduced.matches ? Math.sin(q*Math.PI) : 0;
+    const style=leg ? (leg.to+systems[leg.to].period)%4 : 0;
+    const turn=leg?.jump ? .022 : [.039,.015,.058,.024][style];
+    const a=(wide ? mapYaw : 0)+yaw+turn*ease*(style===1 ? Math.cos(q*2*tau) : direction);
+    const b=(wide ? mapPitch : 0)+pitch+ease*(style===2 ? 0 : .023*Math.cos(q*tau+style));
     const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
     const offset=wide ? 7.5 : 0;
     return ({x,y,z},out)=>{
@@ -353,6 +395,10 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       for (const i of from===to ? [from] : [from,to]) {
         const weight=from===to ? 1 : i===from ? 1-mix : mix;
         if (!weight) continue;
+        const tilt=skyProfile(galaxy,i)[1];
+        const drift=reduced.matches ? 0 : .04*Math.sin(travel*.52+tilt*8);
+        skyCtx.globalAlpha=weight*(1-entry)*.88;
+        skyCtx.drawImage(lightFor(i),x-w*(.56+drift),y-h*(.50+drift*tilt),w*1.12,h*1.16);
         glow(i+2,x,y,r*.72,.17*weight,skyCtx);
         skyCtx.save();
         skyCtx.translate(x,y);
@@ -526,8 +572,9 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       const [px,py,d]=orbit(r,s.angle+tau*i/planets.length);
       const diameter=blend(clamp(base*(lead ? .146 : .128),18,35)*scale,clamp(radius*.113,25,40),t)*d;
       node.tabIndex=px<0 || px>w || py<0 || py>h ? -1 : 0;
-      place(node,px,py,diameter);
-      bodies.push({x:px,y:py,half:diameter/2,height:diameter/2});
+      const size=diameter*(landmarks.has(s.author.works[i].title) ? 1.32 : node.dataset.surface==='honey' ? 1.2 : 1);
+      place(node,px,py,size);
+      bodies.push({x:px,y:py,half:size/2,height:size/2});
     }
     ctx.globalAlpha=1;
     if (bodies.length) captions(s,x,y,size,bodies,occupied);
@@ -620,12 +667,12 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       if (s.focus!==goal) focusing=true;
       focusAmount=Math.max(focusAmount,s.focus);
     }
-    const view=camera();
+    const view=camera(q);
     if (selected) focusWidth=panel.getBoundingClientRect().left;
     const free=focusWidth || w;
     const target=leg?.to ?? index;
     const outgoing=leg?.from;
-    const ahead=target+direction;
+    const ahead=target+(leg?.twin ? 1 : direction);
     const gap=leg ? leg.length*(1-q) : 0;
     const approaching=leg && outgoing!==null;
     const closeBirth=(a,b)=>systems[a].author.born && systems[b].author.born &&
@@ -684,12 +731,36 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     }
     ctx.clearRect(0,0,w,h);
     if (wide) route(visible);
+    const first=systems[target], second=systems[ahead];
+    const twin=!wide && !moving && !selected && !focusAmount && second?.pair===1 &&
+      first.author.born===second.author.born && !first.author.circa && !second.author.circa;
+    twins.hidden=!twin;
+    if (twin) {
+      const a=first.screen,b=second.screen;
+      const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2-h*.16;
+      ctx.strokeStyle='#ffdc96ac';
+      ctx.lineWidth=1.3;
+      ctx.beginPath();
+      ctx.moveTo(a.x,a.y);
+      ctx.quadraticCurveTo(cx,cy,b.x,b.y);
+      ctx.stroke();
+      const u=(time*.00023)%1,v=1-u;
+      glow(1,a.x*v*v+2*cx*v*u+b.x*u*u,a.y*v*v+2*cy*v*u+b.y*u*u,13,.98);
+      twins.style.left=cx+'px';
+      twins.style.top=(cy+h*.08)+'px';
+      const text='Both born in '+first.author.born;
+      if (twins.textContent!==text) twins.textContent=text;
+    }
     const occupied=[];
     visible.sort((a,b)=>a.screen.depth-b.screen.depth);
     for (const s of visible) renderSystem(s,dt,free,occupied);
-    if (leg && (q===1 || leg.manual && !moving && q===0)) leg=null;
+    if (leg?.twin && q===1) direction=1;
+    if (leg && (q===1 || leg.manual && !moving && q===0)) {
+      if (!q) skyReady=false;
+      leg=null;
+    }
     stage.classList.toggle('lg-moving',moving);
-    progress(index,reference,wide);
+    progress(index,reference,wide,moving || (leg?.manual && q<.83) || !!drag || Math.abs(yaw)+Math.abs(pitch)>.01 || focusing);
     if (!paused || returning || moving || focusing) redraw();
   }
   function redraw() {
