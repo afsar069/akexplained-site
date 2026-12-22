@@ -39,7 +39,8 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     await p.click('#literary-galaxies button');
     await p.waitForSelector('#galaxy-viewer[open]');
     const checks = await p.evaluate(async () => {
-      const {galaxies,writers,lifeEnd} = await import('/assets/galaxy/library.js');
+      const css = document.querySelector('link[href$="/explorer.css"]').href;
+      const {galaxies,writers,lifeEnd} = await import(new URL('library.js',css).href);
       const notes = new Set();
       const get = q => document.querySelector('#galaxy-viewer '+q);
       const all = q => Array.from(document.querySelectorAll('#galaxy-viewer '+q));
@@ -321,9 +322,10 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     await flight.close();
     console.log('Both flight directions, pause, wheel takeover, idle hold and explicit resume passed.');
     const animated = await page();
-    const portraits=new Set();
+    const portraits=new Set(), modules=new Set();
     animated.on('request',r=>{
       const path=new URL(r.url()).pathname;
+      if (/^\/assets\/galaxy\/.*\.(js|css)$/.test(path)) modules.add(path);
       if (/galaxy\/.*webp/.test(path) && !path.endsWith('sky.webp')) portraits.add(path);
     });
     await animated.goto(origin+'/#literary-galaxies');
@@ -339,6 +341,11 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     assert.equal(await animated.locator('.lg-near:not([hidden])').count(),0);
     const rest=()=>animated.waitForSelector('.lg-space:not(.lg-moving)');
     await rest();
+    const entry = [...modules].find(path=>path.endsWith('/explorer.js'));
+    assert.match(entry,/^\/assets\/galaxy\/[a-f0-9]{12}\/explorer\.js$/);
+    for (const name of ['disc.js','explorer.css','library.js','light.js','moments.js','scene.js','sound.js']) {
+      assert.ok(modules.has(entry.replace('explorer.js',name)), 'versioned '+name);
+    }
     assert.ok(portraits.size<=3,'download only neighbouring portraits');
     const star=animated.locator('.lg-star[aria-label="Zadie Smith"]');
     const planet=animated.locator('.lg-near:not([hidden]) .lg-planet').first();
