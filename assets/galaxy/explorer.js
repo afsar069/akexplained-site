@@ -1,3 +1,4 @@
+import { makeMoments, journal } from './moments.js';
 import { makeSound } from './sound.js';
 import { galaxies, writers, lifespan, lifeEnd } from './library.js';
 import { disc } from './disc.js';
@@ -55,8 +56,9 @@ dialog.innerHTML = `
       <div class="lg-kicker">Literary Galaxies</div>
       <h2></h2>
       <p class="lg-count"></p>
+      <button class="lg-resume" hidden></button>
       <button class="lg-enter">Enter universe ${icon('M4 12h16m-7-7 7 7-7 7')}</button>
-      <small>or scroll down to enter</small>
+      <small class="lg-saved">or scroll down to enter</small>
     </div>
   </section>
   <div class="lg-title" hidden aria-live="polite">
@@ -75,6 +77,7 @@ dialog.innerHTML = `
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <ellipse cx="12" cy="12" rx="12" ry="5" transform="rotate(-33 12 12)"/><circle cx="12" cy="12" r="2"/><path d="M4 8A9 9 0 0 1 18 5M6 19a9 9 0 0 0 14-3"/>
       </svg>Galaxy view</button>
+      <select class="lg-discover" aria-label="Discover writers and moments"></select>
       <select class="lg-period" aria-label="Jump to a literary age"></select>
     </div>
     <nav aria-label="Literary ages">
@@ -121,7 +124,7 @@ document.addEventListener('visibilitychange',()=>{
 showAudio();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let scene, galaxy, ages, stops, paused;
-let launch;
+let launch,moments,position;
 const owner = new Map();
 const panel = get('aside');
 const search = get('.lg-search input');
@@ -140,6 +143,7 @@ for (const button of ordering.children) {
   button.onclick=()=>{
     order=Number(button.dataset.order);
     scene?.orient(order);
+    moments?.saveDirection(order);
     showDirection();
     for (const b of ordering.children) b.setAttribute('aria-pressed',String(b===button));
   };
@@ -170,6 +174,18 @@ function previewUniverse() {
   get('.lg-intro h2').innerHTML=g.name+' <i>Literature</i>';
   const count=g.ages.reduce((sum,age)=>sum+age.writers.length,0);
   get('.lg-count').textContent=count+' writers   ·   '+g.ages.length+' literary ages';
+  const log=journal(g);
+  const resume=get('.lg-resume');
+  resume.hidden=!log.last;
+  get('.lg-enter').firstChild.textContent=log.last ? 'Start again ' : 'Enter universe ';
+  get('.lg-saved').textContent=log.last ? log.summary : 'or scroll down to enter';
+  if (log.last) {
+    resume.textContent='Resume at '+log.last.short;
+    resume.onclick=()=>{
+      ordering.querySelector('[data-order="'+log.order+'"]').click();
+      enter(g,g.ages.flatMap(age=>age.writers).indexOf(log.last));
+    };
+  }
   const others=galaxies.filter(item=>item!==g);
   const satellites=universe.querySelectorAll('.lg-satellite');
   get('.lg-disc').replaceChildren(disc(g));
@@ -186,7 +202,8 @@ function showChooser() {
   const previous=galaxy;
   paused=scene?.paused ?? paused;
   scene?.stop();
-  scene=galaxy=selected=current=shown=lastTarget=undefined;
+  scene=galaxy=selected=current=shown=lastTarget=moments=undefined;
+  audio.theme(12,1);
   const stage=get('.lg-space');
   stage.replaceWith(stage.cloneNode(false));
   track.replaceChildren();
@@ -239,12 +256,16 @@ function enter(g,at,animate=true) {
   const ageGroup=document.createElement('optgroup');
   ageGroup.label='Timeline';
   periodPicker.append(ageGroup);
+  function jump(index,twin) {
+    if (index!==position && !reduced.matches) audio.effect('jump',Math.sign(index-position));
+    scene.jump(index,twin);
+  }
   stops=ages.map((age,i) => {
     const first = age.writers[0];
     ageGroup.append(new Option(age.name,i));
     const date=first.periodText || (first.circa ? 'c. ' : '')+first.born;
     const html = '<strong>'+date+'</strong><span>'+(age.label || age.name)+'</span>';
-    const button = action(track,html, () => scene.jump(route.findIndex(stop=>stop.author===first)));
+    const button = action(track,html, () => jump(route.findIndex(stop=>stop.author===first)));
     button.title = age.name+' · '+first.name;
     button.setAttribute('aria-label',age.name+', '+date);
     return button;
@@ -266,7 +287,9 @@ function enter(g,at,animate=true) {
       select(route.find(item=>item.author.id===periodPicker.value).author);
     }
   };
+  position=at;
   scene=makeScene(stage,select,onProgress,g,paused);
+  moments=makeMoments(stage,g,route,get('.lg-discover'),audio,jump,select);
   select(null);
   showMotion();
   scene.startAt(at,order,animate);
@@ -274,7 +297,9 @@ function enter(g,at,animate=true) {
   home.focus({preventScroll:true});
 }
 
-function onProgress(index,reference,wide) {
+function onProgress(index,reference,wide,moving=false) {
+  position=index;
+  moments.update(index,wide || !!selected,moving,order);
   const last=route.length-1;
   const key=[index,wide,reference,!!selected].join('/');
   if (key===shown) return;
@@ -402,6 +427,7 @@ get('.lg-exit').onclick = closeGalaxy;
 function showMotion() {
   const stopped=scene?.paused ?? paused ?? reduced.matches;
   universe.classList.toggle('lg-still',stopped);
+  dialog.classList.toggle('lg-paused',stopped);
   const title = !scene ? stopped ? 'Resume universe' : 'Pause universe' : stopped ? 'Resume orbits' : 'Pause orbits';
   motion.title = title;
   motion.setAttribute('aria-label',title);

@@ -1,8 +1,14 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Literary Galaxies desktop review, December 22, 2026
+
+Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The new Discover menu, light, sound and local progress are ready for review. [PR #441](https://github.com/afsar069/akexplained-site/pull/441) is still the production version. The new work stays on the branch until the owner requests publication. No account, access, database or Android changes.
+
+The build, internal links and Chromium checks passed. See the [technical report and test results](literary-galaxies.md) for the files in `assets/galaxy/`, local browser storage and review steps. Next, review the desktop demo before merging.
+
 ## Desktop Literary Galaxies, December 21, 2026
 
-Built and tested locally on `feature/literary-galaxies` at `8f240742`. The desktop section below Quizzes & Practice Zone opens a drifting British universe by default. Travel is manual. Each of the 20 British syllabus periods has a shortcut. The three routes have 213 writers and 403 orbit entries. Web Audio is optional. Eleventy, link scan and Chromium passed. No PR, CI run, production, account, database or app changes. The owner chose demo review before release. Next, review the British list, illustrations and travel on a desktop. See the [implementation, sources and checks](literary-galaxies.md).
+Live on desktop via [PR #441](https://github.com/afsar069/akexplained-site/pull/441), tested `85207b6e` and merged `019aafdc`. [Open Literary Galaxies](https://akexplained.com/#literary-galaxies) below Quizzes & Practice Zone. The timeline travels forward or back to a selected age. Scrolling through the galaxy also dismisses an open writer or work. Cloudflare production succeeded and all 220 galaxy files matched. No account, database, access or app changes. Next, review the British writer list and illustrations when the owner supplies the planned edits. See the [release checks](literary-galaxies.md).
 
 **December 15, 2026: student review carousel.** Owner requested 4-second rotation instead of 7 seconds, with hover pause and resume. Both `assets/home.js` and `assets/android-home.js` use 4000ms; existing expanded-review and reduced-motion behavior is retained, including an explicit expanded-review guard in Android and hover-capability guard for touch devices. Added mocked homepage browser regression in `tools/review-carousel-browser.test.mjs`. Feature branch `feature/review-carousel-4s`; verification and publication pending. No review data, database, layout or paid resource changes.
 
