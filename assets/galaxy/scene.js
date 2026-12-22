@@ -1,4 +1,4 @@
-import { paintLight, skyProfile } from './light.js';
+import { paintLight } from './light.js';
 import { lifespan } from './library.js';
 import { disc } from './disc.js';
 
@@ -136,10 +136,13 @@ function starField() {
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   return Array.from({length:4600},(_,i)=>{
     const near=i<1700;
-    const width=near ? 1.95 : 6;
+    // A narrow foreground volume lets a few stars pass close enough
+    // to grow and dissolve in view before they reach the camera.
+    const close=i<144;
+    const width=close ? .68 : near ? 1.95 : 6;
     return {
       x:(random()-.5)*width, y:(random()-.5)*width*.65,
-      origin:random()*6, speed:near ? 1 : .21, light:random()**4, near
+      origin:random()*6, speed:near ? 1 : .21, light:random()**4, near, close
     };
   });
 }
@@ -221,7 +224,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   let skyReady, returning, focusWidth, lastYaw, lastPitch, streaks;
   // The route is chronological, but the camera can advance into either
   // direction in time. Keep optical distance independent of birth year.
-  let index=0, reference=null, direction=-1, time=0, distance=0;
+  let index=0, reference=null, order=-1, direction=-1, time=0, distance=0;
   let leg, elapsed=0, wide=false;
   function resetView() {
     if (reduced.matches) yaw=pitch=0;
@@ -231,7 +234,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   }
   function startAt(at,sign,animate) {
     index=at;
-    direction=sign;
+    direction=order=sign;
     if (animate && !reduced.matches) {
       leg={from:null,to:index,length:3.1,duration:2250};
     }
@@ -243,7 +246,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     resetView();
   }
   function orient(sign) {
-    direction=sign;
+    direction=order=sign;
     leg=null;
     resetView();
   }
@@ -283,21 +286,52 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     resetView();
   }
 
-  // The wheel sets a position. Ease only towards that position, never
-  // schedule another writer. Reversing midway rewinds the same pass.
+  // Wheel travel is a continuous position in the ordered list. The same
+  // position always shows the same two systems, even on the return trip.
   function scroll(delta) {
-    const sign=Math.sign(delta);
-    if (reduced.matches) { step(sign); return; }
+    if (reduced.matches) { step(Math.sign(delta)); return; }
     if (!leg?.manual) {
-      if (index+sign<0 || index+sign>end) return;
+      if (index===0 && delta<0 || index===end && delta>0) return;
       wide=false;
-      direction=sign;
-      leg={manual:true,from:index,to:index+sign,length:spacing,amount:0,aim:0,prior:reference};
+      direction=order;
+      leg={manual:true,origin:index,prior:reference,position:index,aim:index,velocity:0,length:spacing};
     }
-    leg.aim=clamp(leg.aim+delta*direction,0,1);
-    if (leg.aim>.97) leg.aim=1;
-    if (leg.aim<.03 && sign!==direction) leg.aim=0;
+    // Bound the queue if a mouse or trackpad sends a burst of large deltas.
+    const lo=Math.max(0,Math.ceil(leg.position)-2);
+    const hi=Math.min(end,Math.floor(leg.position)+2);
+    leg.aim=clamp(leg.aim+delta,lo,hi);
+    if (Math.abs(leg.aim-Math.round(leg.aim))<1e-8) leg.aim=Math.round(leg.aim);
     resetView();
+  }
+  function zoom(dt) {
+    // Exact critically damped response. Ease in as well as out, independent
+    // of refresh rate. Drop forward momentum when the user reverses.
+    const last=leg.position;
+    const error=last-leg.aim;
+    const rate=.0105;
+    if (error*leg.velocity>=0) leg.velocity=0;
+    const decay=Math.exp(-rate*dt);
+    const impulse=leg.velocity+rate*error;
+    leg.velocity=(leg.velocity-rate*impulse*dt)*decay;
+    leg.position=leg.aim+(error+impulse*dt)*decay;
+    if ((leg.position-leg.aim)*error<=0 || Math.abs(leg.position-leg.aim)<.0003) {
+      leg.position=leg.aim;
+      leg.velocity=0;
+    }
+    const nearest=Math.round(leg.position);
+    if (index!==nearest) {
+      reference=nearest===leg.origin ? leg.prior : index;
+      index=nearest;
+    }
+    const advance=spacing*(leg.position-last)*order;
+    if (leg.position===leg.aim && Number.isInteger(leg.position)) {
+      leg=null;
+    } else {
+      // Always project from the forward side, including when zooming out.
+      leg.from=order>0 ? Math.floor(leg.position) : Math.ceil(leg.position);
+      leg.to=leg.from+order;
+    }
+    return advance;
   }
   function resize() {
     w = stage.clientWidth;
@@ -344,14 +378,10 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     if (!e.target.closest('button')) {yaw=pitch=0;redraw();}
   });
 
-  function camera(q) {
-    // The path is a function of wheel position. Reversing the wheel
-    // retraces the curve exactly, including a midway stop.
-    const ease=leg && !reduced.matches ? Math.sin(q*Math.PI) : 0;
-    const style=leg ? (leg.to+systems[leg.to].period)%4 : 0;
-    const turn=leg?.jump ? .022 : [.039,.015,.058,.024][style];
-    const a=(wide ? mapYaw : 0)+yaw+turn*ease*(style===1 ? Math.cos(q*2*tau) : direction);
-    const b=(wide ? mapPitch : 0)+pitch+ease*(style===2 ? 0 : .023*Math.cos(q*tau+style));
+  function camera() {
+    // The vanishing point is fixed during travel. Only a deliberate drag
+    // or the map view changes the camera orientation.
+    const a=(wide ? mapYaw : 0)+yaw, b=(wide ? mapPitch : 0)+pitch;
     const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
     const offset=wide ? 7.5 : 0;
     return ({x,y,z},out)=>{
@@ -390,21 +420,19 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       const entry=leg?.from===null ? 1-progression : 0;
       view({x:0,y:0,z:3},pixel);
       const {x,y}=pixel;
-      const r=w*(.67-.45*entry+.062*Math.sin(travel*.62));
+      const r=w*(.67-.45*entry);
       const mix=smooth(.15,.87,progression);
       for (const i of from===to ? [from] : [from,to]) {
         const weight=from===to ? 1 : i===from ? 1-mix : mix;
         if (!weight) continue;
-        const tilt=skyProfile(galaxy,i)[1];
-        const drift=reduced.matches ? 0 : .04*Math.sin(travel*.52+tilt*8);
         skyCtx.globalAlpha=weight*(1-entry)*.88;
-        skyCtx.drawImage(lightFor(i),x-w*(.56+drift),y-h*(.50+drift*tilt),w*1.12,h*1.16);
+        skyCtx.drawImage(lightFor(i),x-w*.56,y-h*.50,w*1.12,h*1.16);
         glow(i+2,x,y,r*.72,.17*weight,skyCtx);
         skyCtx.save();
         skyCtx.translate(x,y);
         skyCtx.rotate([-.3,.45,-.79,.12,.77,-.53,.35][i%7]);
         skyCtx.scale(1,[.41,.59,.52,.74,.40,.64,.54][i%7]);
-        skyCtx.rotate(i*1.31+travel*.11);
+        skyCtx.rotate(i*1.31);
         skyCtx.globalAlpha=weight*(.30+.27*entry);
         skyCtx.drawImage(ageDisc(i),-r,-r,r*2,r*2);
         skyCtx.restore();
@@ -422,19 +450,28 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       const {x,y,depth}=pixel;
       if (depth<=.06 || x<0 || y<0 || x>w || y>h) continue;
       const bright=point.light;
-      const r=clamp((.87+bright*2.4)/(depth**.84),.5,6);
-      const alpha=(.43+bright*.56)*smooth(.06,.28,z)*(1-smooth(5.3,6,z));
-      if (moving && point.near && depth<3) {
+      const fade=point.close ? smooth(.22,.84,depth)*(1-smooth(1.8,3,z)) :
+        smooth(.12,.5,depth)*(1-smooth(5.3,6,z));
+      if (!fade) continue;
+      const r=point.close ? Math.min(20,(2.2+bright*3.5)/depth**1.45) :
+        clamp((.87+bright*2.4)/(depth**.84),.5,8);
+      const alpha=(.43+bright*.56)*fade;
+      if (moving && point.near && !point.close && depth<3) {
         point.z+=clamp(advance,-.07,.07)*(1+2*rush);
         view(point,past);
         if (past.depth<=.03) continue;
         const dx=past.x-x,dy=past.y-y;
-        const k=Math.min(1.32+rush,(41+105*rush)/(Math.hypot(dx,dy)||1));
+        const k=Math.min(.45+1.87*rush,(12+134*rush)/(Math.hypot(dx,dy)||1));
         skyCtx.globalAlpha=alpha*(.64+.3*rush);
         skyCtx.beginPath();
         skyCtx.moveTo(x,y);
         skyCtx.lineTo(x+dx*k,y+dy*k);
         skyCtx.stroke();
+      }
+      if (point.close) {
+        glow(bright>.7 ? 1 : 0,x,y,r*3.8,alpha,skyCtx);
+        glow(1,x,y,r*1.05,alpha,skyCtx);
+        continue;
       }
       if (bright>.65 || r>1.7) glow(bright>.9 ? 1 : 0,x,y,r*5.7,.67*alpha,skyCtx);
       skyCtx.fillStyle=bright>.88 ? '#fff2d0' : '#d6ecff';
@@ -481,7 +518,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
 
   function place(node,x,y,size) {
     node.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
-    node.style.setProperty('--size',Math.round(size)+'px');
+    node.style.setProperty('--size',size.toFixed(2)+'px');
   }
 
   function renderSystem(s,dt,free,occupied) {
@@ -616,31 +653,24 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     if (!w || !h) return;
     if (!paused) time+=dt;
     let q=0,advance=0,moving=false;
-    if (leg) {
-      if (leg.manual) {
-        const last=leg.amount;
-        leg.amount=blend(last,leg.aim,1-Math.exp(-dt/92));
-        if (Math.abs(leg.aim-leg.amount)<.002) leg.amount=leg.aim;
-        q=leg.amount;
-        advance=leg.length*(q-last);
-        moving=q!==leg.aim;
-      } else {
-        const last=smooth(0,leg.duration,elapsed);
-        elapsed+=dt;
-        q=smooth(0,leg.duration,elapsed);
-        advance=leg.length*(q-last);
-        moving=q<1;
+    if (leg?.manual) {
+      advance=zoom(dt);
+      if (leg) {
+        q=Math.abs(leg.position-leg.from);
+        moving=leg.position!==leg.aim;
       }
-      if (leg.jump) advance*=direction;
-      distance+=advance;
+    } else if (leg) {
+      const last=smooth(0,leg.duration,elapsed);
+      elapsed+=dt;
+      q=smooth(0,leg.duration,elapsed);
+      advance=leg.length*(q-last)*(leg.jump ? direction : 1);
+      moving=q<1;
       if (q>=.49 && index!==leg.to) {
         reference=leg.from;
         index=leg.to;
-      } else if (leg.manual && q<.49 && index!==leg.from) {
-        reference=leg.prior;
-        index=leg.from;
       }
     }
+    distance+=advance;
     // Keep the passing years out of the live region. Only the actual
     // destination is announced by the standard writer and period readout.
     transit.hidden=!leg?.jump || !moving;
@@ -667,7 +697,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       if (s.focus!==goal) focusing=true;
       focusAmount=Math.max(focusAmount,s.focus);
     }
-    const view=camera(q);
+    const view=camera();
     if (selected) focusWidth=panel.getBoundingClientRect().left;
     const free=focusWidth || w;
     const target=leg?.to ?? index;
@@ -693,7 +723,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       if (wide) view(s.anchor,s.screen);
       else {
         let z=1+gap;
-        if (i===outgoing) z=1-spacing*q;
+        if (i===outgoing) z=Math.exp(-1.7*q-.7*q*q);
         if (leg?.jump) {
           // Rewind pulls the departing system towards the vanishing point.
           // Forward travel rushes past it and resolves the next one ahead.
@@ -755,10 +785,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     visible.sort((a,b)=>a.screen.depth-b.screen.depth);
     for (const s of visible) renderSystem(s,dt,free,occupied);
     if (leg?.twin && q===1) direction=1;
-    if (leg && (q===1 || leg.manual && !moving && q===0)) {
-      if (!q) skyReady=false;
-      leg=null;
-    }
+    if (leg && !leg.manual && q===1) leg=null;
     stage.classList.toggle('lg-moving',moving);
     progress(index,reference,wide,moving || (leg?.manual && q<.83) || !!drag || Math.abs(yaw)+Math.abs(pitch)>.01 || focusing);
     if (!paused || returning || moving || focusing) redraw();

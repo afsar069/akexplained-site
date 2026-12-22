@@ -291,6 +291,18 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     const still=await planet.boundingBox();
     await animated.waitForTimeout(180);
     assert.deepEqual(await planet.boundingBox(),still);
+    // Record the actual sky transform throughout wheel travel, including
+    // frames between stops. Checking only the endpoints misses camera shake.
+    const sky=animated.locator('.lg-space canvas').first();
+    await sky.evaluate(canvas=>{
+      const context=canvas.getContext('2d');
+      const translate=context.translate;
+      canvas.centres=[];
+      context.translate=function(x,y) {
+        canvas.centres.push([x,y]);
+        return translate.call(this,x,y);
+      };
+    });
     const start=await star.boundingBox();
     await animated.mouse.move(360,345);
     await animated.mouse.wheel(0,90);
@@ -306,6 +318,21 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     await animated.waitForSelector('.lg-gap span:has-text("Sarah Kane")');
     await rest();
     assert.equal(await animated.textContent('.lg-gap em'),'4 years before Zadie Smith');
+    // Zoom out after the entire writer pass, then back in. At the same
+    // fractional position the portrait must be in precisely the same place.
+    await animated.mouse.wheel(0,-270);
+    await animated.waitForSelector('.lg-gap span:has-text("Zadie Smith")');
+    await rest();
+    assert.deepEqual(await star.boundingBox(),mid,'reverse retraces the zoom');
+    await animated.mouse.wheel(0,270);
+    await animated.waitForSelector('.lg-gap span:has-text("Sarah Kane")');
+    await rest();
+    const centres=await sky.evaluate(canvas=>{
+      delete canvas.getContext('2d').translate;
+      return canvas.centres;
+    });
+    assert.ok(centres.length>10 && centres.every(([x,y])=>
+      Math.abs(x-centres[0][0])<.01 && Math.abs(y-centres[0][1])<.01),'fixed sky centre');
     await animated.click('[data-order="1"]');
     await animated.mouse.move(360,345);
     await animated.mouse.wheel(0,360);
