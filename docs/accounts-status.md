@@ -1,10 +1,10 @@
 # Accounts / database / auth — where things stand
 
-## Literary Galaxies desktop review, December 22, 2026
+## Literary Galaxies desktop release, December 22, 2026
 
-Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The new Discover menu, light, sound and local progress are ready for review. [PR #441](https://github.com/afsar069/akexplained-site/pull/441) is still the production version. The new work stays on the branch until the owner requests publication. No account, access, database or Android changes.
+Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The owner approved publication. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) merged the reviewed branch at `a525ccf5` into [main cc92fe0c](https://github.com/afsar069/akexplained-site/commit/cc92fe0ce9d3ae29e833a81d3e6fc380ecc95bf4). [Open the live desktop viewer](https://akexplained.com/#literary-galaxies). Cloudflare Pages confirmed the production deployment and all 222 public galaxy files matched the tested release. No account, access, database or Android changes.
 
-The build, internal links and Chromium checks passed. See the [technical report and test results](literary-galaxies.md) for the files in `assets/galaxy/`, local browser storage and review steps. Next, review the desktop demo before merging.
+The build, internal links and Chromium checks passed. See the [technical report and test results](literary-galaxies.md) for the files in `assets/galaxy/`, local browser storage and review steps. Next, incorporate the owner’s British writer list revisions when available.
 
 ## Desktop Literary Galaxies, December 21, 2026
 

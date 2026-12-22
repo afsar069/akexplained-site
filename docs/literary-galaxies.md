@@ -1,10 +1,12 @@
 # Literary Galaxies
 
-## Literary Galaxies desktop review, December 22, 2026
+## Literary Galaxies desktop release, December 22, 2026
 
-Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The new Discover menu, light, sound and local progress are ready for review. [PR #441](https://github.com/afsar069/akexplained-site/pull/441) is still the production version. The new work stays on the branch until the owner requests publication. No account, access, database or Android changes.
+Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The owner approved publication. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) merged the reviewed branch at `a525ccf5` into [main cc92fe0c](https://github.com/afsar069/akexplained-site/commit/cc92fe0ce9d3ae29e833a81d3e6fc380ecc95bf4). [Open the live desktop viewer](https://akexplained.com/#literary-galaxies). Cloudflare Pages confirmed the production deployment and all 222 public galaxy files matched the tested release. No account, access, database or Android changes.
 
 Eleventy 3.1.6 wrote 1,681 files. The local link check covered 165,337 references across 1,679 HTML pages and found no missing internal targets. The Chromium suite in `tools/test-literary-galaxies.cjs` passed with local pages and simulated Supabase responses. It exercised 213 writers, 403 works, 28 ages, 20 note destinations, twin stars, linked groups, discoveries, history in both directions, saved journeys after a reload, blocked storage, audio, navigation, reduced motion and mobile exclusion.
+
+Cloudflare deployment `574dc3ee-4d9c-4994-a128-c0f03a2e1e4b` succeeded on the matching merge commit. No GitHub Actions runs were pending for that push. A Chromium check using the public homepage and assets with simulated Supabase responses verified both timeline directions, scroll dismissal of writer and work details, the 1564 twin stars, a golden discovery, Lake poets and resume. No release blockers remain.
 
 ### How to try it
 
