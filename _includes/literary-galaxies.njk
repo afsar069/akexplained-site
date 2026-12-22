@@ -23,7 +23,7 @@
     if (band.hidden || button.disabled) return;
     button.disabled = true;
     try {
-      viewer ||= await import('/assets/galaxy/explorer.js');
+      viewer ||= await import('{% galaxyEntry %}');
       if (!band.hidden) await viewer.openGalaxy();
     } catch (error) {
       console.error(error);

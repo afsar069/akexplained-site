@@ -6,7 +6,7 @@ import { makeScene } from './scene.js';
 
 const style = document.createElement('link');
 style.rel = 'stylesheet';
-style.href = '/assets/galaxy/explorer.css';
+style.href = new URL('./explorer.css', import.meta.url).href;
 function loadStyle() {
   if (style.sheet) return;
   return new Promise((resolve,reject) => {

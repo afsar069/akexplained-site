@@ -89,6 +89,26 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("docs/**");
   eleventyConfig.ignores.add("design-qa.md");
   eleventyConfig.addPassthroughCopy("assets");
+
+  // The homepage loads Galaxy with import(), outside the href/src transform.
+  // Give its full module graph a shared content address. A query on the
+  // entry alone would leave relative imports in the previous worker cache.
+  let galaxyPath;
+  eleventyConfig.on("eleventy.before", ({ directories, outputMode }) => {
+    const source = path.join(__dirname, "assets/galaxy");
+    const files = fs.readdirSync(source).filter(name => /\.(js|css)$/.test(name)).sort();
+    const hash = crypto.createHash("sha256");
+    for (const name of files) {
+      hash.update(name).update("\0").update(fs.readFileSync(path.join(source, name)));
+    }
+    galaxyPath = "assets/galaxy/" + hash.digest("hex").slice(0, 12);
+    if (outputMode !== "fs") return;
+    const target = path.resolve(directories.output, galaxyPath);
+    fs.mkdirSync(target, { recursive: true });
+    for (const name of files) fs.copyFileSync(path.join(source, name), path.join(target, name));
+  });
+  eleventyConfig.addShortcode("galaxyEntry", () => "/" + galaxyPath + "/explorer.js");
+
   eleventyConfig.addGlobalData("revisionKinds", adaptiveRelease ? [
     {id:"notebook", title:"Mistake Notebook"},
     {id:"priority", title:"Personalised Revision"},
