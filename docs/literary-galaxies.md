@@ -1,10 +1,39 @@
 # Literary Galaxies
 
-## Literary Galaxies desktop review, December 22, 2026
+## Literary Galaxies automatic flight and aurora, December 22, 2026
 
-Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The new Discover menu, light, sound and local progress are ready for review. [PR #441](https://github.com/afsar069/akexplained-site/pull/441) is still the production version. The new work stays on the branch until the owner requests publication. No account, access, database or Android changes.
+[Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) remains live. Next, review both changes together before publishing. No new downloads for imagery, account changes or database changes.
+
+### What to try
+
+Select a direction and enter the universe. The first writer stays in view for about three seconds before the flight moves on. Scroll over the sky during a pass to take control. Wait at the same position or scroll back. Choose **Auto flight** to continue automatically. The top pause button also freezes the distant stars and aurora.
+
+### Behaviour and checks
+
+- `assets/galaxy/scene.js` uses the same fractional writer position for the automatic and manual camera. Each automatic stop gives 3.2 seconds of reading time and a 5.4 second eased pass plus settling. The route ends at the last writer. The first wheel action cancels automatic travel and its target. An input during the initial crossfade is carried through to the first writer. Entering with the wheel starts under manual control.
+- `assets/galaxy/explorer.js` and `explorer.css` expose the Auto flight switch. Search, intentional navigation, dragging or opening a writer or discovery stops automatic travel. It stays off during that visit until the visitor restarts it. Reduced motion disables automatic travel and the ambient animations.
+- `assets/galaxy/light.js` draws the lights and far star field once on entry. The colours differ across the three universes. The star field rotates clockwise once every 440 seconds around the same centre used for zoom. A separate aurora curtain changes gradually. The writer positions and hit areas do not rotate.
+- Chromium checks in `tools/test-literary-galaxies.cjs` cover both automatic directions, mid-pass pause, first-wheel takeover, idle hold, explicit resume, rotating and paused stars, reduced motion and the existing zoom, catalogue and desktop checks. Eleventy wrote 1,681 files. Link verification covered 165,337 references in 1,679 HTML pages with no missing internal targets. Other browsers have not been tested.
+
+## Literary Galaxies zoom review, December 22, 2026
+
+[Zoom fix 77be9628](https://github.com/afsar069/akexplained-site/commit/77be962816f807659c83b71d8b3a446a7829a57d) on `feature/literary-galaxies` is ready for desktop review. Production remains [PR #442](https://github.com/afsar069/akexplained-site/pull/442). In `assets/galaxy/scene.js`, wheel travel keeps the sky centred, nearby stars grow and fade, and scrolling back retraces the same path. No new media downloads, account changes or database changes. The next step is owner review before publication.
+
+### Motion and verification
+
+- The uploaded Sahitya Galaxy example eases the camera radius towards a wheel target. The viewer now uses a time-based, critically damped response to a continuous position along the ordered writers. One writer interval still takes 360 wheel pixels. A burst can request up to two stops ahead. The timeline and direction controls keep their existing roles.
+- During a pass the background disc and age texture stay centred. The age boundary still crossfades, and the introductory flight, intentional drag and galaxy map remain available. A narrow volume of 144 nearby stars within the existing 4,600 points uses a larger halo and soft fade at the camera. The depth and fade are reversible.
+- The Chromium tests in `tools/test-literary-galaxies.cjs` now check the centre during travel and compare portrait positions after a partial return from the next writer. The full suite passed for 213 writers, 403 works, 28 periods, 20 period notes, discoveries, history, local progress, navigation and desktop gating.
+- At 1440 × 900 a separate Chromium measurement followed the first four British transitions in both directions, with simulated 60 Hz and 30 Hz frames. The sky centre moved 0 pixels, previously up to 73 horizontally. Background pixels matched at the same fractional point on the return trip and at the starting stop. A separate pass with 90 small wheel increments confirmed individual stars growing and fading. These measurements cover Chromium. Other browsers were not tested.
+- Eleventy wrote 1,681 files. The local link check found zero unresolved targets across 165,337 references in 1,679 HTML pages.
+
+## Literary Galaxies desktop release, December 22, 2026
+
+Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The owner approved publication. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) merged the reviewed branch at `a525ccf5` into [main cc92fe0c](https://github.com/afsar069/akexplained-site/commit/cc92fe0ce9d3ae29e833a81d3e6fc380ecc95bf4). [Open the live desktop viewer](https://akexplained.com/#literary-galaxies). Cloudflare Pages confirmed the production deployment and all 222 public galaxy files matched the tested release. No account, access, database or Android changes.
 
 Eleventy 3.1.6 wrote 1,681 files. The local link check covered 165,337 references across 1,679 HTML pages and found no missing internal targets. The Chromium suite in `tools/test-literary-galaxies.cjs` passed with local pages and simulated Supabase responses. It exercised 213 writers, 403 works, 28 ages, 20 note destinations, twin stars, linked groups, discoveries, history in both directions, saved journeys after a reload, blocked storage, audio, navigation, reduced motion and mobile exclusion.
+
+Cloudflare deployment `574dc3ee-4d9c-4994-a128-c0f03a2e1e4b` succeeded on the matching merge commit. No GitHub Actions runs were pending for that push. A Chromium check using the public homepage and assets with simulated Supabase responses verified both timeline directions, scroll dismissal of writer and work details, the 1564 twin stars, a golden discovery, Lake poets and resume. No release blockers remain.
 
 ### How to try it
 

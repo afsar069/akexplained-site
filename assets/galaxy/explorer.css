@@ -426,3 +426,38 @@ html:has(#galaxy-viewer[open]) {overflow:hidden}
   .lg-links {height:70px}
   .lg-constellation strong {margin-top:0;font-size:17px}
 }
+
+/* Keep rotation separate from the camera, labels and clickable orbits. */
+.lg-ambient {
+  position:absolute;inset:0;overflow:hidden;z-index:-1;
+  pointer-events:none;mix-blend-mode:screen
+}
+.lg-ambient canvas.lg-turning-sky {
+  inset:41.8% auto auto 50%;width:max(142vw,180vh);height:max(142vw,180vh);
+  translate:-50% -50%;opacity:.86;animation:lg-turn 440s linear infinite
+}
+.lg-ambient canvas.lg-aurora {
+  inset:-4% -5%;width:110%;height:108%;opacity:.84;
+  transform-origin:50% 42%;animation:lg-curtain 18s ease-in-out infinite alternate
+}
+@keyframes lg-turn {to {rotate:360deg}}
+@keyframes lg-curtain {
+  from {transform:skewY(-2deg) scaleX(1.01);opacity:.75}
+  to {transform:skewY(2deg) scaleX(1.07);opacity:.96}
+}
+.lg-paused .lg-ambient canvas {animation-play-state:paused}
+@media (prefers-reduced-motion:reduce) {
+  .lg-ambient canvas.lg-aurora,.lg-ambient canvas.lg-turning-sky {animation:none}
+}
+#galaxy-viewer .lg-auto {
+  display:flex;align-items:center;gap:8px;height:35px;border-radius:22px;white-space:nowrap;
+  border:1px solid var(--line);padding:0 14px;font:500 14px var(--sans);
+  background:#0e1832d9;color:#dde8fc
+}
+.lg-auto::before {content:'';border:5px solid transparent;border-left:8px solid currentColor;border-right:none}
+#galaxy-viewer .lg-auto[aria-pressed=true] {border-color:#84fbd569;color:#a2ffe0;background:#0e292eeb}
+.lg-auto[aria-pressed=true]::before {height:10px;width:4px;border:0;border-inline:2px solid currentColor}
+#galaxy-viewer .lg-auto:hover {background:#223857}
+@media (max-width:1280px) {
+  .lg-guide>span:nth-child(2) {display:none}
+}

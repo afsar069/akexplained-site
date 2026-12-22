@@ -73,6 +73,7 @@ dialog.innerHTML = `
     <div class="lg-guide">
       <span>${icon('M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0zM12 6v4')} <b class="lg-scroll"></b></span>
       <span>${icon('M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3')} Drag to look around</span>
+      <button class="lg-auto" aria-pressed="false">Auto flight</button>
     <button class="lg-map" title="See the whole galaxy">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <ellipse cx="12" cy="12" rx="12" ry="5" transform="rotate(-33 12 12)"/><circle cx="12" cy="12" r="2"/><path d="M4 8A9 9 0 0 1 18 5M6 19a9 9 0 0 0 14-3"/>
@@ -116,6 +117,7 @@ sound.onclick=()=>{
   showAudio();
 };
 dialog.addEventListener('click',e=>{
+  if (e.composedPath().some(node=>node.classList?.contains('lg-moment'))) scene?.setAuto(false);
   if (e.target.closest('button')) audio.chime();
 });
 document.addEventListener('visibilitychange',()=>{
@@ -132,6 +134,23 @@ const results = get('#lg-results');
 const life = get('.lg-life');
 const years = life.querySelector('input');
 const motion = get('.lg-motion');
+const flight=get('.lg-auto');
+let flightState;
+function showFlight(wide=false) {
+  const active=scene.automatic;
+  const key=[active,scene.paused,wide,reduced.matches].join('/');
+  if (key===flightState) return;
+  flightState=key;
+  flight.hidden=wide || reduced.matches;
+  flight.disabled=scene.paused;
+  flight.setAttribute('aria-pressed',String(active));
+  flight.title=scene.paused ? 'Resume motion to use auto flight' :
+    active ? 'Stop auto flight or scroll to take control' : 'Fly in the selected direction';
+}
+flight.onclick=()=>{
+  scene.setAuto(!scene.automatic);
+  showFlight();
+};
 
 const track = get('.lg-track');
 const overview = get('.lg-map');
@@ -299,6 +318,7 @@ function enter(g,at,animate=true) {
 
 function onProgress(index,reference,wide,moving=false) {
   position=index;
+  showFlight(wide);
   moments.update(index,wide || !!selected,moving,order);
   const last=route.length-1;
   const key=[index,wide,reference,!!selected].join('/');
@@ -428,7 +448,7 @@ function showMotion() {
   const stopped=scene?.paused ?? paused ?? reduced.matches;
   universe.classList.toggle('lg-still',stopped);
   dialog.classList.toggle('lg-paused',stopped);
-  const title = !scene ? stopped ? 'Resume universe' : 'Pause universe' : stopped ? 'Resume orbits' : 'Pause orbits';
+  const title=stopped ? 'Resume motion' : 'Pause motion';
   motion.title = title;
   motion.setAttribute('aria-label',title);
   motion.innerHTML = stopped ? icon('M7 4l12 8-12 8z') : icon('M8 5v14M16 5v14');
@@ -463,6 +483,7 @@ function find() {
   }
   if (!results.childElementCount) results.textContent = 'No matches in this collection.';
 }
+search.addEventListener('focus',()=>scene?.setAuto(false));
 search.oninput = find;
 get('.lg-search').addEventListener('focusout',e => {
   if (!e.currentTarget.contains(e.relatedTarget)) hideResults();
@@ -494,8 +515,11 @@ dialog.addEventListener('wheel',e => {
   e.preventDefault();
   const now=performance.now();
   if (!galaxy) {
-    if (e.deltaY>0) get('.lg-enter').click();
-  } else if (universe.hidden && (selected || !reduced.matches || now-lastWheel>160)) {
+    if (e.deltaY>0) {
+      get('.lg-enter').click();
+      scene?.setAuto(false);
+    }
+  } else if (selected || !reduced.matches || now-lastWheel>160) {
     if (selected) select(null);
     const pixels=e.deltaY*(e.deltaMode===1 ? 22 : e.deltaMode===2 ? 400 : 1);
     scene.scroll(order*pixels/360);
