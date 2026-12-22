@@ -1,5 +1,31 @@
 # Literary Galaxies
 
+## Literary Galaxies desktop review, December 22, 2026
+
+Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The new Discover menu, light, sound and local progress are ready for review. [PR #441](https://github.com/afsar069/akexplained-site/pull/441) is still the production version. The new work stays on the branch until the owner requests publication. No account, access, database or Android changes.
+
+Eleventy 3.1.6 wrote 1,681 files. The local link check covered 165,337 references across 1,679 HTML pages and found no missing internal targets. The Chromium suite in `tools/test-literary-galaxies.cjs` passed with local pages and simulated Supabase responses. It exercised 213 writers, 403 works, 28 ages, 20 note destinations, twin stars, linked groups, discoveries, history in both directions, saved journeys after a reload, blocked storage, audio, navigation, reduced motion and mobile exclusion.
+
+### How to try it
+
+Enter British Literature, switch sound on if desired and use **Discover** next to the age selector. Choose the 1564 pair, click the golden star, then visit the Lake poets and click one of the linked names. Choose 1789 and use the earlier and later arrows. Back at the universe, choose **Resume** or **Start again**. Starting again restarts the route and retains discoveries.
+
+### Implementation
+
+- `assets/galaxy/light.js` and `library.js` set the hues, light patterns and music for each age. Three painted light layers are cached per scene. The new effects require no new image files.
+- `assets/galaxy/scene.js` changes the curve of a flight according to its destination. The camera moves with the wheel or a requested jump. Genre textures are drawn once per surface. Selected works are larger. Writers with the same known birth year get a light trail and label. Twenty pairs currently qualify, all British. Approximate years are excluded.
+- `assets/galaxy/moments.js` holds 13 grand arrivals, 15 clickable constellations, 17 discovery stars and 13 historical markers. Group members are selected from the existing catalogue. A marker sits at a route boundary. A long jump can cross several markers, so only the last one in the direction of travel is shown. All can be replayed in Discover. Keep the event anchors and group IDs in sync when editing the writer list.
+- `assets/galaxy/explorer.js` and `explorer.css` provide the controls, visual reveals, pause and reduced motion. `sound.js` synthesises quiet chords, arrival notes, stereo jump effects and discovery sounds with Web Audio. Sound starts muted and stops on close or when the page is hidden.
+- `lg.journey.v1.<galaxy>` in localStorage contains visited writer IDs, discovery IDs, the last writer and scroll direction. Age counts come from the writers seen. Progress belongs to the browser, including on a shared computer. When storage is unavailable only in-memory session progress remains. No student data goes to a server.
+- To retest after `npx eleventy`, serve `_site` locally and run `CHROMIUM_PATH=/usr/bin/chromium node tools/test-literary-galaxies.cjs http://127.0.0.1:4174` using the local server's port. The automated checks cover Chromium. Other desktop browsers still need a visual check.
+
+### Additional editorial checks
+
+The site's period notes and catalogue supply work dates and author details. For the British route see [English Heritage on 1066](https://www.english-heritage.org.uk/1066), [Westminster Abbey on Caxton](https://www.westminster-abbey.org.uk/abbey-commemorations/commemorations/william-caxton), [Shakespeare’s Globe](https://www.shakespearesglobe.com/discover/about-us/globe-theatre/), [the UK Parliament timeline](https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliamentandireland/key-dates/), [the French Revolution](https://www.history.com/articles/french-revolution) and [the National Army Museum account of the world wars](https://www.nam.ac.uk/explore/second-world-war). American reference points include the [Lee Resolution](https://www.archives.gov/milestone-documents/lee-resolution), [Appomattox](https://obamawhitehouse.archives.gov/blog/2015/04/09/day-history-beginning-end-civil-war) and [the Nineteenth Amendment](https://www.archives.gov/milestone-documents/19th-amendment). See also [India’s independence and republic dates](https://www.india.gov.in/explore-india/facts-of-india/republic-day).
+
+Group and discovery checks include [University Wits](https://www.poetryfoundation.org/poets/george-peele), [Metaphysical poets](https://www.poetryfoundation.org/education/glossary/metaphysical-poets), [Pre-Raphaelites](https://www.poetryfoundation.org/education/glossary/pre-raphaelites), [Angry Young Men](https://www.npg.org.uk/collections/search/group/1176/Angry%20young%20men), [Mary Shelley](https://www.poetryfoundation.org/poets/mary-wollstonecraft-shelley) and [Zadie Smith’s debut](https://www.penguin.co.uk/discover/articles/best-quotes-white-teeth-zadie-smith).
+
+
 ## Desktop release, 2026-12-21
 
 The owner approved production after the demo review. [PR #441](https://github.com/afsar069/akexplained-site/pull/441) merged the tested `feature/literary-galaxies` [85207b6e](https://github.com/afsar069/akexplained-site/commit/85207b6e4aa25465b9cac993d517a78b7d111fe3) into [main 019aafdc](https://github.com/afsar069/akexplained-site/commit/019aafdcdc84d2ad72a9b545d0d08220519108af). Cloudflare Pages reported production success for deployment `d85cbb81-2eed-487f-a19a-cab14e55acd6` on the matching merge commit. No pending GitHub Actions runs were returned. [Live viewer](https://akexplained.com/#literary-galaxies). Next, incorporate the owner's manual British list revisions when available.
