@@ -1,5 +1,11 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Literary Galaxies zoom review, December 22, 2026
+
+[Zoom fix 77be9628](https://github.com/afsar069/akexplained-site/commit/77be962816f807659c83b71d8b3a446a7829a57d) on `feature/literary-galaxies` is ready for desktop review. Production remains [PR #442](https://github.com/afsar069/akexplained-site/pull/442). In `assets/galaxy/scene.js`, wheel travel keeps the sky centred, nearby stars grow and fade, and scrolling back retraces the same path. No new media downloads, account changes or database changes. The next step is owner review before publication.
+
+Eleventy, the internal link check and the expanded Chromium tests in `tools/test-literary-galaxies.cjs` passed. See the [motion measurements](literary-galaxies.md#motion-and-verification).
+
 ## Literary Galaxies desktop release, December 22, 2026
 
 Branch `feature/literary-galaxies`, [implementation 82e1c040](https://github.com/afsar069/akexplained-site/commit/82e1c040f605b0735265e84bbd90bdbce446a9e1). The owner approved publication. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) merged the reviewed branch at `a525ccf5` into [main cc92fe0c](https://github.com/afsar069/akexplained-site/commit/cc92fe0ce9d3ae29e833a81d3e6fc380ecc95bf4). [Open the live desktop viewer](https://akexplained.com/#literary-galaxies). Cloudflare Pages confirmed the production deployment and all 222 public galaxy files matched the tested release. No account, access, database or Android changes.
