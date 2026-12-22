@@ -1,5 +1,11 @@
 # Accounts / database / auth — where things stand
 
+## Literary Galaxies automatic flight and aurora, December 22, 2026
+
+[Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) remains live. Next, review both changes together before publishing. No new downloads for imagery, account changes or database changes.
+
+The updated desktop viewer in `assets/galaxy/` starts automatic travel in the chosen direction and gives control to the visitor on the first scroll. Eleventy, internal links and `tools/test-literary-galaxies.cjs` passed. See the [technical report](literary-galaxies.md#behaviour-and-checks).
+
 ## Literary Galaxies zoom review, December 22, 2026
 
 [Zoom fix 77be9628](https://github.com/afsar069/akexplained-site/commit/77be962816f807659c83b71d8b3a446a7829a57d) on `feature/literary-galaxies` is ready for desktop review. Production remains [PR #442](https://github.com/afsar069/akexplained-site/pull/442). In `assets/galaxy/scene.js`, wheel travel keeps the sky centred, nearby stars grow and fade, and scrolling back retraces the same path. No new media downloads, account changes or database changes. The next step is owner review before publication.

@@ -1,5 +1,20 @@
 # Literary Galaxies
 
+## Literary Galaxies automatic flight and aurora, December 22, 2026
+
+[Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. [PR #442](https://github.com/afsar069/akexplained-site/pull/442) remains live. Next, review both changes together before publishing. No new downloads for imagery, account changes or database changes.
+
+### What to try
+
+Select a direction and enter the universe. The first writer stays in view for about three seconds before the flight moves on. Scroll over the sky during a pass to take control. Wait at the same position or scroll back. Choose **Auto flight** to continue automatically. The top pause button also freezes the distant stars and aurora.
+
+### Behaviour and checks
+
+- `assets/galaxy/scene.js` uses the same fractional writer position for the automatic and manual camera. Each automatic stop gives 3.2 seconds of reading time and a 5.4 second eased pass plus settling. The route ends at the last writer. The first wheel action cancels automatic travel and its target. An input during the initial crossfade is carried through to the first writer. Entering with the wheel starts under manual control.
+- `assets/galaxy/explorer.js` and `explorer.css` expose the Auto flight switch. Search, intentional navigation, dragging or opening a writer or discovery stops automatic travel. It stays off during that visit until the visitor restarts it. Reduced motion disables automatic travel and the ambient animations.
+- `assets/galaxy/light.js` draws the lights and far star field once on entry. The colours differ across the three universes. The star field rotates clockwise once every 440 seconds around the same centre used for zoom. A separate aurora curtain changes gradually. The writer positions and hit areas do not rotate.
+- Chromium checks in `tools/test-literary-galaxies.cjs` cover both automatic directions, mid-pass pause, first-wheel takeover, idle hold, explicit resume, rotating and paused stars, reduced motion and the existing zoom, catalogue and desktop checks. Eleventy wrote 1,681 files. Link verification covered 165,337 references in 1,679 HTML pages with no missing internal targets. Other browsers have not been tested.
+
 ## Literary Galaxies zoom review, December 22, 2026
 
 [Zoom fix 77be9628](https://github.com/afsar069/akexplained-site/commit/77be962816f807659c83b71d8b3a446a7829a57d) on `feature/literary-galaxies` is ready for desktop review. Production remains [PR #442](https://github.com/afsar069/akexplained-site/pull/442). In `assets/galaxy/scene.js`, wheel travel keeps the sky centred, nearby stars grow and fade, and scrolling back retraces the same path. No new media downloads, account changes or database changes. The next step is owner review before publication.
