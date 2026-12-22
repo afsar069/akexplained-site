@@ -1,5 +1,11 @@
 # Accounts / database / auth — where things stand
 
+## Literary Galaxies cache fix, December 22, 2026
+
+[PR #444](https://github.com/afsar069/akexplained-site/pull/444) shipped [7d96e215](https://github.com/afsar069/akexplained-site/commit/7d96e2155bce5e8f86c224a71f66ebef55d1872a) from `feature/literary-galaxies` to [main 2cf3171d](https://github.com/afsar069/akexplained-site/commit/2cf3171d40b0f4c024a2324d2a373742202b5c2a). Cloudflare production deployment `29d80f8d-79f8-484d-bc79-6e62e2543502` succeeded. Returning desktop visitors can load Auto flight and the aurora with a normal reload. No changes to accounts, saved progress, mobile access or service worker policy.
+
+The browser and build checks passed. See [cache diagnosis and release checks](literary-galaxies.md#why-the-update-was-missing).
+
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
 [Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. The owner approved publication. [PR #443](https://github.com/afsar069/akexplained-site/pull/443) merged the reviewed branch at `28601927` into [main aa4f3332](https://github.com/afsar069/akexplained-site/commit/aa4f3332ba87278da57bcbbb926dd32082104fae) to trigger Cloudflare Pages deployment. The owner requested no additional verification. The results below refer to the review build. No new downloads for imagery, account changes or database changes.

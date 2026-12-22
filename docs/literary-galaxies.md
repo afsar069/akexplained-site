@@ -1,5 +1,19 @@
 # Literary Galaxies
 
+## Literary Galaxies cache fix, December 22, 2026
+
+[PR #444](https://github.com/afsar069/akexplained-site/pull/444) shipped [7d96e215](https://github.com/afsar069/akexplained-site/commit/7d96e2155bce5e8f86c224a71f66ebef55d1872a) from `feature/literary-galaxies` to [main 2cf3171d](https://github.com/afsar069/akexplained-site/commit/2cf3171d40b0f4c024a2324d2a373742202b5c2a). Cloudflare production deployment `29d80f8d-79f8-484d-bc79-6e62e2543502` succeeded. Returning desktop visitors can load Auto flight and the aurora with a normal reload. No changes to accounts, saved progress, mobile access or service worker policy.
+
+### Why the update was missing
+
+The public homepage after #443 still imported the same Galaxy URLs. A Chromium session with pre-#443 scripts and styles cached through the site service worker reproduced the old view. The owner's device was not directly inspected.
+
+- `eleventy.config.js` uses the contents and names of the seven modules and stylesheet to generate one shared directory per release. `_includes/literary-galaxies.njk` imports the versioned entry. Relative module imports and the stylesheet in `assets/galaxy/explorer.js` follow it. `assets/galaxy/explorer.css` keeps the original sky image URL. Old entry paths remain available.
+- Local Eleventy builds passed in default and production modes. The default link scan found zero missing targets across 165,337 references. [GitHub checks](https://github.com/afsar069/akexplained-site/actions/runs/51105078338) passed. `tools/test-literary-galaxies.cjs` now checks all eight request paths. Chromium passed all three universes, both directions, scroll takeover, pause, search, timeline and mobile exclusion.
+- The [public homepage](https://akexplained.com/#literary-galaxies) references `/assets/galaxy/24a0ee9db96a/`. All eight public files matched the tested build. Public files in desktop Chromium showed the aurora, rotating stars, automatic travel from Zadie Smith to Sarah Kane and manual takeover on scroll. A separate local test with the published homepage, cached older assets and the service worker active loaded both features on the first ordinary reload.
+
+No release blocker remains. If a visitor reports no movement, check reduced motion and whether they scrolled into the universe. Clicking **Enter universe** starts automatic travel with motion enabled. Scrolling gives the visitor control.
+
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
 [Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. The owner approved publication. [PR #443](https://github.com/afsar069/akexplained-site/pull/443) merged the reviewed branch at `28601927` into [main aa4f3332](https://github.com/afsar069/akexplained-site/commit/aa4f3332ba87278da57bcbbb926dd32082104fae) to trigger Cloudflare Pages deployment. The owner requested no additional verification. The results below refer to the review build. No new downloads for imagery, account changes or database changes.
