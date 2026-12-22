@@ -1,4 +1,4 @@
-import { paintLight } from './light.js';
+import { paintLight, ambientSky } from './light.js';
 import { lifespan } from './library.js';
 import { disc } from './disc.js';
 
@@ -134,7 +134,7 @@ function buildSystems(stage,select,{ages,hues}) {
 function starField() {
   let seed=736;
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  return Array.from({length:4600},(_,i)=>{
+  return Array.from({length:2900},(_,i)=>{
     const near=i<1700;
     // A narrow foreground volume lets a few stars pass close enough
     // to grow and dissolve in view before they reach the camera.
@@ -196,6 +196,8 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   const sky = canvas.cloneNode();
   stage.insertBefore(sky,canvas);
   const skyCtx = sky.getContext('2d');
+  const ambient=ambientSky(galaxy);
+  stage.insertBefore(ambient,canvas);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const systems = buildSystems(stage,select,galaxy);
   const panel = stage.parentNode.querySelector('aside');
@@ -226,6 +228,40 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   // direction in time. Keep optical distance independent of birth year.
   let index=0, reference=null, order=-1, direction=-1, time=0, distance=0;
   let leg, elapsed=0, wide=false;
+  let automatic=false, cruise, reading=0;
+  // The automatic flight drives the same fractional position as the wheel.
+  // Releasing it cancels the target, keeping the current projected frame.
+  function setAuto(enabled) {
+    automatic=enabled && !reduced.matches && !wide && !selected;
+    if (cruise && leg?.manual) {
+      leg.aim=leg.position;
+      leg.velocity=0;
+    }
+    cruise=null;
+    reading=0;
+    redraw();
+  }
+  function beginZoom() {
+    wide=false;
+    direction=order;
+    leg={manual:true,origin:index,prior:reference,position:index,aim:index,velocity:0,length:spacing};
+  }
+  function fly(dt) {
+    if (!automatic || paused || (leg && !leg.manual)) return;
+    if (!cruise) {
+      const at=leg?.position ?? index;
+      const to=order>0 ? Math.floor(at)+1 : Math.ceil(at)-1;
+      if (to<0 || to>end) { setAuto(false); return; }
+      // Give readers a moment at each portrait. When restarting mid-pass,
+      // continue from the exact point where the wheel stopped.
+      if (!leg && (reading+=dt)<3200) return;
+      if (!leg) beginZoom();
+      cruise={from:at,to,ms:0,duration:Math.max(900,5400*Math.abs(to-at))};
+      reading=0;
+    }
+    cruise.ms+=dt;
+    leg.aim=blend(cruise.from,cruise.to,smooth(0,cruise.duration,cruise.ms));
+  }
   function resetView() {
     if (reduced.matches) yaw=pitch=0;
     returning=true;
@@ -234,23 +270,39 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   }
   function startAt(at,sign,animate) {
     index=at;
+    elapsed=0;
     direction=order=sign;
+    setAuto(animate && !paused);
     if (animate && !reduced.matches) {
       leg={from:null,to:index,length:3.1,duration:2250};
     }
   }
   function map() {
+    setAuto(false);
     wide=!wide;
     leg=null;
     yaw=pitch=0;
     resetView();
   }
   function orient(sign) {
-    direction=order=sign;
-    leg=null;
+    if (order===sign) return;
+    order=sign;
+    if (leg?.manual) {
+      // Reverse along the current path before changing which side is ahead.
+      if (automatic) setAuto(true);
+      return;
+    }
+    if (automatic && (index+sign<0 || index+sign>end)) {
+      reference=null;
+      startAt(sign>0 ? 0 : end,sign,true);
+    } else {
+      direction=sign;
+      if (leg?.from!==null) leg=null;
+    }
     resetView();
   }
   function move(to,instant=false) {
+    setAuto(false);
     if (to<0 || to>end) return;
     const from=index;
     if (to!==from) direction=Math.sign(to-from);
@@ -270,6 +322,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   // A timeline jump has a capped travel time, even across centuries.
   // Project only the endpoints. Intermediate portraits need no downloads.
   function jump(to,twin=false) {
+    setAuto(false);
     if (to===index || reduced.matches) {
       move(to,true);
       if (twin) direction=1;
@@ -289,12 +342,16 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
   // Wheel travel is a continuous position in the ordered list. The same
   // position always shows the same two systems, even on the return trip.
   function scroll(delta) {
+    setAuto(false);
+    if (leg?.from===null) {
+      // Keep an early wheel gesture through the universe crossfade.
+      leg.queued=clamp((leg.queued || 0)+delta,-2,2);
+      return;
+    }
     if (reduced.matches) { step(Math.sign(delta)); return; }
     if (!leg?.manual) {
       if (index===0 && delta<0 || index===end && delta>0) return;
-      wide=false;
-      direction=order;
-      leg={manual:true,origin:index,prior:reference,position:index,aim:index,velocity:0,length:spacing};
+      beginZoom();
     }
     // Bound the queue if a mouse or trackpad sends a burst of large deltas.
     const lo=Math.max(0,Math.ceil(leg.position)-2);
@@ -323,13 +380,15 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
       reference=nearest===leg.origin ? leg.prior : index;
       index=nearest;
     }
-    const advance=spacing*(leg.position-last)*order;
-    if (leg.position===leg.aim && Number.isInteger(leg.position)) {
+    const advance=spacing*(leg.position-last)*direction;
+    if (leg.position===leg.aim && Number.isInteger(leg.position) && (!cruise || cruise.to===leg.position)) {
       leg=null;
+      cruise=null;
+      direction=order;
     } else {
       // Always project from the forward side, including when zooming out.
-      leg.from=order>0 ? Math.floor(leg.position) : Math.ceil(leg.position);
-      leg.to=leg.from+order;
+      leg.from=direction>0 ? Math.floor(leg.position) : Math.ceil(leg.position);
+      leg.to=leg.from+direction;
     }
     return advance;
   }
@@ -358,6 +417,7 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
 
   stage.addEventListener('pointerdown',e=>{
     if (selected || e.button!==0 || e.target.closest('button')) return;
+    setAuto(false);
     returning=false;
     stage.setPointerCapture(e.pointerId);
     drag={x:e.clientX,y:e.clientY,yaw,pitch};
@@ -652,12 +712,14 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     previous=now;
     if (!w || !h) return;
     if (!paused) time+=dt;
+    if (automatic && reduced.matches) setAuto(false);
+    fly(dt);
     let q=0,advance=0,moving=false;
     if (leg?.manual) {
-      advance=zoom(dt);
+      if (!paused || !cruise) advance=zoom(dt);
       if (leg) {
         q=Math.abs(leg.position-leg.from);
-        moving=leg.position!==leg.aim;
+        moving=!!cruise || leg.position!==leg.aim;
       }
     } else if (leg) {
       const last=smooth(0,leg.duration,elapsed);
@@ -785,16 +847,22 @@ export function makeScene(stage, select, progress, galaxy, initiallyPaused) {
     visible.sort((a,b)=>a.screen.depth-b.screen.depth);
     for (const s of visible) renderSystem(s,dt,free,occupied);
     if (leg?.twin && q===1) direction=1;
-    if (leg && !leg.manual && q===1) leg=null;
+    if (leg && !leg.manual && q===1) {
+      const queued=leg.queued;
+      leg=null;
+      if (queued) scroll(queued);
+    }
+    ambient.hidden=wide;
     stage.classList.toggle('lg-moving',moving);
     progress(index,reference,wide,moving || (leg?.manual && q<.83) || !!drag || Math.abs(yaw)+Math.abs(pitch)>.01 || focusing);
-    if (!paused || returning || moving || focusing) redraw();
+    if (!paused || returning || (moving && !cruise) || focusing) redraw();
   }
   function redraw() {
     if (running && !frame && !document.hidden) frame=requestAnimationFrame(draw);
   }
   return {
-    startAt,move,jump,step,scroll,orient,map,focus,
+    startAt,move,jump,step,scroll,orient,map,focus,setAuto,
+    get automatic() {return automatic;},
     start() {
       running=true;
       skyReady=false;

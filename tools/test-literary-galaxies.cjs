@@ -72,6 +72,7 @@ const { CHROMIUM_PATH: executablePath } = process.env;
         get('.lg-enter').click();
         await paint();
         const list=ages.flatMap(a=>a.writers);
+        check(get('.lg-auto').hidden && get('.lg-auto').getAttribute('aria-pressed')==='false','reduced motion disables automatic travel');
         check(all('.lg-system').length===list.length,'only the current galaxy');
         check(get('.lg-title .lg-kicker').textContent.includes(galaxy.name),'galaxy name');
         check(get('.lg-gap span').textContent===list.at(-1).name, 'present first');
@@ -261,6 +262,64 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     assert.match(await privatePage.textContent('.lg-resume'),/Zadie/);
     await privatePage.close();
     console.log('Discoveries, constellations, twins, history, per-galaxy resume and blocked storage passed.');
+    // Step the frame clock to test long idle intervals and a handoff in
+    // mid-flight without making these checks depend on the machine's FPS.
+    const flight=await page({viewport:{width:1024,height:680}});
+    await flight.goto(origin+'/#literary-galaxies');
+    await flight.waitForSelector('.lg-disc canvas');
+    await flight.evaluate(()=>{
+      const get=q=>document.querySelector('#galaxy-viewer '+q);
+      const check=(condition,label)=>{if(!condition) throw Error(label);};
+      let clock=0,id=0;
+      const tasks=new Map();
+      window.requestAnimationFrame=cb=>{tasks.set(++id,cb);return id;};
+      window.cancelAnimationFrame=n=>tasks.delete(n);
+      function advance(ms) {
+        for(let i=0;i<ms;i+=60) {
+          const frame=[...tasks.values()];
+          tasks.clear();
+          clock+=60;
+          frame.forEach(cb=>cb(clock));
+        }
+      }
+      const writer=()=>get('.lg-gap span').textContent;
+      const auto=()=>get('.lg-auto').getAttribute('aria-pressed')==='true';
+      const wheel=deltaY=>get('.lg-space').dispatchEvent(new WheelEvent('wheel',{bubbles:true,deltaY}));
+      const width=()=>get('.lg-star[aria-label="Zadie Smith"]').getBoundingClientRect().width;
+      get('.lg-enter').click();
+      advance(3200);
+      check(auto() && writer()==='Zadie Smith','starts in the selected direction');
+      const base=width();
+      advance(3600);
+      const during=width();
+      check(during>base,'automatic approach');
+      get('.lg-motion').click();
+      advance(9500);
+      check(width()===during,'pause holds the camera');
+      get('.lg-motion').click();
+      advance(120);
+      wheel(35);
+      advance(1800);
+      const held=width();
+      check(!auto() && held>during,'first wheel takes over without resetting the zoom');
+      advance(12000);
+      check(width()===held && writer()==='Zadie Smith' && !auto(),'no idle restart');
+      get('.lg-auto').click();
+      advance(7200);
+      check(auto() && writer()==='Sarah Kane','explicit resume follows the current path');
+      get('.lg-home').click();
+      get('[data-order="1"]').click();
+      get('.lg-enter').click();
+      advance(3200);
+      check(auto() && writer()==='Aldhelm','past to present start');
+      advance(8900);
+      check(auto() && writer().includes('Bede'),'past to present advances');
+      get('.lg-next').click();
+      advance(1800);
+      check(!auto(),'manual navigation cancels auto flight');
+    });
+    await flight.close();
+    console.log('Both flight directions, pause, wheel takeover, idle hold and explicit resume passed.');
     const animated = await page();
     const portraits=new Set();
     animated.on('request',r=>{
@@ -283,14 +342,21 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     assert.ok(portraits.size<=3,'download only neighbouring portraits');
     const star=animated.locator('.lg-star[aria-label="Zadie Smith"]');
     const planet=animated.locator('.lg-near:not([hidden]) .lg-planet').first();
+    const turning=animated.locator('.lg-turning-sky');
+    const angle=()=>turning.evaluate(node=>getComputedStyle(node).rotate);
+    const initialAngle=await angle();
+    assert.ok(await animated.isVisible('.lg-aurora'));
     const pos=await planet.boundingBox();
     await animated.waitForTimeout(320);
     assert.notDeepEqual(await planet.boundingBox(),pos);
+    assert.notEqual(await angle(),initialAngle,'distant stars rotate');
     await animated.click('.lg-motion');
     await animated.waitForTimeout(180);
     const still=await planet.boundingBox();
+    const frozen=await angle();
     await animated.waitForTimeout(180);
     assert.deepEqual(await planet.boundingBox(),still);
+    assert.equal(await angle(),frozen,'pause also holds the distant sky');
     // Record the actual sky transform throughout wheel travel, including
     // frames between stops. Checking only the endpoints misses camera shake.
     const sky=animated.locator('.lg-space canvas').first();
@@ -398,6 +464,7 @@ const { CHROMIUM_PATH: executablePath } = process.env;
     await animated.waitForSelector('.lg-universe',{state:'hidden'});
     assert.match(await animated.textContent('.lg-title .lg-kicker'), /Indian/);
     assert.equal(await animated.textContent('.lg-gap span'),'Raja Rammohan Roy');
+    assert.equal(await animated.getAttribute('.lg-auto','aria-pressed'),'false','wheel entry is manual');
     await animated.setViewportSize({width:900,height:700});
     await animated.waitForSelector('#galaxy-viewer',{state:'hidden'});
     assert.deepEqual(errors,[]);
