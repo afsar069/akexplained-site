@@ -1,0 +1,873 @@
+{
+  "setId": "american-contemporary-set-2",
+  "rev": 1,
+  "age": "american-contemporary",
+  "ageName": "Postwar and Contemporary",
+  "setNumber": 2,
+  "setName": "The novel: Salinger to McCarthy",
+  "notes": "/notes/american-contemporary/",
+  "notesTitle": "Postwar and Contemporary — the full notes",
+  "topics": {
+    "salinger-and-bellow": "Salinger & Saul Bellow",
+    "ellison-invisible-man": "Ellison & Invisible Man",
+    "baldwin-and-updike": "Baldwin & John Updike",
+    "philip-roth": "Philip Roth & Portnoy",
+    "oconnor-and-mccarthy": "O'Connor & Cormac McCarthy"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core plots, protagonists, settings, and landmarks of postwar American fiction from Salinger to McCarthy.",
+  "questions": [
+    {
+      "id": "american-contemporary-set-2-e-01",
+      "question": "From which American state does Holden Caulfield run away from boarding school to New York in The Catcher in the Rye?",
+      "options": [
+        "Pennsylvania",
+        "Massachusetts",
+        "Virginia",
+        "Ohio"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In The Catcher in the Rye, the adolescent Holden Caulfield runs away from his boarding school in Pennsylvania to New York.",
+      "topic": "salinger-and-bellow",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-02",
+      "question": "Which word does Holden Caulfield famously use in The Catcher in the Rye to attack the hypocrisy of the adult world?",
+      "options": [
+        "Decadence",
+        "Phoniness",
+        "Vulgarity",
+        "Conformity"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Holden Caulfield's lively, colloquial first-person narration repeatedly attacks the 'phoniness' of the adult world while clinging to his affection for Phoebe.",
+      "topic": "salinger-and-bellow",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-03",
+      "question": "Under what title was J. D. Salinger's 1953 collection Nine Stories published in Britain?",
+      "options": [
+        "Franny and Zooey",
+        "Seymour: An Introduction",
+        "For Esmé—With Love and Squalor",
+        "Raise High the Roof Beam, Carpenters"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Nine Stories (1953), which began Salinger's sequence of works about the Glass family, was published in Britain as For Esmé—With Love and Squalor.",
+      "topic": "salinger-and-bellow",
+      "topicId": "j-d-salinger",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-04",
+      "question": "In which city was Saul Bellow educated from the age of nine, a setting evoked in many of his novels?",
+      "options": [
+        "New York",
+        "Boston",
+        "Philadelphia",
+        "Chicago"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Born in Canada of Russian-Jewish parents, Saul Bellow was educated from the age of nine in Chicago, a city central to much of his fiction.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-05",
+      "question": "What is the given name of the Jewish intellectual protagonist of Saul Bellow's 1964 novel Herzog?",
+      "options": [
+        "Moses",
+        "Augie",
+        "Charlie",
+        "Albert"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Herzog (1964) explores the inner life and midlife crisis of the Jewish intellectual Moses E. Herzog.",
+      "topic": "salinger-and-bellow",
+      "topicId": "herzog",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-06",
+      "question": "What unusual habit does Moses Herzog practise throughout Saul Bellow's Herzog while on the verge of a breakdown?",
+      "options": [
+        "Recording sermons on tape",
+        "Writing unsent letters to the living and the dead",
+        "Compiling a dictionary of slang",
+        "Keeping a ledger of stock prices"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Driven to the verge of breakdown by his second wife's adultery with his close friend, Moses Herzog writes unsent letters about himself and civilization to the living and the dead.",
+      "topic": "salinger-and-bellow",
+      "topicId": "herzog",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-07",
+      "question": "In which year did Saul Bellow win both the Nobel Prize in Literature and the Pulitzer Prize for Fiction?",
+      "options": [
+        "1964",
+        "1970",
+        "1976",
+        "1982"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Saul Bellow received the Nobel Prize in Literature in 1976 and also won the Pulitzer Prize for Fiction in the same year for Humboldt's Gift.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-08",
+      "question": "Which 1944 book was Saul Bellow's first short novel, depicting a man waiting unemployed for his army draft?",
+      "options": [
+        "The Victim",
+        "Seize the Day",
+        "The Actual",
+        "Dangling Man"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Dangling Man (1944) was Saul Bellow's first short novel, written as a first-person account of a man waiting unemployed for his army draft.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-09",
+      "question": "Which 1959 Saul Bellow novel sends an American millionaire on a mythic quest for revelation in Africa, where he becomes a rainmaker?",
+      "options": [
+        "Henderson the Rain King",
+        "The Adventures of Augie March",
+        "Mr Sammler's Planet",
+        "The Dean's December"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Henderson the Rain King (1959) recounts millionaire Gene Henderson's quest for spiritual power in Africa, where he becomes a rainmaker and heir to a kingdom.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-10",
+      "question": "Who is the manipulative president of the Southern Black college in Ralph Ellison's Invisible Man?",
+      "options": [
+        "Mr. Norton",
+        "Dr. Bledsoe",
+        "Brother Jack",
+        "Reverend Barbee"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dr. Bledsoe is the college president who acts subservient to white trustees to preserve his personal power and expels the narrator.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-11",
+      "question": "What is the name of the wealthy white trustee whom the narrator chauffeurs in Ralph Ellison's Invisible Man?",
+      "options": [
+        "Mr. Kimbro",
+        "Young Emerson",
+        "Mr. Norton",
+        "Brother Hambro"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In his third year at college, the narrator is assigned to chauffeur the wealthy white trustee Mr. Norton, whose visit leads to the narrator's expulsion.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-12",
+      "question": "What brutal event is the narrator forced to fight in before delivering his high school graduation speech in Invisible Man?",
+      "options": [
+        "A street riot",
+        "A union strike",
+        "A boxing exhibition",
+        "A battle royal"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Before giving his graduation speech to prominent white men, the narrator is forced into a blindfolded 'battle royal' against fellow Black students.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-13",
+      "question": "What is the name of the paint factory where the narrator works in New York in Ralph Ellison's Invisible Man?",
+      "options": [
+        "Liberty Paints",
+        "Empire Paints",
+        "Optic Paints",
+        "Harlem Paints"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Desperate for work in New York, the narrator takes a job at Liberty Paints, a factory that produces Optic White paint for the government.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-14",
+      "question": "What is the name of the flagship pure-white paint manufactured at Liberty Paints in Invisible Man?",
+      "options": [
+        "Snow White",
+        "Optic White",
+        "Pearl White",
+        "Ivory White"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Liberty Paints produces Optic White, a paint advertised as pure enough to cover coal, serving as an extended metaphor for racial whitewashing.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-15",
+      "question": "Who is the kindly Black woman who shelters and nurses the narrator in Harlem after the factory hospital in Invisible Man?",
+      "options": [
+        "Sybil",
+        "Emma",
+        "Mary Rambo",
+        "Miss Trueblood"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Mary Rambo takes the narrator in after he collapses on the street following his release from the factory hospital, symbolizing the strength of the Black community.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-16",
+      "question": "Who is the white leader of the Brotherhood in Harlem in Ralph Ellison's Invisible Man?",
+      "options": [
+        "Brother Tarp",
+        "Brother Wrestrum",
+        "Brother Hambro",
+        "Brother Jack"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Brother Jack, distinguished by his red hair and glass eye, is the white leader of the Brotherhood who uses the narrator as an instrument for his own agenda.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-17",
+      "question": "Which disillusioned Black member of the Brotherhood sells dancing Sambo dolls on the street in Invisible Man?",
+      "options": [
+        "Tod Clifton",
+        "Lucius Brockway",
+        "Peter Wheatstraw",
+        "Jim Trueblood"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After becoming disillusioned with the Brotherhood, Tod Clifton leaves the organization and sells paper Sambo dolls on strings before being shot by police.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-18",
+      "question": "Who is the violent Black separatist leader who opposes the Brotherhood and incites riots in Harlem in Invisible Man?",
+      "options": [
+        "Lucius Brockway",
+        "Ras the Exhorter",
+        "Jim Trueblood",
+        "Reverend Barbee"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ras the Exhorter, who later becomes Ras the Destroyer, preaches complete separation from white society and violently opposes the multiracial Brotherhood.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-19",
+      "question": "Which Southern sharecropper living near the college campus shocks Mr. Norton with his story in Invisible Man?",
+      "options": [
+        "Peter Wheatstraw",
+        "Lucius Brockway",
+        "Jim Trueblood",
+        "Brother Tarp"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Jim Trueblood, a poor Black sharecropper living near the campus, tells Mr. Norton the notorious story of impregnating his own daughter.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-20",
+      "question": "Which prized object does the narrator win after the battle royal and carry throughout Invisible Man as a symbol of slavery's baggage?",
+      "options": [
+        "A brass pocket watch",
+        "A silver cane",
+        "A leather Bible",
+        "A calfskin briefcase"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The narrator wins a calfskin briefcase after the battle royal and fills it with symbols of his subordination until he burns its contents underground.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-21",
+      "question": "In which New York neighbourhood was James Baldwin born and where is Go Tell It on the Mountain set?",
+      "options": [
+        "Harlem",
+        "Brooklyn",
+        "Queens",
+        "The Bronx"
+      ],
+      "correct_option_id": 0,
+      "explanation": "James Baldwin was born in Harlem, the son of a preacher, and set his debut novel Go Tell It on the Mountain (1953) in Harlem.",
+      "topic": "baldwin-and-updike",
+      "topicId": "go-tell-it-on-the-mountain",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-22",
+      "question": "What was the occupation of James Baldwin's father, a background central to his upbringing in Harlem?",
+      "options": [
+        "A schoolteacher",
+        "A preacher",
+        "A lawyer",
+        "A jazz musician"
+      ],
+      "correct_option_id": 1,
+      "explanation": "James Baldwin was born in Harlem as the son of a preacher, a religious background that deeply informs his writing.",
+      "topic": "baldwin-and-updike",
+      "topicId": "james-baldwin",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-23",
+      "question": "Which African American autobiographer and writer began writing books at the urging of James Baldwin?",
+      "options": [
+        "Toni Morrison",
+        "Alice Walker",
+        "Maya Angelou",
+        "Zora Neale Hurston"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Maya Angelou began writing books at the urging of James Baldwin, who heard her tell her childhood stories and encouraged her to write them down.",
+      "topic": "baldwin-and-updike",
+      "topicId": "maya-angelou",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-24",
+      "question": "Who is the ex-basketball champion protagonist of John Updike's Rabbit, Run (1960)?",
+      "options": [
+        "Gene Henderson",
+        "Alexander Portnoy",
+        "Mickey Sabbath",
+        "Harry Angstrom"
+      ],
+      "correct_option_id": 3,
+      "explanation": "John Updike's Rabbit tetralogy begins with Rabbit, Run (1960) and traces the life of ex-basketball champion Harry Angstrom.",
+      "topic": "baldwin-and-updike",
+      "topicId": "rabbit-run",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-25",
+      "question": "What is the name of Harry Angstrom's alcoholic wife in John Updike's Rabbit novels?",
+      "options": [
+        "Janice",
+        "Ramona",
+        "Amy",
+        "Phoebe"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Rabbit tetralogy follows Harry Angstrom through his precarious yet lasting marriage to his alcoholic wife, Janice.",
+      "topic": "baldwin-and-updike",
+      "topicId": "rabbit-run",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-26",
+      "question": "How many novels make up John Updike's main Rabbit series from Rabbit, Run (1960) to Rabbit at Rest (1990)?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Updike's Rabbit sequence is a tetralogy consisting of four novels: Rabbit, Run (1960), Rabbit Redux (1971), Rabbit is Rich (1981), and Rabbit at Rest (1990).",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-27",
+      "question": "In which American state was John Updike born and where are his early works set?",
+      "options": [
+        "Massachusetts",
+        "New Jersey",
+        "Pennsylvania",
+        "Georgia"
+      ],
+      "correct_option_id": 2,
+      "explanation": "John Hoyer Updike was born in Pennsylvania, where his early works are set, and was later educated at Harvard.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-28",
+      "question": "Which 1963 John Updike novel uses a mythological framework to explore the relationship between a schoolmaster father and his teenage son?",
+      "options": [
+        "Couples",
+        "The Coup",
+        "Brazil",
+        "The Centaur"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Centaur (1963) employs a mythological framework to examine the relationship between a schoolmaster father and his teenage son.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-29",
+      "question": "Which 1968 John Updike novel portrays sexual passion and realignment among young suburban husbands and wives in Tarbox, Massachusetts?",
+      "options": [
+        "Couples",
+        "The Witches of Eastwick",
+        "Rabbit Redux",
+        "A Month of Sundays"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Couples (1968) depicts the sexual passions and realignments of a group of young suburban married couples in the town of Tarbox, Massachusetts.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-30",
+      "question": "In which year was Philip Roth's controversial novel Portnoy's Complaint published?",
+      "options": [
+        "1959",
+        "1969",
+        "1964",
+        "1974"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Portnoy's Complaint was published in 1969 as a succès de scandale that brought Philip Roth widespread fame.",
+      "topic": "philip-roth",
+      "topicId": "portnoys-complaint",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-31",
+      "question": "To whom does Alexander Portnoy deliver his intimate, sexually explicit confessions in Philip Roth's Portnoy's Complaint?",
+      "options": [
+        "His rabbi",
+        "His divorce lawyer",
+        "His psychiatrist",
+        "His university dean"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Portnoy's Complaint is structured as the psychoanalytical monologue and intimate confessions of Alexander Portnoy to his psychiatrist.",
+      "topic": "philip-roth",
+      "topicId": "portnoys-complaint",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-32",
+      "question": "Which 1959 book, a novella accompanied by five short stories, first brought Philip Roth major acclaim and the National Book Award?",
+      "options": [
+        "Letting Go",
+        "When She Was Good",
+        "My Life as a Man",
+        "Goodbye, Columbus"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Goodbye, Columbus (1959), a novella with five short stories portraying American Jewish life, won Philip Roth the U.S. National Book Award for Fiction in 1960.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-33",
+      "question": "Who is the recurring Jewish novelist alter ego featured in Philip Roth's The Ghost Writer, The Anatomy Lesson, and American Pastoral?",
+      "options": [
+        "Nathan Zuckerman",
+        "David Kepesh",
+        "Mickey Sabbath",
+        "Alexander Portnoy"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Nathan Zuckerman is Roth's best-known recurring protagonist, appearing in nine novels including The Ghost Writer (1979) and American Pastoral (1997).",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-34",
+      "question": "In which U.S. state was Philip Roth born of second-generation Jewish American parents?",
+      "options": [
+        "New York",
+        "New Jersey",
+        "Illinois",
+        "Pennsylvania"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Philip Roth was born in New Jersey in 1933 to second-generation Jewish American parents.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-35",
+      "question": "Which 1991 book by Philip Roth is subtitled A True Story and centres on his father, Herman Roth?",
+      "options": [
+        "The Counterlife",
+        "Operation Shylock",
+        "Patrimony",
+        "Everyman"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Patrimony: A True Story (1991) is Philip Roth's memoir about his father, Herman Roth.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-36",
+      "question": "Which literary professor is the protagonist of Philip Roth's The Breast, The Professor of Desire, and The Dying Animal?",
+      "options": [
+        "Nathan Zuckerman",
+        "Marcus Messner",
+        "Mickey Sabbath",
+        "David Kepesh"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Dying Animal (2001) revisits the literary professor David Kepesh, who earlier appeared in The Breast (1972) and The Professor of Desire (1977).",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-37",
+      "question": "Which 1995 Philip Roth novel centred on a disgraced former puppeteer won him his second National Book Award?",
+      "options": [
+        "Sabbath's Theater",
+        "American Pastoral",
+        "The Human Stain",
+        "Everyman"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sabbath's Theater (1995), centred on the lecherous former puppeteer Mickey Sabbath, earned Philip Roth his second National Book Award.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-38",
+      "question": "Which international literary prize did Philip Roth win in 2011 for his overall body of work?",
+      "options": [
+        "The Nobel Prize in Literature",
+        "The Man Booker International Prize",
+        "The Neustadt International Prize",
+        "The Prix Goncourt"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In 2011, Philip Roth won the Man Booker International Prize, which at the time honoured an author's entire body of work.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-39",
+      "question": "In which American state was Flannery O'Connor born and where did she live on a dairy farm with her mother?",
+      "options": [
+        "Mississippi",
+        "Alabama",
+        "Georgia",
+        "Tennessee"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Mary Flannery O'Connor (1925–1964) was born in Georgia and moved with her mother onto a north Georgia dairy farm after her lupus diagnosis.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-40",
+      "question": "In which year was Flannery O'Connor's short story collection A Good Man Is Hard to Find published?",
+      "options": [
+        "1949",
+        "1960",
+        "1965",
+        "1955"
+      ],
+      "correct_option_id": 3,
+      "explanation": "A Good Man Is Hard to Find, one of Flannery O'Connor's two major story collections, was published in 1955.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "a-good-man-is-hard-to-find",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-41",
+      "question": "With which regional literary tradition are Flannery O'Connor's stories and novels chiefly associated?",
+      "options": [
+        "Southern Gothic",
+        "New England Transcendentalism",
+        "Harlem Renaissance",
+        "Pacific Northwest Realism"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Flannery O'Connor's fiction, populated with grotesque and spiritually extreme figures in the American South, is a landmark of Southern Gothic.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-42",
+      "question": "Who is the backwoods religious extremist protagonist of Flannery O'Connor's first novel Wise Blood?",
+      "options": [
+        "Moses Herzog",
+        "Hazel Motes",
+        "Harry Angstrom",
+        "Gene Henderson"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Hazel Motes is the protagonist of Wise Blood, who founds the Church of Jesus Christ without Christ and blinds himself so that he may see.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-43",
+      "question": "What is the title of Flannery O'Connor's 1960 novel dealing with religious fanaticism?",
+      "options": [
+        "Wise Blood",
+        "Everything That Rises Must Converge",
+        "The Violent Bear It Away",
+        "The Complete Stories"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Violent Bear It Away (1960) is Flannery O'Connor's second novel, continuing her exploration of religious fanaticism.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-44",
+      "question": "Which posthumous short story collection by Flannery O'Connor was published in 1965, the year after her death?",
+      "options": [
+        "A Good Man Is Hard to Find",
+        "The Complete Stories",
+        "The Violent Bear It Away",
+        "Everything That Rises Must Converge"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Everything That Rises Must Converge was published posthumously in 1965, following Flannery O'Connor's death from lupus in 1964.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-45",
+      "question": "Which 2006 Pulitzer Prize–winning novel by Cormac McCarthy is a celebrated example of post-apocalyptic storytelling?",
+      "options": [
+        "The Road",
+        "Rabbit, Run",
+        "Invisible Man",
+        "Herzog"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Cormac McCarthy's Pulitzer Prize–winning novel The Road (2006) is a major contemporary example of post-apocalyptic storytelling.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "the-road",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Short Stories for Students, Volume 31"
+    },
+    {
+      "id": "american-contemporary-set-2-e-46",
+      "question": "Consider the following statements about Saul Bellow's Herzog (1964):\nI. It opens with Moses Herzog in his house in Ludeyville, Massachusetts.\nII. It centres on a Jewish intellectual suffering a midlife crisis.\nIII. It is set entirely in nineteenth-century Russia.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and II only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Herzog is set in 1964 in the United States, opens in Ludeyville in the Berkshires of western Massachusetts, and depicts Moses Herzog's midlife crisis. Statement III is false.",
+      "topic": "salinger-and-bellow",
+      "topicId": "herzog",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-47",
+      "question": "Consider the following statements about Ralph Ellison's Invisible Man (1952):\nI. It is narrated in the first person by an unnamed Black protagonist.\nII. It is categorized as a Bildungsroman.\nIII. It was followed by five more novels published during Ellison's lifetime.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Invisible Man is a first-person Bildungsroman with an unnamed Black narrator. Statement III is false because it was the only novel Ellison published in his lifetime.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-e-48",
+      "question": "Match the protagonist in List I with the novel in List II:\nList I\nA. Harry Angstrom\nB. Moses Herzog\nC. Alexander Portnoy\nD. Hazel Motes\n\nList II\n1. Wise Blood\n2. Rabbit, Run\n3. Portnoy's Complaint\n4. Herzog",
+      "options": [
+        "A-4, B-2, C-1, D-3",
+        "A-2, B-3, C-4, D-1",
+        "A-1, B-4, C-3, D-2",
+        "A-2, B-4, C-3, D-1"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Harry Angstrom is the protagonist of Rabbit, Run, Moses Herzog of Herzog, Alexander Portnoy of Portnoy's Complaint, and Hazel Motes of Wise Blood.",
+      "topic": "baldwin-and-updike",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-49",
+      "question": "Match the author in List I with the work in List II:\nList I\nA. J. D. Salinger\nB. James Baldwin\nC. Philip Roth\nD. Flannery O'Connor\n\nList II\n1. Goodbye, Columbus\n2. Go Tell It on the Mountain\n3. A Good Man Is Hard to Find\n4. Franny and Zooey",
+      "options": [
+        "A-4, B-2, C-1, D-3",
+        "A-2, B-4, C-3, D-1",
+        "A-4, B-1, C-2, D-3",
+        "A-3, B-2, C-1, D-4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "J. D. Salinger wrote Franny and Zooey, James Baldwin wrote Go Tell It on the Mountain, Philip Roth wrote Goodbye, Columbus, and Flannery O'Connor wrote A Good Man Is Hard to Find.",
+      "topic": "philip-roth",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-e-50",
+      "question": "Arrange the following postwar American novels in the correct chronological order of their first publication:\n1. The Catcher in the Rye\n2. Rabbit, Run\n3. Herzog\n4. The Road",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 3, 2, 4",
+        "3, 1, 2, 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The chronological order is The Catcher in the Rye (1951), Rabbit, Run (1960), Herzog (1964), and The Road (2006).",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    }
+  ]
+}
