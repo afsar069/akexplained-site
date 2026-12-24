@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-beginnings-set-1",
+  "rev": 1,
+  "age": "indian-english-beginnings",
+  "ageName": "Indian English: Beginnings to 1857",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/indian-english-beginnings/",
+  "notesTitle": "Indian English: Beginnings to 1857 — the full notes",
+  "topics": {
+    "dean-mahomet": "Dean Mahomet",
+    "rammohan-roy": "Raja Rammohan Roy",
+    "henry-derozio": "Henry Derozio & Young Bengal",
+    "kasi-prasad-ghose": "Kasi Prasad Ghose",
+    "madhusudan-dutt": "Michael Madhusudan Dutt"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Context, criticism, chronology, and comparisons across early Indian English writing up to 1857.",
+  "questions": [
+    {
+      "id": "indian-english-beginnings-set-1-m-01",
+      "question": "Which two other early Indian English journey accounts or memoirs (1820 and 1834) postdate Dean Mahomet's 1794 Cork volume?",
+      "options": [
+        "P. Rajagopaul's Mission to Siam and Mohan Lal's Travels in the Punjab",
+        "Rammohan Roy's Precepts of Jesus and Derozio's Poems",
+        "Kasi Prasad Ghose's The Shair and Dutt's Visions of the Past",
+        "Sir William Jones's Sakuntala and Wilkins's Gita"
+      ],
+      "correct_option_id": 0,
+      "explanation": "P. Rajagopaul's Mission to Siam (1820) and Mohan Lal's Travels in the Punjab (1834) were early travel memoirs, both postdating Dean Mahomet's 1794 book.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-02",
+      "question": "How does Iyengar characterize the everyday bilingual habit of the small educated Indian class in early nineteenth-century cities?",
+      "options": [
+        "Speaking English strictly at home and Sanskrit in courts",
+        "Talking in English in public while using their mother tongue at home",
+        "Using Portuguese in clubs and Persian in newspapers",
+        "Abandoning all regional languages in daily family life"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Iyengar notes that educated Indians grew accustomed to speaking English in public and their mother tongue at home, becoming 'semi-English' in habit.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-03",
+      "question": "Why did many British residents in early nineteenth-century India write to local newspapers and publish their own verse and prose?",
+      "options": [
+        "The East India Company paid a salary to every poet.",
+        "No Indian reader could understand English prose.",
+        "Books from England arrived rarely and were luxuries, encouraging local Anglo-Indian publishing.",
+        "Parliament forbade importing British novels into Bengal."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Because books from England were scarce luxuries, British residents in India wrote for the local press and published packets of Anglo-Indian verse and prose.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-04",
+      "question": "Why did Anglo-Indian poets such as John Leyden, Bishop Heber, and David Lester Richardson matter to the earliest local English-language poets?",
+      "options": [
+        "They funded the publication of Dean Mahomet's Travels in Cork.",
+        "They translated Meghnad Badh Kavya into English.",
+        "They abolished press censorship in 1818.",
+        "They proved English verse could take local themes and supplied formal models."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Anglo-Indian writers proved that English poetry could handle Indian themes, offering formal models to which early Indian poets added their own feelings.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-05",
+      "question": "What genre label does the University of California Press apply to The Travels of Dean Mahomet (1794)?",
+      "options": [
+        "An autobiographical travel narrative",
+        "A satirical picaresque novel",
+        "A colonial legal treatise",
+        "A Romantic metrical romance"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The University of California Press characterizes Dean Mahomet's 1794 Cork volume as an autobiographical travel narrative.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-06",
+      "question": "Evaluate these details about Dean Mahomet's two decades in Ireland:\nI. He lived in Cork for about twenty years, married there, and became a Christian.\nII. After Cork, he relocated to London in 1807 and later worked in Brighton.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both biographical details are confirmed: Mahomet spent roughly twenty years in Cork before moving to London in 1807 and later Brighton.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-07",
+      "question": "Assertion (A): Early nineteenth-century Indian newspapers struggled despite growing Indian interest in journalism.\nReason (R): Most Indian-run papers lived a hand-to-mouth existence, short of funds, readers, and staff, until press restrictions eased in the 1830s.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "Both A and R are true, and R explains A.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Even after the first Indian-run paper appeared in 1818, financial, readership, and staffing shortages kept early newspapers precarious until 1830s press reforms.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-08",
+      "question": "Match each early prose or verse model with its author:\n1. Ode to an Indian Gold Coin - (a) P. Rajagopaul\n2. Mission to Siam (1820) - (b) Mohan Lal\n3. Travels in the Punjab (1834) - (c) Dean Mahomet\n4. The Travels of Dean Mahomet (1794) - (d) John Leyden\nWhich pairing is correct?",
+      "options": [
+        "1-(d), 2-(b), 3-(a), 4-(c)",
+        "1-(a), 2-(d), 3-(b), 4-(c)",
+        "1-(d), 2-(a), 3-(c), 4-(b)",
+        "1-(d), 2-(a), 3-(b), 4-(c)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "John Leyden wrote Ode to an Indian Gold Coin (d), P. Rajagopaul wrote Mission to Siam (a), Mohan Lal wrote Travels in the Punjab (b), and Dean Mahomet wrote his 1794 Travels (c).",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-09",
+      "question": "Arrange these early travel and prose books chronologically:\n1. Mohan Lal's Travels in the Punjab\n2. Dean Mahomet's Travels\n3. P. Rajagopaul's Mission to Siam\n4. Sir Charles Wood's Education Dispatch\nWhich sequence is correct?",
+      "options": [
+        "2, 3, 1, 4",
+        "2, 1, 3, 4",
+        "3, 2, 1, 4",
+        "2, 3, 4, 1"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Dean Mahomet's Travels appeared in 1794 (2), Rajagopaul's Mission to Siam in 1820 (3), Mohan Lal's Travels in 1834 (1), and Wood's Dispatch in 1854 (4).",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-10",
+      "question": "Consider these four Anglo-Indian writers named by Iyengar as early models for Indian poets:\nI. John Leyden\nII. Bishop Heber\nIII. David Lester Richardson\nIV. Raja Rammohan Roy\nWhich one is an Indian reformer rather than an Anglo-Indian model?",
+      "options": [
+        "I",
+        "IV",
+        "II",
+        "III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Leyden, Heber, and Richardson were English Anglo-Indian writers, whereas Raja Rammohan Roy was an Indian reformer and prose pioneer.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-11",
+      "question": "Why did Raja Rammohan Roy praise the doctrines of Christ in his 1820 treatise The Precepts of Jesus?",
+      "options": [
+        "He wanted to abolish all Hindu philosophy completely.",
+        "He sought an appointment as a Baptist missionary at Serampore.",
+        "He judged them more favourable to moral principles and better suited to rational beings.",
+        "He wished to translate the Bible into Sanskrit verse."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Rammohan Roy wrote that after reading the Gospels repeatedly he found Christ's doctrines more conducive to moral principles and better adapted to rational beings.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-12",
+      "question": "What religious goal did Rammohan Roy pursue when he founded the Vedanta College (1826) and the Brahmo Samaj (1828)?",
+      "options": [
+        "Reviving idol worship in Bengal temples",
+        "Converting every Bengali village to Catholicism",
+        "Banning English prose in religious tracts",
+        "Drawing a pure form of monotheism out of Hinduism by removing questionable customs"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Iyengar explains that Rammohan wished to recover a pure theism (belief in one God) within Hinduism while discarding idol worship and decadent customs.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-13",
+      "question": "How does K. R. Srinivasa Iyengar sum up Raja Rammohan Roy's stature in relation to British rulers?",
+      "options": [
+        "He met the Englishman on equal terms, proving a 'native' could be first-rate in character and mind.",
+        "He deferred silently to every official policy.",
+        "He wrote poetry superior to Byron and Keats.",
+        "He avoided all public debate in Britain."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iyengar praises Rammohan as sincere and hard-working, noting he met the Englishman on equal terms and proved an Indian could be first-rate in character and mind.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-14",
+      "question": "Which historical role did Raja Rammohan Roy's father-disciple Nanda Kishore Basu's son Rajnarayan Basu later hold in Bengal?",
+      "options": [
+        "Founder of Hindu College in 1817",
+        "Prominent Brahmo prose writer and Young Bengal figure called 'Grandfather of Indian Nationalism'",
+        "Chief Justice of Calcutta Supreme Court",
+        "Printer of Hicky's Bengal Gazette"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Rajnarayan Basu (1826–1899), whose father was Rammohan Roy's disciple and secretary, became a leading Brahmo prose writer in Tattwabodhini Patrika and Sri Aurobindo's grandfather.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-15",
+      "question": "According to Iyengar, why was Rammohan Roy's occasional over-certainty about his own positions actually a merit in his historical moment?",
+      "options": [
+        "It guaranteed financial support from London publishers.",
+        "It prevented him from learning Persian or Arabic.",
+        "In a pioneer challenging entrenched customs and colonial prejudice, strong conviction was necessary.",
+        "It kept him away from Bengali journalism."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Iyengar notes that while Rammohan was perhaps too sure of his own positions, in a pioneer confronting social orthodoxy and colonial assumptions that conviction was a merit.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-16",
+      "question": "Evaluate these facts about Rammohan Roy's dual-language legacy:\nI. He did pioneering work in Bengali prose alongside mastering effective English prose.\nII. He used English specifically when addressing audiences across India or rulers in Britain.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are verified: Rammohan Roy pioneered modern Bengali prose while using English for pan-Indian and British audiences.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-17",
+      "question": "Assertion (A): Raja Rammohan Roy's 1828 founding of the Brahmo Samaj triggered a sharp reaction in orthodox Calcutta society.\nReason (R): While retaining Hindu ideals, the Brahmo Samaj rejected idol worship and questioned traditional customs.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Brahmo Samaj's monotheism and rejection of idolatry provoked conservative backlash in Bengal at the very moment Derozio's students were questioning orthodoxy at Hindu College.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-18",
+      "question": "Arrange these milestones in Raja Rammohan Roy's public life chronologically:\n1. Brahmo Samaj founded\n2. Vedanta College founded\n3. Sati Regulation passed under Bentinck\n4. Death at Bristol\nWhich sequence is correct?",
+      "options": [
+        "1, 2, 3, 4",
+        "2, 1, 3, 4",
+        "2, 3, 1, 4",
+        "2, 1, 4, 3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Vedanta College opened in 1826 (2), Brahmo Samaj in 1828 (1), the Sati Regulation passed in 1829 (3), and Rammohan died at Bristol in 1833 (4).",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-19",
+      "question": "Match each Rammohan Roy initiative with its year:\n1. The Precepts of Jesus - (a) 1828\n2. Vedanta College - (b) 1826\n3. Brahmo Samaj (Brahmo Sabha) - (c) 1820\n4. Exposition of Judicial and Revenue Systems - (d) 1832\nWhich pairing is correct?",
+      "options": [
+        "1-(c), 2-(a), 3-(b), 4-(d)",
+        "1-(b), 2-(c), 3-(a), 4-(d)",
+        "1-(c), 2-(b), 3-(a), 4-(d)",
+        "1-(c), 2-(b), 3-(d), 4-(a)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Precepts of Jesus appeared in 1820 (c), Vedanta College in 1826 (b), Brahmo Samaj in 1828 (a), and Exposition in 1832 (d).",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-20",
+      "question": "Consider these nineteenth-century reform institutions in Bengal:\nI. Hindu College (1817)\nII. Vedanta College (1826)\nIII. Brahmo Samaj (1828)\nIV. Serampore College (1818)\nWhich three were directly founded or co-founded by Raja Rammohan Roy?",
+      "options": [
+        "II, III, and IV",
+        "I, III, and IV",
+        "I, II, and IV",
+        "I, II, and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Rammohan Roy helped found Hindu College (1817) and established Vedanta College (1826) and Brahmo Samaj (1828), whereas Serampore College (1818) was founded by Carey, Ward, and Marshman.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-21",
+      "question": "With which two short-lived British poets does K. R. Srinivasa Iyengar compare Henry Louis Vivian Derozio?",
+      "options": [
+        "John Keats and Thomas Chatterton",
+        "Alexander Pope and John Dryden",
+        "Alfred Tennyson and Robert Browning",
+        "William Wordsworth and Samuel Taylor Coleridge"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Because of Derozio's precocious brilliance and death at twenty-two, Iyengar compares him with Keats and Chatterton.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-22",
+      "question": "Which Calcutta editor noticed eighteen-year-old Derozio's poems in 1827, offered to publish his book, and hired him as assistant editor?",
+      "options": [
+        "James Augustus Hicky",
+        "John Grant",
+        "David Lester Richardson",
+        "William Carey"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In 1827 editor John Grant noticed Derozio's poetry, helped publish his volume, and brought him back to Calcutta as assistant editor.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-23",
+      "question": "Which Young Bengal disciple of Derozio authored the 1831 Indian English play The Persecuted and later influenced Michael Madhusudan Dutt's conversion?",
+      "options": [
+        "Ramgopal Ghosh",
+        "Radhanath Sikdar",
+        "Krishna Mohan Banerjee",
+        "Rasik Krishna Mallick"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Reverend Krishna Mohan Banerjee (1813–1885), a prominent Young Bengal member, wrote the 1831 English play The Persecuted and was instrumental in Madhusudan Dutt's conversion.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Krishna_Mohan_Banerjee"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-24",
+      "question": "Which Young Bengal orator and reformer, educated under Derozio at Hindu College, was celebrated as the 'Demosthenes of India'?",
+      "options": [
+        "Tarachand Chakraborti",
+        "Sib Chandra Deb",
+        "Peary Chand Mitra",
+        "Ramgopal Ghosh"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Ramgopal Ghosh (1815–1868), a Hindu College pupil of Derozio, became renowned as an orator and reformer nicknamed the 'Demosthenes of India'.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-25",
+      "question": "Which second intellectual society did former Young Bengal members establish on 20 February 1838, seven years after Derozio's death?",
+      "options": [
+        "Society for the Acquisition of General Knowledge",
+        "Bengal Asiatic Society",
+        "Brahmo Sabha",
+        "Atmiya Sabha"
+      ],
+      "correct_option_id": 0,
+      "explanation": "On 20 February 1838, Derozio's former students formed the Society for the Acquisition of General Knowledge to study and share knowledge about the country's condition.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-26",
+      "question": "Evaluate these biographical facts about Henry Derozio:\nI. At age fourteen he joined the Calcutta firm Messrs. James, Scott and Company and was sent to Bhagalpur.\nII. His original paternal family name was 'do Rozario', reflecting Indo-Portuguese ancestry.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both facts are verified: Derozio entered James, Scott and Company at fourteen before moving to Bhagalpur, and his family surname came from 'do Rozario'.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-27",
+      "question": "Assertion (A): Orthodox Hindu parents forced Henry Derozio to resign from Hindu College in 1831.\nReason (R): They accused him of irreverence after he encouraged his students to think freely, question authority, and debate religion at the Academic Association.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "Both A and R are true, and R explains A.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Derozio's free-thinking pedagogy and the Academic Association's religious debates alarmed orthodox parents, leading to charges of irreverence and his 1831 resignation.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-28",
+      "question": "Match each Young Bengal member with their distinctive achievement:\n1. Uma Charan Basu - (a) Calculated the height of the Himalayas as surveyor-mathematician\n2. Radhanath Sikdar - (b) Publicly removed his sacred thread in 1851\n3. Dakshinaranjan Mukherjee - (c) Donated the site for Bethune College for women\n4. Ramtanu Lahiri - (d) Secretary of Derozio's Academic Association\nWhich pairing is correct?",
+      "options": [
+        "1-(d), 2-(a), 3-(b), 4-(c)",
+        "1-(a), 2-(d), 3-(c), 4-(b)",
+        "1-(d), 2-(c), 3-(a), 4-(b)",
+        "1-(d), 2-(a), 3-(c), 4-(b)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Uma Charan Basu was Academic Association secretary (d), Radhanath Sikdar calculated the Himalayas' height (a), Dakshinaranjan Mukherjee donated Bethune College's site (c), and Ramtanu Lahiri removed his sacred thread in 1851 (b).",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-29",
+      "question": "Arrange these Derozio and Young Bengal milestones chronologically:\n1. Derozio joins Hindu College as teacher\n2. Society for the Acquisition of General Knowledge founded\n3. B. B. Shah edits The Poetical Works of Henry Louis Vivian Derozio\n4. Derozio dies of cholera in Calcutta\nWhich sequence is correct?",
+      "options": [
+        "1, 4, 2, 3",
+        "1, 2, 4, 3",
+        "4, 1, 2, 3",
+        "1, 4, 3, 2"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Derozio joined Hindu College in 1826 (1), died in December 1831 (4), Young Bengal formed the 1838 Society (2), and B. B. Shah's collected edition appeared in 1907 (3).",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-30",
+      "question": "Consider these poetic influences and works linked to Derozio:\nI. Lord Byron and Robert Southey influenced his Romantic poetic style.\nII. 'To the Pupils of the Hindu College' appeared in B. B. Shah's 1907 collected edition.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both points are documented: Byron and Southey shaped Derozio's Romantic idiom, and 'To the Pupils of the Hindu College' was collected in B. B. Shah's 1907 edition.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-31",
+      "question": "How did M. K. Naik (1982) evaluate Kasi Prasad Ghose's poems on Hindu festivals and 'The Boatman's Song to Ganga'?",
+      "options": [
+        "As the finest Romantic lyrics in nineteenth-century English",
+        "As direct translations from Persian ghazals",
+        "As an honest attempt to use Indian material that failed owing to limited poetic talent",
+        "As satirical parodies of John Leyden"
+      ],
+      "correct_option_id": 2,
+      "explanation": "M. K. Naik observed that Ghose's Indian subjects showed earnest purpose and an honest attempt to strike a native note, though hampered by a lack of true poetic talent.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-32",
+      "question": "In which decade does Iyengar note that official restrictions on the press were removed, allowing Indian journalism to get well under way?",
+      "options": [
+        "The 1780s",
+        "The 1810s",
+        "The 1850s",
+        "The 1830s"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Iyengar notes that restrictions on the press were lifted in the 1830s, helping Indian-run journalism expand despite tight finances.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-33",
+      "question": "Why did early Indian English authors of the 1820s–1850s often print only about one hundred copies of a book?",
+      "options": [
+        "There were few enterprising publishers, competent reviewers, or organized book-trade networks.",
+        "The East India Company capped every print run at 100 copies by law.",
+        "Paper was unavailable in Calcutta after 1818.",
+        "Readers preferred handwritten Sanskrit scrolls."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iyengar notes there were few enterprising publishers, competent reviewers, good journals, or organized book-trade channels, so authors printed roughly 100 copies for friends and reviewers.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-34",
+      "question": "Which prominent Gaudiya Vaishnava reformer (1838–1914) was connected by family to Kasi Prasad Ghose as his wife's nephew?",
+      "options": [
+        "Swami Vivekananda",
+        "Bhaktivinoda Thakur",
+        "Keshub Chandra Sen",
+        "Debendranath Tagore"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Kasi Prasad Ghose's wife was the maternal aunt of Kedarnath Datta (Bhaktivinoda Thakur, 1838–1914), who grew up exposed to Ghose's Hindu Intelligencer.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-35",
+      "question": "Why did Iyengar describe early Indian poets like Derozio and Kasi Prasad Ghose as being 'sure of readers'?",
+      "options": [
+        "London universities made their poems compulsory reading.",
+        "All village schools in Bengal bought their books.",
+        "Both the Englishmen living in India and educated fellow Indians formed an immediate readership.",
+        "The Sahitya Akademi distributed their verse."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Iyengar explains that early Indo-Anglian poets could count on two overlapping audiences: English residents in India and the growing circle of educated Indians.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-36",
+      "question": "Compare Henry Derozio and Kasi Prasad Ghose in Calcutta's 1820s–1830s literary scene:\nI. Both were born in Calcutta in 1809 and were closely associated with Hindu College.\nII. Derozio died at 22 in 1831, whereas Ghose lived until 1874 and edited the Hindu Intelligencer.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements accurately link and contrast the two 1809-born Hindu College contemporaries.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-37",
+      "question": "Assertion (A): Sir Charles Wood's Dispatch of 1854 transformed the readership of Indian English writing over the next two to three decades.\nReason (R): It created provincial education departments, grants-in-aid, and the universities of Calcutta, Bombay, and Madras in 1857, steadily producing a new class of educated readers.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iyengar links Wood's Dispatch (1854) and the three 1857 universities directly to the rise of a larger educated reading public in the following decades.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-38",
+      "question": "Arrange these early Indian English poetic milestones chronologically:\n1. Letitia Landon features Kasi Prasad Ghose in Fisher's Drawing Room Scrap Book\n2. Derozio's Poems\n3. Kasi Prasad Ghose's The Shair and Other Poems\n4. Michael Madhusudan Dutt's The Captive Ladie\nWhich sequence is correct?",
+      "options": [
+        "2, 1, 3, 4",
+        "2, 3, 1, 4",
+        "3, 2, 1, 4",
+        "2, 3, 4, 1"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Derozio's Poems appeared in 1827 (2), Ghose's The Shair in 1830 (3), Landon's Scrap Book notice in 1835 (1), and Dutt's The Captive Ladie in 1849 (4).",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-39",
+      "question": "Match each nineteenth-century newspaper or journal with its founder or editor:\n1. Hicky's Bengal Gazette - (a) Kasi Prasad Ghose\n2. Sambad Kaumudi - (b) James Augustus Hicky\n3. Hindu Intelligencer - (c) Raja Rammohan Roy\nWhich pairing is correct?",
+      "options": [
+        "1-(b), 2-(a), 3-(c)",
+        "1-(c), 2-(b), 3-(a)",
+        "1-(b), 2-(c), 3-(a)",
+        "1-(a), 2-(c), 3-(b)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Hicky founded Bengal Gazette (b), Rammohan Roy founded Sambad Kaumudi (c), and Kasi Prasad Ghose edited the Hindu Intelligencer (a).",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-40",
+      "question": "Evaluate these observations on the earliest Indian English genres:\nI. Prose appeared before poetry, beginning with Dean Mahomet (1794) and Rammohan Roy (1820).\nII. Poetry emerged in the late 1820s and 1830s with Derozio (1827, 1828) and Kasi Prasad Ghose (1830).\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements reflect the chronological arc traced in the notes: early prose first, followed by Indo-Anglian verse in the late 1820s and 1830s.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-41",
+      "question": "Which two contemporaries encouraged Michael Madhusudan Dutt to shift from writing English verse to composing in his mother tongue, Bengali?",
+      "options": [
+        "J. E. D. Bethune and Gaurdas Bysack",
+        "Warren Hastings and Sir William Jones",
+        "James Augustus Hicky and William Bolts",
+        "Lord Bentinck and Thomas Macaulay"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Following the publication of The Captive Ladie (1849), J. E. D. Bethune and Dutt's friend Gaurdas Bysack urged him to turn his poetic gifts to Bengali.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-42",
+      "question": "Which 1861 Bengali narrative poem did Michael Madhusudan Dutt publish alongside his epic masterpiece Meghnad Badh Kavya?",
+      "options": [
+        "The Captive Ladie",
+        "Tilottama Sambhava Kavya",
+        "The Fakeer of Jungheera",
+        "The Shair"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In 1861 Dutt published the narrative poem Tilottama Sambhava Kavya alongside his renowned Bengali epic Meghnad Badh Kavya.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-43",
+      "question": "Which two Bengali plays did Michael Madhusudan Dutt publish in 1859 at the outset of his career as a dramatist?",
+      "options": [
+        "The Persecuted and Visions of the Past",
+        "Sakuntala and Hitopadesa",
+        "Sermista (Sharmistha) and Padmavati",
+        "Kanthapura and Sadhana"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Dutt wrote five plays in total, beginning in 1859 with Sermista (Sharmistha) and Padmavati.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-44",
+      "question": "Which former Young Bengal leader played a key role in Michael Madhusudan Dutt's conversion to Christianity?",
+      "options": [
+        "Ramgopal Ghosh",
+        "Kasi Prasad Ghose",
+        "Raja Rammohan Roy",
+        "Reverend Krishna Mohan Banerjee"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Reverend Krishna Mohan Banerjee, a leading Young Bengal convert and author of The Persecuted, was instrumental in Michael Madhusudan Dutt's conversion.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Krishna_Mohan_Banerjee"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-45",
+      "question": "How does K. R. Srinivasa Iyengar introduce Michael Madhusudan Dutt after discussing Derozio and Kasi Prasad Ghose?",
+      "options": [
+        "As the next outstanding name in the story of Indo-Anglian poetry",
+        "As a minor prose journalist in Madras",
+        "As an Anglo-Indian poet born in England",
+        "As the founder of the Brahmo Samaj"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iyengar describes Michael Madhusudan Dutt as 'the next outstanding name in the story of Indo-Anglian poetry' before his great turn to Bengali.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-46",
+      "question": "Compare Derozio's The Fakeer of Jungheera (1828) and Dutt's The Captive Ladie (1849):\nI. Both are nineteenth-century Indian English narrative poems published before 1857.\nII. Both authors studied or taught at Calcutta's Hindu College.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements hold: Derozio taught at Hindu College and published The Fakeer of Jungheera in 1828; Dutt studied at Hindu College and published The Captive Ladie in 1849.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-47",
+      "question": "Arrange these works by Michael Madhusudan Dutt chronologically:\n1. Sermista (Sharmistha)\n2. The Captive Ladie\n3. Is This Called Civilization? (English version)\n4. Meghnad Badh Kavya\nWhich sequence is correct?",
+      "options": [
+        "2, 4, 1, 3",
+        "1, 2, 4, 3",
+        "2, 1, 4, 3",
+        "2, 1, 3, 4"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Captive Ladie appeared in 1849 (2), Sermista in 1859 (1), Meghnad Badh Kavya in 1861 (4), and Is This Called Civilization? in 1871 (3).",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-48",
+      "question": "Match each Michael Madhusudan Dutt work with its genre:\n1. The Captive Ladie (1849) - (a) Bengali epic\n2. Sermista (1859) - (b) Farce / short comic play\n3. Meghnad Badh Kavya (1861) - (c) Play / drama\n4. Is This Called Civilization? (1871) - (d) English narrative poem\nWhich pairing is correct?",
+      "options": [
+        "1-(d), 2-(a), 3-(c), 4-(b)",
+        "1-(c), 2-(d), 3-(a), 4-(b)",
+        "1-(d), 2-(c), 3-(b), 4-(a)",
+        "1-(d), 2-(c), 3-(a), 4-(b)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Captive Ladie is an English narrative poem (d), Sermista is a play (c), Meghnad Badh Kavya is a Bengali epic (a), and Is This Called Civilization? is a farce (b).",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-49",
+      "question": "Assertion (A): The year 1857 serves as the closing boundary of the 'Beginnings' period of Indian English literature.\nReason (R): The Revolt of 1857 ended East India Company rule and coincided with the founding of the universities of Calcutta, Bombay, and Madras.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both the political end of Company rule and the birth of India's first three universities in 1857 mark a clean historical watershed for the next period.",
+      "topic": "madhusudan-dutt",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-m-50",
+      "question": "Consider these five foundational writers of the 1794–1857 period:\nI. Dean Mahomet\nII. Raja Rammohan Roy\nIII. Henry Louis Vivian Derozio\nIV. Kasi Prasad Ghose\nV. Michael Madhusudan Dutt\nWhich two began primarily as prose writers before the late-1820s wave of English poetry?",
+      "options": [
+        "III and IV",
+        "I and II",
+        "IV and V",
+        "II and V"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dean Mahomet (1794) and Raja Rammohan Roy (1820–1832) pioneered early Indian English prose, while Derozio, Ghose, and Dutt pioneered early verse.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    }
+  ]
+}
