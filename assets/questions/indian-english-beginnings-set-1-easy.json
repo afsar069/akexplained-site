@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-beginnings-set-1",
+  "rev": 1,
+  "age": "indian-english-beginnings",
+  "ageName": "Indian English: Beginnings to 1857",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/indian-english-beginnings/",
+  "notesTitle": "Indian English: Beginnings to 1857 — the full notes",
+  "topics": {
+    "dean-mahomet": "Dean Mahomet",
+    "rammohan-roy": "Raja Rammohan Roy",
+    "henry-derozio": "Henry Derozio & Young Bengal",
+    "kasi-prasad-ghose": "Kasi Prasad Ghose",
+    "madhusudan-dutt": "Michael Madhusudan Dutt"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core dates, works, and biographies across Dean Mahomet, Rammohan Roy, Derozio, Ghose, and Dutt.",
+  "questions": [
+    {
+      "id": "indian-english-beginnings-set-1-e-01",
+      "question": "In which year was Dean Mahomet born at Patna in Bihar?",
+      "options": [
+        "1759",
+        "1772",
+        "1794",
+        "1809"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Dean Mahomet was born in 1759 at Patna in what is now Bihar.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-02",
+      "question": "At what age did Dean Mahomet enter the service of an Anglo-Irish officer in the East India Company army?",
+      "options": [
+        "Fourteen",
+        "Eleven",
+        "Eighteen",
+        "Twenty-one"
+      ],
+      "correct_option_id": 1,
+      "explanation": "At the age of eleven, Dean Mahomet joined the service of an Anglo-Irish officer in the East India Company's army and campaigned in Bengal.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-03",
+      "question": "In which city did Dean Mahomet print The Travels of Dean Mahomet in 1794?",
+      "options": [
+        "London",
+        "Calcutta",
+        "Cork",
+        "Brighton"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After moving to Ireland, Dean Mahomet had his autobiographical travel narrative printed in Cork in 1794.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-04",
+      "question": "What distinction is widely accorded to The Travels of Dean Mahomet (1794)?",
+      "options": [
+        "The first Indian novel in verse",
+        "The first Bengali newspaper",
+        "The first play performed in Calcutta",
+        "The first book written in English by an Indian"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The University of California Press calls The Travels of Dean Mahomet (1794) the first work written in English by an Indian author.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-05",
+      "question": "In which year did Dean Mahomet move from Ireland to London, where he opened what appears to be London's first Indian restaurant?",
+      "options": [
+        "1807",
+        "1794",
+        "1822",
+        "1851"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After living in Cork for about twenty years, Dean Mahomet moved to London in 1807 and opened an early Indian restaurant there.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-06",
+      "question": "Which profession did Dean Mahomet later practise in London and Brighton, writing a short tract on its benefits in 1822?",
+      "options": [
+        "Barrister",
+        "Shampooing surgeon and barber",
+        "University professor",
+        "Newspaper publisher"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dean Mahomet worked as a shampooing surgeon and barber in London and Brighton and published a short tract on the benefits of shampooing in 1822.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-07",
+      "question": "Which two working dates bound the 'Beginnings to 1857' period of Indian English literature?",
+      "options": [
+        "1600 to 1835",
+        "1817 to 1885",
+        "1794 to 1857",
+        "1820 to 1920"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The period runs from 1794 (Dean Mahomet's Travels) to 1857 (the Revolt against Company rule and the founding of the first three Indian universities).",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-08",
+      "question": "Which English poem by John Leyden did young nineteenth-century Indians famously read aloud?",
+      "options": [
+        "The Harp of India",
+        "The Captive Ladie",
+        "The Shair",
+        "Ode to an Indian Gold Coin"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Alongside Shakespeare, Milton, and Byron, young Indians read aloud John Leyden's Ode to an Indian Gold Coin as an Anglo-Indian model.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-09",
+      "question": "In which year did Dean Mahomet die in Britain, largely forgotten at the time?",
+      "options": [
+        "1851",
+        "1831",
+        "1833",
+        "1873"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Dean Mahomet lived in Britain until his death in 1851, little known by then.",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-10",
+      "question": "Arrange these milestones in Dean Mahomet's life chronologically:\n1. Moves to London\n2. Born in Patna\n3. Prints Travels in Cork\n4. Publishes a short tract on shampooing\nWhich sequence is correct?",
+      "options": [
+        "2, 1, 3, 4",
+        "2, 3, 1, 4",
+        "3, 2, 1, 4",
+        "2, 3, 4, 1"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dean Mahomet was born in 1759 (2), printed his Travels in 1794 (3), moved to London in 1807 (1), and published his shampooing tract in 1822 (4).",
+      "topic": "dean-mahomet",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-11",
+      "question": "On which date and at which village in Bengal was Raja Rammohan Roy born?",
+      "options": [
+        "18 April 1809 at Calcutta",
+        "25 January 1824 at Sagardari",
+        "22 May 1772 at Radhanagar",
+        "27 September 1772 at Serampore"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Raja Rammohan Roy was born on 22 May 1772 at Radhanagar in Bengal.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-12",
+      "question": "Which Bengali journal was founded by Raja Rammohan Roy to support early Indian journalism?",
+      "options": [
+        "Hindu Intelligencer",
+        "Bengal Gazette",
+        "Tattwabodhini Patrika",
+        "Sambad Kaumudi"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Raja Rammohan Roy actively supported the emerging Indian press and founded the Bengali journal Sambad Kaumudi.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-13",
+      "question": "Which monotheistic religious reform society did Raja Rammohan Roy establish in Calcutta in 1828?",
+      "options": [
+        "Brahmo Samaj",
+        "Academic Association",
+        "Asiatic Society",
+        "Arya Samaj"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 1828 Rammohan Roy founded the Brahmo Samaj (first called Brahmo Sabha), teaching belief in one God and rejecting idol worship.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-14",
+      "question": "Which institution did Raja Rammohan Roy establish in 1826, two years before founding the Brahmo Samaj?",
+      "options": [
+        "Hindu College",
+        "Vedanta College",
+        "Serampore College",
+        "Sanskrit College"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Raja Rammohan Roy founded the Vedanta College in 1826 before establishing the Brahmo Samaj in 1828.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-15",
+      "question": "In which year was the Sati Regulation passed under Governor-General Bentinck following Rammohan Roy's campaign?",
+      "options": [
+        "1817",
+        "1820",
+        "1829",
+        "1835"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Following Rammohan Roy's campaign against widow-burning, Governor-General Bentinck passed the Sati Regulation in 1829 making sati illegal and punishable.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-16",
+      "question": "Which English work did Raja Rammohan Roy publish in 1820 after repeated reading of the Gospels?",
+      "options": [
+        "Visions of the Past",
+        "The Fakeer of Jungheera",
+        "The Shair and Other Poems",
+        "The Precepts of Jesus, the Guide to Peace and Happiness"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In 1820 Rammohan Roy published The Precepts of Jesus, the Guide to Peace and Happiness, praising Christ's moral teachings.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-17",
+      "question": "In which English city did Raja Rammohan Roy die on 27 September 1833 while pressing for reforms in India?",
+      "options": [
+        "Bristol",
+        "Cork",
+        "Brighton",
+        "Oxford"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Rammohan Roy travelled to England to advocate reforms for India and died at Bristol on 27 September 1833.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-18",
+      "question": "During roughly which decade did Raja Rammohan Roy work on and off for the East India Company?",
+      "options": [
+        "1780 to 1790",
+        "1805 to 1815",
+        "1820 to 1830",
+        "1835 to 1845"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Like many educated Indians of his era, Rammohan Roy worked on and off in the East India Company's service from about 1805 to 1815.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-19",
+      "question": "What was the subject of Raja Rammohan Roy's 1822 English tract Brief Remarks regarding Modern Encroachments?",
+      "options": [
+        "Press censorship in Calcutta",
+        "Company trade monopolies",
+        "Women's rights under the Hindu law of inheritance",
+        "The founding of Calcutta University"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 1822 Rammohan Roy published Brief Remarks regarding Modern Encroachments on the Ancient Rights of Females according to the Hindu Law of Inheritance.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-20",
+      "question": "Evaluate these statements about Raja Rammohan Roy:\nI. He knew Sanskrit, Persian, Arabic, English, Bengali, and Hindi.\nII. In 1832 he published an English study of India's judicial and revenue systems.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both facts are verified: Rammohan Roy mastered six languages and published Exposition of the Practical Operation of the Judicial and Revenue Systems of India in 1832.",
+      "topic": "rammohan-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-21",
+      "question": "On which date was Henry Louis Vivian Derozio born in Calcutta?",
+      "options": [
+        "18 April 1809",
+        "22 May 1772",
+        "25 January 1824",
+        "26 December 1831"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Henry Louis Vivian Derozio was born on 18 April 1809 at Entally-Padmapukur in Calcutta.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-22",
+      "question": "At which Calcutta college did Henry Derozio teach as a very young man starting in 1826?",
+      "options": [
+        "Serampore College",
+        "Hindu College",
+        "Vedanta College",
+        "Sanskrit College"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Henry Derozio joined Hindu College in 1826 and quickly inspired a circle of radical young students.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-23",
+      "question": "By what collective name were Henry Derozio's radical students at Hindu College known?",
+      "options": [
+        "Brahmo Sabha",
+        "Serampore Trio",
+        "Young Bengal",
+        "Bengal Asiatic Circle"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Derozio's pupils at Hindu College became famous as Young Bengal and went on to lead social reform, law, and journalism.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-24",
+      "question": "Which debating society on religion and philosophy did Derozio's students found in 1828?",
+      "options": [
+        "Asiatic Society",
+        "Brahmo Samaj",
+        "Calcutta Literary Guild",
+        "Academic Association"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In 1828 Derozio's students founded the Academic Association in Maniktala with Derozio as president and Uma Charan Basu as secretary.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-25",
+      "question": "Which long narrative poem did Henry Derozio publish at Calcutta in 1828?",
+      "options": [
+        "The Fakeer of Jungheera",
+        "The Captive Ladie",
+        "The Shair",
+        "Visions of the Past"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 1828 Derozio published The Fakeer of Jungheera, a Metrical Tale and Other Poems at Calcutta.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-26",
+      "question": "Who is the heroine of Derozio's narrative poem The Fakeer of Jungheera (1828)?",
+      "options": [
+        "Sharmistha",
+        "Nuleeni",
+        "Savitri",
+        "Padmavati"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Nuleeni, a Brahmin widow who escapes sati at the last moment, is the heroine of Derozio's The Fakeer of Jungheera.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-27",
+      "question": "Which patriotic sonnet by Derozio appeared in his 1828 volume alongside The Fakeer of Jungheera?",
+      "options": [
+        "Ode to an Indian Gold Coin",
+        "The Boatmen's Song to Ganga",
+        "To India — My Native Land",
+        "Is This Called Civilization?"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Derozio's celebrated patriotic sonnet 'To India — My Native Land' appeared in his 1828 volume.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-28",
+      "question": "Of which illness did Henry Derozio die on 26 December 1831 at the age of twenty-two?",
+      "options": [
+        "Malaria",
+        "Tuberculosis",
+        "Smallpox",
+        "Cholera"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Shortly after being forced to resign from Hindu College in 1831, Derozio died of cholera on 26 December 1831 at age 22.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-29",
+      "question": "Which poem opening Derozio's 1827 collection Poems laments the silence of India's ancient poetic tradition?",
+      "options": [
+        "The Harp of India",
+        "The Enchanted Fruit",
+        "Meghnad Badh Kavya",
+        "The Captive Ladie"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Derozio's debut volume Poems (1827) included 'The Harp of India' and 'Song of the Hindoostani Minstrel'.",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-30",
+      "question": "Match each Derozio milestone with its year:\n1. Debut collection Poems - (a) 1831\n2. The Fakeer of Jungheera and Academic Association - (b) 1827\n3. Forced resignation from Hindu College and death - (c) 1828\nWhich pairing is correct?",
+      "options": [
+        "1-(c), 2-(b), 3-(a)",
+        "1-(b), 2-(c), 3-(a)",
+        "1-(b), 2-(a), 3-(c)",
+        "1-(a), 2-(c), 3-(b)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Derozio published Poems in 1827 (b), The Fakeer of Jungheera and the Academic Association followed in 1828 (c), and he resigned and died in 1831 (a).",
+      "topic": "henry-derozio",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-31",
+      "question": "Which 1830 verse volume by Kasi Prasad Ghose is described by Iyengar as one of the first exhibits of Indo-Anglian verse?",
+      "options": [
+        "Poems",
+        "The Captive Ladie",
+        "The Shair and Other Poems",
+        "Visions of the Past"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Kasi Prasad Ghose's The Shair and Other Poems (dated 1830 by Iyengar) is cited as one of the earliest exhibits of Indo-Anglian poetry.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-32",
+      "question": "What does the title word 'Shair' mean in Kasi Prasad Ghose's 1830 collection The Shair and Other Poems?",
+      "options": [
+        "Warrior",
+        "Hermit",
+        "Traveller",
+        "Minstrel"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Contemporary notices explained 'Shair' as the Indian word for a minstrel or poet.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-33",
+      "question": "From which Calcutta college did Kasi Prasad Ghose graduate in 1828?",
+      "options": [
+        "Hindu College",
+        "Serampore College",
+        "Vedanta College",
+        "Calcutta Madrasa"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Kasi Prasad Ghose graduated from Calcutta's Hindu College in 1828 before publishing The Shair and Other Poems.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-34",
+      "question": "Which English-language journal representing bhadralok views was edited by Kasi Prasad Ghose?",
+      "options": [
+        "Sambad Kaumudi",
+        "Hindu Intelligencer",
+        "Bengal Gazette",
+        "Calcutta Review"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Besides writing English verse, Kasi Prasad Ghose edited the newspaper Hindu Intelligencer.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-35",
+      "question": "Which British historian's History of India did Kasi Prasad Ghose critique in an early essay that attracted wide notice?",
+      "options": [
+        "Thomas Babington Macaulay",
+        "Edward Gibbon",
+        "James Mill",
+        "David Hume"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Kasi Prasad Ghose gained early notice for his critical remarks on James Mill's History of India before publishing The Shair.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-36",
+      "question": "Which lyric by Kasi Prasad Ghose was reprinted by Letitia Landon in Fisher's Drawing Room Scrap Book (1835)?",
+      "options": [
+        "The Harp of India",
+        "To India — My Native Land",
+        "The Enchanted Fruit",
+        "The Boatmen's Song to Ganga"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Letitia Landon included a memorandum on Kasi Prasad Ghose alongside his poem 'The Boatmen's Song to Ganga' in Fisher's Drawing Room Scrap Book (1835).",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-37",
+      "question": "In which year was Kasi Prasad Ghose born at Hedua in Calcutta?",
+      "options": [
+        "1809",
+        "1772",
+        "1824",
+        "1759"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Like Henry Derozio, Kasi Prasad Ghose was born in 1809 in Calcutta (at Hedua) and lived until 1874.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-38",
+      "question": "According to Iyengar, in which year was the first newspaper run by Indians started?",
+      "options": [
+        "1780",
+        "1818",
+        "1830",
+        "1854"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Iyengar notes that while English journalists started earlier, the first newspaper run by Indians began only in 1818.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-39",
+      "question": "Which 1854 official letter on education led to provincial education departments, grants-in-aid, and three Indian universities in 1857?",
+      "options": [
+        "Macaulay's Minute",
+        "Charter Act of 1813",
+        "Sir Charles Wood's Dispatch",
+        "Bentinck's Sati Regulation"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sir Charles Wood's Dispatch of 1854 established provincial education departments, grants-in-aid, and paved the way for the universities of Calcutta, Bombay, and Madras in 1857.",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-40",
+      "question": "Match each early Indian writer with their pioneering work:\n1. Dean Mahomet - (a) The Shair and Other Poems (1830)\n2. Raja Rammohan Roy - (b) The Fakeer of Jungheera (1828)\n3. Henry Derozio - (c) The Precepts of Jesus (1820)\n4. Kasi Prasad Ghose - (d) The Travels of Dean Mahomet (1794)\nWhich pairing is correct?",
+      "options": [
+        "1-(d), 2-(a), 3-(b), 4-(c)",
+        "1-(c), 2-(d), 3-(b), 4-(a)",
+        "1-(d), 2-(c), 3-(a), 4-(b)",
+        "1-(d), 2-(c), 3-(b), 4-(a)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Dean Mahomet wrote Travels (1794), Rammohan Roy wrote Precepts of Jesus (1820), Derozio wrote The Fakeer of Jungheera (1828), and Ghose wrote The Shair (1830).",
+      "topic": "kasi-prasad-ghose",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-41",
+      "question": "Which 1849 English narrative poem is Michael Madhusudan Dutt's best-known early Indo-Anglian verse work?",
+      "options": [
+        "The Captive Ladie",
+        "The Fakeer of Jungheera",
+        "The Shair",
+        "The Enchanted Fruit"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Michael Madhusudan Dutt published The Captive Ladie in 1849 alongside Visions of the Past before turning primarily to Bengali.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#writers-and-works"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-42",
+      "question": "Which companion English poem did Michael Madhusudan Dutt publish in 1849 alongside The Captive Ladie?",
+      "options": [
+        "The Harp of India",
+        "Visions of the Past",
+        "Padmavati",
+        "Tilottama Sambhava Kavya"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dutt published both The Captive Ladie and Visions of the Past in 1849 during his early English-writing phase.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-43",
+      "question": "On which monumental 1861 Bengali epic poem does Michael Madhusudan Dutt's chief literary fame rest?",
+      "options": [
+        "Sermista",
+        "Padmavati",
+        "Meghnad Badh Kavya",
+        "The Captive Ladie"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Although he began in English, Dutt's enduring fame rests on his landmark Bengali epic Meghnad Badh Kavya (1861).",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-44",
+      "question": "To which dramatic genre does Michael Madhusudan Dutt's short comic play Is This Called Civilization? (1871) belong?",
+      "options": [
+        "Tragedy",
+        "Epic",
+        "Pastoral elegy",
+        "Farce"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Is This Called Civilization? (1871) is a short comic play or farce satirizing social affectations.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-45",
+      "question": "In which year and district of the Bengal Presidency was Michael Madhusudan Dutt born?",
+      "options": [
+        "1824 at Sagardari, Jessore",
+        "1809 at Calcutta",
+        "1772 at Radhanagar",
+        "1759 at Patna"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Michael Madhusudan Dutt was born on 25 January 1824 at Sagardari in Jessore, Bengal Presidency.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-46",
+      "question": "Which 1859 play (spelt Sermista in English) marked Michael Madhusudan Dutt's first dramatic venture?",
+      "options": [
+        "Is This Called Civilization?",
+        "Sharmistha",
+        "The Persecuted",
+        "Sakuntala"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Sharmistha (Sermista, 1859) was Michael Madhusudan Dutt's first play, followed the same year by Padmavati.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-47",
+      "question": "In which southern presidency city did Michael Madhusudan Dutt teach at the University High School from 1851?",
+      "options": [
+        "Bombay",
+        "Calcutta",
+        "Madras",
+        "Poona"
+      ],
+      "correct_option_id": 2,
+      "explanation": "While living in Madras, Dutt became Second Tutor at the Madras University High School in 1851.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-48",
+      "question": "In which year did Michael Madhusudan Dutt die at the age of forty-nine?",
+      "options": [
+        "1831",
+        "1851",
+        "1857",
+        "1873"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Michael Madhusudan Dutt died on 29 June 1873 at the age of forty-nine.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-49",
+      "question": "Which three Indian universities were founded in 1857 following Sir Charles Wood's Dispatch of 1854?",
+      "options": [
+        "Calcutta, Bombay, and Madras",
+        "Allahabad, Benares, and Delhi",
+        "Patna, Dhaka, and Lahore",
+        "Serampore, Poona, and Mysore"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The universities of Calcutta, Bombay, and Madras were established in 1857 as direct outcomes of Wood's Dispatch of 1854.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-1-e-50",
+      "question": "Evaluate these facts about Michael Madhusudan Dutt:\nI. He began his literary career writing English verse such as The Captive Ladie (1849).\nII. Later he turned primarily to Bengali, authoring Tilottama Sambhava Kavya and Meghnad Badh Kavya.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements accurately trace Dutt's celebrated move from early English verse to major Bengali epic and dramatic literature.",
+      "topic": "madhusudan-dutt",
+      "topicId": "michael-madhusudan-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Michael_Madhusudan_Dutt"
+    }
+  ]
+}
