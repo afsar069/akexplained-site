@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-introduction-set-2",
+  "rev": 1,
+  "age": "indian-english-introduction",
+  "ageName": "Indian English: Introduction",
+  "setNumber": 2,
+  "setName": "From the Company's charter to the Minute of 1835",
+  "notes": "/notes/indian-english-introduction/",
+  "notesTitle": "Indian English: Introduction — the full notes",
+  "topics": {
+    "charter-and-company": "Charter of 1600 & Company",
+    "hicky-and-hastings": "Hicky & Warren Hastings",
+    "jones-and-asiatic": "Sir William Jones & Society",
+    "hindu-and-serampore": "Hindu & Serampore Colleges",
+    "macaulay-and-bentinck": "Macaulay's Minute & Bentinck"
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core dates, founders, and milestones from the 1600 charter to the 1835 Minute.",
+  "questions": [
+    {
+      "id": "indian-english-introduction-set-2-e-01",
+      "question": "Which English monarch granted the royal charter establishing the East India Company on 31 December 1600?",
+      "options": [
+        "Queen Elizabeth I",
+        "King James I",
+        "King Charles I",
+        "King Henry VIII"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Queen Elizabeth I granted a group of London merchants the royal charter on 31 December 1600 to trade in the East Indies.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Madras_Presidency"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-02",
+      "question": "Who served as the first Governor of the East India Company upon its incorporation in 1600?",
+      "options": [
+        "Sir Thomas Roe",
+        "Thomas Smythe",
+        "Warren Hastings",
+        "Francis Day"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Thomas Smythe served as the first Governor of the newly chartered East India Company in 1600.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-03",
+      "question": "Which English ambassador represented King James I at Emperor Jahangir's court in Agra from 1615 to 1618?",
+      "options": [
+        "Ralph Fitch",
+        "Francis Day",
+        "Sir Thomas Roe",
+        "Andrew Cogan"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sir Thomas Roe served as England's ambassador to Mughal Emperor Jahangir at Agra between 1615 and 1618 to secure trading privileges.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-04",
+      "question": "Where on India's eastern seaboard did the English establish their oldest trading post in 1611?",
+      "options": [
+        "Calcutta",
+        "Bombay",
+        "Madraspatinam",
+        "Masulipatnam"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Masulipatnam (Masulipatinam) on the eastern coast became the oldest English trading factory on India's eastern seaboard in 1611.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Madras_Presidency"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-05",
+      "question": "Against which European rival did the East India Company win the 1612 naval Battle of Swally near Surat?",
+      "options": [
+        "The Portuguese",
+        "The French",
+        "The Danes",
+        "The Spanish"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The East India Company defeated the Portuguese at the Battle of Swally in 1612 off Suvali near Surat, strengthening its claim to a mainland foothold.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-06",
+      "question": "Which coastal fortress was built after Francis Day negotiated a 1639 land grant at Madraspatinam?",
+      "options": [
+        "Fort William",
+        "Fort St George",
+        "Fort St David",
+        "Fort Aguada"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Following Francis Day's 1639 agreement with the Raja of Chandragiri, the Company built Fort St George at Madraspatinam.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Madras_Presidency"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-07",
+      "question": "On which London street did East India House stand as the Company's headquarters?",
+      "options": [
+        "Fleet Street",
+        "Downing Street",
+        "Leadenhall Street",
+        "Oxford Street"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After early meetings at the Nag's Head Inn in Bishopsgate, the Company moved its London headquarters to East India House on Leadenhall Street.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-08",
+      "question": "Which parliamentary statute transferred the East India Company's territories and rule directly to the British Crown?",
+      "options": [
+        "Charter Act of 1813",
+        "Regulating Act of 1773",
+        "English Education Act of 1835",
+        "Government of India Act 1858"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Government of India Act 1858 ceded the Company's territories and administrative responsibilities to the British Crown.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-09",
+      "question": "In which year was the East India Company formally dissolved following the East India Stock Dividend Redemption Act of 1873?",
+      "options": [
+        "1874",
+        "1858",
+        "1834",
+        "1813"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Although its administrative rule ended in 1858, the East India Company was formally dissolved in 1874 under the 1873 Act.",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-10",
+      "question": "Arrange these early Company milestones chronologically:\n1. Land grant for Fort St George at Madraspatinam\n2. Battle of Swally off Surat\n3. Sir Thomas Roe arrives at Jahangir's court\n4. Government of India Act transfers rule to the Crown\nWhich sequence is correct?",
+      "options": [
+        "2, 1, 3, 4",
+        "2, 3, 1, 4",
+        "3, 2, 1, 4",
+        "1, 2, 3, 4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The sequence runs Battle of Swally (1612), Roe's embassy (1615–1618), Fort St George grant (1639), and the Government of India Act (1858).",
+      "topic": "charter-and-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/East_India_Company"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-11",
+      "question": "On which exact date did the first issue of Hicky's Bengal Gazette appear in Calcutta?",
+      "options": [
+        "30 March 1782",
+        "15 January 1784",
+        "29 January 1780",
+        "20 October 1773"
+      ],
+      "correct_option_id": 2,
+      "explanation": "James Augustus Hicky published the inaugural weekly issue of Hicky's Bengal Gazette on 29 January 1780.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Hicky%27s_Bengal_Gazette"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-12",
+      "question": "What was the nationality of James Augustus Hicky, founder of India's first printed newspaper?",
+      "options": [
+        "Scottish",
+        "Dutch",
+        "French",
+        "Irish"
+      ],
+      "correct_option_id": 3,
+      "explanation": "James Augustus Hicky was an Irishman born around 1740 who trained in London before sailing to Calcutta in 1772.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/James_Augustus_Hicky"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-13",
+      "question": "On which date did Hicky's Bengal Gazette cease publication after the Supreme Court seized its printing types?",
+      "options": [
+        "30 March 1782",
+        "29 January 1780",
+        "25 June 1781",
+        "8 February 1785"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Hicky's Bengal Gazette stopped printing on 30 March 1782 when the Supreme Court ordered its types seized.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Hicky%27s_Bengal_Gazette"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-14",
+      "question": "Which pro-government Calcutta newspaper bought Hicky's auctioned press and types in 1782?",
+      "options": [
+        "The Calcutta Chronicle",
+        "The India Gazette",
+        "The Madras Courier",
+        "The Bombay Herald"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The India Gazette, a rival newspaper launched in November 1780 with official support, purchased Hicky's auctioned types and press.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Hicky%27s_Bengal_Gazette"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-15",
+      "question": "Which Dutch adventurer proposed starting a Calcutta English newspaper in 1766 before the Company deported him?",
+      "options": [
+        "Nathaniel Wallich",
+        "Johann Kiernander",
+        "William Bolts",
+        "Simeon Droz"
+      ],
+      "correct_option_id": 2,
+      "explanation": "William Bolts attempted to start an English newspaper in Calcutta in 1766, but the East India Company deported him before he could print it.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Hicky%27s_Bengal_Gazette"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-16",
+      "question": "During which years did Warren Hastings serve as the first Governor-General of the Presidency of Fort William?",
+      "options": [
+        "1765 to 1772",
+        "1786 to 1793",
+        "1828 to 1835",
+        "1773 to 1785"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Warren Hastings held the newly created office of Governor-General of the Presidency of Fort William from 20 October 1773 to 8 February 1785.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Warren_Hastings"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-17",
+      "question": "Who served as the first head preceptor (principal) of the Calcutta Madrasa founded under Warren Hastings?",
+      "options": [
+        "Mullah Majduddin",
+        "Raja Rammohan Roy",
+        "Sir William Jones",
+        "Charles Wilkins"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Mullah Majduddin (Majd ad-Din al-Madani) served as the first head preceptor of the Calcutta Madrasa from 1781 to 1791.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Majduddin"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-18",
+      "question": "Which modern state university in West Bengal traces its direct origin to the Calcutta Madrasa?",
+      "options": [
+        "Presidency University",
+        "Aliah University",
+        "Rabindra Bharati University",
+        "Jadavpur University"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The historic Calcutta Madrasa (Calcutta Mohammedan College) was elevated to Aliah University in 2008.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Aliah_University"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-19",
+      "question": "What was the final verdict of Warren Hastings's seven-year impeachment trial in Britain?",
+      "options": [
+        "Exile to Ireland",
+        "Life imprisonment",
+        "Overwhelming acquittal",
+        "Forfeiture of knighthood"
+      ],
+      "correct_option_id": 2,
+      "explanation": "After a seven-year parliamentary impeachment trial, Warren Hastings was overwhelmingly acquitted.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Impeachment_of_Warren_Hastings"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-20",
+      "question": "Evaluate these statements about James Augustus Hicky:\nI. He continued printing his newspaper from jail after being convicted of libel in June 1781.\nII. Warren Hastings forgave his debts around Christmas 1784 before leaving for England.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Hicky kept publishing from prison after his June 1781 conviction until his types were seized in 1782, and Hastings forgave his debts around Christmas 1784.",
+      "topic": "hicky-and-hastings",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/James_Augustus_Hicky"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-21",
+      "question": "On which exact date did Sir William Jones found the Asiatick Society in Calcutta?",
+      "options": [
+        "15 January 1784",
+        "29 January 1780",
+        "20 October 1773",
+        "27 April 1794"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sir William Jones established the Asiatick Society on 15 January 1784 in Calcutta to advance Oriental research.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-22",
+      "question": "Who presided over the inaugural meeting of the Asiatick Society in Calcutta in January 1784?",
+      "options": [
+        "Warren Hastings",
+        "Justice Robert Chambers",
+        "Lord Cornwallis",
+        "Sir Elijah Impey"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Justice Robert Chambers presided over the founding meeting of the Asiatick Society on 15 January 1784.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-23",
+      "question": "What judicial post did the founder of the Asiatick Society hold in Calcutta from October 1783 until his death in 1794?",
+      "options": [
+        "Chief Justice of Bengal",
+        "Advocate-General of Madras",
+        "Puisne judge of the Supreme Court at Fort William",
+        "Magistrate of Benares"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sir William Jones served as a puisne judge of the Supreme Court of Judicature at Fort William from 22 October 1783 until 27 April 1794.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/William_Jones_(philologist)"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-24",
+      "question": "Which landmark philological insight made Sir William Jones famous across Europe and India?",
+      "options": [
+        "Proving Persian derived from English",
+        "Inventing the Devanagari script",
+        "Discovering the Indus Valley script",
+        "Asserting the kinship of the Indo-European languages"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Jones is celebrated as one of the earliest scholars to assert the common linguistic kinship of the Indo-European language family.",
+      "topic": "jones-and-asiatic",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/William_Jones_(philologist)"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-25",
+      "question": "On which famous Kolkata thoroughfare has the Asiatic Society's own building stood since 1808?",
+      "options": [
+        "Park Street",
+        "Radha Bazar",
+        "College Street",
+        "Esplanade Row"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Asiatic Society moved into its newly constructed house at the corner of Park Street and Chowringhee Road in February 1808.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-26",
+      "question": "What was the title of the early transactions journal published by the Asiatic Society between 1798 and 1842?",
+      "options": [
+        "Bibliotheca Indica",
+        "Asiatick Researches",
+        "Bengal Gazette",
+        "Oriental Magazine"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Between 1798 and 1842, the Society issued Asiatick Researches as its transactions on Asian history, antiquities, arts, sciences, and literature.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-27",
+      "question": "Who served as the founding editor of The Journal of the Asiatic Society of Bengal in 1832?",
+      "options": [
+        "Nathaniel Wallich",
+        "Henry Thomas Colebrooke",
+        "James Prinsep",
+        "Charles Wilkins"
+      ],
+      "correct_option_id": 2,
+      "explanation": "James Prinsep launched and served as founding editor of The Journal of the Asiatic Society of Bengal in 1832.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-28",
+      "question": "Under whose superintendence was the museum of the Asiatic Society founded in 1814?",
+      "options": [
+        "Sir William Jones",
+        "James Prinsep",
+        "Jonathan Duncan",
+        "Nathaniel Wallich"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The museum of the Asiatic Society was established in 1814 under the superintendence of Nathaniel Wallich.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-29",
+      "question": "Which Orientalist scholar completed the English translation of the Sanskrit digest of Hindu Law after Sir William Jones died?",
+      "options": [
+        "Henry Thomas Colebrooke",
+        "Charles Wilkins",
+        "Joshua Marshman",
+        "David Hare"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After Jones's death in 1794, Henry Thomas Colebrooke completed the translation of the Sanskrit digest of Hindu Law.",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/William_Jones_(philologist)"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-30",
+      "question": "Match each Asiatic Society milestone with its year:\n1. Foundation of the Asiatick Society - (a) 1832\n2. Move to the Park Street building - (b) 1784\n3. Founding of The Journal of the Asiatic Society of Bengal - (c) 1808\nWhich pairing is correct?",
+      "options": [
+        "1-(c), 2-(b), 3-(a)",
+        "1-(b), 2-(c), 3-(a)",
+        "1-(b), 2-(a), 3-(c)",
+        "1-(a), 2-(c), 3-(b)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Society was founded in 1784 (b), moved into its Park Street building in 1808 (c), and launched its Bengal journal under James Prinsep in 1832 (a).",
+      "topic": "jones-and-asiatic",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/The_Asiatic_Society"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-31",
+      "question": "In which year was Calcutta's Hindu College formally renamed Presidency College?",
+      "options": [
+        "1817",
+        "1835",
+        "1855",
+        "1857"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Established in 1817, Hindu College was renamed Presidency College in 1855 before becoming Presidency University in 2010.",
+      "topic": "hindu-and-serampore",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Higher_education_in_West_Bengal"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-32",
+      "question": "In which year was Presidency College in Kolkata elevated to Presidency University?",
+      "options": [
+        "1947",
+        "1962",
+        "2008",
+        "2010"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Presidency College, originally opened as Hindu College in 1817, was upgraded to Presidency University, Kolkata in 2010.",
+      "topic": "hindu-and-serampore",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Education_in_Kolkata"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-33",
+      "question": "Approximately how many students enrolled when Hindu College first opened in Calcutta in 1817?",
+      "options": [
+        "About one hundred",
+        "About thirty-seven",
+        "About four hundred",
+        "About one thousand"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Hindu College opened in 1817 with about one hundred students, and its enrolment quadrupled over the next twenty years.",
+      "topic": "hindu-and-serampore",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-34",
+      "question": "With how many students did the Serampore Trio open Serampore College in 1818?",
+      "options": [
+        "One hundred",
+        "Thirty-seven",
+        "Twelve",
+        "Two hundred"
+      ],
+      "correct_option_id": 1,
+      "explanation": "William Carey, William Ward, and Joshua Marshman launched Serampore College in 1818 with 37 students.",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Serampore_College"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-35",
+      "question": "Under which European power's trading settlement did William Carey and his colleagues establish their base at Serampore?",
+      "options": [
+        "French",
+        "Portuguese",
+        "Danish",
+        "Dutch"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Because the British East India Company restricted missionary activity, Carey, Ward, and Marshman chose the Danish trading post of Serampore.",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Serampore_Trio"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-36",
+      "question": "Which European monarch granted Serampore College a Royal Charter on 23 February 1827 empowering it to confer degrees?",
+      "options": [
+        "King George IV of Britain",
+        "King Louis XVIII of France",
+        "King William I of the Netherlands",
+        "King Frederick VI of Denmark"
+      ],
+      "correct_option_id": 3,
+      "explanation": "King Frederick VI of Denmark granted Serampore College a Royal Charter on 23 February 1827 giving it university status to confer degrees.",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Serampore_College"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-37",
+      "question": "What is the English meaning of Serampore College's Latin motto, 'Gloriam Sapientes Possidebunt'?",
+      "options": [
+        "The wise shall possess glory",
+        "Knowledge is power",
+        "Truth conquers all",
+        "Light unto the nations"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Taken from Proverbs 3:35 in the Vulgate, Serampore College's motto 'Gloriam Sapientes Possidebunt' translates as 'The wise shall possess glory.'",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Serampore_College"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-38",
+      "question": "To which newly founded university were the arts, science, and commerce wings of Serampore College affiliated in 1857?",
+      "options": [
+        "University of Madras",
+        "University of Calcutta",
+        "University of Bombay",
+        "University of Copenhagen"
+      ],
+      "correct_option_id": 1,
+      "explanation": "When the University of Calcutta opened in 1857, Serampore College affiliated its arts, science, and commerce departments while keeping degree power in theology.",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Serampore_College"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-39",
+      "question": "By what collective nickname are William Carey, William Ward, and Joshua Marshman remembered in Indian educational history?",
+      "options": [
+        "The Calcutta Council",
+        "The Orientalist Guild",
+        "The Serampore Trio",
+        "The Bengal Syndicate"
+      ],
+      "correct_option_id": 2,
+      "explanation": "William Carey, William Ward, and Joshua Marshman became known as the Serampore Trio for their joint missionary and educational work.",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Serampore_Trio"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-40",
+      "question": "Match each institution with its founding year:\n1. Calcutta Madrasa - (a) 1818\n2. Hindu College, Calcutta - (b) 1857\n3. Serampore College - (c) 1781\n4. University of Calcutta - (d) 1817\nWhich pairing is correct?",
+      "options": [
+        "1-(c), 2-(a), 3-(d), 4-(b)",
+        "1-(d), 2-(c), 3-(a), 4-(b)",
+        "1-(c), 2-(d), 3-(b), 4-(a)",
+        "1-(c), 2-(d), 3-(a), 4-(b)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Calcutta Madrasa began in 1781 (c), Hindu College in 1817 (d), Serampore College in 1818 (a), and the University of Calcutta in 1857 (b).",
+      "topic": "hindu-and-serampore",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Education_in_Kolkata"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-41",
+      "question": "During which years did Thomas Babington Macaulay live and serve in India?",
+      "options": [
+        "1834 to 1838",
+        "1828 to 1835",
+        "1813 to 1823",
+        "1839 to 1845"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Thomas Babington Macaulay served in India from 1834 to 1838 before returning to Britain and re-entering Parliament for Edinburgh.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Thomas_Babington_Macaulay"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-42",
+      "question": "Which two classical Eastern languages did Macaulay candidly admit having 'no knowledge of' in his 1835 Minute?",
+      "options": [
+        "Bengali and Tamil",
+        "Sanskrit and Arabic",
+        "Urdu and Marathi",
+        "Pali and Prakrit"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In his Minute, Macaulay explicitly acknowledged: 'I have no knowledge of either Sanskrit or Arabic,' relying instead on translations and conversations.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Thomas_Babington_Macaulay"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-43",
+      "question": "Which British political leader served as Governor-General of India from 1828 to 1835 and enacted the 1835 English education policy?",
+      "options": [
+        "Lord Cornwallis",
+        "Lord Dalhousie",
+        "Lord William Bentinck",
+        "Lord Amherst"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Lord William Bentinck served as Governor-General from 1828 to 1835 and worked with Macaulay to adopt English for higher education.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Lord_William_Bentinck"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-44",
+      "question": "Who succeeded Lord William Bentinck as acting Governor-General of India immediately after March 1835?",
+      "options": [
+        "Lord Auckland",
+        "Warren Hastings",
+        "Lord Hardinge",
+        "Sir Charles Metcalfe"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sir Charles Metcalfe served as acting Governor-General from 20 March 1835 to 4 March 1836 before Lord Auckland took office.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/List_of_governors_of_the_Bengal_Presidency"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-45",
+      "question": "What term, derived from Thomas Babington Macaulay's surname, refers to the policy of replacing indigenous learning with Western education in English?",
+      "options": [
+        "Macaulayism",
+        "Orientalism",
+        "Anglicization",
+        "Filtrationism"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The term 'Macaulayism' derives from Thomas Babington Macaulay and describes prioritizing Western English-medium education over indigenous traditions.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Macaulayism"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-46",
+      "question": "Which British officer assisted Governor-General Bentinck in his campaign against Thuggee?",
+      "options": [
+        "Sir Thomas Roe",
+        "William Henry Sleeman",
+        "Sir Philip Francis",
+        "Captain Thomas Preston"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Lord William Bentinck relied on his chief captain, William Henry Sleeman, during his campaign to suppress Thuggee.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Lord_William_Bentinck"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-47",
+      "question": "Which South Indian kingdom was annexed during Lord William Bentinck's tenure as Governor-General?",
+      "options": [
+        "Travancore",
+        "Hyderabad",
+        "Mysore",
+        "Tanjore"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Mysore was placed under British administration (annexed) during Lord William Bentinck's Governor-Generalship.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Lord_William_Bentinck"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-48",
+      "question": "In Macaulay's Minute, what long-term role was the English-educated Indian class expected to perform for local dialects?",
+      "options": [
+        "Abolish all spoken regional tongues",
+        "Replace local scripts with Greek",
+        "Translate English novels into Latin",
+        "Refine and enrich vernaculars with Western scientific terms"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Macaulay wrote that the educated class would refine vernacular dialects and enrich them with Western scientific terms to convey knowledge to the masses.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Macaulayism"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-49",
+      "question": "For which Scottish constituency did Macaulay return to Parliament in 1839 after leaving India?",
+      "options": [
+        "Edinburgh",
+        "Glasgow",
+        "Aberdeen",
+        "Calne"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After returning from India in 1838, Macaulay became Member of Parliament for Edinburgh in 1839 and was appointed Secretary at War.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Thomas_Babington_Macaulay"
+    },
+    {
+      "id": "indian-english-introduction-set-2-e-50",
+      "question": "Evaluate these statements about the English Education Act of 1835:\nI. The Act was enacted by the Council of India following Macaulay's Minute.\nII. The Act itself took a less negative attitude to traditional education than Macaulay's Minute.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements are accurate: the Council of India enacted the 1835 Act after Macaulay's Minute, though the Act itself was less hostile to traditional learning than Macaulay's text.",
+      "topic": "macaulay-and-bentinck",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/English_Education_Act,_1835"
+    }
+  ]
+}
