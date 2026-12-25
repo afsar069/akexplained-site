@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-beginnings-set-2",
+  "rev": 1,
+  "age": "indian-english-beginnings",
+  "ageName": "Indian English: Beginnings to 1857",
+  "setNumber": 2,
+  "setName": "Reform, colleges and the press",
+  "notes": "/notes/indian-english-beginnings/",
+  "notesTitle": "Indian English: Beginnings to 1857 — the full notes",
+  "topics": {
+    "bentinck-and-sati": "Bentinck & Sati Regulation",
+    "hindu-college-and-yb": "Hindu College & Young Bengal",
+    "brahmo-samaj": "Brahmo Samaj & Reform",
+    "press-and-journals": "Early Press & Journals",
+    "wood-and-universities": "Dispatch of 1854 & 1857 Univs."
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Social reform debates, Brahmo doctrine, Young Bengal, press freedom, and Wood's Despatch.",
+  "questions": [
+    {
+      "id": "indian-english-beginnings-set-2-m-01",
+      "question": "What cautious concern did Charles Metcalfe express in Council before supporting Bentinck's 1829 prohibition of sati?",
+      "options": [
+        "That disaffected groups might exploit the ban to provoke insurrection",
+        "That the Privy Council had already banned sati in 1813",
+        "That William Carey refused to translate official regulations",
+        "That Madras courts lacked criminal jurisdiction"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Charles Metcalfe worried that the disaffected might use the ban as an engine to produce insurrection, yet he still backed Bentinck in suppressing the cruel custom.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-02",
+      "question": "How did Raja Rammohan Roy respond when Bentinck first contemplated an abrupt statutory prohibition of sati?",
+      "options": [
+        "He demanded immediate military enforcement across all Bengal districts.",
+        "He first cautioned against a sudden ban, though judges backed reform.",
+        "He resigned from the Brahmo Samaj in protest against Company courts.",
+        "He personally petitioned the Privy Council in London to preserve sati."
+      ],
+      "correct_option_id": 1,
+      "explanation": "Despite campaigning tirelessly against sati, Rammohan Roy cautioned Bentinck against an abrupt statutory ban; Bentinck proceeded after finding court judges unanimously in favour.",
+      "topic": "bentinck-and-sati",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-03",
+      "question": "According to historian Burton Stein's summary of Rammohan Roy's warning, what social problem persisted even after sati became illegal?",
+      "options": [
+        "British courts permanently refused to hear Hindu widow property cases.",
+        "Sati was immediately legalized again across Bombay and Madras provinces.",
+        "Surviving widows still faced wretched everyday conditions after the ban.",
+        "All Bengali printing presses in Calcutta were shut down by officials."
+      ],
+      "correct_option_id": 2,
+      "explanation": "As Rammohan Roy pointed out, outlawing sati did not by itself end the wretched social and economic abandonment suffered by many widows.",
+      "topic": "bentinck-and-sati",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-04",
+      "question": "What exact legal scope did the long title of the Bengal Sati Regulation (1829) specify?",
+      "options": [
+        "Restricting sati strictly to widows older than forty across Bengal districts",
+        "Levying heavy municipal taxes on cremations inside Calcutta city limits",
+        "Prohibiting all public Hindu religious processions across Company territories",
+        "Declaring burning or burying widows alive illegal and punishable in court"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Its long title declared the practice of burning or burying alive Hindu widows illegal and punishable by the Criminal Courts.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Sati_Regulation,_1829"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-05",
+      "question": "How did Iyengar describe India's political condition under Company rule at the close of the eighteenth century and into Bentinck's era?",
+      "options": [
+        "At peace after local quarrels ended, yet under foreign rule",
+        "Completely free of British commercial and political control",
+        "Divided by an active naval war against the French fleet",
+        "Ruled directly by the British Parliament ever since 1757"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iyengar remarks that old quarrels between Indian rulers had subsided, leaving the country at peace though under 'the dubious shadow of foreign rule'.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-06",
+      "question": "Evaluate these details on the enactment and challenge of the 1829 Sati Regulation:\nI. Bentinck acted after observing that judges in the courts unanimously favoured reform.\nII. A petition from thousands of orthodox inhabitants and a Privy Council appeal failed to overturn the ban.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements are verified: unanimous judicial support emboldened Bentinck, and both the Calcutta petition and the London Privy Council appeal failed to reverse the ban.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-07",
+      "question": "Assertion (A): William Carey's urgent translation of Regulation XVII on 4 December 1829 symbolized missionary-state convergence on social reform.\nReason (R): Carey and the Serampore Trio had campaigned against sati since 1799, and he skipped Sunday church to translate the law by evening.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "Both A and R are true, and R explains A.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Carey's three-decade campaign against widow-burning culminated in his immediate same-day translation of Bentinck's Regulation XVII.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-08",
+      "question": "Match each figure with their role in the 1829 sati debate:\n1. Lord William Bentinck - (a) Preached against sati in Gujarat with Sir John Malcolm's backing\n2. William Carey - (b) Expressed caution about unrest yet upheld Bentinck's ban in Council\n3. Charles Metcalfe - (c) Translated Regulation XVII into Bengali the same Sunday\n4. Sahajanand Swami - (d) Issued Regulation XVII on 4 December 1829\nWhich pairing is correct?",
+      "options": [
+        "1-(d), 2-(b), 3-(c), 4-(a)",
+        "1-(c), 2-(d), 3-(b), 4-(a)",
+        "1-(d), 2-(c), 3-(a), 4-(b)",
+        "1-(d), 2-(c), 3-(b), 4-(a)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Bentinck issued Regulation XVII (d), Carey translated it immediately (c), Metcalfe voiced caution yet backed it (b), and Sahajanand Swami preached against sati in Gujarat (a).",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-09",
+      "question": "Arrange these colonial governance and reform milestones chronologically:\n1. Company stops trading and acts as a managing agency\n2. Lord William Bentinck becomes Governor-General\n3. Bengal Sati Regulation extended to Madras and Bombay\n4. Revolt ends Company's managing-agency role\nWhich sequence is correct?",
+      "options": [
+        "2, 3, 1, 4",
+        "2, 1, 3, 4",
+        "3, 2, 1, 4",
+        "2, 3, 4, 1"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Bentinck took office in 1828 (2), the sati ban reached Madras and Bombay in February 1830 (3), the Company became a managing agency in 1834 (1), and the 1857 Revolt ended it (4).",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-10",
+      "question": "Evaluate these facts about the early 1829 missionary statistics on sati:\nI. The 1829 missionary report acknowledged no exact figure could be fixed and noted some numbers rested on conjectures.\nII. Sahajanand Swami argued that sati had no Vedic standing and only God could take a life.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both details are recorded: the 1829 missionary report candidly noted conjectural estimates, while Sahajanand Swami opposed sati on Vedic and theological grounds.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-11",
+      "question": "What economic critique did Young Bengal direct against colonial trade privileges and commercial barriers?",
+      "options": [
+        "They demanded higher export tariffs on Bengal handloom textiles.",
+        "They advocated closing Calcutta's river port to all foreign ships.",
+        "Monopolies paralyse industry, impede agriculture, and block trade.",
+        "They opposed all private Indian trading houses in Bengal ports."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Young Bengal thinkers argued that monopoly systems and trade restraints paralyse industry, hinder agriculture and manufacture, and obstruct commerce.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-12",
+      "question": "What modern campus legacy does the 1838 Society for the Acquisition of General Knowledge still maintain at Presidency University, Kolkata?",
+      "options": [
+        "It operates the university's official Bengali and English printing press.",
+        "It independently examines and awards undergraduate law degrees in Bengal.",
+        "It manages the historic South Park Street Cemetery conservation trust.",
+        "It survives as a student club promoting quizzing and intellectual debate."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Founded on 20 February 1838 by Young Bengal members, the Society for the Acquisition of General Knowledge survives today at Presidency University as a student quizzing society.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-13",
+      "question": "Which future Indian educator and headmaster of Midnapore Zilla School was inspired by Derozio's Academic Association to introduce school-level Debate Associations?",
+      "options": [
+        "Rajnarayan Basu",
+        "Kasi Prasad Ghose",
+        "Michael Madhusudan Dutt",
+        "Dwarkanath Tagore"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Moved by Derozio's Academic Association, Rajnarayan Basu introduced Debate Associations and a Mutual Improvement Association at Midnapore Zilla School after 1851.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Rajnarayan_Basu"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-14",
+      "question": "Which Young Bengal figure served as a judge of the Small Causes Court alongside participating as a principal speaker at the Academic Association?",
+      "options": [
+        "Uma Charan Basu",
+        "Hara Chandra Ghosh",
+        "Peary Chand Mitra",
+        "Sib Chandra Deb"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Hara Chandra Ghosh (1808–1868), a principal speaker at Derozio's Academic Association, went on to serve as judge of the Small Causes Court.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-15",
+      "question": "Which Hindu College alumnus became the first Indian to qualify as a barrister after marrying Krishna Mohan Banerjee's daughter Kamalmani?",
+      "options": [
+        "Ramgopal Ghosh",
+        "Rasik Krishna Mallick",
+        "Ganendra Mohan Tagore",
+        "Dakshinaranjan Mukherjee"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Ganendra Mohan Tagore, son of Prasanna Coomar Tagore, converted under Krishna Mohan Banerjee's influence, married Kamalmani, and became the first Indian barrister.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Krishna_Mohan_Banerjee"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-16",
+      "question": "Evaluate these details about Young Bengal's organizational legacy:\nI. The Academic Association (1828) and the Society for the Acquisition of General Knowledge (1838) were its two flagship bodies.\nII. Organizers of the Academic Association included Ramtanu Lahiri, Sib Chandra Deb, and Peary Chand Mitra.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements accurately summarize Young Bengal's two landmark societies and key Academic Association organizers.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-17",
+      "question": "Assertion (A): Hindu College was not exclusively the project of radical reformers.\nReason (R): Conservative Hindu scholar Radhakanta Deb was among its founders alongside progressive figures such as Rammohan Roy and David Hare.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both orthodox leaders like Radhakanta Deb and reformers like Rammohan Roy and David Hare backed Hindu College's creation in 1817 to provide modern education.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/List_of_Kolkata_Presidencians"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-18",
+      "question": "Match each Young Bengal associate with their later public role:\n1. Krishna Mohan Banerjee - (a) Nominated to Bengal Legislative Council (1861); 'Demosthenes of India'\n2. Ramgopal Ghosh - (b) Professor of Oriental Studies at Bishop's College (1852)\n3. Rajnarayan Basu - (c) Headmaster of Midnapore Zilla School (1851)\nWhich pairing is correct?",
+      "options": [
+        "1-(b), 2-(c), 3-(a)",
+        "1-(b), 2-(a), 3-(c)",
+        "1-(a), 2-(b), 3-(c)",
+        "1-(c), 2-(a), 3-(b)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Krishna Mohan Banerjee taught at Bishop's College (b), Ramgopal Ghosh was nominated to the Bengal Legislative Council (a), and Rajnarayan Basu headed Midnapore Zilla School (c).",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Krishna_Mohan_Banerjee"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-19",
+      "question": "Arrange these Hindu College and Young Bengal milestones chronologically:\n1. Academic Association formed in Maniktala\n2. Ramgopal Ghosh joins Hindu College\n3. Ramtanu Lahiri publicly removes his sacred thread\n4. Society for the Acquisition of General Knowledge founded\nWhich sequence is correct?",
+      "options": [
+        "2, 4, 1, 3",
+        "1, 2, 4, 3",
+        "2, 1, 4, 3",
+        "2, 1, 3, 4"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Ramgopal Ghosh entered Hindu College in 1824 (2), the Academic Association formed in 1828 (1), the Society for the Acquisition of General Knowledge opened in 1838 (4), and Lahiri removed his sacred thread in 1851 (3).",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-20",
+      "question": "Consider these principal speakers at Derozio's Academic Association:\nI. Rasik Krishna Mallick\nII. Krishna Mohan Banerjee\nIII. Ramgopal Ghosh\nIV. Radhanath Sikdar\nWhich of them were principal speakers of the Association?",
+      "options": [
+        "Only I and II",
+        "Only II and III",
+        "Only I, III, and IV",
+        "I, II, III, and IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All four — Rasik Krishna Mallick, Krishna Mohan Banerjee, Ramgopal Ghosh, and Radhanath Sikdar — were principal speakers at the Academic Association.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-21",
+      "question": "What position did common Brahmo Samaj doctrine take on the authority of religious scriptures?",
+      "options": [
+        "No scripture enjoys ultimate authority transcending human reason and conscience.",
+        "Only Sanskrit Vedas hold infallible authority above human reason.",
+        "Only European legal codes may guide spiritual belief.",
+        "All written texts must be rejected completely."
+      ],
+      "correct_option_id": 0,
+      "explanation": "A shared doctrine across Brahmo branches denied that any scripture could override human reason and conscience.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-22",
+      "question": "How did Brahmo Samaj doctrine handle the traditional beliefs in karma and transmigration of the soul?",
+      "options": [
+        "It made strict belief in transmigration mandatory for membership.",
+        "It took no fixed official stand, leaving individual Brahmos free to believe either way.",
+        "It formally banned discussion of karma in Calcutta.",
+        "It replaced karma with British utilitarianism."
+      ],
+      "correct_option_id": 1,
+      "explanation": "While firmly rejecting polytheism, avatars, idolatry, and caste, the Brahmo Samaj took no rigid stand on karma and transmigration, leaving it to individual belief.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-23",
+      "question": "What did the original Brahmo Samaj trust deed stipulate about who could attend its public assemblies?",
+      "options": [
+        "Only Sanskrit-educated Bengali Brahmins could enter the assembly hall.",
+        "Only European Christian converts certified by missionaries were admitted.",
+        "People of all backgrounds without caste or creed barriers were welcome.",
+        "Admission required a formal graduation diploma from the Hindu College."
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Brahmo Samaj welcomed people of all sorts without distinction of caste, creed, or religion for orderly adoration of the Eternal, Immutable Being.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-24",
+      "question": "What name was adopted by the group of young Brahmos whose dispute with Keshub Chandra Sen led to the second secession?",
+      "options": [
+        "Tattwabodhini",
+        "Atmiya",
+        "Bhadralok",
+        "Samadarshi"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Disagreements between Keshub Chandra Sen and younger reformers calling themselves 'Samadarshi' culminated in the second secession after the Coochbehar marriage.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-25",
+      "question": "What theological distinction separated 'Anusthanic' from 'Ananusthanic' Brahmos?",
+      "options": [
+        "Anusthanic: souls merge into God; Ananusthanic: souls progress eternally.",
+        "Anusthanic: backed temple idolatry; Ananusthanic: opposed image worship.",
+        "Anusthanic: lived only in Britain; Ananusthanic: remained inside Bengal.",
+        "Anusthanic: worshipped Hindu avatars; Ananusthanic: accepted strict karma."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Anusthanic Brahmos viewed the soul's final state as reintegration into God, while Ananusthanic Brahmos believed in immortal souls progressing endlessly toward God.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-26",
+      "question": "Evaluate these core doctrinal planks common to all offshoots of the Brahmo Samaj:\nI. Rejection of caste distinctions and divine avatars (incarnations).\nII. Denunciation of polytheism and idol-worship.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All branches of the Brahmo Samaj opposed caste, rejected belief in avatars, and denounced polytheism and idolatry.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-27",
+      "question": "Assertion (A): The Brahmo Samaj became one of the foundational forces of the Bengal Renaissance.\nReason (R): Grounded in monotheism and reason, it fused reformed spiritual Hinduism with social reform against caste and idolatry.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "Both A and R are true, and R explains A.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Combining monotheistic spirituality, rational critique of scripture, and opposition to caste and idolatry, the Brahmo Samaj helped shape modern India during the Bengal Renaissance.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-28",
+      "question": "Match each institutional stage or branch of Brahmoism with its key feature:\n1. Brahmo Sabha (1828) - (a) Split involving Keshub Chandra Sen and Samadarshi youth\n2. Tattwabodhini Sabha merger - (b) Original name at Calcutta founding\n3. Adi Brahmo Samaj - (c) Revitalized the movement under Debendranath Tagore\n4. Second secession (Sadharan Brahmo Samaj) - (d) Older parent branch retained after schisms\nWhich pairing is correct?",
+      "options": [
+        "1-(b), 2-(a), 3-(d), 4-(c)",
+        "1-(c), 2-(b), 3-(d), 4-(a)",
+        "1-(b), 2-(c), 3-(a), 4-(d)",
+        "1-(b), 2-(c), 3-(d), 4-(a)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Brahmo Sabha was the 1828 founding name (b), Tattwabodhini Sabha merged under Debendranath Tagore (c), Adi Brahmo Samaj was the older branch (d), and the second secession followed Keshub Chandra Sen's dispute (a).",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-29",
+      "question": "Evaluate these links between Raja Rammohan Roy's movement and Rajnarayan Basu:\nI. Rajnarayan Basu's father Nanda Kishore Basu was a disciple and secretary of Raja Rammohan Roy.\nII. Rajnarayan Basu defended Brahmoism in Bengali essays and wrote a history of Hindu/Presidency College (1876).\nWhich is/are correct?",
+      "options": [
+        "Both I and II",
+        "Only I",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both biographical facts are confirmed: Nanda Kishore Basu served Rammohan Roy, and his son Rajnarayan Basu defended Brahmoism and chronicled Hindu/Presidency College.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Rajnarayan_Basu"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-30",
+      "question": "Consider these four doctrines:\nI. Monotheism\nII. Opposition to the caste system\nIII. Faith in divine avatars (incarnations)\nIV. Primacy of human reason and conscience over scriptural infallibility\nWhich doctrine did the Brahmo Samaj REJECT?",
+      "options": [
+        "I",
+        "III",
+        "II",
+        "IV"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Brahmo Samajists explicitly had no faith in divine avatars (incarnations), while upholding monotheism, anti-caste reform, and human reason.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-31",
+      "question": "Why did English journalism in India precede Indian-run newspapers by nearly four decades (1780 to 1818)?",
+      "options": [
+        "Indian regional languages lacked any written scripts before the year 1818.",
+        "The East India Company banned all Bengali printing until the 1857 Revolt.",
+        "British residents built Calcutta's first presses before Indians ran theirs.",
+        "British readers in Calcutta boycotted all English-language newspapers."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Iyengar notes that English journalists laid the early groundwork from 1780 onward, while the first Indian-run newspaper appeared in 1818 as an educated Indian public took shape.",
+      "topic": "press-and-journals",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-32",
+      "question": "How did removing press restrictions in the 1830s affect Indian newspapers according to Iyengar?",
+      "options": [
+        "It caused every Indian-run newspaper in Bengal to close down immediately.",
+        "It forced all Bengali vernacular papers to print their columns in Latin.",
+        "It eliminated all financial and subscription problems for small papers.",
+        "Indian papers got well under way, yet most still lived hand to mouth."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Lifting press restrictions in the 1830s gave Indian journalism momentum, even though small papers continued living hand-to-mouth.",
+      "topic": "press-and-journals",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-33",
+      "question": "Besides his Young Bengal journalism, what civic and literary societies did Ramgopal Ghosh help animate in Calcutta?",
+      "options": [
+        "Academic Institution, Epistolary Association, and General Knowledge Society",
+        "The Asiatic Society of Bengal, Royal Academy, and Fort William College",
+        "The British Privy Council, Board of Control, and Calcutta Supreme Court",
+        "The Serampore Baptist Mission, Dharma Sabha, and Calcutta Madrasa Board"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Ramgopal Ghosh was active in the Academic Institution, the Epistolary Association, and the Society for the Acquisition of General Knowledge alongside editing newspapers.",
+      "topic": "press-and-journals",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-34",
+      "question": "What distinction made Rajnarayan Basu's 1876 Bengali work Hindu othoba Presidency College-er Itibritto valuable to educational historians?",
+      "options": [
+        "It was the first Sanskrit verse drama ever printed in London.",
+        "It offered an insider's chronicle of Bengal's pioneering Western academy.",
+        "It translated Macaulay's 1835 Minute and Bentinck's decree into Persian.",
+        "It catalogued every weekly issue of Hicky's Gazette and Friend of India."
+      ],
+      "correct_option_id": 1,
+      "explanation": "Rajnarayan Basu authored a dedicated history of Hindu / Presidency College in 1876 alongside his Brahmo essays and autobiography.",
+      "topic": "press-and-journals",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Rajnarayan_Basu"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-35",
+      "question": "How did everyday language use among British residents in early nineteenth-century India differ between public dealings and private club life?",
+      "options": [
+        "Classical Sanskrit inside private clubs and French in government offices.",
+        "Colloquial Bengali both at home and in official administrative offices.",
+        "Local tongues outdoors with Indians, English at home and in clubs.",
+        "Strict bans on English books and newspapers inside Calcutta's clubs."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Because few Indians initially knew English, an Englishman tried to use the local language in public while speaking English and reading rare English books at home or the club.",
+      "topic": "press-and-journals",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-36",
+      "question": "Evaluate these milestones in the nineteenth-century Indian press:\nI. The first newspaper run by Indians started in 1818.\nII. Sir Charles Metcalfe repealed the 1823 Licensing Regulations in 1835–1836.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are confirmed: Indian-run journalism began in 1818, and Metcalfe's repeal of the 1823 Licensing Regulations opened the 1830s press expansion.",
+      "topic": "press-and-journals",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-37",
+      "question": "Assertion (A): Henry Derozio's brief career united college teaching with active newspaper journalism.\nReason (R): He served as assistant editor to John Grant, contributed to periodicals, and founded his own Calcutta Gazette while inspiring Young Bengal.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Derozio worked simultaneously as a Hindu College teacher and a Calcutta journalist, helping build an active public sphere in Bengal.",
+      "topic": "press-and-journals",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-38",
+      "question": "Arrange these press and public-sphere milestones chronologically:\n1. Licensing Regulations imposed on the press\n2. First Indian-run newspaper started\n3. Sir Charles Metcalfe repeals the Licensing Regulations\n4. Ramgopal Ghosh nominated to Bengal Legislative Council\nWhich sequence is correct?",
+      "options": [
+        "1, 2, 3, 4",
+        "2, 1, 3, 4",
+        "2, 3, 1, 4",
+        "2, 1, 4, 3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The first Indian-run paper began in 1818 (2), Licensing Regulations passed in 1823 (1), Metcalfe repealed them in 1835 (3), and Ramgopal Ghosh was nominated in 1861 (4).",
+      "topic": "press-and-journals",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-39",
+      "question": "Match each colonial official with their press or educational act:\n1. Lord William Bentinck - (a) Sent the 1854 Education Despatch\n2. Sir Charles Metcalfe - (b) Passed the 1829 Sati Regulation and 1835 English resolution\n3. Sir Charles Wood - (c) Repealed the 1823 Licensing Regulations\nWhich pairing is correct?",
+      "options": [
+        "1-(b), 2-(a), 3-(c)",
+        "1-(c), 2-(b), 3-(a)",
+        "1-(b), 2-(c), 3-(a)",
+        "1-(a), 2-(c), 3-(b)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Bentinck enacted the 1829 Sati Regulation and 1835 English resolution (b), Metcalfe repealed the 1823 Licensing Regulations (c), and Sir Charles Wood sent the 1854 Despatch (a).",
+      "topic": "press-and-journals",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-40",
+      "question": "Consider these early Calcutta newspapers and journals:\nI. Sambad Kaumudi\nII. Gyananashun\nIII. Hindu Intelligencer\nIV. Tattwabodhini Patrika\nWhich of them were tied to nineteenth-century Bengal reform, Young Bengal, or bhadralok public debate?",
+      "options": [
+        "Only I and II",
+        "Only II and III",
+        "Only I, III, and IV",
+        "I, II, III, and IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All four journals — Rammohan Roy's Sambad Kaumudi, Ramgopal Ghosh's Gyananashun, Kasi Prasad Ghose's Hindu Intelligencer, and the Brahmo Tattwabodhini Patrika — shaped nineteenth-century Bengal's public sphere.",
+      "topic": "press-and-journals",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-41",
+      "question": "What three-tier language policy did Wood's Despatch of 1854 recommend across India's schooling ladder?",
+      "options": [
+        "Vernacular in primary, Anglo-vernacular in middle tiers, English in colleges.",
+        "English exclusively from elementary village classes up to university degrees.",
+        "Sanskrit in elementary classes, Persian in middle schools, Latin in colleges.",
+        "Vernacular instruction exclusively from primary schools through universities."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Wood's Despatch proposed a graded bilingual hierarchy: vernaculars at the primary level, Anglo-vernacular at the secondary level, and English in colleges.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-42",
+      "question": "What local schooling benchmark did Sir Charles Wood recommend in his 1854 Despatch?",
+      "options": [
+        "Closing all private Indian schools across rural provinces",
+        "Opening at least one government school in every district",
+        "Building an examining university inside every Bengal village",
+        "Replacing all civilian teachers with British army officers"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Alongside grants-in-aid for private schools, Wood recommended opening at least one government school in every district.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-43",
+      "question": "Which key weakness limited the social reach of the new schooling system built after Wood's Despatch?",
+      "options": [
+        "No examining universities were permitted to open anywhere before 1900.",
+        "Grants-in-aid were permanently forbidden across Bengal and Madras.",
+        "Modern education stayed urban-centred, leaving villages largely deprived.",
+        "English was abolished across colonial courts and provincial offices."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Because Western schooling stayed concentrated in cities and relied heavily on English at higher tiers, rural villages largely missed its benefits.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-44",
+      "question": "In which year was the Indian Education Service created as a later administrative outcome of the post-1854 education structure?",
+      "options": [
+        "1855",
+        "1857",
+        "1882",
+        "1896"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Following the 1855 Directorates of Public Instruction, the Indian Education Service was formed in 1896 to oversee educational administration.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-45",
+      "question": "What later high British imperial office did Sir Charles Wood hold from 1859 to 1866 after Crown rule replaced the East India Company?",
+      "options": [
+        "Secretary of State for India",
+        "Governor-General of Bengal",
+        "Chief Justice of Calcutta",
+        "Viceroy of India"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After serving as President of the Board of Control (1852–1855), Sir Charles Wood became Secretary of State for India from 1859 to 1866.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Charles_Wood,_1st_Viscount_Halifax"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-46",
+      "question": "Evaluate these later commissions set up to expand and review the education system initiated by Wood's Despatch:\nI. Hunter Commission (1882–83) and Raleigh Commission (1902–04).\nII. Sadler Commission (1917–19).\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Hunter (1882–83), Raleigh (1902–04), and Sadler (1917–19) commissions all reviewed and expanded the system laid down in 1854.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-47",
+      "question": "Assertion (A): Wood's Despatch of 1854 was broader in design than Macaulay's 1835 Minute.\nReason (R): Rather than focusing only on an English-educated elite, it mapped a full primary-to-university ladder including vernacular primary schools, grants-in-aid, female education, and teacher training.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "Both A and R are true, and R explains A.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Wood's Despatch moved beyond 1835's narrow elite filtration model to plan a systematic primary-to-university framework incorporating vernaculars, private grants, women's education, and teacher training.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-48",
+      "question": "Arrange these post-1854 educational milestones chronologically:\n1. University of the Punjab founded\n2. Directorate of Public Instruction established\n3. Universities of Calcutta, Bombay, and Madras established\n4. University of Allahabad founded\nWhich sequence is correct?",
+      "options": [
+        "2, 1, 3, 4",
+        "3, 2, 1, 4",
+        "2, 3, 4, 1",
+        "2, 3, 1, 4"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Directorates of Public Instruction began in 1855 (2), Calcutta/Bombay/Madras universities in 1857 (3), Punjab in 1882 (1), and Allahabad in 1887 (4).",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-49",
+      "question": "Match each nineteenth-century educational milestone with its year:\n1. Wood's Despatch issued - (a) 1857\n2. Directorate of Public Instruction set up - (b) 1854\n3. University of Calcutta founded - (c) 1896\n4. Indian Education Service formed - (d) 1855\nWhich pairing is correct?",
+      "options": [
+        "1-(b), 2-(d), 3-(a), 4-(c)",
+        "1-(d), 2-(b), 3-(a), 4-(c)",
+        "1-(b), 2-(a), 3-(d), 4-(c)",
+        "1-(b), 2-(d), 3-(c), 4-(a)"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Wood's Despatch was issued in 1854 (b), the Directorate of Public Instruction in 1855 (d), Calcutta University in 1857 (a), and the Indian Education Service in 1896 (c).",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-m-50",
+      "question": "Evaluate these impacts of Wood's Despatch (1854) and the 1857 universities:\nI. Primary schools across India rose from 3,916 in 1881–82 to 5,124 in 1900–02.\nII. Iyengar notes the 1857 universities gradually produced a new class of educated readers over the next two or three decades.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both quantitative school growth and Iyengar's literary-historical observation confirm how the 1854–1857 framework created a wider Indian reading public.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    }
+  ]
+}
