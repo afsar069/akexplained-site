@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-early-growth-set-1",
+  "rev": 1,
+  "age": "indian-english-early-growth",
+  "ageName": "Indian English: 1857 to 1920",
+  "setNumber": 1,
+  "setName": "Across the whole age",
+  "notes": "/notes/indian-english-early-growth/",
+  "notesTitle": "Indian English: 1857 to 1920 — the full notes",
+  "topics": {
+    "age-and-malabari": "Age (1857–1920) & Malabari",
+    "toru-dutt": "Toru Dutt",
+    "rc-dutt-and-manmohan": "R. C. Dutt & Manmohan Ghose",
+    "sri-aurobindo": "Sri Aurobindo",
+    "sarojini-and-tagore": "Sarojini Naidu & Tagore"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Analytical contexts, comparative chronology, statement reasoning, and literary forms across Indian English literature (1857–1920).",
+  "questions": [
+    {
+      "id": "indian-english-early-growth-set-1-m-01",
+      "question": "Why does K. R. Srinivasa Iyengar mark 1857 and 1920 as the working boundaries of this phase of Indian English literature?",
+      "options": [
+        "1857 saw the Revolt and the first universities, while the 1920s opened the Gandhian mass movement",
+        "1857 brought Macaulay's Minute, while 1920 marked the death of Rabindranath Tagore",
+        "1857 founded the Brahmo Samaj, while 1920 saw the partition of Bengal into two provinces",
+        "1857 introduced the English printing press, while 1920 saw the first Indian novel in English"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The period runs from 1857 (the Revolt ending Company rule and founding the first three universities) to 1920, when Gandhi's mass movement began.",
+      "topic": "age-and-malabari",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-02",
+      "question": "Which Bengali novelist began a novel in English but wrote most of his influential fiction in Bengali, inspiring late nineteenth-century literary activity?",
+      "options": [
+        "Sarat Chandra Chattopadhyay",
+        "Bankimchandra Chatterji",
+        "Peary Chand Mitra",
+        "Bibhutibhushan Bandyopadhyay"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Bankimchandra Chatterji began an English novel (Rajmohan's Wife) before turning primarily to Bengali fiction, energising Bengal's literary renaissance.",
+      "topic": "age-and-malabari",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-03",
+      "question": "Which 1885 Bombay legal case involving a woman ordered to return to her husband did Behramji Malabari publicize to build momentum for reform?",
+      "options": [
+        "The Anandibai Joshi case",
+        "The Phulmonee Dasi case",
+        "The Rukhmabai case",
+        "The Pandita Ramabai case"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Malabari's editorials on Judge Pinhey's 1885 order in the Rukhmabai case focused public debate in India and Britain on infant marriage.",
+      "topic": "age-and-malabari",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-04",
+      "question": "With which two public figures did Behramji Malabari co-edit the Voice of India from 1883 before merging the Indian Spectator into it?",
+      "options": [
+        "M. G. Ranade and Dinshaw Wacha",
+        "Gopal Krishna Gokhale and Allan Octavian Hume",
+        "Pherozeshah Mehta and Surendranath Banerjee",
+        "Dadabhai Naoroji and William Wedderburn"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Malabari edited the Voice of India jointly with Dadabhai Naoroji and William Wedderburn from 1883, later merging the Indian Spectator into it.",
+      "topic": "age-and-malabari",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-05",
+      "question": "Which monthly journal did Behramji Malabari edit from 1901 until shortly before his death at Simla in 1912?",
+      "options": [
+        "East and West",
+        "The Modern Review",
+        "The Indian Review",
+        "The Calcutta Quarterly"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 1901 Malabari became editor of the monthly East and West, holding the post until shortly before he died in Simla on 12 July 1912.",
+      "topic": "age-and-malabari",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-06",
+      "question": "Consider the following statements about Behramji Malabari's reform strategy:\nI. In August 1884 he circulated Notes on Infant Marriage and Enforced Widowhood to 4,000 leading Englishmen and Hindus.\nII. He translated Max Müller's Hibbert Lectures into Gujarati to counter priestly misreadings of scripture.\nIII. He formally joined the Indian National Congress executive to campaign exclusively through party resolutions.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Malabari circulated his 1884 Notes and translated Müller's Hibbert Lectures into Gujarati, but deliberately kept outside party alignment to retain British and princely support.",
+      "topic": "age-and-malabari",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-07",
+      "question": "Which statements accurately describe the economic and publishing conditions of Indian English writers between 1857 and 1920?\nI. Very few writers lived by literature alone, most working in civil service, law, teaching, or journalism.\nII. Many major poetry volumes were published by London houses such as Kegan Paul and William Heinemann.\nIII. Indian English prose fiction outnumbered English verse throughout the nineteenth century.",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Writers depended on professions like ICS, teaching, and journalism and often published in London; very few Indians attempted English fiction before 1900.",
+      "topic": "age-and-malabari",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-08",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): Behramji Malabari's The Indian Eye on English Life (1893) reversed the conventional colonial travelogue gaze.\nReason (R): Drawing on his three visits to England, it presented a critical Indian reformer's observations of late-Victorian British society.",
+      "options": [
+        "A is false, but R is true",
+        "Both A and R are true, but R does not explain A",
+        "A is true, but R is false",
+        "Both A and R are true, and R correctly explains A"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Subtitled Rambles of a Pilgrim Reformer, Malabari's 1893 account recorded his three English visits from an Indian observer's vantage point.",
+      "topic": "age-and-malabari",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-09",
+      "question": "Match each periodical or institution in List I with its associated figure in List II:\nList I\nA. Indian Spectator\nB. Prabuddha Bharata (Vasudeva Sastri)\nC. Arya\nD. The Bengal Magazine (Bianca)\n\nList II\n1. Sri Aurobindo\n2. Toru Dutt\n3. Behramji Malabari\n4. B. R. Rajam Iyer",
+      "options": [
+        "A-3, B-4, C-1, D-2",
+        "A-3, B-1, C-4, D-2",
+        "A-2, B-4, C-1, D-3",
+        "A-4, B-3, C-1, D-2"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Malabari edited Indian Spectator, Rajam Iyer serialized Vasudeva Sastri in Prabuddha Bharata, Aurobindo edited Arya, and Toru Dutt's Bianca ran in The Bengal Magazine.",
+      "topic": "age-and-malabari",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-10",
+      "question": "Arrange these historical and reform milestones of the 1857–1920 era in chronological order:\nI. Queen Victoria's Proclamation\nII. Founding of the Indian National Congress\nIII. Passage of the Age of Consent Act\nIV. Founding of Seva Sadan by Malabari and Gidumal",
+      "options": [
+        "I, III, II, IV",
+        "I, II, III, IV",
+        "II, I, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Victoria's Proclamation came in 1858, the Congress met in 1885, the Age of Consent Act passed in 1891, and Seva Sadan opened in 1908.",
+      "topic": "age-and-malabari",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-11",
+      "question": "Which historical event of 1870–1871 inspired Toru Dutt's spirited original poem 'France', contrasting 'Levite England' with a wounded France?",
+      "options": [
+        "The Crimean War",
+        "The Revolutions of 1848",
+        "The Franco-Prussian War",
+        "The Dreyfus Affair"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Toru Dutt's direct observation of defeated, war-torn France after the Franco-Prussian War inspired her poem 'France'.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Toru_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-12",
+      "question": "Which single original French poem by Toru Dutt was included alongside the 165 English translations in A Sheaf Gleaned in French Fields (1876)?",
+      "options": [
+        "Chanson de Nice",
+        "Mon Arbre Casuarina",
+        "France 1870",
+        "A Mon Père"
+      ],
+      "correct_option_id": 3,
+      "explanation": "A Sheaf Gleaned in French Fields contained translations from French into English plus one original poem by Toru Dutt, 'A Mon Père'.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Toru_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-13",
+      "question": "Why did Edmund Gosse initially credit Toru Dutt with her sister Aru's translations in his 1877 Examiner review?",
+      "options": [
+        "Only Toru Dutt's name appeared on the title page of the 1876 first edition",
+        "Aru Dutt had published her eight poems anonymously in a separate pamphlet",
+        "Their father Govind Chandra Dutt omitted Aru's initials from the second edition",
+        "The Bhowanipore printer misattributed all French lyrics to Toru in a preface"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The 1876 Bhowanipore edition carried no preface and printed only Toru Dutt's name on the title page, leading Gosse to credit Aru's pieces to her.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-14",
+      "question": "With which Cambridge friend, daughter of a Sidney Sussex College clergyman, did Toru Dutt maintain her revealing literary correspondence?",
+      "options": [
+        "Clarisse Bader",
+        "Mary Martin",
+        "Anne Jemima Clough",
+        "Millicent Fawcett"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Toru Dutt befriended Mary Martin in Cambridge in late 1872 and exchanged candid letters with her after returning to Calcutta.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Toru_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-15",
+      "question": "In 'Our Casuarina Tree', what distinguishes the casuarina tree from the trees of England in Toru Dutt's closing meditation?",
+      "options": [
+        "It symbolizes colonial forestry and botanical transplantation in Bengal",
+        "It represents classical Sanskrit prosody untouched by Romantic nature lyrics",
+        "It embodies intimate childhood memory and shared grief with her dead siblings rather than exile",
+        "It rejects human affection in favour of stoic detachment from mortality"
+      ],
+      "correct_option_id": 2,
+      "explanation": "For Toru Dutt, the casuarina tree is dear above all because she played beneath it with her lost siblings Abju and Aru, consecrating memory against oblivion.",
+      "topic": "toru-dutt",
+      "topicId": "our-casuarina-tree",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Our_Casuarina_Tree"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-16",
+      "question": "Which statements about Ancient Ballads and Legends of Hindustan (1882) are accurate?\nI. It contains nine ballads drawn from Indian legend and seven miscellaneous poems.\nII. Its ballads include the stories of Savitri, Dhruva, Prahlad, and Ekalavya.\nIII. It employs both octosyllabic lines and unrhymed blank verse.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The 1882 Kegan Paul volume brings together nine Indian-legend ballads (including Savitri, Dhruva, Prahlad, and Ekalavya) and seven occasional poems in octosyllabics and blank verse.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-17",
+      "question": "Consider the following statements about Toru Dutt's periodical writings:\nI. She published an essay titled 'An Eurasian Poet' on Henry Louis Vivian Derozio in The Bengal Magazine in December 1874.\nII. She contributed essays and Sanskrit translations to The Bengal Magazine and The Calcutta Review.\nIII. She edited The Bengal Magazine from 1874 until her death in 1877.",
+      "options": [
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Toru Dutt published 'An Eurasian Poet' on Derozio (1874) and Sanskrit translations in The Bengal Magazine and The Calcutta Review, but was a contributor, not editor.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Toru_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-18",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): Edmund Gosse claimed that if modern French literature were lost, much of it could be reconstructed from Toru Dutt's 1876 Sheaf.\nReason (R): Toru Dutt translated a wide body of French Romantic lyrics into English even though both French and English were foreign tongues to her.",
+      "options": [
+        "Both A and R are true, but R does not explain A",
+        "Both A and R are true, and R correctly explains A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Gosse's famous Examiner tribute marvelled at the range and fidelity of Toru Dutt's French-to-English translations achieved across two non-native languages.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-19",
+      "question": "Match each text or poem by Toru Dutt in List I with its genre or distinction in List II:\nList I\nA. Bianca, or The Young Spanish Maiden\nB. Le Journal de Mademoiselle d'Arvers\nC. A Sheaf Gleaned in French Fields\nD. Our Casuarina Tree\n\nList II\n1. First French novel by an Indian writer\n2. Unfinished English novel serialized posthumously\n3. Elegiac lyric of childhood memory\n4. Collection of verse translations from French",
+      "options": [
+        "A-2, B-4, C-1, D-3",
+        "A-1, B-2, C-4, D-3",
+        "A-2, B-1, C-4, D-3",
+        "A-3, B-1, C-4, D-2"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Bianca is her unfinished English novel, Le Journal de Mademoiselle d'Arvers her French novel, the Sheaf her French verse translations, and 'Our Casuarina Tree' her memory lyric.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Toru_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-20",
+      "question": "Arrange the following publications of Toru Dutt in strict chronological order of first appearance:\nI. A Sheaf Gleaned in French Fields\nII. Bianca, or The Young Spanish Maiden (Bengal Magazine)\nIII. Le Journal de Mademoiselle d'Arvers\nIV. Ancient Ballads and Legends of Hindustan",
+      "options": [
+        "I, II, IV, III",
+        "I, III, II, IV",
+        "II, I, III, IV",
+        "I, II, III, IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Sheaf appeared in 1876, Bianca was serialized in 1878, Le Journal de Mademoiselle d'Arvers came out in Paris in 1879, and Ancient Ballads in London in 1882.",
+      "topic": "toru-dutt",
+      "topicId": "toru-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Toru_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-21",
+      "question": "In which prestigious London reprint series did Romesh Chunder Dutt's condensed verse versions of the Mahabharata and Ramayana earn a place?",
+      "options": [
+        "Dent's Everyman's Library",
+        "Oxford World's Classics",
+        "Macmillan's Golden Treasury",
+        "Penguin Classics"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Romesh Chunder Dutt's English verse condensations of the Ramayana and Mahabharata were included in J. M. Dent's Everyman's Library.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-22",
+      "question": "How did Romesh Chunder Dutt bridge the gaps between the selected verse episodes in his condensed Mahabharata and Ramayana?",
+      "options": [
+        "By adding dramatic choral odes in unrhymed blank verse",
+        "By inserting linking prose passages between the rhymed couplets",
+        "By supplying Sanskrit footnotes and marginal glosses alone",
+        "By framing the narratives as letters to an English reader"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dutt translated key narrative episodes in Locksley Hall couplets and joined the parts of each epic together with concise prose links.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-23",
+      "question": "Which literary society in Bengal elected Romesh Chunder Dutt its first president in 1894, with Rabindranath Tagore and Navinchandra Sen as vice-presidents?",
+      "options": [
+        "The Academic Association",
+        "The Asiatic Society of Bengal",
+        "Bangiya Sahitya Parishad",
+        "The Calcutta Literary Society"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Romesh Chunder Dutt served as the first president of the Bangiya Sahitya Parishad in 1894 alongside vice-presidents Rabindranath Tagore and Navinchandra Sen.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Romesh_Chunder_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-24",
+      "question": "Which late-Victorian London poetic circle, including Lionel Johnson and Ernest Dowson, befriended Manmohan Ghose during his years in England?",
+      "options": [
+        "The Georgian Poets",
+        "The Pre-Raphaelite Brotherhood",
+        "The Bloomsbury Group",
+        "The Rhymers' Club"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In London Manmohan Ghose moved among members of the Rhymers' Club such as Lionel Johnson and Ernest Dowson, alongside his friend Laurence Binyon.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "manmohan-ghose",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Manmohan_Ghose"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-25",
+      "question": "Who helped Manmohan Ghose's daughter edit his posthumous collection Songs of Love and Death (1926) in London?",
+      "options": [
+        "Laurence Binyon",
+        "Edmund Gosse",
+        "Arthur Symons",
+        "W. B. Yeats"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After Manmohan Ghose died in Calcutta in 1924, his daughter travelled to London where Laurence Binyon helped her edit Songs of Love and Death (1926).",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "manmohan-ghose",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Manmohan_Ghose"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-26",
+      "question": "Which statements about Romesh Chunder Dutt's career and writings are true?\nI. He was the first Indian to attain the rank of divisional commissioner in the ICS.\nII. His The Literature of Bengal traced eight centuries of Bengali literary progress from Jayadeva onward.\nIII. His 1909 English historical romance The Slave Girl of Agra was based on his Bengali novel Madhavikankan.",
+      "options": [
+        "I and II only",
+        "I, II and III",
+        "II and III only",
+        "I and III only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dutt became the first Indian divisional commissioner, surveyed Bengali literature from Jayadeva in The Literature of Bengal, and adapted Madhavikankan as The Slave Girl of Agra (1909).",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Romesh_Chunder_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-27",
+      "question": "Consider the following statements about Manmohan Ghose:\nI. He was educated at Manchester Grammar School, St Paul's School, and Christ Church, Oxford.\nII. After returning to India in 1893, he taught English literature at colleges including Dacca College and Presidency College, Calcutta.\nIII. Like his brother Sri Aurobindo, he joined revolutionary politics in Bengal and settled in Pondicherry.",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Manmohan Ghose studied at St Paul's and Christ Church, Oxford and taught English in Bengal, but remained a lyric poet and teacher rather than a revolutionary or yogi.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "manmohan-ghose",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Manmohan_Ghose"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-28",
+      "question": "Which statements about lesser-known narrative poets of the 1857–1920 period are correct?\nI. Nabokissen Ghose (1837–1918) wrote English verse under the pen name Ram Sharma.\nII. Nagesh Wishwanath Pai authored The Angel of Misfortune (1904), a ten-book blank-verse romance on King Vikrama.\nIII. Both poets abandoned Indian mythological themes in favour of French translations.",
+      "options": [
+        "I, II and III",
+        "I and III only",
+        "II and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Nabokissen Ghose wrote as Ram Sharma (Shiva Ratri, Daksha Yagna) and N. W. Pai wrote the ten-book Indian romance The Angel of Misfortune (1904), both drawing on Indian subjects.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-29",
+      "question": "Match each work in List I with its author in List II:\nList I\nA. The Angel of Misfortune\nB. Shiva Ratri and Daksha Yagna\nC. The Economic History of India\nD. Songs of Love and Death\n\nList II\n1. Manmohan Ghose\n2. Romesh Chunder Dutt\n3. Nagesh Wishwanath Pai\n4. Nabokissen Ghose (Ram Sharma)",
+      "options": [
+        "A-3, B-4, C-2, D-1",
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-2, C-4, D-1",
+        "A-1, B-4, C-2, D-3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Pai wrote The Angel of Misfortune, Ram Sharma (Nabokissen Ghose) wrote Shiva Ratri, R. C. Dutt wrote The Economic History of India, and Manmohan Ghose wrote Songs of Love and Death.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-30",
+      "question": "Arrange the following works by Romesh Chunder Dutt in chronological order of publication:\nI. The Peasantry of Bengal\nII. Lays of Ancient India\nIII. Mahabharata (condensed English verse)\nIV. The Slave Girl of Agra",
+      "options": [
+        "I, III, II, IV",
+        "I, II, III, IV",
+        "II, I, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Peasantry of Bengal appeared in 1874, Lays of Ancient India in 1894, the condensed Mahabharata in 1898, and The Slave Girl of Agra in 1909.",
+      "topic": "rc-dutt-and-manmohan",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Romesh_Chunder_Dutt"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-31",
+      "question": "Which secret nationalist society did Sri Aurobindo join in England in 1891 while studying at Cambridge?",
+      "options": [
+        "Abhinav Bharat",
+        "Anushilan Samiti",
+        "Lotus and Dagger",
+        "Jugantar"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 1891 at Cambridge, Sri Aurobindo began learning Bengali and joined a secret student society named 'Lotus and Dagger' pledged to India's freedom.",
+      "topic": "sri-aurobindo",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-32",
+      "question": "Which educational institution in Calcutta appointed Sri Aurobindo as its first principal in 1906?",
+      "options": [
+        "Hindu College",
+        "Presidency College",
+        "Scottish Church College",
+        "The National College (later Jadavpur University)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In 1906 Sri Aurobindo became the first principal of the National College in Calcutta, which evolved into Jadavpur University.",
+      "topic": "sri-aurobindo",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-33",
+      "question": "What term did Sri Aurobindo use for the poetic quality he sought in Savitri, expressing direct vision from 'Overhead' planes of consciousness?",
+      "options": [
+        "Mantric poetry",
+        "Confessional poetry",
+        "Imagist verse",
+        "Metaphysical conceit"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sri Aurobindo conceived Savitri as an experiment in 'mantric' poetry arising from intuitive 'Overhead' planes beyond the ordinary mind.",
+      "topic": "sri-aurobindo",
+      "topicId": "savitri",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Savitri:_A_Legend_and_a_Symbol"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-34",
+      "question": "In Sri Aurobindo's symbolic reading of Savitri, what does the Sanskrit name 'Satyavan' signify?",
+      "options": [
+        "The conqueror of Time",
+        "One who carries the Truth",
+        "The guardian of the Forest",
+        "The seeker of Renunciation"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Sri Aurobindo derived Satyavan from Sanskrit satya-van ('one who carries the Truth'), representing the divine soul descending into earthly darkness.",
+      "topic": "sri-aurobindo",
+      "topicId": "savitri",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Savitri:_A_Legend_and_a_Symbol"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-35",
+      "question": "In the structural division of Sri Aurobindo's Savitri, what is the primary focus of Part One (Books I–III)?",
+      "options": [
+        "The childhood of Satyavan in the hermitage",
+        "Savitri's debate with Yama, God of Death",
+        "The Yoga of King Aswapati",
+        "The coronation of Dyumatsena"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Part One (Books I–III) centres on the spiritual quest and Yoga of King Aswapati, while Parts Two and Three follow Savitri, Satyavan, and the confrontation with Yama.",
+      "topic": "sri-aurobindo",
+      "topicId": "savitri",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Savitri:_A_Legend_and_a_Symbol"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-36",
+      "question": "Which statements about Sri Aurobindo's political and journalistic phase (1893–1910) are correct?\nI. While at Baroda, he contributed political articles to Indu Prakash.\nII. At the 1907 Surat Congress session, he stood with Bal Gangadhar Tilak and the extremist wing.\nIII. He presided over the 1906 Calcutta Congress session in place of Dadabhai Naoroji.",
+      "options": [
+        "I, II and III",
+        "I and III only",
+        "II and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Aurobindo wrote for Indu Prakash and sided with Tilak at Surat (1907), whereas Dadabhai Naoroji presided over the 1906 Calcutta Congress.",
+      "topic": "sri-aurobindo",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-37",
+      "question": "Consider the following statements about Sri Aurobindo's epic Savitri:\nI. Its earliest manuscript draft dates back to 1916, with major expansion into a spiritual epic beginning around 1930.\nII. It is written in blank verse shaped into self-sufficient blocks of cadence rather than irregular modernist free verse.\nIII. It was completely abandoned in 1921 when the journal Arya ceased publication.",
+      "options": [
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Beginning in 1916 and expanding after 1930, Sri Aurobindo revised Savitri continuously in regular, mantric blank verse until 1950.",
+      "topic": "sri-aurobindo",
+      "topicId": "savitri",
+      "periodId": "iwe-poetry",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Savitri:_A_Legend_and_a_Symbol"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-38",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): K. R. Srinivasa Iyengar called Sri Aurobindo the most outstanding Indo-Anglian writer.\nReason (R): Sri Aurobindo produced a vast English corpus spanning narrative verse, poetic drama, philosophical treatises, and the epic Savitri.",
+      "options": [
+        "Both A and R are true, but R does not explain A",
+        "Both A and R are true, and R correctly explains A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Iyengar singled out Sri Aurobindo for his unmatched range across poetry (Urvasie, Savitri), drama (Perseus the Deliverer), and philosophy (The Life Divine, Essays on the Gita).",
+      "topic": "sri-aurobindo",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-early-growth/#literature-in-this-period"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-39",
+      "question": "Match each work by Sri Aurobindo in List I with its genre or focus in List II:\nList I\nA. Urvasie\nB. Perseus the Deliverer\nC. The Synthesis of Yoga\nD. Savitri\n\nList II\n1. Blank-verse spiritual epic\n2. Narrative poem\n3. Poetic drama\n4. Treatise on methods of Integral Yoga",
+      "options": [
+        "A-2, B-1, C-4, D-3",
+        "A-3, B-2, C-4, D-1",
+        "A-2, B-3, C-4, D-1",
+        "A-4, B-3, C-2, D-1"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Urvasie is a narrative poem, Perseus the Deliverer is a play, The Synthesis of Yoga outlines Integral Yoga practice, and Savitri is a blank-verse epic.",
+      "topic": "sri-aurobindo",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-40",
+      "question": "Arrange these milestones in Sri Aurobindo's life and literary career in chronological order:\nI. Enrolment at King's College, Cambridge\nII. Arrest in the Alipore Bomb Case\nIII. Launch of the philosophical review Arya\nIV. Founding of the Sri Aurobindo Ashram with Mirra Alfassa",
+      "options": [
+        "I, II, IV, III",
+        "I, III, II, IV",
+        "II, I, III, IV",
+        "I, II, III, IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Aurobindo entered Cambridge in 1890, was arrested in the Alipore case in 1908, launched Arya in 1914, and founded the Ashram in 1926.",
+      "topic": "sri-aurobindo",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-41",
+      "question": "Whose state scholarship enabled Sarojini Naidu to study at King's College, London and Girton College, Cambridge from 1895 to 1898?",
+      "options": [
+        "The Nizam of Hyderabad",
+        "The Maharaja of Baroda",
+        "The Raja of Mysore",
+        "The Viceroy's Educational Trust"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sarojini Naidu studied in London and Cambridge between 1895 and 1898 on a state scholarship granted by the Nizam of Hyderabad.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "sarojini-naidu",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sarojini_Naidu"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-42",
+      "question": "Which phrase did the Decadent critic Arthur Symons apply to Sarojini Naidu's intense sensory lyricism in The Golden Threshold?",
+      "options": [
+        "Art for art's sake",
+        "Agony of sensation",
+        "Objective correlative",
+        "Negative capability"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Arthur Symons characterized Sarojini Naidu's heightened sensory style in The Golden Threshold through the phrase 'agony of sensation'.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "the-golden-threshold",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Golden_Threshold"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-43",
+      "question": "Who translated Rabindranath Tagore's Bengali novel Ghare-Baire into English as The Home and the World (1919) with the author's input?",
+      "options": [
+        "W. B. Yeats",
+        "Satyendranath Tagore",
+        "Surendranath Tagore",
+        "C. F. Andrews"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Tagore's nephew Surendranath Tagore translated Ghare-Baire into English as The Home and the World in 1919 with Rabindranath's input.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "the-home-and-the-world",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Home_and_the_World"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-44",
+      "question": "In Tagore's The Home and the World, which three central characters embody the clash between ethical humanism, ardent swadeshi nationalism, and domestic tradition?",
+      "options": [
+        "Amal, Sudha, and Madhav",
+        "Gora, Binoy, and Sucharita",
+        "Ramesh, Hemnalini, and Kamala",
+        "Nikhil, Sandip, and Bimala"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The novel dramatizes Bimala caught between her humane, principled husband Nikhil and the fiery nationalist orator Sandip.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "the-home-and-the-world",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/The_Home_and_the_World"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-45",
+      "question": "Under which fictitious seventeenth-century Vaishnava poet's pseudonym did the sixteen-year-old Rabindranath Tagore publish his early Maithili-style lyrics?",
+      "options": [
+        "Bhanusimha",
+        "Ram Sharma",
+        "Chandidasa",
+        "Kavi Kokil"
+      ],
+      "correct_option_id": 0,
+      "explanation": "At sixteen Tagore published poems in the style of Vidyapati under the pseudonym Bhanusimha ('Sun Lion'), which scholars initially mistook for rediscovered classics.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "rabindranath-tagore",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Rabindranath_Tagore"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-46",
+      "question": "Which statements about the 1912 English edition of Tagore's Gitanjali (Song Offerings) are correct?\nI. Its motto, 'I am here to sing thee songs' (Song XV), reflects its central devotional theme drawn from medieval Indian lyrics.\nII. Its English translations draw poems not only from the Bengali Gitanjali but also from volumes such as Gitimalya, Naivedya, and Kheya.\nIII. Tagore translated every Bengali poem literally word-for-word without altering or fusing originals.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Gitanjali's devotional motto is Song XV and it draws from Bengali volumes like Gitimalya, Naivedya, and Kheya, using free translations that even fuse two Naivedya poems into Song 95.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "gitanjali",
+      "periodId": "iwe-poetry",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Gitanjali"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-47",
+      "question": "Consider the following statements about Sarojini Naidu's political and literary life:\nI. She returned her Kaisar-i-Hind Medal in protest against the 1919 Jallianwala Bagh massacre.\nII. She co-founded the Women's Indian Association in 1917 and advocated women's franchise in London.\nIII. She became India's first woman Governor in 1947, serving in the United Provinces until 1949.",
+      "options": [
+        "II and III only",
+        "I and II only",
+        "I, II and III",
+        "I and III only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sarojini Naidu returned her Kaisar-i-Hind Medal after Jallianwala Bagh, helped establish the Women's Indian Association (1917), and served as Governor of the United Provinces (1947–1949).",
+      "topic": "sarojini-and-tagore",
+      "topicId": "sarojini-naidu",
+      "periodId": "iwe-poetry",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Sarojini_Naidu"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-48",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): In The Home and the World, Tagore warns against aggressive, illusion-driven nationalism.\nReason (R): Through Nikhil's refusal to coerce villagers and Sandip's self-serving rhetoric, the novel exposes how militant patriotism can harm truth and ordinary people.",
+      "options": [
+        "A is false, but R is true",
+        "Both A and R are true, but R does not explain A",
+        "A is true, but R is false",
+        "Both A and R are true, and R correctly explains A"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Tagore contrasts Nikhil's question 'Can force prevail against Truth?' with Sandip's cult of power to critique destructive nationalism.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "the-home-and-the-world",
+      "periodId": "iwe-poetry",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/The_Home_and_the_World"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-49",
+      "question": "Match each Sarojini Naidu publication in List I with its year of publication in List II:\nList I\nA. The Golden Threshold\nB. The Bird of Time\nC. The Broken Wing\nD. The Feather of the Dawn\n\nList II\n1. 1912\n2. 1961\n3. 1905\n4. 1917",
+      "options": [
+        "A-1, B-3, C-4, D-2",
+        "A-3, B-1, C-4, D-2",
+        "A-3, B-4, C-1, D-2",
+        "A-3, B-1, C-2, D-4"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Golden Threshold appeared in 1905, The Bird of Time in 1912, The Broken Wing in 1917, and the posthumous The Feather of the Dawn in 1961.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "sarojini-naidu",
+      "periodId": "iwe-poetry",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Sarojini_Naidu"
+    },
+    {
+      "id": "indian-english-early-growth-set-1-m-50",
+      "question": "Arrange the following works and events in Rabindranath Tagore's career in chronological order:\nI. Founding of the Santiniketan ashram school\nII. English publication of Gitanjali: Song Offerings\nIII. Award of the Nobel Prize in Literature\nIV. English publication of The Home and the World",
+      "options": [
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Tagore founded Santiniketan in 1901, published the English Gitanjali in 1912, won the Nobel Prize in 1913, and saw The Home and the World in English in 1919.",
+      "topic": "sarojini-and-tagore",
+      "topicId": "rabindranath-tagore",
+      "periodId": "iwe-poetry",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Rabindranath_Tagore"
+    }
+  ]
+}
