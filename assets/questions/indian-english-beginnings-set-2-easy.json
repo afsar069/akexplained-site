@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-beginnings-set-2",
+  "rev": 1,
+  "age": "indian-english-beginnings",
+  "ageName": "Indian English: Beginnings to 1857",
+  "setNumber": 2,
+  "setName": "Reform, colleges and the press",
+  "notes": "/notes/indian-english-beginnings/",
+  "notesTitle": "Indian English: Beginnings to 1857 — the full notes",
+  "topics": {
+    "bentinck-and-sati": "Bentinck & Sati Regulation",
+    "hindu-college-and-yb": "Hindu College & Young Bengal",
+    "brahmo-samaj": "Brahmo Samaj & Reform",
+    "press-and-journals": "Early Press & Journals",
+    "wood-and-universities": "Dispatch of 1854 & 1857 Univs."
+  },
+  "topicRead": {},
+  "level": "easy",
+  "levelName": "Easy",
+  "levelNote": "Core dates, reformers, colleges, newspapers, and 1854–1857 education milestones.",
+  "questions": [
+    {
+      "id": "indian-english-beginnings-set-2-e-01",
+      "question": "On which exact date did Lord William Bentinck issue Regulation XVII declaring sati illegal in Bengal?",
+      "options": [
+        "4 December 1829",
+        "20 August 1828",
+        "7 March 1835",
+        "19 July 1854"
+      ],
+      "correct_option_id": 0,
+      "explanation": "On Sunday morning, 4 December 1829, Lord William Bentinck issued Regulation XVII outlawing sati in Bengal and making it punishable in criminal courts.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Sati_Regulation,_1829"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-02",
+      "question": "By which regulation number was the 1829 Bengal Sati Regulation officially designated?",
+      "options": [
+        "Regulation IX",
+        "Regulation XVII",
+        "Regulation IV",
+        "Regulation XII"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Lord William Bentinck promulgated the prohibition of sati in Bengal on 4 December 1829 as Regulation XVII.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-03",
+      "question": "Which Baptist missionary skipped Sunday church to translate Regulation XVII into Bengali by evening so no more widows would die?",
+      "options": [
+        "Joshua Marshman",
+        "William Ward",
+        "William Carey",
+        "Alexander Duff"
+      ],
+      "correct_option_id": 2,
+      "explanation": "William Carey immediately set aside Sunday church to translate Regulation XVII into Bengali the same day, warning that even an hour's delay could cost lives.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-04",
+      "question": "On which date was the 1829 prohibition of sati extended to the Madras and Bombay presidencies?",
+      "options": [
+        "4 December 1829",
+        "20 March 1835",
+        "24 January 1857",
+        "2 February 1830"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Less than two months after Bengal's ban, the prohibition of sati was extended to Madras and Bombay on 2 February 1830.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-05",
+      "question": "Which conservative Calcutta association formally challenged Lord William Bentinck's 1829 ban on sati?",
+      "options": [
+        "Dharma Sabha",
+        "Brahmo Sabha",
+        "Academic Association",
+        "Asiatic Society"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The orthodox Dharma Sabha challenged the 1829 Bengal Sati Regulation, taking its appeal all the way to the Privy Council in London.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Lord_William_Bentinck"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-06",
+      "question": "Which judicial body in Britain ultimately upheld Bentinck's ban on sati by a 4-to-3 vote?",
+      "options": [
+        "The House of Commons",
+        "The Privy Council",
+        "The Supreme Court at Fort William",
+        "The Court of Directors"
+      ],
+      "correct_option_id": 1,
+      "explanation": "When orthodox opponents appealed the ban, the Privy Council in London upheld Bentinck's law with four of its seven councillors supporting it.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Sati_Regulation,_1829"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-07",
+      "question": "Which spiritual leader preached against sati in Gujarat with the support of Bombay Governor Sir John Malcolm?",
+      "options": [
+        "Swami Anand",
+        "Keshub Chandra Sen",
+        "Sahajanand Swami",
+        "Debendranath Tagore"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sahajanand Swami, founder of the Swaminarayan sect, preached against sati in Gujarat, arguing it had no Vedic sanction.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-08",
+      "question": "To which earlier Governor-General had the Serampore Trio presented an anti-sati address after William Carey witnessed a widow-burning in 1799?",
+      "options": [
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "Lord Dalhousie",
+        "Lord Wellesley"
+      ],
+      "correct_option_id": 3,
+      "explanation": "After Carey witnessed sati in 1799, the Serampore Trio published essays condemning it and submitted an address against it to Governor-General Lord Wellesley.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-09",
+      "question": "Which modern Indian parliamentary statute formally repealed and replaced the 1829 Bengal Sati Regulation?",
+      "options": [
+        "Sati (Prevention) Act, 1987",
+        "Hindu Marriage Act, 1955",
+        "Indian Penal Code, 1860",
+        "Government of India Act, 1935"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The colonial Bengal Sati Regulation of 1829 remained on the books until it was superseded by the Sati (Prevention) Act, 1987.",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Sati_Regulation,_1829"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-10",
+      "question": "Arrange these anti-sati milestones chronologically:\n1. Regulation XVII issued in Bengal\n2. William Carey first witnesses sati\n3. Ban extended to Madras and Bombay\n4. Lord William Bentinck takes office as Governor-General\nWhich sequence is correct?",
+      "options": [
+        "2, 1, 4, 3",
+        "2, 4, 1, 3",
+        "4, 2, 1, 3",
+        "2, 4, 3, 1"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Carey witnessed sati in 1799 (2), Bentinck took office in 1828 (4), Regulation XVII passed on 4 December 1829 (1), and it reached Madras and Bombay in February 1830 (3).",
+      "topic": "bentinck-and-sati",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Sati_(practice)"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-11",
+      "question": "What was the original occupation of Scottish philanthropist David Hare, who helped establish Hindu College in Calcutta?",
+      "options": [
+        "Supreme Court judge",
+        "Baptist missionary",
+        "Watchmaker",
+        "Army surgeon"
+      ],
+      "correct_option_id": 2,
+      "explanation": "David Hare was a Scottish watchmaker and philanthropist in Bengal who founded Hare School and helped establish Hindu College.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/List_of_Kolkata_Presidencians"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-12",
+      "question": "Which conservative Calcutta Hindu scholar also served among the founders of Hindu College alongside reformers?",
+      "options": [
+        "Dwarkanath Tagore",
+        "Ramgopal Ghosh",
+        "Krishna Mohan Banerjee",
+        "Radhakanta Deb"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Radhakanta Deb, a prominent scholar and leader of conservative Calcutta Hindu society, was one of the founders of Hindu College.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/List_of_Kolkata_Presidencians"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-13",
+      "question": "In which Calcutta neighbourhood did Derozio's Academic Association settle after its founding in 1828?",
+      "options": [
+        "Maniktala",
+        "Radha Bazar",
+        "Park Street",
+        "Serampore"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Established in 1828 under Henry Derozio's guidance, the Academic Association settled down in Maniktala.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-14",
+      "question": "Who served as president of the Academic Association founded by Hindu College students in 1828?",
+      "options": [
+        "Raja Rammohan Roy",
+        "Henry Louis Vivian Derozio",
+        "David Hare",
+        "Sir Edward Hyde East"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Henry Louis Vivian Derozio served as president of the Academic Association, with his student Uma Charan Basu acting as secretary.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-15",
+      "question": "Which Young Bengal student served as secretary of the Academic Association under Derozio?",
+      "options": [
+        "Ramgopal Ghosh",
+        "Radhanath Sikdar",
+        "Uma Charan Basu",
+        "Peary Chand Mitra"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Derozio's student Uma Charan Basu served as secretary of the Academic Association.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-16",
+      "question": "Approximately how many members did Young Bengal's Society for the Acquisition of General Knowledge have by 1843?",
+      "options": [
+        "Thirty-seven",
+        "One hundred",
+        "Fifty",
+        "Two hundred"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Founded on 20 February 1838, the Society for the Acquisition of General Knowledge had grown to 200 members by 1843.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-17",
+      "question": "Which Young Bengal radical famously refused to swear by holy Ganges water and left his orthodox family home?",
+      "options": [
+        "Rasik Krishna Mallick",
+        "Tarachand Chakraborti",
+        "Hara Chandra Ghosh",
+        "Sib Chandra Deb"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Rasik Krishna Mallick (1810–1858), a principal speaker at the Academic Association, refused to swear by Ganges water and left his orthodox home.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-18",
+      "question": "Which Young Bengal figure donated the site for Bethune College for women in Calcutta?",
+      "options": [
+        "Ramtanu Lahiri",
+        "Dakshinaranjan Mukherjee",
+        "Radhanath Sikdar",
+        "Uma Charan Basu"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Dakshinaranjan Mukherjee (1818–1887), a principal speaker of the Academic Association, donated the site for Bethune College for women.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-19",
+      "question": "Which Young Bengal alumnus helped John Elliot Drinkwater Bethune establish his girls' school in Calcutta and later opened R. G. Ghose & Co.?",
+      "options": [
+        "Krishna Mohan Banerjee",
+        "Rasik Krishna Mallick",
+        "Ramgopal Ghosh",
+        "Hara Chandra Ghosh"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Ramgopal Ghosh joined Hindu College in 1824 under Derozio, founded R. G. Ghose & Co. in 1846, and assisted J. E. D. Bethune with his girls' school.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-20",
+      "question": "Evaluate these statements about the Academic Association (1828):\nI. Both Britons and Indians took part in its debates on religion and philosophy.\nII. Its discussions helped spark the orthodox backlash that forced Derozio out of Hindu College in 1831.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both Britons and Indians joined the Academic Association's debates on religion and philosophy, and orthodox reaction led to Derozio's 1831 resignation.",
+      "topic": "hindu-college-and-yb",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-21",
+      "question": "On which exact date was the Brahmo Sabha (Brahmo Samaj) founded in Calcutta?",
+      "options": [
+        "20 August 1828",
+        "4 December 1829",
+        "22 May 1772",
+        "20 February 1838"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Brahmo Sabha (Brahmo Samaj) was founded in Calcutta on 20 August 1828.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-22",
+      "question": "Which wealthy Bengali entrepreneur co-founded the Brahmo Samaj alongside Raja Rammohan Roy in 1828?",
+      "options": [
+        "Radhakanta Deb",
+        "Dwarkanath Tagore",
+        "Ramgopal Ghosh",
+        "David Hare"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Raja Rammohan Roy and Dwarkanath Tagore co-founded the Brahmo Samaj on 20 August 1828 in Calcutta.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-23",
+      "question": "Who led the revival of the Brahmo Samaj after its brief eclipse following Rammohan Roy's death, merging it with the Tattwabodhini Sabha?",
+      "options": [
+        "Keshub Chandra Sen",
+        "Henry Derozio",
+        "Debendranath Tagore",
+        "Ishwar Chandra Vidyasagar"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Debendranath Tagore revitalized the Brahmo Samaj during the Tattwabodhini period, merging it with the Tattwabodhini Sabha.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-24",
+      "question": "What is the name of the core scripture of the reformist assembly founded by Rammohan Roy in 1828?",
+      "options": [
+        "Sadhana",
+        "Vedanta Sara",
+        "Samadarshi",
+        "Brahmo Dharma"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The central scriptural text associated with the Brahmo Samaj is Brahmo Dharma.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-25",
+      "question": "Which premier Brahmo Bengali periodical featured many essays by Rajnarayan Basu in the nineteenth century?",
+      "options": [
+        "Tattwabodhini Patrika",
+        "Hindu Intelligencer",
+        "Bengal Gazette",
+        "Gyananashun"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Rajnarayan Basu wrote frequently for the Tattwabodhini Patrika, the premier Bengali journal of the Brahmo movement.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Rajnarayan_Basu"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-26",
+      "question": "What stance did all branches of the Brahmo Samaj take toward worshipping multiple deities and images?",
+      "options": [
+        "They endorsed temple idolatry for festivals.",
+        "They denounced both polytheism and idolatry.",
+        "They restricted idolatry to rural villages.",
+        "They worshipped avatars instead of one God."
+      ],
+      "correct_option_id": 1,
+      "explanation": "All offshoots of the Brahmo Samaj shared a monotheistic theology denouncing polytheism, avatars, and idol-worship.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-27",
+      "question": "Which controversial marriage event triggered the second secession inside the Brahmo Samaj involving Keshub Chandra Sen?",
+      "options": [
+        "The Calcutta marriage",
+        "The Serampore marriage",
+        "The Coochbehar marriage",
+        "The Burdwan marriage"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Tensions between Keshub Chandra Sen and younger 'Samadarshi' Brahmos came to a head over the Coochbehar marriage, causing the second secession.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-28",
+      "question": "Which former Young Bengal member became a prominent Brahmo Samaj leader in Konnagar?",
+      "options": [
+        "Rasik Krishna Mallick",
+        "Krishna Mohan Banerjee",
+        "Radhanath Sikdar",
+        "Sib Chandra Deb"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sib Chandra Deb (1811–1890), an organizer of the Academic Association, became a prominent Brahmo Samaj leader of Konnagar.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-29",
+      "question": "Which prominent early member bridged both the Brahmo Sabha and the Young Bengal group?",
+      "options": [
+        "Tarachand Chakraborti",
+        "Sir William Jones",
+        "William Carey",
+        "Charles Wilkins"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Tarachand Chakraborti (1805–1855) was prominent in both Rammohan Roy's Brahmo Sabha and Derozio's Young Bengal circle.",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Young_Bengal"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-30",
+      "question": "Match each figure with their role in the Brahmo movement:\n1. Raja Rammohan Roy - (a) Led the Tattwabodhini-era revival\n2. Dwarkanath Tagore - (b) Co-founder and moderator in 1828\n3. Debendranath Tagore - (c) Co-founder alongside Rammohan Roy\nWhich pairing is correct?",
+      "options": [
+        "1-(b), 2-(a), 3-(c)",
+        "1-(b), 2-(c), 3-(a)",
+        "1-(c), 2-(b), 3-(a)",
+        "1-(a), 2-(c), 3-(b)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Rammohan Roy was founder and moderator (b), Dwarkanath Tagore was co-founder (c), and Debendranath Tagore led the later Tattwabodhini revival (a).",
+      "topic": "brahmo-samaj",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Brahmo_Samaj"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-31",
+      "question": "Which acting Governor-General repealed the 1823 Licensing Regulations in 1835 and became known as the 'Liberator of the Indian Press'?",
+      "options": [
+        "Lord William Bentinck",
+        "Lord Auckland",
+        "Sir Charles Metcalfe",
+        "Lord Dalhousie"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Serving as acting Governor-General from March 1835 to March 1836, Sir Charles Metcalfe repealed the 1823 Licensing Regulations and earned the title 'Liberator of Indian Press'.",
+      "topic": "press-and-journals",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-32",
+      "question": "Which restrictive press law from 1823 was repealed by Sir Charles Metcalfe during his 1835–1836 tenure?",
+      "options": [
+        "The Vernacular Press Act",
+        "The Sati Regulation",
+        "The Charter Act",
+        "The Licensing Regulations"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sir Charles Metcalfe repealed the 1823 Licensing Regulations, freeing Indian and Anglo-Indian newspapers from prior licensing restraints.",
+      "topic": "press-and-journals",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/List_of_governors-general_of_India"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-33",
+      "question": "Which paper did Young Bengal leader Ramgopal Ghosh contribute to and edit before starting the Spectator and the Durpan?",
+      "options": [
+        "Gyananashun",
+        "Sambad Kaumudi",
+        "Hindu Intelligencer",
+        "Bengal Gazette"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Ramgopal Ghosh wrote for and edited Gyananashun, and after it closed he started the Spectator and later the Durpan.",
+      "topic": "press-and-journals",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-34",
+      "question": "Which newspaper did Henry Derozio found alongside serving as assistant editor for John Grant?",
+      "options": [
+        "The India Gazette",
+        "The Calcutta Gazette",
+        "The Madras Courier",
+        "The Hindu Intelligencer"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Besides assisting John Grant and contributing to periodicals, Derozio founded his own newspaper, the Calcutta Gazette.",
+      "topic": "press-and-journals",
+      "topicId": "henry-derozio",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Henry_Louis_Vivian_Derozio"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-35",
+      "question": "Whose social and intellectual outlook did Kasi Prasad Ghose's journal Hindu Intelligencer chiefly propagate?",
+      "options": [
+        "Orthodox London Whigs",
+        "Serampore Baptist missionaries",
+        "The Bengali bhadralok",
+        "Company military officers"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Edited by Hindu College graduate Kasi Prasad Ghose, the Hindu Intelligencer propagated the ideas of the Bengali bhadralok.",
+      "topic": "press-and-journals",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Kashiprasad_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-36",
+      "question": "Which phrase does Iyengar use to describe the precarious financial existence of most early Indian newspapers?",
+      "options": [
+        "A golden renaissance",
+        "A royal monopoly",
+        "A provincial syndicate",
+        "A hand-to-mouth life"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Iyengar observes that even after press restrictions eased in the 1830s, most Indian newspapers lived a 'hand-to-mouth life', short of funds, readers, and staff.",
+      "topic": "press-and-journals",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-37",
+      "question": "Which two later papers did Ramgopal Ghosh start after Gyananashun ceased publication?",
+      "options": [
+        "The Spectator and the Durpan",
+        "Sambad Kaumudi and Mirat-ul-Akhbar",
+        "Bengal Gazette and India Gazette",
+        "Tattwabodhini Patrika and Samadarshi"
+      ],
+      "correct_option_id": 0,
+      "explanation": "After Gyananashun closed, Ramgopal Ghosh launched the Spectator and later the Durpan.",
+      "topic": "press-and-journals",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-38",
+      "question": "In what language was Raja Rammohan Roy's newspaper Sambad Kaumudi published?",
+      "options": [
+        "Persian",
+        "Bengali",
+        "Sanskrit",
+        "Urdu"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Raja Rammohan Roy founded Sambad Kaumudi as a Bengali journal to reach local readers directly.",
+      "topic": "press-and-journals",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-beginnings/#the-world-of-this-period"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-39",
+      "question": "Which grandson of Brahmo essayist Rajnarayan Basu later inscribed a sonnet in tribute to him?",
+      "options": [
+        "Rabindranath Tagore",
+        "Michael Madhusudan Dutt",
+        "Sri Aurobindo",
+        "Manmohan Ghose"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Rajnarayan Basu, regular contributor to Tattwabodhini Patrika, was the maternal grandfather of Sri Aurobindo, who wrote a tribute sonnet to him.",
+      "topic": "press-and-journals",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Rajnarayan_Basu"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-40",
+      "question": "Match each journal with its associated editor or writer:\n1. Gyananashun - (a) Rajnarayan Basu\n2. Tattwabodhini Patrika - (b) Kasi Prasad Ghose\n3. Hindu Intelligencer - (c) Raja Rammohan Roy\n4. Sambad Kaumudi - (d) Ramgopal Ghosh\nWhich pairing is correct?",
+      "options": [
+        "1-(d), 2-(b), 3-(a), 4-(c)",
+        "1-(a), 2-(d), 3-(b), 4-(c)",
+        "1-(d), 2-(a), 3-(c), 4-(b)",
+        "1-(d), 2-(a), 3-(b), 4-(c)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Ramgopal Ghosh edited Gyananashun (d), Rajnarayan Basu wrote for Tattwabodhini Patrika (a), Kasi Prasad Ghose edited Hindu Intelligencer (b), and Rammohan Roy founded Sambad Kaumudi (c).",
+      "topic": "press-and-journals",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Ramgopal_Ghosh"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-41",
+      "question": "On which exact date was Sir Charles Wood's famous Despatch on Indian education issued?",
+      "options": [
+        "19 July 1854",
+        "7 March 1835",
+        "24 January 1857",
+        "4 December 1829"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sir Charles Wood, President of the Board of Control, issued his famous educational despatch on 19 July 1854.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-42",
+      "question": "What honorific title is commonly given to Wood's Despatch of 1854 in educational history?",
+      "options": [
+        "The Charter of Liberty",
+        "The Magna Carta of Indian education",
+        "The Calcutta Code",
+        "The Orientalist Manifesto"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Wood's Despatch of 1854 is widely known as the 'Magna Carta of Indian education' for outlining a complete primary-to-university system.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Ishwar_Chandra_Vidyasagar"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-43",
+      "question": "To which Governor-General of India did Sir Charles Wood send his 1854 educational despatch?",
+      "options": [
+        "Lord William Bentinck",
+        "Lord Canning",
+        "Lord Dalhousie",
+        "Lord Auckland"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Sir Charles Wood, President of the Board of Control, sent his 1854 despatch to Governor-General Lord Dalhousie.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/University_of_Mumbai"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-44",
+      "question": "On the model of which British university were the three 1857 Indian universities designed under Wood's Despatch?",
+      "options": [
+        "University of Oxford",
+        "University of Cambridge",
+        "University of Edinburgh",
+        "University of London"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Wood's Despatch recommended establishing universities at Calcutta, Bombay, and Madras on the model of the University of London.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-45",
+      "question": "On which exact date was the University of Calcutta established in 1857?",
+      "options": [
+        "24 January 1857",
+        "19 July 1854",
+        "1 November 1858",
+        "20 August 1857"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The University of Calcutta was established on 24 January 1857 as one of the three presidency universities recommended by Wood's Despatch.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-46",
+      "question": "What official post did Sir Charles Wood hold in Britain when he authored the 1854 Despatch?",
+      "options": [
+        "Prime Minister",
+        "President of the Board of Control",
+        "Governor-General of India",
+        "Archbishop of Canterbury"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Sir Charles Wood (later 1st Viscount Halifax) served as President of the Board of Control from December 1852 to March 1855.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Charles_Wood,_1st_Viscount_Halifax"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-47",
+      "question": "In which year was the Directorate of Public Instruction (provincial education department) established following Wood's Despatch?",
+      "options": [
+        "1835",
+        "1857",
+        "1855",
+        "1882"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Following Wood's 1854 recommendations, the Directorate of Public Instruction (education department) was set up in 1855.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-48",
+      "question": "Which two later nineteenth-century Indian universities were established in 1882 and 1887 along the path opened by Wood's Despatch?",
+      "options": [
+        "Delhi and Banaras",
+        "Patna and Lucknow",
+        "Mysore and Osmania",
+        "Punjab and Allahabad"
+      ],
+      "correct_option_id": 3,
+      "explanation": "After Calcutta, Bombay, and Madras (1857), the University of the Punjab (1882) and the University of Allahabad (1887) followed.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-49",
+      "question": "What primary academic function did the 1857 universities initially perform on the London model?",
+      "options": [
+        "Serving as examining and degree-granting bodies",
+        "Running primary village schools directly",
+        "Teaching exclusively in Sanskrit and Persian",
+        "Publishing daily English newspapers"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Modelled on the University of London, the 1857 universities initially did not run teaching programmes themselves, acting instead as examining and degree-granting bodies.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    },
+    {
+      "id": "indian-english-beginnings-set-2-e-50",
+      "question": "Evaluate these recommendations of Wood's Despatch (1854):\nI. Affiliated private schools should receive grants-in-aid.\nII. Government should support female education and teacher-training schools.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Wood's Despatch recommended grants-in-aid for affiliated private schools, support for women's education, and dedicated teacher-training schools.",
+      "topic": "wood-and-universities",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Wood%27s_despatch"
+    }
+  ]
+}
