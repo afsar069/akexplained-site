@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Reach and architecture, phases 1 and 2
+
+[Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. Screenshot review also corrected clipped search results. No production release.
+
 ## Admin free pass extensions
 
 [Feature code](https://github.com/afsar069/akexplained-site/commit/ea18fb691e1a8dea1c1aaf82b08be48a15419ebd) on `feature/admin-pass-extend`.

@@ -294,6 +294,7 @@
   {% if next.href %}<a class="sn next" href="{{ next.href }}"><span class="dir">{{ next.direction or "Next age" }} &rarr;</span><span class="ttl">{{ next.label or "Next article" }}</span></a>{% endif %}
 </nav>
 {% endif %}
+{% if page.url and page.url.indexOf("/notes/") == 0 %}<p><a href="/exams/net/syllabus/">Explore the UGC NET English syllabus and related reading</a></p>{% endif %}
 </article>
 
 {% if rail != false %}

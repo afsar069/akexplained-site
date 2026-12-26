@@ -182,6 +182,23 @@
   ];
 
   /* ---------- Search index: only pages that really exist ---------- */
+  function searchWords(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+      .replace(/\bugc *net\b/g, 'ugc net').replace(/\bpaper *(ii|2)\b/g, 'paper 2')
+      .replace(/\bpaper *(i|1)\b/g, 'paper 1').replace(/\b(pyq|mcq|test|question)s\b/g, '$1')
+      .replace(/\bshakespear(e)?\b/g, 'shakespeare');
+  }
+  const aliases = {
+    '/notes/romantic-age/': 'Wordsworth Keats Shelley Byron Coleridge',
+    '/notes/victorian-age/': 'Charles Dickens Tennyson George Eliot',
+    '/notes/modern-age/': 'Virginia Woolf James Joyce T S Eliot',
+    '/notes/ages/elizabethan/': 'William Shakespeare Marlowe drama',
+    '/notes/ages/age-of-chaucer/': 'Geoffrey Chaucer Canterbury Tales'
+  };
+  function searchRow(type, bg, name, href, keywords) {
+    const title = searchWords(name);
+    return { type, bg, name, href, title, hay: searchWords([title, aliases[href], keywords].join(' ')) };
+  }
   const searchIndex = [
     ['Age', '#0B5750', 'Old English (450\u20131066)', '/english-literature/#old-english'],
     ['Age', '#0B5750', 'Middle English (1066\u20131500)', '/english-literature/#middle-english'],
@@ -237,8 +254,15 @@
     ['Page', '#0F766E', 'Download', '/download/'],
     ['Page', '#0F766E', 'About AK Explained', '/about/'],
     ['Page', '#0F766E', 'Contact us', '/contact/'],
+    ['Exam', '#C2410C', 'UGC NET English Paper 2 syllabus', '/exams/net/syllabus/', 'JRF units paper 1'],
+    ['Quiz', '#B45309', 'UGC NET English PYQs', '/exams/net/english-pyqs/', 'JRF paper 2 previous year questions papers solved past free'],
+    ['Quiz', '#B45309', 'UGC NET English Paper 2 mock tests', '/exams/net/mock-tests/', 'JRF'],
+    ['Quiz', '#B45309', 'UGC NET Paper 1 PYQs', '/exams/net/paper-1-pyqs/', 'previous year questions papers'],
+    ['Quiz', '#B45309', 'UGC NET Paper 1 mock tests', '/exams/net/paper-1-mock-tests/'],
+    ['Quiz', '#B45309', 'UGC NET Paper 1 MCQs', '/exams/net/paper-1-mcqs/'],
+    ['Note', '#4A5A6A', 'Shakespeare and the Elizabethan Age', '/notes/ages/elizabethan/'],
   ].map(function (r) {
-    return { type: r[0], bg: r[1], name: r[2], href: r[3], hay: r[2].toLowerCase() };
+    return searchRow(...r);
   });
 
   /* Baaki notes articles khud se (owner, 2026-11-26). /assets/notes-search.json build ke
@@ -257,8 +281,10 @@
         rows.forEach(function (row) {
           if (!row || !row.u || !row.t || have[row.u]) return;
           have[row.u] = true;
-          searchIndex.push({ type: 'Note', bg: '#4A5A6A', name: row.t, href: row.u, hay: String(row.t).toLowerCase() });
+          searchIndex.push(searchRow('Note', '#4A5A6A', row.t, row.u));
         });
+        const field = document.getElementById('siteSearch');
+        if (field && field.getAttribute('aria-expanded') === 'true') field.dispatchEvent(new Event('input'));
       })
       .catch(function () { /* search pehle jaisa chalta rahe */ });
   })();
@@ -406,10 +432,15 @@
     function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
 
     input.addEventListener('input', function () {
-      const q = input.value.trim().toLowerCase();
+      const q = searchWords(input.value);
       if (q.length < 2) return close();
 
-      const hits = searchIndex.filter(function (r) { return r.hay.indexOf(q) !== -1; }).slice(0, 7);
+      const words = q.split(' ');
+      const rank = r => r.href === '/exams/net/' && /^(ugc )?net english$/.test(q) ? -1
+        : r.title === q ? 0 : r.title.startsWith(q) ? 1 : r.title.includes(q) ? 2 : 3;
+      const hits = searchIndex.filter(r => words.every(word =>
+        r.hay.split(' ').some(token => token.startsWith(word))))
+        .sort((a, b) => rank(a) - rank(b)).slice(0, 7);
       panel.innerHTML = hits.length
         ? hits.map(function (r) {
             return '<a href="' + r.href + '"><span class="tag" style="background:' + r.bg + '">' +

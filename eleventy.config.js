@@ -328,6 +328,7 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.on('eleventy.after', ({ dir, results }) => {
+    if (!process.env.ELEVENTY_RUN_MODE || process.env.ELEVENTY_RUN_MODE === 'build') require('./tools/check-discovery')(results);
     // Use the actual test pages for Last Result, including gated and custom
     // papers. Only public set identifiers and routes go into this index.
     const routes = Object.create(null);

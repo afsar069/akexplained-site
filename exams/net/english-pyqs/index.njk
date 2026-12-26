@@ -2,7 +2,7 @@
 layout: net-layout.njk
 title: UGC NET English PYQs
 eleventyComputed:
-  description: "Take real UGC-NET English papers from earlier years as an online test, with a clock and a full answer review. Most papers are free, and some need {% if paidLayer.live %}the All Access pass{% else %}a free login{% endif %}."
+  description: "Take real UGC-NET English papers from earlier years as an online test, with a clock and a full answer review. {{ passFree.netPyq.count }} free. Restricted papers need {% if paidLayer.live %}the All Access pass{% else %}a free login{% endif %}."
 crumb_label: English PYQs
 eyebrow: Previous-year question papers
 ---
@@ -14,16 +14,26 @@ eyebrow: Previous-year question papers
   <header class="net-pyq-intro">
     <div>
       <h2 id="net-pyq-title">Choose a paper</h2>
-      <p>Each paper opens as a real test, with one question at a time, a clock and a full review at the end. Most papers are free for everyone. {% if paidLayer.live %}A paper marked with a padlock needs the <a href="/pass/">All Access pass</a>.{% else %}A paper marked with a padlock needs a free login.{% endif %}</p>
+      <p>Each paper opens as a real test, with one question at a time, a clock and a full review at the end. Free without login: {{ passFree.netPyq.count }} of {{ netPyqPapers.length }} listed papers. {% if paidLayer.live %}A paper marked with a padlock needs the <a href="/pass/">All Access pass</a>.{% else %}A paper marked with a padlock needs a free login.{% endif %}</p>
     </div>
     <span class="net-pyq-total">{{ netPyqPapers.length }} paper{% if netPyqPapers.length != 1 %}s{% endif %}</span>
   </header>
 
+  <form class="paper-filters" hidden>
+    <label>Year <select name="year"><option value="">All years</option>
+      {% for group in netPyqYears %}<option>{{ group.year }}</option>{% endfor %}
+    </select></label>
+    <label>Access <select name="access"><option value="">All papers</option><option value="free">Free</option><option value="login">{{ 'Pass required' if paidLayer.live else 'Login required' }}</option></select></label>
+    <label>Year order <select name="order"><option value="asc">Oldest first</option><option value="desc">Newest first</option></select></label>
+    <button type="reset">Reset</button>
+    <output aria-live="polite"></output>
+  </form>
+  <script src="/assets/net-paper-filters.js" defer></script>
   <div class="net-pyq-years">
     {# Every year group is open by default so no paper is hidden on this reference page (owner, 2026-11-18:
        2012 stays on top, newer years below). The reader can still collapse a year with the summary. #}
     {% for group in netPyqYears %}
-    <details class="net-pyq-year" open>
+    <details class="net-pyq-year" data-year="{{ group.year }}" open>
       <summary>
         <span class="net-pyq-year-icon" aria-hidden="true"></span>
         <span class="net-pyq-year-name">{{ group.year }}</span>
@@ -39,7 +49,7 @@ eyebrow: Previous-year question papers
         </header>
         <ol class="net-pyq-grid">
           {% for paper in section.papers %}
-          <li>
+          <li data-access="{{ paper.access }}">
             {%- if paper.access == "login" %}
             <div class="net-pyq-card net-pyq-card-login" data-net-pyq-slot="{{ paper.setId }}" data-slot-state="{{ 'live' if paper.live else 'soon' }}" aria-label="{{ paper.title }}">
               <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>

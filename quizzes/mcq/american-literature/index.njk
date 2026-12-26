@@ -56,54 +56,54 @@ eleventyComputed:
 
     <div class="mcq-agegrid">
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="american-colonial" style="--mark:#7A5C3E">
+      <a class="mcq-agecard" {% if "american-colonial" in publicMcqAges %}data-public-age href="/quizzes/mcq/american-colonial/"{% else %}aria-disabled="true"{% endif %} data-age="american-colonial" style="--mark:#7A5C3E">
         <img class="mcq-pic" src="/assets/age-cards/american-colonial-painted.webp" srcset="/assets/age-cards/american-colonial-painted-240.webp 240w, /assets/age-cards/american-colonial-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>American Colonial and Early National</strong>
           <span class="mcq-years">1600&ndash;1830</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "american-colonial" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="american-renaissance" style="--mark:#4F6F52">
+      <a class="mcq-agecard" {% if "american-renaissance" in publicMcqAges %}data-public-age href="/quizzes/mcq/american-renaissance/"{% else %}aria-disabled="true"{% endif %} data-age="american-renaissance" style="--mark:#4F6F52">
         <img class="mcq-pic" src="/assets/age-cards/american-renaissance-painted.webp" srcset="/assets/age-cards/american-renaissance-painted-240.webp 240w, /assets/age-cards/american-renaissance-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>American Renaissance</strong>
           <span class="mcq-years">1830&ndash;1865</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "american-renaissance" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="american-realism" style="--mark:#5B6F86">
+      <a class="mcq-agecard" {% if "american-realism" in publicMcqAges %}data-public-age href="/quizzes/mcq/american-realism/"{% else %}aria-disabled="true"{% endif %} data-age="american-realism" style="--mark:#5B6F86">
         <img class="mcq-pic" src="/assets/age-cards/american-realism-painted.webp" srcset="/assets/age-cards/american-realism-painted-240.webp 240w, /assets/age-cards/american-realism-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>American Realism and Naturalism</strong>
           <span class="mcq-years">1865&ndash;1914</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "american-realism" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="american-modernism" style="--mark:#7B5575">
+      <a class="mcq-agecard" {% if "american-modernism" in publicMcqAges %}data-public-age href="/quizzes/mcq/american-modernism/"{% else %}aria-disabled="true"{% endif %} data-age="american-modernism" style="--mark:#7B5575">
         <img class="mcq-pic" src="/assets/age-cards/american-modernism-painted.webp" srcset="/assets/age-cards/american-modernism-painted-240.webp 240w, /assets/age-cards/american-modernism-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>American Modernism</strong>
           <span class="mcq-years">1914&ndash;1945</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "american-modernism" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="american-contemporary" style="--mark:#8A4B4B">
+      <a class="mcq-agecard" {% if "american-contemporary" in publicMcqAges %}data-public-age href="/quizzes/mcq/american-contemporary/"{% else %}aria-disabled="true"{% endif %} data-age="american-contemporary" style="--mark:#8A4B4B">
         <img class="mcq-pic" src="/assets/age-cards/american-contemporary-painted.webp" srcset="/assets/age-cards/american-contemporary-painted-240.webp 240w, /assets/age-cards/american-contemporary-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>American Postwar and Contemporary</strong>
           <span class="mcq-years">1945&ndash;present</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "american-contemporary" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
     </div>
