@@ -9,7 +9,7 @@ Days run from the later of now, the existing end or a scheduled start. Separate 
 The original start stays intact. No migration or live data change.
 Eleventy built 1,690 files, internal links resolved with redirects, and mocked Chromium checks passed for open and ended passes,
 invalid days, cancellation, mobile dialog width and stale edits.
-Await owner approval before merging to main and publishing.
+Owner approved release. [PR #445](https://github.com/afsar069/akexplained-site/pull/445) merged as `426706b2`. Cloudflare Pages succeeded. Verified the live Payments form, script and styles without changing student records. No release steps remain.
 
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 

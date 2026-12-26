@@ -5,7 +5,7 @@
 [Feature code](https://github.com/afsar069/akexplained-site/commit/ea18fb691e1a8dea1c1aaf82b08be48a15419ebd) on `feature/admin-pass-extend`.
 Custom days and a new end date preview are ready on Admin → Payments. See [verification](accounts-status.md#admin-free-pass-extensions).
 Build, internal links and mocked browser checks passed.
-Await owner approval before merging to main and publishing.
+Owner approved release. [PR #445](https://github.com/afsar069/akexplained-site/pull/445) merged as `426706b2`. Cloudflare Pages succeeded. Verified the live Payments form, script and styles without changing student records. No release steps remain.
 
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
