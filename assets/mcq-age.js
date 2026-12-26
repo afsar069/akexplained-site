@@ -108,15 +108,14 @@
 
   /* ---------------------------------------------------------
      2. KAUN SE SET CHALU HAIN — row ko link banana
-     Markup me href nahi hai, isliye script band ho to bhi
-     adhoora set link nahi banta.
+     Public links are available in HTML. Gated slots still require the live catalogue.
      --------------------------------------------------------- */
   function openSets() {
     sets.forEach(function (set) {
       set.live = !!set.id && set.row.hasAttribute('data-live');
       if (!set.live) return;
 
-      var slot = $('.agehub-soon', set.row);
+      var slot = $('.agehub-soon, [data-free-start]', set.row);
       if (!slot) return;
 
       var a = document.createElement('a');
