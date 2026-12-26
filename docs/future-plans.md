@@ -2,7 +2,7 @@
 
 ## Phase 3 search
 
-Owner approved feature/phase3-search for publication with the desktop WhatsApp shortcut unchanged in its original bottom-right corner. The earlier sidebar proposal was declined. The corner may still overlap controls. No P1 or P2 changes. Homepage form, assets/home.js and assets/home.css provide submission, arrow selection and white text. Eleventy, internal link scan and tools/test-phase3-p0.cjs passed locally. Verify production after merge.
+Owner approved feature/phase3-search for publication with the desktop WhatsApp shortcut unchanged in its original bottom-right corner. The earlier sidebar proposal was declined. The corner may still overlap controls. No P1 or P2 changes. Homepage form, assets/home.js and assets/home.css provide submission, arrow selection and white text. Eleventy, internal link scan and tools/test-phase3-p0.cjs passed locally. [PR #448](https://github.com/afsar069/akexplained-site/pull/448) merged 2d8bf685 at 2e331dd2. Cloudflare production deploy succeeded. Live Chromium verified mobile Search, desktop keyboard navigation, white label and unchanged WhatsApp placement. P1 and P2 remain deferred.
 
 ## Reach and architecture, phases 1 and 2
 
