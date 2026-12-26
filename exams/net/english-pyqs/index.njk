@@ -19,7 +19,7 @@ eyebrow: Previous-year question papers
     <span class="net-pyq-total">{{ netPyqPapers.length }} paper{% if netPyqPapers.length != 1 %}s{% endif %}</span>
   </header>
 
-  <form class="paper-filters" hidden>
+  <form class="paper-filters" autocomplete="off" hidden>
     <label>Year <select name="year"><option value="">All years</option>
       {% for group in netPyqYears %}<option>{{ group.year }}</option>{% endfor %}
     </select></label>

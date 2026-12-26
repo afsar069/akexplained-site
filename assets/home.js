@@ -189,7 +189,7 @@
       .replace(/\bshakespear(e)?\b/g, 'shakespeare');
   }
   const aliases = {
-    '/notes/romantic-age/': 'Wordsworth Keats Shelley Byron Coleridge',
+    '/notes/romantic-age/': 'Romanticism Wordsworth Keats Shelley Byron Coleridge',
     '/notes/victorian-age/': 'Charles Dickens Tennyson George Eliot',
     '/notes/modern-age/': 'Virginia Woolf James Joyce T S Eliot',
     '/notes/ages/elizabethan/': 'William Shakespeare Marlowe drama',
@@ -254,7 +254,7 @@
     ['Page', '#0F766E', 'Download', '/download/'],
     ['Page', '#0F766E', 'About AK Explained', '/about/'],
     ['Page', '#0F766E', 'Contact us', '/contact/'],
-    ['Exam', '#C2410C', 'UGC NET English Paper 2 syllabus', '/exams/net/syllabus/', 'JRF units paper 1'],
+    ['Exam', '#C2410C', 'UGC NET English Paper 2 syllabus', '/exams/net/syllabus/', 'JRF units paper 1 notes'],
     ['Quiz', '#B45309', 'UGC NET English PYQs', '/exams/net/english-pyqs/', 'JRF paper 2 previous year questions papers solved past free'],
     ['Quiz', '#B45309', 'UGC NET English Paper 2 mock tests', '/exams/net/mock-tests/', 'JRF'],
     ['Quiz', '#B45309', 'UGC NET Paper 1 PYQs', '/exams/net/paper-1-pyqs/', 'previous year questions papers'],
@@ -264,6 +264,23 @@
   ].map(function (r) {
     return searchRow(...r);
   });
+
+  // Derive year choices and free mock availability from the same build as the exam hubs.
+  const catalogue = document.currentScript?.dataset || {};
+  const yearRows = (catalogue.netYears || '').match(/\d{4}/g) || [];
+  const paperYears = yearRows.map(year => searchRow('Quiz', '#B45309',
+    'UGC NET English PYQs ' + year, '/exams/net/english-pyqs/?year=' + year,
+    'JRF paper 2 previous year questions papers'));
+  const freeMocks = [];
+  if ((catalogue.netFree || '').trim()) {
+    freeMocks.push(searchRow('Quiz', '#B45309', 'Free mock tests · UGC NET English Paper 2', '/exams/net/mock-tests/'));
+  }
+  if ((catalogue.pgtFree || '').trim()) {
+    freeMocks.push(searchRow('Quiz', '#B45309', 'Free mock tests · UP PGT English', '/exams/pgt/up-pgt/mock-tests/'));
+  }
+  if (!(catalogue.netFree || '').trim()) {
+    freeMocks.push(searchRow('Quiz', '#B45309', 'UGC NET English free mock tests · Coming soon', '/exams/net/mock-tests/'));
+  }
 
   /* Baaki notes articles khud se (owner, 2026-11-26). /assets/notes-search.json build ke
      waqt banti hai (notes-search.njk + _data/notesIndex.js), isliye /admin/upload-article/
@@ -457,7 +474,9 @@
       const words = q.split(' ');
       const rank = r => r.href === '/exams/net/' && /^(ugc )?net english$/.test(q) ? -1
         : r.title === q ? 0 : r.title.startsWith(q) ? 1 : r.title.includes(q) ? 2 : 3;
-      const hits = searchIndex.filter(r => words.every(word =>
+      const extra = words.includes('free') && words.includes('mock') ? freeMocks
+        : words.some(word => yearRows.includes(word)) ? paperYears : [];
+      const hits = searchIndex.concat(extra).filter(r => words.every(word =>
         r.hay.split(' ').some(token => token.startsWith(word))))
         .sort((a, b) => rank(a) - rank(b)).slice(0, 7);
       panel.replaceChildren();

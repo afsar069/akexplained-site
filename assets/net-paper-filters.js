@@ -27,9 +27,33 @@
     }
     form.querySelector('output').textContent = total ? count(total) + ' listed' : 'No match. Try another year or reset.';
   }
-  form.addEventListener('change', update);
-  form.addEventListener('reset', () => setTimeout(update, 0));
+  // The list URL belongs to this history entry. Do not carry choices into a new visit.
+  const defaults = { year: '', access: '', order: 'asc' };
+  function save() {
+    const url = new URL(location.href);
+    for (const [key, fallback] of Object.entries(defaults)) {
+      const value = form.elements[key].value;
+      if (value === fallback) url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    history.replaceState(history.state, '', url);
+    update();
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const [key, fallback] of Object.entries(defaults)) {
+      const field = form.elements[key];
+      const value = params.get(key);
+      field.value = Array.from(field.options).some(o => o.value === value) ? value : fallback;
+    }
+    update();
+  }
+  form.addEventListener('change', save);
+  form.addEventListener('reset', () => setTimeout(save, 0));
   form.addEventListener('submit', e => e.preventDefault());
-  update();
+  // Browsers may restore controls after pageshow, without dispatching change.
+  window.addEventListener('pageshow', () => setTimeout(restore, 0));
+  window.addEventListener('popstate', () => setTimeout(restore, 0));
+  restore();
   form.hidden = false;
 })();
