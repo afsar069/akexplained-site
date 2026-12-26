@@ -551,7 +551,10 @@ templateEngineOverride: njk
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/avatars.js" defer></script>
 <script src="/assets/android-home.js" defer></script>
-<script src="/assets/home.js" defer></script>
+<script src="/assets/home.js" defer
+  data-net-years="{% for group in netPyqYears %}{{ group.year }} {% endfor %}"
+  data-net-free="{% for t in netMockTests.freeTests %}{% if t.live %}{{ t.number }} {% endif %}{% endfor %}"
+  data-pgt-free="{% for t in pgtMockTests %}{% if t.live and t.access == 'free' %}{{ t.number }} {% endif %}{% endfor %}"></script>
 <script src="/assets/home-stats.js" defer></script>
 <script src="/assets/home-pass-ad.js" defer></script>
 <script src="/assets/home-promotions.js" defer></script>
