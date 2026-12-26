@@ -2188,6 +2188,18 @@ a.agehub-action:hover{border-color:var(--teal);color:var(--teal-dark)}
 .cbt-rq + .cbt-note,.cbt-fcq + .cbt-note{margin:-4px 0 12px}
 /* A new line in a question stays a new line (List I / List II, and A. B. C. D.). Questions without one look the same. */
 .cbt-q,.cbt-fcq,.cbt-rq{white-space:pre-line}
+.match-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));align-items:start;gap:12px;margin:14px 0 0;white-space:normal}
+.match-list{display:block;border:1px solid var(--card-line);border-radius:12px;overflow:hidden;background:var(--cream);font:1rem/1.4 var(--sans,sans-serif);overflow-wrap:anywhere}
+.match-list strong{display:block;background:var(--teal-soft);color:var(--teal);padding:8px 12px}
+.match-row{display:grid;grid-template-columns:2rem 1fr;gap:6px;padding:8px 12px;border-top:1px solid var(--card-line)}
+.match-row b{color:var(--teal)}
+.match-codes{display:flex;flex-wrap:wrap;gap:.3em .85em}
+.match-codes span{white-space:nowrap}
+.cbt-ropt:has(.match-codes),.cbt-fcrow:has(.match-codes){flex-wrap:wrap}
+@media(max-width:420px){
+  .cbt-review .cbt-ropt,.cbt-fcans .cbt-fcrow{flex-wrap:wrap;overflow-wrap:anywhere}
+  .cbt-review .cbt-ropt>span:nth-child(2){flex:1;min-width:0}
+}
 /* The passage a question points to ("Read Passage p1 above"). */
 .cbt-passage{
   background:var(--cream);border:1px solid var(--card-line);border-left:3px solid var(--teal);
