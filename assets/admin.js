@@ -813,14 +813,16 @@
       loadGifts();
     }).catch(function (e) { gSel.innerHTML = '<option value="">Could not load students</option>'; msg(gErr, 'Could not load the students: ' + e.message); });
 
+    var gifts = [];
     function loadGifts() {
       ctx.client.from('passes').select('id, user_id, starts_at, ends_at, note, created_at')
-        .eq('source', 'admin').order('created_at', { ascending: false }).limit(200)
+        .eq('source', 'admin').is('order_id', null).order('created_at', { ascending: false }).limit(200)
         .then(function (res) {
           if (res.error) { gBox.innerHTML = '<p class="admerr">Could not load: ' + esc(res.error.message) + '</p>'; return; }
           var rows = res.data || [];
           if (!rows.length) { gBox.innerHTML = '<p class="small">None yet.</p>'; return; }
           var now = Date.now();
+          gifts = rows;
           gBox.innerHTML = '<table class="admtable"><thead><tr><th>Student</th><th>From</th><th>Until</th><th>Status</th><th>Change</th></tr></thead><tbody>' +
             rows.map(function (p) {
               /* "Ended" = the same rule the database uses for Delete: it is over, or it was stopped before it began (until <= from). */
@@ -829,13 +831,68 @@
               return '<tr><td>' + esc(gNames[p.user_id] || 'Student') + (p.note ? '<span class="admsub">' + esc(p.note) + '</span>' : '') + '</td>' +
                 '<td>' + esc(niceDate(p.starts_at)) + '</td><td>' + esc(niceDate(p.ends_at)) + '</td>' +
                 '<td><span class="admtag ' + (running ? 'is-live' : 'is-draft') + '">' + (running ? 'Open' : 'Ended') + '</span></td>' +
-                '<td>' + (running
+                '<td><div class="gift-actions"><button class="btn alt admbtn" data-extend="' + esc(p.id) + '">Extend</button>' + (running
                   ? '<button class="btn alt admbtn" data-stop="' + esc(p.id) + '" data-start="' + esc(p.starts_at) + '">Stop now</button>'
-                  : '<button class="btn danger admbtn" data-delgift="' + esc(p.id) + '">Delete</button>') + '</td></tr>';
+                  : '<button class="btn danger admbtn" data-delgift="' + esc(p.id) + '">Delete</button>') + '</div></td></tr>';
             }).join('') + '</tbody></table>';
         });
     }
+    var dialog = el('admExtend'), extendForm = el('admExtendForm'), extraDays = el('admExtendDays');
+    var cancel = el('admExtendCancel'), save = extendForm.querySelector('button[type=submit]');
+    var selectedGift;
+
+    function extension() {
+      var days = extraDays.valueAsNumber;
+      var base = Math.max(Date.now(), Date.parse(selectedGift.ends_at), Date.parse(selectedGift.starts_at));
+      var end = new Date(base + days * 86400000);
+      // Keep the original start, including a scheduled start stopped before it began.
+      if (!Number.isSafeInteger(days) || days < 1 || !(end.getFullYear() <= 9999)) return null;
+      return end.toISOString();
+    }
+    extraDays.addEventListener('input', function () {
+      var end = extension();
+      msg(el('admExtendError'), '');
+      el('admExtendPreview').textContent = end ? 'New end date: ' + niceDate(end) : '';
+    });
+    cancel.onclick = function () { dialog.close(); };
+    dialog.addEventListener('cancel', function (ev) { if (save.disabled) ev.preventDefault(); });
+    extendForm.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      if (save.disabled) return;
+      var end = extension(), pass = selectedGift;
+      if (!end) { msg(el('admExtendError'), 'Enter whole days that give a valid end date.'); return; }
+      save.disabled = cancel.disabled = extraDays.disabled = true;
+      try {
+        var res = await ctx.client.from('passes').update({ ends_at: end })
+          .eq('id', pass.id).eq('source', 'admin').is('order_id', null)
+          .eq('starts_at', pass.starts_at).eq('ends_at', pass.ends_at).select('id');
+        if (res.error) throw res.error;
+        dialog.close();
+        if (res.data && res.data.length) {
+          msg(gOk, 'Free pass extended for ' + (gNames[pass.user_id] || 'this student') + ' until ' + niceDate(end) + '.');
+        } else {
+          alert('The pass changed or is no longer available. Check the refreshed list.');
+        }
+        loadGifts();
+      } catch (e) {
+        msg(el('admExtendError'), 'Could not extend this pass: ' + e.message);
+      } finally {
+        save.disabled = cancel.disabled = extraDays.disabled = false;
+      }
+    });
     gBox.addEventListener('click', function (ev) {
+      var extend = ev.target.closest('[data-extend]');
+      if (extend) {
+        selectedGift = gifts.find(function (p) { return String(p.id) === extend.dataset.extend; });
+        var base = Math.max(Date.parse(selectedGift.ends_at), Date.parse(selectedGift.starts_at));
+        el('admExtendInfo').textContent = (gNames[selectedGift.user_id] || 'Student') +
+          ' · Extra days start ' + (base > Date.now() ? 'on ' + niceDate(base) : 'today') + '.';
+        msg(gErr, ''); msg(gOk, ''); msg(el('admExtendError'), '');
+        el('admExtendPreview').textContent = '';
+        extraDays.value = '';
+        dialog.showModal();
+        return;
+      }
       /* Delete an ENDED free pass from the list (owner, 2026-11-21). The database allows it only for an admin, only for a free
          pass (source admin, no order) and only when it has ended; a running pass must be stopped first. */
       var d = ev.target.closest ? ev.target.closest('[data-delgift]') : null;
