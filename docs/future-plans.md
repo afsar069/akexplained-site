@@ -4,6 +4,13 @@
 
 [Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. Screenshot review also corrected clipped search results. No production release.
 
+## Admin free pass extensions
+
+[Feature code](https://github.com/afsar069/akexplained-site/commit/ea18fb691e1a8dea1c1aaf82b08be48a15419ebd) on `feature/admin-pass-extend`.
+Custom days and a new end date preview are ready on Admin → Payments. See [verification](accounts-status.md#admin-free-pass-extensions).
+Build, internal links and mocked browser checks passed.
+Await owner approval before merging to main and publishing.
+
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
 [Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. The owner approved publication. [PR #443](https://github.com/afsar069/akexplained-site/pull/443) merged the reviewed branch at `28601927` into [main aa4f3332](https://github.com/afsar069/akexplained-site/commit/aa4f3332ba87278da57bcbbb926dd32082104fae) to trigger Cloudflare Pages deployment. The owner requested no additional verification. The results below refer to the review build. No new downloads for imagery, account changes or database changes.
@@ -890,3 +897,7 @@ The four requested workflows are implemented and tested locally against the 40 p
 Phase 2 on `feature/admin-quick-improvements` is built and tested with phase 1. The owner approved combined publication. The dashboard includes focused content checks. Wider site health reporting, the five remaining publishing destinations and direct paper editing remain on the roadmap. See [release notes](admin-quick-improvements.md).
 
 Phase 3 built on `feature/admin-question-manager` for the owner-approved release. [Question Manager and five free upload routes](admin-quick-improvements.md) cover the existing paper slots. Next are the phase 4 reports and audits.
+
+## NET PYQ matching layout
+
+[Local CBT checks and remaining source issues](net-pyq-matching.md). Owner approved publication.

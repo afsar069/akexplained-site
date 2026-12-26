@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-early-growth-set-2",
+  "rev": 1,
+  "age": "indian-english-early-growth",
+  "ageName": "Indian English: 1857 to 1920",
+  "setNumber": 2,
+  "setName": "Crown rule, the Congress and swadeshi",
+  "notes": "/notes/indian-english-early-growth/",
+  "notesTitle": "Indian English: 1857 to 1920 — the full notes",
+  "topics": {
+    "crown-rule-1858": "Crown Rule & 1858 Proclamation",
+    "congress-1885": "The Congress (1885)",
+    "partition-and-swadeshi": "Partition of Bengal & Swadeshi",
+    "renaissance-and-bankim": "Renaissance & Bankimchandra",
+    "malabari-campaigns": "Malabari's Reform Campaigns"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Analytical contexts, institutional shifts, comparative chronology, and reform debates across 1857–1920 Indian history and literature.",
+  "questions": [
+    {
+      "id": "indian-english-early-growth-set-2-m-01",
+      "question": "How did Queen Victoria's 1858 Proclamation signal a decisive shift away from Lord Bentinck's pre-1857 policy of active social legislation?",
+      "options": [
+        "By disclaiming the right and desire to impose British religious convictions on Indian subjects",
+        "By ordering all provincial governors to abolish traditional caste and religious associations immediately",
+        "By placing all Hindu and Muslim schools under Church of England bishops",
+        "By transferring social legislation entirely to elected Indian municipal boards"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Queen Victoria's Proclamation declared 'We disclaim alike our Right and Desire to impose Our Convictions on any of Our Subjects', marking official caution toward social intervention.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/British_Raj"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-02",
+      "question": "Under the Government of India Act 1858, what special authority did the Secretary of State for India possess regarding the fifteen-member Council of India?",
+      "options": [
+        "He had to obtain a unanimous recorded vote from the entire fifteen-member council before issuing any order",
+        "He could send secret despatches to India directly without consulting the council",
+        "He could dissolve the British Parliament if the council rejected his budget",
+        "He was elected annually by the fifteen council members in London"
+      ],
+      "correct_option_id": 1,
+      "explanation": "While the fifteen-member council served as an advisory body, the Secretary of State was empowered to send secret despatches directly without consulting it.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Government_of_India_Act_1858"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-03",
+      "question": "Which administrative reorganization of the Indian Army followed the 1857 Rebellion to prevent future mutinies?",
+      "options": [
+        "Abolishing the standing native army in favour of an all-European garrison",
+        "Replacing all British regimental officers in Bengal with hereditary commanders drawn from the princely states",
+        "Disbanding core rebel units from Agra and Oudh while recruiting new regiments like Sikhs and Baluchis",
+        "Transferring army command from the Crown back to East India Company directors"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Units from Agra and Oudh that formed the rebellion's core were disbanded, and new regiments such as Sikhs and Baluchis were recruited.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/British_Raj"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-04",
+      "question": "Which statute repealed most of the Government of India Act 1858 when it came into force on 1 January 1916?",
+      "options": [
+        "The Government of India Act 1935",
+        "The Indian Councils Act 1909",
+        "The Government of India Act 1919",
+        "The Government of India Act 1915"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All of the 1858 Act except section 4 was repealed by the Government of India Act 1915 (effective 1 January 1916); section 4 ended in 1937.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Government_of_India_Act_1858"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-05",
+      "question": "Why did British authorities halt major land reforms in Bengal and Bihar for nearly ninety years after 1857?",
+      "options": [
+        "They concluded that peasants had backed former landlords during the rebellion while large landholders remained loyal",
+        "The 1858 parliamentary statute legally prohibited provincial officials from collecting land revenue across eastern India",
+        "Bengal's landlords voluntarily surrendered their estates to the Crown in 1858",
+        "Famine commissions recommended abolishing zamindari tenures across Bihar"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Believing peasants had shown disloyalty despite earlier reforms while major landlords served as loyal 'breakwaters', the Raj avoided further land reforms.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/British_Raj"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-06",
+      "question": "Consider the following statements about the transition from Company rule to the British Raj in 1858:\nI. Lord Palmerston introduced an initial India transfer bill in 1858 but resigned on another issue before its passage.\nII. The 1858 Act created an Indian Civil Service under the control of the Secretary of State.\nIII. The Crown repudiated all prior treaties and contracts signed by the East India Company.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Palmerston's bill fell with his ministry and the 1858 Act placed the ICS under the Secretary of State, while the Crown explicitly assumed Company treaties and contracts.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Government_of_India_Act_1858"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-07",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): After 1858, Indian social reformers like Malabari had to campaign intensely in both India and Britain to secure legislative intervention.\nReason (R): Queen Victoria's 1858 Proclamation had committed the British Raj to general non-interference in Indian religious and social customs.",
+      "options": [
+        "A is true, but R is false",
+        "Both A and R are true statements, though R does not directly explain A",
+        "Both A and R are true, and R correctly explains A",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Because post-1857 Crown policy disclaimed interference in religious custom, reformers had to mobilize British and Indian opinion to win laws like the 1891 Age of Consent Act.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/British_Raj"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-08",
+      "question": "Which statements about Queen Victoria's 1858 Proclamation and post-rebellion governance are true?\nI. It declared that the Crown felt bound to Indian subjects by the same obligation of duty as to all other subjects.\nII. It guaranteed the territories of loyal Indian princes who had stayed out of the uprising.\nIII. It immediately granted India dominion status on par with Canada.",
+      "options": [
+        "I, II and III",
+        "I and III only",
+        "II and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The proclamation promised equal duty toward Indian subjects and respected princely territories, whereas dominion status was not granted until 1947.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Government_of_India_Act_1858"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-09",
+      "question": "Match each British colonial statute in List I with its core provision in List II:\nList I\nA. Government of India Act 1833\nB. Government of India Act 1858\nC. Indian Councils Act 1909\nD. Government of India Act 1912\n\nList II\n1. Transferred rule from Company to Crown\n2. Created the office of Governor-General of India\n3. Formally undid the 1905 Partition of Bengal\n4. Expanded limited Indian involvement in colonial governance",
+      "options": [
+        "A-2, B-1, C-4, D-3",
+        "A-1, B-2, C-4, D-3",
+        "A-2, B-4, C-1, D-3",
+        "A-3, B-1, C-4, D-2"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The 1833 Act created the Governor-General of India, 1858 transferred power to the Crown, 1909 expanded council participation, and 1912 codified Bengal's reunification.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Government_of_India_Act_1858"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-10",
+      "question": "Arrange these constitutional and imperial milestones in chronological order:\nI. Passing of the Government of India Act 1858\nII. Queen Victoria's Proclamation at the commencement of Crown rule\nIII. Proclamation of Queen Victoria as Empress of India\nIV. Enactment of the Indian Councils Act (Morley–Minto Reforms)",
+      "options": [
+        "II, I, III, IV",
+        "I, II, III, IV",
+        "I, II, IV, III",
+        "I, III, II, IV"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Act passed on 2 August 1858, Victoria's Proclamation followed on 1 November 1858, she became Empress of India in 1876, and the Indian Councils Act passed in 1909.",
+      "topic": "crown-rule-1858",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Government_of_India_Act_1858"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-11",
+      "question": "To which group of educated Indians did Allan Octavian Hume address his 1883 open letter urging selfless public service for better government?",
+      "options": [
+        "Students of Aligarh's Muhammadan Anglo-Oriental College",
+        "Members of the Bombay Chamber of Commerce",
+        "Selected alumni of the University of Calcutta",
+        "Delegates of the Poona Sarvajanik Sabha"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Hume initiated his organizational drive by writing an 1883 letter to selected graduates of the University of Calcutta.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-12",
+      "question": "What foreign-policy resolution did the very first session of the Indian National Congress pass in December 1885?",
+      "options": [
+        "It called for an immediate alliance with Imperial Russia",
+        "It demanded military intervention in the Franco-Prussian War",
+        "It endorsed British taxation of India to fund Afghan expeditions",
+        "It deplored the British annexation of Upper Burma"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Right from its inaugural 1885 session, the Congress articulated foreign-policy views by deploring the annexation of Upper Burma.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-13",
+      "question": "Which two Scottish civil servants stood alongside Allan Octavian Hume among the founding British members of the 1885 Congress?",
+      "options": [
+        "William Wedderburn and Justice John Jardine",
+        "Lord Ripon and John Morley",
+        "Charles Trevelyan and Thomas Macaulay",
+        "David Hare and William Jones"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Alongside Hume, two Scottish civil servants—William Wedderburn and Justice John Jardine—were part of the Congress's 1885 founding group.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-14",
+      "question": "How did the failure of the October 1885 'Appeal from the People of India to the Electors of Great Britain and Ireland' affect Indian nationalists?",
+      "options": [
+        "It persuaded British parliamentary voters to endorse immediate Indian self-rule during the 1885 general election",
+        "It gave them a rude shock that they would have to organize and fight their political battles themselves",
+        "It convinced Hume to abandon plans for the December Bombay session",
+        "It resulted in the immediate repeal of the salt tax in Bengal"
+      ],
+      "correct_option_id": 1,
+      "explanation": "When British voters ignored the October 1885 appeal against Afghan war taxes and for legislative reform, Indian leaders realized they must fight their own battles.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-15",
+      "question": "Why did the moderate Congress leadership shift the venue of the 1907 session from Nagpur to Surat?",
+      "options": [
+        "Lord Curzon banned political assemblies inside the Central Provinces",
+        "An outbreak of plague closed all public halls in Nagpur",
+        "They feared the extremist wing would dominate proceedings in Nagpur",
+        "Surat had been chosen by Dadabhai Naoroji in 1906 as permanent headquarters"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Worried that Tilak's extremist supporters would outnumber them at Nagpur, moderates moved the 1907 session to Surat, where the famous split occurred.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-16",
+      "question": "Consider the following statements about the early Indian National Congress (1885–1905):\nI. It began as a loyal, moderate association of educated professionals rather than a mass political party.\nII. Leaders like Syed Ahmed Khan viewed it skeptically, perceiving its early membership as Hindu-dominated and elitist.\nIII. From its first session it adopted civil disobedience and mass boycott of British courts.",
+      "options": [
+        "I, II and III",
+        "I and III only",
+        "II and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The early Congress was a moderate, constitutional body viewed cautiously by Syed Ahmed Khan; mass civil disobedience arrived only with Gandhi after 1915.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-17",
+      "question": "Which statements distinguish the Moderate and Extremist visions of swaraj in the post-1905 Congress?\nI. Moderates like Gokhale, Mehta, and Naoroji favoured constitutional negotiation and dialogue with British liberals.\nII. Extremists like Bipin Chandra Pal and Aurobindo Ghose argued that genuine self-rule required complete autonomy outside British control.\nIII. Both factions agreed on abandoning all forms of Indian vernacular education.",
+      "options": [
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Moderates sought constitutional reform through dialogue, whereas Pal and Aurobindo demanded complete autonomy; nationalists actively championed national and vernacular education.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-18",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): The 1906 Calcutta Congress temporarily preserved unity between Moderates and Extremists.\nReason (R): Moderates brought in respected elder statesman Dadabhai Naoroji to preside and balance radicalized Bengal sentiment.",
+      "options": [
+        "Both A and R are true statements, though R does not directly explain A",
+        "Both A and R are true, and R correctly explains A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Facing rising extremist strength in Calcutta in 1906, moderates invited Dadabhai Naoroji to preside, holding the party together until the 1907 Surat split.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-19",
+      "question": "Match each nationalist figure in List I with his or her distinct role in Congress history in List II:\nList I\nA. Dadabhai Naoroji\nB. Gopal Krishna Gokhale\nC. Bal Gangadhar Tilak\nD. Mohandas K. Gandhi\n\nList II\n1. Moderate leader who negotiated with John Morley in London\n2. Introduced satyagraha and led Champaran and Kheda struggles\n3. First Indian elected to the British House of Commons\n4. Early champion of swaraj who later co-launched the Home Rule League",
+      "options": [
+        "A-3, B-4, C-1, D-2",
+        "A-1, B-3, C-4, D-2",
+        "A-3, B-1, C-4, D-2",
+        "A-2, B-1, C-4, D-3"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Naoroji entered the Commons, Gokhale led moderate talks with Morley, Tilak championed swaraj and Home Rule, and Gandhi introduced satyagraha at Champaran and Kheda.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-20",
+      "question": "Arrange these milestones in the evolution of the Indian National Congress in chronological order:\nI. Founding session at Gokuldas Tejpal Sanskrit College, Bombay\nII. Calcutta session presided over by Dadabhai Naoroji\nIII. Surat split between Moderates and Extremists\nIV. Lucknow session reuniting the divided Congress",
+      "options": [
+        "I, II, IV, III",
+        "I, III, II, IV",
+        "II, I, III, IV",
+        "I, II, III, IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Congress was founded in 1885, held the Calcutta session under Naoroji in 1906, split at Surat in 1907, and reunited at Lucknow in 1916.",
+      "topic": "congress-1885",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/History_of_the_Indian_National_Congress"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-21",
+      "question": "Why did Bengali Hindu intellectuals complain that uniting western Bengal with Bihar and Orissa in 1905 threatened their cultural identity?",
+      "options": [
+        "It reduced Bengali speakers to a linguistic minority within the western province",
+        "It formally outlawed the teaching and examination of Bengali literature across the University of Calcutta",
+        "It moved the High Court of Calcutta to Patna permanently",
+        "It abolished all zamindari estates across western Bengal"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Combining western Bengal with Bihar and Orissa left Bengali-language speakers outnumbered in the new western province while detaching fifteen eastern districts.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-22",
+      "question": "Which domestic ritual of protest did Bengalis observe alongside tying rakhi on 16 October 1905 to mourn the partition?",
+      "options": [
+        "Closing all Bengali-language printing presses and bookshops across Calcutta for an entire year",
+        "Arandhan (refraining from cooking food)",
+        "Fasting for forty days outside Government House",
+        "Boycotting the Calcutta tramway permanently"
+      ],
+      "correct_option_id": 1,
+      "explanation": "On 16 October 1905 Bengalis expressed grief and solidarity by tying rakhi and observing Arandhan, keeping household hearths unlit.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Indian_independence_movement"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-23",
+      "question": "Which Swadeshi-era institution was founded to promote indigenous learning outside colonial government control?",
+      "options": [
+        "The Royal Asiatic Society",
+        "The Calcutta School Book Society",
+        "The National Council of Education",
+        "The Fort William College"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Swadeshi fostered self-reliance in industry, banking, and learning, notably establishing the National Council of Education (1906).",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Indian_independence_movement"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-24",
+      "question": "Which prominent Bengali Muslim writer criticized the Swadeshi movement because of its strongly Hindu cultural overtones?",
+      "options": [
+        "Ismail Hossain Shiraji",
+        "Maulvi Liaqat Hussain",
+        "Abdur Rasul",
+        "Mir Mosharraf Hossain"
+      ],
+      "correct_option_id": 3,
+      "explanation": "While Muslim leaders like Maulvi Liaqat Hussain and Abdur Rasul opposed partition, eminent author Mir Mosharraf Hossain sharply criticized Swadeshi's Hindu idiom.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-25",
+      "question": "Which two militant Bengali newspapers published virulent anti-colonial articles during the Swadeshi agitation by writers such as Aurobindo Ghose, Bhupendranath Datta, and Bipin Chandra Pal?",
+      "options": [
+        "Jugantar and Sandhya",
+        "The Bengalee and The Englishman",
+        "Sambad Kaumudi and Samachar Darpan",
+        "Indian Spectator and East and West"
+      ],
+      "correct_option_id": 0,
+      "explanation": "During the Swadeshi upheaval, militant nationalists challenged colonial legitimacy in periodicals like Jugantar and Sandhya, leading to sedition prosecutions.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Indian_independence_movement"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-26",
+      "question": "Consider the following statements about the 1905 Partition of Bengal:\nI. Official British arguments cited administrative efficiency in governing a Bengal Presidency of 78.5 million people.\nII. Nationalist leaders founded the Federation Hall Society in protest against the division.\nIII. All Bengali Muslim organizations supported the partition from the very first announcement in 1903.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Curzon cited the 78.5 million population and nationalists founded Federation Hall Society; in 1903 Muslim bodies like the Central National Muhamedan Association initially opposed partition.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-27",
+      "question": "Which statements accurately describe the 1911 reversal of the Partition of Bengal?\nI. Bengali-speaking districts were reunited while Assam, Bihar, and Orissa were separated.\nII. Moving the imperial capital to the former Mughal centre of Delhi was partly meant to conciliate disappointed Bengali Muslims.\nIII. The reunification completely eliminated communal electorates introduced in 1909.",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In 1911 Bengal was reunited (separating Bihar, Orissa, and Assam) and the capital moved to Delhi, but the 1909 separate electorates remained in place.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-28",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): Lord Curzon's 1905 Partition of Bengal inadvertently revitalized Indian nationalism and literature.\nReason (R): Outrage over 'divide and rule' sparked Swadeshi songs, paintings like Bharat Mata, national schools, and militant press activism.",
+      "options": [
+        "A is false, but R is true",
+        "Both A and R are true statements, though R does not directly explain A",
+        "A is true, but R is false",
+        "Both A and R are true, and R correctly explains A"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Far from weakening the Congress, Curzon's partition galvanized Swadeshi cultural nationalism across music, visual art, education, and journalism.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-29",
+      "question": "Match each Swadeshi-era cultural creation or institution in List I with its creator or founder in List II:\nList I\nA. Banga Mata / Bharat Mata painting\nB. Amar Sonar Bangla (1905)\nC. Banga Amar Janani Amar\nD. Anushilan Samiti (militant wing in Bengal)\n\nList II\n1. Dwijendralal Ray\n2. Abanindranath Tagore\n3. Aurobindo and Barin Ghosh\n4. Rabindranath Tagore",
+      "options": [
+        "A-2, B-4, C-1, D-3",
+        "A-4, B-2, C-1, D-3",
+        "A-2, B-1, C-4, D-3",
+        "A-3, B-4, C-1, D-2"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Abanindranath painted Banga Mata, Rabindranath wrote Amar Sonar Bangla, Dwijendralal Ray wrote Banga Amar Janani Amar, and Aurobindo and Barin led Anushilan Samiti.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Banga_Mata"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-30",
+      "question": "Arrange these political reactions to the Partition of Bengal in chronological order:\nI. Founding of the Mohammedan Provincial Union under Nawab Salimullah\nII. Founding of the All India Muslim League at Dacca\nIII. Muzaffarpur bombing attempt leading to the Alipore Conspiracy arrests\nIV. Introduction of separate electorates under the Indian Councils Act",
+      "options": [
+        "I, III, II, IV",
+        "I, II, III, IV",
+        "II, I, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Mohammedan Provincial Union formed on 16 October 1905, the Muslim League in 1906, the Muzaffarpur bombing occurred on 30 April 1908, and separate electorates came in 1909.",
+      "topic": "partition-and-swadeshi",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-31",
+      "question": "Which 1873 essay by Bankimchandra Chatterji is regarded as the first work of comparative literary criticism in Bengali?",
+      "options": [
+        "Lok Rahasya",
+        "Samya",
+        "Shakuntala, Miranda ebong Desdemona",
+        "Krishna Charitra"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Bankimchandra's 1873 essay 'Shakuntala, Miranda ebong Desdemona' compared Kalidasa's and Shakespeare's heroines, pioneering comparative literature in Bengali.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-32",
+      "question": "Which famous London satirical magazine praised Bankimchandra Chatterji's Bishabriksha (1873) by urging readers to read 'The Poison Tree'?",
+      "options": [
+        "Blackwood's Magazine",
+        "The Examiner",
+        "The Spectator",
+        "Punch"
+      ],
+      "correct_option_id": 3,
+      "explanation": "After Bishabriksha (The Poison Tree) appeared in English, the London magazine Punch wrote: 'You ought to read the Poison Tree of Bankim Chandra Chattopadhyay.'",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-33",
+      "question": "How did Sri Aurobindo distinguish the earlier and later phases of Bankimchandra Chatterji's literary career?",
+      "options": [
+        "The earlier Bankim was only a poet and stylist, while the later Bankim was a seer and nation-builder",
+        "The earlier Bankim was primarily a classical Sanskrit grammarian, while the later Bankim became an English political journalist",
+        "The earlier Bankim wrote tragedies, while the later Bankim wrote comic ballads",
+        "The earlier Bankim served the Congress, while the later Bankim retired to Pondicherry"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sri Aurobindo wrote in tribute: 'The earlier Bankim was only a poet and stylist, the later Bankim was a seer and nation-builder.'",
+      "topic": "renaissance-and-bankim",
+      "topicId": "sri-aurobindo",
+      "periodId": "iwe-poetry",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-34",
+      "question": "Which Bengali weekly edited by Ishwar Chandra Gupta published Bankimchandra Chatterji's earliest verses?",
+      "options": [
+        "Bangadarshan",
+        "Sangbad Prabhakar",
+        "Sambad Kaumudi",
+        "The Bengal Magazine"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Before turning to fiction, Bankimchandra published his earliest poems in Ishwar Chandra Gupta's weekly newspaper Sangbad Prabhakar.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-35",
+      "question": "Which historian-novelist observed that British rule in Bengal ushered in 'a greater revolution in thoughts and ideas' introducing prose, blank verse, historical fiction, and drama?",
+      "options": [
+        "Bankimchandra Chatterji",
+        "Behramji Malabari",
+        "Romesh Chunder Dutt",
+        "Michael Madhusudan Dutt"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Romesh Chunder Dutt noted that the nineteenth-century Bengal Renaissance brought prose, blank verse, historical fiction, and modern drama into Bengali literature.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "romesh-chunder-dutt",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Renaissance"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-36",
+      "question": "Consider the following statements about Bankimchandra Chatterji's life and literary legacy:\nI. He was one of the first two graduates of the University of Calcutta and served in the Subordinate Executive Service until 1891.\nII. Rabindranath Tagore hailed him as a true 'sabyasachi' (ambidextrous) who both created great literature and guided younger writers.\nIII. He wrote all fourteen of his novels exclusively in English.",
+      "options": [
+        "I, II and III",
+        "I and III only",
+        "II and III only",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Bankimchandra was among Calcutta University's first graduates and was praised by Tagore as a 'sabyasachi', but after Rajmohan's Wife he wrote his novels in Bengali.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-37",
+      "question": "Which statements about the broader Bengal and Indian Renaissance are accurate?\nI. It bridged literature, religious reform, art (the Bengal School of Art), and modern science through figures like Jagadish Chandra Bose.\nII. Debendranath Tagore renamed Rammohan Roy's Brahmo Sabha as the Brahmo Samaj.\nIII. It rejected all vernacular languages in favour of classical Persian.",
+      "options": [
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The renaissance spanned reform movements, the Bengal School of Art, science (J. C. Bose, P. C. Ray), and a massive flourishing of vernacular print alongside English.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Renaissance"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-38",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): Bankimchandra Chatterji's Anandamath played a foundational role in early Indian nationalist imagination.\nReason (R): Drawing on Bengali Shakti traditions, it personified the nation as a mother goddess in 'Vande Mataram', inspiring Swadeshi nationalists.",
+      "options": [
+        "Both A and R are true statements, though R does not directly explain A",
+        "Both A and R are true, and R correctly explains A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Anandamath's hymn 'Vande Mataram' imagined India as Bharat Mata, becoming a central symbol of nationalist mobilization during the Swadeshi movement.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-39",
+      "question": "Match each figure of the Indian Renaissance in List I with his associated domain or institution in List II:\nList I\nA. Jagadish Chandra Bose\nB. Ishwar Chandra Vidyasagar\nC. Abanindranath Tagore\nD. Bankimchandra Chatterji\n\nList II\n1. Bengal School of Art\n2. Radio science and the crescograph\n3. Bangadarshan and modern Bengali novel\n4. Nineteenth-century Bengali education and social reform",
+      "options": [
+        "A-2, B-1, C-4, D-3",
+        "A-4, B-2, C-1, D-3",
+        "A-2, B-4, C-1, D-3",
+        "A-3, B-4, C-1, D-2"
+      ],
+      "correct_option_id": 2,
+      "explanation": "J. C. Bose pioneered radio science and invented the crescograph, Vidyasagar led social and educational reform, Abanindranath led the Bengal School of Art, and Bankimchandra founded Bangadarshan.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Bengal_Renaissance"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-40",
+      "question": "Arrange these works by Bankimchandra Chatterji in chronological order of publication:\nI. Rajmohan's Wife\nII. Durgeshnandini\nIII. Bishabriksha (The Poison Tree)\nIV. Anandamath",
+      "options": [
+        "I, II, IV, III",
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, III, IV"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Rajmohan's Wife appeared in 1864, Durgeshnandini in 1865, Bishabriksha in 1873, and Anandamath in 1882.",
+      "topic": "renaissance-and-bankim",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chatterjee"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-41",
+      "question": "In his 1884 Notes on Infant Marriage and Enforced Widowhood, whom did Behramji Malabari blame primarily for enforcing Hindu widow celibacy?",
+      "options": [
+        "The priestly class and social monopolists for misinterpreting scripture",
+        "The British Parliament and colonial courts for legally banning Hindu widow remarriage after the 1858 proclamation",
+        "The Indian National Congress for ignoring rural Bombay",
+        "The Bengali novelists for romanticizing child brides"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Malabari blamed 'the greedy priests' and 'social monopolists' for inaccurate readings of scripture and superstition that treated a girl after ten as a burden.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-42",
+      "question": "Why did Behramji Malabari champion the translation of Max Müller's Hibbert Lectures into Gujarati and other Indian languages?",
+      "options": [
+        "To prepare Parsi students for Sanskrit honours examinations at Oxford",
+        "To show vernacular readers directly that the priestly class was misinterpreting the Vedas and Upanishads",
+        "To replace English newspapers with classical Indology journals",
+        "To raise subscriptions for the 1885 Bombay Congress session"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Convinced that priests distorted ancient texts, Malabari translated Müller's Hibbert Lectures into Gujarati with N. M. Mobedjina and funded other vernacular editions.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-43",
+      "question": "What legal suit brought Rukhmabai to prominence in the Bombay courts between 1885 and 1888, fueling Malabari's reform editorials?",
+      "options": [
+        "An inheritance dispute over her mother's estate in Poona",
+        "A criminal defamation and libel suit filed by orthodox Bombay priests against her stepfather Sakharam Arjun",
+        "A suit for restitution of conjugal rights filed by her husband Dadaji Bhikaji",
+        "A petition to enter Elphinstone College medical classes"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Dadaji Bhikaji sued Rukhmabai for restitution of conjugal rights; when Justice Farran ordered her to live with him or face prison in 1887, her refusal sparked international debate.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Rukhmabai"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-44",
+      "question": "Which member of the Imperial Legislative Council formally introduced the Age of Consent Bill on 9 January 1891?",
+      "options": [
+        "Dadabhai Naoroji",
+        "Lord Lansdowne",
+        "Behramji Malabari",
+        "Sir Andrew Scoble"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Sir Andrew Scoble introduced the Indian Penal Code and Code of Criminal Procedure Amendment Bill (Age of Consent Bill) on 9 January 1891.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Age_of_Consent_Act,_1891"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-45",
+      "question": "Why did revivalist nationalists such as Bal Gangadhar Tilak oppose the Age of Consent Bill of 1891?",
+      "options": [
+        "They viewed it as colonial state intrusion into Hindu domestic and religious customs such as garbhadan",
+        "They demanded raising the legal age of consent immediately to eighteen years across all Indian provinces",
+        "They argued the bill applied only to Parsi and Christian communities in Bombay",
+        "They feared the bill would abolish the Indian Penal Code in Bengal"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Revivalist nationalists opposed the 1891 Bill as foreign colonial interference in Hindu religious custom, especially the post-puberty consummation rite of garbhadan.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Phulmoni_Dasi_rape_case"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-46",
+      "question": "Consider the following statements about Behramji Malabari's public alliances and political independence:\nI. Although he attended the 1885 Bombay Congress and was close to Dadabhai Naoroji, he avoided formal party alignment.\nII. Staying non-partisan helped him retain backing from both British politicians and Indian princes like Patiala, Gwalior, and Bikaner.\nIII. He opposed all female medical education in Western India.",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Malabari stayed outside formal party membership to sustain British and princely support for his social reforms, and actively promoted women's welfare and education.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-47",
+      "question": "Which statements about the Rukhmabai and Age of Consent controversies (1884–1891) are correct?\nI. Justice Pinhey initially declined to compel Rukhmabai because she had been wed in 'helpless infancy', before Justice Farran reversed the decision in 1887.\nII. After a 1888 financial settlement dissolved the claim, Rukhmabai studied medicine in London and became a pioneering physician.\nIII. The 1891 Age of Consent Act completely outlawed child marriage across India.",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Pinhey's 1885 ruling was overturned by Farran in 1887 and Rukhmabai later became a doctor, but the 1891 Act only raised the age of consent to twelve without banning child marriage itself.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Rukhmabai"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-48",
+      "question": "Evaluate the following Assertion (A) and Reason (R):\nAssertion (A): Behramji Malabari's reform method was virtually unprecedented in late nineteenth-century India.\nReason (R): He deliberately mobilized the British reform public and press at home in England alongside Indian debates to press the colonial state for legislation.",
+      "options": [
+        "A is false, but R is true",
+        "Both A and R are true statements, though R does not directly explain A",
+        "A is true, but R is false",
+        "Both A and R are true, and R correctly explains A"
+      ],
+      "correct_option_id": 3,
+      "explanation": "By taking his 1890 campaign to London and enlisting figures like Stead, Nightingale, and Müller, Malabari pioneered transnational reform agitation in Britain.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-49",
+      "question": "Match each person associated with Malabari's campaigns in List I with his or her role in List II:\nList I\nA. Dayaram Gidumal\nB. William Thomas Stead\nC. Max Müller\nD. Anandi Gopal Joshi\n\nList II\n1. Agitated for reform in London's Pall Mall Gazette\n2. Co-founded Seva Sadan and wrote Malabari's biography\n3. First Indian female medical doctor who backed government intervention\n4. Indologist whose Hibbert Lectures Malabari translated into Gujarati",
+      "options": [
+        "A-1, B-2, C-4, D-3",
+        "A-2, B-1, C-4, D-3",
+        "A-2, B-4, C-1, D-3",
+        "A-3, B-1, C-4, D-2"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Gidumal co-founded Seva Sadan and wrote Malabari's biography, Stead backed him in the Pall Mall Gazette, Müller wrote the Hibbert Lectures, and Anandi Gopal Joshi supported reform.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    },
+    {
+      "id": "indian-english-early-growth-set-2-m-50",
+      "question": "Arrange these milestones in Behramji Malabari's career and social campaigns in chronological order:\nI. Acquisition of the English daily Indian Spectator\nII. Circulation of Notes on Infant Marriage and Enforced Widowhood\nIII. First visit to Britain to lobby for Indian women's reform\nIV. Enactment of the Age of Consent Act",
+      "options": [
+        "II, I, III, IV",
+        "I, III, II, IV",
+        "I, II, III, IV",
+        "I, II, IV, III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Malabari acquired the Indian Spectator in 1880, circulated his Notes in August 1884, visited Britain in 1890, and saw the Age of Consent Act enacted in March 1891.",
+      "topic": "malabari-campaigns",
+      "topicId": "behramji-malabari",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://en.wikipedia.org/wiki/Behramji_Malabari"
+    }
+  ]
+}

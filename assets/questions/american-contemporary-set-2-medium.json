@@ -1,0 +1,873 @@
+{
+  "setId": "american-contemporary-set-2",
+  "rev": 1,
+  "age": "american-contemporary",
+  "ageName": "Postwar and Contemporary",
+  "setNumber": 2,
+  "setName": "The novel: Salinger to McCarthy",
+  "notes": "/notes/american-contemporary/",
+  "notesTitle": "Postwar and Contemporary — the full notes",
+  "topics": {
+    "salinger-and-bellow": "Salinger & Saul Bellow",
+    "ellison-invisible-man": "Ellison & Invisible Man",
+    "baldwin-and-updike": "Baldwin & John Updike",
+    "philip-roth": "Philip Roth & Portnoy",
+    "oconnor-and-mccarthy": "O'Connor & Cormac McCarthy"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Symbols, literary contexts, career sequences, and multi-statement questions across postwar American novels.",
+  "questions": [
+    {
+      "id": "american-contemporary-set-2-m-01",
+      "question": "Which earlier American classic is paired with J. D. Salinger's The Catcher in the Rye as exemplifying the American Bildungsroman's blend of German Bildungsroman and Spanish picaresque?",
+      "options": [
+        "The Scarlet Letter",
+        "Huckleberry Finn",
+        "Moby-Dick",
+        "The Great Gatsby"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Mark Twain's Huckleberry Finn and J. D. Salinger's The Catcher in the Rye both combine the moral growth of the German Bildungsroman with the outsider-traveler structure of the Spanish picaresque.",
+      "topic": "salinger-and-bellow",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Complete Guide for UGC NET (Vallath's TES)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-02",
+      "question": "Which British critic and biographer wrote a 1988 biographical study of the notably reclusive J. D. Salinger?",
+      "options": [
+        "Richard Ellmann",
+        "Michael Holroyd",
+        "Ian Hamilton",
+        "Christopher Bigsby"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Because of Salinger's reclusive life, Ian Hamilton published a notable biographical study of him in 1988.",
+      "topic": "salinger-and-bellow",
+      "topicId": "j-d-salinger",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-03",
+      "question": "Which nineteenth-century American novel did Saul Bellow credit with inspiring him to write fiction?",
+      "options": [
+        "The Scarlet Letter",
+        "The Last of the Mohicans",
+        "Little Women",
+        "Uncle Tom's Cabin"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Harriet Beecher Stowe's Uncle Tom's Cabin inspired Saul Bellow to take up writing fiction.",
+      "topic": "salinger-and-bellow",
+      "topicId": "uncle-toms-cabin",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-04",
+      "question": "Which of his own fictional protagonists did Saul Bellow describe as the character most like himself?",
+      "options": [
+        "Eugene Henderson",
+        "Moses Herzog",
+        "Augie March",
+        "Charlie Citrine"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Saul Bellow remarked that of all his fictional characters, Eugene Henderson of Henderson the Rain King was the one most like himself.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-05",
+      "question": "In which Saul Bellow novel does the writer Charlie Citrine reflect on the early brilliance and squalid death of a close poet friend whose manuscripts he fears inheriting?",
+      "options": [
+        "Mr Sammler's Planet",
+        "Humboldt's Gift",
+        "The Dean's December",
+        "More Die of Heartbreak"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Humboldt's Gift, which won the 1976 Pulitzer Prize for Fiction, interweaves Charlie Citrine's troubled career with memories of Von Humboldt Fleischer.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-06",
+      "question": "Who is the boiler-room worker at Liberty Paints who declares 'We are the machines inside the machine' in Ralph Ellison's Invisible Man?",
+      "options": [
+        "Mr. Kimbro",
+        "Brother Tarp",
+        "Lucius Brockway",
+        "Peter Wheatstraw"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Lucius Brockway, the veteran African American worker in the Liberty Paints boiler room, makes this remark, mirroring the unrecognized labour of Black workers in America.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-07",
+      "question": "Which cryptic deathbed instruction from his grandfather haunts the narrator throughout Ralph Ellison's Invisible Man?",
+      "options": [
+        "'Keep them running'",
+        "'I yam what I am'",
+        "'Live outside of history'",
+        "'Overcome 'em with yeses'"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The narrator's grandfather advises him to 'Overcome 'em with yeses,' a riddle about outward compliance and hidden resistance that troubles him throughout the novel.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-08",
+      "question": "Which recurring disguise identity in Harlem teaches the narrator of Invisible Man that invisibility can be used for fluidity and self-invention?",
+      "options": [
+        "Rinehart",
+        "Reverend Barbee",
+        "Brother Wrestrum",
+        "Dupre"
+      ],
+      "correct_option_id": 0,
+      "explanation": "By putting on dark glasses and being mistaken for Rinehart, the narrator discovers how disguises allow him to slip free of fixed racial expectations.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-09",
+      "question": "Which historical Black nationalist leader do critics often cite as an inspiration for Ras the Exhorter in Invisible Man, even though Ellison denied the direct model?",
+      "options": [
+        "Booker T. Washington",
+        "Marcus Garvey",
+        "W. E. B. Du Bois",
+        "Frederick Douglass"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Critics frequently link the Black separatist Ras the Exhorter to Marcus Garvey, leader of the Back-to-Africa nationalist movement, although Ellison stated he did not model Ras on him.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-10",
+      "question": "What keepsake does Brother Tarp give the narrator in Invisible Man after recounting his escape from a Southern chain gang?",
+      "options": [
+        "A brass compass",
+        "A silver coin bank",
+        "A filed-open leg chain",
+        "A framed diploma"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Brother Tarp gives the narrator the filed-open leg chain from his nineteen years on a chain gang, which the narrator adds to his briefcase.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-11",
+      "question": "Which two historical Harlem race riots did Ralph Ellison draw upon to depict the climactic riot in Invisible Man?",
+      "options": [
+        "1919 and 1929",
+        "1948 and 1951",
+        "1925 and 1938",
+        "1935 and 1943"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Ellison drew on the Harlem race riots of 1935 and 1943, in which spontaneous violence targeted white-owned businesses in Harlem.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-12",
+      "question": "Which 2016 anthology edited by Jesmyn Ward carries into the present the racial concerns of James Baldwin's classic essay work?",
+      "options": [
+        "The Fire This Time",
+        "Going to the Territory",
+        "Shadow and Act",
+        "Playing in the Dark"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Jesmyn Ward edited The Fire This Time: A New Generation Speaks About Race (2016), echoing and extending James Baldwin's examination of racism in America.",
+      "topic": "baldwin-and-updike",
+      "topicId": "james-baldwin",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-13",
+      "question": "Which three John Updike novels form a linked sequence reworking Nathaniel Hawthorne's The Scarlet Letter?",
+      "options": [
+        "Rabbit, Run; Rabbit Redux; Rabbit is Rich",
+        "A Month of Sundays; Roger's Version; S",
+        "The Centaur; Couples; The Coup",
+        "The Witches of Eastwick; Memoirs of the Ford Administration; Brazil"
+      ],
+      "correct_option_id": 1,
+      "explanation": "A Month of Sundays (1975), Roger's Version (1986), and S (1988) form Updike's linked trilogy of reworkings of Hawthorne's The Scarlet Letter.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-14",
+      "question": "Which 1979 John Updike novel is an atypical first-person narration by the ex-dictator of a fictitious African state?",
+      "options": [
+        "Brazil",
+        "The Centaur",
+        "The Coup",
+        "Roger's Version"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The Coup (1979) departs from Updike's usual suburban American settings, presenting the flamboyant first-person narrative of an African ex-dictator.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-15",
+      "question": "What is the surname of the recurring married couple whose domestic crises appear across several of John Updike's New Yorker short stories?",
+      "options": [
+        "The Angstroms",
+        "The Caulfields",
+        "The Glasses",
+        "The Maples"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Several of Updike's short stories, many first published in The New Yorker, chronicle the recurring marital crises of a couple named the Maples.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-16",
+      "question": "With which sacred text did John Updike famously compare Henry David Thoreau's Walden?",
+      "options": [
+        "The Bible",
+        "The Bhagavad Gita",
+        "The Iliad",
+        "The Aeneid"
+      ],
+      "correct_option_id": 0,
+      "explanation": "John Updike compared Thoreau's Walden with the Bible, underscoring its foundational spiritual stature in American letters.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-17",
+      "question": "In Philip Roth's Operation Shylock: A Confession (1993), what is the self-appointed mission of the author's double?",
+      "options": [
+        "To campaign for Charles Lindbergh in 1940",
+        "To lead the Jews out of Israel and back to Europe",
+        "To ban Nathan Zuckerman's novels in Newark",
+        "To prosecute McCarthy-era blacklisters"
+      ],
+      "correct_option_id": 1,
+      "explanation": "In Operation Shylock: A Confession (1993), the narrator encounters his double, whose self-appointed task is to lead the Jews out of Israel and back to Europe.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-18",
+      "question": "Which historical figure is imagined as winning the 1940 U.S. presidential election in Philip Roth's alternative-history novel The Plot Against America?",
+      "options": [
+        "Joseph McCarthy",
+        "Henry Ford",
+        "Charles Lindbergh",
+        "Douglas MacArthur"
+      ],
+      "correct_option_id": 2,
+      "explanation": "In The Plot Against America, Roth imagines an alternative history in which the isolationist aviator hero Charles Lindbergh is elected U.S. president in 1940.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-19",
+      "question": "Which 1998 Philip Roth novel in the Nathan Zuckerman sequence focuses directly on the McCarthy era?",
+      "options": [
+        "American Pastoral",
+        "The Human Stain",
+        "Exit Ghost",
+        "I Married a Communist"
+      ],
+      "correct_option_id": 3,
+      "explanation": "I Married a Communist (1998) is the Zuckerman novel that centres on the political witch-hunts of the McCarthy era.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-20",
+      "question": "Which 2001 literary honour did Philip Roth become the inaugural recipient of?",
+      "options": [
+        "The Franz Kafka Prize",
+        "The Man Booker International Prize",
+        "The PEN/Faulkner Award",
+        "The WH Smith Literary Award"
+      ],
+      "correct_option_id": 0,
+      "explanation": "In 2001, Philip Roth received the inaugural Franz Kafka Prize (he later won the Man Booker International Prize in 2011).",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-21",
+      "question": "Which contemporary novelist also borrowed Philip Roth's recurring character Nathan Zuckerman in The Ground Beneath Her Feet?",
+      "options": [
+        "Saul Bellow",
+        "Salman Rushdie",
+        "Martin Amis",
+        "Don DeLillo"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Salman Rushdie also used Roth's character Nathan Zuckerman in his novel The Ground Beneath Her Feet.",
+      "topic": "philip-roth",
+      "topicId": "salman-rushdie",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-22",
+      "question": "Which American poet praised Flannery O'Connor's work as 'clear, hard, vivid, and full of ... more real poetry than a dozen books of poems'?",
+      "options": [
+        "Sylvia Plath",
+        "Marianne Moore",
+        "Elizabeth Bishop",
+        "Adrienne Rich"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Elizabeth Bishop praised Flannery O'Connor's fiction for its clarity, vividness, and poetic intensity.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "elizabeth-bishop",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-23",
+      "question": "How did Flannery O'Connor summarize her central subject in fiction?",
+      "options": [
+        "The clash between urban alienation and suburban marriage",
+        "The comedy of intellectual midlife crisis in Chicago",
+        "The preservation of adolescent innocence against phoniness",
+        "The action of grace in territory held largely by the devil"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Flannery O'Connor famously reflected that her subject in fiction was 'the action of grace in territory held largely by the devil.'",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-24",
+      "question": "Which contemporary African American writer is described as the literary heir of Zora Neale Hurston and Flannery O'Connor?",
+      "options": [
+        "Alice Walker",
+        "Toni Morrison",
+        "Maya Angelou",
+        "Jesmyn Ward"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Alice Walker, the author of The Color Purple, is described as the literary heir of Zora Neale Hurston and Flannery O'Connor.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "alice-walker",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-25",
+      "question": "Which Canadian writer's 'Southern Ontario Gothic' tradition plays on generic connections with the Southern Gothic of Flannery O'Connor and Eudora Welty?",
+      "options": [
+        "Margaret Laurence",
+        "Alice Munro",
+        "Michael Ondaatje",
+        "Robertson Davies"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Alice Munro's Southern Ontario Gothic draws on dark realism and plays on generic connections with the Southern Gothic of Flannery O'Connor and Eudora Welty.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "alice-munro",
+      "periodId": "american-contemporary",
+      "qtype": "direct",
+      "src": "user-supplied: LitCharts — The Bear Came Over the Mountain"
+    },
+    {
+      "id": "american-contemporary-set-2-m-26",
+      "question": "Consider the following statements about J. D. Salinger's narrative craft in The Catcher in the Rye:\nI. Holden Caulfield preserves his innocence in New York despite various attempts to lose it.\nII. The novel relies on a colloquial, lively first-person voice that drew a wide young readership.\nIII. The story is told as an omniscient third-person chronicle of suburban marriage.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I and II only",
+        "I, II and III"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Holden's lively first-person voice and his preservation of innocence in New York define The Catcher in the Rye. Statement III is false because the novel is a first-person adolescent narrative.",
+      "topic": "salinger-and-bellow",
+      "topicId": "the-catcher-in-the-rye",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-27",
+      "question": "Consider the following statements about Saul Bellow's novels:\nI. The Adventures of Augie March (1953) opens in Chicago and moves to Mexico and Paris.\nII. Seize the Day (1956) is a novella about middle-aged Wilhelm oppressed by his powerful father.\nIII. The Dean's December (1982) contrasts Chicago with Bucharest through the eyes of Albert Corde.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three statements accurately summarize Saul Bellow's The Adventures of Augie March, Seize the Day, and The Dean's December.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-28",
+      "question": "Consider the following statements about Saul Bellow's literary honours and genres:\nI. Bellow is the only writer to have won the National Book Award for Fiction three times.\nII. The Adventures of Augie March is classified both as a picaresque novel and as a Bildungsroman.\nIII. Bellow never wrote a stage play.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Bellow won the National Book Award for Fiction three times, and Augie March is classed as both picaresque and Bildungsroman. Statement III is false because he wrote the play The Last Analysis (1964).",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-29",
+      "question": "Consider the following statements about symbols in Ralph Ellison's Invisible Man:\nI. The narrator eats warm yams in Harlem and declares 'I yam what I am,' beginning to accept his Southern heritage.\nII. Mary's coin-gobbling iron bank symbolizes both subservient performance for white money and the inescapable baggage of racist stereotypes.\nIII. Characters who see race relations clearly, such as Jim Trueblood, the Veteran Doctor, and Peter Wheatstraw, wear thick spectacles.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and II only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statements I and II are accurate. Statement III is false because the characters who see race relations clearly (the Veteran Doctor, Jim Trueblood, and Peter Wheatstraw) do not wear glasses, whereas characters with impaired vision do.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-30",
+      "question": "Consider the following statements about the characters of Ralph Ellison's Invisible Man:\nI. Reverend Barbee is a blind Southern preacher who celebrates the Founder's legacy.\nII. The Provos are an elderly Black couple whose eviction in Harlem prompts the narrator's first street speech.\nIII. Young Emerson is a white executive's son who reveals the true contents of Dr. Bledsoe's recommendation letters.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I, II and III",
+        "I and III only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All three statements accurately describe Reverend Barbee, the Provos' eviction, and Young Emerson's role in Invisible Man.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-31",
+      "question": "Consider the following statements about John Updike's career:\nI. He was educated at Harvard.\nII. His short story collections include Pigeon Feathers (1962), Museums and Women (1972), and Trust Me (1987).\nIII. He wrote no literary criticism or poetry.\nWhich of the statements given above are correct?",
+      "options": [
+        "II and III only",
+        "I and III only",
+        "I, II and III",
+        "I and II only"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Updike attended Harvard and published those short story collections. Statement III is false because he published several essay volumes (such as Hugging the Shore and Odd Jobs) and Collected Poems 1953–1992.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-32",
+      "question": "Consider the following statements about Philip Roth's Goodbye, Columbus (1959):\nI. It contains the title novella alongside five short stories.\nII. 'The Conversion of the Jews', 'Defender of the Faith', and 'Eli, the Fanatic' are among its stories.\nIII. It introduced the recurring protagonist Nathan Zuckerman.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Goodbye, Columbus (1959) consists of the title novella and five stories including 'The Conversion of the Jews', 'Defender of the Faith', and 'Eli, the Fanatic'. Statement III is false because Nathan Zuckerman appeared in later novels.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-33",
+      "question": "Consider the following statements about Philip Roth's later fiction:\nI. The Human Stain (2000) is a Nathan Zuckerman novel that won the WH Smith Literary Award.\nII. Everyman (2006) won Roth his third PEN/Faulkner Award.\nIII. Indignation (2008) is set during the Korean War and narrated by Marcus Messner.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "I, II and III",
+        "II and III only",
+        "I and III only"
+      ],
+      "correct_option_id": 1,
+      "explanation": "All three statements accurately record the awards and settings of The Human Stain, Everyman, and Indignation.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-34",
+      "question": "Consider the following statements about Flannery O'Connor's life and craft:\nI. After graduating from Georgia College for Women, she attended the Iowa Writers' Workshop.\nII. She refused a Holt editor's offer to revise Wise Blood into a more conventional form.\nIII. After being diagnosed with lupus in 1950, she lived on a north Georgia dairy farm where she wrote for three hours each morning and raised peacocks.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I, II and III",
+        "I and III only"
+      ],
+      "correct_option_id": 2,
+      "explanation": "All three statements accurately reflect Flannery O'Connor's training at Iowa, her refusal to compromise Wise Blood, and her life on the Georgia farm.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-35",
+      "question": "Consider the following statements about Cormac McCarthy's The Road:\nI. It was published in 2006.\nII. It won the Pulitzer Prize.\nIII. It is cited as a contemporary example of post-apocalyptic storytelling.\nWhich of the statements given above are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three statements are correct: Cormac McCarthy's The Road (2006) won the Pulitzer Prize and is a celebrated post-apocalyptic novel.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "the-road",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Short Stories for Students, Volume 31"
+    },
+    {
+      "id": "american-contemporary-set-2-m-36",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): In Ralph Ellison's Invisible Man, the Liberty Paints factory functions as an extended metaphor for racial whitewashing in American society.\nReason (R): Its flagship Optic White paint is made to cover even the blackest coal and is sent to a national monument, while Black boiler-room worker Lucius Brockway receives no credit for its production.\nIn the light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true but (R) is false",
+        "(A) is false but (R) is true"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements are true, and (R) directly explains how the Optic White paint and Brockway's hidden labour embody the metaphor of racial whitewashing.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-37",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Ralph Ellison's Invisible Man differs sharply from Richard Wright's protest novels in its characterization of the protagonist.\nReason (R): Rather than portraying an uneducated Southern victim, Ellison presents an educated, thoughtful, and ambitious Black man whose struggle encompasses humanity's search for individuality.\nIn the light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "(A) is true but (R) is false",
+        "(A) is false but (R) is true"
+      ],
+      "correct_option_id": 1,
+      "explanation": "While influenced by Richard Wright, Ellison consciously departed from Wright's typical uneducated Southern protest protagonist to depict an educated, ambitious Black narrator exploring universal human individuality.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-38",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Flannery O'Connor's fiction populates the American South with bizarre, grotesque, and maimed characters.\nReason (R): As a devout Roman Catholic writing in the fundamentalist South, she used her characters' physical, mental, and moral disabilities to mirror their spiritual struggles toward redemption.\nIn the light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true but (R) is false",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "(A) is false but (R) is true"
+      ],
+      "correct_option_id": 2,
+      "explanation": "O'Connor's grotesque and maimed figures are never mere shock devices; they deliberately externalize inner spiritual struggles and the difficult action of grace.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "flannery-oconnor",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: The Book of Awesome Women Writers (Becca Anderson)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-39",
+      "question": "Given below are two statements, one labelled as Assertion (A) and the other as Reason (R):\nAssertion (A): Philip Roth's Portnoy's Complaint (1969) became a major succès de scandale upon publication.\nReason (R): It took the form of a humorous, sexually explicit psychoanalytical monologue filled with intimate, shameful detail and coarse language from a mother-addicted Jewish bachelor.\nIn the light of the above statements, choose the correct answer:",
+      "options": [
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true but (R) is false",
+        "(A) is false but (R) is true",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are true, and (R) directly explains why Portnoy's Complaint sparked immediate controversy and fame in 1969.",
+      "topic": "philip-roth",
+      "topicId": "portnoys-complaint",
+      "periodId": "american-contemporary",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-40",
+      "question": "Match the Saul Bellow novel in List I with its protagonist in List II:\nList I\nA. Seize the Day\nB. Mr Sammler's Planet\nC. The Dean's December\nD. The Actual\n\nList II\n1. Albert Corde\n2. Harry Trellman\n3. Wilhelm\n4. Sammler",
+      "options": [
+        "A-3, B-4, C-1, D-2",
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-1, C-4, D-2",
+        "A-2, B-4, C-1, D-3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Wilhelm appears in Seize the Day, the one-eyed survivor Sammler in Mr Sammler's Planet, Albert Corde in The Dean's December, and Harry Trellman in The Actual.",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-41",
+      "question": "Match the character in Ralph Ellison's Invisible Man (List I) with their role (List II):\nList I\nA. Brother Jack\nB. Tod Clifton\nC. Lucius Brockway\nD. Peter Wheatstraw\n\nList II\n1. Boiler-room worker at Liberty Paints\n2. Cart-man and folk singer\n3. White leader of the Brotherhood\n4. Disillusioned Brotherhood member selling Sambo dolls",
+      "options": [
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-4, C-1, D-2",
+        "A-3, B-1, C-4, D-2",
+        "A-2, B-4, C-1, D-3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Brother Jack leads the Brotherhood, Tod Clifton sells Sambo dolls, Lucius Brockway runs the Liberty Paints boiler room, and Peter Wheatstraw is the folk-singing cart-man.",
+      "topic": "ellison-invisible-man",
+      "topicId": "invisible-man",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: Course Hero Study Guide — Invisible Man"
+    },
+    {
+      "id": "american-contemporary-set-2-m-42",
+      "question": "Match the John Updike novel in List I with its distinctive subject in List II:\nList I\nA. Rabbit, Run\nB. The Centaur\nC. Couples\nD. The Coup\n\nList II\n1. Suburban married couples in Tarbox, Massachusetts\n2. First-person narrative of an African ex-dictator\n3. Ex-basketball champion Harry Angstrom\n4. Mythological framework for a schoolmaster father and son",
+      "options": [
+        "A-4, B-3, C-2, D-1",
+        "A-3, B-1, C-4, D-2",
+        "A-3, B-4, C-1, D-2",
+        "A-2, B-4, C-1, D-3"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Rabbit, Run follows Harry Angstrom, The Centaur uses myth for a schoolmaster and his son, Couples is set in Tarbox, Massachusetts, and The Coup is narrated by an African ex-dictator.",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-43",
+      "question": "Match the Philip Roth work in List I with its description in List II:\nList I\nA. Our Gang\nB. Patrimony\nC. Sabbath's Theater\nD. The Dying Animal\n\nList II\n1. Memoir about Roth's father Herman Roth\n2. Political satire written as a closet drama\n3. Short novel revisiting Professor David Kepesh\n4. Novel starring former puppeteer Mickey Sabbath",
+      "options": [
+        "A-1, B-2, C-3, D-4",
+        "A-2, B-4, C-1, D-3",
+        "A-3, B-1, C-4, D-2",
+        "A-2, B-1, C-4, D-3"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Our Gang (1971) is a political satire, Patrimony (1991) is about Herman Roth, Sabbath's Theater (1995) features Mickey Sabbath, and The Dying Animal (2001) revisits David Kepesh.",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-44",
+      "question": "Match the Bildungsroman subgenre or tradition in List I with the novel placed under it in List II:\nList I\nA. American Bildungsroman with Spanish picaresque\nB. Social protest Bildungsroman\nC. Picaresque and Bildungsroman\nD. Künstlerroman\n\nList II\n1. A Portrait of the Artist as a Young Man\n2. The Catcher in the Rye\n3. Invisible Man\n4. The Adventures of Augie March",
+      "options": [
+        "A-2, B-3, C-4, D-1",
+        "A-3, B-2, C-1, D-4",
+        "A-2, B-4, C-3, D-1",
+        "A-1, B-3, C-4, D-2"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The Catcher in the Rye blends Bildungsroman and Spanish picaresque, Invisible Man belongs to the social protest Bildungsroman, Augie March appears under both picaresque and Bildungsroman, and A Portrait of the Artist as a Young Man is a classic Künstlerroman.",
+      "topic": "ellison-invisible-man",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: Complete Guide for UGC NET (Vallath's TES)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-45",
+      "question": "Match the writer in List I with the literary award or honour in List II:\nList I\nA. Ralph Ellison\nB. Saul Bellow\nC. Philip Roth\nD. Cormac McCarthy\n\nList II\n1. Nobel Prize in Literature (1976)\n2. Pulitzer Prize for The Road\n3. Presidential Medal of Freedom (1969)\n4. Inaugural Franz Kafka Prize (2001)",
+      "options": [
+        "A-1, B-3, C-2, D-4",
+        "A-3, B-1, C-4, D-2",
+        "A-3, B-4, C-1, D-2",
+        "A-2, B-1, C-4, D-3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Ralph Ellison received the Presidential Medal of Freedom (1969), Saul Bellow won the Nobel Prize (1976), Philip Roth won the inaugural Franz Kafka Prize (2001), and Cormac McCarthy won the Pulitzer Prize for The Road.",
+      "topic": "oconnor-and-mccarthy",
+      "topicId": "american-contemporary",
+      "periodId": "american-contemporary",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-46",
+      "question": "Arrange the following Saul Bellow novels in the correct chronological order of publication:\n1. Dangling Man\n2. The Adventures of Augie March\n3. Henderson the Rain King\n4. Herzog",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 3, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The chronological order is Dangling Man (1944), The Adventures of Augie March (1953), Henderson the Rain King (1959), and Herzog (1964).",
+      "topic": "salinger-and-bellow",
+      "topicId": "saul-bellow",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-47",
+      "question": "Arrange the four novels of John Updike's Rabbit tetralogy in the correct chronological order of publication:\n1. Rabbit Redux\n2. Rabbit, Run\n3. Rabbit at Rest\n4. Rabbit is Rich",
+      "options": [
+        "1, 2, 4, 3",
+        "2, 4, 1, 3",
+        "2, 1, 3, 4",
+        "2, 1, 4, 3"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Rabbit tetralogy appeared as Rabbit, Run (1960), Rabbit Redux (1971), Rabbit is Rich (1981), and Rabbit at Rest (1990).",
+      "topic": "baldwin-and-updike",
+      "topicId": "john-updike",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-48",
+      "question": "Arrange the following books of Philip Roth's Zuckerman Bound sequence in the correct chronological order of publication:\n1. The Ghost Writer\n2. Zuckerman Unbound\n3. The Anatomy Lesson\n4. The Prague Orgy",
+      "options": [
+        "1, 2, 3, 4",
+        "2, 1, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The four works collected in Zuckerman Bound appeared in order as The Ghost Writer (1979), Zuckerman Unbound (1981), The Anatomy Lesson (1983), and The Prague Orgy (1985).",
+      "topic": "philip-roth",
+      "topicId": "philip-roth",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-49",
+      "question": "Arrange the following works by James Baldwin in the correct chronological order of publication:\n1. Go Tell It on the Mountain\n2. Giovanni's Room\n3. Another Country\n4. Just Above My Head",
+      "options": [
+        "2, 1, 3, 4",
+        "1, 2, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 1,
+      "explanation": "James Baldwin's novels appeared as Go Tell It on the Mountain (1953), Giovanni's Room (1956), Another Country (1962), and Just Above My Head (1979).",
+      "topic": "baldwin-and-updike",
+      "topicId": "james-baldwin",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th ed., Margaret Drabble)"
+    },
+    {
+      "id": "american-contemporary-set-2-m-50",
+      "question": "Arrange the following works by Ralph Ellison in the correct chronological order of publication:\n1. Invisible Man\n2. Shadow and Act\n3. Going to the Territory\n4. Juneteenth",
+      "options": [
+        "1, 2, 3, 4",
+        "2, 1, 3, 4",
+        "1, 3, 2, 4",
+        "1, 2, 4, 3"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Ralph Ellison's works appeared as Invisible Man (1952), Shadow and Act (1964), Going to the Territory (1986), and the posthumous Juneteenth (1999).",
+      "topic": "ellison-invisible-man",
+      "topicId": "ralph-ellison",
+      "periodId": "american-contemporary",
+      "qtype": "chrono",
+      "src": "user-supplied: World Literature in Your Fist (3rd ed.)"
+    }
+  ]
+}

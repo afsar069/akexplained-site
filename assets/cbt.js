@@ -69,6 +69,139 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function parseLists(q) {
+    if (!/^ugc-net-(?:english-|paper-1-)(?!.*(?:-set-|-mock-))/.test(q.id) || !(q.qtype === 'match' || /match.*list|column II/i.test(q.question))) return;
+    // Keep existing paragraph breaks (a passage may precede the lists).
+    var text = q.question.replace(/\r/g, '');
+    if (q.id === 'ugc-net-english-paper-2-dec-2014-q15') text = text.replace('Il.', 'II.').replace('List-Iwith','List-I with');
+    var extraChoice = q.id === 'ugc-net-paper-1-2004-dec-q10';
+    var groups = ['A B C D E','I II III IV V','i ii iii iv v','1 2 3 4 5','a b c d e','5 6 7 8'];
+    var markers = Array.from(text.matchAll(/(?:^|\s)(?:\(([A-Ea-e1-8]|IV|I{1,3}|V|iv|i{1,3}|v)\)|([A-Ea-e1-8]|IV|I{1,3}|V|iv|i{1,3}|v)[.,]|([A-E]|IV|I{1,3}|V|iv|i{1,3}|v)(?=\s))/g), function(m) {
+      return { label:m[1] || m[2] || m[3], bare:!!m[3], start:m.index, end:m.index+m[0].length };
+    });
+    // Try punctuated labels first, so a word like “I” is never preferred to “I.”
+    for (var bare of [false,true]) {
+      for (var count of [5,4]) {
+        for (var l of groups) for (var r of groups) {
+          if (l === r) continue;
+          var left=l.split(' ').slice(0,count), right=r.split(' ').slice(0,count);
+          if (left.length !== count || right.length !== count) continue;
+          if (extraChoice && count===4 && r.startsWith('i ')) right.push('v');
+          if (q.id === 'ugc-net-english-paper-2-dec-2022-q71' && r.startsWith('I ')) right=['III','I','IV','II'];
+          for (var alternating of [true,false]) {
+            if (alternating && left.length!==right.length) continue;
+            var order=alternating ? left.flatMap(function(x,i){return [x,right[i]];}) : left.concat(right);
+            var found=[];
+            for (var m of markers) {
+              if ((!bare && m.bare) || m.label!==order[found.length]) continue;
+              if (found.length && !text.slice(found.at(-1).end,m.start).trim()) continue;
+              found.push(m);
+            }
+            if (found.length!==order.length) continue;
+            var items=found.map(function(m,i){return text.slice(m.end,found[i+1]?.start).trim();});
+            if (items.some(function(x){return !x;})) continue;
+            return formatLists(q,left,right,items,alternating,text.slice(0,found[0].start).trim());
+          }
+        }
+      }
+    }
+  }
+
+  // Legacy OCR sometimes moved a continuation across the column boundary.
+  // Only store word positions here, never the contents of private papers.
+  function formatLists(q, left, right, items, alternating, head) {
+    var last = items.length - 1;
+    var reverse = /code is\s*:\s*I II III IV\s*$/i.test(items[last]) && left[0]==='A' && right[0]==='I';
+    items[last] = items[last].replace(/\s+(?:Chooser? the correct|Which is the correct combination|The right (?:combination|matching) according|The correct combination|Codes?\s*:|Codes i ii|\| I I\]).*$/is,'')
+      .replace(/(?:\s+(?:I II III IV|A B C D|\(A\) \(B\) \(C\) \(D\)|\(1\) \(2\) \(3\) \(4\)))+$/,'');
+    function move(row, start, count) {
+      var words = items[row*2+1].split(/\s+/);
+      items[row*2] += ' ' + words.splice(start,count).join(' ');
+      items[row*2+1] = words.join(' ');
+    }
+    if (alternating && left.length===4) switch (q.id) {
+      case 'ugc-net-english-paper-2-dec-2013-q33': move(3,4,5); move(3,8,1); break;
+      case 'ugc-net-english-paper-2-jun-2013-q25': move(2,2,6); move(3,3,2); head=head.split(' List')[0]; break;
+      case 'ugc-net-english-paper-2-jun-2013-q40': move(0,1,1); break;
+      case 'ugc-net-english-paper-2-dec-2018-q91': move(0,1,1); break;
+      case 'ugc-net-english-paper-2-dec-2019-q65': move(1,2,1); move(2,2,1); break;
+    }
+    var titles = ['List I','List II'];
+    if (alternating) {
+      var pair = head.match(/\s+List\s*[-–]?\s*I\s+(\([^()]+\)|[\w /]+?)\s+List\s*[-–]?\s*II\s+(\([^()]+\)|[\w /-]+)$/i);
+      if (!pair) pair = head.match(/\s+(?:List\s*[-–]?\s*I\s+List\s*[-–]?\s*II?\s+)?(\([^()]+\))\s+(\([^()]+\))$/i);
+      if (pair && !/\bwith\b/i.test(pair[1])) {
+        titles = ['List I '+pair[1],'List II '+pair[2]];
+        head = head.slice(0,pair.index);
+      }
+    } else {
+      var middle = left.length - 1;
+      var split = items[middle].match(/(?:\n+| (?=List (?:II|B)\b))([^\n]+)$/);
+      if (split) {
+        titles[1] = split[1];
+        items[middle] = items[middle].slice(0,split.index);
+        var first = head.match(/\n([^\n]+)$| (List (?:I|A)\b.*:)$/);
+        if (first) {
+          titles[0] = first[1] || first[2];
+          head = head.slice(0,first.index);
+        }
+      }
+    }
+    if (items.some(function(x){return !x.trim();})) return;
+    function column(keys, side) {
+      return '<span class="match-list"><strong>'+esc(titles[side])+'</strong>'+
+        keys.map(function(key,i){
+          var value=items[alternating ? i*2+side : i+side*left.length];
+          return '<span class="match-row"><b>'+esc(key)+'</b><span>'+(side && numeric?'('+(i+1)+') ':'')+esc(value.trim().replace(/\s+/g,' '))+'</span></span>';
+        }).join('')+'</span>';
+    }
+    head = head.trim().replace(/\s+List\s*[-–]?\s*I\s*List\s*[-–]?\s*II\s*$/i,'');
+    var keys = reverse ? right : left;
+    var targets = reverse ? left : right;
+    var numeric = /^ugc-net-english-paper-2-aug-2024-shift-2-/.test(q.id) && targets.join(' ')==='I II III IV' && q.options.every(function(o){return /^[1-4](?:\s+[1-4]){3}$/.test(o);});
+    var options=q.options.map(function(opt){
+      var codes=opt.trim().split(/\s+/).map(function(x){return x.replace(/^\((.+)\)$/,'$1');});
+      if (numeric) return codes.map(function(x,i){return keys[i]+'–'+x;});
+      if (codes.length!==keys.length || !codes.every(function(x){return targets.includes(x);})) return;
+      return codes.map(function(x,i){return keys[i]+'–'+x;});
+    });
+    return {html:esc(head)+'<span class="match-lists">'+column(left,0)+column(right,1)+'</span>',
+      codes:options.every(Boolean) ? options : null};
+  }
+
+  function questionHtml(q) {
+    var lists = matchingLayout(q);
+    return lists ? lists.html : esc(q.question);
+  }
+
+  function optionHtml(q,k) {
+    var codes = matchingLayout(q)?.codes;
+    return codes ? '<span class="match-codes">'+codes[k].map(function(pair){
+      return '<span>'+esc(pair)+'</span>';
+    }).join(' ')+'</span>' : groupedOption(q,k);
+  }
+
+  var listCache = new WeakMap();
+  function matchingLayout(q) {
+    if (!listCache.has(q)) listCache.set(q,parseLists(q));
+    return listCache.get(q);
+  }
+
+  function groupedOption(q,k) {
+    var value = q.options[k];
+    switch (q.id) {
+      case 'ugc-net-english-paper-3-dec-2013-q28': value=value.replace(/, /g,',\n'); break;
+      case 'ugc-net-english-paper-3-dec-2013-q60': value=value.replace(/\)(,?) /g,')$1\n'); break;
+      case 'ugc-net-english-paper-2-jun-2014-q14': value=value.replace(/(\d{4}) /g,'$1\n'); break;
+      case 'ugc-net-english-paper-3-jun-2014-q67':
+        var breaks=[[4,7,11,15,21],[3,7,12,15,20,27],[5,8,11,15,23,27],[4,7,11,16,23,30]][k];
+        value=value.split(' ').map(function(word,i){return (breaks.includes(i)?'\n':i?' ':'')+word;}).join('');
+        break;
+    }
+    return /^ugc-net-/.test(q.id) ? esc(value).replace(/\n/g,'<br>') : esc(value);
+  }
+
+
   function clamp(n, lo, hi) { return n < lo ? lo : n > hi ? hi : n; }
 
   /* Passage: kuch sawal ("Read Passage p1 above") ek chhote text par tike hote hain. File me "passages"
@@ -1210,7 +1343,7 @@
     $('#cbtQNum').textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
     $('#cbtCount').textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
     $('#cbtPassage').innerHTML = passageHtml(q);
-    $('#cbtQ').textContent = q.question;
+    $('#cbtQ').innerHTML = questionHtml(q);
     $('#cbtNote').innerHTML = noteHtml(q);
 
     var box = $('#cbtOpts');
@@ -1222,7 +1355,7 @@
       lab.innerHTML =
         '<input type="radio" name="opt" value="' + k + '"' + (on ? ' checked' : '') + '>' +
         '<span class="key" aria-hidden="true">' + LETTERS[k] + '</span>' +
-        '<span class="txt">' + esc(opt) + '</span>';
+        '<span class="txt">' + optionHtml(q,k) + '</span>';
       lab.querySelector('input').addEventListener('change', function () {
         window.akStudy?.tone('pick'); st.pick[i] = k; save(); paintQ(); paintPal();
       });
@@ -2901,16 +3034,16 @@
             '<p class="cbt-qnum">Question ' + (i + 1) +
               (q.topic && paper.topics ? ' · ' + esc(paper.topics[q.topic] || '') : '') + '</p>' +
             passageHtml(q) +
-            '<p class="cbt-fcq">' + esc(q.question) + '</p>' + noteHtml(q) +
+            '<p class="cbt-fcq">' + questionHtml(q) + '</p>' + noteHtml(q) +
             (shown
               ? '<div class="cbt-fcans">' +
                   '<p class="cbt-fcrow is-right"><span class="key">' +
                     LETTERS[q.correct_option_id] + '</span>' +
-                    esc(q.options[q.correct_option_id]) +
+                    optionHtml(q,q.correct_option_id) +
                     '<span class="note">The answer</span></p>' +
                   (st.pick[i] !== undefined && st.pick[i] !== q.correct_option_id
                     ? '<p class="cbt-fcrow is-yours"><span class="key">' + LETTERS[st.pick[i]] +
-                      '</span>' + esc(q.options[st.pick[i]]) + '<span class="note">You chose</span></p>'
+                      '</span>' + optionHtml(q,st.pick[i]) + '<span class="note">You chose</span></p>'
                     : '') +
                   (q.explanation ? '<p class="cbt-why"><b>Why:</b> ' + esc(q.explanation) + '</p>' : '') +
                   (q.read ? '<p class="cbt-read"><a href="' + esc(paper.notes || '/notes/') + '#' +
@@ -2966,7 +3099,7 @@
         : isYours ? 'Your answer' : '';
       return '<div class="cbt-ropt' + (isRight ? ' is-right' : isYours ? ' is-yours' : '') + '">' +
         '<span class="key" aria-hidden="true">' + LETTERS[k] + '</span>' +
-        '<span>' + esc(o) + '</span>' +
+        '<span>' + optionHtml(q,k) + '</span>' +
         (note ? '<span class="note">' + note + '</span>' : '') +
         '</div>';
     }).join('');
@@ -2976,7 +3109,7 @@
         (q.topic && paper.topics ? '<span class="cbt-rtopic">' +
           esc(paper.topics[q.topic] || '') + '</span>' : '') + '</div>' +
       passageHtml(q) +
-      '<p class="cbt-rq">' + esc(q.question) + '</p>' + noteHtml(q) + opts +
+      '<p class="cbt-rq">' + questionHtml(q) + '</p>' + noteHtml(q) + opts +
       (q.explanation ? '<p class="cbt-why"><b>Why:</b> ' + esc(q.explanation) +
         (q.read ? ' <a href="' + esc(paper.notes || '/notes/') + '#' + esc(q.read) +
           '">Read this part \u2192</a>' : '') + '</p>' : '') +

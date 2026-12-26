@@ -97,7 +97,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-05",
       "questionNumber": 5,
-      "question": "Match the following : (I) James Thomson, (a) Metaphysical Oliver Goldsmith, poets William Cowper, George Crabbe (II) George Herbert, (b) Transitional Henry Vaughan, poets Andrew Marvell, Abraham Cowley, John Donne (III) Rupert Brooke, (c) War poets Wilfred Owen, Siegfried Sassoon, Edmund Blunden, Robert Graves,. (IV) W. H. Davies, (d) Georgians Walter de la Mare, John Drinkwater, Rupert Brooke (I) (II) (III) (IV)",
+      "question": "Match the following :\n\nList I\n(I) James Thomson, Oliver Goldsmith, William Cowper, George Crabbe\n(II) George Herbert, Henry Vaughan, Andrew Marvell, Abraham Cowley, John Donne\n(III) Rupert Brooke, Wilfred Owen, Siegfried Sassoon, Edmund Blunden, Robert Graves\n(IV) W. H. Davies, Walter de la Mare, John Drinkwater, Rupert Brooke\n\nList II\n(a) Metaphysical poets\n(b) Transitional poets\n(c) War poets\n(d) Georgians",
       "options": [
         "(d) (a) (c) (b)",
         "(d) (b) (d) (a)",
@@ -114,7 +114,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-06",
       "questionNumber": 6,
-      "question": "The following phrases from Shakespeare have become the titles of famous works. Identify the correctly matched group. (I) Pale Fire (a) Thomas Hardy (II) The Sound and (b) Somerset the Fury Maugham (III) Rosencrantz and (c) William Guildenstern are Faulkner Dead (IV) Under the (d) Tom Greenwood Tree Stoppard (V) Of Cakes and Ale (e) Vladimir Nabokov (I) (II) (III) (IV) (V)",
+      "question": "The following phrases from Shakespeare have become the titles of famous works. Identify the correctly matched group.\n\nList I\n(I) Pale Fire\n(II) The Sound and the Fury\n(III) Rosencrantz and Guildenstern are Dead\n(IV) Under the Greenwood Tree\n(V) Of Cakes and Ale\n\nList II\n(a) Thomas Hardy\n(b) Somerset Maugham\n(c) William Faulkner\n(d) Tom Stoppard\n(e) Vladimir Nabokov",
       "options": [
         "(e) (d) (c) (a) (b)",
         "(d) (e) (b) (c) (a)",
@@ -502,7 +502,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-28",
       "questionNumber": 28,
-      "question": "Match List-I with List-II List-I List-II (I) David Malouf (a) The Solid Mandala (II) Patrick White (b) Wild Cat Falling (III) Peter Carey (c) Remembering Babylon (IV) Colin Johnson (d) True History of the Kelly Gang (I) (II) (III) (IV)",
+      "question": "Match List-I with List-II\n\nList I\n(I) David Malouf\n(II) Patrick White\n(III) Peter Carey\n(IV) Colin Johnson\n\nList II\n(a) The Solid Mandala\n(b) Wild Cat Falling\n(c) Remembering Babylon\n(d) True History of the Kelly Gang",
       "options": [
         "(a) (c) (b) (d)",
         "(c) (a) (d) (b)",
@@ -662,7 +662,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-37",
       "questionNumber": 37,
-      "question": "Match the following correctly : (I) Langue / Parole (A) Noam Chomsky (II) Competence / (B) C. S. Pierce performance (III) Iconic / Indexical (C) Ferdinand de Saussure (IV) Readerly/Writerly (D) Roland Barthes (I) (II) (III) (IV)",
+      "question": "Match the following correctly :\n\nList I\n(I) Langue / Parole\n(II) Competence / performance\n(III) Iconic / Indexical\n(IV) Readerly/Writerly\n\nList II\n(A) Noam Chomsky\n(B) C. S. Pierce\n(C) Ferdinand de Saussure\n(D) Roland Barthes",
       "options": [
         "(C) (B) (A) (D)",
         "(C) (A) (B) (D)",
@@ -786,7 +786,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-45",
       "questionNumber": 45,
-      "question": "Identify the correctly matched group : (I) \"Because I could (a) Walt Whitman not stop for death... (II) \"O Captain! My (b) William Carlos Captain!\" Williams (III) \"Two roads (c) Emily diverged in a Dickinson wood...\" (IV) \"So much depends (d) Robert Frost upon...\" (I) (II) (III) (IV)",
+      "question": "Identify the correctly matched group :\n\nList I\n(I) “Because I could not stop for death...”\n(II) “O Captain! My Captain!”\n(III) “Two roads diverged in a wood...”\n(IV) “So much depends upon...”\n\nList II\n(a) Walt Whitman\n(b) William Carlos Williams\n(c) Emily Dickinson\n(d) Robert Frost",
       "options": [
         "(a) (b) (c) (d)",
         "(c) (a) (d) (b)",
@@ -839,7 +839,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-48",
       "questionNumber": 48,
-      "question": "Match the correct pair : (I) George Eliot 1. Ellis Bell (II) Saki 2. Mary Anne Evans (III) Emily Bronte 3. Samuel Langhorne Clemens (IV) Mark Twain 4. H. H. Munro (I) (II) (III) (IV)",
+      "question": "Match the correct pair :\n\nList I\n(I) George Eliot\n(II) Saki\n(III) Emily Bronte\n(IV) Mark Twain\n\nList II\n(1) Ellis Bell\n(2) Mary Anne Evans\n(3) Samuel Langhorne Clemens\n(4) H. H. Munro",
       "options": [
         "2 3 1 4",
         "2 4 1 3",
@@ -1104,7 +1104,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-63",
       "questionNumber": 63,
-      "question": "Identify the correctly matched pair of translators and translations. (I) A. K. (a) The Ramayana Ramanujan (II) Manmathanath (b) The Bhagavad Dutt Gita (III) Mohini Chatterjee (c) Speaking of Shiva (IV) Romesh Chandra (d) Mahabharata Dutt (I) (II) (III) (IV)",
+      "question": "Identify the correctly matched pair of translators and translations.\n\nList I (Translators)\n(I) A. K. Ramanujan\n(II) Manmathanath Dutt\n(III) Mohini Chatterjee\n(IV) Romesh Chandra Dutt\n\nList II (Translations)\n(a) The Ramayana\n(b) The Bhagavad Gita\n(c) Speaking of Shiva\n(d) Mahabharata",
       "options": [
         "(c) (d) (b) (a)",
         "(d) (c) (a) (b)",
@@ -1195,10 +1195,10 @@
       "questionNumber": 68,
       "question": "Identify the correctly matched group:",
       "options": [
-        "Third Space - Wolfgang Iser Hybridity - Edward Soja Reception - Ferdinand de aesthetics - Saussure Langue - Homi Bhabha",
-        "Third Space - Ernst Bloch Hybridity - Edward Said Reception - Eve K. aesthetics - Sedgwick Langue - G. S. Frazer",
-        "Third Space - Edward Soja Hybridity - Homi Bhabha Reception - Wolfgang Iser aesthetics - Langue - Ferdinand de Saussure",
-        "Third Space - G. S. Frazer Hybridity - Eve K. Sedgwick Reception - Edward Soja aesthetics - Langue - Edward Said"
+        "Third Space - Wolfgang Iser\nHybridity - Edward Soja\nReception aesthetics - Ferdinand de Saussure\nLangue - Homi Bhabha",
+        "Third Space - Ernst Bloch\nHybridity - Edward Said\nReception aesthetics - Eve K. Sedgwick\nLangue - G. S. Frazer",
+        "Third Space - Edward Soja\nHybridity - Homi Bhabha\nReception aesthetics - Wolfgang Iser\nLangue - Ferdinand de Saussure",
+        "Third Space - G. S. Frazer\nHybridity - Eve K. Sedgwick\nReception aesthetics - Edward Soja\nLangue - Edward Said"
       ],
       "correct_option_id": 2,
       "explanation": "The correct pairs are – Third space – Edward Soja Hybridity – Homi Bhabha Reception Aesthetics – Wolfgang Iser Langue – Ferdinand de Saussure Hence, option (c) will be correct answer.",
@@ -1282,7 +1282,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-73",
       "questionNumber": 73,
-      "question": "Match List-I with List-II according to the codes given below : List-I List-II I. Tennessee 1. Emperor Williams Jones II. Eugene O' Neill 2. A Streetcar Named Desire III. Lorraine 3. After the Fall Hansberry IV. Arthur Miller 4. A Raisin in the Sun I II III IV",
+      "question": "Match List-I with List-II according to the codes given below :\n\nList I\n(I) Tennessee Williams\n(II) Eugene O' Neill\n(III) Lorraine Hansberry\n(IV) Arthur Miller\n\nList II\n(1) Emperor Jones\n(2) A Streetcar Named Desire\n(3) After the Fall\n(4) A Raisin in the Sun",
       "options": [
         "3 1 4 2",
         "1 3 2 4",
@@ -1300,7 +1300,7 @@
     {
       "id": "ugc-net-english-2012-jun-paper-iii-74",
       "questionNumber": 74,
-      "question": "Match the correct pair : I. Theatre of 1. Safdar Cruelty Hashmi II. Theatre of the 2. Georg Kaiser Oppressed III. Expressionist 3. Jerzy Theatre Grotowsky IV. Agitprop 4. Augusto Boal I II III IV",
+      "question": "Match the correct pair :\n\nList I\n(I) Theatre of Cruelty\n(II) Theatre of the Oppressed\n(III) Expressionist Theatre\n(IV) Agitprop\n\nList II\n(1) Safdar Hashmi\n(2) Georg Kaiser\n(3) Jerzy Grotowsky\n(4) Augusto Boal",
       "options": [
         "1 2 4 3",
         "3 4 2 1",
