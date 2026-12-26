@@ -176,12 +176,12 @@ templateEngineOverride: njk
       <span class="txt" id="bdayText">Loading&hellip;</span>
     </p>
 
-    <form class="searchbox" role="search" onsubmit="return false">
+    <form class="searchbox" role="search">
       <div class="field">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
-        <input type="search" id="siteSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel"
+        <input type="search" id="siteSearch" aria-autocomplete="list" enterkeyhint="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel"
                placeholder="Search authors, ages, exams, quizzes&hellip;" aria-label="Search the site">
-        <span class="btn">Search</span>
+        <button class="btn" type="submit">Search</button>
       </div>
       <div id="searchPanel" role="listbox" aria-label="Search results" hidden></div>
     </form>

@@ -429,9 +429,28 @@
     const panel = document.getElementById('searchPanel');
     if (!input || !panel) return;
 
-    function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+    const form = input.form;
+    let selected = null;
+    function select(link) {
+      if (selected) selected.setAttribute('aria-selected', 'false');
+      selected = link;
+      if (link) {
+        link.setAttribute('aria-selected', 'true');
+        input.setAttribute('aria-activedescendant', link.id);
+        link.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
 
-    input.addEventListener('input', function () {
+    function close() {
+      select(null);
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    function render() {
+      select(null);
       const q = searchWords(input.value);
       if (q.length < 2) return close();
 
@@ -441,20 +460,65 @@
       const hits = searchIndex.filter(r => words.every(word =>
         r.hay.split(' ').some(token => token.startsWith(word))))
         .sort((a, b) => rank(a) - rank(b)).slice(0, 7);
-      panel.innerHTML = hits.length
-        ? hits.map(function (r) {
-            return '<a href="' + r.href + '"><span class="tag" style="background:' + r.bg + '">' +
-                   r.type + '</span><span class="nm">' + r.name + '</span><span class="go">→</span></a>';
-          }).join('')
-        : '<p class="empty">Nothing found. Try &ldquo;Victorian&rdquo;, &ldquo;NET&rdquo;, &ldquo;MCQ&rdquo; or &ldquo;Renaissance&rdquo;.</p>';
-
+      panel.replaceChildren();
+      hits.forEach(function (r, i) {
+        const link = document.createElement('a');
+        link.id = 'search-result-' + i;
+        link.href = r.href;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', 'false');
+        link.tabIndex = -1;
+        link.innerHTML = '<span class="tag"></span><span class="nm"></span><span class="go" aria-hidden="true">→</span>';
+        link.firstChild.style.backgroundColor = r.bg;
+        link.firstChild.textContent = r.type;
+        link.querySelector('.nm').textContent = r.name;
+        panel.appendChild(link);
+      });
+      if (!hits.length) {
+        panel.innerHTML = '<p class="empty">Nothing found. Try “Victorian”, “NET”, “MCQ” or “Renaissance”.</p>';
+      }
+      panel.scrollTop = 0;
       panel.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-    });
+    }
 
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function (e) {
+      if (e.isComposing) return;
+      if (e.key === 'Escape' && !panel.hidden) {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      if (panel.hidden) render();
+      const links = Array.from(panel.querySelectorAll('a'));
+      if (panel.hidden || !links.length) return;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      const start = selected ? links.indexOf(selected) : step === 1 ? -1 : 0;
+      select(links[(start + step + links.length) % links.length]);
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (panel.hidden) render();
+      const target = selected || panel.querySelector('a');
+      if (!panel.hidden && target) {
+        target.click();
+      } else {
+        input.focus();
+        if (panel.hidden) {
+          input.setCustomValidity('Enter at least two letters or numbers.');
+          input.reportValidity();
+          input.setCustomValidity('');
+        }
+      }
+    });
     document.addEventListener('click', function (e) {
-      if (!panel.contains(e.target) && e.target !== input) close();
+      if (!form.contains(e.target)) close();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (!form.contains(e.target)) close();
     });
   }
 
