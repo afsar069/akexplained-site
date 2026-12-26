@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Phase 3 search
+
+Owner approved feature/phase3-search for publication with the desktop WhatsApp shortcut unchanged in its original bottom-right corner. The earlier sidebar proposal was declined. The corner may still overlap controls. No P1 or P2 changes. Homepage form, assets/home.js and assets/home.css provide submission, arrow selection and white text. Eleventy, internal link scan and tools/test-phase3-p0.cjs passed locally. Verify production after merge.
+
 ## Reach and architecture, phases 1 and 2
 
 [Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. Screenshot review also corrected clipped search results. No production release.
