@@ -2,7 +2,7 @@
 
 ## Reach and architecture, phases 1 and 2
 
-[Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. No production release.
+[Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. Screenshot review also corrected clipped search results. No production release.
 
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
