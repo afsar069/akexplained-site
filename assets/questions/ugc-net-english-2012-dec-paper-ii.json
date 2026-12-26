@@ -132,7 +132,7 @@
     {
       "id": "ugc-net-english-2012-dec-paper-ii-07",
       "questionNumber": 7,
-      "question": "Match the following:\n1. The Sage of Concord\n2. The Nun of Amherst\n3. Mark Twain\n4. Old Possum\n5. Emily Dickinson\n6. R. W. Emerson\n7. T. S. Eliot\n8. Samuel L. Clemens",
+      "question": "Match the following:\n\nList I\n1. The Sage of Concord\n2. The Nun of Amherst\n3. Mark Twain\n4. Old Possum\n\nList II\n5. Emily Dickinson\n6. R. W. Emerson\n7. T. S. Eliot\n8. Samuel L. Clemens",
       "options": [
         "1-6; 2-5; 3-8; 4-7",
         "1-5; 2-6; 3-7; 4-8",
@@ -434,7 +434,7 @@
     {
       "id": "ugc-net-english-2012-dec-paper-ii-24",
       "questionNumber": 24,
-      "question": "Match the following pairs of books and authors:\nI. Condition of the Working Class in England\nII. London Labour and the London Poor\nIII. Past and Present\nIV. Unto This Last\ni. John Ruskin\nii. Henry Mayhew\niii. Thomas Carlyle\niv. Friedrich Engels\nCodes: I II III IV",
+      "question": "Match the following pairs of books and authors:\n\nList I\nI. Condition of the Working Class in England\nII. London Labour and the London Poor\nIII. Past and Present\nIV. Unto This Last\n\nList II\ni. John Ruskin\nii. Henry Mayhew\niii. Thomas Carlyle\niv. Friedrich Engels",
       "options": [
         "iv i ii iii",
         "iv ii iii i",
@@ -859,7 +859,7 @@
     {
       "id": "ugc-net-english-2012-dec-paper-ii-48",
       "questionNumber": 48,
-      "question": "Match the following texts with their respective themes:\nI. Areopagitica (Milton)\nII. Leviathan (Hobbes)\nIII. Alexander's Feast (Dryden)\nIV. The Way of the World (Congreve)\ni. Fashion, courtship, seduction\nii. The liberty for unlicensed printing\niii. Absolute sovereignty\niv. The power of music\nCodes: I II III IV",
+      "question": "Match the following texts with their respective themes:\n\nList I\nI. Areopagitica (Milton)\nII. Leviathan (Hobbes)\nIII. Alexander's Feast (Dryden)\nIV. The Way of the World (Congreve)\n\nList II\ni. Fashion, courtship, seduction\nii. The liberty for unlicensed printing\niii. Absolute sovereignty\niv. The power of music",
       "options": [
         "i ii iii iv",
         "ii iii iv i",
