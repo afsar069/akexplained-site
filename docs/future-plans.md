@@ -2,7 +2,7 @@
 
 ## Reach and architecture, phases 1 and 2
 
-[Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. Screenshot review also corrected clipped search results. No production release.
+[PR #447](https://github.com/afsar069/akexplained-site/pull/447) is live at ecea951a. Cloudflare succeeded and mobile search, paper filters and syllabus links passed [release checks](reach-architecture.md).
 
 ## Admin free pass extensions
 

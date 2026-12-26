@@ -1,6 +1,8 @@
 # Reach and architecture, phases 1 and 2
 
-Local feature/reach-architecture, code bfcfcaaa based on 2cf3171d. No deployment or access changes. No CI started for the local commit.
+Owner approved publication. [PR #447](https://github.com/afsar069/akexplained-site/pull/447) merged tested head 9eeabc4d at ecea951a. Cloudflare production deploy succeeded. Rebuilt after bringing in main 9832fbcb, checked 266 sitemap URLs and internal destinations, and passed tools/test-reach.cjs at both widths. On akexplained.com, mobile Chromium verified the UGC NET English PYQ result, four free papers after filtering and ten syllabus link groups. No entitlement changes. Next check hosted error response mapping separately.
+
+## Earlier local checks
 
 - assets/home.js handles exam punctuation, aliases and ranked word matches. The Android home reuses this search box.
 - exams/net/english-pyqs/index.njk uses passFree for public counts. assets/net-paper-filters.js preserves the oldest-first default and filters listed slots, including coming-soon entries. Access still depends on the original catalogue and pass controls.
