@@ -154,13 +154,34 @@ a[data-practice-id]:is(.agehub-go, .net-pyq-go) {
   max-width: 12rem;
 }
 .study-retake {
-  display: block;
-  font: 600 0.85rem/1.4 var(--sans);
-  color: #126c64;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 8px;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1.5px solid #126c64;
+  border-radius: 10px;
+  background: #f1faf6;
+  color: #105b54;
+  font: 600 0.9rem/1.3 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.study-retake:hover {
+  background: #dff3ec;
+}
+.study-retake:focus-visible {
+  outline: 3px solid #105b54;
+  outline-offset: 3px;
+}
+.study-retake:active {
+  background: #cbe9df;
+}
+html.ak-android .study-retake {
+  border-radius: 999px;
+  color: #154d34;
+  border-color: #226445;
 }
 .study-retake:has(+ [hidden]),
 .study-retake:has(+ .pass-hide) {

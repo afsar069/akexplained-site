@@ -167,13 +167,16 @@
       if (link.href !== url.href) link.href = url.href;
       if (retake) {
         if (!base.extra) {
-          base.extra = document.createElement('a');
+          base.extra = document.createElement('button');
+          base.extra.type = 'button';
           base.extra.className = 'study-retake';
           base.extra.textContent = 'Retake Test';
+          base.extra.addEventListener('click', () => {
+            const full = new URL(base.href);
+            full.searchParams.set('retake', '1');
+            location.assign(full.href);
+          });
         }
-        const full = new URL(base.href);
-        full.searchParams.set('retake', '1');
-        base.extra.href = full.href;
         if (!base.extra.isConnected) link.before(base.extra);
       } else base.extra?.remove();
     }
