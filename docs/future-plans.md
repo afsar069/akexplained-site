@@ -916,4 +916,10 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 
 ## Phase 10 trust and privacy
 
-[Disclosure changes](phase10-trust.md) prepared locally on feature/phase10-trust. Review before publishing.
+[Disclosure changes](phase10-trust.md) published via PR 451. Production disclosure checks passed.
+
+## Phase 11 functional tests
+
+[MCQ retake and availability fixes](phase11-mcq.md) verified locally. Await release approval.
+
+Phase 11 update — [native Retake Test button](phase11-mcq.md) verified locally. Await release approval.

@@ -118,13 +118,19 @@
       var slot = $('.agehub-soon, [data-free-start]', set.row);
       if (!slot) return;
 
-      var a = document.createElement('a');
-      a.className = 'agehub-go' + (set.open ? ' is-solid' : '');
+      // Keep the public anchor. The progress script tracks its Retake link by node identity.
+      var isFree = slot.hasAttribute('data-free-start');
+      var a = isFree ? slot : document.createElement('a');
       set.base = '/quizzes/mcq/' + AGE + '/' + set.id.replace(AGE + '-', '') + '/';
       set.link = a;
-      a.href = set.base;
-      a.dataset.practiceId=set.id; a.textContent='Start Test';
-      slot.parentNode.replaceChild(a, slot);
+      if (!isFree) {
+        a.className = 'agehub-go';
+        a.href = set.base;
+        a.dataset.practiceId = set.id;
+        a.textContent = 'Start Test';
+        slot.parentNode.replaceChild(a, slot);
+      }
+      a.classList.toggle('is-solid', !!set.open);
 
       /* Login wale set: guest ko Start ki jagah lock dikhta hai (template me), logged-in ko Start.
          auth.js [data-guest-only] / [data-auth-only] ko login ki haalat se dikhata-chhupata hai. Start abhi bana hai,
