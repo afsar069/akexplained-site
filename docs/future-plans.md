@@ -909,3 +909,7 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 ## NET PYQ matching layout
 
 [Local CBT checks and remaining source issues](net-pyq-matching.md). Owner approved publication.
+
+## Phase 9 accessibility preview
+
+[Two P1 fixes](phase9-accessibility.md) verified locally on feature/phase9-accessibility. Owner approved publication after screenshot review. P2 deferred.

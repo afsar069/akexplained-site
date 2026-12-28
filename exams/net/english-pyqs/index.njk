@@ -64,13 +64,13 @@ eyebrow: Previous-year question papers
               <span class="net-pyq-soon" data-slot-soon{% if paper.live %} hidden{% endif %}>Coming soon</span>
             </div>
             {%- else %}
-            <a class="net-pyq-card" data-practice-id="{{ paper.setId }}" href="{{ paper.href }}" aria-label="Start {{ paper.title }}">
+            <a class="net-pyq-card" data-practice-id="{{ paper.setId }}" href="{{ paper.href }}">
               <span class="net-pyq-step" aria-hidden="true">{{ loop.index }}</span>
               <span class="net-pyq-card-copy">
                 <strong>{{ paper.session }}{% if paper.shift %} · {{ paper.shift }}{% endif %}</strong>
                 <span>Paper {{ paper.paper }} · {{ paper.count }} questions · Free · No login</span>
               </span>
-              <span class="net-pyq-go" aria-hidden="true">Start</span>
+              <span class="net-pyq-go">Start</span>
             </a>
             {%- endif %}
           </li>
