@@ -920,6 +920,6 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 
 ## Phase 11 functional tests
 
-[MCQ retake and availability fixes](phase11-mcq.md) verified locally. Await release approval.
+[MCQ retake and availability fixes](phase11-mcq.md) published via PR 452. Production pages verified.
 
-Phase 11 update — [native Retake Test button](phase11-mcq.md) verified locally. Await release approval.
+Phase 11 update — [native Retake Test button](phase11-mcq.md) published via PR 452. Production pages verified.
