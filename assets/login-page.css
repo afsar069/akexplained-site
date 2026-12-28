@@ -24,6 +24,8 @@
 .login-page .authcard .btn{min-height:54px;margin-top:9px;font-size:1.03rem;border-radius:10px}
 .login-page .authswap{margin:10px 0 0;font-size:.91rem}
 .login-page .authswap a{font-weight:700}
+.login-page .rank-notice{margin:0 0 12px;font-size:.91rem;line-height:1.45;color:#384e50}
+.login-page .rank-notice a{color:#125b54;text-decoration:underline}
 .login-page #loginForm .googleblock{order:5;margin:18px 0 0}
 .login-page .googlebtn{min-height:52px;border-color:#cfc9bc}
 .login-page .orline{margin:0 0 12px}

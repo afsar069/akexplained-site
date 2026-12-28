@@ -913,3 +913,7 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 ## Phase 9 accessibility preview
 
 [Two P1 fixes](phase9-accessibility.md) verified locally on feature/phase9-accessibility. Published via PR 450 and production assets verified. P2 deferred.
+
+## Phase 10 trust and privacy
+
+[Disclosure changes](phase10-trust.md) prepared locally on feature/phase10-trust. Review before publishing.
