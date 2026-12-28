@@ -527,7 +527,7 @@
 
       function fail(msg) {
         box.textContent = msg; box.hidden = false;
-        go.disabled = input.value.trim() !== 'DELETE'; cancel.disabled = false; go.textContent = 'Delete everything';
+        go.disabled = input.value.trim() !== 'DELETE'; cancel.disabled = false; go.textContent = 'Confirm account deletion';
       }
 
       go.addEventListener('click', function () {
