@@ -157,10 +157,13 @@
       }
       const button = link.querySelector('.net-pyq-go') || link;
       if (button.textContent !== label + detail) button.textContent = label + detail;
-      link.setAttribute(
-        'aria-label',
-        label + detail + base.label.replace(/^(Start|Resume|View result)\b/, ''),
-      );
+      // Whole cards can get their accessible name from the visible copy and action.
+      if (button === link || link.hasAttribute('aria-label')) {
+        link.setAttribute(
+          'aria-label',
+          label + detail + base.label.replace(/^(Start|Resume|View result)\b/, ''),
+        );
+      }
       if (link.href !== url.href) link.href = url.href;
       if (retake) {
         if (!base.extra) {

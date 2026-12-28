@@ -30,7 +30,7 @@
       toggle.hidden = reduced || !icons.length;
       toggle.textContent = paused ? 'Play animations' : 'Pause animations';
       toggle.setAttribute('aria-pressed', String(paused));
-      if (zone.id === 'exams') toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' exam animations');
+      if (zone.id === 'exams') toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' animations for exams');
       icons.forEach(function (icon) {
         icon.container.classList.toggle('is-animated', !reduced);
         if (visible && !document.hidden && !paused && !reduced) icon.animation.play();

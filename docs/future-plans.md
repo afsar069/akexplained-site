@@ -2,7 +2,7 @@
 
 ## Phase 4 guest experience
 
-[Local P0 and P1 checks](phase4-ux.md) passed on feature/phase4-ux at 1178b493. Publication pending.
+[Local P0 and P1 checks](phase4-ux.md) passed on feature/phase4-ux at 1178b493. [PR #449](https://github.com/afsar069/akexplained-site/pull/449) deployed at ebd3a0dd and live checks passed. Phase 5 mobile Home lab CLS was 0.218. Next compare stable placeholder sizing before any production change.
 
 ## Phase 3 search
 
@@ -909,3 +909,7 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 ## NET PYQ matching layout
 
 [Local CBT checks and remaining source issues](net-pyq-matching.md). Owner approved publication.
+
+## Phase 9 accessibility preview
+
+[Two P1 fixes](phase9-accessibility.md) verified locally on feature/phase9-accessibility. Owner approved publication after screenshot review. P2 deferred.
