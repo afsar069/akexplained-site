@@ -916,4 +916,4 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 
 ## Phase 10 trust and privacy
 
-[Disclosure changes](phase10-trust.md) prepared locally on feature/phase10-trust. Review before publishing.
+[Disclosure changes](phase10-trust.md) published via PR 451. Production disclosure checks passed.
