@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Website Phase 14 social previews
+
+[Local verification](phase14-social-cards.md) on feature/phase14-social-cards at fb7f5fe5. Two approved cards ready for publication. No deployment.
+
 ## Website Phase 12 analytics and monitoring
 
 [Phase 12 release](phase12-reach.md) from feature/phase12-analytics at 667e6554 merged in [PR #453](https://github.com/afsar069/akexplained-site/pull/453) as 78f29ba9. Production and manual Actions run passed. Optional measurement active on production d2c1d89c with a dedicated D1 database and no upgrade. Google access, signed-in owner verification and failure notification delivery remain open.
