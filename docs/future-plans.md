@@ -2,7 +2,7 @@
 
 ## Website Phase 12 analytics and monitoring
 
-[Phase 12 release](phase12-reach.md) from feature/phase12-analytics at 667e6554 merged in [PR #453](https://github.com/afsar069/akexplained-site/pull/453) as 78f29ba9. Production and manual Actions run passed. Optional analytics off pending D1 approval. Google access, signed-in owner verification and failure notification delivery remain open.
+[Phase 12 release](phase12-reach.md) from feature/phase12-analytics at 667e6554 merged in [PR #453](https://github.com/afsar069/akexplained-site/pull/453) as 78f29ba9. Production and manual Actions run passed. Optional measurement active on production d2c1d89c with a dedicated D1 database and no upgrade. Google access, signed-in owner verification and failure notification delivery remain open.
 
 ## Phase 4 guest experience
 

@@ -4,9 +4,11 @@ Local branch `feature/phase12-analytics`, implementation ef80efeb on df1b555b. R
 
 ## Production status
 
-Cloudflare production ac3e16eb succeeded. The custom domain served /admin/analytics/, the dashboard script and privacy settings. The guest report request returned 401 and the home page omitted optional measurement. Eight public checks passed, along with the PR browser check and [manual health workflow](https://github.com/afsar069/akexplained-site/actions/runs/52472952739).
+Initial Cloudflare production ac3e16eb succeeded. The custom domain served /admin/analytics/, the dashboard script and privacy settings. The guest report request returned 401 and the home page omitted optional measurement. Eight public checks passed, along with the PR browser check and [manual health workflow](https://github.com/afsar069/akexplained-site/actions/runs/52472952739).
 
-Step 1 applied via Supabase as admin_reach_summary version 20261229062609 for the SQL file dated 20261228160000. Do not replay. Verified role grants and the admin check. Signed-in owner use remains untested. Automatic approval review blocked creation of ak-reach due to possible charges. No new resource, binding or upgrade. AK_REACH remains off. GSC_CLIENT_ID is absent. Verify owner notification delivery separately.
+Step 1 applied via Supabase as admin_reach_summary version 20261229062609 for the SQL file dated 20261228160000. Do not replay. Verified role grants and the admin check. Signed-in owner use remains untested. GSC_CLIENT_ID is absent. Verify owner notification delivery separately.
+
+On 29 December 2026 the owner authorized free-tier storage and supplied a dashboard showing the Workers Free daily request allowance. Production deployment d2c1d89c rebuilt 78f29ba9 with AK_REACH=true and the dedicated ak-reach database bound as REACH. No upgrade. Publisher binding and prior variables preserved. The live home, NET and privacy pages loaded reach.js and admin analytics omitted it. Isolated Chromium with production HTML and script passed decline, allow and withdrawal checks. The single synthetic event posted to production was verified in D1 and removed by exact test identifier. The daily budget includes that request. All eight public checks passed. Monitor shared quotas.
 
 ## Setup reference
 
