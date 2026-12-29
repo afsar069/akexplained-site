@@ -2,7 +2,7 @@
 
 ## Website Phase 12 analytics and monitoring
 
-[Local verification and activation steps](phase12-reach.md) for feature/phase12-analytics at ef80efeb. Admin reports, optional study analytics and health checks passed local tests. No PR or deployment. Pending owner release approval, production RPC, D1 binding, measurement flag, Google client and notification delivery test.
+[Phase 12 release](phase12-reach.md) from feature/phase12-analytics at 667e6554 merged in [PR #453](https://github.com/afsar069/akexplained-site/pull/453) as 78f29ba9. Production and manual Actions run passed. Optional analytics off pending D1 approval. Google access, signed-in owner verification and failure notification delivery remain open.
 
 ## Phase 4 guest experience
 

@@ -1,8 +1,14 @@
 # Website Phase 12 — reach and monitoring
 
-Local branch `feature/phase12-analytics`, implementation ef80efeb on df1b555b. No push, PR, hosted CI run, production migration, new resource or deployment. Separate from the adaptive tracking programme.
+Local branch `feature/phase12-analytics`, implementation ef80efeb on df1b555b. Released through [PR #453](https://github.com/afsar069/akexplained-site/pull/453) at 78f29ba9. Separate from the adaptive tracking programme.
 
-## Activation after release approval
+## Production status
+
+Cloudflare production ac3e16eb succeeded. The custom domain served /admin/analytics/, the dashboard script and privacy settings. The guest report request returned 401 and the home page omitted optional measurement. Eight public checks passed, along with the PR browser check and [manual health workflow](https://github.com/afsar069/akexplained-site/actions/runs/52472952739).
+
+Step 1 applied via Supabase as admin_reach_summary version 20261229062609 for the SQL file dated 20261228160000. Do not replay. Verified role grants and the admin check. Signed-in owner use remains untested. Automatic approval review blocked creation of ak-reach due to possible charges. No new resource, binding or upgrade. AK_REACH remains off. GSC_CLIENT_ID is absent. Verify owner notification delivery separately.
+
+## Setup reference
 
 1. Check the existing database migration ledger and available capacity. Apply only `supabase/migrations/20261228160000_admin_reach_summary.sql` to the intended project. Check access as an owner and as a regular user. The Pages function uses the deployed public Supabase config and the current user's token. The database checks paper_admins.
 2. Use a dedicated free D1 database with `tools/reach/schema.sql`. Bind it as REACH in production Pages. Keep previews isolated. Set AK_REACH=true for the build only once storage is ready. Redeploy and verify the privacy controls. Without the flag the public tracking script is omitted. Remove the flag and rebuild to stop collection. Unbind REACH to block old clients immediately. Manage deletion separately.
@@ -21,4 +27,4 @@ Review [D1 allowances](https://developers.cloudflare.com/d1/platform/pricing/) a
 
 Production-style Eleventy build with AK_REACH=true, discovery of 266 public pages and internal links passed. Node SQLite tests in tools/reach/check.mjs passed. The local accounts.mjs fixture ran with @electric-sql/pglite in a disposable directory, with owner, non-owner, anonymous, range and cohort cases. Run the fixture from the repository root after copying it beside that temporary dependency.
 
-Playwright tools/reach/browser.py passed at 1366 and 390 pixels with intercepted requests, synthetic Google and account data, missing-data state, signout, consent withdrawal, search, MCQ and internal 404. tools/test-student-workflows.py passed B1–B10 in mobile and Android mode. tools/reach/health.py passed eight live read-only probes. Simulated recovery and three consecutive failures returned the expected exit codes. Production connections, OAuth permissions, alert delivery and production traffic remain unverified.
+Playwright tools/reach/browser.py passed at 1366 and 390 pixels with intercepted requests, synthetic Google and account data, missing-data state, signout, consent withdrawal, search, MCQ and internal 404. tools/test-student-workflows.py passed B1–B10 in mobile and Android mode. tools/reach/health.py passed eight live read-only probes. Simulated recovery and three consecutive failures returned the expected exit codes. See production status above for subsequent live checks.
