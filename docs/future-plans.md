@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Website Phase 15 analytics reporting
+
+[Local verification](phase12-reach.md#phase-15-empty-reports) on feature/phase15-analytics at 65900b71. Awaiting publication.
+
 ## Website Phase 14 social previews
 
 [Phase 14 verification](phase14-social-cards.md) on feature/phase14-social-cards. PR #454 deployed at 51307b5f. All three live social cards verified.
