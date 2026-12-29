@@ -34,3 +34,5 @@ Playwright tools/reach/browser.py passed at 1366 and 390 pixels with intercepted
 ## Phase 15 empty reports
 
 Local commit 65900b71 on feature/phase15-analytics. functions/api/reach.js counts days from retained events. assets/reach-admin.js shows the empty message separately from quota warnings. No schema changes. Production-style build, internal links, tools/reach/check.mjs and tools/reach/browser.py passed. Tests cover empty storage, budget-only dates, removed events, data across periods, cap warnings and mobile and desktop rendering with synthetic data. No deployment or live account change.
+
+[PR #455](https://github.com/afsar069/akexplained-site/pull/455) merged cf3ec1cd at ede31424. Cloudflare preview and production passed. The public admin script matched the tested file, guests received 401 and all eight probes passed. Production D1 readback found zero saved activity days versus one budget day. No signed-in production test.

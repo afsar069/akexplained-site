@@ -2,7 +2,7 @@
 
 ## Website Phase 15 analytics reporting
 
-[Local verification](phase12-reach.md#phase-15-empty-reports) on feature/phase15-analytics at 65900b71. Awaiting publication.
+[Phase 15 release](phase12-reach.md#phase-15-empty-reports) via PR #455 at ede31424. Production checks passed. Monitoring cadence and backup freshness remain open.
 
 ## Website Phase 14 social previews
 
