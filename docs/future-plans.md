@@ -2,7 +2,7 @@
 
 ## Responsive practice cards
 
-Local branch `work`, commit `93ca9665`. MCQ, PYQ, custom test and mock lists now separate progress from the practice and retake links. [Verification and release notes](adaptive-tracking-phase12-runbook.md#responsive-practice-cards). Ready for owner review. No deployment or database changes.
+Live via [PR #456](https://github.com/afsar069/akexplained-site/pull/456). MCQ, PYQ, custom test and mock lists separate progress from practice and retake actions. [Release verification](adaptive-tracking-phase12-runbook.md#responsive-practice-cards).
 
 ## Website Phase 15 analytics reporting
 
