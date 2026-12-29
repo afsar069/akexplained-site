@@ -525,6 +525,7 @@
       if (!panel.hidden && target) {
         target.click();
       } else {
+        if (!panel.hidden && !target) window.akMeasure?.('empty');
         input.focus();
         if (panel.hidden) {
           input.setCustomValidity('Enter at least two letters or numbers.');

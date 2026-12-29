@@ -154,6 +154,7 @@
     { page: 'papers', label: 'All papers', href: '/admin/papers/' },
     { page: 'notify', label: 'Send a notice', href: '/admin/notify/' },
     { page: 'announce', label: 'Announcement bar', href: '/admin/announcements/' },
+    { page: 'analytics', label: 'Analytics', href: '/admin/analytics/' },
     { page: 'students', label: 'Students', href: '/admin/students/' },
     { page: 'reviews', label: 'Reviews', href: '/admin/reviews/' },
     { page: 'payments', label: 'Payments', href: '/admin/payments/' }
@@ -1183,6 +1184,7 @@
     papers: papersSection,
     notify: notifySection,
     announce: announcementsSection,
+    analytics: ctx => window.akReachDashboard(ctx),
     students: studentsSection,
     reviews: reviewsSection,
     payments: paymentsSection

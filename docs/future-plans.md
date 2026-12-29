@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Website Phase 12 analytics and monitoring
+
+[Local verification and activation steps](phase12-reach.md) for feature/phase12-analytics at ef80efeb. Admin reports, optional study analytics and health checks passed local tests. No PR or deployment. Pending owner release approval, production RPC, D1 binding, measurement flag, Google client and notification delivery test.
+
 ## Phase 4 guest experience
 
 [Local P0 and P1 checks](phase4-ux.md) passed on feature/phase4-ux at 1178b493. [PR #449](https://github.com/afsar069/akexplained-site/pull/449) deployed at ebd3a0dd and live checks passed. Phase 5 mobile Home lab CLS was 0.218. Next compare stable placeholder sizing before any production change.
@@ -920,6 +924,6 @@ Phase 3 built on `feature/admin-question-manager` for the owner-approved release
 
 ## Phase 11 functional tests
 
-[MCQ retake and availability fixes](phase11-mcq.md) verified locally. Await release approval.
+[MCQ retake and availability fixes](phase11-mcq.md) published via PR 452. Production pages verified.
 
-Phase 11 update — [native Retake Test button](phase11-mcq.md) verified locally. Await release approval.
+Phase 11 update — [native Retake Test button](phase11-mcq.md) published via PR 452. Production pages verified.

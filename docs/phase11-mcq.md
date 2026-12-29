@@ -9,3 +9,7 @@ Local feature/phase11-mcq commit 7defe528. No push, PR or deployment. Production
 ## Retake button follow-up
 
 Local commit 7005db60 on feature/phase11-mcq. assets/pyq-progress.js now creates a native button and reads the current test URL at activation. assets/study.css provides an outlined secondary action. tools/test-student-workflows.py checks the role and accessible name. Release build, link checks, both simulated student workflows and guest retake at 320, 375 (Android simulation), 390 and 1366px passed, including Space and Enter. Pending publication.
+
+## Production verification
+
+[PR 452](https://github.com/afsar069/akexplained-site/pull/452) merged as 3c3c4551. Cloudflare preview and production passed. Verified eight live hub headings, 16 free destinations and three updated assets. Chromium replay with production hub, test HTML and changed assets, local supporting files and simulated auth passed at 320, 375 (Android simulation), 390 and 1366px. One retake button after reload and successful restart at each width.

@@ -63,7 +63,9 @@
           return row;
         });
         // Fire-and-forget: do not await, swallow any error.
-        c.from('attempts').insert(rows).then(function () {}, function () {});
+        c.from('attempts').insert(rows).then(function (res) {
+          if (res?.error) window.akMeasure?.('save');
+        }, function () { window.akMeasure?.('save'); });
       }, function () { /* ignore */ });
     } catch (e) { /* never throw into the quiz */ }
   }
@@ -89,7 +91,9 @@
           total_questions: total,
           answered: answered,
           correct: correct
-        }).then(function () {}, function () {});
+        }).then(function (res) {
+          if (res?.error) window.akMeasure?.('save');
+        }, function () { window.akMeasure?.('save'); });
       }, function () { /* ignore */ });
     } catch (e) { /* never throw into the quiz */ }
   }
