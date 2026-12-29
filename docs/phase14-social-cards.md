@@ -1,7 +1,5 @@
-# NET English social previews
+# Phase 14 social cards
 
-Local commit fb7f5fe5 on feature/phase14-social-cards. The two approved 1200 × 630 JPEGs in assets/social are used by _includes/net-layout.njk for /exams/net/syllabus/ and /exams/net/english-pyqs/ only. The past papers preview falls back to the general card if the free paper count changes from four.
+The owner's final screenshot supersedes the earlier checklist and answer sheet. Use the books on /exams/net/syllabus/, the printing press on /exams/net/english-pyqs/ and Aristotle on /notes/literary-criticism-classical/. The remaining 263 sitemap URLs keep the default card. The past paper card falls back to the default if the free count changes from four.
 
-Production-style build, internal links and metadata checks passed. Both pages use matching Open Graph and Twitter images and alt text. The other 264 sitemap URLs retain the existing preview. No PR or deployment. After publication verify the live images and check shared links for cached previews.
-
-Revision fdb38f44 restores the original template with the checklist and past paper illustrations. The left 700 pixels matched the original PNGs exactly before JPEG export. Rechecked the build, links and all 266 public previews.
+Branch feature/phase14-social-cards uses _includes/social-preview.njk, the NET and base layouts and three JPEGs under assets/social. The production-style build, link scan and 266-page metadata checks passed. All three files are 1200 × 630 and under 160 KB. Verify the production metadata and image bytes after deployment.
