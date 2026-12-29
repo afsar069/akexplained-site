@@ -2,7 +2,7 @@
 
 ## Website Phase 14 social previews
 
-[Local verification](phase14-social-cards.md) on feature/phase14-social-cards at fb7f5fe5. Two approved cards ready for publication. No deployment.
+[Local verification](phase14-social-cards.md) on feature/phase14-social-cards at fb7f5fe5. Original layout restored at fdb38f44 with new illustrations only. No deployment.
 
 ## Website Phase 12 analytics and monitoring
 
