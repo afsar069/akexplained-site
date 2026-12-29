@@ -351,3 +351,14 @@ div.net-pyq-card:hover{background:var(--card-paper);border-color:var(--border);b
   }
 }
 
+
+.paper-filters:not([hidden]), .net-study-links {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:18px;
+}
+.paper-filters select,.paper-filters button {
+  font:inherit; color:var(--teal); background:white; padding:8px;
+  border:1px solid currentColor; border-radius:8px; min-height:44px;
+}
+.paper-filters button {cursor:pointer}
+.net-pyq-years [hidden] {display:none!important}
+.net-study-links a {color:var(--teal);text-decoration:underline;text-underline-offset:3px}

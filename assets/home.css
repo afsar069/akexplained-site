@@ -19,6 +19,8 @@
   background:radial-gradient(ellipse 62% 78% at 50% 48%,
     rgba(253,251,245,.95) 0%,rgba(253,251,245,.82) 42%,rgba(253,251,245,.18) 78%,rgba(253,251,245,0) 100%);
 }
+/* Keep the open search results above the inventory strip. */
+.hero:has(#searchPanel:not([hidden])){overflow:visible;z-index:3}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{
   font-family:var(--serif);color:var(--ink);font-weight:700;line-height:1.12;
@@ -92,7 +94,9 @@
   flex:1;border:none;outline:none;background:transparent;min-width:0;
   font-family:var(--sans);font-size:.96rem;color:var(--ink);padding:9px 0;
 }
-.searchbox .btn{padding:10px 22px;border-radius:999px;flex:none}
+.searchbox button.btn{padding:10px 22px;border-radius:999px;flex:none;color:#fff;font:700 .84rem/1.65 var(--sans)}
+.searchbox button.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#searchPanel a[aria-selected="true"]{background:#e5f4f0;box-shadow:inset 3px 0 var(--teal)}
 #searchPanel{
   position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:90;
   background:#fff;border:1px solid var(--border);border-radius:15px;padding:8px;

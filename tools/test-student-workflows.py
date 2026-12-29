@@ -135,7 +135,11 @@ def check(browser, android):
     loc('#cbtBegin').wait_for()
     assert state()['round'] == checkpoint
     expect(card()).to_have_text('Resume 1/9')
-    p.click('.study-retake')
+    retake = loc('[data-set="american-colonial-set-1"] .study-retake')
+    expect(retake).to_have_count(1)
+    expect(retake).to_have_role('button')
+    expect(retake).to_have_accessible_name('Retake Test')
+    retake.click()
     p.click('#cbtBegin')
     loc('#cbtQ').wait_for()
     assert not state()['done'] and not state()['pick']

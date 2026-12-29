@@ -319,6 +319,12 @@ module.exports = function (eleventyConfig) {
     }
     return versions.get(rel);
   };
+  const reachEnabled = process.env.AK_REACH === "true";
+  const measured = url => /^\/(?:$|(?:notes|exams|quizzes|login|pass|english-literature|literary-criticism|world-literature|privacy|video-lessons)\/)/.test(url);
+  eleventyConfig.addTransform("reachConsent", function(content) {
+    if (!reachEnabled || !this.page.outputPath?.endsWith(".html") || !measured(this.page.url)) return content;
+    return content.replace("</body>", '<script src="/assets/reach.js" defer></script>\n</body>');
+  });
   eleventyConfig.addTransform("cacheBust", function (content) {
     if (!(this.page && this.page.outputPath && this.page.outputPath.endsWith(".html"))) return content;
     return content.replace(/\b(href|src)="(\/assets\/[^"?#]+\.(?:css|js))"/g, (m, attr, url) => {
@@ -328,6 +334,13 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.on('eleventy.after', ({ dir, results }) => {
+    if (!process.env.ELEVENTY_RUN_MODE || process.env.ELEVENTY_RUN_MODE === 'build') require('./tools/check-discovery')(results);
+    if (reachEnabled) {
+      const missing = fs.readFileSync('404.html', 'utf8');
+      fs.writeFileSync(path.join(dir.output, '404.html'), missing.replace('</body>', '<script src="/assets/reach.js" data-reach-404 defer></script>\n</body>'));
+    }
+    const paths = results.filter(r => r.outputPath?.endsWith('.html') && measured(r.url)).map(r => r.url);
+    fs.writeFileSync(path.join(dir.output, 'reach-paths.json'), JSON.stringify(reachEnabled ? paths : []));
     // Use the actual test pages for Last Result, including gated and custom
     // papers. Only public set identifiers and routes go into this index.
     const routes = Object.create(null);

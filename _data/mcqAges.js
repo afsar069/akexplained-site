@@ -178,6 +178,15 @@ module.exports = function () {
         : " &middot; questions coming soon")),
     };
 
+    // A planned series can acquire free sets before its editorial copy is revised.
+    const freeCount = liveSets.filter((set) => !set.access).length;
+    if (freeCount && hub.heroSub.includes("questions coming soon")) {
+      const available = freeCount + " free " + (freeCount === 1 ? "set" : "sets") + " available";
+      hub.heroSub = hub.heroSub.split(" &middot; ")[0] + " &middot; " + available;
+      hub.description = hub.description.replace(/The questions are being written.*/i, available + " now.");
+      hub.ogDescription = hub.description;
+    }
+
     const pos = seen[trade] = (seen[trade] || 0) + 1;
     const sw = SERIES_WORDS[trade];
     const posText = sw

@@ -182,6 +182,23 @@
   ];
 
   /* ---------- Search index: only pages that really exist ---------- */
+  function searchWords(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+      .replace(/\bugc *net\b/g, 'ugc net').replace(/\bpaper *(ii|2)\b/g, 'paper 2')
+      .replace(/\bpaper *(i|1)\b/g, 'paper 1').replace(/\b(pyq|mcq|test|question)s\b/g, '$1')
+      .replace(/\bshakespear(e)?\b/g, 'shakespeare');
+  }
+  const aliases = {
+    '/notes/romantic-age/': 'Romanticism Wordsworth Keats Shelley Byron Coleridge',
+    '/notes/victorian-age/': 'Charles Dickens Tennyson George Eliot',
+    '/notes/modern-age/': 'Virginia Woolf James Joyce T S Eliot',
+    '/notes/ages/elizabethan/': 'William Shakespeare Marlowe drama',
+    '/notes/ages/age-of-chaucer/': 'Geoffrey Chaucer Canterbury Tales'
+  };
+  function searchRow(type, bg, name, href, keywords) {
+    const title = searchWords(name);
+    return { type, bg, name, href, title, hay: searchWords([title, aliases[href], keywords].join(' ')) };
+  }
   const searchIndex = [
     ['Age', '#0B5750', 'Old English (450\u20131066)', '/english-literature/#old-english'],
     ['Age', '#0B5750', 'Middle English (1066\u20131500)', '/english-literature/#middle-english'],
@@ -237,9 +254,33 @@
     ['Page', '#0F766E', 'Download', '/download/'],
     ['Page', '#0F766E', 'About AK Explained', '/about/'],
     ['Page', '#0F766E', 'Contact us', '/contact/'],
+    ['Exam', '#C2410C', 'UGC NET English Paper 2 syllabus', '/exams/net/syllabus/', 'JRF units paper 1 notes'],
+    ['Quiz', '#B45309', 'UGC NET English PYQs', '/exams/net/english-pyqs/', 'JRF paper 2 previous year questions papers solved past free'],
+    ['Quiz', '#B45309', 'UGC NET English Paper 2 mock tests', '/exams/net/mock-tests/', 'JRF'],
+    ['Quiz', '#B45309', 'UGC NET Paper 1 PYQs', '/exams/net/paper-1-pyqs/', 'previous year questions papers'],
+    ['Quiz', '#B45309', 'UGC NET Paper 1 mock tests', '/exams/net/paper-1-mock-tests/'],
+    ['Quiz', '#B45309', 'UGC NET Paper 1 MCQs', '/exams/net/paper-1-mcqs/'],
+    ['Note', '#4A5A6A', 'Shakespeare and the Elizabethan Age', '/notes/ages/elizabethan/'],
   ].map(function (r) {
-    return { type: r[0], bg: r[1], name: r[2], href: r[3], hay: r[2].toLowerCase() };
+    return searchRow(...r);
   });
+
+  // Derive year choices and free mock availability from the same build as the exam hubs.
+  const catalogue = document.currentScript?.dataset || {};
+  const yearRows = (catalogue.netYears || '').match(/\d{4}/g) || [];
+  const paperYears = yearRows.map(year => searchRow('Quiz', '#B45309',
+    'UGC NET English PYQs ' + year, '/exams/net/english-pyqs/?year=' + year,
+    'JRF paper 2 previous year questions papers'));
+  const freeMocks = [];
+  if ((catalogue.netFree || '').trim()) {
+    freeMocks.push(searchRow('Quiz', '#B45309', 'Free mock tests · UGC NET English Paper 2', '/exams/net/mock-tests/'));
+  }
+  if ((catalogue.pgtFree || '').trim()) {
+    freeMocks.push(searchRow('Quiz', '#B45309', 'Free mock tests · UP PGT English', '/exams/pgt/up-pgt/mock-tests/'));
+  }
+  if (!(catalogue.netFree || '').trim()) {
+    freeMocks.push(searchRow('Quiz', '#B45309', 'UGC NET English free mock tests · Coming soon', '/exams/net/mock-tests/'));
+  }
 
   /* Baaki notes articles khud se (owner, 2026-11-26). /assets/notes-search.json build ke
      waqt banti hai (notes-search.njk + _data/notesIndex.js), isliye /admin/upload-article/
@@ -257,8 +298,10 @@
         rows.forEach(function (row) {
           if (!row || !row.u || !row.t || have[row.u]) return;
           have[row.u] = true;
-          searchIndex.push({ type: 'Note', bg: '#4A5A6A', name: row.t, href: row.u, hay: String(row.t).toLowerCase() });
+          searchIndex.push(searchRow('Note', '#4A5A6A', row.t, row.u));
         });
+        const field = document.getElementById('siteSearch');
+        if (field && field.getAttribute('aria-expanded') === 'true') field.dispatchEvent(new Event('input'));
       })
       .catch(function () { /* search pehle jaisa chalta rahe */ });
   })();
@@ -403,27 +446,99 @@
     const panel = document.getElementById('searchPanel');
     if (!input || !panel) return;
 
-    function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+    const form = input.form;
+    let selected = null;
+    function select(link) {
+      if (selected) selected.setAttribute('aria-selected', 'false');
+      selected = link;
+      if (link) {
+        link.setAttribute('aria-selected', 'true');
+        input.setAttribute('aria-activedescendant', link.id);
+        link.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
 
-    input.addEventListener('input', function () {
-      const q = input.value.trim().toLowerCase();
+    function close() {
+      select(null);
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    function render() {
+      select(null);
+      const q = searchWords(input.value);
       if (q.length < 2) return close();
 
-      const hits = searchIndex.filter(function (r) { return r.hay.indexOf(q) !== -1; }).slice(0, 7);
-      panel.innerHTML = hits.length
-        ? hits.map(function (r) {
-            return '<a href="' + r.href + '"><span class="tag" style="background:' + r.bg + '">' +
-                   r.type + '</span><span class="nm">' + r.name + '</span><span class="go">→</span></a>';
-          }).join('')
-        : '<p class="empty">Nothing found. Try &ldquo;Victorian&rdquo;, &ldquo;NET&rdquo;, &ldquo;MCQ&rdquo; or &ldquo;Renaissance&rdquo;.</p>';
-
+      const words = q.split(' ');
+      const rank = r => r.href === '/exams/net/' && /^(ugc )?net english$/.test(q) ? -1
+        : r.title === q ? 0 : r.title.startsWith(q) ? 1 : r.title.includes(q) ? 2 : 3;
+      const extra = words.includes('free') && words.includes('mock') ? freeMocks
+        : words.some(word => yearRows.includes(word)) ? paperYears : [];
+      const hits = searchIndex.concat(extra).filter(r => words.every(word =>
+        r.hay.split(' ').some(token => token.startsWith(word))))
+        .sort((a, b) => rank(a) - rank(b)).slice(0, 7);
+      panel.replaceChildren();
+      hits.forEach(function (r, i) {
+        const link = document.createElement('a');
+        link.id = 'search-result-' + i;
+        link.href = r.href;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', 'false');
+        link.tabIndex = -1;
+        link.innerHTML = '<span class="tag"></span><span class="nm"></span><span class="go" aria-hidden="true">→</span>';
+        link.firstChild.style.backgroundColor = r.bg;
+        link.firstChild.textContent = r.type;
+        link.querySelector('.nm').textContent = r.name;
+        panel.appendChild(link);
+      });
+      if (!hits.length) {
+        panel.innerHTML = '<p class="empty">Nothing found. Try “Victorian”, “NET”, “MCQ” or “Renaissance”.</p>';
+      }
+      panel.scrollTop = 0;
       panel.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-    });
+    }
 
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function (e) {
+      if (e.isComposing) return;
+      if (e.key === 'Escape' && !panel.hidden) {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      if (panel.hidden) render();
+      const links = Array.from(panel.querySelectorAll('a'));
+      if (panel.hidden || !links.length) return;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      const start = selected ? links.indexOf(selected) : step === 1 ? -1 : 0;
+      select(links[(start + step + links.length) % links.length]);
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (panel.hidden) render();
+      const target = selected || panel.querySelector('a');
+      if (!panel.hidden && target) {
+        target.click();
+      } else {
+        if (!panel.hidden && !target) window.akMeasure?.('empty');
+        input.focus();
+        if (panel.hidden) {
+          input.setCustomValidity('Enter at least two letters or numbers.');
+          input.reportValidity();
+          input.setCustomValidity('');
+        }
+      }
+    });
     document.addEventListener('click', function (e) {
-      if (!panel.contains(e.target) && e.target !== input) close();
+      if (!form.contains(e.target)) close();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (!form.contains(e.target)) close();
     });
   }
 

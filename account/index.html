@@ -138,24 +138,26 @@
           <p id="accountEmail"></p>
           <div class="acctdanger">
       <h3 id="delTitle">Delete account</h3>
-      <p class="small">This removes your account and everything saved with it. It cannot be undone.</p>
+      <p class="small">This permanently removes your account and linked records. It cannot be undone.</p>
       <button class="btn danger" id="deleteBtn" type="button" aria-expanded="false" aria-controls="deletePanel">Delete my account</button>
 
       <div id="deletePanel" class="delpanel" hidden>
-        <p class="delwarn"><strong>This cannot be undone.</strong> These will be deleted for good:</p>
+        <p class="delwarn"><strong>This cannot be undone.</strong> You will lose access to the following items.</p>
         <ul class="dellist">
           <li>Your name, email address and picture</li>
           <li>The paths you picked</li>
           <li>Your quiz answers, results and progress</li>
           <li>Your review, if you wrote one</li>
+          <li>Your All Access pass and order history</li>
         </ul>
+        <p class="small" id="deleteNotice">Published stories, essays and criticism stay online. <a href="/contact/">Ask the editor to remove them</a>. Copies can remain in public GitHub history. <a href="/delete-account/">See what else may remain</a>.</p>
         <div class="formerror" id="delError" role="alert" hidden></div>
         <label class="field">
           <span>Type DELETE to confirm</span>
-          <input id="delConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <input id="delConfirm" aria-describedby="deleteNotice" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
         </label>
         <div class="delactions">
-          <button class="btn danger" id="delGo" type="button" disabled>Delete everything</button>
+          <button class="btn danger" id="delGo" type="button" disabled>Confirm account deletion</button>
           <button class="btn alt" id="delCancel" type="button">Keep my account</button>
         </div>
       </div>

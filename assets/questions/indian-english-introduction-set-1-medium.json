@@ -1,0 +1,873 @@
+{
+  "setId": "indian-english-introduction-set-1",
+  "rev": 1,
+  "age": "indian-english-introduction",
+  "ageName": "Indian English: Introduction",
+  "setNumber": 1,
+  "setName": "Across the whole introduction",
+  "notes": "/notes/indian-english-introduction/",
+  "notesTitle": "Indian English: Introduction — the full notes",
+  "topics": {
+    "east-india-company": "East India Co. & Scholars",
+    "macaulays-minute": "Macaulay's Minute & Policy",
+    "iyengar-and-naik": "Iyengar & M. K. Naik",
+    "indo-anglian-names": "Indo-Anglian & Names",
+    "mahomet-and-roy": "Dean Mahomet & Rammohan Roy"
+  },
+  "topicRead": {},
+  "level": "medium",
+  "levelName": "Medium",
+  "levelNote": "Debates, chronology, matching, and reasoning across the Indian English introduction.",
+  "questions": [
+    {
+      "id": "indian-english-introduction-set-1-m-01",
+      "question": "Which long verse tale based on a Mahabharata episode was composed by Sir William Jones alongside his translations of Sakuntala and Hitopadesa?",
+      "options": [
+        "The Enchanted Fruit",
+        "The Captive Ladie",
+        "The Fakir of Jungheera",
+        "The Shair"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Sir William Jones wrote odes to Hindu gods and composed the long verse tale The Enchanted Fruit from a Mahabharata episode, besides translating Sakuntala and Hitopadesa.",
+      "topic": "east-india-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-02",
+      "question": "Why does K. R. Srinivasa Iyengar place Sir William Jones outside the native English-writing canon while still praising him?",
+      "options": [
+        "He wrote only in Sanskrit and Persian.",
+        "He was an Englishman, yet he inspired respectful study of classical sacred texts.",
+        "He opposed the founding of the Bengal Asiatic Society.",
+        "He published his works only after 1857."
+      ],
+      "correct_option_id": 1,
+      "explanation": "Because Sir William Jones was an Englishman, his work is not Indian writing in English, yet Iyengar credits him with ushering in a new era of respectful study of Indian classics.",
+      "topic": "east-india-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-03",
+      "question": "Who produced the first English translation of the Bhagavad Gita in 1785 as The Bhagvat-Geeta, or, Dialogues of Kreeshna and Arjoon?",
+      "options": [
+        "Sir William Jones",
+        "Jonathan Duncan",
+        "Charles Wilkins",
+        "James Augustus Hicky"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Charles Wilkins, a senior East India Company merchant, published the first English translation of the Bhagavad Gita in 1785 at Warren Hastings's request.",
+      "topic": "east-india-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-04",
+      "question": "Which East India Company Chairman recommended introducing English education in 1771 and is often called the 'father of modern education in India'?",
+      "options": [
+        "Warren Hastings",
+        "Lord Cornwallis",
+        "William Wilberforce",
+        "Charles Grant"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Charles Grant urged in 1771 that English education be introduced and English made the Company's official language, though Parliament and Warren Hastings rejected his plan.",
+      "topic": "east-india-company",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-05",
+      "question": "What sharp educational question divided British officials in India for two or three decades before 1835?",
+      "options": [
+        "Whether to adopt Western education in English or revive Sanskrit, Persian, and regional mother tongues",
+        "Whether to teach French or Portuguese in Calcutta colleges",
+        "Whether to open universities in London or Dublin",
+        "Whether to ban all printing presses in Bengal"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Opinion was sharply divided between adopting a wholly Western system with English as the medium and reviving Sanskrit, Persian, and regional mother tongues.",
+      "topic": "east-india-company",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-06",
+      "question": "Evaluate these statements on early British rule in India:\nI. The English arrived in India while the Mughals were still strong.\nII. Early British administrators showed strong spontaneous enthusiasm for Hindu culture and Oriental learning.\nWhich is/are correct?",
+      "options": [
+        "Both I and II",
+        "Only I",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Statement I is true, whereas Statement II is false: early British administrators, even when well-meaning, had no spontaneous interest in Hindu culture and Oriental learning.",
+      "topic": "east-india-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-07",
+      "question": "Match each early figure with their milestone:\n1. James Augustus Hicky - (a) Sanskrit College at Benares\n2. Warren Hastings - (b) Bengal Asiatic Society\n3. Sir William Jones - (c) Hicky's Bengal Gazette (1780)\n4. Jonathan Duncan - (d) Calcutta Madrassa (1781)\nWhich pairing is correct?",
+      "options": [
+        "1-(c), 2-(a), 3-(b), 4-(d)",
+        "1-(d), 2-(c), 3-(b), 4-(a)",
+        "1-(c), 2-(d), 3-(b), 4-(a)",
+        "1-(c), 2-(d), 3-(a), 4-(b)"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Hicky launched Bengal Gazette in 1780 (c), Hastings founded Calcutta Madrassa in 1781 (d), Jones founded the Bengal Asiatic Society (b), and Duncan started Sanskrit College at Benares (a).",
+      "topic": "east-india-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-08",
+      "question": "Assertion (A): Iyengar acknowledges that Christian missionaries' ultimate aim was religious conversion yet refuses to dismiss their educational work.\nReason (R): Missionaries founded institutions such as Serampore College (1818) and pioneered schools using English as the usual medium.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true.",
+        "Both A and R are true, and R explains A."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Iyengar states missionaries' conversion aim plainly while adding that only prejudice would belittle their pioneering education and social service, including Serampore College (1818).",
+      "topic": "east-india-company",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-09",
+      "question": "Arrange these colonial milestones in chronological order:\n1. East India Company becomes a managing agency for the British government\n2. Charles Wilkins publishes the first English Bhagavad Gita\n3. Committee of Public Instruction formed\n4. Revolt of 1857 ends Company rule\nWhich sequence is correct?",
+      "options": [
+        "2, 3, 1, 4",
+        "2, 1, 3, 4",
+        "3, 2, 1, 4",
+        "1, 2, 3, 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The chronological sequence is Wilkins's Gita translation (1785), the Committee of Public Instruction (1823), the Company's shift to managing agency (1834), and the Revolt of 1857.",
+      "topic": "east-india-company",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-10",
+      "question": "Consider these early colonial developments:\nI. Charter Act of 1813 mandating one lakh rupees annually for education\nII. Founding of Hindu College at Calcutta (1817)\nIII. Founding of Serampore College (1818)\nIV. Publication of M. K. Naik's Sahitya Akademi history\nWhich item does NOT belong to the East India Company era?",
+      "options": [
+        "I",
+        "IV",
+        "II",
+        "III"
+      ],
+      "correct_option_id": 1,
+      "explanation": "M. K. Naik's A History of Indian English Literature appeared in 1982, long after East India Company rule ended in 1857.",
+      "topic": "east-india-company",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-11",
+      "question": "Why does K. R. Srinivasa Iyengar judge that the 1835 'downward filtration' plan 'looked admirable on paper but refused to work'?",
+      "options": [
+        "Government refused to fund any colleges in Calcutta.",
+        "British officials banned clerks from using English.",
+        "Educated graduates stayed away from villages and copied European dress and speech.",
+        "Missionary schools rejected English in favour of Persian."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Iyengar observes that instead of returning to villages to spread new learning, the average educated Indian stayed away and often imitated Europeans in dress, speech, and thought.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-12",
+      "question": "Which specific section of the Charter Act of 1813 did Macaulay reinterpret to argue that 'Literature' meant English literature?",
+      "options": [
+        "Section 12",
+        "Section 27",
+        "Section 35",
+        "Section 43"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Macaulay reinterpreted Section 43 of the 1813 Charter Act so that 'Literature' denoted English literature and 'learned natives' meant Indians trained in Western science and literature.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-13",
+      "question": "Which word completes Macaulay's 1835 prediction that English would become 'the language of ________ throughout the seas of the East'?",
+      "options": [
+        "commerce",
+        "diplomacy",
+        "scripture",
+        "philosophy"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Macaulay predicted that English was likely to become 'the language of commerce throughout the seas of the East' alongside aiding colonial administration.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-14",
+      "question": "How did Macaulay dismiss historical information collected from Sanskrit books in his 1835 Minute?",
+      "options": [
+        "As equal to classical Greek historiography",
+        "As less valuable than the most paltry abridgement used at English preparatory schools",
+        "As useful only for British civil servants in Bombay",
+        "As superior to modern European science"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Macaulay claimed all historical information in Sanskrit books was less valuable than what is found in the most paltry abridgement at preparatory schools in England.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-15",
+      "question": "In which periodical did Thomas Babington Macaulay publish his celebrated 1825 essay on John Milton before coming to India?",
+      "options": [
+        "The Quarterly Review",
+        "Blackwood's Magazine",
+        "The Edinburgh Review",
+        "The Bengal Gazette"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Macaulay won early literary fame with his 1825 essay on Milton in The Edinburgh Review.",
+      "topic": "macaulays-minute",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-16",
+      "question": "Which recommendations appeared in Macaulay's 1835 Minute?\nI. Stop stipends for new students at Oriental institutions.\nII. Spend no government funds on printing Oriental works.\nIII. Spend education funds on English education alone.\nWhich are correct?",
+      "options": [
+        "Only I and II",
+        "Only II and III",
+        "Only I and III",
+        "I, II, and III"
+      ],
+      "correct_option_id": 3,
+      "explanation": "All three were key planks of Macaulay's 1835 Minute and the ensuing Bentinck resolution.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-17",
+      "question": "Assertion (A): Macaulay argued Indians had to be educated through a foreign language rather than their mother tongues.\nReason (R): He claimed Indian vernaculars could not then convey utilitarian 'useful learning'.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Macaulay explicitly wrote that Indians could not then be educated by means of their mother tongue and must be taught a foreign language for utilitarian 'useful learning'.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-18",
+      "question": "Arrange these events in Macaulay's life and Indian policy chronologically:\n1. Lays of Ancient Rome published\n2. Edinburgh Review essay on Milton\n3. Bentinck's resolution on English education\n4. History of England (vols. I–II)\nWhich sequence is correct?",
+      "options": [
+        "2, 1, 3, 4",
+        "2, 3, 1, 4",
+        "3, 2, 1, 4",
+        "2, 3, 4, 1"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Macaulay's Milton essay appeared in 1825 (2), Bentinck's resolution passed in March 1835 (3), Lays of Ancient Rome appeared in 1842 (1), and History of England vols. I–II in 1849 (4).",
+      "topic": "macaulays-minute",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-19",
+      "question": "Evaluate these observations on English in India after 1835:\nI. Graduates of government schools were expected to serve as clerks or spread new learning to villages.\nII. Even though filtration failed, English remained widely read, written, spoken, and thought in by 1945.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both points are highlighted in the introduction: downward filtration failed on the ground, yet English stayed deeply rooted in Indian public and intellectual life.",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#the-world-behind-indian-english-literature"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-20",
+      "question": "Match each milestone with its year:\n1. Charter Act mandating education grant - (a) 1834\n2. Macaulay joins Supreme Council of India - (b) 1813\n3. Bentinck passes English education resolution - (c) 1839\n4. Lord Auckland restores funds to Oriental colleges - (d) 1835\nWhich pairing is correct?",
+      "options": [
+        "1-(a), 2-(b), 3-(d), 4-(c)",
+        "1-(b), 2-(d), 3-(a), 4-(c)",
+        "1-(b), 2-(a), 3-(c), 4-(d)",
+        "1-(b), 2-(a), 3-(d), 4-(c)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "The Charter Act passed in 1813 (b), Macaulay arrived in June 1834 (a), Bentinck's resolution passed in March 1835 (d), and Lord Auckland's Minute followed in November 1839 (c).",
+      "topic": "macaulays-minute",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "user-supplied: World Literature in Your Fist (3rd Ed.), Unit-6 Ch-1"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-21",
+      "question": "How did Sir Bomanji Wadia use speaker numbers in his 1945 foreword to defend Indian writing in English?",
+      "options": [
+        "By arguing that English's growth from four million to two hundred million speakers opened a vast global audience",
+        "By proving that English had fewer speakers than Bengali",
+        "By claiming Shakespeare opposed colonial expansion",
+        "By showing that only British citizens read Indian novels"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Wadia noted that English grew from roughly four million speakers in Shakespeare's era to about two hundred million in 1945, offering Indian writers a huge audience.",
+      "topic": "iyengar-and-naik",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-22",
+      "question": "With which historical starting point does K. R. Srinivasa Iyengar open his 1945 story of Indian writing in English?",
+      "options": [
+        "The Revolt of 1857",
+        "British expansion in the sixteenth century",
+        "The Partition of India in 1947",
+        "The founding of the Sahitya Akademi"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Iyengar begins his 1945 survey with British expansion in the sixteenth century, remarking that wherever the Briton went, he took his language and literature along with trade.",
+      "topic": "iyengar-and-naik",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-23",
+      "question": "How did Iyengar characterize the earliest native authors who turned to English under colonial pressures?",
+      "options": [
+        "They abandoned their mother tongues permanently.",
+        "They refused to engage with Western literature.",
+        "They made a virtue of necessity and hoped to join the best of West and East.",
+        "They wrote exclusively for British parliamentary committees."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Iyengar remarked that early Indian writers began using English out of necessity, 'made a virtue of that necessity', and hoped to combine the best of West and East.",
+      "topic": "iyengar-and-naik",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-24",
+      "question": "How does Iyengar characterize the altered position of British merchants in the subcontinent by the late eighteenth century?",
+      "options": [
+        "A temporary commercial alliance with the Mughals",
+        "A purely literary exchange without political power",
+        "A failed trading venture abandoned after 1780",
+        "An incredible transformation by which traders became rulers of a vast land"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Iyengar describes how British merchants traded, prospered, and stayed until, by the late eighteenth century, 'the incredible transformation had been all but completed' and traders ruled the subcontinent.",
+      "topic": "iyengar-and-naik",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-25",
+      "question": "What simple criterion did K. R. Srinivasa Iyengar propose in 1945 for deciding who counts as an Indo-Anglian writer?",
+      "options": [
+        "An Indian who uses English as the medium of artistic expression",
+        "Any British official who lived in Calcutta for ten years",
+        "Only Indian poets who studied at Oxford or Cambridge",
+        "Any writer who translated Sanskrit plays into English"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Iyengar's rule was straightforward: a writer belongs to the subject when an Indian uses English as the medium of artistic expression.",
+      "topic": "iyengar-and-naik",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-26",
+      "question": "Evaluate these statements comparing Iyengar and M. K. Naik:\nI. Iyengar's 1945 survey preferred the term 'Indo-Anglian', while his 1962 history used 'Indian Writing in English'.\nII. M. K. Naik's 1982 Sahitya Akademi history adopted the title A History of Indian English Literature.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Both I and II",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Both statements accurately trace the naming shift across Iyengar's 1945 and 1962 books and M. K. Naik's 1982 Sahitya Akademi history.",
+      "topic": "iyengar-and-naik",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-27",
+      "question": "Evaluate these statements on Iyengar's treatment of Rabindranath Tagore:\nI. Tagore wrote Sadhana, Personality, and 'The Child' directly in English first.\nII. Several other works were written in Bengali and put into English by Tagore himself or under his supervision.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Iyengar recognized Tagore's first rank in Bengali while assessing his place in Indian English writing through both his original English works and self-translations.",
+      "topic": "iyengar-and-naik",
+      "topicId": "rabindranath-tagore",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-28",
+      "question": "Assertion (A): Iyengar included Mahatma Gandhi's My Experiments with Truth in his discussion of Indian English writing even though it was drafted in Gujarati.\nReason (R): It was translated with Gandhi's full approval by Mahadev Desai and revised by V. S. Srinivasa Sastri, just as Thomas More's Latin Utopia belongs to English literary history.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true.",
+        "Both A and R are true, and R explains A."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Iyengar explicitly justified discussing Gandhi's authorized English autobiography by comparing it to Sir Thomas More's Utopia, written in Latin yet standard in English literary histories.",
+      "topic": "iyengar-and-naik",
+      "topicId": "the-story-of-my-experiments-with-truth",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-29",
+      "question": "Arrange these landmark publications in Indian English criticism and scholarship chronologically:\n1. M. K. Naik's A History of Indian English Literature\n2. Iyengar's The Indian Contribution to English Literature\n3. Iyengar's Indian Writing in English\n4. Iyengar's Sahitya Akademi Award for On the Mother\nWhich sequence is correct?",
+      "options": [
+        "2, 3, 4, 1",
+        "2, 4, 3, 1",
+        "3, 2, 4, 1",
+        "2, 3, 1, 4"
+      ],
+      "correct_option_id": 0,
+      "explanation": "The chronological order is The Indian Contribution to English Literature (1945), Indian Writing in English (1962), Iyengar's Sahitya Akademi Award (1980), and Naik's history (1982).",
+      "topic": "iyengar-and-naik",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-30",
+      "question": "Consider these figures discussed in Iyengar's 1945 preface and introduction:\nI. Rabindranath Tagore\nII. Mahatma Gandhi\nIII. Sir Bomanji Wadia\nIV. William Shakespeare\nWhich two were specifically discussed by Iyengar as 'hard cases' for who counts as an Indian English writer?",
+      "options": [
+        "III and IV",
+        "I and II",
+        "II and III",
+        "I and IV"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Iyengar explicitly discussed Rabindranath Tagore and Mahatma Gandhi as the two 'hard cases' testing his boundary rule for Indian English writing.",
+      "topic": "iyengar-and-naik",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-31",
+      "question": "Why did K. R. Srinivasa Iyengar reject using one umbrella label for every literary work tied to the subcontinent?",
+      "options": [
+        "It excluded Bengali translators.",
+        "It was invented after 1982.",
+        "It blurred together British authors on eastern themes and local writers using English.",
+        "It applied only to prose treatises on law."
+      ],
+      "correct_option_id": 2,
+      "explanation": "Critics like Seshadri and Sampson grouped English writers such as Sir Edwin Arnold alongside Indian writers like Tagore; Iyengar separated 'Anglo-Indian' from 'Indo-Anglian' to prevent that confusion.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-32",
+      "question": "How do defenders of Indian English literature counter the charge that writing in the former colonizer's tongue is inherently inauthentic?",
+      "options": [
+        "By claiming English was spoken in ancient Sanskrit courts",
+        "By restricting the canon strictly to translations from Bengali",
+        "By insisting that only British-born authors should be read",
+        "By arguing that English became naturalized on the subcontinent and forged a local voice"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Defenders reply that English became naturalized on the subcontinent and that Indian authors forged a distinctively local literary voice, comparable to Irish or Caribbean English.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-33",
+      "question": "Why do some critics dismiss creative writing in English from the subcontinent as a 'post-colonial anomaly'?",
+      "options": [
+        "They view continuing reliance on the former rulers' tongue as a flaw making it inauthentic.",
+        "They claim Indian writers never published novels before 1950.",
+        "They argue English cannot express modern urban life.",
+        "They deny that the Sahitya Akademi recognizes English."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Some Indian critics regard English-language Indian writing as an inauthentic post-colonial anomaly because it uses the old colonial tongue, whereas defenders argue English became naturalized on the subcontinent.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-34",
+      "question": "In defending Indian writers' creation of a distinctively local literary English, to which four regions' English traditions is India compared?",
+      "options": [
+        "France, Spain, Italy, and Germany",
+        "Ireland, Africa, the West Indies, and the United States",
+        "Australia, New Zealand, Scotland, and Wales",
+        "Japan, China, Singapore, and Malaysia"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Indian English writers' forging of distinctively Indian literary voices is compared to the English traditions shaped in Ireland, Africa, the West Indies, and the United States.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-35",
+      "question": "Which novelist, author of Kanthapura (1938), is cited in the introduction as a major writer who forged a distinctively Indian English?",
+      "options": [
+        "Mulk Raj Anand",
+        "R. K. Narayan",
+        "Raja Rao",
+        "Dean Mahomet"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Raja Rao, a scholarly Sanskritist who published Kanthapura in 1938, famously insisted on crafting an Indian English for himself.",
+      "topic": "indo-anglian-names",
+      "topicId": "raja-rao",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-36",
+      "question": "Match each critic or body with their naming practice:\n1. Principal P. Seshadri - (a) Indian English literature (1982)\n2. George Sampson - (b) Indo-Anglian vs Anglo-Indian (1945)\n3. K. R. Srinivasa Iyengar - (c) Anglo-Indian Poetry (Arnold + Tagore + Naidu)\n4. M. K. Naik / Sahitya Akademi - (d) Anglo-Indian Literature (Tagore + Ghose + Aurobindo)\nWhich pairing is correct?",
+      "options": [
+        "1-(c), 2-(b), 3-(d), 4-(a)",
+        "1-(d), 2-(c), 3-(b), 4-(a)",
+        "1-(c), 2-(d), 3-(a), 4-(b)",
+        "1-(c), 2-(d), 3-(b), 4-(a)"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Seshadri used 'Anglo-Indian Poetry' (c), Sampson used 'Anglo-Indian Literature' (d), Iyengar distinguished 'Indo-Anglian' from 'Anglo-Indian' in 1945 (b), and Naik's 1982 Sahitya Akademi history used 'Indian English Literature' (a).",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-37",
+      "question": "Evaluate these statements on the naming of Indian English literature:\nI. In the 1940s, 'Anglo-Indian', 'Indo-Anglian', and 'Indo-English' were all in use.\nII. Principal P. Seshadri grouped Sir Edwin Arnold alongside Tagore and Sarojini Naidu.\nWhich is/are correct?",
+      "options": [
+        "Both I and II",
+        "Only I",
+        "Only II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Both statements accurately describe the 1940s terminological overlap that prompted Iyengar's 1945 distinction.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-38",
+      "question": "Assertion (A): The term 'Indo-Anglian' was preferred by K. R. Srinivasa Iyengar in 1945 over 'Anglo-Indian' for Indian authors.\nReason (R): 'Anglo-Indian' was already used for Englishmen writing on Indian themes.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, but R does not explain A.",
+        "Both A and R are true, and R explains A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 1,
+      "explanation": "Iyengar coined his clear separation in the 15 August 1945 preface specifically so 'Anglo-Indian' would denote British writers on India and 'Indo-Anglian' would denote Indian writers in English.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-39",
+      "question": "Evaluate these statements on diasporic naming debates:\nI. Bharati Mukherjee sees herself as an American writer rather than accepting the ethnic label 'Indian writer'.\nII. V. S. Naipaul prefers to be read as an artist from 'nowhere and everywhere'.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Both Bharati Mukherjee and V. S. Naipaul are cited as writers of Indian descent who reject the ethnic label of 'Indian writers'.",
+      "topic": "indo-anglian-names",
+      "topicId": "bharati-mukherjee",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "user-supplied: The Oxford Companion to English Literature (6th Ed., Margaret Drabble)"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-40",
+      "question": "Consider these labels applied to the field:\nI. Anglo-Indian\nII. Indo-Anglian\nIII. Indian Writing in English\nIV. Indian English Literature\nWhich label specifically designated Englishmen writing on Indian themes in Iyengar's 1945 preface?",
+      "options": [
+        "II",
+        "III",
+        "IV",
+        "I"
+      ],
+      "correct_option_id": 3,
+      "explanation": "In Iyengar's 1945 distinction, 'Anglo-Indian' (I) designated Englishmen writing on Indian themes, while the other three labels were used for Indian writers.",
+      "topic": "indo-anglian-names",
+      "topicId": "indian-english",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#what-indian-english-literature-is"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-41",
+      "question": "In what literary form did Dean Mahomet compose The Travels of Dean Mahomet (1794)?",
+      "options": [
+        "A two-volume series of letters to a friend",
+        "A five-act blank-verse tragedy",
+        "An epic poem in heroic couplets",
+        "A legal commentary on Bengal revenue"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Printed in Cork by J. Connor in 1794, The Travels of Dean Mahomet was written in two volumes as a series of letters to a friend.",
+      "topic": "mahomet-and-roy",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Dean_Mahomed"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-42",
+      "question": "Which historian edited the 1997 University of California Press edition of The Travels of Dean Mahomet and wrote The First Indian Author in English?",
+      "options": [
+        "Sir William Jones",
+        "Michael H. Fisher",
+        "George Sampson",
+        "M. K. Naik"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Historian Michael H. Fisher authored The First Indian Author in English (1996) and edited the 1997 University of California Press edition of Dean Mahomet's Travels.",
+      "topic": "mahomet-and-roy",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Dean_Mahomed"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-43",
+      "question": "Which 1823 Brighton treatise by Dean Mahomet promoted herbal steam therapy and therapeutic massage in Britain?",
+      "options": [
+        "The Precepts of Jesus",
+        "A History of Indian Baths",
+        "Shampooing; or, Benefits Resulting from the Use of the Indian Medicated Vapour Bath",
+        "Travels in England and Ireland"
+      ],
+      "correct_option_id": 2,
+      "explanation": "Dean Mahomet introduced Indian vapour baths and therapeutic massage to Europe and published Shampooing; or, Benefits Resulting from the Use of the Indian Medicated Vapour Bath in 1823.",
+      "topic": "mahomet-and-roy",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://en.wikipedia.org/wiki/Dean_Mahomed"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-44",
+      "question": "How rapidly did student enrolment at Calcutta's Hindu College grow within twenty years of its 1817 opening?",
+      "options": [
+        "It fell from one hundred to fifty students.",
+        "It stayed fixed at one hundred students.",
+        "It doubled from one hundred to two hundred students.",
+        "It grew fourfold from about one hundred to four hundred students."
+      ],
+      "correct_option_id": 3,
+      "explanation": "Hindu College opened in 1817 with roughly one hundred students, and within twenty years its enrolment had quadrupled.",
+      "topic": "mahomet-and-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#writers-and-works"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-45",
+      "question": "How did Raja Rammohan Roy and Keshub Chandra Sen divide their use of their mother tongue and English?",
+      "options": [
+        "Mother tongue to reach the masses, and English on weighty occasions to reach all India and Britain",
+        "English for private diaries, and Sanskrit for newspapers",
+        "English for village schools, and Persian for London officials",
+        "Mother tongue only for poetry, and English only for fiction"
+      ],
+      "correct_option_id": 0,
+      "explanation": "Rammohan Roy and Keshub Chandra Sen wrote in their mother tongue to address the masses, while using English on weighty occasions so their words could travel across India and to Britain.",
+      "topic": "mahomet-and-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "direct",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#writers-and-works"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-46",
+      "question": "Match Raja Rammohan Roy's English prose works with their dates and subjects:\n1. The Precepts of Jesus - (a) 1822; women's inheritance rights\n2. Brief Remarks regarding Modern Encroachments - (b) 1820; religion\n3. Exposition of the Practical Operation - (c) 1832; judicial and revenue systems\nWhich pairing is correct?",
+      "options": [
+        "1-(a), 2-(b), 3-(c)",
+        "1-(b), 2-(a), 3-(c)",
+        "1-(b), 2-(c), 3-(a)",
+        "1-(c), 2-(a), 3-(b)"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Rammohan Roy published The Precepts of Jesus on religion in 1820 (b), Brief Remarks on Hindu women's inheritance rights in 1822 (a), and Exposition of the judicial and revenue systems in 1832 (c).",
+      "topic": "mahomet-and-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "match",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#writers-and-works"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-47",
+      "question": "Arrange these milestones in early Indian English prose chronologically:\n1. Rammohan Roy's Exposition of the Judicial and Revenue Systems\n2. The Travels of Dean Mahomet printed in Cork\n3. Rammohan Roy's The Precepts of Jesus\n4. Rammohan Roy's Brief Remarks on women's rights\nWhich sequence is correct?",
+      "options": [
+        "2, 4, 3, 1",
+        "3, 2, 4, 1",
+        "2, 3, 4, 1",
+        "2, 3, 1, 4"
+      ],
+      "correct_option_id": 2,
+      "explanation": "The chronological sequence is The Travels of Dean Mahomet (1794), The Precepts of Jesus (1820), Brief Remarks on women's rights (1822), and Exposition of the Judicial and Revenue Systems (1832).",
+      "topic": "mahomet-and-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "chrono",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#writers-and-works"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-48",
+      "question": "Evaluate these statements on Bengal's early role in English education:\nI. Rammohan Roy collaborated with David Hare and Sir Edward Hyde East to establish Hindu College in 1817.\nII. Bombay and Madras were content to follow Bengal's lead in Western education.\nWhich is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Neither I nor II",
+        "Both I and II"
+      ],
+      "correct_option_id": 3,
+      "explanation": "Both statements are confirmed: Roy worked with Hare and East to start Hindu College in 1817, and Iyengar notes that Bombay and Madras followed Bengal's lead.",
+      "topic": "mahomet-and-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#writers-and-works"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-49",
+      "question": "Assertion (A): Dean Mahomet left the East India Company army and moved to Ireland before publishing his 1794 Travels.\nReason (R): He accompanied his friend Captain Baker to Ireland after Baker resigned from the army.\nWhich option is correct?",
+      "options": [
+        "Both A and R are true, and R explains A.",
+        "Both A and R are true, but R does not explain A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correct_option_id": 0,
+      "explanation": "Dean Mahomet resigned from the East India Company army to accompany his close friend Captain Baker to Ireland, where he published The Travels of Dean Mahomet in Cork in 1794.",
+      "topic": "mahomet-and-roy",
+      "topicId": "iwe-beginnings",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://en.wikipedia.org/wiki/Dean_Mahomed"
+    },
+    {
+      "id": "indian-english-introduction-set-1-m-50",
+      "question": "Consider these early English prose works:\nI. The Precepts of Jesus, the Guide to Peace and Happiness (1820)\nII. The Travels of Dean Mahomet (1794)\nIII. Brief Remarks regarding Modern Encroachments (1822)\nIV. Exposition of the Practical Operation of the Judicial and Revenue Systems of India (1832)\nWhich work was NOT written by Raja Rammohan Roy?",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "correct_option_id": 1,
+      "explanation": "The Travels of Dean Mahomet (1794) was written by Dean Mahomet, whereas the other three English prose works were authored by Raja Rammohan Roy.",
+      "topic": "mahomet-and-roy",
+      "topicId": "raja-rammohan-roy",
+      "periodId": "iwe-beginnings",
+      "qtype": "combination",
+      "src": "https://akexplained.com/notes/indian-english-introduction/#writers-and-works"
+    }
+  ]
+}

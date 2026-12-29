@@ -215,7 +215,10 @@ a[data-practice-id]:is(.agehub-go, .net-pyq-go) {
   font: 600 .9rem/1.3 var(--sans);
   white-space: normal;
 }
-.study-actions .study-retake::before { content: "↻"; margin-right: 5px; font-size: 1.2em; }
+.study-retake { background: transparent; border: 0; cursor: pointer; border-radius: 8px; }
+.study-retake:focus-visible { outline: 3px solid #105b54; outline-offset: 3px; }
+.study-retake:active { background: #cbe9df; }
+.study-actions .study-retake::before { content: "↻" / ""; margin-right: 5px; font-size: 1.2em; }
 .study-actions .study-retake:hover { text-decoration: underline; }
 .study-actions > a[data-practice-id]:not([hidden], .pass-hide) {
   background: var(--teal, #0e766e);
@@ -232,8 +235,8 @@ a[data-practice-id]:is(.agehub-go, .net-pyq-go) {
   .study-actions > .study-status .study-more { width: 100%; }
 }
 @container (max-width: 265px) {
-  .study-actions > a:is(.study-retake, [data-practice-id]) { flex: 1 0 100%; }
-  .study-actions > a.study-retake { order: 4; }
+  .study-actions > :is(.study-retake, a[data-practice-id]) { flex: 1 0 100%; }
+  .study-actions > button.study-retake { order: 4; }
 }
 .study-dark .cbt-opt:not(.is-picked) .key {
   background: #30485e;

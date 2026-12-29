@@ -7,9 +7,13 @@
 <meta name="description" content="{{ description }}">
 {# SEO: canonical + share tags, har article page ke liye apne aap (page.url se). Home page ka apna hai. #}
 <link rel="canonical" href="https://akexplained.com{{ page.url }}">
+{% if shareCard %}
+{% include "social-preview.njk" %}
+{% else %}
 <meta property="og:title" content="{{ title }} | AK Explained">
-<meta property="og:description" content="{{ description }}">
 <meta property="og:image" content="https://akexplained.com/assets/share-card.jpg">
+{% endif %}
+<meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="https://akexplained.com{{ page.url }}">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -294,6 +298,7 @@
   {% if next.href %}<a class="sn next" href="{{ next.href }}"><span class="dir">{{ next.direction or "Next age" }} &rarr;</span><span class="ttl">{{ next.label or "Next article" }}</span></a>{% endif %}
 </nav>
 {% endif %}
+{% if page.url and page.url.indexOf("/notes/") == 0 %}<p><a href="/exams/net/syllabus/">Explore the UGC NET English syllabus and related reading</a></p>{% endif %}
 </article>
 
 {% if rail != false %}

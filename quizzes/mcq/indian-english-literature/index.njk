@@ -56,64 +56,64 @@ eleventyComputed:
 
     <div class="mcq-agegrid">
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="indian-english-introduction" style="--mark:#4A5A6A">
+      <a class="mcq-agecard" {% if "indian-english-introduction" in publicMcqAges %}data-public-age href="/quizzes/mcq/indian-english-introduction/"{% else %}aria-disabled="true"{% endif %} data-age="indian-english-introduction" style="--mark:#4A5A6A">
         <img class="mcq-pic" src="/assets/age-cards/indian-english-painted.webp" srcset="/assets/age-cards/indian-english-painted-240.webp 240w, /assets/age-cards/indian-english-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>Indian English: Introduction</strong>
           <span class="mcq-years">All periods</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "indian-english-introduction" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="indian-english-beginnings" style="--mark:#6B5A2E">
+      <a class="mcq-agecard" {% if "indian-english-beginnings" in publicMcqAges %}data-public-age href="/quizzes/mcq/indian-english-beginnings/"{% else %}aria-disabled="true"{% endif %} data-age="indian-english-beginnings" style="--mark:#6B5A2E">
         <img class="mcq-pic" src="/assets/age-cards/indian-english-beginnings-painted.webp" srcset="/assets/age-cards/indian-english-beginnings-painted-240.webp 240w, /assets/age-cards/indian-english-beginnings-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>Indian English: Beginnings to 1857</strong>
           <span class="mcq-years">1794&ndash;1857</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "indian-english-beginnings" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="indian-english-early-growth" style="--mark:#3F6B63">
+      <a class="mcq-agecard" {% if "indian-english-early-growth" in publicMcqAges %}data-public-age href="/quizzes/mcq/indian-english-early-growth/"{% else %}aria-disabled="true"{% endif %} data-age="indian-english-early-growth" style="--mark:#3F6B63">
         <img class="mcq-pic" src="/assets/age-cards/indian-english-early-growth-painted.webp" srcset="/assets/age-cards/indian-english-early-growth-painted-240.webp 240w, /assets/age-cards/indian-english-early-growth-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>Indian English: 1857 to 1920</strong>
           <span class="mcq-years">1857&ndash;1920</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "indian-english-early-growth" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="indian-english-freedom-years" style="--mark:#8A5A2B">
+      <a class="mcq-agecard" {% if "indian-english-freedom-years" in publicMcqAges %}data-public-age href="/quizzes/mcq/indian-english-freedom-years/"{% else %}aria-disabled="true"{% endif %} data-age="indian-english-freedom-years" style="--mark:#8A5A2B">
         <img class="mcq-pic" src="/assets/age-cards/indian-english-freedom-years-painted.webp" srcset="/assets/age-cards/indian-english-freedom-years-painted-240.webp 240w, /assets/age-cards/indian-english-freedom-years-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>Indian English: 1920 to 1947</strong>
           <span class="mcq-years">1920&ndash;1947</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "indian-english-freedom-years" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="indian-english-independence-era" style="--mark:#4C5F8A">
+      <a class="mcq-agecard" {% if "indian-english-independence-era" in publicMcqAges %}data-public-age href="/quizzes/mcq/indian-english-independence-era/"{% else %}aria-disabled="true"{% endif %} data-age="indian-english-independence-era" style="--mark:#4C5F8A">
         <img class="mcq-pic" src="/assets/age-cards/indian-english-independence-era-painted.webp" srcset="/assets/age-cards/indian-english-independence-era-painted-240.webp 240w, /assets/age-cards/indian-english-independence-era-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>Indian English: 1947 to 1980</strong>
           <span class="mcq-years">1947&ndash;1980</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "indian-english-independence-era" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
-      <a class="mcq-agecard" aria-disabled="true" data-age="indian-english-late-twentieth" style="--mark:#7D4A5E">
+      <a class="mcq-agecard" {% if "indian-english-late-twentieth" in publicMcqAges %}data-public-age href="/quizzes/mcq/indian-english-late-twentieth/"{% else %}aria-disabled="true"{% endif %} data-age="indian-english-late-twentieth" style="--mark:#7D4A5E">
         <img class="mcq-pic" src="/assets/age-cards/indian-english-late-twentieth-painted.webp" srcset="/assets/age-cards/indian-english-late-twentieth-painted-240.webp 240w, /assets/age-cards/indian-english-late-twentieth-painted.webp 480w" sizes="(max-width: 760px) 78px, 240px" alt="" width="480" height="300" loading="lazy">
         <span class="mcq-agename">
           <strong>Indian English: 1980 to 2000</strong>
           <span class="mcq-years">1980&ndash;2000</span>
         </span>
         <span class="mcq-bar" aria-hidden="true"><i></i></span>
-        <span class="mcq-state">Questions coming soon</span>
+        <span class="mcq-state">{% if "indian-english-late-twentieth" in publicMcqAges %}Free practice{% else %}Questions coming soon{% endif %}</span>
       </a>
 
     </div>

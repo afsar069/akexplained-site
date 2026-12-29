@@ -1,5 +1,8 @@
 ---
 layout: base.njk
+shareCard: net-english-notes
+shareTitle: "Classical Literary Criticism | Study Notes"
+shareAlt: "Classical Literary Criticism. A simple guide to Plato and Aristotle."
 hero_image: /assets/articles/criticism-classical/hero.webp
 hero_class: hero-age hero-article-full
 title: Classical Literary Criticism

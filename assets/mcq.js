@@ -296,13 +296,11 @@
       var slug = card.getAttribute('data-age');
       var state = $('.mcq-state', card);
       var fill = $('.mcq-bar i', card);
-      var live = LIVE_AGES.indexOf(slug) > -1 || !!catalogLive[slug];
+      var live = card.hasAttribute('data-public-age') || LIVE_AGES.indexOf(slug) > -1 || !!catalogLive[slug];
       var soon = !live && SOON_HUBS.indexOf(slug) > -1;
       if (live) card.classList.remove('is-soon');
 
-      /* The markup carries no href, so an age with no page yet is
-         never a link, even with this script blocked. A live age, or one
-         with an open hub, gets its link here. */
+      /* Public cards start linked. Other cards follow their catalogue state. */
       if (!live && !soon) {
         card.setAttribute('aria-disabled', 'true');
         card.removeAttribute('href');

@@ -9,7 +9,7 @@
   --teal:#0F766E; --teal-dark:#0B5750; --teal-soft:#E4F0ED;
   --ink:#16304A; --body:#4A5A6A;
   --tint:#F4F1E6; --cream:#FAF5E9; --border:#E6DFCB;
-  --accent:#C2410C; --gold:#B9892F; --sage:#6E8469;
+  --accent:#C2410C; --gold:#B9892F; --gold-readable:#876014; --sage:#6E8469;
   --card-paper:#FFFDF6; --card-line:#E3DCC6;
   --serif:'Literata',Georgia,'Times New Roman',serif;
   --sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .brand .nm{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--ink);line-height:1.1}
 .brand .nm i{color:var(--teal);font-style:normal}
 .brand .tagline{display:block;font-family:var(--sans);font-size:.58rem;font-weight:600;
-  letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  letter-spacing:.17em;text-transform:uppercase;color:var(--gold-readable);margin-top:2px}
 
 .side-nav{
   position:fixed;top:0;left:0;bottom:0;width:var(--navw);z-index:200;
@@ -424,8 +424,8 @@ a.card:hover{
 .btn:active{transform:translateY(0)}
 .btn.alt{background:#fff;color:var(--teal)}
 .btn.alt:hover{background:var(--teal);color:#fff}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
-.btn.gold:hover{background:#9E7425;border-color:#9E7425;
+.btn.gold{background:var(--gold-readable);border-color:var(--gold-readable);color:#fff}
+.btn.gold:hover{background:#714F10;border-color:#714F10;
   box-shadow:0 0 0 3px rgba(185,137,47,.18),0 14px 26px -8px rgba(185,137,47,.62)}
 .btn.wa{background:#25D366;border-color:#25D366}
 .btn.wa:hover{background:#1da851;border-color:#1da851;
@@ -688,7 +688,7 @@ a.railbox:hover .go{color:var(--teal-dark)}
 
 /* Rangeen headings aur bada pehla akshar — sirf notes articles par (article--notes) */
 .article--notes h2{color:var(--teal-dark);padding-bottom:7px;border-bottom:2px solid var(--teal-soft)}
-.article--notes h3{color:#9A6F1C}
+.article--notes h3{color:var(--gold-readable)}
 .article--notes .abox h2,.article--notes .abox h3,.article--notes .quizcta h2{color:var(--ink);border-bottom:none;padding-bottom:0}
 .article--notes > p:first-of-type::first-letter{
   float:left;font-family:var(--serif);font-weight:700;font-size:3.7em;line-height:.8;
@@ -1121,7 +1121,7 @@ summary.ptbtn::-webkit-details-marker{display:none}
 
   --mcq-ink:#1B2430;
   --mcq-ink-soft:#4A5765;
-  --mcq-ink-faint:#74808D;
+  --mcq-ink-faint:#596674;
   --mcq-paper:#FFFFFF;
   --mcq-page:#F7F8FA;
   --mcq-line:#E3E7EC;
@@ -2188,6 +2188,18 @@ a.agehub-action:hover{border-color:var(--teal);color:var(--teal-dark)}
 .cbt-rq + .cbt-note,.cbt-fcq + .cbt-note{margin:-4px 0 12px}
 /* A new line in a question stays a new line (List I / List II, and A. B. C. D.). Questions without one look the same. */
 .cbt-q,.cbt-fcq,.cbt-rq{white-space:pre-line}
+.match-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));align-items:start;gap:12px;margin:14px 0 0;white-space:normal}
+.match-list{display:block;border:1px solid var(--card-line);border-radius:12px;overflow:hidden;background:var(--cream);font:1rem/1.4 var(--sans,sans-serif);overflow-wrap:anywhere}
+.match-list strong{display:block;background:var(--teal-soft);color:var(--teal);padding:8px 12px}
+.match-row{display:grid;grid-template-columns:2rem 1fr;gap:6px;padding:8px 12px;border-top:1px solid var(--card-line)}
+.match-row b{color:var(--teal)}
+.match-codes{display:flex;flex-wrap:wrap;gap:.3em .85em}
+.match-codes span{white-space:nowrap}
+.cbt-ropt:has(.match-codes),.cbt-fcrow:has(.match-codes){flex-wrap:wrap}
+@media(max-width:420px){
+  .cbt-review .cbt-ropt,.cbt-fcans .cbt-fcrow{flex-wrap:wrap;overflow-wrap:anywhere}
+  .cbt-review .cbt-ropt>span:nth-child(2){flex:1;min-width:0}
+}
 /* The passage a question points to ("Read Passage p1 above"). */
 .cbt-passage{
   background:var(--cream);border:1px solid var(--card-line);border-left:3px solid var(--teal);
@@ -4080,6 +4092,11 @@ a.dashstrip-pill.is-tool:hover{background:var(--teal);border-color:var(--teal);c
 .admtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700}
 .admtag.is-live{background:var(--teal-soft);color:var(--teal-dark)}
 .admtag.is-draft{background:#FBE9D8;color:#8A5A1E}
+#admExtend{width:min(24rem,90vw);box-sizing:border-box;border:1px solid var(--card-line);border-radius:16px;color:inherit;padding:1.4rem}
+#admExtend::backdrop{background:rgba(0,25,40,.45)}
+#admExtend h2{margin-top:0}
+.gift-actions{display:flex;gap:8px}
+.gift-actions .btn{width:auto;flex:1;margin:0;white-space:nowrap}
 .admbtn{padding:6px 12px;font-size:.84rem}
 .admnote{color:var(--body);margin-top:10px}
 .admerr{background:#FCECEC;border:1px solid #E7B4B4;border-left:4px solid var(--accent);color:#8A2B16;
@@ -5242,3 +5259,8 @@ body[data-admin] > main > .pagehead :is(h1,.lede){max-width:none}
 .admtable tr[hidden],.admreview[hidden],.fqq[hidden],.adm-find [hidden]{display:none!important}
 .adm-message-preview{margin:18px 0;padding:14px 16px;border-left:4px solid var(--teal);background:var(--cream,#faf5e9);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .adm-message-preview div{margin-top:5px}
+
+/* In-flow opt-in. Never overlay the lesson or a test. */
+.reach-choice{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:#edf6f2;color:#193b36;font:500 .93rem/1.5 var(--sans)}
+.reach-choice a,.site-footer .reach-choice a{color:#10584c;text-decoration:underline}
+.reach-choice button{cursor:pointer;background:white;color:#10584c;border:1px solid #317568;border-radius:9px;padding:9px 15px;font:inherit;min-height:44px}

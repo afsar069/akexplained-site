@@ -4,6 +4,37 @@
 
 Local branch `work`, commit `93ca9665`. MCQ, PYQ, custom test and mock lists now separate progress from the practice and retake links. [Verification and release notes](adaptive-tracking-phase12-runbook.md#responsive-practice-cards). Ready for owner review. No deployment or database changes.
 
+## Website Phase 15 analytics reporting
+
+[Local verification](phase12-reach.md#phase-15-empty-reports) on feature/phase15-analytics at 65900b71. Awaiting publication.
+
+## Website Phase 14 social previews
+
+[Phase 14 verification](phase14-social-cards.md) on feature/phase14-social-cards. PR #454 deployed at 51307b5f. All three live social cards verified.
+
+## Website Phase 12 analytics and monitoring
+
+[Phase 12 release](phase12-reach.md) from feature/phase12-analytics at 667e6554 merged in [PR #453](https://github.com/afsar069/akexplained-site/pull/453) as 78f29ba9. Production and manual Actions run passed. Optional measurement active on production d2c1d89c with a dedicated D1 database and no upgrade. Google access, signed-in owner verification and failure notification delivery remain open.
+
+## Phase 4 guest experience
+
+[Local P0 and P1 checks](phase4-ux.md) passed on feature/phase4-ux at 1178b493. [PR #449](https://github.com/afsar069/akexplained-site/pull/449) deployed at ebd3a0dd and live checks passed. Phase 5 mobile Home lab CLS was 0.218. Next compare stable placeholder sizing before any production change.
+
+## Phase 3 search
+
+Owner approved feature/phase3-search for publication with the desktop WhatsApp shortcut unchanged in its original bottom-right corner. The earlier sidebar proposal was declined. The corner may still overlap controls. No P1 or P2 changes. Homepage form, assets/home.js and assets/home.css provide submission, arrow selection and white text. Eleventy, internal link scan and tools/test-phase3-p0.cjs passed locally. [PR #448](https://github.com/afsar069/akexplained-site/pull/448) merged 2d8bf685 at 2e331dd2. Cloudflare production deploy succeeded. Live Chromium verified mobile Search, desktop keyboard navigation, white label and unchanged WhatsApp placement. P1 and P2 remain deferred.
+
+## Reach and architecture, phases 1 and 2
+
+[Local checks and remaining work](reach-architecture.md) for feature/reach-architecture at bfcfcaaa. Search, public links and paper filters tested locally. Screenshot review also corrected clipped search results. No production release.
+
+## Admin free pass extensions
+
+[Feature code](https://github.com/afsar069/akexplained-site/commit/ea18fb691e1a8dea1c1aaf82b08be48a15419ebd) on `feature/admin-pass-extend`.
+Custom days and a new end date preview are ready on Admin → Payments. See [verification](accounts-status.md#admin-free-pass-extensions).
+Build, internal links and mocked browser checks passed.
+Await owner approval before merging to main and publishing.
+
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
 [Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. The owner approved publication. [PR #443](https://github.com/afsar069/akexplained-site/pull/443) merged the reviewed branch at `28601927` into [main aa4f3332](https://github.com/afsar069/akexplained-site/commit/aa4f3332ba87278da57bcbbb926dd32082104fae) to trigger Cloudflare Pages deployment. The owner requested no additional verification. The results below refer to the review build. No new downloads for imagery, account changes or database changes.
@@ -890,3 +921,21 @@ The four requested workflows are implemented and tested locally against the 40 p
 Phase 2 on `feature/admin-quick-improvements` is built and tested with phase 1. The owner approved combined publication. The dashboard includes focused content checks. Wider site health reporting, the five remaining publishing destinations and direct paper editing remain on the roadmap. See [release notes](admin-quick-improvements.md).
 
 Phase 3 built on `feature/admin-question-manager` for the owner-approved release. [Question Manager and five free upload routes](admin-quick-improvements.md) cover the existing paper slots. Next are the phase 4 reports and audits.
+
+## NET PYQ matching layout
+
+[Local CBT checks and remaining source issues](net-pyq-matching.md). Owner approved publication.
+
+## Phase 9 accessibility preview
+
+[Two P1 fixes](phase9-accessibility.md) verified locally on feature/phase9-accessibility. Published via PR 450 and production assets verified. P2 deferred.
+
+## Phase 10 trust and privacy
+
+[Disclosure changes](phase10-trust.md) published via PR 451. Production disclosure checks passed.
+
+## Phase 11 functional tests
+
+[MCQ retake and availability fixes](phase11-mcq.md) published via PR 452. Production pages verified.
+
+Phase 11 update — [native Retake Test button](phase11-mcq.md) published via PR 452. Production pages verified.

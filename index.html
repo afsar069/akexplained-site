@@ -176,12 +176,12 @@ templateEngineOverride: njk
       <span class="txt" id="bdayText">Loading&hellip;</span>
     </p>
 
-    <form class="searchbox" role="search" onsubmit="return false">
+    <form class="searchbox" role="search">
       <div class="field">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
-        <input type="search" id="siteSearch" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel"
+        <input type="search" id="siteSearch" aria-autocomplete="list" enterkeyhint="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel"
                placeholder="Search authors, ages, exams, quizzes&hellip;" aria-label="Search the site">
-        <span class="btn">Search</span>
+        <button class="btn" type="submit">Search</button>
       </div>
       <div id="searchPanel" role="listbox" aria-label="Search results" hidden></div>
     </form>
@@ -201,7 +201,7 @@ templateEngineOverride: njk
     <div class="sechead">
       <h2>Pick Your Exam</h2>
       <div class="quiz-actions">
-        <button class="quiz-motion-toggle" type="button" aria-label="Pause exam animations" aria-pressed="false" hidden>Pause animations</button>
+        <button class="quiz-motion-toggle" type="button" aria-label="Pause animations for exams" aria-pressed="false" hidden>Pause animations</button>
         <a class="more" href="/exams/">Explore All Exams &rarr;</a>
       </div>
     </div>
@@ -551,7 +551,10 @@ templateEngineOverride: njk
 <script src="/assets/nav.js" defer></script>
 <script src="/assets/avatars.js" defer></script>
 <script src="/assets/android-home.js" defer></script>
-<script src="/assets/home.js" defer></script>
+<script src="/assets/home.js" defer
+  data-net-years="{% for group in netPyqYears %}{{ group.year }} {% endfor %}"
+  data-net-free="{% for t in netMockTests.freeTests %}{% if t.live %}{{ t.number }} {% endif %}{% endfor %}"
+  data-pgt-free="{% for t in pgtMockTests %}{% if t.live and t.access == 'free' %}{{ t.number }} {% endif %}{% endfor %}"></script>
 <script src="/assets/home-stats.js" defer></script>
 <script src="/assets/home-pass-ad.js" defer></script>
 <script src="/assets/home-promotions.js" defer></script>

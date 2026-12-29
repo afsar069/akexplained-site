@@ -360,6 +360,7 @@
             return;
           }
           if (res.data.session && res.data.user) {
+            window.akMeasure?.('signup');
             // Confirmation is off: logged in now. Save the name, choose path.
             saveName(client, res.data.user.id, name).then(function () {
               auth.cacheName(name);

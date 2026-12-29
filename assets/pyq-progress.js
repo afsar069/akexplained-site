@@ -163,11 +163,11 @@
       const title = base.label.replace(/^(Start|Resume|View result)\b/, '');
       link.setAttribute('aria-label', [label + title, ...badges.map(([, text]) => text)].join(', '));
       if (link.href !== url.href) link.href = url.href;
-      renderActions(link, base, badges, retake, title);
+      renderActions(link, base, badges, retake);
     }
   }
 
-  function renderActions(link, base, badges, retake, title) {
+  function renderActions(link, base, badges, retake) {
     if (!badges.length && !retake) {
       if (base.panel) {
         base.panel.replaceWith(...base.panel.childNodes);
@@ -183,10 +183,15 @@
       panel.className = 'study-actions';
       base.status = document.createElement('span');
       base.status.className = 'study-status';
-      base.extra = document.createElement('a');
+      base.extra = document.createElement('button');
+      base.extra.type = 'button';
       base.extra.className = 'study-retake';
       base.extra.textContent = 'Retake Test';
-      base.extra.setAttribute('aria-label', 'Retake Test' + title);
+      base.extra.addEventListener('click', () => {
+        const full = new URL(base.href);
+        full.searchParams.set('retake', '1');
+        location.assign(full.href);
+      });
       // The pass gate expects its Get access link immediately after the test link.
       const twin = link.nextElementSibling;
       link.before(panel);
@@ -200,9 +205,6 @@
       return badge;
     }));
     if (retake) {
-      const full = new URL(base.href);
-      full.searchParams.set('retake', '1');
-      base.extra.href = full.href;
       if (!base.extra.isConnected) link.before(base.extra);
     } else base.extra.remove();
   }

@@ -135,7 +135,23 @@
         <button class="btn" type="submit">Give the pass</button>
       </form>
       <h3 class="admsubhead">Free passes you have given</h3>
-      <p class="small">To remove a pass, press Stop now first. When it shows Ended, press Delete to take it off this list.</p>
+      <p class="small">Choose Extend to add days to a pass. To remove a pass, press Stop now first. When it shows Ended, press Delete to take it off this list.</p>
+      <dialog id="admExtend" aria-labelledby="admExtendTitle">
+        <form id="admExtendForm">
+          <h2 id="admExtendTitle">Extend free pass</h2>
+          <p id="admExtendInfo"></p>
+          <label class="field">
+            <span>Days to add</span>
+            <input id="admExtendDays" type="number" min="1" step="1" inputmode="numeric" required autofocus>
+          </label>
+          <p id="admExtendPreview" role="status"></p>
+          <div class="formerror" id="admExtendError" role="alert" hidden></div>
+          <div class="gift-actions">
+            <button class="btn" type="submit">Extend pass</button>
+            <button class="btn alt" type="button" id="admExtendCancel">Cancel</button>
+          </div>
+        </form>
+      </dialog>
       <div id="admGifts"><p class="small">Loading…</p></div>
     </div>
 

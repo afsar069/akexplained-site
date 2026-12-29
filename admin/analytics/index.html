@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics | AK Explained</title>
+<meta name="description" content="Owner-only admin page.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/reach-admin.css">
+</head>
+<body data-admin="analytics">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header"></header>
+
+<main id="main">
+
+<section class="pagehead">
+  <span class="mark" aria-hidden="true">A</span>
+  <div class="wrap">
+    <p class="eyebrow">Owner only</p>
+    <h1>Analytics</h1>
+    <p class="lede">Study activity, audience and site health</p>
+  </div>
+</section>
+
+<div class="wrap authwrap">
+  <div id="adminNotice" class="authnotice" role="status">Checking your account&hellip;</div>
+  <nav id="adminNav" class="adminnav" aria-label="Admin tools" hidden></nav>
+
+  <div id="adminBody" hidden>
+    <div class="reach">
+      <div class="range">
+        <label>Report period <select id="period">
+          <option value="1">Today</option><option value="7">Last 7 days</option>
+          <option value="28" selected>Last 28 days</option><option value="90">Last 90 days</option>
+        </select></label>
+        <button class="btn" id="reloadReport">Refresh</button>
+      </div>
+      <p id="reachStatus" role="status"></p>
+      <div id="metrics"></div>
+      <section>
+        <h2>Google Search Console · India</h2>
+        <p id="googleNote" role="status"></p>
+        <button class="btn" id="gsc" hidden>Connect Google</button>
+        <div id="keywords"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="/assets/reach-admin.js" defer></script>
+<script src="/assets/admin.js" defer></script>
+</body>
+</html>
