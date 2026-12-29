@@ -30,3 +30,7 @@ Review [D1 allowances](https://developers.cloudflare.com/d1/platform/pricing/) a
 Production-style Eleventy build with AK_REACH=true, discovery of 266 public pages and internal links passed. Node SQLite tests in tools/reach/check.mjs passed. The local accounts.mjs fixture ran with @electric-sql/pglite in a disposable directory, with owner, non-owner, anonymous, range and cohort cases. Run the fixture from the repository root after copying it beside that temporary dependency.
 
 Playwright tools/reach/browser.py passed at 1366 and 390 pixels with intercepted requests, synthetic Google and account data, missing-data state, signout, consent withdrawal, search, MCQ and internal 404. tools/test-student-workflows.py passed B1–B10 in mobile and Android mode. tools/reach/health.py passed eight live read-only probes. Simulated recovery and three consecutive failures returned the expected exit codes. See production status above for subsequent live checks.
+
+## Phase 15 empty reports
+
+Local commit 65900b71 on feature/phase15-analytics. functions/api/reach.js counts days from retained events. assets/reach-admin.js shows the empty message separately from quota warnings. No schema changes. Production-style build, internal links, tools/reach/check.mjs and tools/reach/browser.py passed. Tests cover empty storage, budget-only dates, removed events, data across periods, cap warnings and mobile and desktop rendering with synthetic data. No deployment or live account change.

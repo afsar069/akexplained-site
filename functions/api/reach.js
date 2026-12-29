@@ -116,10 +116,11 @@ async function report({ env, request }) {
   const google = env.GSC_CLIENT_ID || '';
   if (!db) return reply(200, { accounts, google });
   const since = day(days - 1);
-  const [stats, top, limits] = await db.batch([
+  const [summary, top, budget] = await db.batch([
     db
       .prepare(
-        `SELECT count(distinct case when kind='view' then visitor end) visitors,
+        `SELECT min(day) firstDay, max(day) latest, count(distinct day) daysSeen,
+      count(distinct case when kind='view' then visitor end) visitors,
       count(distinct case when kind='view' and india=1 then visitor end) india,
       count(distinct case when kind='view' and page like '/exams/net/%' then visitor end) net,
       count(distinct case when kind='view' and india=1 and page like '/exams/net/%' then visitor end) netIndia,
@@ -144,16 +145,18 @@ async function report({ env, request }) {
       .bind(since),
     db
       .prepare(
-        'SELECT min(day) firstDay, max(day) latest, count(*) daysSeen, sum(events>=6000) capped FROM reach_limit WHERE day>=?',
+        'SELECT count(*) capped FROM reach_limit WHERE day>=? AND events>=6000',
       )
       .bind(since),
   ]);
+  // A request can consume budget without leaving a saved event.
+  const { firstDay, latest, daysSeen, ...stats } = summary.results[0];
   return reply(200, {
     accounts,
     google,
-    stats: stats.results[0],
+    stats,
     top: top.results,
-    limits: limits.results[0],
+    limits: { firstDay, latest, daysSeen, capped: budget.results[0].capped },
   });
 }
 export async function onRequest(ctx) {
