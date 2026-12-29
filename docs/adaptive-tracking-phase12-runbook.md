@@ -202,6 +202,12 @@ Branch `fix/direct-test-resume` follows #419. In `assets/cbt.js`, ordinary test 
 
 The production-mode build and 162,270 link checks passed. `tools/adaptive-tracking/phase12-pilot-browser.test.mjs` passed locally in web and Android modes with simulated accounts, including MCQ answers and time, PYQ and mock direct links, guest reload and expiry. Check the PR before publishing with owner approval. No database change.
 
+## Responsive practice cards
+
+Local branch `work`, commit `93ca9665` based on `d5d3c11f`. In `assets/pyq-progress.js` and `assets/study.css`, each list card shows progress separately from its actions. When both counts are positive, Practise both uses the existing combined revision. The extra count refers to questions in later groups. Mastered links to the result. The three free card templates under `exams/net/{english-pyqs,paper-1-mcqs,paper-1-pyqs}/index.njk` keep separate links inside each card and a full-card target before starting.
+
+Local production-flag build passed. The link checker found zero failures in 163,319 references on 1,682 pages. Chromium checks passed in `tools/test-smart-study.py`, `tools/test-smart-account.py`, `tools/test-student-workflows.py` and `tools/test-repeat-practice.py`, including simulated account and pass states, late mock insertion and mobile and Android browser modes. Inspected sample cards at 320, 390 and 1460 CSS pixels. No live account or physical device testing. No deployment. Next step is owner review before publication.
+
 ## Smart test actions
 
 [PR #419](https://github.com/afsar069/akexplained-site/pull/419) · branch `feature/smart-practice` · [implementation e31cf31](https://github.com/afsar069/akexplained-site/commit/e31cf312c0b56427bcc9c6c9a2a9407822c39246). Tested locally against the production build. Production remains on #418 pending approval. Check PR status before merging and verify the deployed asset hashes afterwards.

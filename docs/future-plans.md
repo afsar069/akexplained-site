@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Responsive practice cards
+
+Local branch `work`, commit `93ca9665`. MCQ, PYQ, custom test and mock lists now separate progress from the practice and retake links. [Verification and release notes](adaptive-tracking-phase12-runbook.md#responsive-practice-cards). Ready for owner review. No deployment or database changes.
+
 ## Website Phase 15 analytics reporting
 
 [Local verification](phase12-reach.md#phase-15-empty-reports) on feature/phase15-analytics at 65900b71. Awaiting publication.

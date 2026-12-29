@@ -153,96 +153,95 @@ a[data-practice-id]:is(.agehub-go, .net-pyq-go) {
   text-align: center;
   max-width: 12rem;
 }
-.study-retake {
+/* Free papers keep a full-card target until they have separate actions. */
+.study-paper { position: relative; }
+.study-paper > a.net-pyq-go { text-decoration: none; min-height: 44px; }
+.study-paper > a.net-pyq-go::after { content: ""; position: absolute; inset: 0; }
+.study-actions { display: contents; }
+.mcqb-links .study-actions { order: 0; }
+.study-actions > :is(.study-status, .study-retake) { display: none; }
+:is(.net-pyq-card, .pgt-practice-card, .agehub-set):has(.study-actions > [data-practice-id]:not([hidden], .pass-hide)):not(:has([data-slot-live][hidden])) {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.agehub-set:has(.study-actions > [data-practice-id]:not([hidden], .pass-hide)) .agehub-setbody {
+  grid-column: 2/-1;
+}
+:is(.net-pyq-actions, [data-slot-live]):not([hidden]):has(.study-actions > [data-practice-id]:not([hidden], .pass-hide)) {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.study-actions:has(> [data-practice-id]:not([hidden], .pass-hide)) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  grid-column: 1/-1;
+  order: 3;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+.study-actions:has(> [data-practice-id]:not([hidden], .pass-hide)) > .study-status:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  width: 100%;
+  border-bottom: 1px solid var(--border, #ebe3d1);
+  padding-bottom: 10px;
+  font: 600 .86rem/1.4 var(--sans);
+}
+.study-status > span { padding: 4px 9px; border-radius: 7px; }
+.study-wrong { color: #88460b; background: #fff0d5; }
+.study-skip { color: #175788; background: #e6f2ff; }
+.study-active { color: #745409; background: #fff6cb; }
+.study-mastered { color: #11604c; background: #ddf4e9; }
+.study-status .study-more { padding: 0; font-weight: 400; color: #455e75; }
+.study-actions:has(> [data-practice-id]:not([hidden], .pass-hide)) > .study-retake,
+.study-actions > a[data-practice-id]:not([hidden], .pass-hide) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  width: auto;
+  max-width: 100%;
   min-height: 44px;
-  padding: 9px 16px;
-  border: 1.5px solid #126c64;
-  border-radius: 10px;
-  background: #f1faf6;
-  color: #105b54;
-  font: 600 0.9rem/1.3 var(--sans);
-  white-space: nowrap;
-  cursor: pointer;
+  padding: 8px 4px;
+  text-decoration: none;
+  text-align: center;
+  color: #096c64;
+  font: 600 .9rem/1.3 var(--sans);
+  white-space: normal;
 }
-.study-retake:hover {
-  background: #dff3ec;
+.study-retake { background: transparent; border: 0; cursor: pointer; border-radius: 8px; }
+.study-retake:focus-visible { outline: 3px solid #105b54; outline-offset: 3px; }
+.study-retake:active { background: #cbe9df; }
+.study-actions .study-retake::before { content: "↻" / ""; margin-right: 5px; font-size: 1.2em; }
+.study-actions .study-retake:hover { text-decoration: underline; }
+.study-actions > a[data-practice-id]:not([hidden], .pass-hide) {
+  background: var(--teal, #0e766e);
+  color: white;
+  border-radius: 9px;
+  padding-inline: 16px;
+  margin-left: auto;
+  font-weight: 700;
 }
-.study-retake:focus-visible {
-  outline: 3px solid #105b54;
-  outline-offset: 3px;
+.study-actions > a[data-practice-id]:not([hidden], .pass-hide):hover { background: var(--teal-dark); }
+.pass-gate-pending .study-actions:has([data-pass-start]) { visibility: hidden; }
+@container (max-width: 350px) {
+  .study-actions > a[data-practice-id]:not([hidden], .pass-hide) { padding-inline: 9px; }
+  .study-actions > .study-status .study-more { width: 100%; }
 }
-.study-retake:active {
-  background: #cbe9df;
-}
-html.ak-android .study-retake {
-  border-radius: 999px;
-  color: #154d34;
-  border-color: #226445;
-}
-.study-retake:has(+ [hidden]),
-.study-retake:has(+ .pass-hide) {
-  display: none;
-}
-:has(> .study-retake):is(.net-pyq-actions, .agehub-set, .pgt-practice-card) {
-  flex-wrap: wrap;
-}
-.net-pyq-actions:has(.study-retake) {
-  flex-direction: column-reverse;
-}
-.net-pyq-grid li:has(> .study-retake) {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-}
-@media (max-width: 600px) {
-  .net-pyq-card:has(.study-retake),
-  .net-pyq-grid li:has(> .study-retake) .net-pyq-card {
-    flex-wrap: wrap;
-  }
-  .net-pyq-card:has(.study-retake) .net-pyq-actions,
-  .net-pyq-grid li:has(> .study-retake) .net-pyq-go {
-    grid-column: 1/-1;
-    width: 100%;
-    max-width: none;
-  }
+@container (max-width: 265px) {
+  .study-actions > :is(.study-retake, a[data-practice-id]) { flex: 1 0 100%; }
+  .study-actions > button.study-retake { order: 4; }
 }
 .study-dark .cbt-opt:not(.is-picked) .key {
   background: #30485e;
   color: #fff;
   border-color: #688195;
-}
-@media (max-width: 559px) {
-  .mcq-sec-page .agehub-set:has(> .study-retake) .agehub-setbody {
-    grid-column: 2/-1;
-  }
-  .mcq-sec-page .agehub-set:has(> .study-retake) a[data-practice-id] {
-    grid-column: 1/-1;
-    grid-row: 2;
-    max-width: none;
-    width: 100%;
-    background: #116d66;
-    color: #fff;
-    padding: 11px;
-  }
-  .mcq-sec-page .agehub-set .study-retake {
-    grid-column: 1/-1;
-    grid-row: 3;
-  }
-  .pgt-practice-card:has(> .study-retake) .pgt-practice-card-copy {
-    flex-basis: 100%;
-  }
-  .pgt-practice-card:has(> .study-retake) a[data-practice-id] {
-    flex-basis: 100%;
-    max-width: none;
-  }
-  .pgt-practice-card .study-retake {
-    order: 3;
-    width: 100%;
-  }
 }
 @media screen {
   html.ak-android

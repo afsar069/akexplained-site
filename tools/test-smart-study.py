@@ -75,7 +75,8 @@ with sync_playwright() as pw:
  click('#cbtSubmit')
  click('.cbt-modal-yes')
  loc('.ak-result-view').wait_for()
- check('Practise mistakes (2) + 1 unanswered')
+ check('Practise both')
+ assert loc('.study-status span').all_text_contents()==['2 mistakes','1 unanswered']
  assert loc('.study-retake').count()==1
  click(card)
  for i in [0,1,9]:
@@ -85,7 +86,8 @@ with sync_playwright() as pw:
    check('Resume 1/3')
    click(card)
   click('#practiceNext')
- check('Mastered ✓')
+ check('View result')
+ assert p.locator('.study-mastered').text_content()=='Mastered ✓'
  click('.study-retake')
  loc('#cbtBegin').wait_for()
  click('#cbtBegin')
