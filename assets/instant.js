@@ -287,6 +287,7 @@
       last = { level: level, n: n };
       run = { level: level, n: size, rev: banks[level].rev, items: choose(level, size), picks: {}, i: 0 };
       write(RUN, run);
+      window.akMeasure?.('start');
       el.resume.hidden = true;
       show('play');
       paint();
@@ -417,6 +418,7 @@
     if (!currentRun(run)) return;
     var answered = run.items.filter(function (it) { return run.picks[it.id] !== undefined; });
     if (!answered.length) { drop(RUN); run = null; show('setup'); offerSaving(); return; }
+    window.akMeasure?.('finish');
     var missed = answered.filter(function (it) {
       return it.perm[run.picks[it.id]] !== itemQ(it).correct_option_id;
     });

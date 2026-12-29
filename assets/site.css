@@ -5259,3 +5259,8 @@ body[data-admin] > main > .pagehead :is(h1,.lede){max-width:none}
 .admtable tr[hidden],.admreview[hidden],.fqq[hidden],.adm-find [hidden]{display:none!important}
 .adm-message-preview{margin:18px 0;padding:14px 16px;border-left:4px solid var(--teal);background:var(--cream,#faf5e9);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .adm-message-preview div{margin-top:5px}
+
+/* In-flow opt-in. Never overlay the lesson or a test. */
+.reach-choice{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:#edf6f2;color:#193b36;font:500 .93rem/1.5 var(--sans)}
+.reach-choice a,.site-footer .reach-choice a{color:#10584c;text-decoration:underline}
+.reach-choice button{cursor:pointer;background:white;color:#10584c;border:1px solid #317568;border-radius:9px;padding:9px 15px;font:inherit;min-height:44px}

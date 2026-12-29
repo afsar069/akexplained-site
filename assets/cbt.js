@@ -965,7 +965,8 @@
     $('#cbtBegin').addEventListener('click', function () {
       st = { pick: {}, marked: {}, seen: {}, spent: {}, at: 0, done: false, count: Q.length,
              startedAt: Date.now(), endsAt: Date.now() + minutes * 60000 };
-      if (save() === false) return;
+      if (save() === false) { window.akMeasure?.('save'); return; }
+      window.akMeasure?.('start');
       runTest();
     });
   }
@@ -1067,7 +1068,8 @@
         st.custom = { sig: cfg.sig, sets: cfg.sets, level: cfg.level, more: more,
                       refs: Q.map(function (q) { return q.ref; }) };
       }
-      if (save() === false) return;
+      if (save() === false) { window.akMeasure?.('save'); return; }
+      window.akMeasure?.('start');
       runTest();
     });
   }
@@ -1536,7 +1538,8 @@
     st.wrongCount = Q.reduce(function (n, q, i) {
       return n + (st.pick[i] !== undefined && st.pick[i] !== q.correct_option_id ? 1 : 0);
     }, 0);
-    if (save() === false) return;
+    if (save() === false) { window.akMeasure?.('save'); return; }
+    window.akMeasure?.('finish');
     // Account attempts are submitted exclusively by adaptiveFinish().
     showResult();
     window.scrollTo(0, 0);
@@ -3262,6 +3265,7 @@
       var a=await adaptive.start(adaptivePlan);
       if (adaptiveAccountChanged) return;
       adaptiveRun=a;
+      window.akMeasure?.('start');
       if (CUSTOM && releaseGate) {
         try { localStorage.setItem(customAttemptKey(cfg.sig),a.id); } catch (_) {}
       }
@@ -3282,6 +3286,7 @@
     }
   }
   function adaptiveFailure(e) {
+    window.akMeasure?.('save');
     adaptiveBusy=false; adaptiveFailed=true; stopClock();
     if(e.status===401){adaptiveRun=null; Q=[]; st={}; adaptiveMessage('Your account changed. Log in again.'); return;}
     if(e.status===403){adaptiveRun=null; Q=[]; st={}; adaptiveMessage('Access to this test is unavailable.'); adaptiveHistoryButton(); return;}
@@ -3308,7 +3313,7 @@
     }
     if(adaptiveBusy||adaptiveFailed||!adaptiveRun||st.done)return;
     bank(); arrived=0; adaptiveBusy=true; adaptiveStatus('Submitting…');
-    try{var a=expired?await adaptive.finish():await adaptive.save(adaptiveSlots(),{submit:true});adaptiveRun=a;adaptiveBusy=false;adaptiveResult(a,true);}
+    try{var a=expired?await adaptive.finish():await adaptive.save(adaptiveSlots(),{submit:true});adaptiveRun=a;adaptiveBusy=false;window.akMeasure?.('finish');adaptiveResult(a,true);}
     catch(e){adaptiveFailure(e);}
   }
   // Only explicit staging pages expose the new completed-result actions.
