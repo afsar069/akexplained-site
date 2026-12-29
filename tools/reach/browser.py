@@ -36,9 +36,14 @@ with sync_playwright() as pw:
   if folder:=os.getenv('PREVIEW_DIR'):p.locator('.reach').screenshot(path=Path(folder)/f'dashboard-{w}.png')
   for d in ['1','7','90','28']:
    p.select_option('#period',d);p.wait_for_selector('#metrics .metric')
-  result['limits']={}
+  result['limits']={'firstDay':None,'latest':None,'daysSeen':0,'capped':1}
   p.click('#reloadReport');p.get_by_text('No optional activity recorded',exact=False).wait_for()
   assert 'Unique browsers' not in p.inner_text('#metrics')
+  assert 'Daily collection limit reached on 1 day.' in p.inner_text('#metrics')
+  assert 'Registered students' in p.inner_text('#metrics')
+  result['limits']={'firstDay':'2026-12-28','latest':'2026-12-28','daysSeen':1,'capped':0}
+  p.click('#reloadReport');p.get_by_text('Activity recorded on 2026-12-28 (UTC)',exact=False).wait_for()
+  assert 'Daily collection limit' not in p.inner_text('#metrics')
   result['limits']={'daysSeen':28,'firstDay':'2026-12-01','latest':'2026-12-28','capped':0}
   p.click('#reloadReport');p.get_by_text('Unique browsers',exact=True).wait_for()
   p.evaluate("""window.google={accounts:{oauth2:{initTokenClient:({callback})=>({requestAccessToken:()=>callback({access_token:'mock'})})}}}""")

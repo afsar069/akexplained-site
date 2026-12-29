@@ -53,6 +53,12 @@ assert.equal((await get('guest')).status, 403);
 assert.equal((await get('owner', 500)).status, 400);
 assert.equal((await post('view', { page: '/private?name=sample' })).status, 400);
 assert.equal((await post('view', { page: '/admin/' })).status, 400);
+const coverage = async (days = 28) => (await (await get('owner', days)).json()).limits;
+const empty = { firstDay: null, latest: null, daysSeen: 0, capped: 0 };
+assert.deepEqual(await coverage(), empty);
+// A finish without a saved start uses budget but leaves no activity row.
+assert.equal((await post('finish', { run })).status, 200);
+assert.deepEqual(await coverage(), empty);
 for (const kind of ['view', 'view', 'signup', 'search', 'empty', 'error', 'save'])
   assert.equal((await post(kind)).status, 200);
 await post('view', { visitor: crypto.randomUUID(), page: '/' }, 'AU');
@@ -82,7 +88,17 @@ for (const n of [1, 7, 28, 90]) {
   });
   assert.ok(!JSON.stringify(r).includes(visitor));
 }
+const today = new Date().toISOString().slice(0, 10);
+const earlier = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
+assert.deepEqual(await coverage(), { firstDay: today, latest: today, daysSeen: 1, capped: 0 });
+db.prepare("INSERT INTO reach VALUES (?, ?, 1, 'view', '/', '', 1, 0)").run(earlier, visitor);
+db.prepare('INSERT INTO reach_limit VALUES (?, 6000)').run(earlier);
+assert.deepEqual(await coverage(7), { firstDay: earlier, latest: today, daysSeen: 2, capped: 1 });
+db.prepare('DELETE FROM reach WHERE day = ?').run(today);
+assert.deepEqual(await coverage(1), empty);
+assert.deepEqual(await coverage(7), { firstDay: earlier, latest: earlier, daysSeen: 1, capped: 1 });
 db.exec('update reach_limit set events=6000');
+assert.deepEqual(await coverage(1), { ...empty, capped: 1 });
 assert.equal((await post('view')).status, 429);
 db.close();
 console.log(

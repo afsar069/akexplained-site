@@ -54,6 +54,10 @@ window.akReachDashboard = function ({ auth, uid }) {
       'p',
       'Return rates use first recorded answers and a full follow-up window. Each cohort ends 7 or 30 complete days before today.',
     );
+    if (limits?.capped) {
+      const days = limits.capped === 1 ? '1 day' : limits.capped + ' days';
+      node(metrics, 'p', 'Daily collection limit reached on ' + days + '. Counts may be incomplete.');
+    }
     if (!limits?.firstDay) {
       node(
         metrics,
@@ -76,16 +80,11 @@ window.akReachDashboard = function ({ auth, uid }) {
       node(
         reach,
         'p',
-        'Measured on ' +
-          limits.daysSeen +
-          ' UTC days, ' +
-          limits.firstDay +
-          ' to ' +
-          limits.latest +
+        (limits.daysSeen === 1
+          ? 'Activity recorded on ' + limits.firstDay + ' (UTC)'
+          : 'Activity recorded on ' + limits.daysSeen + ' UTC days from ' + limits.firstDay + ' to ' + limits.latest) +
           '. A browser is counted once per period. Clearing storage or using another device affects totals. India includes browsers seen in India at least once. Signup rate counts browsers with a successful immediate email signup.',
       );
-      if (limits.capped)
-        node(reach, 'p', 'Daily collection limit reached on ' + limits.capped + ' days. Counts are partial.');
       const practice = section(metrics, 'Practice and errors', {
         'Test starts': s.starts,
         Finished: s.finishes,
