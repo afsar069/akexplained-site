@@ -2,7 +2,7 @@
 
 ## Website Phase 14 social previews
 
-[Phase 14 verification](phase14-social-cards.md) on feature/phase14-social-cards. The final selection covers syllabus, past papers and classical criticism.
+[Phase 14 verification](phase14-social-cards.md) on feature/phase14-social-cards. PR #454 deployed at 51307b5f. All three live social cards verified.
 
 ## Website Phase 12 analytics and monitoring
 
