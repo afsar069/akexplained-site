@@ -10,6 +10,17 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/net.css">
 {% if extra_css %}<link rel="stylesheet" href="{{ extra_css }}">{% endif %}
+{# The approved past papers image includes the free paper count. Fall back if it changes. #}
+{% if shareCard and (shareCard != "net-english-papers" or passFree.netPyq.count == 4) %}
+{% set cardUrl = "https://akexplained.com/assets/social/" + shareCard + ".jpg" %}
+<meta property="og:image" content="{{ cardUrl }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{{ shareAlt | escape }}">
+<meta name="twitter:image" content="{{ cardUrl }}">
+<meta name="twitter:image:alt" content="{{ shareAlt | escape }}">
+{% endif %}
 </head>
 <body class="net-page">
 <a class="skip" href="#main">Skip to content</a>
