@@ -1,5 +1,9 @@
 # AK Explained — future plans (checked against `origin/main`, 2026-11-15; **section 7 added 2026-11-27**)
 
+## Responsive practice cards
+
+Local branch `work`, commit `93ca9665`. MCQ, PYQ, custom test and mock lists now separate progress from the practice and retake links. [Verification and release notes](adaptive-tracking-phase12-runbook.md#responsive-practice-cards). Ready for owner review. No deployment or database changes.
+
 ## Literary Galaxies automatic flight and aurora, December 22, 2026
 
 [Desktop changes 725c014a](https://github.com/afsar069/akexplained-site/commit/725c014af1acc91d3e56265ab2c1cebbdf0568ea) on `feature/literary-galaxies` include the earlier zoom fix. The owner approved publication. [PR #443](https://github.com/afsar069/akexplained-site/pull/443) merged the reviewed branch at `28601927` into [main aa4f3332](https://github.com/afsar069/akexplained-site/commit/aa4f3332ba87278da57bcbbb926dd32082104fae) to trigger Cloudflare Pages deployment. The owner requested no additional verification. The results below refer to the review build. No new downloads for imagery, account changes or database changes.
