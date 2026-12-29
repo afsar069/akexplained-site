@@ -1,0 +1,24 @@
+# Website Phase 12 — reach and monitoring
+
+Local branch `feature/phase12-analytics`, implementation ef80efeb on df1b555b. No push, PR, hosted CI run, production migration, new resource or deployment. Separate from the adaptive tracking programme.
+
+## Activation after release approval
+
+1. Check the existing database migration ledger and available capacity. Apply only `supabase/migrations/20261228160000_admin_reach_summary.sql` to the intended project. Check access as an owner and as a regular user. The Pages function uses the deployed public Supabase config and the current user's token. The database checks paper_admins.
+2. Use a dedicated free D1 database with `tools/reach/schema.sql`. Bind it as REACH in production Pages. Keep previews isolated. Set AK_REACH=true for the build only once storage is ready. Redeploy and verify the privacy controls. Without the flag the public tracking script is omitted. Remove the flag and rebuild to stop collection. Unbind REACH to block old clients immediately. Manage deletion separately.
+3. Enable Search Console API for a Google web OAuth client with the exact origin https://akexplained.com and configure GSC_CLIENT_ID in Pages. No client secret is used. An authorized owner opens Admin → Analytics and signs in via the [Google token flow](https://developers.google.com/identity/oauth2/web/guides/use-token-model). Verify India Web search totals, queries and landing pages against [Search Analytics](https://developers.google.com/webmaster-tools/v1/searchanalytics/query). Dates use Pacific time. Latest figures can be partial. Tokens and results stay in the browser.
+4. After merge check the [GitHub schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) and owner Actions failure notifications. The workflow targets every 15 minutes. Schedules can be delayed. Verify manual run, notification delivery with a controlled failing test and recovery. Eight public checks retry twice. These checks cannot detect every 5xx or verify a signed-in purchase. No external email or SMS was sent in testing.
+
+## Interpretation and limits
+
+Account figures use recorded profiles, answers and quiz runs in UTC. Return cohorts start on first recorded answer and include only students with seven or thirty complete follow-up days. Reports include the partial current day for activity. The selected period controls cohort size in days.
+
+Optional measures use a random browser code with a 90-day expiry. Missing-page reports use destination section and an internal referral flag. Search reports show selected public destinations and empty submissions. No typed query, referral URL, email, answer or exception text is stored by this counter. The NET segment means visits under /exams/net/. Browsers can repeat across devices. Signup conversion covers immediate email signups among browsers with a view. Quiz completion matches the start by browser, page and tab run ID. Cross-device finishes and uninstrumented flows may be missed. Counts are directional and public submissions can be spoofed.
+
+Review [D1 allowances](https://developers.cloudflare.com/d1/platform/pricing/) and Pages Functions usage before activation and regularly afterwards. The 6,000 accepted events per UTC day cap limits ingestion, with partial days flagged. It does not guarantee available quota for reports or other workloads. Old rows are pruned on the next active day outside the 90-day window.
+
+## Verification
+
+Production-style Eleventy build with AK_REACH=true, discovery of 266 public pages and internal links passed. Node SQLite tests in tools/reach/check.mjs passed. The local accounts.mjs fixture ran with @electric-sql/pglite in a disposable directory, with owner, non-owner, anonymous, range and cohort cases. Run the fixture from the repository root after copying it beside that temporary dependency.
+
+Playwright tools/reach/browser.py passed at 1366 and 390 pixels with intercepted requests, synthetic Google and account data, missing-data state, signout, consent withdrawal, search, MCQ and internal 404. tools/test-student-workflows.py passed B1–B10 in mobile and Android mode. tools/reach/health.py passed eight live read-only probes. Simulated recovery and three consecutive failures returned the expected exit codes. Production connections, OAuth permissions, alert delivery and production traffic remain unverified.
