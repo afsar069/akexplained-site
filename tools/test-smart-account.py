@@ -35,7 +35,8 @@ with sync_playwright() as pw:
  }""")
  assert card.text_content()=='Resume 15/50'
  p.evaluate("""()=>{Object.assign(a,{completed_at:new Date().toISOString(),answered:48,correct:38});akProgress.remember(a);dispatchEvent(new Event('storage'))}""")
- assert card.text_content()=='Practise mistakes (10) + 2 unanswered'
+ assert card.text_content()=='Practise both'
+ assert p.locator('.study-status span').all_text_contents()==['10 mistakes','2 unanswered']
  card.evaluate('e=>e.click()')
  p.wait_for_url('**/dashboard/revision/attempt/?attempt=child')
  p.wait_for_selector('#cbtQ')
@@ -46,12 +47,43 @@ with sync_playwright() as pw:
  akProgress.remember(a);
  }""")
  p.goto(hub)
- assert card.text_content()=='Practise mistakes (5)'
+ assert card.text_content()=='Practise mistakes'
+ assert p.locator('.study-wrong').text_content()=='5 mistakes'
  p.evaluate("""()=>{
  const a={mode:'revision',user_id:'sample',set_id:'attempt-revision',id:'next',question_count:5,answered:5,correct:5,completed_at:new Date().toISOString()};
  akProgress.link('sample',{mode:'revision',id:'child'},'wrong',a);akProgress.remember(a);dispatchEvent(new Event('storage'))
  }""")
- assert card.text_content()=='Mastered ✓'
+ assert card.text_content()=='View result'
+ assert p.locator('.study-mastered').text_content()=='Mastered ✓'
  assert not errors,errors
  print('PASS account resume, combined revision, protected bookmark, 12 → 5 → 0')
+ # A live paper can arrive after the first paint. Exercise the same card with
+ # a pass, without a pass, and after the saved attempt has been cleared.
+ p.goto(base+'/exams/net/mock-tests/')
+ p.evaluate("""()=>{
+ const root=document.querySelector('main');
+ const key=akProgress.paperKey('sample','example-mock');
+ localStorage[key]=JSON.stringify({id:'mock',status:'completed',correct:41,question_count:50,answered:49,
+   groups:[{id:'mock',wrong:8,skip:0},{id:'other',wrong:0,skip:1}]});
+ root.insertAdjacentHTML('afterbegin','<div class="pgt-practice-card" id="example"><span class="pgt-practice-card-copy">Example mock</span><a class="agehub-go" data-practice-id="example-mock" data-pass-start href="/example/">Start</a><a class="pass-hide" data-pass-getaccess>Get access</a></div>');
+ }""")
+ mock=p.locator('#example')
+ primary=mock.locator('[data-practice-id]')
+ mock.locator('.study-status').wait_for(state='attached')
+ primary.evaluate("a=>{a.hidden=false;a.classList.remove('pass-hide')}")
+ assert primary.text_content()=='Practise mistakes'
+ assert mock.locator('.study-status span').all_text_contents()==['8 mistakes','1 more question after this round']
+ assert mock.locator('[data-practice-id] + [data-pass-getaccess]').count()==1
+ for width in [320,390,1440]:
+  p.set_viewport_size({'width':width,'height':850})
+  assert mock.evaluate('c=>c.scrollWidth<=c.clientWidth')
+  assert mock.locator('.study-retake').is_visible()
+ primary.evaluate("a=>a.classList.add('pass-hide')")
+ assert not mock.locator('.study-retake').is_visible()
+ assert not mock.locator('.study-status').is_visible()
+ p.evaluate("()=>{localStorage.removeItem(akProgress.paperKey('sample','example-mock'));dispatchEvent(new Event('storage'))}")
+ assert not mock.locator('.study-actions').count()
+ assert primary.text_content()=='Start Test'
+ assert not errors,errors
+ print('PASS dynamic mock, multiple rounds, pass visibility and reset')
  b.close()

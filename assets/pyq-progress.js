@@ -51,7 +51,6 @@
       let url = new URL(base.href),
         label = 'Start Test',
         retake = false,
-        detail = '',
         more = 0;
       const rev = link.closest('[data-rev]')?.dataset.rev;
       let local = read(localKey('akq:' + id + ':v1'));
@@ -117,15 +116,20 @@
           if (local.round || counts?.some((n) => n > 0)) url.searchParams.set('practice', '1');
         }
       }
+      const badges = [];
       if (counts) {
         const [wrong, skip] = counts;
-        if (wrong === 0 && skip === 0) label = 'Mastered ✓';
-        else {
-          label = wrong ? 'Practise mistakes (' + wrong + ')' : 'Practise unanswered (' + skip + ')';
-          if (wrong && skip) detail = ' + ' + skip + ' unanswered';
-        }
+        if (wrong) badges.push(['wrong', wrong + (wrong === 1 ? ' mistake' : ' mistakes')]);
+        if (skip) badges.push(['skip', skip + ' unanswered']);
+        if (!wrong && !skip) badges.push(['mastered', 'Mastered ✓']);
+        if (wrong && skip) label = 'Practise both';
+        else if (wrong) label = 'Practise mistakes';
+        else if (skip) label = 'Practise unanswered';
+        else label = 'View result';
+      } else if (label.startsWith('Resume')) {
+        badges.push(['active', 'In progress']);
       }
-      if (more) detail += ' · ' + more + ' more after this round';
+      if (more) badges.push(['more', more + (more === 1 ? ' more question' : ' more questions') + ' after this round']);
       const row = link.closest('.agehub-set');
       if (row && (saved || local)) {
         const meta = row.querySelector('.agehub-setmeta');
@@ -155,25 +159,52 @@
         const bar = row.querySelector('.mcq-bar');
         if (bar) bar.hidden = true;
       }
-      const button = link.querySelector('.net-pyq-go') || link;
-      if (button.textContent !== label + detail) button.textContent = label + detail;
-      link.setAttribute(
-        'aria-label',
-        label + detail + base.label.replace(/^(Start|Resume|View result)\b/, ''),
-      );
+      if (link.textContent !== label) link.textContent = label;
+      const title = base.label.replace(/^(Start|Resume|View result)\b/, '');
+      link.setAttribute('aria-label', [label + title, ...badges.map(([, text]) => text)].join(', '));
       if (link.href !== url.href) link.href = url.href;
-      if (retake) {
-        if (!base.extra) {
-          base.extra = document.createElement('a');
-          base.extra.className = 'study-retake';
-          base.extra.textContent = 'Retake Test';
-        }
-        const full = new URL(base.href);
-        full.searchParams.set('retake', '1');
-        base.extra.href = full.href;
-        if (!base.extra.isConnected) link.before(base.extra);
-      } else base.extra?.remove();
+      renderActions(link, base, badges, retake, title);
     }
+  }
+
+  function renderActions(link, base, badges, retake, title) {
+    if (!badges.length && !retake) {
+      if (base.panel) {
+        base.panel.replaceWith(...base.panel.childNodes);
+        base.status.remove();
+        base.extra.remove();
+        base.panel = null;
+      }
+      return;
+    }
+    if (!base.panel) {
+      const panel = document.createElement('span');
+      base.panel = panel;
+      panel.className = 'study-actions';
+      base.status = document.createElement('span');
+      base.status.className = 'study-status';
+      base.extra = document.createElement('a');
+      base.extra.className = 'study-retake';
+      base.extra.textContent = 'Retake Test';
+      base.extra.setAttribute('aria-label', 'Retake Test' + title);
+      // The pass gate expects its Get access link immediately after the test link.
+      const twin = link.nextElementSibling;
+      link.before(panel);
+      panel.append(base.status, link);
+      if (twin?.matches('[data-pass-getaccess]')) panel.append(twin);
+    }
+    base.status.replaceChildren(...badges.map(([kind, text]) => {
+      const badge = document.createElement('span');
+      badge.className = 'study-' + kind;
+      badge.textContent = text;
+      return badge;
+    }));
+    if (retake) {
+      const full = new URL(base.href);
+      full.searchParams.set('retake', '1');
+      base.extra.href = full.href;
+      if (!base.extra.isConnected) link.before(base.extra);
+    } else base.extra.remove();
   }
   function resume(n, total) {
     return Number.isInteger(n) && total ? 'Resume ' + n + '/' + total : 'Resume';
