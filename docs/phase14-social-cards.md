@@ -1,0 +1,5 @@
+# Phase 14 social cards
+
+The owner's final screenshot supersedes the earlier checklist and answer sheet. Use the books on /exams/net/syllabus/, the printing press on /exams/net/english-pyqs/ and Aristotle on /notes/literary-criticism-classical/. The remaining 263 sitemap URLs keep the default card. The past paper card falls back to the default if the free count changes from four.
+
+Branch feature/phase14-social-cards uses _includes/social-preview.njk, the NET and base layouts and three JPEGs under assets/social. The production-style build, link scan and 266-page metadata checks passed. All three files are 1200 × 630 and under 160 KB. Verify the production metadata and image bytes after deployment.
