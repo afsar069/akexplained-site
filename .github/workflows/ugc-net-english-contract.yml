@@ -1,0 +1,43 @@
+name: AK Explained UGC NET English contract preflight
+on:
+  pull_request:
+    paths:
+      - "supabase/data/taxonomy-master-reference.csv"
+      - "tools/mcq-skill/**"
+      - "tools/pyq/**"
+      - "tools/ak-mcq-contract/**"
+      - ".github/workflows/ugc-net-english-contract.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify taxonomy identity and hierarchy
+        run: python3 tools/ak-mcq-contract/preflight.py
+      - name: Compile current website validators
+        run: python3 -m py_compile tools/mcq-skill/validate_mcq.py tools/pyq/check_upload_file.py
+      - name: Verify website validator entrypoints
+        run: |
+          python3 tools/mcq-skill/validate_mcq.py --help >/dev/null
+          python3 tools/pyq/check_upload_file.py --help >/dev/null
+
+      - name: Upload validated taxonomy snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ugc-net-english-taxonomy-snapshot
+          path: |
+            supabase/data/taxonomy-master-reference.csv
+            tools/mcq-skill/validate_mcq.py
+            tools/pyq/check_upload_file.py
+            _data/mcqSpec.json
+            assets/questions/romantic-age-set-1-medium.json
+            assets/questions/ugc-net-english-2012-dec-paper-ii.json
+            notes/romantic-age/index.md
+          retention-days: 7
