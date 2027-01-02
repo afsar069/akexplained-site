@@ -19,9 +19,9 @@ exam_fit: [net, pgt, psc]
 topics: [beowulf, caedmon, cynewulf, exeter-book, vercelli-book, junius-manuscript, alfred, aelfric, wulfstan, kenning, elegy, anglo-saxon-chronicle]
 reading_time_main: true
 prev:
-  label: "British Literature timeline"
-  href: /english-literature/
-  direction: "All ages"
+  label: "Ages of English Literature"
+  href: /notes/ages-of-english-literature/
+  direction: "Overview"
 next:
   label: "Anglo-Norman Period"
   href: /notes/ages/anglo-norman/
